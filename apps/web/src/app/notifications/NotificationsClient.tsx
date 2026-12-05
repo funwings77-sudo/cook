@@ -1,0 +1,118 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import type { AppNotification, NotificationType } from "@sotdam/shared";
+import { api } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
+import { errorMessage } from "@/lib/errors";
+import { notifyUnreadChanged } from "@/lib/notifications";
+import { dateTimeText } from "@/lib/format";
+import { CONSOLE_URL } from "@/lib/config";
+import { Screen } from "@/components/ui";
+import { EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/states";
+
+const emoji: Partial<Record<NotificationType, string>> = {
+  ORDER_PAID: "📦", BOOKING_CONFIRMED: "🗓️", PAYMENT_CANCELED: "↩️", SUBSCRIPTION_RENEWED: "✅", SUBSCRIPTION_RENEWAL_FAILED: "💳",
+  RECIPE_APPROVED: "✅", RECIPE_REJECTED: "📝", STATEMENT_READY: "🧾", PAYOUT_PAID: "💰", NEW_ORDER: "📦", NEW_BOOKING: "🗓️",
+  CAMPAIGN_APPROVED: "📣", CAMPAIGN_REJECTED: "📣",
+  BATCH_STEP: "🫙", STARTER_FEED: "🍞", NEW_ANSWER: "💬", ANSWER_ACCEPTED: "✅", EXPERT_QUESTION: "🧑‍🍳", COOK_REPLY: "💌", COOK_LIKED: "❤️",
+  NEW_FOLLOWER: "👋", NEW_RECIPE: "🍳", ASSIGNMENT_SUBMITTED: "📥", ASSIGNMENT_GRADED: "📝", CERTIFICATE_ISSUED: "🎓",
+  JOB_APPLICATION: "📨", APPLICATION_STATUS: "💼", TEAM_INVITE: "🏢", REPORT_RESOLVED: "🛡️", MEAL_PLAN_READY: "🗓️",
+};
+
+/** 링크가 없을 때 종류별로 갈 곳. 크리에이터·사업자 일은 콘솔로. */
+const fallbackLink: Partial<Record<NotificationType, string>> = {
+  TEAM_INVITE: "/me", MEAL_PLAN_READY: "/plan", CERTIFICATE_ISSUED: "/me/certificates", APPLICATION_STATUS: "/me/applications",
+  BATCH_STEP: "/kitchen#batches", STARTER_FEED: "/kitchen#batches", NEW_RECIPE: "/me/feed", NEW_ANSWER: "/community?mine=1",
+  ANSWER_ACCEPTED: "/community", COOK_REPLY: "/kitchen#cooks", COOK_LIKED: "/kitchen#cooks", ASSIGNMENT_GRADED: "/classes",
+  EXPERT_QUESTION: "/studio", ASSIGNMENT_SUBMITTED: "/studio", JOB_APPLICATION: "/studio", NEW_FOLLOWER: "/studio",
+  RECIPE_APPROVED: "/studio", RECIPE_REJECTED: "/studio", STATEMENT_READY: "/studio", PAYOUT_PAID: "/studio", NEW_ORDER: "/studio", NEW_BOOKING: "/studio",
+  CAMPAIGN_APPROVED: "/studio", CAMPAIGN_REJECTED: "/studio",
+};
+
+export function NotificationsClient() {
+  const { user, ready } = useAuth();
+  const router = useRouter();
+  const [items, setItems] = useState<AppNotification[]>([]);
+  const [page, setPage] = useState(0);
+  const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<unknown>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!ready || !user) { setLoading(false); return; }
+    let alive = true;
+    setLoading(true); setError(null);
+    api.notifications.list(page).then((p) => {
+      if (!alive) return;
+      setItems((xs) => (page === 0 ? p.items : [...xs, ...p.items.filter((n) => !xs.some((x) => x.id === n.id))]));
+      setTotal(p.total); setLoading(false);
+    }, (e) => { if (alive) { setError(e); setLoading(false); } });
+    return () => { alive = false; };
+  }, [ready, user, page]);
+
+  async function open(n: AppNotification) {
+    if (!n.read) {
+      setItems((xs) => xs.map((x) => (x.id === n.id ? { ...x, read: true } : x)));
+      try { await api.notifications.read([n.id]); notifyUnreadChanged(); } catch { /* 다음에 다시 */ }
+    }
+    const link = n.link || fallbackLink[n.type];
+    if (!link) return;
+    if (/^https?:\/\//.test(link)) { window.location.href = link; return; }
+    if (link.startsWith("/studio") || link.startsWith("/master")) { window.location.href = CONSOLE_URL + link; return; }
+    router.push(link);
+  }
+
+  async function readAll() {
+    setMsg(null);
+    try {
+      await api.notifications.read([]);
+      setItems((xs) => xs.map((x) => ({ ...x, read: true })));
+      notifyUnreadChanged();
+      setMsg("모두 읽었어요");
+    } catch (e) { setMsg(errorMessage(e)); }
+  }
+
+  const unread = items.filter((x) => !x.read).length;
+  return (
+    <Screen className="max-w-2xl">
+      <div className="flex items-end justify-between gap-3">
+        <h1 className="font-serif text-[26px] font-bold">알림</h1>
+        {user && unread > 0 && <button type="button" onClick={readAll} className="min-h-12 px-2 text-[15px] font-bold">모두 읽음</button>}
+      </div>
+      {msg && <p role="status" className="mt-2 text-[14px] text-muted">{msg}</p>}
+      <div className="mt-6">
+        {!ready ? <Skeleton className="h-64" /> : !user ? <LoginPrompt what="주문·발효 일정·답변·채점 소식을 알림으로 받아요" next="/notifications" />
+          : loading && !items.length ? <Skeleton className="h-64" />
+          : error && !items.length ? <ErrorState error={error} onRetry={() => setPage(0)} />
+          : !items.length ? <EmptyState emoji="🔔" title="새 알림이 없어요" body="주문·예약, 발효 일정과 스타터 먹이, 커뮤니티 답변, 과제 채점, 팀 초대 소식이 오면 여기에 보여요." />
+          : (
+            <>
+              <ul className="divide-y divide-line rounded-[22px] border border-line">
+                {items.map((n) => (
+                  <li key={n.id}>
+                    <button type="button" onClick={() => open(n)} className="flex min-h-16 w-full items-start gap-3 px-4 py-4 text-left">
+                      <span aria-hidden className="text-2xl leading-none">{emoji[n.type] ?? "🔔"}</span>
+                      <span className="flex-1">
+                        <span className={`block ${n.read ? "font-semibold text-muted" : "font-extrabold"}`}>{n.title}</span>
+                        <span className="block text-[15px] text-muted">{n.body}</span>
+                        <span className="block text-[13px] text-muted">{dateTimeText(n.createdAt)}</span>
+                      </span>
+                      {!n.read && <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-olive" aria-label="안 읽음" />}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              {items.length < total && (
+                <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[28px] border border-line font-bold disabled:opacity-50">
+                  {loading ? "불러오는 중…" : "더 보기"}
+                </button>
+              )}
+            </>
+          )}
+      </div>
+    </Screen>
+  );
+}

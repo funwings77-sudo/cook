@@ -1,0 +1,40 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import { useState } from "react";
+import type { GuideType } from "@sotdam/shared";
+import { api } from "@/lib/api";
+import { useAsync, useDebounced } from "@/lib/hooks";
+import { GUIDE_TYPES, guideTypeLabel } from "@/lib/labels";
+import { Chip, Screen } from "@/components/ui";
+import { EmptyState, ErrorState, Skeleton } from "@/components/states";
+import { GuideCardView } from "@/components/GuideCardView";
+import { PageHead } from "@/components/v3ui";
+import { SearchIcon } from "@/components/Icons";
+
+export function GuidesClient() {
+  const sp = useSearchParams();
+  const [type, setType] = useState<GuideType | null>((sp.get("type") as GuideType) || null);
+  const [text, setText] = useState("");
+  const dq = useDebounced(text.trim(), 300);
+  const q = useAsync(() => api.guides.list({ type: type ?? undefined, q: dq || undefined }), [type, dq]);
+  return (
+    <Screen className="max-w-3xl">
+      <PageHead title="가이드" sub="한 번 배워 두면 모든 요리에 쓰는 기본기예요." />
+      <label className="mt-5 flex h-14 items-center gap-3 rounded-[28px] bg-stone px-5">
+        <SearchIcon size={20} className="text-muted" />
+        <span className="sr-only">가이드 찾기</span>
+        <input value={text} onChange={(e) => setText(e.target.value)} type="search" placeholder="예: 칼질, 누룩, 소금물" className="h-full flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted" />
+      </label>
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="가이드 종류">
+        <Chip selected={type === null} onClick={() => setType(null)}>모두</Chip>
+        {GUIDE_TYPES.map((t) => <Chip key={t} selected={type === t} onClick={() => setType(t)}>{guideTypeLabel[t]}</Chip>)}
+      </div>
+      <div className="mt-6">
+        {q.loading ? <Skeleton className="h-80" /> : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
+          : !q.data?.length ? <EmptyState emoji="📖" title="맞는 가이드가 없어요" body="다른 낱말로 찾아보거나 종류를 바꿔 봐요." />
+          : <div className="grid gap-3">{q.data.map((g) => <GuideCardView key={g.slug} g={g} />)}</div>}
+      </div>
+    </Screen>
+  );
+}

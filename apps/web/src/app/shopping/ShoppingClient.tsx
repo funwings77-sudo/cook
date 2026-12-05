@@ -1,0 +1,234 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import type { ShoppingItem, ShoppingList } from "@sotdam/shared";
+import { won } from "@sotdam/shared";
+import { api } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
+import { useAsync } from "@/lib/hooks";
+import { useCheckout } from "@/lib/checkout";
+import { readCart, writeCart } from "@/lib/storage";
+import { AISLES, aisleLabel } from "@/lib/labels";
+import { Screen, SecondaryButton, PrimaryButton, inputCls } from "@/components/ui";
+import { SplitView } from "@/components/SplitView";
+import { ConfirmCard } from "@/components/Cards";
+import { EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/states";
+import { ActionError, EstimateTag, PageHead, useAction, useToast } from "@/components/v3ui";
+import { CheckIcon, XIcon } from "@/components/Icons";
+
+export function ShoppingClient() {
+  const { user, ready } = useAuth();
+  if (!ready) return <Screen><Skeleton className="h-64" /></Screen>;
+  if (!user) {
+    return (
+      <Screen className="max-w-3xl">
+        <PageHead title="장보기" sub="레시피에서 담은 재료를 매대별로 모아 보여 줘요." />
+        <div className="mt-6"><LoginPrompt what="레시피 재료를 장보기 목록에 모을 수 있어요" next="/shopping" /></div>
+      </Screen>
+    );
+  }
+  return <Signed />;
+}
+
+function Signed() {
+  const { user } = useAuth();
+  const q = useAsync(() => api.shopping.get(), [user?.id]);
+  const [list, setList] = useState<ShoppingList | null>(null);
+  const act = useAction();
+  const toast = useToast();
+  const [undo, setUndo] = useState<{ name: string; amount?: string } | null>(null);
+  const [confirmPantry, setConfirmPantry] = useState(false);
+  useEffect(() => { if (q.data) setList(q.data); }, [q.data]);
+  useEffect(() => { if (!undo) return; const t = setTimeout(() => setUndo(null), 5000); return () => clearTimeout(t); }, [undo]);
+
+  const items = list?.items ?? [];
+  const checked = items.filter((i) => i.checked);
+  const groups = AISLES.map((a) => ({ a, list: items.filter((i) => i.aisle === a) })).filter((g) => g.list.length);
+
+  async function apply(fn: () => Promise<ShoppingList>) {
+    const res = await act.run(fn);
+    if (res) setList(res);
+    return res;
+  }
+  async function toggle(it: ShoppingItem) {
+    setList((l) => (l ? { ...l, items: l.items.map((x) => (x.id === it.id ? { ...x, checked: !x.checked } : x)) } : l));
+    const res = await apply(() => api.shopping.update(it.id, { checked: !it.checked }));
+    if (!res) setList((l) => (l ? { ...l, items: l.items.map((x) => (x.id === it.id ? it : x)) } : l));
+  }
+  async function remove(it: ShoppingItem) {
+    const res = await apply(() => api.shopping.remove(it.id));
+    if (res) setUndo({ name: it.name, amount: it.amount });
+  }
+  async function restore() {
+    if (!undo) return;
+    const u = undo; setUndo(null);
+    await apply(() => api.shopping.add(u));
+  }
+
+  return (
+    <Screen>
+      <PageHead title="장보기" sub="같은 재료는 합쳐 두었어요. 산 것은 눌러서 체크해요." />
+      <div className="mt-5">
+        <SplitView paneLabel="합계와 마켓" pane={<Pane list={list} onChange={setList} />}>
+          <AddForm onAdd={(b) => apply(() => api.shopping.add(b))} busy={act.busy} />
+          <ActionError className="mt-3" error={act.error} />
+          {q.loading && !list ? <Skeleton className="mt-4 h-72" /> : q.error && !list ? <div className="mt-4"><ErrorState error={q.error} onRetry={q.reload} /></div>
+            : !items.length ? (
+              <div className="mt-4"><EmptyState emoji="🛒" title="장보기 목록이 비어 있어요" body="레시피에서 ‘장보기에 담기’를 누르면 필요한 재료가 매대별로 모여요."
+                action={<SecondaryButton href="/search">레시피 찾기</SecondaryButton>} /></div>
+            ) : (
+              <>
+                <div className="mt-5 space-y-5">
+                  {groups.map(({ a, list: g }) => (
+                    <section key={a} aria-label={aisleLabel[a]}>
+                      <h2 className="mb-1.5 text-[14px] font-bold text-muted">{aisleLabel[a]} <span className="font-normal">{g.length}</span></h2>
+                      <ul className="divide-y divide-line rounded-[22px] border border-line px-2">
+                        {g.map((it) => <Row key={it.id} it={it} onToggle={() => toggle(it)} onRemove={() => remove(it)}
+                          onSave={(b) => apply(() => api.shopping.update(it.id, b))} />)}
+                      </ul>
+                    </section>
+                  ))}
+                </div>
+                {checked.length > 0 && (
+                  <div className="mt-5 grid gap-2 sm:grid-cols-2">
+                    <SecondaryButton onClick={() => setConfirmPantry(true)}>🧊 산 것 {checked.length}개 냉장고로 옮기기</SecondaryButton>
+                    <SecondaryButton onClick={async () => { const r = await apply(() => api.shopping.clearChecked()); if (r) toast.show(`산 것 ${checked.length}개를 지웠어요`); }}>산 것 지우기</SecondaryButton>
+                  </div>
+                )}
+              </>
+            )}
+        </SplitView>
+      </div>
+      <ConfirmCard open={confirmPantry} title="냉장고로 옮길까요?" confirmLabel="옮기기" accent={false} busy={act.busy}
+        points={[`체크한 ${checked.length}개(${checked.slice(0, 4).map((i) => i.name).join(", ")}${checked.length > 4 ? " 등" : ""})를 ‘가진 재료’에 넣어요.`, "장보기 목록에서는 지워요.", "가진 재료로 레시피를 찾을 때 바로 쓰여요."]}
+        onCancel={() => setConfirmPantry(false)}
+        onConfirm={async () => { const r = await apply(() => api.shopping.checkedToPantry()); setConfirmPantry(false); if (r) toast.show("냉장고(가진 재료)로 옮겼어요"); }} />
+      {undo && (
+        <div role="status" className="anim-fade fixed inset-x-4 bottom-[100px] z-40 mx-auto flex max-w-md items-center justify-between gap-3 rounded-[20px] bg-inverse px-5 py-3 text-inverse-fg md:bottom-6">
+          <span className="text-[15px]">{undo.name}을(를) 지웠어요</span>
+          <button type="button" onClick={restore} className="min-h-12 px-2 font-bold underline">되돌리기</button>
+        </div>
+      )}
+      {toast.node}
+    </Screen>
+  );
+}
+
+function AddForm({ onAdd, busy }: { onAdd: (b: { name: string; amount?: string }) => Promise<unknown>; busy: boolean }) {
+  const [name, setName] = useState("");
+  const [amount, setAmount] = useState("");
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    const n = name.trim();
+    if (!n) return;
+    const r = await onAdd({ name: n, amount: amount.trim() || undefined });
+    if (r) { setName(""); setAmount(""); }
+  }
+  return (
+    <form onSubmit={submit} className="flex gap-2">
+      <label className="flex-1"><span className="sr-only">사야 할 것</span><input className={inputCls} value={name} maxLength={40} onChange={(e) => setName(e.target.value)} placeholder="사야 할 것 (예: 두부)" /></label>
+      <label className="w-24"><span className="sr-only">양</span><input className={inputCls} value={amount} maxLength={20} onChange={(e) => setAmount(e.target.value)} placeholder="양" /></label>
+      <SecondaryButton type="submit" disabled={busy || !name.trim()} className="h-14">넣기</SecondaryButton>
+    </form>
+  );
+}
+
+function Row({ it, onToggle, onRemove, onSave }: { it: ShoppingItem; onToggle: () => void; onRemove: () => void; onSave: (b: { name?: string; amount?: string }) => Promise<unknown> }) {
+  const [edit, setEdit] = useState(false);
+  const [name, setName] = useState(it.name);
+  const [amount, setAmount] = useState(it.amount ?? "");
+  if (edit) {
+    return (
+      <li className="py-2">
+        <form className="flex flex-wrap gap-2 px-2" onSubmit={async (e) => { e.preventDefault(); const r = await onSave({ name: name.trim() || it.name, amount: amount.trim() }); if (r) setEdit(false); }}>
+          <label className="min-w-32 flex-1"><span className="sr-only">이름</span><input className={`${inputCls} h-12`} value={name} onChange={(e) => setName(e.target.value)} /></label>
+          <label className="w-24"><span className="sr-only">양</span><input className={`${inputCls} h-12`} value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="양" /></label>
+          <button type="submit" className="h-12 rounded-[20px] bg-inverse px-4 font-bold text-inverse-fg">저장</button>
+          <button type="button" onClick={() => setEdit(false)} className="h-12 px-3 font-bold text-muted">취소</button>
+        </form>
+      </li>
+    );
+  }
+  return (
+    <li className="flex items-center gap-1 py-1">
+      <button type="button" aria-pressed={it.checked} aria-label={`${it.name} ${it.checked ? "안 산 것으로" : "샀어요"}`} onClick={onToggle} className="flex h-12 w-12 shrink-0 items-center justify-center">
+        <span className={`flex h-6 w-6 items-center justify-center rounded-full ${it.checked ? "bg-olive text-white" : "border-2 border-line"}`}>{it.checked && <CheckIcon size={14} strokeWidth={3} />}</span>
+      </button>
+      <button type="button" onClick={() => setEdit(true)} className={`min-h-12 min-w-0 flex-1 py-1 text-left ${it.checked ? "text-muted line-through" : ""}`} aria-label={`${it.name} 고치기`}>
+        <span className="block text-[16px]">{it.name}{it.amount && <span className="ml-1.5 text-[14px] text-muted">{it.amount}</span>}{it.grams ? <span className="ml-1 text-[13px] text-muted">({it.grams}g)</span> : null}</span>
+        {(it.recipes.length > 0 || it.product) && (
+          <span className="block truncate text-[12px] text-muted">
+            {it.recipes.map((r) => r.title).join(" · ")}{it.product ? `${it.recipes.length ? " · " : ""}마켓: ${it.product.title} ${won(it.product.priceKrw)}` : ""}
+          </span>
+        )}
+      </button>
+      {it.estPriceKrw !== undefined && <span className="shrink-0 text-[13px] text-muted">{won(it.estPriceKrw)}</span>}
+      <button type="button" aria-label={`${it.name} 지우기`} onClick={onRemove} className="flex h-12 w-12 shrink-0 items-center justify-center text-muted"><XIcon size={18} /></button>
+    </li>
+  );
+}
+
+/** 오른쪽 패널: 예상 합계 + 마켓에서 사기 */
+function Pane({ list, onChange }: { list: ShoppingList | null; onChange: (l: ShoppingList) => void }) {
+  const { user } = useAuth();
+  const checkout = useCheckout();
+  const act = useAction();
+  const [lines, setLines] = useState<{ productId: number; qty: number; title: string; priceKrw: number }[] | null>(null);
+  const [confirm, setConfirm] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  const items = list?.items ?? [];
+  const left = items.filter((i) => !i.checked).length;
+
+  async function loadCart() {
+    setMsg(null);
+    const res = await act.run(() => api.shopping.cartItems());
+    if (!res) return;
+    if (!res.length) { setMsg("마켓 상품이 연결된 재료가 없어요."); return; }
+    const byId = new Map(items.filter((i) => i.product).map((i) => [i.product!.id, i.product!]));
+    setLines(res.map((r) => ({ ...r, title: byId.get(r.productId)?.title ?? `상품 ${r.productId}`, priceKrw: byId.get(r.productId)?.priceKrw ?? 0 })));
+    setConfirm(true);
+  }
+  function toCart() {
+    if (!lines) return;
+    const cur = readCart();
+    for (const l of lines) {
+      const f = cur.find((c) => c.productId === l.productId);
+      if (f) f.qty += l.qty; else cur.push({ productId: l.productId, qty: l.qty, title: l.title, priceKrw: l.priceKrw });
+    }
+    writeCart(cur);
+  }
+  const total = (lines ?? []).reduce((s, l) => s + l.qty * l.priceKrw, 0);
+
+  return (
+    <div className="space-y-4">
+      <section className="rounded-[22px] border border-line p-5">
+        <p className="text-[14px] text-muted">남은 재료 {left}개</p>
+        <p className="mt-1 flex items-center gap-2 text-[24px] font-extrabold">{won(list?.estTotalKrw ?? 0)} <EstimateTag /></p>
+        <p className="text-[13px] text-muted">시장 평균가로 셈한 예상 금액이에요.</p>
+      </section>
+      <section className="rounded-[22px] border border-line p-5">
+        <h2 className="font-extrabold">마켓에서 사기</h2>
+        <p className="mt-1 text-[14px] text-muted">마켓 상품이 연결된 재료를 장바구니에 한 번에 담아요.</p>
+        <div className="mt-3"><PrimaryButton onClick={loadCart} disabled={act.busy || !items.length}>{act.busy ? "확인하는 중…" : "마켓에서 사기"}</PrimaryButton></div>
+        {msg && <p role="status" className="mt-2 text-[14px]">{msg}</p>}
+        <ActionError className="mt-2" error={act.error} />
+        {checkout.error && <p role="alert" className="mt-2 font-semibold">{checkout.error}</p>}
+      </section>
+      <ConfirmCard open={confirm} title="이 상품으로 주문할까요?" confirmLabel={`${won(total)} 주문하기`} busy={checkout.busy}
+        points={[
+          ...(lines ?? []).slice(0, 5).map((l) => `${l.title} × ${l.qty} · ${won(l.priceKrw * l.qty)}`),
+          ...((lines?.length ?? 0) > 5 ? [`그 밖에 ${(lines?.length ?? 0) - 5}개`] : []),
+          "결제 페이지에서 한 번 더 확인해요. 배송비는 판매자 안내를 따라요.",
+        ]}
+        onCancel={() => setConfirm(false)}
+        onConfirm={async () => {
+          if (!lines) return;
+          await checkout.start({ kind: "ORDER", items: lines.map((l) => ({ productId: l.productId, qty: l.qty })) }, {
+            loggedIn: !!user, onDone: () => { setConfirm(false); setMsg("주문했어요. 산 재료는 체크해 두세요."); void api.shopping.get().then(onChange, () => undefined); },
+          });
+        }} />
+      {lines && <p className="text-[14px]"><button type="button" onClick={() => { toCart(); setMsg("장바구니에 담았어요."); }} className="min-h-12 font-semibold underline">대신 장바구니에 담기</button> · <Link href="/shop" className="font-semibold underline">장바구니 보기</Link></p>}
+    </div>
+  );
+}

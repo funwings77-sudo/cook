@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-olive: #1f3a2e;
+  --color-olive-deep: #14261e;
+  --color-olive-soft: #4f7a63;
+  --color-ink: #111413;
+  --color-saffron: #f0b429;
+  --color-saffron-deep: #d99a0f;
+  --color-stone: #f2f0eb;
+  --color-paper: #fbfaf7;
+  --color-tomato: #e4572e;
+  --color-tomato-soft: #fbe4dc;
+  --color-muted: #5b605c;
+  --color-line: #e6e5e0;
+  --color-cream: #e9e5dc;
+  --color-butter: #f3e3bf;
+  --color-sage: #dfe6df;
+  --font-sans: var(--font-noto-sans), "Noto Sans KR", system-ui, sans-serif;
+  --font-serif: var(--font-noto-serif), "Noto Serif KR", serif;
+  --radius-card: 22px;
+  --radius-chip: 20px;
+  --radius-small: 14px;
+}
+
+html, body { background: var(--color-paper); color: var(--color-ink); }
+body { font-family: var(--font-sans); font-size: 15px; -webkit-font-smoothing: antialiased; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+@layer components {
+  .input {
+    @apply w-full rounded-[12px] border border-line bg-stone px-3 py-2 text-[15px] text-ink outline-none transition focus:border-olive focus:bg-white focus:ring-2 focus:ring-olive/15 disabled:opacity-60;
+  }
+  .label { @apply mb-1 block text-[13px] font-semibold text-ink; }
+  .help { @apply mt-1 text-[12px] leading-relaxed text-muted; }
+  .tbl { @apply w-full border-collapse text-[14px]; }
+  .tbl th { @apply whitespace-nowrap border-b border-line bg-paper px-3 py-2 text-left text-[12px] font-semibold text-muted; }
+  .tbl td { @apply border-b border-line px-3 py-2.5 align-middle; }
+  .tbl tbody tr:hover { @apply bg-stone/50; }
+  .tbl .num { @apply text-right tabular-nums whitespace-nowrap; }
+  .tbl tfoot td { @apply border-t-2 border-ink/20 bg-stone font-semibold; }
+  .skeleton { @apply animate-pulse rounded-[12px] bg-cream/70; }
+  /* §9 조용한 움직임: 150~280ms 페이드·슬라이드 */
+  .fade-in { animation: fade-in 200ms ease-out both; }
+  .slide-up { animation: slide-up 240ms cubic-bezier(.2,.8,.2,1) both; }
+  dialog[open] { animation: slide-up 240ms cubic-bezier(.2,.8,.2,1) both; }
+  dialog::backdrop { animation: fade-in 200ms ease-out both; }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slide-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

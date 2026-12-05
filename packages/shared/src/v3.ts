@@ -1,0 +1,211 @@
+/**
+ * v3 계약 — 분석서 앱들의 장점 기능 전체(재료 사전·장보기·식단·가져오기·커뮤니티·발효 도구·학습·B2B).
+ * 기능 ↔ 참고 앱 대응은 docs/FEATURES.md. 다른 회사의 상표·문구·고유 UI는 쓰지 않는다.
+ */
+import type { Allergen, Diet, Course, RecipeCard, CreatorSummary, ClassCourse, Level, Category, Page, RecipeDetail, Ingredient, Step } from "./types";
+
+// ───────── 재료 사전 (손질·보관·제철·대체·영양·알레르기·다국어 이름) ─────────
+export type IngredientGroup = "GRAIN" | "VEGETABLE" | "FRUIT" | "MEAT" | "SEAFOOD" | "DAIRY_EGG" | "SOY_LEGUME" | "NUT_SEED"
+  | "SEASONING" | "OIL" | "FERMENT_STARTER" | "LIQUOR_BASE" | "HERB_SPICE" | "OTHER";
+export interface Nutrition100g { kcal: number; carbs: number; protein: number; fat: number; sodiumMg: number }
+export interface Substitute { name: string; slug?: string; ratio: string; note: string } // ratio 예: "1:1", "버터 100g → 식용유 80g"
+export interface IngredientInfo {
+  slug: string;
+  name: string; // 한국어 표준 이름
+  aliases: Record<string, string[]>; // { en: ["tofu"], ja: ["豆腐"], zh: ["豆腐"], fr: [...], ... } — 다국어 재료 인식
+  group: IngredientGroup;
+  allergens: Allergen[];
+  diets: Diet[]; // 이 재료가 어긋나지 않는 식단(예: 두부 → VEGAN, VEGETARIAN, GLUTEN_FREE, DAIRY_FREE, LOW_CARB)
+  per100g?: Nutrition100g; // USDA FoodData Central(CC0)·식약처 식품영양성분DB 기준 근사값
+  pricePer100gKrw?: number; // 시장 평균가(추정) — 1인분 재료비 계산
+  gramsPerUnit?: Record<string, number>; // { "컵": 120, "큰술": 8, "개": 50 } — 가정 계량 → 그램
+  seasonMonths: number[]; // 제철 달 1~12
+  prep: string[]; // 손질법(쉬운 말, 단계별)
+  storage: string[]; // 보관법
+  substitutes: Substitute[];
+  source: string; // 데이터 출처 표기
+}
+export interface SolarTerm { name: string; date: string; hanja?: string; description: string; foods: string[] } // 24절기
+export interface SeasonalFeed {
+  month: number;
+  solarTerms: SolarTerm[]; // 이 달의 절기(보통 2개)
+  ingredients: IngredientInfo[];
+  recipes: RecipeCard[];
+  guides: GuideCard[];
+}
+export interface RankingEntry { rank: number; delta: number | null; recipe: RecipeCard } // delta: 지난 기간 대비 순위 변화(null=새로 진입)
+
+/** 검색 확장 파라미터(기존 RecipeQuery에 더해짐) */
+export interface RecipeQueryV3 {
+  exclude?: string[]; // 빼고 싶은 재료
+  diets?: Diet[];
+  allergenFree?: Allergen[];
+  maxCostKrw?: number; // 1인분 재료비 상한
+  course?: Course;
+  servings?: number; // 인원(가족 수) — 결과의 재료비를 이 인원 기준으로 다시 계산
+}
+
+// ───────── 가이드(기법·손질·민속주 아카이브·안전) ─────────
+export type GuideType = "TECHNIQUE" | "INGREDIENT_PREP" | "FOLK_DRINK" | "FERMENT_BASICS" | "SAFETY";
+export interface GuideCard { slug: string; type: GuideType; title: string; summary: string; coverUrl?: string; region?: string; minutes: number; tags: string[]; adultOnly?: boolean }
+export interface Guide extends GuideCard {
+  sections: { heading: string; text: string; imageUrl?: string; videoUrl?: string; tip?: string }[];
+  relatedRecipes: RecipeCard[];
+  sources: string[];
+  updatedAt: string;
+  status?: "DRAFT" | "PUBLISHED"; // 마스터 편집용
+  relatedRecipeIds?: number[]; // 마스터 응답에만
+}
+export type GuideInput = Omit<Guide, "relatedRecipes" | "updatedAt"> & { relatedRecipeIds: number[] };
+
+// ───────── 숏폼 ─────────
+export interface Short {
+  id: string; // "STEP:{recipeId}:{order}" | "COOK:{cookId}"
+  kind: "STEP" | "COOK";
+  videoUrl: string;
+  posterUrl?: string;
+  caption: string;
+  recipe: RecipeCard;
+  author: { id: number; displayName: string; avatarUrl?: string };
+  likes: number;
+  likedByMe: boolean;
+}
+export interface ShortsPage { items: (Short | import("./types").AdSlot)[]; nextCursor?: string }
+
+// ───────── 장보기 · 레시피 박스 · 메모 ─────────
+export type Aisle = "PRODUCE" | "MEAT_SEAFOOD" | "DAIRY_EGG" | "GRAIN_BAKERY" | "SEASONING" | "FROZEN" | "DRINK_LIQUOR" | "ETC";
+export interface ShoppingItem {
+  id: number; name: string; amount?: string; grams?: number; aisle: Aisle; checked: boolean;
+  recipes: { id: number; title: string }[]; // 이 재료가 필요한 레시피들(같은 재료는 합쳐짐)
+  estPriceKrw?: number;
+  product?: { id: number; title: string; priceKrw: number }; // 장보기(마켓) 연결
+}
+export interface ShoppingList { items: ShoppingItem[]; estTotalKrw: number; updatedAt: string }
+export interface RecipeCollection { id: number; name: string; emoji?: string; count: number; coverUrls: string[]; updatedAt: string }
+export interface RecipeNote { recipeId: number; text: string; updatedAt?: string }
+
+// ───────── 식단(주간 메뉴) ─────────
+export type MealSlot = "BREAKFAST" | "LUNCH" | "DINNER" | "SNACK";
+export interface MealEntry { id: number; date: string; slot: MealSlot; servings: number; recipe: RecipeCard }
+export interface MealPlan {
+  weekStart: string; // 월요일 YYYY-MM-DD
+  days: { date: string; meals: MealEntry[] }[];
+  totals: { costKrw: number; kcalPerDayAvg?: number; recipes: number };
+  limits: { suggestDays: number }; // FREE 1일, 구독 7일
+}
+export interface MealSuggestRequest {
+  weekStart: string; days: number; slots: MealSlot[]; people: number;
+  maxMinutes?: number; budgetPerMealKrw?: number; diets?: Diet[]; allergenFree?: Allergen[];
+  usePantry: boolean; replace: boolean;
+  style?: "KOREAN_SET" | "ONE_DISH" | "MIXED"; // KOREAN_SET: 밥 + 국 + 반찬 조합
+}
+
+// ───────── 내 레시피(가져오기: 링크·글·사진) ─────────
+export interface RecipeDraft {
+  title: string; summary?: string; servings?: number; minutes?: number; category?: Category; country?: string; course?: Course;
+  ingredients: Ingredient[]; steps: Pick<Step, "order" | "text" | "timerSeconds">[];
+  coverUrl?: string; sourceUrl?: string;
+}
+export interface ImportResult { draft: RecipeDraft; source: "URL" | "TEXT" | "IMAGE"; engine: "STRUCTURED_DATA" | "RULES" | "AI"; warnings: string[] }
+export interface ImportRequest { url?: string; text?: string; imageUploadId?: string }
+
+// ───────── AI 도우미(키 없으면 규칙 기반으로 동작) ─────────
+export interface AiPantryRecipeRequest { ingredients?: string[]; maxMinutes?: number; servings?: number; diets?: Diet[] }
+export interface AiPantryRecipeResult { matches: RecipeCard[]; idea?: RecipeDraft & { missing: string[] }; engine: "AI" | "RULES"; remaining: number }
+export interface AiFermentHelpRequest { batchId?: number; symptom: string; photoUploadId?: string }
+export interface AiFermentHelpResult {
+  severity: "OK" | "WATCH" | "DISCARD"; // 정상 · 지켜보기 · 버리기
+  answer: string; checks: string[]; engine: "AI" | "RULES"; remaining: number;
+  disclaimer: string; // "사진·설명만으로는 확실하지 않아요. 곰팡이가 의심되면 버리세요"
+}
+export interface AiSubstituteResult { ingredient: string; options: Substitute[]; engine: "AI" | "RULES" }
+export interface AiUsage { plan: string; pantryRecipe: { used: number; limit: number }; fermentHelp: { used: number; limit: number }; import: { used: number; limit: number } }
+
+// ───────── 커뮤니티(조리 인증·Q&A·전문가 상담·팔로우·신고) ─────────
+export interface PublicUser { id: number; displayName: string; avatarUrl?: string; badge?: "EXPERT" | "CREATOR" | "STAFF" }
+export interface PublicCook {
+  id: number; user: PublicUser; rating?: number; comment?: string; photoUrl?: string; videoUrl?: string; createdAt: string;
+  likes: number; likedByMe: boolean;
+  creatorReply?: { text: string; at: string };
+}
+export type Board = "COOKING" | "BAKING" | "FERMENT" | "GENERAL";
+export interface Thread {
+  id: number; board: Board; title: string; body: string; author: PublicUser; createdAt: string;
+  answerCount: number; acceptedAnswerId?: number; expertRequested: boolean;
+  recipe?: { id: number; slug: string; title: string }; photoUrls: string[];
+  status: "OPEN" | "ANSWERED" | "CLOSED";
+}
+export interface Answer { id: number; author: PublicUser; body: string; createdAt: string; accepted: boolean; helpful: number; helpfulByMe: boolean }
+export interface ThreadDetail { thread: Thread; answers: Answer[]; canAccept: boolean }
+export type ReportTarget = "RECIPE" | "COOK" | "THREAD" | "ANSWER" | "USER" | "JOB";
+export interface Report {
+  id: number; targetType: ReportTarget; targetId: number; reason: string; reporter: PublicUser; createdAt: string;
+  status: "OPEN" | "DISMISSED" | "ACTIONED"; preview: string; note?: string;
+}
+export interface CreatorPage {
+  creator: CreatorSummary; bio: string; followers: number; following: boolean; recipeCount: number;
+  recipes: RecipeCard[]; classes: ClassCourse[]; guidesAnswered: number;
+}
+
+// ───────── 클래스 학습(진도·과제 채점·수료증) ─────────
+export interface Submission {
+  id: number; classId: number; classTitle: string; lessonId: number; lessonTitle: string; assignment: string;
+  student: PublicUser; photoUrl: string; note?: string; createdAt: string;
+  status: "PENDING" | "PASSED" | "RETRY"; score?: number; feedback?: string; gradedAt?: string;
+}
+export interface Certificate {
+  code: string; userName: string; classTitle: string; creatorName: string; issuedAt: string; lessons: number; minutes: number;
+  verifyUrl: string; notice: string; // "솥담 수료 확인서이며 국가·민간 공인 자격이 아니에요"
+}
+
+// ───────── 채용(사업자) ─────────
+export type JobRole = "COOK" | "PREP" | "PASTRY" | "BAKER" | "BREWER" | "SOMMELIER" | "HALL" | "INSTRUCTOR" | "OTHER";
+export type Employment = "FULL_TIME" | "PART_TIME" | "CONTRACT" | "INTERN";
+export interface Job {
+  id: number; studio: { id: number; name: string; handle: string; avatarUrl?: string };
+  title: string; role: JobRole; employment: Employment; region: string; salaryText: string;
+  description: string; requirements: string[]; benefits: string[];
+  status: "DRAFT" | "OPEN" | "CLOSED" | "EXPIRED"; featured: boolean;
+  createdAt: string; openedAt?: string; closesAt?: string;
+  applicationCount?: number; // 공고 주인만
+  appliedByMe?: boolean;
+}
+export type JobInput = Pick<Job, "title" | "role" | "employment" | "region" | "salaryText" | "description" | "requirements" | "benefits">;
+export interface JobApplication {
+  id: number; job: Pick<Job, "id" | "title" | "studio">; applicant: PublicUser;
+  message: string; portfolioUrl?: string; certificates: Certificate[];
+  status: "SUBMITTED" | "REVIEWING" | "INTERVIEW" | "REJECTED" | "HIRED"; createdAt: string;
+}
+export interface HiringStatus { planActiveUntil?: string; openJobs: number; singlePostPriceKrw: number; planMonthlyKrw: number }
+
+// ───────── 팀 이용권(사업자 직원 교육) ─────────
+export interface Team {
+  seats: number; used: number; expiresAt?: string; pricePerSeatMonthlyKrw: number;
+  members: { id: number; email: string; userId?: number; displayName?: string; status: "INVITED" | "ACTIVE"; joinedAt?: string;
+    completedLessons: number; certificates: number; lastActiveAt?: string }[];
+}
+
+// ───────── 데이터 API(사업자) ─────────
+export interface ApiKeyInfo { id: number; name: string; prefix: string; createdAt: string; lastUsedAt?: string; key?: string } // key는 만들 때 한 번만
+export interface ApiUsage {
+  plan: "FREE" | "PRO"; planActiveUntil?: string; month: string; calls: number; limit: number;
+  byDay: { date: string; calls: number }[]; proMonthlyKrw: number;
+}
+export interface NutritionAnalysis {
+  totals: Nutrition100g; perServing?: Nutrition100g; allergens: Allergen[]; diets: Diet[];
+  lines: { input: string; matched?: string; grams: number; kcal: number }[]; unmatched: string[]; source: string;
+}
+
+// ───────── 브랜드 성과(리테일 미디어) ─────────
+export interface CampaignReport {
+  campaignId: number; name: string;
+  totals: { impressions: number; clicks: number; saves: number; cooks: number; orders: number; orderRevenueKrw: number; spentKrw: number };
+  rates: { ctr: number; cookRate: number; purchaseRate: number; roas: number | null };
+  daily: { date: string; impressions: number; clicks: number; cooks: number; orders: number; orderRevenueKrw: number }[];
+  attributionWindowDays: number; // 클릭 후 N일 안 같은 사용자의 해당 상품 구매를 성과로 셈
+}
+
+// ───────── 마켓 가격 비교 ─────────
+export interface PriceCompare { ingredient: IngredientInfo | null; products: (import("./types").Product & { unitPricePer100gKrw?: number })[] }
+
+export type { Level, Page, RecipeDetail };

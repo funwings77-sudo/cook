@@ -1,0 +1,153 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { Product, ProductCategory } from "@sotdam/shared";
+import { won } from "@sotdam/shared";
+import { api } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
+import { useAsync, useStorageTick } from "@/lib/hooks";
+import { useCheckout } from "@/lib/checkout";
+import { clearCart, readCart, writeCart, type CartLine } from "@/lib/storage";
+import { Cover } from "@/components/Cover";
+import { Sheet } from "@/components/Sheet";
+import { SplitView } from "@/components/SplitView";
+import { Chip, PrimaryButton, Screen, SecondaryButton } from "@/components/ui";
+import { CardGridSkeleton, EmptyState, ErrorState } from "@/components/states";
+import { MinusIcon, PlusIcon, XIcon } from "@/components/Icons";
+
+const catLabel: Record<ProductCategory, string> = { FOOD: "식재료", MEALKIT: "밀키트", KITCHENWARE: "주방 도구", APPLIANCE: "가전", TRADITIONAL_LIQUOR: "전통주" };
+
+function useCart() {
+  const tick = useStorageTick();
+  const [lines, setLines] = useState<CartLine[]>([]);
+  useEffect(() => setLines(readCart()), [tick]);
+  const set = (next: CartLine[]) => { setLines(next.filter((l) => l.qty > 0)); writeCart(next); };
+  return {
+    lines,
+    add: (p: Product) => {
+      const cur = readCart();
+      const found = cur.find((l) => l.productId === p.id);
+      set(found ? cur.map((l) => (l.productId === p.id ? { ...l, qty: Math.min(p.stock || 99, l.qty + 1) } : l))
+        : [...cur, { productId: p.id, qty: 1, title: p.title, priceKrw: p.priceKrw, imageUrl: p.imageUrl, stock: p.stock }]);
+    },
+    setQty: (id: number, qty: number) => set(readCart().map((l) => (l.productId === id ? { ...l, qty } : l))),
+    clear: () => { clearCart(); setLines([]); },
+  };
+}
+
+export function ShopClient() {
+  const { user, ready } = useAuth();
+  const q = useAsync(() => api.commerce.products(), [user?.id], ready);
+  const [cat, setCat] = useState<ProductCategory | null>(null);
+  const cart = useCart();
+  const [cartOpen, setCartOpen] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 2500); return () => clearTimeout(t); }, [toast]);
+  // 성인 전용 상품(전통주)은 성인 확인을 한 사람에게만 보인다.
+  const visible = (q.data ?? []).filter((p) => !p.adultOnly || user?.adultVerified);
+  const cats = [...new Set(visible.map((p) => p.category))];
+  const list = cat ? visible.filter((p) => p.category === cat) : visible;
+  const count = cart.lines.reduce((n, l) => n + l.qty, 0);
+  const total = cart.lines.reduce((n, l) => n + l.qty * l.priceKrw, 0);
+
+  return (
+    <Screen>
+      <h1 className="font-serif text-[26px] font-bold">마켓</h1>
+      <p className="mt-1 text-muted">레시피에 쓰는 재료와 도구를 골라요.</p>
+      <div className="mt-4">
+        <SplitView paneLabel="장바구니" pane={<div className="hidden lg:block"><CartPanel cart={cart} /></div>}>
+          {cats.length > 1 && (
+            <div className="flex flex-wrap gap-2">
+              <Chip selected={cat === null} onClick={() => setCat(null)}>모두</Chip>
+              {cats.map((c) => <Chip key={c} selected={cat === c} onClick={() => setCat(c)}>{catLabel[c]}</Chip>)}
+            </div>
+          )}
+          <div className="mt-6">
+            {q.loading || !ready ? <CardGridSkeleton /> : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
+              : !list.length ? <EmptyState emoji="🧺" title="아직 상품이 없어요" />
+              : <div className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3">{list.map((p) => (
+                  <ProductCard key={p.id} p={p} inCart={cart.lines.find((l) => l.productId === p.id)?.qty ?? 0} onAdd={() => { cart.add(p); setToast(`장바구니에 담았어요 · ${p.title}`); }} />
+                ))}</div>}
+          </div>
+          <p className="mt-8 text-[13px] text-muted">상품은 각 판매자가 팔고 배송해요. 전통주는 성인 확인 후 법에서 정한 방법으로만 팔아요.</p>
+        </SplitView>
+      </div>
+
+      {/* 좁은 화면: 장바구니 막대 → 시트 */}
+      {count > 0 && (
+        <div className="fixed inset-x-0 bottom-[92px] z-30 px-4 md:bottom-4 lg:hidden">
+          <button type="button" onClick={() => setCartOpen(true)} className="anim-fade mx-auto flex min-h-14 w-full max-w-md items-center justify-between rounded-[28px] bg-inverse px-6 font-bold text-inverse-fg shadow-[0_10px_30px_rgba(0,0,0,0.2)]">
+            <span>장바구니 {count}개</span><span>{won(total)}</span>
+          </button>
+        </div>
+      )}
+      <Sheet open={cartOpen} onClose={() => setCartOpen(false)} title="장바구니"><CartPanel cart={cart} bare /></Sheet>
+      {toast && <div role="status" className="anim-fade fixed inset-x-0 bottom-[160px] z-40 mx-auto w-fit max-w-[90vw] rounded-[20px] bg-inverse px-4 py-3 text-[15px] font-semibold text-inverse-fg md:bottom-24">{toast}</div>}
+    </Screen>
+  );
+}
+
+function CartPanel({ cart, bare }: { cart: ReturnType<typeof useCart>; bare?: boolean }) {
+  const { user } = useAuth();
+  const checkout = useCheckout();
+  const [msg, setMsg] = useState<string | null>(null);
+  const total = cart.lines.reduce((n, l) => n + l.qty * l.priceKrw, 0);
+
+  async function order() {
+    setMsg(null);
+    // 재고·성인 여부는 서버가 checkout에서 먼저 검사한다.
+    await checkout.start({ kind: "ORDER", items: cart.lines.map((l) => ({ productId: l.productId, qty: l.qty })) }, {
+      loggedIn: !!user,
+      onDone: (intent) => { cart.clear(); setMsg(`주문했어요 · ${won(intent.amountKrw)}`); },
+    });
+  }
+
+  return (
+    <section className={bare ? "" : "rounded-[22px] border border-line p-5"}>
+      {!bare && <h2 className="text-lg font-extrabold">장바구니</h2>}
+      {!cart.lines.length ? (
+        <p className="mt-2 text-[15px] text-muted">{msg ?? "담은 상품이 없어요. ‘담기’를 눌러 골라요."}</p>
+      ) : (
+        <>
+          <ul className="mt-3 divide-y divide-line">
+            {cart.lines.map((l) => (
+              <li key={l.productId} className="flex items-center gap-3 py-3">
+                <span className="h-12 w-12 shrink-0 overflow-hidden rounded-[10px]"><Cover src={l.imageUrl} alt="" iconSize={18} /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[15px] font-semibold">{l.title}</span>
+                  <span className="block text-[13px] text-muted">{won(l.priceKrw * l.qty)}</span>
+                </span>
+                <span className="flex items-center">
+                  <button type="button" aria-label={`${l.title} 하나 빼기`} onClick={() => cart.setQty(l.productId, l.qty - 1)} className="flex h-12 w-10 items-center justify-center">{l.qty <= 1 ? <XIcon size={16} /> : <MinusIcon size={16} />}</button>
+                  <span className="w-6 text-center font-bold" aria-live="polite">{l.qty}</span>
+                  <button type="button" aria-label={`${l.title} 하나 더`} disabled={!!l.stock && l.qty >= l.stock} onClick={() => cart.setQty(l.productId, l.qty + 1)} className="flex h-12 w-10 items-center justify-center disabled:opacity-30"><PlusIcon size={16} /></button>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-3 flex items-end justify-between border-t border-line pt-3">
+            <span className="font-semibold">합계</span>
+            <span className="text-right"><span className="block text-[20px] font-extrabold">{won(total)}</span><span className="block text-[13px] text-muted">부가세 포함 · 배송비는 판매자 안내를 따라요</span></span>
+          </div>
+          <div className="mt-4"><PrimaryButton onClick={order} disabled={checkout.busy}>{checkout.busy ? "결제를 준비하는 중…" : "주문하기"}</PrimaryButton></div>
+          {msg && <p role="status" className="mt-2 text-center font-semibold">{msg}</p>}
+        </>
+      )}
+      {checkout.error && <p role="alert" className="mt-2 text-center font-semibold">{checkout.error}</p>}
+    </section>
+  );
+}
+
+function ProductCard({ p, inCart, onAdd }: { p: Product; inCart: number; onAdd: () => void }) {
+  return (
+    <article id={`product-${p.id}`} className="scroll-mt-24">
+      <div className="aspect-square overflow-hidden rounded-[22px]"><Cover src={p.imageUrl} alt={p.title} category={p.category === "TRADITIONAL_LIQUOR" ? "FERMENTATION" : "COOKING"} /></div>
+      <h2 className="mt-2 line-clamp-2 text-[16px] font-bold leading-snug">{p.title}</h2>
+      <p className="text-[13px] text-muted">{p.seller.displayName}</p>
+      <p className="mt-1 font-extrabold">{won(p.priceKrw)}</p>
+      <SecondaryButton onClick={onAdd} disabled={p.stock <= 0 || (p.stock > 0 && inCart >= p.stock)} className="mt-2 w-full">
+        {p.stock <= 0 ? "품절" : inCart ? `담기 (${inCart}개 담음)` : "담기"}
+      </SecondaryButton>
+    </article>
+  );
+}

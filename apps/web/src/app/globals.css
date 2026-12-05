@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/*
+ * 색 토큰은 packages/shared/src/tokens.ts 와 같은 값을 쓴다.
+ * 의미가 있는 색: olive(브랜드·가진 재료), ink(본문·주요 버튼), saffron(화면당 1곳),
+ * tomato(안전 안내 전용). 나머지는 밝은/어두운 테마에 따라 바뀌는 면 색.
+ */
+:root {
+  --paper: #fbfaf7;
+  --stone: #f2f0eb;
+  --fg: #111413;
+  --muted: #5b605c;
+  --line: #e6e5e0;
+  --tile-cream: #e9e5dc;
+  --tile-butter: #f3e3bf;
+  --tile-sage: #dfe6df;
+  --inverse: #111413;
+  --inverse-fg: #fbfaf7;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f1311;
+    --stone: #1a1f1c;
+    --fg: #f2f2ee;
+    --muted: #9ba19c;
+    --line: #262c28;
+    --tile-cream: #24221d;
+    --tile-butter: #2e2818;
+    --tile-sage: #1d2620;
+    --inverse: #f2f2ee;
+    --inverse-fg: #111413;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-olive: #1f3a2e;
+  --color-olive-deep: #14261e;
+  --color-ink: #111413;
+  --color-saffron: #f0b429;
+  --color-tomato: #e4572e;
+  --color-ok: #7fd09b;
+  --color-cook-bg: #0f1311;
+  --color-cook-card: #1a1f1c;
+  --color-cook-line: #262c28;
+  --color-cook-text: #f2f2ee;
+  --color-cook-muted: #9ba19c;
+  --color-cook-warn: #ffb39e;
+
+  --color-paper: var(--paper);
+  --color-stone: var(--stone);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-tile-cream: var(--tile-cream);
+  --color-tile-butter: var(--tile-butter);
+  --color-tile-sage: var(--tile-sage);
+  --color-inverse: var(--inverse);
+  --color-inverse-fg: var(--inverse-fg);
+
+  --radius-device: 36px;
+  --radius-sheet: 28px;
+  --radius-card: 22px;
+  --radius-chip: 20px;
+  --radius-small: 14px;
+
+  --font-sans: var(--font-noto-sans), "Noto Sans KR", system-ui, sans-serif;
+  --font-serif: var(--font-noto-serif), "Noto Serif KR", serif;
+}
+
+html {
+  font-size: calc(16px * var(--text-scale, 1));
+}
+
+body {
+  background: var(--paper);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.screen-title {
+  font-weight: 800;
+  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.5625rem);
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+
+:focus-visible {
+  outline: 3px solid #f0b429;
+  outline-offset: 2px;
+}
+
+/* 움직임은 두 가지만: 시트가 올라오기(280ms), 완성 축하 */
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes celebrate {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes shimmer {
+  0% { opacity: 0.55; }
+  50% { opacity: 1; }
+  100% { opacity: 0.55; }
+}
+.anim-sheet { animation: sheet-up 280ms cubic-bezier(.2,.8,.2,1); }
+.anim-fade { animation: fade-in 280ms cubic-bezier(.2,.8,.2,1); }
+.anim-celebrate { animation: celebrate 900ms cubic-bezier(.2,.8,.2,1); }
+.skeleton { background: var(--stone); animation: shimmer 1.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }

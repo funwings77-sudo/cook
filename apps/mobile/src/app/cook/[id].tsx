@@ -1,0 +1,404 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Alert, BackHandler, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { router, useLocalSearchParams } from "expo-router";
+import { useKeepAwake } from "expo-keep-awake";
+import * as Speech from "expo-speech";
+import { StatusBar } from "expo-status-bar";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
+import { color, safetyLabel, type RecipeDetail, type SafetyTag } from "@sotdam/shared";
+import { api } from "@/lib/api";
+import { track } from "@/lib/events";
+import { haptic } from "@/lib/haptics";
+import { cancelNotification, scheduleTimer } from "@/lib/notifications";
+import { addCooked, clearProgress, loadRecipe, progressStore, saveProgress } from "@/lib/offline";
+import { setPrefs, usePrefs } from "@/lib/prefs";
+import { useAsync } from "@/lib/useAsync";
+import { requestVoicePermission, useVoiceCommands, voiceAvailable, type VoiceCommand } from "@/lib/voice";
+import { Checklist } from "@/ui/Checklist";
+import { FadeIn } from "@/ui/FadeIn";
+import { Sheet } from "@/ui/Sheet";
+import { Completion } from "@/features/cook/Completion";
+import { TimerChip, type RunningTimer } from "@/features/cook/TimerChip";
+import { PrimaryButton, SecondaryButton } from "@/ui/Button";
+import { ErrorState, Skeleton } from "@/ui/States";
+import { Text } from "@/ui/Text";
+import { radius, size, space } from "@/ui/theme";
+
+const GUARDED: SafetyTag[] = ["FIRE", "KNIFE", "HOT"];
+
+export default function CookScreen() {
+  const { id } = useLocalSearchParams<{ id: string; servings?: string; resume?: string }>();
+  const res = useAsync(() => loadRecipe(id, (x) => api.recipes.get(x)), [id]);
+  const r = res.data?.detail;
+  const insets = useSafeAreaInsets();
+
+  if (!r) {
+    return (
+      <View style={[styles.root, { paddingTop: insets.top + 16, paddingHorizontal: space.screenX, gap: 12 }]}>
+        <StatusBar style="light" />
+        <ExitButton onPress={() => router.back()} />
+        {res.loading ? <Skeleton height={200} /> : <ErrorState error={res.error} onRetry={res.reload} />}
+      </View>
+    );
+  }
+  if (r.locked) {
+    return (
+      <View style={[styles.root, { paddingTop: insets.top + 16, paddingHorizontal: space.screenX, gap: 16 }]}>
+        <StatusBar style="light" />
+        <ExitButton onPress={() => router.back()} />
+        <Text variant="title" color={color.cookText}>
+          이 레시피는 잠겨 있어요
+        </Text>
+        <Text variant="body" color={color.cookMuted}>
+          레시피 화면에서 잠금을 풀면 요리 모드로 끝까지 따라 할 수 있어요.
+        </Text>
+        <PrimaryButton label="레시피로 돌아가기" tone="light" onPress={() => router.back()} />
+      </View>
+    );
+  }
+  return <CookMode r={r} />;
+}
+
+function ExitButton({ onPress }: { onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel="요리 그만하기" style={styles.exit} hitSlop={6}>
+      <Ionicons name="close" size={26} color={color.cookText} />
+    </Pressable>
+  );
+}
+
+function CookMode({ r }: { r: RecipeDetail }) {
+  useKeepAwake();
+  const insets = useSafeAreaInsets();
+  const params = useLocalSearchParams<{ servings?: string }>();
+  const guardian = usePrefs((s) => s.guardian);
+  const total = r.steps.length;
+  const [step, setStep] = useState(() => Math.min(progressStore.get()[String(r.id)]?.step ?? 0, Math.max(0, total - 1)));
+  const [finished, setFinished] = useState(false);
+  const [timers, setTimers] = useState<RunningTimer[]>([]);
+  const [confirmed, setConfirmed] = useState<Record<number, boolean>>({});
+  const [speaking, setSpeaking] = useState(false);
+  const [voiceOn, setVoiceOn] = useState(false);
+  const [voiceMsg, setVoiceMsg] = useState<string | null>(null);
+  const [drawer, setDrawer] = useState(false);
+  const canVoice = useMemo(() => voiceAvailable(), []);
+  const timersRef = useRef(timers);
+  timersRef.current = timers;
+  const s = r.steps[step];
+
+  // 시작 이벤트 1번
+  useEffect(() => {
+    track(r.id, "COOK_START", { step });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [r.id]);
+
+  // 진행 저장(홈 '이어서 하기')
+  useEffect(() => {
+    if (finished) return;
+    saveProgress({ recipeId: r.id, title: r.title, coverUrl: r.coverUrl, step, total, servings: params.servings ? Number(params.servings) : undefined });
+  }, [step, finished, r, total, params.servings]);
+
+  // 화면을 떠나면 읽기 멈춤. 타이머 알림은 앱이 뒤로 가도 울리도록 남겨 둔다.
+  useEffect(() => () => void Speech.stop(), []);
+
+  const confirmExit = useCallback(() => {
+    Alert.alert("요리를 그만할까요?", "지금 단계까지 저장해 둘게요. 홈에서 '이어서 하기'로 돌아와요.", [
+      { text: "계속 요리", style: "cancel" },
+      {
+        text: "그만하기",
+        style: "destructive",
+        onPress: () => {
+          timersRef.current.forEach((t) => cancelNotification(t.notifId));
+          router.back();
+        },
+      },
+    ]);
+    return true;
+  }, []);
+
+  // Android 뒤로 가기 → 확인
+  useEffect(() => {
+    if (finished) return;
+    const sub = BackHandler.addEventListener("hardwareBackPress", confirmExit);
+    return () => sub.remove();
+  }, [confirmExit, finished]);
+
+  const speak = (text: string) => {
+    Speech.stop();
+    setSpeaking(true);
+    const end = () => setSpeaking(false);
+    Speech.speak(text, { language: "ko-KR", rate: 0.95, onDone: end, onStopped: end, onError: end });
+  };
+  const stopSpeaking = () => {
+    Speech.stop();
+    setSpeaking(false);
+  };
+
+  const go = (next: number) => {
+    stopSpeaking();
+    haptic.step();
+    setStep(next);
+  };
+
+  const finish = () => {
+    stopSpeaking();
+    setVoiceOn(false);
+    track(r.id, "COOK_COMPLETE", { step: total });
+    clearProgress(r.id);
+    addCooked({ recipeId: r.id, title: r.title, at: new Date().toISOString() });
+    timersRef.current.forEach((t) => cancelNotification(t.notifId));
+    setTimers([]);
+    setFinished(true);
+  };
+
+  const startTimer = async () => {
+    if (!s?.timerSeconds) return;
+    const label = s.timerLabel || `${s.order}단계 타이머`;
+    const key = `${s.order}-${Date.now()}`;
+    const endsAt = Date.now() + s.timerSeconds * 1000;
+    haptic.tap();
+    setTimers((l) => [...l, { key, label, endsAt, notifId: null }]);
+    const notifId = await scheduleTimer(label, s.timerSeconds, r.title);
+    setTimers((l) => l.map((t) => (t.key === key ? { ...t, notifId } : t)));
+  };
+  const removeTimer = useCallback((key: string) => {
+    setTimers((l) => {
+      const t = l.find((x) => x.key === key);
+      cancelNotification(t?.notifId);
+      return l.filter((x) => x.key !== key);
+    });
+  }, []);
+
+  // 음성 명령: "다음" · "이전/다시" · "타이머" · "멈춰/정지" · "읽어 줘". TTS가 말하는 동안은 듣지 않는다.
+  const onVoice = (c: VoiceCommand) => {
+    haptic.tap();
+    if (c === "next") return needsGuard ? undefined : step === total - 1 ? finish() : go(step + 1);
+    if (c === "prev") return step > 0 ? go(step - 1) : undefined;
+    if (c === "timer") return startTimer();
+    if (c === "stop") return stopSpeaking();
+    if (c === "read" && s) return speak(s.text);
+  };
+  const { listening } = useVoiceCommands(voiceOn, speaking, onVoice);
+  const toggleVoice = async () => {
+    if (voiceOn) return setVoiceOn(false);
+    if (!(await requestVoicePermission())) return setVoiceMsg("마이크 권한이 있어야 말로 넘길 수 있어요.");
+    setVoiceMsg(null);
+    setVoiceOn(true);
+  };
+
+  const needsGuard = guardian && !!s && s.safety.some((t) => GUARDED.includes(t)) && !confirmed[step];
+  const safety = useMemo(() => (s ? s.safety.map((t) => safetyLabel[t]) : []), [s]);
+
+  // 자동 읽기: 단계가 바뀌면(보호자 확인이 끝난 뒤) 소리 내어 읽는다. 읽는 동안 음성 명령은 잠시 쉰다.
+  const autoRead = usePrefs((p) => !!p.autoRead);
+  useEffect(() => {
+    if (!autoRead || finished || !s || needsGuard) return;
+    const t = setTimeout(() => speak(safety.length ? `${safety.join(". ")}. ${s.text}` : s.text), 350);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoRead, step, needsGuard, finished]);
+  const toggleAutoRead = () => {
+    if (autoRead) stopSpeaking();
+    setPrefs({ autoRead: !autoRead });
+  };
+
+  if (finished) {
+    return (
+      <>
+        <StatusBar style="light" />
+        <Completion r={r} />
+      </>
+    );
+  }
+  if (!s) return null;
+
+  return (
+    <View style={[styles.root, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 12 }]}>
+      <StatusBar style="light" />
+      {/* 진행 조각 */}
+      <View style={styles.topRow}>
+        <ExitButton onPress={confirmExit} />
+        <View style={styles.segments} accessibilityLabel={`${total}단계 중 ${step + 1}단계`}>
+          {r.steps.map((_, i) => (
+            <View key={i} style={[styles.segment, { backgroundColor: i <= step ? color.saffron : color.cookLine }]} />
+          ))}
+        </View>
+        <Text variant="bodyBold" color={color.cookMuted}>
+          {step + 1}/{total}
+        </Text>
+        <Pressable
+          onPress={toggleAutoRead}
+          accessibilityRole="switch"
+          accessibilityState={{ checked: autoRead }}
+          accessibilityLabel="단계 자동으로 읽기"
+          style={[styles.exit, autoRead && { backgroundColor: color.cookCard, borderRadius: 24 }]}
+        >
+          <Ionicons name={autoRead ? "volume-high" : "volume-mute-outline"} size={24} color={autoRead ? color.cookText : color.cookMuted} />
+        </Pressable>
+        {canVoice ? (
+          <Pressable
+            onPress={toggleVoice}
+            accessibilityRole="switch"
+            accessibilityState={{ checked: voiceOn }}
+            accessibilityLabel="음성 명령"
+            style={[styles.exit, voiceOn && { backgroundColor: color.cookCard, borderRadius: 24 }]}
+          >
+            <Ionicons name={voiceOn ? "mic" : "mic-off-outline"} size={24} color={voiceOn ? color.cookText : color.cookMuted} />
+          </Pressable>
+        ) : null}
+      </View>
+      {voiceOn || voiceMsg ? (
+        <Text variant="caption" color={color.cookMuted} style={styles.voiceHint} accessibilityLiveRegion="polite">
+          {voiceMsg ?? (speaking ? "읽는 동안은 잠시 안 들어요" : listening ? "듣고 있어요 — \"다음\", \"이전\", \"타이머\", \"읽어 줘\"" : "마이크를 준비하고 있어요")}
+        </Text>
+      ) : null}
+
+      {timers.length ? (
+        <View style={styles.timers}>
+          {timers.map((t) => (
+            <TimerChip key={t.key} t={t} onRemove={removeTimer} />
+          ))}
+        </View>
+      ) : null}
+
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.body}>
+        {safety.length ? (
+          <View style={styles.safety} accessibilityRole="alert">
+            <View style={styles.dot} />
+            <View style={{ flex: 1, gap: 2 }}>
+              {safety.map((t) => (
+                <Text key={t} variant="bodyBold" color={color.cookWarn}>
+                  {t}
+                </Text>
+              ))}
+            </View>
+          </View>
+        ) : null}
+
+        {needsGuard ? (
+          <View style={styles.guard}>
+            <Text variant="cookStep" color={color.cookText}>
+              어른이 옆에 있나요?
+            </Text>
+            <Text variant="body" color={color.cookMuted}>
+              이 단계는 {s.safety.includes("FIRE") ? "불" : s.safety.includes("KNIFE") ? "칼" : "뜨거운 것"}을 써요. 어른과 함께 해요.
+            </Text>
+            <PrimaryButton label="네, 옆에 있어요" tone="light" accent={false} onPress={() => setConfirmed((c) => ({ ...c, [step]: true }))} />
+          </View>
+        ) : (
+          <>
+            <FadeIn key={step}>
+              <Text variant="cookStep" color={color.cookText} accessibilityRole="header">
+                {s.text}
+              </Text>
+            </FadeIn>
+
+            {s.needs.length ? (
+              <View style={styles.needs}>
+                <Text variant="caption" color={color.cookMuted}>
+                  이 단계에 필요한 것
+                </Text>
+                <Text variant="bodyBold" color={color.cookText}>
+                  {s.needs.join(" · ")}
+                </Text>
+              </View>
+            ) : null}
+
+            <View style={styles.tools}>
+              {s.timerSeconds ? (
+                <SecondaryButton label={`${s.timerLabel || "타이머"} ${formatDur(s.timerSeconds)}`} icon="timer-outline" onPress={startTimer} style={styles.tool} fg={color.cookText} />
+              ) : null}
+              <SecondaryButton
+                label={speaking ? "그만 읽기" : "읽어 주기"}
+                icon={speaking ? "stop-circle-outline" : "volume-high-outline"}
+                onPress={() => (speaking ? stopSpeaking() : speak(s.text))}
+                style={styles.tool} fg={color.cookText}
+              />
+            </View>
+          </>
+        )}
+      </ScrollView>
+
+      {/* 전체 단계 서랍 손잡이 */}
+      <Pressable onPress={() => setDrawer(true)} accessibilityRole="button" accessibilityLabel="전체 단계 보기" style={styles.handle}>
+        <View style={styles.handleBar} />
+        <Text variant="caption" color={color.cookMuted}>
+          전체 단계 보기 · {step + 1}/{total}
+        </Text>
+      </Pressable>
+
+      {/* 큰 이전 / 다음 (1/3 : 2/3) */}
+      <View style={styles.nav}>
+        <Pressable
+          onPress={() => step > 0 && go(step - 1)}
+          disabled={step === 0}
+          accessibilityRole="button"
+          accessibilityLabel="이전 단계"
+          style={({ pressed }) => [styles.prev, { opacity: step === 0 ? 0.35 : pressed ? 0.7 : 1 }]}
+        >
+          <Ionicons name="arrow-back" size={22} color={color.cookText} />
+          <Text variant="button" color={color.cookText}>
+            이전
+          </Text>
+        </Pressable>
+        <View style={{ flex: 2 }}>
+          <PrimaryButton
+            label={step === total - 1 ? "다 했어요" : "다음"}
+            large
+            tone="light"
+            disabled={needsGuard}
+            onPress={() => (step === total - 1 ? finish() : go(step + 1))}
+          />
+        </View>
+      </View>
+      <Sheet visible={drawer} onClose={() => setDrawer(false)} dark>
+        <Text variant="h2" color={color.cookText}>
+          전체 단계
+        </Text>
+        <ScrollView style={{ maxHeight: 460 }}>
+          <Checklist
+            dark
+            items={r.steps.map((st, i) => ({
+              key: String(st.order),
+              title: st.text,
+              sub: st.timerSeconds ? `${st.timerLabel || "타이머"} ${formatDur(st.timerSeconds)}` : undefined,
+              state: i < step ? "done" : i === step ? "current" : "upcoming",
+            }))}
+            onPress={(i) => {
+              setDrawer(false);
+              if (i !== step) go(i);
+            }}
+          />
+        </ScrollView>
+      </Sheet>
+    </View>
+  );
+}
+
+function formatDur(sec: number) {
+  if (sec >= 3600) return `${Math.floor(sec / 3600)}시간${sec % 3600 ? ` ${Math.round((sec % 3600) / 60)}분` : ""}`;
+  if (sec >= 60) return `${Math.floor(sec / 60)}분${sec % 60 ? ` ${sec % 60}초` : ""}`;
+  return `${sec}초`;
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: color.cookBg },
+  topRow: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: space.screenX - 4 },
+  exit: { width: size.touchMin, height: size.touchMin, alignItems: "center", justifyContent: "center" },
+  segments: { flex: 1, flexDirection: "row", gap: 4 },
+  segment: { flex: 1, height: 6, borderRadius: 3 },
+  timers: { paddingHorizontal: space.screenX, paddingTop: 8, gap: 8 },
+  body: { padding: space.screenX, gap: 20, paddingTop: 24 },
+  safety: { flexDirection: "row", gap: 10, alignItems: "flex-start", backgroundColor: "#2a1712", borderLeftWidth: 4, borderLeftColor: color.tomato, borderRadius: radius.small, padding: 12 },
+  dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: color.tomato, marginTop: 7 },
+  guard: { gap: 16, paddingTop: 12 },
+  needs: { borderWidth: 1, borderColor: color.cookLine, borderRadius: radius.card, padding: 16, gap: 4 },
+  tools: { gap: 10 },
+  tool: { backgroundColor: "transparent", borderWidth: 1, borderColor: color.cookLine, alignSelf: "flex-start" },
+  voiceHint: { paddingHorizontal: space.screenX, paddingTop: 4 },
+  handle: { alignItems: "center", gap: 6, minHeight: 48, justifyContent: "center" },
+  handleBar: { width: 44, height: 5, borderRadius: 3, backgroundColor: color.cookLine },
+  nav: { flexDirection: "row", gap: 10, paddingHorizontal: space.screenX, paddingTop: 8 },
+  prev: { flex: 1, height: size.buttonHLg, borderRadius: radius.button, backgroundColor: color.cookCard, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6 },
+});

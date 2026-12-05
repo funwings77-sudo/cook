@@ -1,0 +1,92 @@
+package com.sotdam.api.security;
+
+import java.util.List;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
+import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+@Configuration
+@EnableMethodSecurity
+public class SecurityConfig {
+
+    @Bean
+    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+            .csrf(c -> c.disable()) // 순수 Bearer 토큰 API(쿠키 세션 없음)
+            .cors(c -> {})
+            .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .authorizeHttpRequests(a -> a
+                .requestMatchers("/actuator/health", "/actuator/info").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/auth/**").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/billing/webhooks/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/home", "/api/v1/recipes", "/api/v1/recipes/*",
+                        "/api/v1/billing/plans", "/api/v1/classes", "/api/v1/classes/*", "/api/v1/experiences",
+                        "/api/v1/experiences/*", "/api/v1/products", "/api/v1/ads/serve").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/ads/*/click").permitAll()
+                // 결제 페이지(앱의 인앱 브라우저 포함)는 로그인 대신 결제 토큰(t)으로도 접근 — 서비스에서 소유자/토큰을 확인
+                .requestMatchers(HttpMethod.GET, "/api/v1/payments/*").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/payments/confirm", "/api/v1/payments/billing/confirm", "/api/v1/payments/*/fail").permitAll()
+                .requestMatchers(HttpMethod.GET, "/files/*", "/api/v1/billing/store-products", "/api/v1/recipes/suggest", "/api/v1/recipes/*/similar",
+                        "/api/v1/classes/*/lessons", "/api/v1/classes/*/lessons/*/play").permitAll()
+                // v3 공개 조회(로그인 선택 — 로그인하면 likedByMe·following 등이 채워짐)
+                .requestMatchers(HttpMethod.GET, "/api/v1/recipes/ranking", "/api/v1/recipes/*/cooks", "/api/v1/ingredients", "/api/v1/ingredients/*",
+                        "/api/v1/ingredients/*/products", "/api/v1/seasonal", "/api/v1/guides", "/api/v1/guides/*", "/api/v1/shorts",
+                        "/api/v1/community/threads", "/api/v1/community/threads/*", "/api/v1/creators/*", "/api/v1/jobs", "/api/v1/jobs/*",
+                        "/api/v1/certificates/*").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/ingredients/analyze").permitAll()
+                // 데이터 API: JWT 대신 X-Api-Key(PartnerApiKeyFilter가 확인)
+                .requestMatchers("/partner/v1/**").permitAll()
+                .requestMatchers("/api/v1/studio/**").hasAnyRole("CREATOR", "BUSINESS")
+                .requestMatchers("/api/v1/master/policy").hasRole("SUPER_MASTER")
+                .requestMatchers("/api/v1/master/**").hasAnyRole("ADMIN", "SUPER_MASTER")
+                .anyRequest().authenticated())
+            .oauth2ResourceServer(o -> o
+                .bearerTokenResolver(bearerTokenResolver())
+                .jwt(j -> j.jwtAuthenticationConverter(jwtAuthConverter())));
+        return http.build();
+    }
+
+    /** 결제 웹훅은 Authorization: Bearer {공유 비밀}을 쓰므로 JWT로 해석하지 않는다(컨트롤러가 비밀을 직접 확인) */
+    private org.springframework.security.oauth2.server.resource.web.BearerTokenResolver bearerTokenResolver() {
+        var d = new org.springframework.security.oauth2.server.resource.web.DefaultBearerTokenResolver();
+        return req -> req.getRequestURI().startsWith("/api/v1/billing/webhooks/") ? null : d.resolve(req);
+    }
+
+    private JwtAuthenticationConverter jwtAuthConverter() {
+        JwtGrantedAuthoritiesConverter roles = new JwtGrantedAuthoritiesConverter();
+        roles.setAuthoritiesClaimName("roles");
+        roles.setAuthorityPrefix("ROLE_");
+        JwtAuthenticationConverter c = new JwtAuthenticationConverter();
+        c.setJwtGrantedAuthoritiesConverter(roles);
+        return c;
+    }
+
+    @Bean
+    PasswordEncoder passwordEncoder() {
+        return PasswordEncoderFactories.createDelegatingPasswordEncoder();
+    }
+
+    @Bean
+    CorsConfigurationSource corsConfigurationSource(@Value("${sotdam.cors.origins}") List<String> origins) {
+        CorsConfiguration c = new CorsConfiguration();
+        c.setAllowedOrigins(origins);
+        c.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+        c.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Device-Id"));
+        c.setMaxAge(3600L);
+        UrlBasedCorsConfigurationSource src = new UrlBasedCorsConfigurationSource();
+        src.registerCorsConfiguration("/**", c);
+        return src;
+    }
+}

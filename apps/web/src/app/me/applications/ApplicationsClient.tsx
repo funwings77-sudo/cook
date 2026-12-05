@@ -1,0 +1,41 @@
+"use client";
+
+import Link from "next/link";
+import { api } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
+import { useAsync } from "@/lib/hooks";
+import { dateText } from "@/lib/format";
+import { applicationStatusLabel } from "@/lib/labels";
+import { Screen, SecondaryButton } from "@/components/ui";
+import { EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/states";
+import { PageHead } from "@/components/v3ui";
+
+export function ApplicationsClient() {
+  const { user, ready } = useAuth();
+  const q = useAsync(() => api.jobs.myApplications(), [user?.id], ready && !!user);
+  return (
+    <Screen className="max-w-2xl">
+      <PageHead title="내 지원 내역" />
+      <div className="mt-6">
+        {!ready ? <Skeleton className="h-48" /> : !user ? <LoginPrompt what="지원한 공고와 진행 상황을 볼 수 있어요" next="/me/applications" />
+          : q.loading ? <Skeleton className="h-48" /> : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
+          : !q.data?.length ? <EmptyState emoji="📨" title="아직 지원한 공고가 없어요" action={<SecondaryButton href="/jobs">공고 보기</SecondaryButton>} />
+          : (
+            <ul className="divide-y divide-line rounded-[22px] border border-line">
+              {q.data.map((a) => (
+                <li key={a.id}>
+                  <Link href={`/jobs/${a.job.id}`} className="flex min-h-16 items-center gap-3 px-4 py-3">
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-bold">{a.job.title}</span>
+                      <span className="block text-[13px] text-muted">{a.job.studio.name} · {dateText(a.createdAt)} 지원{a.certificates.length ? ` · 확인서 ${a.certificates.length}개` : ""}</span>
+                    </span>
+                    <span className={`shrink-0 rounded-[20px] px-3 py-1 text-[13px] font-bold ${a.status === "HIRED" ? "bg-olive text-white" : a.status === "INTERVIEW" ? "bg-tile-butter" : "bg-stone"}`}>{applicationStatusLabel[a.status]}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+      </div>
+    </Screen>
+  );
+}

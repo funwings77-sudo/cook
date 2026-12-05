@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.expo/
+dist/
+build/
+target/
+*.log
+.env
+.env.local
+.DS_Store
+apps/mobile/ios/
+apps/mobile/android/
+target-*/
+apps/api/data/
+*.tsbuildinfo

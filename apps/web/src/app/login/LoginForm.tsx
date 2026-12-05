@@ -1,0 +1,50 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useState } from "react";
+import { api } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
+import { errorKind, errorMessage } from "@/lib/errors";
+import { Field, PrimaryButton, Screen, inputCls } from "@/components/ui";
+
+export function safeNext(n: string | null): string {
+  return n && n.startsWith("/") && !n.startsWith("//") ? n : "/";
+}
+
+export function LoginForm() {
+  const router = useRouter();
+  const next = safeNext(useSearchParams().get("next"));
+  const { signIn } = useAuth();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true); setErr(null);
+    try {
+      signIn(await api.auth.login({ email: email.trim(), password }));
+      router.replace(next);
+    } catch (e) {
+      setErr(errorKind(e) === "unauthorized" ? "이메일이나 비밀번호가 맞지 않아요." : errorMessage(e));
+    } finally { setBusy(false); }
+  }
+
+  return (
+    <Screen className="max-w-md">
+      <h1 className="screen-title">다시 만나서 반가워요</h1>
+      <p className="mt-1 text-muted">로그인하면 저장한 레시피와 가진 재료를 어디서나 볼 수 있어요.</p>
+      <form onSubmit={submit} className="mt-6 space-y-4">
+        <Field label="이메일"><input className={inputCls} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
+        <Field label="비밀번호"><input className={inputCls} type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
+        {err && <p role="alert" className="text-[15px] font-semibold">{err}</p>}
+        <PrimaryButton type="submit" disabled={busy}>{busy ? "들어가는 중…" : "로그인"}</PrimaryButton>
+      </form>
+      <p className="mt-6 text-center text-[15px] text-muted">
+        처음이에요? <Link href={`/signup${next !== "/" ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-bold text-fg underline">가입하기</Link>
+      </p>
+    </Screen>
+  );
+}

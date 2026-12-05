@@ -1,0 +1,418 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { RecipeDetail, Step } from "@sotdam/shared";
+import { safetyLabel } from "@sotdam/shared";
+import { api } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
+import { useAsync } from "@/lib/hooks";
+import { chime, speak, stopSpeaking, useVoiceCommands, useWakeLock, type VoiceCommand } from "@/lib/device";
+import { clearCookProgress, readCookProgress, readSettings, saveCookProgress } from "@/lib/storage";
+import { clock, minutesText } from "@/lib/format";
+import { errorKind } from "@/lib/errors";
+import { Cover } from "@/components/Cover";
+import { PaywallSheet } from "@/components/PaywallSheet";
+import { ArrowLeft, ArrowRight, CameraIcon, MicIcon, StarIcon, XIcon } from "@/components/Icons";
+import { Checklist } from "@/components/Checklist";
+import { errorMessage } from "@/lib/errors";
+
+interface Timer { id: string; label: string; total: number; endsAt: number | null; left: number; done: boolean }
+
+const DANGER = new Set(["KNIFE", "FIRE", "HOT"]);
+
+export function CookMode({ slug }: { slug: string }) {
+  const { token, ready } = useAuth();
+  const q = useAsync(() => api.recipes.get(slug), [slug, token], ready);
+
+  if (!q.data) {
+    return (
+      <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-cook-bg p-8 text-center text-cook-text">
+        {q.loading || !ready ? (
+          <p className="text-xl font-bold" aria-busy="true">레시피를 펼치는 중이에요…</p>
+        ) : (
+          <>
+            <p className="text-2xl font-extrabold">{errorKind(q.error) === "offline" ? "서버에 연결할 수 없어요" : errorKind(q.error) === "adult" ? "성인 확인이 필요해요" : "레시피를 열 수 없어요"}</p>
+            <p className="text-cook-muted">잠시 뒤에 다시 해 봐요.</p>
+            <div className="flex gap-3">
+              <button type="button" onClick={q.reload} className="min-h-14 rounded-[28px] bg-cook-card px-6 font-bold">다시 해 보기</button>
+              <Link href={`/recipes/${slug}`} className="flex min-h-14 items-center rounded-[28px] bg-cook-card px-6 font-bold">레시피로</Link>
+            </div>
+          </>
+        )}
+      </div>
+    );
+  }
+  return <CookSession recipe={q.data} onReload={q.reload} />;
+}
+
+function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: () => void }) {
+  const router = useRouter();
+  const { token } = useAuth();
+  const steps = r.steps;
+  const total = steps.length;
+  const [idx, setIdx] = useState(0);
+  const [finished, setFinished] = useState(false);
+  const [timers, setTimers] = useState<Timer[]>([]);
+  const [now, setNow] = useState(() => Date.now());
+  const [paywall, setPaywall] = useState(false);
+  const [guardian, setGuardian] = useState(false);
+  const [adultOk, setAdultOk] = useState(false);
+  const started = useRef(false);
+  const wake = useWakeLock(!finished);
+
+  // 저장된 진행 위치에서 다시 시작
+  useEffect(() => {
+    const p = readCookProgress(r.slug);
+    if (p && !p.done && p.step < total) setIdx(p.step);
+    setGuardian(readSettings().guardian);
+  }, [r.slug, total]);
+
+  useEffect(() => {
+    if (started.current || total === 0) return;
+    started.current = true;
+    if (token) void api.recipes.event(r.id, "COOK_START", { step: 1 }).catch(() => undefined);
+  }, [r.id, token, total]);
+
+  useEffect(() => {
+    if (finished || total === 0) return;
+    saveCookProgress({ slug: r.slug, recipeId: r.id, title: r.title, coverUrl: r.coverUrl, step: idx, total, updatedAt: Date.now() });
+  }, [idx, finished, r, total]);
+
+  // 타이머 시계
+  const anyRunning = timers.some((t) => t.endsAt && !t.done);
+  useEffect(() => {
+    if (!anyRunning) return;
+    const iv = setInterval(() => setNow(Date.now()), 250);
+    return () => clearInterval(iv);
+  }, [anyRunning]);
+  useEffect(() => {
+    const due = timers.filter((t) => t.endsAt && !t.done && t.endsAt <= now).map((t) => t.id);
+    if (!due.length) return;
+    setTimers((ts) => ts.map((t) => (due.includes(t.id) ? { ...t, done: true, left: 0, endsAt: null } : t)));
+    chime();
+    speak("타이머가 끝났어요");
+  }, [now, timers]);
+
+  const step: Step | undefined = steps[idx];
+  const isLast = idx === total - 1;
+
+  const startTimer = useCallback((s: Step | undefined) => {
+    if (!s?.timerSeconds) return;
+    const id = `${s.order}-${Date.now()}`;
+    const label = s.timerLabel ?? `${s.order}단계 타이머`;
+    setNow(Date.now());
+    setTimers((ts) => [...ts, { id, label, total: s.timerSeconds!, endsAt: Date.now() + s.timerSeconds! * 1000, left: s.timerSeconds!, done: false }]);
+  }, []);
+
+  const finish = useCallback(() => {
+    if (r.locked) { setPaywall(true); return; }
+    setFinished(true);
+    clearCookProgress(r.slug);
+    if (token) void api.recipes.event(r.id, "COOK_COMPLETE", { step: total }).catch(() => undefined);
+  }, [r, token, total]);
+
+  const next = useCallback(() => { if (isLast) finish(); else setIdx((i) => Math.min(total - 1, i + 1)); }, [isLast, finish, total]);
+  const prev = useCallback(() => setIdx((i) => Math.max(0, i - 1)), []);
+
+  const pauseTimers = useCallback(() => {
+    setTimers((ts) => ts.map((x) => (x.endsAt && !x.done ? { ...x, left: (x.endsAt - Date.now()) / 1000, endsAt: null } : x)));
+  }, []);
+  const onVoice = useCallback((c: VoiceCommand) => {
+    if (c === "next") next();
+    else if (c === "prev") prev();
+    else if (c === "read" && step) speak(step.text);
+    else if (c === "timer") startTimer(step);
+    else if (c === "stop") { stopSpeaking(); pauseTimers(); }
+  }, [next, prev, step, startTimer, pauseTimers]);
+  const voice = useVoiceCommands(onVoice);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (finished) return;
+      if (e.key === "ArrowRight") next();
+      else if (e.key === "ArrowLeft") prev();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [next, prev, finished]);
+
+  if (finished) return <Complete recipe={r} />;
+
+  if (!step) {
+    return (
+      <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-cook-bg p-8 text-center text-cook-text">
+        <p className="text-2xl font-extrabold">아직 단계가 없는 레시피예요</p>
+        <Link href={`/recipes/${r.slug}`} className="flex min-h-14 items-center rounded-[28px] bg-cook-card px-6 font-bold">레시피로 돌아가기</Link>
+      </div>
+    );
+  }
+
+  const needsGuardian = guardian && !adultOk && step.safety.some((t) => DANGER.has(t));
+
+  return (
+    <div className="fixed inset-0 z-50 flex flex-col bg-cook-bg text-cook-text">
+      {/* 위: 닫기 · 진행 · 음성 */}
+      <div className="flex items-center gap-3 px-4 pt-[max(1rem,env(safe-area-inset-top))]">
+        <button type="button" aria-label="요리 모드 닫기" onClick={() => router.push(`/recipes/${r.slug}`)} className="flex h-12 w-12 items-center justify-center rounded-full bg-cook-card"><XIcon /></button>
+        <div className="flex flex-1 gap-1" role="progressbar" aria-valuemin={1} aria-valuemax={total} aria-valuenow={idx + 1} aria-label={`${total}단계 중 ${idx + 1}단계`}>
+          {steps.map((_, i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= idx ? "bg-cook-text" : "bg-cook-line"}`} />)}
+        </div>
+        {voice.supported && (
+          <button type="button" onClick={voice.toggle} aria-pressed={voice.listening}
+            aria-label={voice.listening ? "음성 명령 끄기" : "음성 명령 켜기"}
+            className={`flex h-12 w-12 items-center justify-center rounded-full ${voice.listening ? "bg-cook-text text-cook-bg" : "bg-cook-card"}`}><MicIcon /></button>
+        )}
+      </div>
+      <p className="px-5 pt-3 text-[15px] text-cook-muted">
+        {idx + 1} / {total}단계{r.locked ? ` (미리 보기)` : ""}
+        {voice.listening && (voice.paused ? " · 읽는 동안은 잠깐 안 들어요" : " · “다음”, “이전”, “타이머”, “멈춰”, “읽어 줘”라고 말해 보세요")}
+        {voice.listening && voice.heard && !voice.paused && <span className="sr-only" aria-live="polite">들은 말: {voice.heard}</span>}
+        {wake && " · 화면이 꺼지지 않아요"}
+      </p>
+      {voice.error && <p className="px-5 text-[14px] text-cook-muted">{voice.error}</p>}
+
+      {/* 가운데: 한 단계 한 화면 */}
+      <div className="flex-1 overflow-y-auto px-5 pb-4 pt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10 lg:px-10">
+        <div className="anim-fade mx-auto w-full max-w-2xl" key={idx}>
+          {step.loopVideoUrl && (
+            <video src={step.loopVideoUrl} autoPlay loop muted playsInline className="mb-5 aspect-video w-full rounded-[22px] bg-cook-card object-cover" />
+          )}
+          <p className="text-[26px] font-extrabold leading-snug tracking-[-0.03em] md:text-[30px] lg:text-[36px]" aria-live="polite">{step.text}</p>
+
+          {step.safety.length > 0 && (
+            <ul className="mt-5 space-y-2" aria-label="안전 안내">
+              {step.safety.map((t) => (
+                <li key={t} className="flex items-center gap-3 rounded-[14px] border-l-4 border-tomato bg-cook-card px-4 py-3 text-[17px] font-bold text-cook-warn">
+                  <span aria-hidden className="h-3 w-3 shrink-0 rounded-full bg-tomato" />{safetyLabel[t]}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {step.needs.length > 0 && (
+            <div className="mt-5 rounded-[22px] bg-cook-card p-5">
+              <p className="text-[15px] font-bold text-cook-muted">이 단계에 필요한 것</p>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {step.needs.map((n) => <li key={n} className="rounded-[20px] bg-cook-line px-3 py-1.5 text-[17px] font-semibold">{n}</li>)}
+              </ul>
+            </div>
+          )}
+
+          {step.timerSeconds ? (
+            <button type="button" onClick={() => startTimer(step)} className="mt-5 flex min-h-16 w-full items-center justify-between rounded-[22px] bg-cook-card px-5 text-left">
+              <span>
+                <span className="block text-[15px] text-cook-muted">타이머 시작</span>
+                <span className="block text-[20px] font-extrabold">{step.timerLabel ?? "타이머"} · {minutesText(Math.max(1, Math.round(step.timerSeconds / 60)))}</span>
+              </span>
+              <span className="text-[28px]" aria-hidden>⏱</span>
+            </button>
+          ) : null}
+
+          {timers.length > 0 && (
+            <ul className="mt-5 space-y-2" aria-label="돌아가는 타이머">
+              {timers.map((t) => {
+                const left = t.done ? 0 : t.endsAt ? (t.endsAt - now) / 1000 : t.left;
+                return (
+                  <li key={t.id} className={`flex items-center gap-3 rounded-[22px] px-5 py-3 ${t.done ? "bg-cook-text text-cook-bg" : "bg-cook-card"}`}>
+                    <span className="flex-1">
+                      <span className="block text-[15px] font-semibold">{t.label}</span>
+                      <span className="block text-[28px] font-extrabold tabular-nums" role="timer">{t.done ? "끝났어요!" : clock(left)}</span>
+                    </span>
+                    {!t.done && (
+                      <button type="button" className="min-h-12 rounded-[20px] bg-cook-line px-4 font-bold"
+                        onClick={() => setTimers((ts) => ts.map((x) => x.id !== t.id ? x : x.endsAt ? { ...x, left: (x.endsAt - Date.now()) / 1000, endsAt: null } : { ...x, endsAt: Date.now() + x.left * 1000 }))}>
+                        {t.endsAt ? "멈춤" : "계속"}
+                      </button>
+                    )}
+                    <button type="button" aria-label={`${t.label} 지우기`} className="flex h-12 w-12 items-center justify-center" onClick={() => setTimers((ts) => ts.filter((x) => x.id !== t.id))}><XIcon size={20} /></button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+        {/* 넓은 화면: 전체 단계 목록(오른쪽 패널). 지금 단계는 가운데에 크게. */}
+        <aside aria-label="전체 단계" className="hidden lg:block">
+          <p className="mb-3 text-[15px] font-bold text-cook-muted">전체 {total}단계</p>
+          <Checklist dark onPick={(i) => setIdx(i)}
+            items={steps.map((st, i) => ({
+              key: st.order,
+              label: <span className="line-clamp-2">{st.text}</span>,
+              sub: st.timerSeconds ? `⏱ ${st.timerLabel ?? "타이머"} ${minutesText(Math.max(1, Math.round(st.timerSeconds / 60)))}` : undefined,
+              state: i < idx ? "done" : i === idx ? "current" : "todo",
+            }))} />
+        </aside>
+      </div>
+
+      {/* 아래: 이전(1/3) · 다음(2/3) */}
+      <div className="grid grid-cols-3 gap-3 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2">
+        <button type="button" onClick={prev} disabled={idx === 0} className="flex min-h-16 items-center justify-center gap-2 rounded-[28px] bg-cook-card text-[18px] font-bold disabled:opacity-40">
+          <ArrowLeft /> 이전
+        </button>
+        <button type="button" onClick={next} className="col-span-2 flex min-h-16 items-center justify-center gap-2 rounded-[28px] bg-saffron text-[19px] font-extrabold text-ink">
+          {isLast ? (r.locked ? "다음 단계 열기" : "다 했어요") : "다음"} <ArrowRight />
+        </button>
+      </div>
+
+      {needsGuardian && (
+        <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 p-4 md:items-center" role="dialog" aria-modal="true" aria-label="어른 확인">
+          <div className="anim-sheet w-full max-w-md rounded-[28px] bg-cook-card p-6">
+            <p className="flex items-center gap-2 text-[15px] font-bold text-cook-warn"><span aria-hidden className="h-3 w-3 rounded-full bg-tomato" />위험한 단계예요</p>
+            <p className="mt-2 text-[24px] font-extrabold">어른이 옆에 있나요?</p>
+            <p className="mt-1 text-cook-muted">불·칼·뜨거운 것을 쓰는 단계는 어른과 함께 해요.</p>
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              <button type="button" onClick={prev} className="min-h-14 rounded-[28px] bg-cook-line font-bold">아직이요</button>
+              <button type="button" onClick={() => setAdultOk(true)} className="min-h-14 rounded-[28px] bg-cook-text font-extrabold text-cook-bg">네, 같이 있어요</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <PaywallSheet open={paywall} onClose={() => setPaywall(false)}
+        reason="여기까지가 무료 미리 보기예요. 구독하거나 이 레시피를 사면 끝까지 따라 할 수 있어요."
+        purchase={r.access === "PAID" && r.priceKrw ? { recipeId: r.id, priceKrw: r.priceKrw } : undefined}
+        onPurchased={() => { setPaywall(false); onReload(); }} />
+    </div>
+  );
+}
+
+/** 완성 화면: 축하 + 사진 남기기 + 별점 한 번 + 다음 추천 2개. 광고 없음. */
+function Complete({ recipe: r }: { recipe: RecipeDetail }) {
+  const { token } = useAuth();
+  const [rating, setRating] = useState(0);
+  // 다음 추천: 비슷한 레시피 2개(없거나 실패하면 같은 분류 인기 레시피)
+  const recs = useAsync(async () => {
+    try { const xs = await api.recipes.similar(r.id, 2); if (xs.length) return xs; } catch { /* 아래로 */ }
+    return (await api.recipes.list({ category: r.category, sort: "POPULAR", size: 4 })).items;
+  }, [r.id]);
+  const nextTwo = (recs.data ?? []).filter((x) => x.id !== r.id).slice(0, 2);
+
+  function rate(n: number) {
+    if (rating) return;
+    setRating(n);
+    if (token) void api.recipes.event(r.id, "RATE", { rating: n }).catch(() => undefined);
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-cook-bg px-5 pb-10 pt-16 text-cook-text">
+      <div className="mx-auto max-w-md text-center">
+        <div className="anim-celebrate text-7xl" aria-hidden>🎉</div>
+        <h1 className="mt-4 text-[32px] font-extrabold tracking-[-0.03em]">완성했어요!</h1>
+        <p className="mt-1 text-cook-muted">{r.title}, 정말 잘했어요.</p>
+
+        <p className="mt-8 font-bold">{rating ? "고마워요! 다음 추천에 반영할게요." : "맛은 어땠어요?"}</p>
+        <div className="mt-2 flex justify-center gap-1" role="radiogroup" aria-label="별점">
+          {[1, 2, 3, 4, 5].map((n) => (
+            <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n}점`} onClick={() => rate(n)} disabled={!!rating && rating !== n}
+              className={`flex h-14 w-14 items-center justify-center ${n <= rating ? "text-saffron" : "text-cook-muted"}`}>
+              <StarIcon size={36} filled={n <= rating} />
+            </button>
+          ))}
+        </div>
+        {!token && <p className="mt-1 text-[13px] text-cook-muted">로그인하면 별점이 크리에이터에게 전해져요.</p>}
+
+        <CookLogForm recipe={r} rating={rating} />
+
+        {nextTwo.length > 0 && (
+          <>
+            <p className="mt-10 text-left text-lg font-extrabold">다음에 만들어 볼까요?</p>
+            <div className="mt-3 grid grid-cols-2 gap-3 text-left">
+              {nextTwo.map((x) => (
+                <Link key={x.id} href={`/recipes/${x.slug}`} className="block">
+                  <div className="aspect-[4/5] overflow-hidden rounded-[22px]"><Cover src={x.coverUrl} alt={x.title} category={x.category} /></div>
+                  <p className="mt-2 font-serif font-bold">{x.title}</p>
+                  <p className="text-[13px] text-cook-muted">{minutesText(x.minutes)}</p>
+                </Link>
+              ))}
+            </div>
+          </>
+        )}
+
+        <div className="mt-10 grid grid-cols-2 gap-3">
+          <Link href={`/recipes/${r.slug}`} className="flex min-h-14 items-center justify-center rounded-[28px] bg-cook-card font-bold">레시피 보기</Link>
+          <Link href="/" className="flex min-h-14 items-center justify-center rounded-[28px] bg-cook-text font-bold text-cook-bg">홈으로</Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const MAX_PHOTO = 10 * 1024 * 1024;
+const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"];
+
+/** 사진 남기기(선택) → 업로드(COOK_PHOTO) → 요리 기록(cooks.create). 내 주방 '만든 요리'에 쌓인다. */
+function CookLogForm({ recipe: r, rating }: { recipe: RecipeDetail; rating: number }) {
+  const { token } = useAuth();
+  const [file, setFile] = useState<File | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  const [note, setNote] = useState("");
+  const [state, setState] = useState<"idle" | "uploading" | "saving" | "done">("idle");
+  const [err, setErr] = useState<string | null>(null);
+  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
+
+  if (!token) {
+    return <p className="mt-8 rounded-[22px] border border-cook-line p-4 text-[15px] text-cook-muted"><Link href={`/login?next=/recipes/${r.slug}`} className="font-bold text-cook-text underline">로그인</Link>하면 사진과 함께 만든 요리를 기록할 수 있어요.</p>;
+  }
+  if (state === "done") {
+    return (
+      <div className="anim-fade mt-8 rounded-[22px] border border-cook-line p-5 text-left">
+        <p className="font-serif text-[19px] font-bold">기록했어요</p>
+        <p className="mt-1 text-[15px] text-cook-muted">내 주방의 ‘만든 요리’에서 언제든 볼 수 있어요.</p>
+        <Link href="/kitchen#cooks" className="mt-3 inline-flex min-h-12 items-center font-bold underline">만든 요리 보러 가기</Link>
+      </div>
+    );
+  }
+
+  function pick(f: File | null) {
+    setErr(null);
+    if (!f) return;
+    if (f.type && !PHOTO_TYPES.includes(f.type)) { setErr("jpg, png, webp, heic 사진만 올릴 수 있어요."); return; }
+    if (f.size > MAX_PHOTO) { setErr("사진이 너무 커요. 10MB 이하로 골라 주세요."); return; }
+    if (preview) URL.revokeObjectURL(preview);
+    setFile(f); setPreview(URL.createObjectURL(f));
+  }
+
+  async function save() {
+    setErr(null);
+    try {
+      let photoUploadId: string | undefined;
+      if (file) {
+        setState("uploading");
+        const form = new FormData();
+        form.append("file", file);
+        form.append("purpose", "COOK_PHOTO");
+        photoUploadId = (await api.uploads.create(form)).id;
+      }
+      setState("saving");
+      await api.cooks.create({ recipeId: r.id, rating: rating || undefined, note: note.trim() || undefined, photoUploadId });
+      setState("done");
+    } catch (e) { setErr(errorMessage(e)); setState("idle"); }
+  }
+
+  const busy = state === "uploading" || state === "saving";
+  return (
+    <div className="mt-8 rounded-[22px] border border-cook-line p-5 text-left">
+      <p className="font-bold">사진 남기기 <span className="text-[13px] font-normal text-cook-muted">(안 해도 돼요)</span></p>
+      <label className="mt-3 flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-[22px] bg-cook-card text-cook-muted">
+        {preview
+          // eslint-disable-next-line @next/next/no-img-element
+          ? <img src={preview} alt="고른 사진 미리 보기" className="max-h-64 w-full object-cover" />
+          : <><CameraIcon size={28} /><span className="text-[15px] font-semibold">사진 고르기 · 10MB까지</span></>}
+        <input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" capture="environment" className="sr-only"
+          onChange={(e) => pick(e.target.files?.[0] ?? null)} disabled={busy} />
+      </label>
+      {file && <button type="button" onClick={() => { setFile(null); if (preview) URL.revokeObjectURL(preview); setPreview(null); }} className="mt-2 min-h-12 text-[14px] font-bold underline" disabled={busy}>사진 빼기</button>}
+      <label className="mt-3 block">
+        <span className="mb-1 block text-[15px] font-bold">한 줄 메모</span>
+        <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} placeholder="예: 다음엔 덜 맵게"
+          className="h-14 w-full rounded-[14px] border border-cook-line bg-cook-card px-4 text-[16px] text-cook-text outline-none focus:border-cook-text" />
+      </label>
+      {err && <p role="alert" className="mt-2 font-semibold">{err}</p>}
+      <button type="button" onClick={save} disabled={busy} className="mt-4 min-h-14 w-full rounded-[28px] bg-cook-line font-bold disabled:opacity-50">
+        {state === "uploading" ? "사진을 올리는 중…" : state === "saving" ? "기록하는 중…" : "만든 요리 기록하기"}
+      </button>
+    </div>
+  );
+}

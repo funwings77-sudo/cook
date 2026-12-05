@@ -1,0 +1,204 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import type { Board, RecipeCard, Thread } from "@sotdam/shared";
+import { api } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
+import { useAsync, useDebounced } from "@/lib/hooks";
+import { dateText } from "@/lib/format";
+import { uploadFile } from "@/lib/upload";
+import { BOARDS, boardLabel } from "@/lib/labels";
+import { Chip, PrimaryButton, Screen, inputCls } from "@/components/ui";
+import { Sheet } from "@/components/Sheet";
+import { EmptyState, ErrorState, Skeleton } from "@/components/states";
+import { ActionError, FilePick, PageHead, UserName, useAction } from "@/components/v3ui";
+import { SearchIcon, XIcon } from "@/components/Icons";
+
+export function CommunityClient() {
+  const sp = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+  const { user, ready } = useAuth();
+  const [board, setBoard] = useState<Board | null>((sp.get("board") as Board) || null);
+  const [text, setText] = useState(sp.get("q") ?? "");
+  const [expert, setExpert] = useState(sp.get("expert") === "1");
+  const [mine, setMine] = useState(sp.get("mine") === "1");
+  const [askOpen, setAskOpen] = useState(sp.get("ask") === "1");
+  const askRecipeId = sp.get("recipeId") ? Number(sp.get("recipeId")) : undefined;
+  const dq = useDebounced(text.trim(), 300);
+  const [items, setItems] = useState<Thread[]>([]);
+  const [page, setPage] = useState(0);
+  const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<unknown>(null);
+  const [tick, setTick] = useState(0);
+  const key = JSON.stringify({ board, dq, expert, mine: mine && !!user });
+
+  useEffect(() => { setPage(0); }, [key]);
+  useEffect(() => {
+    const p = new URLSearchParams();
+    if (board) p.set("board", board);
+    if (dq) p.set("q", dq);
+    if (expert) p.set("expert", "1");
+    if (mine) p.set("mine", "1");
+    const s = p.toString();
+    router.replace(s ? `${pathname}?${s}` : pathname, { scroll: false });
+  }, [board, dq, expert, mine, router, pathname]);
+  useEffect(() => {
+    if (!ready) return;
+    let alive = true;
+    setLoading(true); setError(null);
+    api.community.threads({ board: board ?? undefined, q: dq || undefined, expert: expert || undefined, mine: (mine && !!user) || undefined, page }).then((p) => {
+      if (!alive) return;
+      setItems((xs) => (page === 0 ? p.items : [...xs, ...p.items.filter((n) => !xs.some((x) => x.id === n.id))]));
+      setTotal(p.total); setLoading(false);
+    }, (e) => { if (alive) { setError(e); setLoading(false); } });
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, page, ready, tick]);
+
+  function openAsk() {
+    if (!user) { router.push(`/login?next=${encodeURIComponent("/community?ask=1")}`); return; }
+    setAskOpen(true);
+  }
+
+  return (
+    <Screen className="max-w-3xl">
+      <PageHead title="커뮤니티" sub="막히는 곳을 물어보고, 아는 걸 나눠요."
+        action={<button type="button" onClick={openAsk} className="min-h-12 shrink-0 rounded-[28px] bg-inverse px-5 font-bold text-inverse-fg">질문하기</button>} />
+      <label className="mt-5 flex h-14 items-center gap-3 rounded-[28px] bg-stone px-5">
+        <SearchIcon size={20} className="text-muted" />
+        <span className="sr-only">질문 찾기</span>
+        <input value={text} onChange={(e) => setText(e.target.value)} type="search" placeholder="예: 반죽이 안 부풀어요" className="h-full flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted" />
+      </label>
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="게시판">
+        <Chip selected={board === null} onClick={() => setBoard(null)}>전체</Chip>
+        {BOARDS.map((b) => <Chip key={b} selected={board === b} onClick={() => setBoard(b)}>{boardLabel[b]}</Chip>)}
+      </div>
+      <div className="mt-2 flex flex-wrap gap-2">
+        <Chip selected={expert} onClick={() => setExpert((v) => !v)}>전문가 상담만</Chip>
+        {user && <Chip selected={mine} onClick={() => setMine((v) => !v)}>내 글</Chip>}
+      </div>
+
+      <div className="mt-6">
+        {loading && !items.length ? <Skeleton className="h-80" /> : error && !items.length ? <ErrorState error={error} onRetry={() => setTick((t) => t + 1)} />
+          : !items.length ? <EmptyState emoji="💬" title={mine ? "아직 쓴 글이 없어요" : "맞는 질문이 없어요"} body="궁금한 걸 처음으로 물어봐요." />
+          : (
+            <>
+              <ul className="divide-y divide-line rounded-[22px] border border-line">
+                {items.map((t) => <ThreadRow key={t.id} t={t} />)}
+              </ul>
+              {items.length < total && (
+                <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[28px] border border-line font-bold disabled:opacity-50">{loading ? "불러오는 중…" : "더 보기"}</button>
+              )}
+            </>
+          )}
+      </div>
+      <AskSheet open={askOpen} onClose={() => setAskOpen(false)} initialRecipeId={askRecipeId} defaultBoard={board ?? "COOKING"}
+        onDone={(t) => { setAskOpen(false); router.push(`/community/${t.id}`); }} />
+    </Screen>
+  );
+}
+
+function ThreadRow({ t }: { t: Thread }) {
+  return (
+    <li>
+      <Link href={`/community/${t.id}`} className="flex gap-3 px-4 py-4">
+        <span className="min-w-0 flex-1">
+          <span className="flex flex-wrap items-center gap-1.5 text-[12px] font-bold">
+            <span className="rounded-[20px] bg-stone px-2 leading-5">{boardLabel[t.board]}</span>
+            {t.expertRequested && <span className="rounded-[20px] bg-olive px-2 leading-5 text-white">전문가 상담</span>}
+            {t.acceptedAnswerId && <span className="text-olive dark:text-ok">✓ 채택됨</span>}
+          </span>
+          <span className="mt-1 block font-bold leading-snug">{t.title}</span>
+          <span className="line-clamp-1 block text-[14px] text-muted">{t.body}</span>
+          <span className="mt-1 flex flex-wrap items-center gap-2 text-[13px] text-muted">
+            <UserName u={t.author} /> · {dateText(t.createdAt)} · 답변 {t.answerCount}{t.recipe ? ` · ${t.recipe.title}` : ""}
+          </span>
+        </span>
+        {t.photoUrls[0] && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={t.photoUrls[0]} alt="" loading="lazy" className="h-16 w-16 shrink-0 rounded-[14px] object-cover" />
+        )}
+      </Link>
+    </li>
+  );
+}
+
+function AskSheet({ open, onClose, onDone, initialRecipeId, defaultBoard }: { open: boolean; onClose: () => void; onDone: (t: Thread) => void; initialRecipeId?: number; defaultBoard: Board }) {
+  const [board, setBoard] = useState<Board>(defaultBoard);
+  const [title, setTitle] = useState("");
+  const [body, setBody] = useState("");
+  const [files, setFiles] = useState<File[]>([]);
+  const [expert, setExpert] = useState(false);
+  const [recipe, setRecipe] = useState<Pick<RecipeCard, "id" | "title"> | null>(null);
+  const [rq, setRq] = useState("");
+  const drq = useDebounced(rq.trim(), 300);
+  const found = useAsync(() => api.recipes.search({ q: drq, size: 5 }), [drq], open && drq.length > 0);
+  const initial = useAsync(() => api.recipes.get(initialRecipeId!), [initialRecipeId], open && !!initialRecipeId);
+  const act = useAction();
+  useEffect(() => { if (initial.data) setRecipe({ id: initial.data.id, title: initial.data.title }); }, [initial.data]);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    const t = await act.run(async () => {
+      const ids: string[] = [];
+      for (const f of files) ids.push((await uploadFile(f, "COMMUNITY")).id);
+      return api.community.ask({ board, title: title.trim(), body: body.trim(), recipeId: recipe?.id, photoUploadIds: ids.length ? ids : undefined, expertRequested: expert || undefined });
+    });
+    if (t) { setTitle(""); setBody(""); setFiles([]); setExpert(false); onDone(t); }
+  }
+
+  return (
+    <Sheet open={open} onClose={onClose} title="질문하기">
+      <form onSubmit={submit} className="space-y-4">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="게시판">
+          {BOARDS.map((b) => <Chip key={b} selected={board === b} onClick={() => setBoard(b)}>{boardLabel[b]}</Chip>)}
+        </div>
+        <label className="block"><span className="mb-1 block text-[15px] font-bold">제목</span>
+          <input className={inputCls} required maxLength={80} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="한 줄로 궁금한 점" /></label>
+        <label className="block"><span className="mb-1 block text-[15px] font-bold">내용</span>
+          <textarea required rows={5} maxLength={3000} value={body} onChange={(e) => setBody(e.target.value)} placeholder="무엇을 했고, 어떻게 됐는지 적으면 답이 빨라요"
+            className="w-full rounded-[14px] border border-line bg-stone p-4 text-[16px] outline-none focus:border-fg" /></label>
+        <div>
+          <p className="mb-1 text-[15px] font-bold">관련 레시피(선택)</p>
+          {recipe ? (
+            <p className="flex items-center gap-2 text-[15px]"><span className="rounded-[20px] bg-stone px-3 py-1 font-semibold">{recipe.title}</span>
+              <button type="button" onClick={() => setRecipe(null)} aria-label="레시피 빼기" className="flex h-12 w-12 items-center justify-center"><XIcon size={16} /></button></p>
+          ) : (
+            <>
+              <input className={inputCls} type="search" value={rq} onChange={(e) => setRq(e.target.value)} placeholder="레시피 이름" aria-label="관련 레시피 찾기" />
+              {drq && found.data && (
+                <ul className="mt-1 divide-y divide-line rounded-[14px] border border-line">
+                  {found.data.items.map((r) => <li key={r.id}><button type="button" onClick={() => { setRecipe(r); setRq(""); }} className="min-h-12 w-full px-3 text-left text-[15px]">{r.title}</button></li>)}
+                  {!found.data.items.length && <li className="px-3 py-2 text-[14px] text-muted">맞는 레시피가 없어요</li>}
+                </ul>
+              )}
+            </>
+          )}
+        </div>
+        <div>
+          <p className="mb-1 text-[15px] font-bold">사진(4장까지)</p>
+          <div className="flex flex-wrap items-center gap-2">
+            {files.map((f, i) => (
+              <span key={i} className="relative h-16 w-16 overflow-hidden rounded-[10px]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={URL.createObjectURL(f)} alt={`사진 ${i + 1}`} className="h-full w-full object-cover" />
+                <button type="button" onClick={() => setFiles(files.filter((_, n) => n !== i))} aria-label={`사진 ${i + 1} 빼기`} className="absolute inset-0 flex items-start justify-end bg-black/0 p-0.5"><span className="rounded-full bg-black/60 p-1 text-white"><XIcon size={12} /></span></button>
+              </span>
+            ))}
+            {files.length < 4 && <FilePick multiple accept="image/jpeg,image/png,image/webp,image/heic" label="📷 사진" onPick={(fs) => setFiles([...files, ...fs].slice(0, 4))} />}
+          </div>
+        </div>
+        <label className="flex min-h-12 items-start justify-between gap-3 rounded-[14px] border border-line p-3">
+          <span><span className="block font-bold">전문가에게 묻기</span><span className="block text-[13px] text-muted">구독 회원은 검수 크리에이터가 48시간 안에 답해요.</span></span>
+          <input type="checkbox" checked={expert} onChange={(e) => setExpert(e.target.checked)} className="mt-1 h-6 w-6" />
+        </label>
+        <ActionError error={act.error} planReason="전문가에게 묻기는 구독 회원만 쓸 수 있어요. 글은 그대로 남아 있으니, 끄고 일반 질문으로 올릴 수도 있어요." />
+        <PrimaryButton type="submit" disabled={act.busy || !title.trim() || !body.trim()}>{act.busy ? "올리는 중…" : "질문 올리기"}</PrimaryButton>
+      </form>
+    </Sheet>
+  );
+}

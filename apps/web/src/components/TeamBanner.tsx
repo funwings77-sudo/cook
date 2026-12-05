@@ -1,0 +1,55 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { api } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
+import { errorMessage } from "@/lib/errors";
+import { dateText } from "@/lib/format";
+
+/** GET /me/team — 팀이 없으면 null, 초대만 받았으면 status=INVITED (FEATURES §5). */
+type MyTeam = { studio: string; expiresAt: string; status?: "INVITED" | "ACTIVE" } | null;
+
+/** 회사 팀 이용권 초대·이용 안내. 로그인했을 때만, 실패하면 조용히 숨긴다. */
+export function TeamBanner({ className = "mt-5" }: { className?: string }) {
+  const { user, ready } = useAuth();
+  const [team, setTeam] = useState<MyTeam>(null);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!ready || !user) { setTeam(null); return; }
+    let alive = true;
+    api.team.mine().then((t) => { if (alive) setTeam((t as MyTeam) ?? null); }, () => undefined);
+    return () => { alive = false; };
+  }, [ready, user]);
+
+  if (!team) return null;
+
+  async function accept() {
+    setBusy(true); setMsg(null);
+    try { await api.team.accept(); setTeam((t) => (t ? { ...t, status: "ACTIVE" } : t)); setMsg("팀에 들어왔어요. 이제 클래스를 볼 수 있어요."); }
+    catch (e) { setMsg(errorMessage(e)); }
+    finally { setBusy(false); }
+  }
+
+  if (team.status === "INVITED") {
+    return (
+      <div className={`anim-fade flex flex-wrap items-center gap-3 rounded-[22px] border border-line p-5 ${className}`}>
+        <span aria-hidden className="text-2xl">🏢</span>
+        <div className="min-w-0 flex-1">
+          <p className="font-bold">‘{team.studio}’에서 팀 이용권 초대를 보냈어요</p>
+          <p className="text-[14px] text-muted">받으면 회사가 낸 이용권으로 클래스를 볼 수 있어요.</p>
+          {msg && <p role="status" className="mt-1 text-[14px] font-semibold">{msg}</p>}
+        </div>
+        <button type="button" onClick={accept} disabled={busy} className="min-h-12 rounded-[28px] bg-inverse px-5 font-bold text-inverse-fg disabled:opacity-50">{busy ? "받는 중…" : "초대 받기"}</button>
+      </div>
+    );
+  }
+  return (
+    <p className={`text-[14px] text-muted ${className}`}>
+      🏢 ‘{team.studio}’ 팀 이용권으로 클래스를 볼 수 있어요{team.expiresAt ? ` · ${dateText(team.expiresAt)}까지` : ""} · <Link href="/classes" className="font-semibold underline">클래스 보기</Link>
+      {msg && <span role="status" className="ml-1">{msg}</span>}
+    </p>
+  );
+}

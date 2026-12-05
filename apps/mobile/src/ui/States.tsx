@@ -1,0 +1,103 @@
+import { useEffect, useRef } from "react";
+import { AccessibilityInfo, Animated, StyleSheet, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { useOnline } from "@/lib/network";
+import { errorKind, errorMessage } from "@/lib/api";
+import { SecondaryButton } from "./Button";
+import { Text } from "./Text";
+import { radius, usePalette } from "./theme";
+
+export const OFFLINE_TEXT = "인터넷이 끊겼어요. 저장한 레시피는 그대로 볼 수 있어요";
+
+export function OfflineBanner() {
+  const online = useOnline();
+  const p = usePalette();
+  useEffect(() => {
+    if (!online) AccessibilityInfo.announceForAccessibility(OFFLINE_TEXT);
+  }, [online]);
+  if (online) return null;
+  return (
+    <View style={[styles.banner, { backgroundColor: p.olive }]} accessibilityRole="alert">
+      <Ionicons name="cloud-offline-outline" size={18} color={p.onOlive} />
+      <Text variant="caption" color={p.onOlive} style={{ flex: 1 }}>
+        {OFFLINE_TEXT}
+      </Text>
+    </View>
+  );
+}
+
+/** 스켈레톤: 은은하게 깜빡이는 돌 색 블록. */
+export function Skeleton({ height, width, radius: r = radius.card }: { height: number; width?: number | `${number}%`; radius?: number }) {
+  const p = usePalette();
+  const v = useRef(new Animated.Value(0.5)).current;
+  useEffect(() => {
+    let loop: Animated.CompositeAnimation | undefined;
+    AccessibilityInfo.isReduceMotionEnabled().then((reduce) => {
+      if (reduce) return;
+      loop = Animated.loop(
+        Animated.sequence([
+          Animated.timing(v, { toValue: 1, duration: 700, useNativeDriver: true }),
+          Animated.timing(v, { toValue: 0.5, duration: 700, useNativeDriver: true }),
+        ]),
+      );
+      loop.start();
+    });
+    return () => loop?.stop();
+  }, [v]);
+  return <Animated.View accessibilityLabel="불러오는 중" style={{ height, width: width ?? "100%", borderRadius: r, backgroundColor: p.surface, opacity: v }} />;
+}
+
+export function CardGridSkeleton({ count = 6 }: { count?: number }) {
+  return (
+    <View style={styles.grid}>
+      {Array.from({ length: count }).map((_, i) => (
+        <View key={i} style={styles.cell}>
+          <Skeleton height={150} />
+          <Skeleton height={18} width="80%" radius={8} />
+        </View>
+      ))}
+    </View>
+  );
+}
+
+export function ErrorState({ error, onRetry, compact }: { error: unknown; onRetry?: () => void; compact?: boolean }) {
+  const p = usePalette();
+  const offline = errorKind(error) === "offline";
+  return (
+    <View style={[styles.box, { borderColor: p.line }, compact && { paddingVertical: 18 }]}>
+      <Ionicons name={offline ? "cloud-offline-outline" : "alert-circle-outline"} size={28} color={p.muted} />
+      <Text variant="bodyBold" center>
+        {offline ? "연결이 잠시 안 돼요" : "불러오지 못했어요"}
+      </Text>
+      <Text variant="body" color={p.muted} center>
+        {errorMessage(error)}
+      </Text>
+      {onRetry ? <SecondaryButton label="다시 해 보기" icon="refresh" onPress={onRetry} /> : null}
+    </View>
+  );
+}
+
+export function EmptyState({ icon = "leaf-outline", title, body, action }: { icon?: keyof typeof Ionicons.glyphMap; title: string; body?: string; action?: React.ReactNode }) {
+  const p = usePalette();
+  return (
+    <View style={[styles.box, { borderColor: p.line }]}>
+      <Ionicons name={icon} size={28} color={p.muted} />
+      <Text variant="bodyBold" center>
+        {title}
+      </Text>
+      {body ? (
+        <Text variant="body" color={p.muted} center>
+          {body}
+        </Text>
+      ) : null}
+      {action}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  banner: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 18, paddingVertical: 10 },
+  grid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
+  cell: { width: "48%", gap: 8 },
+  box: { borderRadius: radius.card, padding: 24, alignItems: "center", gap: 10, borderWidth: 1, borderStyle: "dashed" },
+});

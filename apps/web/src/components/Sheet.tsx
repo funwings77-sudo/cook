@@ -1,0 +1,30 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { XIcon } from "./Icons";
+
+/** 아래에서 올라오는 시트. 배경을 누르거나 Esc로 닫는다. */
+export function Sheet({ open, onClose, title, children, dark }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode; dark?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    ref.current?.focus();
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-[60] flex items-end justify-center md:items-center" role="dialog" aria-modal="true" aria-label={title}>
+      <button type="button" aria-label="닫기" onClick={onClose} className="anim-fade absolute inset-0 bg-black/45" />
+      <div ref={ref} tabIndex={-1}
+        className={`anim-sheet relative max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-t-[28px] p-6 pb-10 shadow-2xl outline-none md:rounded-[28px] md:pb-6 ${dark ? "bg-cook-card text-cook-text" : "bg-paper text-fg"}`}>
+        <div className="mb-4 flex items-start justify-between gap-3">
+          <h2 className="screen-title">{title}</h2>
+          <button type="button" onClick={onClose} aria-label="닫기" className="-mr-2 -mt-1 flex h-12 w-12 items-center justify-center rounded-full"><XIcon /></button>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}

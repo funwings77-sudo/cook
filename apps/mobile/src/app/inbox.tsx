@@ -1,0 +1,138 @@
+import { useCallback, useState } from "react";
+import { Pressable, StyleSheet, View } from "react-native";
+import { FlashList } from "@shopify/flash-list";
+import { useFocusEffect } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
+import type { AppNotification } from "@sotdam/shared";
+import { api, errorMessage } from "@/lib/api";
+import { refreshUnread, setUnread } from "@/lib/inbox";
+import { openLink } from "@/lib/links";
+import { useUser } from "@/lib/session";
+import { IconButton, TextButton } from "@/ui/Button";
+import { EmptyState, ErrorState, OfflineBanner, Skeleton } from "@/ui/States";
+import { Text } from "@/ui/Text";
+import { radius, space, usePalette } from "@/ui/theme";
+import { router } from "expo-router";
+
+const ICON: Partial<Record<AppNotification["type"], keyof typeof Ionicons.glyphMap>> = {
+  ORDER_PAID: "bag-check-outline",
+  BOOKING_CONFIRMED: "ticket-outline",
+  PAYMENT_CANCELED: "close-circle-outline",
+  SUBSCRIPTION_RENEWED: "sparkles-outline",
+  SUBSCRIPTION_RENEWAL_FAILED: "alert-circle-outline",
+  RECIPE_APPROVED: "checkmark-circle-outline",
+  RECIPE_REJECTED: "create-outline",
+};
+
+/** 알림함: 누르면 읽음 처리 + 링크 화면으로. */
+export default function Inbox() {
+  const p = usePalette();
+  const insets = useSafeAreaInsets();
+  const user = useUser();
+  const [items, setItems] = useState<AppNotification[]>([]);
+  const [page, setPage] = useState(0);
+  const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<unknown>();
+  const [note, setNote] = useState<string | null>(null);
+
+  const load = useCallback(
+    async (pg: number) => {
+      if (!user) return setLoading(false);
+      setLoading(true);
+      setError(undefined);
+      try {
+        const res = await api.notifications.list(pg);
+        setItems((l) => (pg === 0 ? res.items : [...l, ...res.items]));
+        setPage(pg);
+        setTotal(res.total);
+      } catch (e) {
+        setError(e);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [user],
+  );
+
+  useFocusEffect(
+    useCallback(() => {
+      load(0);
+      refreshUnread(!!user);
+    }, [load, user]),
+  );
+
+  const open = (n: AppNotification) => {
+    if (!n.read) {
+      setItems((l) => l.map((x) => (x.id === n.id ? { ...x, read: true } : x)));
+      api.notifications.read([n.id]).then(() => refreshUnread(true)).catch(() => undefined);
+    }
+    if (!openLink(n.link)) setNote(n.link ? "이 알림은 웹이나 콘솔에서 열 수 있어요." : null);
+  };
+  const readAll = () => {
+    setItems((l) => l.map((x) => ({ ...x, read: true })));
+    setUnread(0);
+    api.notifications.read().catch((e) => setNote(errorMessage(e)));
+  };
+
+  const renderItem = useCallback(
+    ({ item }: { item: AppNotification }) => (
+      <Pressable onPress={() => open(item)} accessibilityRole="button" accessibilityLabel={`${item.read ? "" : "안 읽음, "}${item.title}, ${item.body}`} style={[styles.row, { borderColor: p.line }]}>
+        <Ionicons name={ICON[item.type] ?? "notifications-outline"} size={22} color={p.text} />
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text variant={item.read ? "body" : "bodyBold"}>{item.title}</Text>
+          <Text variant="caption" color={p.muted} numberOfLines={2}>
+            {item.body}
+          </Text>
+          <Text variant="caption" color={p.muted}>
+            {new Date(item.createdAt).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" })}
+          </Text>
+        </View>
+        {!item.read ? <View style={[styles.unread, { backgroundColor: p.text }]} /> : null}
+      </Pressable>
+    ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [p],
+  );
+
+  return (
+    <View style={{ flex: 1, backgroundColor: p.bg, paddingTop: insets.top + 8 }}>
+      <OfflineBanner />
+      <FlashList
+        data={items}
+        renderItem={renderItem}
+        keyExtractor={(n) => String(n.id)}
+        ItemSeparatorComponent={() => <View style={{ height: 10 }} />}
+        onEndReached={() => !loading && items.length < total && load(page + 1)}
+        contentContainerStyle={{ paddingHorizontal: space.screenX, paddingBottom: insets.bottom + 24 }}
+        ListHeaderComponent={
+          <View style={{ gap: 8, paddingBottom: 16 }}>
+            <View style={styles.top}>
+              <IconButton icon="chevron-back" label="이전" onPress={() => router.back()} />
+              {items.some((n) => !n.read) ? <TextButton label="모두 읽음" onPress={readAll} /> : null}
+            </View>
+            <Text variant="serif" accessibilityRole="header">
+              알림
+            </Text>
+            {note ? (
+              <Text variant="body" color={p.muted}>
+                {note}
+              </Text>
+            ) : null}
+            {!user ? <EmptyState icon="notifications-outline" title="로그인하면 알림을 받아요" /> : null}
+            {user && loading && !items.length ? <Skeleton height={72} /> : null}
+            {error ? <ErrorState error={error} onRetry={() => load(0)} /> : null}
+            {user && !loading && !error && !items.length ? <EmptyState icon="notifications-outline" title="새 알림이 없어요" body="주문·예약·구독 소식을 여기서 알려 드려요." /> : null}
+          </View>
+        }
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  top: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  row: { flexDirection: "row", gap: 12, borderWidth: 1, borderRadius: radius.card, padding: 14, alignItems: "flex-start" },
+  unread: { width: 8, height: 8, borderRadius: 4, marginTop: 8 },
+});

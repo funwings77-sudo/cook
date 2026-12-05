@@ -1,0 +1,25 @@
+import { keys } from "./storage";
+import { createPersistedStore, useStore } from "./store";
+
+export type TextScale = 1 | 1.15 | 1.3;
+export type Prefs = {
+  onboarded: boolean;
+  coachSeen: boolean;
+  avoidIngredients: string[];
+  unit: "HOUSEHOLD" | "METRIC";
+  textScale: TextScale;
+  guardian: boolean; // 보호자 모드: 위험 단계에서 "어른이 옆에 있나요?"
+  autoRead?: boolean; // 요리 모드: 단계가 바뀌면 소리 내어 읽기
+};
+
+export const prefsStore = createPersistedStore<Prefs>(keys.prefs, {
+  onboarded: false,
+  coachSeen: false,
+  avoidIngredients: [],
+  unit: "HOUSEHOLD",
+  textScale: 1,
+  guardian: false,
+});
+
+export const usePrefs = <S,>(select: (p: Prefs) => S) => useStore(prefsStore, select);
+export const setPrefs = (patch: Partial<Prefs>) => prefsStore.set((p) => ({ ...p, ...patch }));

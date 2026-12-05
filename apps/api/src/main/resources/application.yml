@@ -1,0 +1,79 @@
+spring:
+  application:
+    name: sotdam-api
+  datasource:
+    url: jdbc:h2:mem:sotdam;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;NON_KEYWORDS=VALUE,MONTH,DAY,YEAR,KEY
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    locations: classpath:db/migration
+  threads:
+    virtual:
+      enabled: true
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+sotdam:
+  brand-name: 솥담
+  jwt:
+    # 운영에서는 반드시 환경변수 SOTDAM_JWT_SECRET(32바이트 이상)로 교체
+    secret: ${SOTDAM_JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
+    ttl-hours: 72
+  cors:
+    origins: ${SOTDAM_CORS_ORIGINS:http://localhost:3000,http://localhost:3001,http://localhost:8081}
+  webhooks:
+    revenuecat-secret: ${SOTDAM_RC_WEBHOOK_SECRET:dev-revenuecat-secret}
+    pg-secret: ${SOTDAM_PG_WEBHOOK_SECRET:dev-pg-secret}
+  billing:
+    # true: 결제창 없이 즉시 승인(빠른 개발용). false: 결제 의도 → 결제창 → 승인. 토스 키가 없으면 DEV 결제창(테스트 버튼)
+    instant-web-checkout: ${SOTDAM_INSTANT_CHECKOUT:false}
+  web-base-url: ${SOTDAM_WEB_URL:http://localhost:3000}
+  files-base-url: ${SOTDAM_FILES_URL:http://localhost:8080}
+  pg:
+    # 토스페이먼츠 키(테스트 키 test_ck_/test_sk_ 또는 운영 키). 비우면 DEV 결제(실제 청구 없음)
+    toss-client-key: ${TOSS_CLIENT_KEY:}
+    toss-secret-key: ${TOSS_SECRET_KEY:}
+    toss-api-url: https://api.tosspayments.com
+    intent-ttl-minutes: 30
+  revenuecat:
+    # RevenueCat 비밀 API 키(sk_). 비우면 웹훅 영수증으로만 확인하고, dev에서는 아래 옵션으로 확인 없이 승인
+    secret-key: ${REVENUECAT_SECRET_KEY:}
+    api-url: https://api.revenuecat.com
+    trust-unverified-in-dev: ${SOTDAM_RC_TRUST_DEV:true}
+  push:
+    expo-enabled: ${SOTDAM_EXPO_PUSH:false}
+    expo-access-token: ${EXPO_ACCESS_TOKEN:}
+  storage:
+    dir: ${SOTDAM_UPLOAD_DIR:./data/uploads}
+    signed-url-minutes: 60
+  seed:
+    enabled: ${SOTDAM_SEED:true}
+
+spring.servlet.multipart:
+  max-file-size: 500MB
+  max-request-size: 510MB
+
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: ${SOTDAM_DB_URL:jdbc:postgresql://localhost:5432/sotdam}
+    username: ${SOTDAM_DB_USER:sotdam}
+    password: ${SOTDAM_DB_PASSWORD:sotdam}

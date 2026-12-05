@@ -1,0 +1,13 @@
+{
+  "name": "sotdam",
+  "private": true,
+  "description": "앱마다 독립 설치(npm install은 각 apps/* 폴더에서). 공용 코드는 packages/shared를 file: 링크로 참조.",
+  "scripts": {
+    "test:shared": "cd packages/shared && npm test",
+    "dev:web": "cd apps/web && npm run dev",
+    "dev:console": "cd apps/console && npm run dev",
+    "dev:mobile": "cd apps/mobile && npx expo start",
+    "build:web": "cd apps/web && npm run build",
+    "build:console": "cd apps/console && npm run build"
+  }
+}
