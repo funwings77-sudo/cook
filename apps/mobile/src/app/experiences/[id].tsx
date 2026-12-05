@@ -13,7 +13,7 @@ import { Cover } from "@/ui/Cover";
 import { Screen } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, size, usePalette } from "@/ui/theme";
+import { glass, radius, size, usePalette } from "@/ui/theme";
 
 /** 체험(실물 서비스) 예약은 웹 결제(토스)로 — 인앱결제 대상이 아니다. */
 export default function ExperienceDetail() {
@@ -93,7 +93,7 @@ export default function ExperienceDetail() {
                 }}
                 accessibilityRole="radio"
                 accessibilityState={{ checked: on }}
-                style={[styles.slot, on ? { backgroundColor: p.primaryBg } : { borderColor: p.line, borderWidth: 1 }]}
+                style={[styles.slot, on ? { backgroundColor: p.primaryBg } : glass(p)]}
               >
                 <Text variant="bodyBold" color={on ? p.primaryText : p.text} style={{ flex: 1 }}>
                   {fmt(s.startsAt)}

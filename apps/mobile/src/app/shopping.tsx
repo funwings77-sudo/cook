@@ -24,7 +24,7 @@ import { Field } from "@/ui/Field";
 import { Screen } from "@/ui/Screen";
 import { EmptyState } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, size, usePalette } from "@/ui/theme";
+import { glass, radius, size, usePalette } from "@/ui/theme";
 
 /** 장보기 목록: 진열대별 묶음 · 체크 · 지우기(5초 되돌리기) · 산 것 → 냉장고 · 연결 상품 사기. 인터넷 없이도 된다. */
 export default function Shopping() {
@@ -97,7 +97,7 @@ export default function Shopping() {
       </View>
 
       {pending.length && (!online || !user) ? (
-        <View style={[styles.info, { borderColor: p.line }]}>
+        <View style={[styles.info, glass(p)]}>
           <Ionicons name={user ? "cloud-offline-outline" : "phone-portrait-outline"} size={18} color={p.muted} />
           <Text variant="caption" color={p.muted} style={{ flex: 1 }}>
             {user ? `기기에 저장했어요. 인터넷이 연결되면 바뀐 ${pending.length}개를 맞출게요.` : "기기에만 저장돼요. 로그인하면 다른 기기와 맞춰요."}
@@ -111,7 +111,7 @@ export default function Shopping() {
 
       {groups.length ? (
         groups.map(([aisle, items]) => (
-          <View key={aisle} style={[styles.group, { borderColor: p.line }]}>
+          <View key={aisle} style={[styles.group, glass(p)]}>
             <Text variant="bodyBold" accessibilityRole="header">
               {aisleLabel[aisle]}
             </Text>

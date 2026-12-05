@@ -36,13 +36,13 @@ export function IssueClient({ slug }: { slug: string }) {
                 {s.recipes.length > 0 && <div className="mt-5"><FeedGrid items={s.recipes} /></div>}
                 {s.guideSlugs.length > 0 && (
                   <ul className="mt-4 flex flex-wrap gap-2">
-                    {s.guideSlugs.map((g) => <li key={g}><Link href={`/guides/${encodeURIComponent(g)}`} className="inline-flex min-h-12 items-center rounded-[20px] border border-line px-4 text-[15px] font-semibold">📖 가이드 읽기</Link></li>)}
+                    {s.guideSlugs.map((g) => <li key={g}><Link href={`/guides/${encodeURIComponent(g)}`} className="inline-flex min-h-12 items-center rounded-full glass px-4 text-[15px] font-semibold">📖 가이드 읽기</Link></li>)}
                   </ul>
                 )}
               </section>
             ))}
             {m.locked && (
-              <button type="button" onClick={() => setPaywall(true)} className="mt-10 flex w-full items-center gap-4 rounded-[22px] border border-line p-5 text-left">
+              <button type="button" onClick={() => setPaywall(true)} className="mt-10 flex w-full items-center gap-4 rounded-[22px] glass p-5 text-left">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-stone"><LockIcon /></span>
                 <span className="flex-1">
                   <span className="block font-bold">나머지 이야기는 구독하면 볼 수 있어요</span>

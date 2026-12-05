@@ -14,7 +14,7 @@ import { Screen } from "@/ui/Screen";
 import { ConfirmSheet } from "@/ui/Confirm";
 import { ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 
 const REASON: Record<string, string> = {
   ai: "오늘 쓸 수 있는 무료 AI 도우미를 다 썼어요. 구독하면 하루 30번까지 써요.",
@@ -102,7 +102,7 @@ export default function Paywall() {
             disabled={!ready || !plan || user?.plan === code}
           />
         ) : (
-          <View style={[styles.notReady, { borderColor: p.line, borderWidth: 1 }]}>
+          <View style={[styles.notReady, glass(p)]}>
             <Text variant="bodyBold" center>
               스토어 결제 준비 중이에요
             </Text>

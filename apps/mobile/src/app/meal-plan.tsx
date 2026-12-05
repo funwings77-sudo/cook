@@ -17,7 +17,7 @@ import { Screen } from "@/ui/Screen";
 import { Sheet } from "@/ui/Sheet";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, size, usePalette } from "@/ui/theme";
+import { glass, radius, size, usePalette } from "@/ui/theme";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const ymd = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -114,7 +114,7 @@ export default function MealPlanScreen() {
       </View>
 
       {plan && hasMeals ? (
-        <View style={[styles.totals, { borderColor: p.line }]}>
+        <View style={[styles.totals, glass(p)]}>
           <Total label="재료비" value={`${won(plan.totals.costKrw)}`} />
           <Total label="하루 평균" value={plan.totals.kcalPerDayAvg ? `${Math.round(plan.totals.kcalPerDayAvg)}kcal` : "-"} />
           <Total label="레시피" value={`${plan.totals.recipes}개`} />
@@ -136,7 +136,7 @@ export default function MealPlanScreen() {
       ) : plan ? (
         hasMeals ? (
           plan.days.map((d) => (
-            <View key={d.date} style={[styles.day, { borderColor: p.line }]}>
+            <View key={d.date} style={[styles.day, glass(p)]}>
               <Text variant="bodyBold" accessibilityRole="header">
                 {dayName(d.date)}
               </Text>
@@ -313,7 +313,7 @@ function SuggestSheet({ visible, week, paid, onClose, onDone }: { visible: boole
         <SwitchRow label="냉장고 재료 먼저 쓰기" value={usePantry} onChange={setUsePantry} />
         <SwitchRow label="이미 있는 끼니도 바꾸기" value={replace} onChange={setReplace} />
         {!paid ? (
-          <View style={[styles.note, { borderColor: p.line }]}>
+          <View style={[styles.note, glass(p)]}>
             <Ionicons name="information-circle-outline" size={18} color={p.muted} />
             <Text variant="caption" color={p.muted} style={{ flex: 1 }}>
               무료로는 하루치를 채워요. 일주일을 한 번에 채우려면 구독해요.

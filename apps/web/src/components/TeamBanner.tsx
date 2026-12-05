@@ -35,7 +35,7 @@ export function TeamBanner({ className = "mt-5" }: { className?: string }) {
 
   if (team.status === "INVITED") {
     return (
-      <div className={`anim-fade flex flex-wrap items-center gap-3 rounded-[22px] border border-line p-5 ${className}`}>
+      <div className={`anim-fade flex flex-wrap items-center gap-3 rounded-[22px] glass p-5 ${className}`}>
         <span aria-hidden className="text-2xl">🏢</span>
         <div className="min-w-0 flex-1">
           <p className="font-bold">‘{team.studio}’에서 팀 이용권 초대를 보냈어요</p>

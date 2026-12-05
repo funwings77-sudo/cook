@@ -14,7 +14,7 @@ import { Cover } from "@/ui/Cover";
 import { Screen, Section } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 
 /** 가이드 상세. 민속주(FOLK_DRINK)는 성인만 — 403 ADULT_REQUIRED면 성인 확인으로. */
 export default function GuideDetail() {
@@ -51,7 +51,7 @@ export default function GuideDetail() {
         {g.summary}
       </Text>
       {folk ? (
-        <View style={[styles.notice, { borderColor: p.line }]}>
+        <View style={[styles.notice, glass(p)]}>
           <Text variant="bodyBold">읽기 전에</Text>
           <Text variant="body" color={p.muted}>
             발효주·담금주 이야기만 다뤄요. 집에서 증류하는 방법은 다루지 않아요. 직접 빚은 술을 팔려면 주류 제조면허가 필요해요.

@@ -49,7 +49,7 @@ export function FailClient() {
   const app = fromApp || !!intent?.appReturnUrl;
   return (
     <Screen className="max-w-xl">
-      <h1 className="font-serif text-[26px] font-bold">결제 결과</h1>
+      <h1 className="pt-2 text-[30px] font-extrabold leading-tight tracking-[-0.03em]">결제 결과</h1>
       <div className="mt-6">
         <ResultCard emoji="🥄" title={friendly(code)} summary={intent ? intent.orderName : undefined}
           actions={app && orderNo ? <AppReturn intent={{ orderNo, status: "FAILED", appReturnUrl: intent?.appReturnUrl }} /> : (

@@ -10,7 +10,7 @@ import { Field } from "@/ui/Field";
 import { Sheet } from "@/ui/Sheet";
 import { Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, size, usePalette } from "@/ui/theme";
+import { glass, radius, size, usePalette } from "@/ui/theme";
 
 /** 레시피 박스에 넣기/빼기. FREE 4번째 박스는 402 → 구독 안내. */
 export function CollectionSheet({ recipeId, visible, onClose }: { recipeId: number; visible: boolean; onClose: () => void }) {
@@ -102,7 +102,7 @@ export function CollectionSheet({ recipeId, visible, onClose }: { recipeId: numb
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: on, busy: busy === c.id }}
                 accessibilityLabel={`${c.name}, 레시피 ${c.count}개`}
-                style={[styles.row, { borderColor: p.line }]}
+                style={[styles.row, glass(p)]}
               >
                 <Text style={{ fontSize: 22 }}>{c.emoji ?? "📁"}</Text>
                 <View style={{ flex: 1 }}>

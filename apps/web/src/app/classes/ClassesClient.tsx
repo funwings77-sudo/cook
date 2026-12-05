@@ -15,12 +15,12 @@ export function ClassesClient() {
   const q = useAsync(() => api.classes.list(), []);
   return (
     <Screen>
-      <h1 className="font-serif text-[26px] font-bold">클래스</h1>
+      <h1 className="pt-2 text-[30px] font-extrabold leading-tight tracking-[-0.03em]">클래스</h1>
       <p className="mt-1 text-muted">셰프와 장인에게 차근차근 배워요.</p>
       <div className="mt-6">
         {q.loading ? <CardGridSkeleton count={4} /> : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
           : !q.data?.length ? <EmptyState emoji="🎓" title="곧 클래스가 열려요" />
-          : <div className="grid gap-4 md:grid-cols-2">{q.data.map((c) => <ClassCard key={c.id} c={c} />)}</div>}
+          : <div className="grid gap-4">{q.data.map((c) => <ClassCard key={c.id} c={c} />)}</div>}
       </div>
     </Screen>
   );
@@ -30,7 +30,7 @@ function ClassCard({ c }: { c: ClassCourse }) {
   const { user } = useAuth();
   const included = c.includedInMaster && user?.plan === "MASTER";
   return (
-    <Link href={`/classes/${c.id}`} className="group block overflow-hidden rounded-[22px] border border-line">
+    <Link href={`/classes/${c.id}`} className="group block overflow-hidden rounded-[22px] glass">
       <div className="aspect-[16/9]"><Cover src={c.coverUrl} alt={c.title} /></div>
       <div className="p-5">
         <h2 className="font-serif text-lg font-bold">{c.title}</h2>

@@ -15,7 +15,7 @@ import { Cover } from "@/ui/Cover";
 import { Screen } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 import { StatusPill } from "@/ui/V4";
 
 
@@ -134,14 +134,14 @@ function LiveBody({ l, setL, reload }: { l: LiveSession; setL: (l: LiveSession) 
       </View>
 
       {l.status === "CANCELED" ? (
-        <View style={[styles.card, { borderColor: p.line }]}>
+        <View style={[styles.card, glass(p)]}>
           <Text variant="h2">취소된 라이브예요</Text>
           <Text variant="body" color={p.muted}>
             결제했다면 결제 수단으로 돌려받아요.
           </Text>
         </View>
       ) : l.status === "ENDED" ? (
-        <View style={[styles.card, { borderColor: p.line }]}>
+        <View style={[styles.card, glass(p)]}>
           <Text variant="h2">끝난 라이브예요</Text>
           <Text variant="body" color={p.muted}>
             {l.replayAvailable ? (locked ? "다시 보기가 있어요. 결제하거나 마스터 패스가 있으면 볼 수 있어요." : "다시 보기가 준비돼 있어요.") : "다시 보기가 아직 없어요. 연결되면 알림으로 알려 드려요."}
@@ -149,7 +149,7 @@ function LiveBody({ l, setL, reload }: { l: LiveSession; setL: (l: LiveSession) 
           {l.replayAvailable && locked ? <WebOnly l={l} /> : null}
         </View>
       ) : (
-        <View style={[styles.card, { borderColor: p.line }]}>
+        <View style={[styles.card, glass(p)]}>
           <View style={styles.rowBetween}>
             <Text variant="title">{livePriceText(l)}</Text>
             {l.status === "LIVE" ? <StatusPill label="● 방송 중" tone="dark" /> : <StatusPill label={remainText(w.start - now)} />}

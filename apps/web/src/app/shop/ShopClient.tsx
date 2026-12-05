@@ -10,8 +10,7 @@ import { useCheckout } from "@/lib/checkout";
 import { clearCart, readCart, writeCart, type CartLine } from "@/lib/storage";
 import { Cover } from "@/components/Cover";
 import { Sheet } from "@/components/Sheet";
-import { SplitView } from "@/components/SplitView";
-import { Chip, PrimaryButton, Screen, SecondaryButton } from "@/components/ui";
+import { Chip, Headline, IconCircle, PrimaryButton, Screen, SecondaryButton, TopBar } from "@/components/ui";
 import { CardGridSkeleton, EmptyState, ErrorState } from "@/components/states";
 import { MinusIcon, PlusIcon, XIcon } from "@/components/Icons";
 import { Stars, useCouponPicker } from "@/components/v4ui";
@@ -57,12 +56,13 @@ export function ShopClient() {
 
   return (
     <Screen>
-      <h1 className="font-serif text-[26px] font-bold">마켓</h1>
-      <p className="mt-1 text-muted">레시피에 쓰는 재료와 도구를 골라요.</p>
+      <TopBar title="마켓" right={count > 0 ? <IconCircle label={`장바구니 ${count}개`} onClick={() => setCartOpen(true)} dot>🧺</IconCircle> : undefined} />
+      <Headline className="mt-2" soft="레시피에 쓰는" strong="재료와 도구" />
+      <p className="mt-2 text-[15px] text-muted">레시피에 쓰는 재료와 도구를 골라요.</p>
       <div className="mt-4">
-        <SplitView paneLabel="장바구니" pane={<div className="hidden lg:block"><CartPanel cart={cart} /></div>}>
+        <>
           {cats.length > 1 && (
-            <div className="flex flex-wrap gap-2">
+            <div className="no-scrollbar -mx-[18px] flex gap-2 overflow-x-auto px-[18px]">
               <Chip selected={cat === null} onClick={() => setCat(null)}>모두</Chip>
               {cats.map((c) => <Chip key={c} selected={cat === c} onClick={() => setCat(c)}>{catLabel[c]}</Chip>)}
             </div>
@@ -70,24 +70,24 @@ export function ShopClient() {
           <div className="mt-6">
             {q.loading || !ready ? <CardGridSkeleton /> : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
               : !list.length ? <EmptyState emoji="🧺" title="아직 상품이 없어요" />
-              : <div className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3">{list.map((p) => (
+              : <div className="grid grid-cols-2 gap-3">{list.map((p) => (
                   <ProductCard key={p.id} p={p} coupon={promoProducts.has(p.id)} inCart={cart.lines.find((l) => l.productId === p.id)?.qty ?? 0} onAdd={() => { cart.add(p); setToast(`장바구니에 담았어요 · ${p.title}`); }} />
                 ))}</div>}
           </div>
           <p className="mt-8 text-[13px] text-muted">상품은 각 판매자가 팔고 배송해요. 전통주는 성인 확인 후 법에서 정한 방법으로만 팔아요.</p>
-        </SplitView>
+        </>
       </div>
 
       {/* 좁은 화면: 장바구니 막대 → 시트 */}
       {count > 0 && (
-        <div className="fixed inset-x-0 bottom-[92px] z-30 px-4 md:bottom-4 lg:hidden">
-          <button type="button" onClick={() => setCartOpen(true)} className="anim-fade mx-auto flex min-h-14 w-full max-w-md items-center justify-between rounded-[28px] bg-inverse px-6 font-bold text-inverse-fg shadow-[0_10px_30px_rgba(0,0,0,0.2)]">
+        <div className="in-col fixed bottom-[96px] z-30 px-4">
+          <button type="button" onClick={() => setCartOpen(true)} className="anim-fade flex min-h-14 w-full items-center justify-between rounded-full bg-inverse px-6 font-bold text-inverse-fg shadow-[0_10px_30px_rgba(0,0,0,0.2)]">
             <span>장바구니 {count}개</span><span>{won(total)}</span>
           </button>
         </div>
       )}
       <Sheet open={cartOpen} onClose={() => setCartOpen(false)} title="장바구니"><CartPanel cart={cart} bare /></Sheet>
-      {toast && <div role="status" className="anim-fade fixed inset-x-0 bottom-[160px] z-40 mx-auto w-fit max-w-[90vw] rounded-[20px] bg-inverse px-4 py-3 text-[15px] font-semibold text-inverse-fg md:bottom-24">{toast}</div>}
+      {toast && <div className="in-col pointer-events-none fixed bottom-[164px] z-40 flex justify-center px-4"><div role="status" className="anim-fade w-fit rounded-full bg-inverse px-5 py-3 text-[15px] font-semibold text-inverse-fg shadow-soft">{toast}</div></div>}
     </Screen>
   );
 }
@@ -148,13 +148,13 @@ function CartPanel({ cart, bare }: { cart: ReturnType<typeof useCart>; bare?: bo
 
 function ProductCard({ p, inCart, onAdd, coupon }: { p: Product; inCart: number; onAdd: () => void; coupon?: boolean }) {
   return (
-    <article id={`product-${p.id}`} className="scroll-mt-24">
+    <article id={`product-${p.id}`} className="glass scroll-mt-24 rounded-[28px] p-2 shadow-soft">
       <Link href={`/shop/${p.id}`} aria-label={`${p.title} 자세히 보기`} className="block aspect-square overflow-hidden rounded-[22px]"><Cover src={p.imageUrl} alt={p.title} category={p.category === "TRADITIONAL_LIQUOR" ? "FERMENTATION" : "COOKING"} /></Link>
-      <h2 className="mt-2 line-clamp-2 text-[16px] font-bold leading-snug"><Link href={`/shop/${p.id}`} className="hover:underline">{p.title}</Link></h2>
-      <p className="text-[13px] text-muted">{p.seller.displayName}</p>
-      <Stars value={p.rating} count={p.reviewCount} />
-      {coupon && <Link href={`/shop/${p.id}#coupons`} className="mt-1 inline-flex min-h-8 items-center gap-1 rounded-[20px] border border-line px-2 text-[12px] font-bold">쿠폰 받기 · 광고</Link>}
-      <p className="mt-1 font-extrabold">{won(p.priceKrw)}</p>
+      <h2 className="mt-2 line-clamp-2 px-1 text-[16px] font-bold leading-snug"><Link href={`/shop/${p.id}`} className="hover:underline">{p.title}</Link></h2>
+      <p className="px-1 text-[13px] text-muted">{p.seller.displayName}</p>
+      <Stars value={p.rating} count={p.reviewCount} className="px-1" />
+      {coupon && <Link href={`/shop/${p.id}#coupons`} className="mt-1 inline-flex min-h-8 items-center gap-1 rounded-full glass px-2 text-[12px] font-bold">쿠폰 받기 · 광고</Link>}
+      <p className="mt-1 px-1 font-extrabold">{won(p.priceKrw)}</p>
       <SecondaryButton onClick={onAdd} disabled={p.stock <= 0 || (p.stock > 0 && inCart >= p.stock)} className="mt-2 w-full">
         {p.stock <= 0 ? "품절" : inCart ? `담기 (${inCart}개 담음)` : "담기"}
       </SecondaryButton>

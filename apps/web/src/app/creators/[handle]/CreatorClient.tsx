@@ -58,10 +58,10 @@ export function CreatorClient({ handle }: { handle: string }) {
             {p.classes.length > 0 && (
               <>
                 <SectionTitle>클래스</SectionTitle>
-                <ul className="grid gap-3 md:grid-cols-2">
+                <ul className="grid gap-3">
                   {p.classes.map((c) => (
                     <li key={c.id}>
-                      <Link href={`/classes/${c.id}`} className="flex gap-3 rounded-[22px] border border-line p-3">
+                      <Link href={`/classes/${c.id}`} className="flex gap-3 rounded-[22px] glass p-3">
                         <span className="h-20 w-28 shrink-0 overflow-hidden rounded-[14px]"><Cover src={c.coverUrl} alt="" iconSize={24} /></span>
                         <span className="min-w-0">
                           <span className="block font-serif font-bold leading-snug">{c.title}</span>

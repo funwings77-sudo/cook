@@ -8,7 +8,7 @@ import { SecondaryButton } from "@/ui/Button";
 import { Screen } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 
 /** 내 지원 현황. */
 export default function MyApplications() {
@@ -28,7 +28,7 @@ export default function MyApplications() {
               key={a.id}
               onPress={() => router.push({ pathname: "/jobs/[id]", params: { id: String(a.job.id) } })}
               accessibilityRole="button"
-              style={[styles.row, { borderColor: p.line }]}
+              style={[styles.row, glass(p)]}
             >
               <Text variant="caption" color={p.muted}>
                 {a.job.studio.name} · {dayLabel(a.createdAt)}

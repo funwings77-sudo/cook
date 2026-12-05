@@ -18,7 +18,7 @@ import { ResultCard } from "@/ui/ResultCard";
 import { Sheet } from "@/ui/Sheet";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { color, radius, size, usePalette } from "@/ui/theme";
+import { color, glass, radius, size, usePalette } from "@/ui/theme";
 
 // ───────── 1인분 영양(추정) ─────────
 export function NutritionCard({ r }: { r: RecipeDetail }) {
@@ -34,7 +34,7 @@ export function NutritionCard({ r }: { r: RecipeDetail }) {
     ["나트륨", `${Math.round(n.sodiumMg)}mg`],
   ];
   return (
-    <View style={[styles.card, { borderColor: p.line }]} accessibilityLabel={`1인분 영양${est ? " 추정" : ""}, ${cells.map((c) => c.join(" ")).join(", ")}`}>
+    <View style={[styles.card, glass(p)]} accessibilityLabel={`1인분 영양${est ? " 추정" : ""}, ${cells.map((c) => c.join(" ")).join(", ")}`}>
       <View style={styles.rowBetween}>
         <Text variant="bodyBold">1인분 영양</Text>
         {est ? (
@@ -87,7 +87,7 @@ export function NoteCard({ recipeId }: { recipeId: number }) {
     }
   };
   return (
-    <View style={[styles.card, { borderColor: p.line }]}>
+    <View style={[styles.card, glass(p)]}>
       <View style={styles.rowBetween}>
         <Text variant="bodyBold">
           <Ionicons name="lock-closed-outline" size={14} /> 나만 보는 메모
@@ -139,7 +139,7 @@ export function IngredientSheet({ recipeId, ingredient, onClose }: { recipeId: n
           {res ? (
             res.options.length ? (
               res.options.map((o) => (
-                <View key={o.name} style={[styles.card, { borderColor: p.line }]}>
+                <View key={o.name} style={[styles.card, glass(p)]}>
                   <View style={styles.rowBetween}>
                     <Text variant="bodyBold">{o.name}</Text>
                     <Text variant="caption" color={p.muted}>
@@ -230,7 +230,7 @@ export function CookReviews({ r, onReport }: { r: RecipeDetail; onReport: (t: { 
       ) : items && items.length ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}>
           {items.map((c) => (
-            <View key={c.id} style={[styles.review, { borderColor: p.line }]}>
+            <View key={c.id} style={[styles.review, glass(p)]}>
               {c.photoUrl || c.videoUrl ? (
                 <Pressable
                   onPress={() => (c.videoUrl ? setVideo(c.videoUrl) : undefined)}
@@ -431,11 +431,11 @@ function WriteReviewSheet({ recipeId, visible, onClose, onDone }: { recipeId: nu
 }
 
 const styles = StyleSheet.create({
-  card: { borderWidth: 1, borderRadius: radius.card, padding: 14, gap: 8 },
+  card: { borderRadius: radius.card, padding: 16, gap: 8 },
   rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
   nutriRow: { flexDirection: "row", justifyContent: "space-between" },
   nutriCell: { alignItems: "center", flex: 1 },
-  review: { width: 240, borderWidth: 1, borderRadius: radius.card, padding: 12, gap: 6 },
+  review: { width: 240, borderRadius: radius.card, padding: 12, gap: 6 },
   reviewMedia: { width: "100%", aspectRatio: 1.3, borderRadius: radius.small, overflow: "hidden", alignItems: "center", justifyContent: "center" },
   play: { width: 44, height: 44, borderRadius: 22, backgroundColor: "rgba(0,0,0,0.55)", alignItems: "center", justifyContent: "center" },
   reply: { borderRadius: 10, padding: 8, gap: 2 },

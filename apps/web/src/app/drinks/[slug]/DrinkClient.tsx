@@ -37,9 +37,9 @@ export function DrinkClient({ slug }: { slug: string }) {
             <p className="mt-1 text-[15px] text-muted">{d.alcoholic ? (d.abvRange ? `도수 ${d.abvRange}` : "술") : "무알코올"}</p>
             <p className="mt-4 whitespace-pre-line text-[16px] leading-7">{d.description}</p>
             {d.flavors.length > 0 && (
-              <div className="mt-4 flex flex-wrap gap-2">{d.flavors.map((f) => <span key={f} className="rounded-[20px] bg-stone px-3 py-1.5 text-[14px] font-semibold">{flavorLabel[f]}</span>)}</div>
+              <div className="mt-4 flex flex-wrap gap-2">{d.flavors.map((f) => <span key={f} className="rounded-full bg-stone px-3 py-1.5 text-[14px] font-semibold">{flavorLabel[f]}</span>)}</div>
             )}
-            {d.guideSlug && <Link href={`/guides/${encodeURIComponent(d.guideSlug)}`} className="mt-5 inline-flex min-h-12 items-center rounded-[28px] border border-line px-5 font-bold">📖 직접 빚는 법 보기</Link>}
+            {d.guideSlug && <Link href={`/guides/${encodeURIComponent(d.guideSlug)}`} className="mt-5 inline-flex min-h-12 items-center rounded-[28px] glass px-5 font-bold">📖 직접 빚는 법 보기</Link>}
             {d.alcoholic && <SafetyNotice className="mt-5" title="술은 적당히, 성인만">판매하려면 주류 제조면허가 필요해요. 집에서 증류는 하지 않아요.</SafetyNotice>}
             <SectionTitle>이 음료와 어울리는 레시피</SectionTitle>
             {q.data.recipes.length ? <FeedGrid items={q.data.recipes} /> : <EmptyState emoji="🍽️" title="아직 연결된 레시피가 없어요" />}

@@ -13,7 +13,7 @@ import { Cover } from "@/ui/Cover";
 import { Screen } from "@/ui/Screen";
 import { EmptyState } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 
 /** 장바구니(실물 상품) → 웹 결제(토스). */
 export default function Cart() {
@@ -67,7 +67,7 @@ export default function Cart() {
     >
       {items.length ? (
         items.map((i) => (
-          <View key={i.productId} style={[styles.row, { borderColor: p.line }]}>
+          <View key={i.productId} style={[styles.row, glass(p)]}>
             <Cover uri={i.imageUrl} style={styles.img} rounded={14} />
             <View style={{ flex: 1, gap: 2 }}>
               <Text variant="bodyBold" numberOfLines={2}>

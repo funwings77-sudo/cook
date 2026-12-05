@@ -12,7 +12,7 @@ import { flavorLabel, rememberProduct } from "@/lib/v4labels";
 import { SecondaryButton } from "@/ui/Button";
 import { Cover } from "@/ui/Cover";
 import { Text } from "@/ui/Text";
-import { radius, size, usePalette } from "@/ui/theme";
+import { glass, radius, size, usePalette } from "@/ui/theme";
 import { StatusPill } from "@/ui/V4";
 
 /** 이 레시피에 쓰는 도구 + 마켓 주방용품 중 맞는 상품. 없거나 못 불러오면 숨긴다. */
@@ -43,7 +43,7 @@ export function RecipeToolsCard({ recipeId }: { recipeId: number }) {
           }}
           accessibilityRole="button"
           accessibilityLabel={`${x.title}, ${won(x.priceKrw)}. 상품 보기`}
-          style={[styles.product, { borderColor: p.line }]}
+          style={[styles.product, glass(p)]}
         >
           <Cover uri={x.imageUrl} style={styles.img} rounded={12} />
           <View style={{ flex: 1 }}>
@@ -115,7 +115,7 @@ export function RecipePairingsCard({ r }: { r: RecipeDetail }) {
               onPress={() => router.push({ pathname: "/drinks/[slug]", params: { slug: d.drink.slug } })}
               accessibilityRole="button"
               accessibilityLabel={`${d.drink.name}, ${d.reason}`}
-              style={[styles.product, { borderColor: p.line }]}
+              style={[styles.product, glass(p)]}
             >
               <Ionicons name={d.drink.alcoholic ? "wine-outline" : "cafe-outline"} size={24} color={p.text} />
               <View style={{ flex: 1 }}>
@@ -137,6 +137,6 @@ const styles = StyleSheet.create({
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
   rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   more: { minHeight: size.touchMin, justifyContent: "center", paddingHorizontal: 8 },
-  product: { flexDirection: "row", alignItems: "center", gap: 12, borderWidth: 1, borderRadius: radius.card, padding: 10, minHeight: size.buttonH },
+  product: { flexDirection: "row", alignItems: "center", gap: 12, borderRadius: radius.card, padding: 10, minHeight: size.buttonH },
   img: { width: 56, height: 56 },
 });

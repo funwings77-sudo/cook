@@ -12,7 +12,7 @@ import { EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { PageHead } from "@/components/v3ui";
 import { SearchIcon } from "@/components/Icons";
 
-const selectCls = "h-12 rounded-[20px] bg-stone px-3 text-[15px] font-semibold text-fg";
+const selectCls = "h-12 rounded-full bg-stone px-3 text-[15px] font-semibold text-fg";
 
 export function JobsClient() {
   const [text, setText] = useState("");
@@ -50,7 +50,7 @@ export function JobsClient() {
         <input value={text} onChange={(e) => setText(e.target.value)} type="search" placeholder="예: 페이스트리, 한식 조리" className="h-full flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted" />
       </label>
       <div className="mt-3 flex flex-wrap gap-2">
-        <label><span className="sr-only">지역</span><input value={region} onChange={(e) => setRegion(e.target.value)} placeholder="지역 (예: 서울)" className="h-12 w-40 rounded-[20px] bg-stone px-4 text-[15px] outline-none" /></label>
+        <label><span className="sr-only">지역</span><input value={region} onChange={(e) => setRegion(e.target.value)} placeholder="지역 (예: 서울)" className="h-12 w-40 rounded-full bg-stone px-4 text-[15px] outline-none" /></label>
         <select aria-label="직무" className={selectCls} value={role} onChange={(e) => setRole(e.target.value as JobRole | "")}>
           <option value="">모든 직무</option>
           {JOB_ROLES.map((r) => <option key={r} value={r}>{jobRoleLabel[r]}</option>)}
@@ -70,9 +70,9 @@ export function JobsClient() {
                   <li key={j.id}>
                     <Link href={`/jobs/${j.id}`} className={`block rounded-[22px] border p-5 ${j.featured ? "border-fg" : "border-line"}`}>
                       <p className="flex flex-wrap items-center gap-1.5 text-[12px] font-bold">
-                        {j.featured && <span className="rounded-[20px] bg-tile-butter px-2 leading-5">추천 공고</span>}
-                        <span className="rounded-[20px] bg-stone px-2 leading-5">{jobRoleLabel[j.role]}</span>
-                        <span className="rounded-[20px] bg-stone px-2 leading-5">{employmentLabel[j.employment]}</span>
+                        {j.featured && <span className="rounded-full bg-tile-butter px-2 leading-5">추천 공고</span>}
+                        <span className="rounded-full bg-stone px-2 leading-5">{jobRoleLabel[j.role]}</span>
+                        <span className="rounded-full bg-stone px-2 leading-5">{employmentLabel[j.employment]}</span>
                         {j.appliedByMe && <span className="text-olive dark:text-ok">✓ 지원함</span>}
                       </p>
                       <p className="mt-2 font-serif text-[18px] font-bold leading-snug">{j.title}</p>
@@ -81,7 +81,7 @@ export function JobsClient() {
                   </li>
                 ))}
               </ul>
-              {items.length < total && <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[28px] border border-line font-bold disabled:opacity-50">{loading ? "불러오는 중…" : "더 보기"}</button>}
+              {items.length < total && <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[28px] glass font-bold disabled:opacity-50">{loading ? "불러오는 중…" : "더 보기"}</button>}
             </>
           )}
       </div>

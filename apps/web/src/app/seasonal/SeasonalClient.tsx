@@ -27,7 +27,7 @@ export function SeasonalClient() {
       <div className="no-scrollbar -mx-[18px] mt-5 flex gap-2 overflow-x-auto px-[18px]" role="group" aria-label="달 고르기">
         {MONTHS.map((m) => (
           <button key={m} type="button" onClick={() => setMonth(m)} aria-pressed={month === m}
-            className={`min-h-12 min-w-12 shrink-0 rounded-[20px] px-3 text-[15px] font-semibold ${month === m ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>{m}월</button>
+            className={`min-h-12 min-w-12 shrink-0 rounded-full px-3 text-[15px] font-semibold ${month === m ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>{m}월</button>
         ))}
       </div>
 
@@ -37,9 +37,9 @@ export function SeasonalClient() {
           <>
             <SectionTitle>이달의 절기</SectionTitle>
             {!f.solarTerms.length ? <p className="text-muted">이달의 절기 정보가 아직 없어요.</p> : (
-              <div className="grid gap-3 md:grid-cols-2">
+              <div className="grid gap-3">
                 {f.solarTerms.map((t) => (
-                  <article key={t.name} className="rounded-[22px] border border-line p-5">
+                  <article key={t.name} className="rounded-[22px] glass p-5">
                     <p className="text-[13px] font-semibold text-muted">{dateText(t.date)}</p>
                     <h3 className="font-serif text-[22px] font-bold">{t.name}{t.hanja && <span className="ml-2 text-[15px] font-normal text-muted">{t.hanja}</span>}</h3>
                     <p className="mt-2 text-[15px]">{t.description}</p>
@@ -53,7 +53,7 @@ export function SeasonalClient() {
             {!f.ingredients.length ? <p className="text-muted">이달의 제철 재료를 준비하고 있어요.</p> : (
               <div className="flex flex-wrap gap-2">
                 {f.ingredients.map((i) => (
-                  <Link key={i.slug} href={`/ingredients/${encodeURIComponent(i.slug)}`} className="inline-flex min-h-12 items-center rounded-[20px] border border-line px-4 text-[15px] font-semibold hover:bg-stone">{i.name}</Link>
+                  <Link key={i.slug} href={`/ingredients/${encodeURIComponent(i.slug)}`} className="inline-flex min-h-12 items-center rounded-full glass px-4 text-[15px] font-semibold">{i.name}</Link>
                 ))}
               </div>
             )}
@@ -64,9 +64,9 @@ export function SeasonalClient() {
             {f.drinks && f.drinks.filter((d) => !d.alcoholic || adult).length > 0 && (
               <>
                 <SectionTitle action={<Link href="/drinks" className="min-h-12 px-2 text-[14px] font-semibold text-muted">음료 모두 보기</Link>}>절기·명절 음료</SectionTitle>
-                <ul className="grid gap-3 md:grid-cols-2">
+                <ul className="grid gap-3">
                   {f.drinks.filter((d) => !d.alcoholic || adult).map((d) => (
-                    <li key={d.name} className="rounded-[22px] border border-line p-5">
+                    <li key={d.name} className="rounded-[22px] glass p-5">
                       <p className="text-[13px] font-semibold text-muted">{d.occasion} · {d.alcoholic ? "술" : "무알코올"}</p>
                       <h3 className="mt-0.5 font-serif text-[20px] font-bold">{d.name}</h3>
                       <p className="mt-1 text-[15px]">{d.description}</p>
@@ -81,7 +81,7 @@ export function SeasonalClient() {
             {f.guides.length > 0 && (
               <>
                 <SectionTitle action={<Link href="/guides" className="min-h-12 px-2 text-[14px] font-semibold text-muted">가이드 모두 보기</Link>}>손질·보관 가이드</SectionTitle>
-                <div className="grid gap-3 md:grid-cols-2">{f.guides.map((g) => <GuideCardView key={g.slug} g={g} />)}</div>
+                <div className="grid gap-3">{f.guides.map((g) => <GuideCardView key={g.slug} g={g} />)}</div>
               </>
             )}
           </>

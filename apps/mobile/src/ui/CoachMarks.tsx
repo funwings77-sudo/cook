@@ -17,17 +17,18 @@ export function CoachMarks() {
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const m = MARKS[i];
-  const barW = Math.min(width - 36, 480);
-  const left0 = (width - barW) / 2 + 8;
-  const itemW = (barW - 16) / 4;
-  const centerX = left0 + itemW * m.tab + itemW / 2;
+  // v5 떠 있는 탭: 가운데 정렬된 짧은 막대. 홈 탭(선택, 약 100px 알약) + 원형 탭 3개(52px), 사이 6px.
+  const ON_W = 100;
+  const barW = 6 + ON_W + 3 * (6 + 52) + 6;
+  const left0 = (width - barW) / 2 + 6;
+  const centerX = m.tab === 0 ? left0 + ON_W / 2 : left0 + ON_W + 6 + (m.tab - 1) * 58 + 26;
   const bubbleW = Math.min(280, width - 36);
   const bubbleLeft = Math.max(18, Math.min(width - 18 - bubbleW, centerX - bubbleW / 2));
   const next = () => (i < MARKS.length - 1 ? setI(i + 1) : setPrefs({ coachSeen: true }));
   return (
     <Modal transparent visible animationType="fade" statusBarTranslucent onRequestClose={() => setPrefs({ coachSeen: true })}>
       <Pressable style={styles.backdrop} onPress={next} accessibilityRole="button" accessibilityLabel={`${m.text} 눌러서 다음`}>
-        <View style={{ position: "absolute", bottom: Math.max(insets.bottom, 12) + 84, left: bubbleLeft, width: bubbleW }}>
+        <View style={{ position: "absolute", bottom: insets.bottom + 16 + 64 + 14, left: bubbleLeft, width: bubbleW }}>
           <View style={[styles.bubble, floatingShadow]}>
             <Text variant="bodyBold" color={color.ink}>
               {m.text}

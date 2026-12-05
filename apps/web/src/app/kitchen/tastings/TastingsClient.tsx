@@ -58,7 +58,7 @@ export function TastingsClient() {
                   : !items.length ? <EmptyState emoji="🍶" title="아직 기록이 없어요" body="맛을 점수로 남겨 두면 내 취향을 알 수 있어요." action={<div className="w-64"><PrimaryButton onClick={() => setEdit("new")}>첫 기록 남기기</PrimaryButton></div>} />
                   : (
                     <>
-                      <ul className="divide-y divide-line rounded-[22px] border border-line">
+                      <ul className="divide-y divide-line rounded-[22px] glass">
                         {items.map((n) => (
                           <li key={n.id}>
                             <button type="button" onClick={() => setEdit(n)} className="flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left">
@@ -100,10 +100,10 @@ function StatsPane({ s, adult }: { s: AsyncState<TastingStats>; adult: boolean }
   if (s.loading) return <Skeleton className="h-64" />;
   if (s.error) return <ErrorState compact error={s.error} onRetry={s.reload} />;
   const d = s.data;
-  if (!d || d.total === 0) return <section className="rounded-[22px] border border-line p-5 text-[15px] text-muted">기록이 쌓이면 종류별 평균 별점과 맛 점수를 보여 드려요.</section>;
+  if (!d || d.total === 0) return <section className="rounded-[22px] glass p-5 text-[15px] text-muted">기록이 쌓이면 종류별 평균 별점과 맛 점수를 보여 드려요.</section>;
   const byKind = d.byKind.filter((k) => adult || !ALCOHOL_TASTING_KINDS.includes(k.kind));
   return (
-    <section className="space-y-4 rounded-[22px] border border-line p-5">
+    <section className="space-y-4 rounded-[22px] glass p-5">
       <h2 className="font-extrabold">내 기록 {d.total}개</h2>
       <div>
         <p className="mb-2 text-[13px] font-bold text-muted">평균 맛 점수</p>
@@ -185,7 +185,7 @@ function TastingForm({ base, kinds, adult, onSaved }: { base: TastingNote | null
       <Field label="만든 곳(선택)" hint="직접 적는 글이에요"><input value={maker} onChange={(e) => setMaker(e.target.value)} maxLength={60} className={inputCls} /></Field>
       {alcohol && adult && <Field label="도수 %(선택)"><input value={abv} onChange={(e) => setAbv(e.target.value)} inputMode="decimal" className={inputCls} /></Field>}
       <div><span className="mb-1 block text-[15px] font-bold">별점</span><StarInput value={rating} onChange={setRating} /></div>
-      <fieldset className="space-y-1 rounded-[22px] border border-line p-4">
+      <fieldset className="space-y-1 rounded-[22px] glass p-4">
         <legend className="px-1 text-[15px] font-bold">맛 점수(0~5)</legend>
         {SCORE_KEYS.map((k) => <ScoreSlider key={k} label={tastingScoreLabel[k]} value={scores[k]} onChange={(n) => setScores((s) => ({ ...s, [k]: n }))} />)}
       </fieldset>

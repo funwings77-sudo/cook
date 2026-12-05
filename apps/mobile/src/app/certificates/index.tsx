@@ -9,7 +9,7 @@ import { SecondaryButton } from "@/ui/Button";
 import { Screen } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, size, usePalette } from "@/ui/theme";
+import { glass, radius, size, usePalette } from "@/ui/theme";
 
 /** 내 수료 확인서. */
 export default function Certificates() {
@@ -29,7 +29,7 @@ export default function Certificates() {
               key={c.code}
               onPress={() => router.push({ pathname: "/certificates/[code]", params: { code: c.code } })}
               accessibilityRole="button"
-              style={[styles.row, { borderColor: p.line }]}
+              style={[styles.row, glass(p)]}
             >
               <Ionicons name="ribbon-outline" size={24} color={p.text} />
               <View style={{ flex: 1 }}>

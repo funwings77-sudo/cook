@@ -6,7 +6,7 @@ import { minutesLabel } from "@/lib/recipes";
 import { liveAccessLabel, livePriceText, liveStatusLabel } from "@/lib/v4labels";
 import { Cover } from "@/ui/Cover";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 import { Countdown, StatusPill } from "@/ui/V4";
 
 /** 라이브 카드 한 줄(목록 · 내 라이브). */
@@ -17,7 +17,7 @@ export function LiveRow({ l }: { l: LiveSession }) {
       onPress={() => router.push({ pathname: "/lives/[id]", params: { id: String(l.id) } })}
       accessibilityRole="button"
       accessibilityLabel={`${l.title}, ${l.creator.displayName}, ${dateTimeLabel(l.startsAt)}, ${livePriceText(l)}${l.rsvpByMe ? ", 신청함" : ""}`}
-      style={({ pressed }) => [styles.row, { borderColor: p.line, opacity: pressed ? 0.85 : 1 }]}
+      style={({ pressed }) => [styles.row, glass(p), { opacity: pressed ? 0.85 : 1 }]}
     >
       <Cover uri={l.coverUrl} style={styles.cover} rounded={14} />
       <View style={{ flex: 1, gap: 3 }}>

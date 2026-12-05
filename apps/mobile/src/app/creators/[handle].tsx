@@ -15,7 +15,7 @@ import { Cover } from "@/ui/Cover";
 import { Screen, Section } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, size, usePalette } from "@/ui/theme";
+import { glass, radius, size, usePalette } from "@/ui/theme";
 
 /** 크리에이터 페이지: 소개 · 팔로우 · 레시피 · 클래스. */
 export default function CreatorPage() {
@@ -77,7 +77,7 @@ export default function CreatorPage() {
         </View>
       </View>
       {c.bio ? <Text variant="body">{c.bio}</Text> : null}
-      <View style={[styles.stats, { borderColor: p.line }]}>
+      <View style={[styles.stats, glass(p)]}>
         <Stat label="팔로워" value={followers} />
         <Stat label="레시피" value={c.recipeCount} />
         <Stat label="답변한 상담" value={c.guidesAnswered} />
@@ -105,7 +105,7 @@ export default function CreatorPage() {
               key={k.id}
               onPress={() => router.push({ pathname: "/classes/[id]", params: { id: String(k.id) } })}
               accessibilityRole="button"
-              style={[styles.class, { borderColor: p.line }]}
+              style={[styles.class, glass(p)]}
             >
               <Cover uri={k.coverUrl} style={styles.classImg} rounded={12} />
               <View style={{ flex: 1 }}>

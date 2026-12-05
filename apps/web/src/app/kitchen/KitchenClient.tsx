@@ -11,7 +11,7 @@ import { dateText } from "@/lib/format";
 import { ResultCard } from "@/components/Cards";
 import { Cover } from "@/components/Cover";
 import Link from "next/link";
-import { Field, PrimaryButton, Screen, SecondaryButton, SectionTitle, inputCls } from "@/components/ui";
+import { Field, Headline, PrimaryButton, Screen, SecondaryButton, SectionTitle, TopBar, inputCls } from "@/components/ui";
 import { CardGridSkeleton, EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/states";
 import { FeedGrid } from "@/components/FeedGrid";
 import { PaywallSheet } from "@/components/PaywallSheet";
@@ -24,8 +24,9 @@ export function KitchenClient() {
   const { user, ready } = useAuth();
   return (
     <Screen>
-      <h1 className="font-serif text-[26px] font-bold">내 주방</h1>
-      <p className="mt-1 text-muted">가진 재료, 저장한 레시피, 만든 요리, 장볼 목록, 발효 중인 병을 한곳에서 봐요.</p>
+      <TopBar back={false} title="내 주방" />
+      <Headline className="mt-2" soft="오늘 주방에는" strong="무엇이 있나요?" />
+      <p className="mt-2 text-[15px] text-muted">가진 재료, 저장한 레시피, 만든 요리, 장볼 목록, 발효 중인 병을 한곳에서 봐요.</p>
       {!ready ? <Skeleton className="mt-6 h-64" /> : !user ? (
         <>
           <div className="mt-6"><LoginPrompt what="가진 재료와 저장한 레시피를 볼 수 있어요" next="/kitchen" /></div>
@@ -92,7 +93,7 @@ function Pantry() {
       {q.loading && !items ? <Skeleton className="h-72" /> : q.error && !items ? <ErrorState error={q.error} onRetry={q.reload} /> : (
         <>
           <p className="mb-3 text-[15px] text-muted">있는 재료를 눌러 골라요. {list.length}개 골랐어요.</p>
-          <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
+          <div className="grid grid-cols-4 gap-2">
             {PANTRY_ITEMS.map((p) => {
               const on = list.includes(p.name);
               return (
@@ -108,7 +109,7 @@ function Pantry() {
           {extras.length > 0 && <p className="mt-3 text-[14px] text-muted">그 밖에: {extras.join(", ")}</p>}
           <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="시간">
             {[null, 15, 30, 60].map((m) => <button key={String(m)} type="button" aria-pressed={maxMinutes === m} onClick={() => setMaxMinutes(m)}
-              className={`min-h-12 rounded-[20px] px-4 text-[15px] font-semibold ${maxMinutes === m ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>{m ? `${m}분 안에` : "시간 상관없이"}</button>)}
+              className={`min-h-12 rounded-full px-4 text-[15px] font-semibold ${maxMinutes === m ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>{m ? `${m}분 안에` : "시간 상관없이"}</button>)}
           </div>
           <div className="mt-3">
             <PrimaryButton onClick={ask} disabled={ai.busy || list.length === 0}>{ai.busy ? "찾는 중…" : "있는 재료로 뭐 만들지 보여 줘"}</PrimaryButton>
@@ -172,7 +173,7 @@ function Cooks() {
       {q.loading ? <CardGridSkeleton count={3} /> : q.error ? <ErrorState error={q.error} onRetry={q.reload} compact />
         : !list.length ? <EmptyState emoji="🍳" title="아직 기록한 요리가 없어요" body="요리를 끝내고 ‘만든 요리 기록하기’를 누르면 사진과 함께 여기에 모여요." />
         : (
-          <div className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3">
             {list.map((c) => (
               <Link key={c.id} href={`/recipes/${c.recipe.slug}`} className="block">
                 <div className="aspect-square overflow-hidden rounded-[22px]"><Cover src={c.photoUrl ?? c.recipe.coverUrl} alt={c.recipe.title} category={c.recipe.category} /></div>
@@ -195,7 +196,7 @@ function ShoppingSummary() {
   return (
     <section aria-labelledby="shop-title">
       <SectionTitle><span id="shop-title">장보기</span></SectionTitle>
-      <Link href="/shopping" className="flex min-h-16 items-center gap-4 rounded-[22px] border border-line p-5">
+      <Link href="/shopping" className="flex min-h-16 items-center gap-4 rounded-[22px] glass p-5">
         <span aria-hidden className="text-3xl">🛒</span>
         <span className="flex-1">
           {q.loading ? <span className="block text-muted">불러오는 중…</span> : q.error ? <span className="block text-muted">목록을 열어 확인해요</span>
@@ -222,7 +223,7 @@ function QuickLinks() {
   return (
     <nav aria-label="내 주방 바로 가기" className="mt-5 grid grid-cols-4 gap-2">
       {links.map((l) => (
-        <Link key={l.href} href={l.href} className="flex min-h-16 flex-col items-center justify-center gap-1 rounded-[22px] border border-line p-2 text-[14px] font-semibold hover:bg-stone">
+        <Link key={l.href} href={l.href} className="flex min-h-16 flex-col items-center justify-center gap-1 rounded-[22px] glass p-2 text-[14px] font-semibold">
           <span aria-hidden className="text-2xl">{l.emoji}</span>{l.label}
         </Link>
       ))}
@@ -302,7 +303,7 @@ function NewBatch({ onCreated, onLimit }: { onCreated: (b: FermentBatch) => void
   }
   const field = `${inputCls} bg-paper`;
   return (
-    <form onSubmit={submit} className="anim-fade mb-4 space-y-3 rounded-[22px] border border-line p-4">
+    <form onSubmit={submit} className="anim-fade mb-4 space-y-3 rounded-[22px] glass p-4">
       <Field label="무엇을 담갔나요?"><input className={field} required maxLength={40} value={name} onChange={(e) => setName(e.target.value)} placeholder="예: 배추김치, 사워도우 르방" /></Field>
       <div className="grid grid-cols-2 gap-2">
         <Field label="종류">
@@ -323,7 +324,7 @@ function NewBatch({ onCreated, onLimit }: { onCreated: (b: FermentBatch) => void
         <legend className="text-[15px] font-bold">할 일 일정(선택)</legend>
         {(kind === "MAKGEOLLI" || kind === "YAKJU") && (
           <div className="mt-2 flex flex-wrap gap-2">
-            {([1, 2, 3] as const).map((n) => <button key={n} type="button" onClick={() => prefill(n)} className="min-h-12 rounded-[20px] bg-paper px-4 text-[14px] font-semibold">{["단양주", "이양주", "삼양주"][n - 1]} 일정 넣기</button>)}
+            {([1, 2, 3] as const).map((n) => <button key={n} type="button" onClick={() => prefill(n)} className="min-h-12 rounded-full bg-paper px-4 text-[14px] font-semibold">{["단양주", "이양주", "삼양주"][n - 1]} 일정 넣기</button>)}
           </div>
         )}
         <ul className="mt-2 space-y-2">
@@ -346,7 +347,7 @@ function NewBatch({ onCreated, onLimit }: { onCreated: (b: FermentBatch) => void
 function BatchCard({ b }: { b: FermentBatch; onChange: (b: FermentBatch) => void }) {
   const cur = b.timeline.findIndex((t) => !t.done);
   return (
-    <Link href={`/kitchen/batches/${b.id}`} className="block rounded-[22px] border border-line p-5 hover:bg-stone/40">
+    <Link href={`/kitchen/batches/${b.id}`} className="block rounded-[22px] glass p-5/40">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="font-serif text-lg font-bold">{b.name}</h3>

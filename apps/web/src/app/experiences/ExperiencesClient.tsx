@@ -23,7 +23,7 @@ export function ExperiencesClient() {
         {q.loading || !ready ? <CardGridSkeleton count={4} /> : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
           : !list.length ? <EmptyState emoji="🏡" title="지금 열린 체험이 없어요" body="곧 새로운 체험이 올라와요." />
           : (
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-4">
               {list.map((e) => (
                 <Link key={e.id} href={`/experiences/${e.id}`} className="block overflow-hidden rounded-[22px] bg-stone">
                   <div className="aspect-[16/9]"><Cover src={e.coverUrl} alt={e.title} category={e.adultOnly ? "FERMENTATION" : "COOKING"} /></div>

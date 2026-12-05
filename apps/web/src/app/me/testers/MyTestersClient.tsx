@@ -49,7 +49,7 @@ function AppCard({ a: initial, onChanged }: { a: TesterApplication; onChanged: (
     ]),
   ];
   return (
-    <section className="rounded-[22px] border border-line p-5">
+    <section className="rounded-[22px] glass p-5">
       <div className="flex items-start gap-3">
         <span className="h-16 w-16 shrink-0 overflow-hidden rounded-[14px]"><Cover src={c.product.imageUrl} alt="" iconSize={22} /></span>
         <div className="min-w-0 flex-1">
@@ -66,7 +66,7 @@ function AppCard({ a: initial, onChanged }: { a: TesterApplication; onChanged: (
             <p>{a.shipping.name} · {a.shipping.phone}</p><p>{a.shipping.address}</p>
             <ShippingForm appId={a.id} initial={a.shipping} onSaved={(x) => { setA(x); onChanged(); }} bare />
           </Details>
-          <div className="mt-4 rounded-[22px] border border-line p-4">
+          <div className="mt-4 rounded-[22px] glass p-4">
             <p className="mb-2 font-bold">리뷰 남기기</p>
             <ReviewForm tester withPhoto onSubmit={async (b) => { const r = await api.testers.review(a.id, b); setA({ ...a, status: "REVIEWED" }); return r; }} />
           </div>
@@ -88,7 +88,7 @@ function ShippingForm({ appId, initial, onSaved, bare }: { appId: number; initia
     if (r) onSaved(r);
   }
   return (
-    <form onSubmit={save} className={`mt-3 space-y-3 ${bare ? "" : "rounded-[22px] border border-line p-4"}`}>
+    <form onSubmit={save} className={`mt-3 space-y-3 ${bare ? "" : "rounded-[22px] glass p-4"}`}>
       {!bare && <p className="font-bold">배송지 적기</p>}
       <p className="rounded-[14px] bg-stone px-4 py-3 text-[14px] font-semibold">🔒 브랜드만 보고 캠페인 종료 30일 뒤 지워져요.</p>
       <Field label="받는 사람"><input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={inputCls} /></Field>

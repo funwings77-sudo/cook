@@ -17,7 +17,7 @@ import { Screen, Section } from "@/ui/Screen";
 import { Sheet } from "@/ui/Sheet";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 import { CouponChips, PhotoField, RatingPicker, Stars, TesterBadge } from "@/ui/V4";
 
 /** 상품 상세: 쿠폰(광고) · 리뷰(체험단 표시) · 구매자 리뷰 쓰기 · 장바구니. */
@@ -77,7 +77,7 @@ export default function ProductScreen() {
       <Stars value={x.rating} count={x.reviewCount} />
       <CouponChips productId={x.id} />
       {x.netGrams || x.ingredientsText || x.allergens?.length ? (
-        <View style={[styles.card, { borderColor: p.line }]}>
+        <View style={[styles.card, glass(p)]}>
           {x.netGrams ? <Text variant="body">내용량 {x.netGrams}g{x.unitPricePer100gKrw ? ` · 100g당 ${won(x.unitPricePer100gKrw)}` : ""}</Text> : null}
           {x.ingredientsText ? (
             <Text variant="caption" color={p.muted}>
@@ -121,7 +121,7 @@ export default function ProductScreen() {
 function ReviewRow({ r }: { r: ProductReview }) {
   const p = usePalette();
   return (
-    <View style={[styles.card, { borderColor: p.line }]}>
+    <View style={[styles.card, glass(p)]}>
       <View style={styles.row}>
         <Text variant="caption" color="#d79a1a">
           {"★".repeat(r.rating)}

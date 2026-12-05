@@ -6,7 +6,7 @@ import { useAsync } from "@/lib/useAsync";
 import { Screen } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { usePalette } from "@/ui/theme";
+import { glass, usePalette } from "@/ui/theme";
 
 const kindLabel: Record<ImageCredit["kind"], string> = { RECIPE: "레시피", CLASS: "클래스", GUIDE: "가이드" };
 
@@ -30,7 +30,7 @@ export default function Credits() {
       ) : (
         <View>
           {list.data.map((c) => (
-            <View key={`${c.kind}:${c.key}`} style={[styles.row, { borderColor: p.line }]}>
+            <View key={`${c.kind}:${c.key}`} style={[styles.row, glass(p)]}>
               <Image source={{ uri: c.imageUrl }} style={[styles.thumb, { backgroundColor: p.surface }]} contentFit="cover" accessibilityIgnoresInvertColors />
               <View style={{ flex: 1, gap: 2 }}>
                 <Text variant="caption" color={p.muted}>{kindLabel[c.kind]}</Text>

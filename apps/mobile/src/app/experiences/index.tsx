@@ -12,7 +12,7 @@ import { IconButton } from "@/ui/Button";
 import { Cover } from "@/ui/Cover";
 import { EmptyState, ErrorState, OfflineBanner, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, space, usePalette } from "@/ui/theme";
+import { glass, radius, skyBg, space, usePalette } from "@/ui/theme";
 
 export default function Experiences() {
   const p = usePalette();
@@ -26,7 +26,7 @@ export default function Experiences() {
       <Pressable
         onPress={() => router.push({ pathname: "/experiences/[id]", params: { id: String(item.id) } })}
         accessibilityRole="button"
-        style={[styles.card, { borderColor: p.line, borderWidth: 1 }]}
+        style={[styles.card, glass(p)]}
       >
         <Cover uri={item.coverUrl} style={styles.cover} rounded={16} />
         <View style={{ flex: 1, gap: 2 }}>
@@ -44,7 +44,7 @@ export default function Experiences() {
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: p.bg, paddingTop: insets.top + 8 }}>
+    <View style={[{ flex: 1, paddingTop: insets.top + 8 }, skyBg(p)]}>
       <OfflineBanner />
       <FlashList
         data={items}

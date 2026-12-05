@@ -45,7 +45,7 @@ export function RecipeEditor({ initial, onSave, busy, error, saveLabel = "저장
     <form onSubmit={submit} className="space-y-5">
       <Field label="이름"><input className={inputCls} required maxLength={80} value={d.title} onChange={(e) => set("title", e.target.value)} placeholder="예: 엄마표 된장찌개" /></Field>
       <Field label="한 줄 소개(선택)"><input className={inputCls} maxLength={200} value={d.summary ?? ""} onChange={(e) => set("summary", e.target.value)} /></Field>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3">
         <Field label="인분"><input className={inputCls} inputMode="numeric" value={d.servings ?? ""} onChange={(e) => set("servings", num(e.target.value))} /></Field>
         <Field label="시간(분)"><input className={inputCls} inputMode="numeric" value={d.minutes ?? ""} onChange={(e) => set("minutes", num(e.target.value))} /></Field>
         <Field label="종류">
@@ -81,7 +81,7 @@ export function RecipeEditor({ initial, onSave, busy, error, saveLabel = "저장
         <legend className="mb-2 text-[15px] font-bold">만드는 순서</legend>
         <ol className="space-y-2">
           {d.steps.map((s, i) => (
-            <li key={i} className="rounded-[14px] border border-line p-2">
+            <li key={i} className="rounded-[14px] glass p-2">
               <div className="flex gap-2">
                 <span className="flex h-12 w-8 shrink-0 items-center justify-center font-extrabold">{i + 1}</span>
                 <label className="flex-1"><span className="sr-only">{i + 1}단계</span>

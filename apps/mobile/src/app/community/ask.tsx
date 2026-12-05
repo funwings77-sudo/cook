@@ -14,7 +14,7 @@ import { Chip } from "@/ui/Chip";
 import { Field } from "@/ui/Field";
 import { Screen } from "@/ui/Screen";
 import { Text } from "@/ui/Text";
-import { radius, size, usePalette } from "@/ui/theme";
+import { glass, radius, size, usePalette } from "@/ui/theme";
 
 /** 질문하기: 게시판 · 제목 · 내용 · 사진(4장까지) · 전문가 상담(구독, FREE는 402 → 페이월). */
 export default function Ask() {
@@ -88,7 +88,7 @@ export default function Ask() {
             <SecondaryButton label="사진첩" icon="images-outline" onPress={() => add(false)} style={{ flex: 1 }} />
           </View>
         ) : null}
-        <View style={[styles.expert, { borderColor: p.line }]}>
+        <View style={[styles.expert, glass(p)]}>
           <View style={{ flex: 1, gap: 2 }}>
             <Text variant="bodyBold">전문가에게 묻기</Text>
             <Text variant="caption" color={p.muted}>

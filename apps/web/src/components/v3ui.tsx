@@ -11,7 +11,7 @@ import { ArrowRight } from "./Icons";
 
 /** "추정" 표시(DESIGN: 추정치는 항상 표시). */
 export function EstimateTag({ className = "" }: { className?: string }) {
-  return <span className={`inline-flex items-center rounded-[20px] border border-line px-2 text-[12px] font-bold leading-5 text-muted ${className}`}>추정</span>;
+  return <span className={`inline-flex items-center rounded-full glass px-2 text-[12px] font-bold leading-5 text-muted ${className}`}>추정</span>;
 }
 
 /** 1인분 재료비(추정) */
@@ -26,9 +26,9 @@ export function DietBadges({ diets, allergens, max = 3, className = "" }: { diet
   if (!d.length && !a.length) return null;
   return (
     <span className={`flex flex-wrap gap-1 ${className}`}>
-      {d.map((x) => <span key={x} className="rounded-[20px] bg-tile-sage px-2 text-[12px] font-bold leading-5">{dietLabel[x]}</span>)}
+      {d.map((x) => <span key={x} className="rounded-full bg-tile-sage px-2 text-[12px] font-bold leading-5">{dietLabel[x]}</span>)}
       {a.length > 0 && (
-        <span className="rounded-[20px] border border-line px-2 text-[12px] font-semibold leading-5 text-muted" title={a.map((x) => allergenLabel[x]).join(", ")}>
+        <span className="rounded-full glass px-2 text-[12px] font-semibold leading-5 text-muted" title={a.map((x) => allergenLabel[x]).join(", ")}>
           알레르기 {a.length > 2 ? `${a.slice(0, 2).map((x) => allergenLabel[x]).join("·")} 외 ${a.length - 2}` : a.map((x) => allergenLabel[x]).join("·")}
         </span>
       )}
@@ -49,10 +49,10 @@ export function SafetyNotice({ title, children, className = "" }: { title: strin
 /** 구독이 필요할 때(402 PLAN_REQUIRED) 보여 주는 차분한 카드. */
 export function UpgradeCard({ reason, className = "" }: { reason?: string; className?: string }) {
   return (
-    <div className={`anim-fade rounded-[22px] border border-line p-5 ${className}`}>
+    <div className={`glass anim-fade rounded-[22px] p-5 ${className}`}>
       <p className="font-serif text-[18px] font-bold">구독하면 쓸 수 있어요</p>
       <p className="mt-1 text-[15px] text-muted">{reason ?? "이 기능은 구독 회원에게 열려 있어요."}</p>
-      <Link href="/pricing" className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-[28px] bg-inverse px-5 font-bold text-inverse-fg">요금제 보기 <ArrowRight size={18} /></Link>
+      <Link href="/pricing" className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-inverse px-5 font-bold text-inverse-fg">요금제 보기 <ArrowRight size={18} /></Link>
     </div>
   );
 }
@@ -111,7 +111,7 @@ export function useToast(ms = 3000) {
   const [toast, setToast] = useState<string | null>(null);
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), ms); return () => clearTimeout(t); }, [toast, ms]);
   const node = toast ? (
-    <div role="status" className="anim-fade fixed inset-x-0 bottom-[110px] z-50 mx-auto w-fit max-w-[90vw] rounded-[20px] bg-inverse px-4 py-3 text-[15px] font-semibold text-inverse-fg md:bottom-8">{toast}</div>
+    <div className="in-col pointer-events-none fixed bottom-[100px] z-50 flex justify-center px-4"><div role="status" className="anim-fade pointer-events-auto w-fit rounded-full bg-inverse px-5 py-3 text-[15px] font-semibold text-inverse-fg shadow-soft">{toast}</div></div>
   ) : null;
   return { show: setToast, node };
 }
@@ -127,7 +127,7 @@ export function UserName({ u, className = "" }: { u: PublicUser; className?: str
           : u.displayName.slice(0, 1)}
       </span>
       <span className="font-bold">{u.displayName}</span>
-      {u.badge && <span className={`rounded-[20px] px-2 text-[12px] font-bold leading-5 ${u.badge === "EXPERT" ? "bg-olive text-white" : "bg-stone"}`}>{badgeLabel[u.badge]}</span>}
+      {u.badge && <span className={`rounded-full px-2 text-[12px] font-bold leading-5 ${u.badge === "EXPERT" ? "bg-olive text-white" : "bg-stone"}`}>{badgeLabel[u.badge]}</span>}
     </span>
   );
 }
@@ -147,7 +147,7 @@ export function StarInput({ value, onChange, label = "별점" }: { value: number
 /** 사진·영상 고르기(숨긴 input + 48px 버튼) */
 export function FilePick({ accept, label, onPick, disabled, multiple }: { accept: string; label: string; onPick: (files: File[]) => void; disabled?: boolean; multiple?: boolean }) {
   return (
-    <label className={`inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-[28px] border border-line px-5 text-[15px] font-bold ${disabled ? "pointer-events-none opacity-50" : ""}`}>
+    <label className={`glass inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-[15px] font-bold ${disabled ? "pointer-events-none opacity-50" : ""}`}>
       {label}
       <input type="file" accept={accept} multiple={multiple} className="sr-only" disabled={disabled}
         onChange={(e) => { const fs = Array.from(e.target.files ?? []); e.target.value = ""; if (fs.length) onPick(fs); }} />
@@ -158,7 +158,7 @@ export function FilePick({ accept, label, onPick, disabled, multiple }: { accept
 /** 접히는 '자세히 보기' */
 export function Details({ summary = "자세히 보기", children, className = "" }: { summary?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <details className={`group rounded-[22px] border border-line ${className}`}>
+    <details className={`glass group rounded-[22px] ${className}`}>
       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-5 text-[15px] font-bold">
         {summary}<span aria-hidden className="transition-transform group-open:rotate-180">⌄</span>
       </summary>
@@ -170,9 +170,9 @@ export function Details({ summary = "자세히 보기", children, className = ""
 /** 페이지 머리말(세리프 큰 제목 + 한 줄 설명) */
 export function PageHead({ title, sub, action }: { title: ReactNode; sub?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="flex items-end justify-between gap-3">
-      <div>
-        <h1 className="font-serif text-[26px] font-bold leading-tight">{title}</h1>
+    <div className="flex items-end justify-between gap-3 pt-2">
+      <div className="min-w-0">
+        <h1 className="text-[30px] font-extrabold leading-tight tracking-[-0.03em]">{title}</h1>
         {sub && <p className="mt-1 text-muted">{sub}</p>}
       </div>
       {action}

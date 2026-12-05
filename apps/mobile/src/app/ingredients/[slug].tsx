@@ -16,7 +16,7 @@ import { Cover } from "@/ui/Cover";
 import { Screen, Section } from "@/ui/Screen";
 import { ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 
 /** 재료 사전: 손질 · 보관 · 대체 · 영양(100g) · 제철 · 마켓 가격 비교(100g당). */
 export default function IngredientGuide() {
@@ -83,7 +83,7 @@ export default function IngredientGuide() {
       {i.substitutes.length ? (
         <Section title="대신 쓸 수 있어요">
           {i.substitutes.map((s) => (
-            <View key={s.name} style={[styles.card, { borderColor: p.line }]}>
+            <View key={s.name} style={[styles.card, glass(p)]}>
               <View style={styles.rowBetween}>
                 <Text variant="bodyBold">{s.name}</Text>
                 <Text variant="caption" color={p.muted}>
@@ -102,7 +102,7 @@ export default function IngredientGuide() {
       ) : null}
       {n ? (
         <Section title="영양 (100g, 추정)">
-          <View style={[styles.nutri, { borderColor: p.line }]}>
+          <View style={[styles.nutri, glass(p)]}>
             {(
               [
                 ["열량", `${Math.round(n.kcal)}kcal`],
@@ -131,7 +131,7 @@ export default function IngredientGuide() {
             {products.map((x: Product & { unitPricePer100gKrw?: number }) => {
               const did = added.includes(x.id);
               return (
-                <View key={x.id} style={[styles.product, { borderColor: p.line }]}>
+                <View key={x.id} style={[styles.product, glass(p)]}>
                   <Cover uri={x.imageUrl} style={styles.pImg} rounded={12} />
                   <View style={{ flex: 1 }}>
                     <Text variant="body" numberOfLines={2}>

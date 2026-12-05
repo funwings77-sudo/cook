@@ -34,7 +34,7 @@ export function PaywallSheet({ open, onClose, reason, purchase, onPurchased, tit
       <div className="mt-6 space-y-3">
         <PrimaryButton href="/pricing">요금제 보기</PrimaryButton>
         {purchase && (
-          <button type="button" onClick={buy} disabled={checkout.busy} className="min-h-14 w-full rounded-[28px] border border-line px-5 text-[16px] font-bold disabled:opacity-50">
+          <button type="button" onClick={buy} disabled={checkout.busy} className="min-h-14 w-full rounded-[28px] glass px-5 text-[16px] font-bold disabled:opacity-50">
             {checkout.busy ? "결제를 준비하는 중…" : `${purchase.label ?? "이 레시피만 사기"} · ${won(purchase.priceKrw)}`}
           </button>
         )}

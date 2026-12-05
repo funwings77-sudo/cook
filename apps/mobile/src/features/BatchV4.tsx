@@ -15,7 +15,7 @@ import { Field, NumField, num } from "@/ui/Field";
 import { ResultCard } from "@/ui/ResultCard";
 import { Sheet } from "@/ui/Sheet";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 import { StatusPill } from "@/ui/V4";
 
 const range3 = (r: [number, number]) => `${r[0].toFixed(3)}–${r[1].toFixed(3)}`;
@@ -53,7 +53,7 @@ export function StyleCard({ b, onChange }: { b: FermentBatch; onChange: (b: Ferm
       ]
     : [];
   return (
-    <View style={[styles.card, { borderColor: p.line }]}>
+    <View style={[styles.card, glass(p)]}>
       <View style={styles.rowBetween}>
         <Text variant="bodyBold">스타일</Text>
         <Text variant="caption" color={p.muted}>
@@ -158,7 +158,7 @@ export function DeviceCard({ b, onChange }: { b: FermentBatch; onChange: (connec
     }
   };
   return (
-    <View style={[styles.card, { borderColor: p.line }]}>
+    <View style={[styles.card, glass(p)]}>
       <Text variant="bodyBold">측정 기기 연결</Text>
       <Text variant="caption" color={p.muted}>
         비중계·온도계 같은 기기가 이 주소로 측정값을 보내면 기록에 자동으로 쌓여요(1분에 1번까지).
@@ -254,7 +254,7 @@ export function ShareCard({ b }: { b: FermentBatch }) {
     }
   };
   return (
-    <View style={[styles.card, { borderColor: p.line }]}>
+    <View style={[styles.card, glass(p)]}>
       <Text variant="bodyBold">레시피로 공유</Text>
       <Text variant="caption" color={p.muted}>
         재료와 일정을 다른 사람이 복사해 쓸 수 있게 공개해요. 내 기록 사진·메모는 공개되지 않아요.

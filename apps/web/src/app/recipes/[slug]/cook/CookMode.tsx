@@ -28,7 +28,7 @@ export function CookMode({ slug }: { slug: string }) {
 
   if (!q.data) {
     return (
-      <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-cook-bg p-8 text-center text-cook-text">
+      <div className="in-col fixed inset-y-0 z-50 flex flex-col items-center justify-center gap-4 bg-cook-bg p-8 text-center text-cook-text">
         {q.loading || !ready ? (
           <p className="text-xl font-bold" aria-busy="true">레시피를 펼치는 중이에요…</p>
         ) : (
@@ -142,7 +142,7 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
 
   if (!step) {
     return (
-      <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-cook-bg p-8 text-center text-cook-text">
+      <div className="in-col fixed inset-y-0 z-50 flex flex-col items-center justify-center gap-4 bg-cook-bg p-8 text-center text-cook-text">
         <p className="text-2xl font-extrabold">아직 단계가 없는 레시피예요</p>
         <Link href={`/recipes/${r.slug}`} className="flex min-h-14 items-center rounded-[28px] bg-cook-card px-6 font-bold">레시피로 돌아가기</Link>
       </div>
@@ -152,7 +152,7 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
   const needsGuardian = guardian && !adultOk && step.safety.some((t) => DANGER.has(t));
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-cook-bg text-cook-text">
+    <div className="in-col fixed inset-y-0 z-50 flex flex-col bg-cook-bg text-cook-text">
       {/* 위: 닫기 · 진행 · 음성 */}
       <div className="flex items-center gap-3 px-4 pt-[max(1rem,env(safe-area-inset-top))]">
         <button type="button" aria-label="요리 모드 닫기" onClick={() => router.push(`/recipes/${r.slug}`)} className="flex h-12 w-12 items-center justify-center rounded-full bg-cook-card"><XIcon /></button>
@@ -174,12 +174,12 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
       {voice.error && <p className="px-5 text-[14px] text-cook-muted">{voice.error}</p>}
 
       {/* 가운데: 한 단계 한 화면 */}
-      <div className="flex-1 overflow-y-auto px-5 pb-4 pt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10 lg:px-10">
+      <div className="flex-1 overflow-y-auto px-5 pb-4 pt-6">
         <div className="anim-fade mx-auto w-full max-w-2xl" key={idx}>
           {step.loopVideoUrl && (
             <video src={step.loopVideoUrl} autoPlay loop muted playsInline className="mb-5 aspect-video w-full rounded-[22px] bg-cook-card object-cover" />
           )}
-          <p className="text-[26px] font-extrabold leading-snug tracking-[-0.03em] md:text-[30px] lg:text-[36px]" aria-live="polite">{step.text}</p>
+          <p className="text-[26px] font-extrabold leading-snug tracking-[-0.03em]" aria-live="polite">{step.text}</p>
 
           {step.safety.length > 0 && (
             <ul className="mt-5 space-y-2" aria-label="안전 안내">
@@ -195,7 +195,7 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
             <div className="mt-5 rounded-[22px] bg-cook-card p-5">
               <p className="text-[15px] font-bold text-cook-muted">이 단계에 필요한 것</p>
               <ul className="mt-2 flex flex-wrap gap-2">
-                {step.needs.map((n) => <li key={n} className="rounded-[20px] bg-cook-line px-3 py-1.5 text-[17px] font-semibold">{n}</li>)}
+                {step.needs.map((n) => <li key={n} className="rounded-full bg-cook-line px-3 py-1.5 text-[17px] font-semibold">{n}</li>)}
               </ul>
             </div>
           )}
@@ -221,7 +221,7 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
                       <span className="block text-[28px] font-extrabold tabular-nums" role="timer">{t.done ? "끝났어요!" : clock(left)}</span>
                     </span>
                     {!t.done && (
-                      <button type="button" className="min-h-12 rounded-[20px] bg-cook-line px-4 font-bold"
+                      <button type="button" className="min-h-12 rounded-full bg-cook-line px-4 font-bold"
                         onClick={() => setTimers((ts) => ts.map((x) => x.id !== t.id ? x : x.endsAt ? { ...x, left: (x.endsAt - Date.now()) / 1000, endsAt: null } : { ...x, endsAt: Date.now() + x.left * 1000 }))}>
                         {t.endsAt ? "멈춤" : "계속"}
                       </button>
@@ -234,7 +234,7 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
           )}
         </div>
         {/* 넓은 화면: 전체 단계 목록(오른쪽 패널). 지금 단계는 가운데에 크게. */}
-        <aside aria-label="전체 단계" className="hidden lg:block">
+        <aside aria-label="전체 단계" className="hidden">
           <p className="mb-3 text-[15px] font-bold text-cook-muted">전체 {total}단계</p>
           <Checklist dark onPick={(i) => setIdx(i)}
             items={steps.map((st, i) => ({
@@ -257,7 +257,7 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
       </div>
 
       {needsGuardian && (
-        <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 p-4 md:items-center" role="dialog" aria-modal="true" aria-label="어른 확인">
+        <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-label="어른 확인">
           <div className="anim-sheet w-full max-w-md rounded-[28px] bg-cook-card p-6">
             <p className="flex items-center gap-2 text-[15px] font-bold text-cook-warn"><span aria-hidden className="h-3 w-3 rounded-full bg-tomato" />위험한 단계예요</p>
             <p className="mt-2 text-[24px] font-extrabold">어른이 옆에 있나요?</p>
@@ -296,7 +296,7 @@ function Complete({ recipe: r }: { recipe: RecipeDetail }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-cook-bg px-5 pb-10 pt-16 text-cook-text">
+    <div className="in-col fixed inset-y-0 z-50 overflow-y-auto bg-cook-bg px-5 pb-10 pt-16 text-cook-text">
       <div className="mx-auto max-w-md text-center">
         <div className="anim-celebrate text-7xl" aria-hidden>🎉</div>
         <h1 className="mt-4 text-[32px] font-extrabold tracking-[-0.03em]">완성했어요!</h1>

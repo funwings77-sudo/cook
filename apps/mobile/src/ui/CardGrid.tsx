@@ -24,7 +24,7 @@ export const CardGrid = memo(function CardGrid({ items }: { items: FeedItem[] })
 });
 
 const styles = StyleSheet.create({
-  wrap: { gap: 18 },
+  wrap: { gap: 12 },
   row: { flexDirection: "row", gap: 12 },
   cell: { flex: 1 },
 });

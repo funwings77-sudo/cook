@@ -16,7 +16,7 @@ import { Screen } from "@/ui/Screen";
 import { Sheet } from "@/ui/Sheet";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 import { PhotoField, RatingPicker, StatusPill } from "@/ui/V4";
 
 /** 내 체험단: 지원 상태 · 선정되면 배송지 · 받은 뒤 리뷰. */
@@ -40,7 +40,7 @@ export default function MyTesters() {
       ) : items.length ? (
         <View style={{ gap: 10 }}>
           {items.map((a) => (
-            <View key={a.id} style={[styles.card, { borderColor: p.line }]}>
+            <View key={a.id} style={[styles.card, glass(p)]}>
               <View style={styles.row}>
                 <Cover uri={a.campaign.product.imageUrl} style={styles.img} rounded={12} />
                 <View style={{ flex: 1, gap: 3 }}>

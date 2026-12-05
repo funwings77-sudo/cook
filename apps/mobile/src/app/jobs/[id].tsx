@@ -15,7 +15,7 @@ import { Screen, Section } from "@/ui/Screen";
 import { Sheet } from "@/ui/Sheet";
 import { ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 
 /** 공고 상세 + 지원(한마디 · 포트폴리오 링크 · 수료 확인서 고르기 → 확인 → 지원). */
 export default function JobDetail() {
@@ -44,7 +44,7 @@ export default function JobDetail() {
         )
       }
     >
-      <View style={[styles.card, { borderColor: p.line }]}>
+      <View style={[styles.card, glass(p)]}>
         <Row k="하는 일" v={jobRoleLabel[j.role]} />
         <Row k="고용 형태" v={employmentLabel[j.employment]} />
         <Row k="급여" v={j.salaryText} />

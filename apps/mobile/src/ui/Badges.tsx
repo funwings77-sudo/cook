@@ -3,14 +3,14 @@ import { StyleSheet, View } from "react-native";
 import { won, type RecipeCard } from "@sotdam/shared";
 import { allergenLabel, dietLabel } from "@/lib/labels";
 import { Text } from "./Text";
-import { radius, usePalette } from "./theme";
+import { glass, r5, usePalette } from "./theme";
 
 /** 작은 알약 이름표(면 대신 1px 실선). */
 export function Pill({ label, strong }: { label: string; strong?: boolean }) {
   const p = usePalette();
   return (
-    <View style={[styles.pill, strong ? { backgroundColor: p.surface, borderColor: p.surface } : { borderColor: p.line }]}>
-      <Text variant="caption" color={strong ? p.text : p.muted} numberOfLines={1}>
+    <View style={[styles.pill, strong ? { backgroundColor: p.primaryBg, borderColor: p.primaryBg } : glass(p)]}>
+      <Text variant="caption" color={strong ? p.primaryText : p.muted} numberOfLines={1}>
         {label}
       </Text>
     </View>
@@ -39,5 +39,5 @@ export const RecipeBadges = memo(function RecipeBadges({ r, compact }: { r: Reci
 
 const styles = StyleSheet.create({
   row: { flexDirection: "row", flexWrap: "wrap", gap: 4 },
-  pill: { borderWidth: 1, borderRadius: radius.chip, paddingHorizontal: 8, paddingVertical: 1 },
+  pill: { borderWidth: 1, borderRadius: r5.pill, paddingHorizontal: 10, paddingVertical: 2 },
 });

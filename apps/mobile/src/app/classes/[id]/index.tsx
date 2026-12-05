@@ -22,7 +22,7 @@ import { Screen } from "@/ui/Screen";
 import { Sheet } from "@/ui/Sheet";
 import { ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, size, usePalette } from "@/ui/theme";
+import { glass, radius, size, usePalette } from "@/ui/theme";
 
 const ACCESS: Record<ClassLessons["access"], string> = {
   OWNED: "산 클래스예요",
@@ -91,7 +91,7 @@ export default function ClassDetail() {
       <Text variant="body">{c.summary}</Text>
 
       {prog && canLearn ? (
-        <View style={[styles.card, { borderColor: p.line }]} accessibilityLabel={`진도 ${prog.percent}%, ${prog.total}강 중 ${prog.completed}강`}>
+        <View style={[styles.card, glass(p)]} accessibilityLabel={`진도 ${prog.percent}%, ${prog.total}강 중 ${prog.completed}강`}>
           <View style={styles.rowBetween}>
             <Text variant="bodyBold">내 진도</Text>
             <Text variant="bodyBold">{prog.percent}%</Text>
@@ -127,7 +127,7 @@ export default function ClassDetail() {
             .slice()
             .sort((a, b) => a.order - b.order)
             .map((l) => (
-              <View key={l.id} style={[styles.lesson, { borderColor: p.line }]}>
+              <View key={l.id} style={[styles.lesson, glass(p)]}>
                 <Pressable
                   onPress={() => openLesson(l)}
                   accessibilityRole="button"
@@ -230,7 +230,7 @@ function LessonSheet({ classId, lesson, onClose, onChanged }: { classId: number;
           <>
             <ResultCard icon="clipboard-outline" title="과제" summary={lesson.assignment} />
             {sub ? (
-              <View style={[styles.card, { borderColor: p.line }]}>
+              <View style={[styles.card, glass(p)]}>
                 <Text variant="bodyBold">
                   {SUB_STATUS[sub.status]}
                   {sub.score !== undefined ? ` · ${sub.score}점` : ""}

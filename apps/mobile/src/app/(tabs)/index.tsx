@@ -1,12 +1,13 @@
 import { useMemo, useState } from "react";
-import { Pressable, StyleSheet, TextInput, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { categoryLabel, countryName, levelLabel, type Category, type Level } from "@sotdam/shared";
+import { categoryLabel, countryName, levelLabel, type Category, type Level, type RecipeCard } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useOnline } from "@/lib/network";
 import { savedCards, useLatestProgress, useSavedMap } from "@/lib/offline";
-import { visibleCards, withAd } from "@/lib/recipes";
+import { isAd, visibleCards, withAd } from "@/lib/recipes";
+import { useUnread } from "@/lib/inbox";
 import { useIsAdult, useIsPaid, useUser } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { CardGrid } from "@/ui/CardGrid";
@@ -15,7 +16,9 @@ import { Cover } from "@/ui/Cover";
 import { Screen, Section } from "@/ui/Screen";
 import { CardGridSkeleton, EmptyState, ErrorState } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { color, fonts, radius, size, usePalette } from "@/ui/theme";
+import { color, glass, r5, size, space, usePalette } from "@/ui/theme";
+import { RecipeHeroCard } from "@/ui/RecipeCardView";
+import { GlassCard, IconCircle, SearchPill, TopBar } from "@/ui/V5";
 import { FadeIn } from "@/ui/FadeIn";
 import { RankRow } from "@/features/discover/RankRow";
 import { TextButton } from "@/ui/Button";
@@ -35,6 +38,7 @@ export default function Home() {
   const online = useOnline();
   const progress = useLatestProgress();
   const saved = useSavedMap();
+  const unread = useUnread();
 
   const [category, setCategory] = useState<Category>();
   const [country, setCountry] = useState<string>();
@@ -86,14 +90,65 @@ export default function Home() {
   const rank = (ranking.data ?? []).filter((e) => adult || !e.recipe.adultOnly).slice(0, 5);
   const follow = following.data ? visibleCards(following.data.items, adult, true).slice(0, 4) : [];
 
-  return (
-    <Screen tabs refreshing={false} onRefresh={() => (filtered ? list.reload() : feed.reload())}>
-      <Text variant="serif" accessibilityRole="header" style={{ paddingTop: 12 }}>
-        {feed.data?.greeting ?? (user ? `${user.displayName}님, 반가워요` : "반가워요")}
-      </Text>
+  // 인기 레시피 캐러셀: 이번 주 랭킹이 있으면 그 순서, 없으면 추천 앞쪽
+  const heroes = useMemo(() => {
+    const fromRank = rank.map((e) => e.recipe);
+    const src = fromRank.length ? fromRank : (feed.data?.recommended ? visibleCards(feed.data.recommended, adult, paid) : []).filter((x): x is RecipeCard => !isAd(x));
+    return src.slice(0, 5);
+  }, [rank, feed.data, adult, paid]);
+  const { width } = useWindowDimensions();
+  const heroW = Math.min(360, Math.round(width * 0.74));
 
-      {/* 입력창이 먼저: 검색 · 가진 재료 · AI 추천 겸용 */}
-      <Composer />
+  return (
+    <Screen
+      tabs
+      refreshing={false}
+      onRefresh={() => (filtered ? list.reload() : feed.reload())}
+      topBar={
+        <TopBar
+          profile={{ name: user ? `${user.displayName}님` : "손님", onPress: () => router.navigate("/me") }}
+          right={
+            <>
+              <IconCircle icon="sparkles-outline" label="AI 추천" onPress={() => router.navigate({ pathname: "/kitchen", params: { ai: "1" } })} />
+              <IconCircle icon="notifications-outline" label="알림" dot={!!unread} onPress={() => router.push("/inbox")} />
+            </>
+          }
+        />
+      }
+      headline={{ soft: "오늘은 뭘", strong: "만들어 볼까요?" }}
+      subtitle={feed.data?.greeting}
+    >
+      <SearchPill placeholder="요리 이름이나 재료를 써요" inputLabel="찾기. 요리 이름이나 재료로 찾아요" onPress={() => router.navigate({ pathname: "/search", params: { focus: "1" } })} />
+
+      {/* 분류 칩 줄(가로 넘기기) */}
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.chipRow}>
+        <Chip label="전체" selected={!category} onPress={() => setCategory(undefined)} />
+        {tiles.slice(0, 3).map((t) => (
+          <Chip key={t.key} label={t.title} selected={category === t.key} onPress={() => setCategory(category === t.key ? undefined : t.key)} />
+        ))}
+        <Chip label="가진 재료로" onPress={() => router.navigate({ pathname: "/search", params: { mode: "have" } })} />
+        {SUGGESTIONS.map((sg) => (
+          <Chip key={sg.label} label={sg.label} onPress={() => router.navigate({ pathname: "/search", params: sg.params })} />
+        ))}
+      </ScrollView>
+
+      {!filtered && heroes.length ? (
+        <Section title="인기 레시피" action={<TextButton label="랭킹 전체" onPress={() => router.push("/ranking")} />}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            snapToInterval={heroW + 12}
+            decelerationRate="fast"
+            disableIntervalMomentum
+            style={styles.bleed}
+            contentContainerStyle={styles.heroRow}
+          >
+            {heroes.map((h) => (
+              <RecipeHeroCard key={h.id} r={h} width={heroW} />
+            ))}
+          </ScrollView>
+        </Section>
+      ) : null}
 
       {cont ? (
         <Pressable
@@ -102,7 +157,7 @@ export default function Home() {
           accessibilityLabel={`이어서 하기, ${cont.title}, ${cont.total}단계 중 ${cont.done + 1}단계`}
           style={[styles.continue, { backgroundColor: p.olive }]}
         >
-          <Cover uri={cont.cover} style={styles.continueImg} rounded={16} />
+          <Cover uri={cont.cover} style={styles.continueImg} rounded={20} />
           <View style={{ flex: 1, gap: 2 }}>
             <Text variant="caption" color={p.onOlive}>
               이어서 하기
@@ -115,13 +170,13 @@ export default function Home() {
             </View>
           </View>
           <View style={styles.arrow}>
-            <Ionicons name="arrow-forward" size={22} color={color.ink} />
+            <Ionicons name="play" size={20} color={color.ink} />
           </View>
         </Pressable>
       ) : null}
 
       {batch ? (
-        <Pressable onPress={() => router.push({ pathname: "/batch/[id]", params: { id: String(batch.id) } })} accessibilityRole="button" style={[styles.batch, { borderColor: p.line, borderWidth: 1 }]}>
+        <Pressable onPress={() => router.push({ pathname: "/batch/[id]", params: { id: String(batch.id) } })} accessibilityRole="button" style={[styles.batch, glass(p)]}>
           <Text style={{ fontSize: 22 }}>🫙</Text>
           <View style={{ flex: 1 }}>
             <Text variant="bodyBold" numberOfLines={1}>
@@ -133,28 +188,17 @@ export default function Home() {
               </Text>
             ) : null}
           </View>
+          <Ionicons name="chevron-forward" size={18} color={p.muted} />
         </Pressable>
       ) : null}
 
-      {/* 벤토: 큰 칸 1 + 작은 칸 2 */}
-      <View style={styles.bento}>
-        {tiles.slice(0, 1).map((t) => (
-          <Tile key={t.key} t={t} big selected={category === t.key} onPress={() => setCategory(category === t.key ? undefined : t.key)} />
-        ))}
-        <View style={styles.bentoCol}>
-          {tiles.slice(1, 3).map((t) => (
-            <Tile key={t.key} t={t} selected={category === t.key} onPress={() => setCategory(category === t.key ? undefined : t.key)} />
-          ))}
-        </View>
-      </View>
-
       <Section title="나라">
-        <View style={styles.wrap}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.chipRow}>
           {(moreCountries ? Object.keys(countryName) : TOP_COUNTRIES).map((c) => (
             <Chip key={c} label={countryName[c]} selected={country === c} onPress={() => setCountry(country === c ? undefined : c)} />
           ))}
           {!moreCountries ? <Chip label="더 보기" onPress={() => setMoreCountries(true)} /> : null}
-        </View>
+        </ScrollView>
       </Section>
 
       <View style={styles.levels}>
@@ -208,11 +252,11 @@ export default function Home() {
 
       {!filtered && rank.length ? (
         <Section title="이번 주 인기" action={<TextButton label="랭킹 전체" onPress={() => router.push("/ranking")} />}>
-          <View style={{ gap: 12 }}>
+          <GlassCard>
             {rank.map((e) => (
               <RankRow key={e.recipe.id} e={e} />
             ))}
-          </View>
+          </GlassCard>
         </Section>
       ) : null}
 
@@ -222,21 +266,18 @@ export default function Home() {
         </Section>
       ) : null}
 
-      <Section title="둘러보기">
-        <View style={styles.row2}>
-          <LinkTile icon="film-outline" label="숏폼" onPress={() => router.push("/shorts")} />
-          <LinkTile icon="book-outline" label="가이드" onPress={() => router.push("/guides")} />
-        </View>
-        <View style={styles.row2}>
-          <LinkTile icon="calculator-outline" label="도구" onPress={() => router.push("/tools")} />
-          <LinkTile icon="chatbubbles-outline" label="커뮤니티" onPress={() => router.push("/community")} />
-        </View>
-      </Section>
-
-      <Section title="배우고 체험하기">
-        <View style={styles.row2}>
-          <LinkTile icon="play-circle-outline" label="클래스" onPress={() => router.push("/classes")} />
-          <LinkTile icon="ticket-outline" label="체험 예약" onPress={() => router.push("/experiences")} />
+      <Section title="바로 가기">
+        <View style={styles.wrap}>
+          <LinkChip icon="cart-outline" label="장보기" onPress={() => router.push("/shopping")} />
+          <LinkChip icon="calendar-outline" label="식단" onPress={() => router.push("/meal-plan")} />
+          <LinkChip icon="film-outline" label="숏폼" onPress={() => router.push("/shorts")} />
+          <LinkChip icon="book-outline" label="가이드" onPress={() => router.push("/guides")} />
+          <LinkChip icon="calculator-outline" label="도구" onPress={() => router.push("/tools")} />
+          <LinkChip icon="chatbubbles-outline" label="커뮤니티" onPress={() => router.push("/community")} />
+          <LinkChip icon="radio-outline" label="라이브" onPress={() => router.push("/lives")} />
+          <LinkChip icon="newspaper-outline" label="매거진" onPress={() => router.push("/magazine")} />
+          <LinkChip icon="play-circle-outline" label="클래스" onPress={() => router.push("/classes")} />
+          <LinkChip icon="ticket-outline" label="체험 예약" onPress={() => router.push("/experiences")} />
         </View>
       </Section>
     </Screen>
@@ -249,111 +290,27 @@ const SUGGESTIONS: { label: string; params: { q?: string; mode?: string } }[] = 
   { label: "처음 굽는 빵", params: { q: "빵" } },
 ];
 
-function Composer() {
-  const p = usePalette();
-  const [text, setText] = useState("");
-  const submit = () => {
-    const q = text.trim();
-    router.navigate({ pathname: "/search", params: q ? { q } : { focus: "1" } });
-    setText("");
-  };
-  return (
-    <View style={{ gap: 10 }}>
-      <View style={[styles.composer, { borderColor: p.line, backgroundColor: p.surface2 }]}>
-        <TextInput
-          value={text}
-          onChangeText={setText}
-          placeholder="무엇을 만들까요?"
-          placeholderTextColor={p.muted}
-          returnKeyType="search"
-          onSubmitEditing={submit}
-          style={[styles.composerInput, { color: p.text }]}
-          accessibilityLabel="무엇을 만들까요? 요리 이름이나 재료를 써요"
-          multiline={false}
-        />
-        <View style={styles.composerRow}>
-          <Pressable onPress={() => router.navigate({ pathname: "/search", params: { mode: "have" } })} accessibilityRole="button" style={[styles.composerAction, { borderColor: p.line }]}>
-            <Ionicons name="basket-outline" size={18} color={p.text} />
-            <Text variant="caption">가진 재료로</Text>
-          </Pressable>
-          <Pressable onPress={() => router.navigate({ pathname: "/kitchen", params: { ai: "1" } })} accessibilityRole="button" style={[styles.composerAction, { borderColor: p.line }]}>
-            <Ionicons name="sparkles-outline" size={18} color={p.text} />
-            <Text variant="caption">AI 추천</Text>
-          </Pressable>
-          <View style={{ flex: 1 }} />
-          <Pressable onPress={submit} accessibilityRole="button" accessibilityLabel="찾기" style={[styles.send, { backgroundColor: p.primaryBg }]}>
-            <Ionicons name="arrow-up" size={22} color={p.primaryText} />
-          </Pressable>
-        </View>
-      </View>
-      <View style={styles.wrap}>
-        {SUGGESTIONS.map((sg) => (
-          <Chip key={sg.label} label={sg.label} onPress={() => router.navigate({ pathname: "/search", params: sg.params })} />
-        ))}
-      </View>
-    </View>
-  );
-}
-
-function Tile({ t, big, selected, onPress }: { t: { key: Category; title: string; subtitle: string }; big?: boolean; selected: boolean; onPress: () => void }) {
-  const p = usePalette();
-  const bg = t.key === "COOKING" ? p.tileCream : t.key === "BAKING" ? p.tileButter : p.tileSage;
-  const emoji = t.key === "COOKING" ? "🍲" : t.key === "BAKING" ? "🥐" : "🫙";
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityState={{ selected }}
-      accessibilityLabel={`${t.title}, ${t.subtitle}`}
-      style={({ pressed }) => [
-        styles.tile,
-        big ? styles.tileBig : styles.tileSmall,
-        big ? { backgroundColor: bg, borderColor: selected ? p.text : bg } : { borderColor: selected ? p.text : p.line },
-        { opacity: pressed ? 0.85 : 1 },
-      ]}
-    >
-      <Text style={{ fontSize: big ? 44 : 28 }}>{emoji}</Text>
-      <View>
-        <Text variant={big ? "h2" : "bodyBold"} color={p.tileText}>
-          {t.title}
-        </Text>
-        <Text variant="caption" color={p.muted} numberOfLines={2}>
-          {t.subtitle}
-        </Text>
-      </View>
-    </Pressable>
-  );
-}
-
-function LinkTile({ icon, label, onPress }: { icon: keyof typeof Ionicons.glyphMap; label: string; onPress: () => void }) {
+function LinkChip({ icon, label, onPress }: { icon: keyof typeof Ionicons.glyphMap; label: string; onPress: () => void }) {
   const p = usePalette();
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" style={({ pressed }) => [styles.link, { borderColor: p.line, borderWidth: 1, opacity: pressed ? 0.8 : 1 }]}>
-      <Ionicons name={icon} size={22} color={p.text} />
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} style={({ pressed }) => [styles.link, glass(p), { opacity: pressed ? 0.8 : 1 }]}>
+      <Ionicons name={icon} size={20} color={p.text} />
       <Text variant="bodyBold">{label}</Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  continue: { borderRadius: radius.card, padding: 12, flexDirection: "row", alignItems: "center", gap: 12 },
+  bleed: { marginHorizontal: -space.screenX },
+  chipRow: { paddingHorizontal: space.screenX, gap: 8 },
+  heroRow: { paddingHorizontal: space.screenX, gap: 12, paddingVertical: 4 },
+  continue: { borderRadius: r5.card, padding: 10, paddingRight: 12, flexDirection: "row", alignItems: "center", gap: 12 },
   continueImg: { width: 64, height: 64 },
   bar: { height: 6, borderRadius: 3, overflow: "hidden", marginTop: 6 },
   barFill: { height: 6, borderRadius: 3, backgroundColor: "#f4f1e8" },
-  arrow: { width: 48, height: 48, borderRadius: 24, backgroundColor: color.saffron, alignItems: "center", justifyContent: "center" },
-  batch: { borderRadius: radius.card, padding: 14, flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56 },
-  bento: { flexDirection: "row", gap: 12, minHeight: 240 },
-  bentoCol: { flex: 1, gap: 12 },
-  tile: { borderRadius: radius.card, padding: 16, justifyContent: "space-between", borderWidth: 1.5 },
-  composer: { borderWidth: 1, borderRadius: radius.card, padding: 14, gap: 10 },
-  composerInput: { fontFamily: fonts.medium, fontSize: 19, minHeight: size.buttonH, paddingHorizontal: 4 },
-  composerRow: { flexDirection: "row", alignItems: "center", gap: 8 },
-  composerAction: { flexDirection: "row", alignItems: "center", gap: 6, borderWidth: 1, borderRadius: radius.chip, paddingHorizontal: 12, minHeight: size.touchMin },
-  send: { width: size.touchMin, height: size.touchMin, borderRadius: size.touchMin / 2, alignItems: "center", justifyContent: "center" },
-  tileBig: { flex: 1.15 },
-  tileSmall: { flex: 1 },
+  arrow: { width: 48, height: 48, borderRadius: 24, backgroundColor: "#ffffff", alignItems: "center", justifyContent: "center" },
+  batch: { borderRadius: r5.small, padding: 14, flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56 },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   levels: { flexDirection: "row", gap: 8 },
-  row2: { flexDirection: "row", gap: 12 },
-  link: { flex: 1, minHeight: 64, borderRadius: radius.card, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
+  link: { minHeight: size.touchMin, borderRadius: r5.pill, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 16 },
 });

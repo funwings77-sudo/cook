@@ -13,7 +13,7 @@ import { Chip } from "@/ui/Chip";
 import { Screen, Section } from "@/ui/Screen";
 import { CardGridSkeleton, EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, size, usePalette } from "@/ui/theme";
+import { glass, radius, size, usePalette } from "@/ui/theme";
 
 /** 제철: 이 달의 24절기 · 제철 재료 · 레시피 · 가이드. */
 export default function Seasonal() {
@@ -42,7 +42,7 @@ export default function Seasonal() {
       ) : f ? (
         <>
           {f.solarTerms.map((t) => (
-            <View key={t.name} style={[styles.term, { borderColor: p.line }]}>
+            <View key={t.name} style={[styles.term, glass(p)]}>
               <View style={styles.rowBetween}>
                 <Text variant="serif">
                   {t.name}
@@ -87,7 +87,7 @@ export default function Seasonal() {
                     onPress={() => d.guideSlug && router.push({ pathname: "/guides/[slug]", params: { slug: d.guideSlug } })}
                     accessibilityRole={d.guideSlug ? "button" : "text"}
                     accessibilityLabel={`${d.name}, ${d.occasion}${d.alcoholic ? ", 술" : ""}`}
-                    style={[styles.guide, { borderColor: p.line }]}
+                    style={[styles.guide, glass(p)]}
                   >
                     <Ionicons name={d.alcoholic ? "wine-outline" : "cafe-outline"} size={22} color={p.text} />
                     <View style={{ flex: 1 }}>
@@ -113,7 +113,7 @@ export default function Seasonal() {
                   key={g.slug}
                   onPress={() => router.push({ pathname: "/guides/[slug]", params: { slug: g.slug } })}
                   accessibilityRole="button"
-                  style={[styles.guide, { borderColor: p.line }]}
+                  style={[styles.guide, glass(p)]}
                 >
                   <View style={{ flex: 1 }}>
                     <Text variant="bodyBold">{g.title}</Text>

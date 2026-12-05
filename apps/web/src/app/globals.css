@@ -5,12 +5,31 @@
  * 의미가 있는 색: olive(브랜드·가진 재료), ink(본문·주요 버튼), saffron(화면당 1곳),
  * tomato(안전 안내 전용). 나머지는 밝은/어두운 테마에 따라 바뀌는 면 색.
  */
+/*
+ * v5 "부드러운 하늘빛 + 떠 있는 알약"(DESIGN §10). 값은 packages/shared/src/tokens.ts 의 sky 와 같다.
+ * 예전 변수 이름(paper/stone/line/muted)은 그대로 두고 값만 하늘빛·유리 면으로 바꿨다.
+ *   --paper  : 시트·고정 막대처럼 꽉 찬 면이 필요한 곳(하늘 위쪽 색). 앱 배경은 .app-col 의 그라데이션.
+ *   --stone  : glass(반투명 흰 면)
+ *   --line   : glassLine(밝은 테두리). 목록 구분선은 --hair.
+ */
 :root {
-  --paper: #fbfaf7;
-  --stone: #f2f0eb;
+  --sky-top: #e8edf1;
+  --sky-bottom: #c9d4dd;
+  --backdrop: #9aa0a6;
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.92);
+  --sage: #5f7552;
+  --on-sage: #ffffff;
+  --app-w: 440px;
+  --shadow-soft: 0 8px 24px rgba(30, 45, 60, 0.08);
+  --shadow-tab: 0 12px 30px rgba(0, 0, 0, 0.25);
+
+  --paper: #eef2f5;
+  --stone: var(--glass);
   --fg: #111413;
-  --muted: #5b605c;
-  --line: #e6e5e0;
+  --muted: #5b6368;
+  --line: rgba(255, 255, 255, 0.7);
+  --hair: rgba(17, 20, 19, 0.08);
   --tile-cream: #e9e5dc;
   --tile-butter: #f3e3bf;
   --tile-sage: #dfe6df;
@@ -21,11 +40,20 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0f1311;
-    --stone: #1a1f1c;
+    --sky-top: #0f1416;
+    --sky-bottom: #151c20;
+    --backdrop: #050607;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-strong: #1e2529;
+    --sage: #7d956e;
+    --on-sage: #0f1416;
+    --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.3);
+
+    --paper: #141a1d;
     --fg: #f2f2ee;
-    --muted: #9ba19c;
-    --line: #262c28;
+    --muted: #9aa3a8;
+    --line: rgba(255, 255, 255, 0.08);
+    --hair: rgba(255, 255, 255, 0.08);
     --tile-cream: #24221d;
     --tile-butter: #2e2818;
     --tile-sage: #1d2620;
@@ -33,6 +61,17 @@
     --inverse-fg: #111413;
     color-scheme: dark;
   }
+}
+
+/*
+ * 웹도 모바일 배치로 고정(DESIGN §10.1): 분기점을 아주 크게 올려 sm:/md:/lg:/xl:/2xl: 클래스가 켜지지 않게 한다.
+ */
+@theme {
+  --breakpoint-sm: 200rem;
+  --breakpoint-md: 210rem;
+  --breakpoint-lg: 220rem;
+  --breakpoint-xl: 230rem;
+  --breakpoint-2xl: 240rem;
 }
 
 @theme inline {
@@ -59,11 +98,17 @@
   --color-tile-sage: var(--tile-sage);
   --color-inverse: var(--inverse);
   --color-inverse-fg: var(--inverse-fg);
+  --color-sage: var(--sage);
+  --color-on-sage: var(--on-sage);
+  --color-glass: var(--glass);
+  --color-glass-strong: var(--glass-strong);
+  --color-backdrop: var(--backdrop);
+  --color-hair: var(--hair);
 
   --radius-device: 36px;
   --radius-sheet: 28px;
   --radius-card: 22px;
-  --radius-chip: 20px;
+  --radius-chip: 999px;
   --radius-small: 14px;
 
   --font-sans: var(--font-noto-sans), "Noto Sans KR", system-ui, sans-serif;
@@ -75,7 +120,7 @@ html {
 }
 
 body {
-  background: var(--paper);
+  background: var(--backdrop);
   color: var(--fg);
   font-family: var(--font-sans);
   font-size: 1rem;
@@ -85,9 +130,62 @@ body {
   overflow-wrap: anywhere;
 }
 
+/* 가운데 앱 기둥(폭 --app-w). 하늘빛 그라데이션은 첫 화면 높이만큼, 그 아래는 아래쪽 색. */
+.app-col {
+  position: relative;
+  margin: 0 auto;
+  width: 100%;
+  max-width: var(--app-w);
+  min-height: 100dvh;
+  background-color: var(--sky-bottom);
+  background-image: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
+  background-size: 100% 100dvh;
+  background-repeat: no-repeat;
+  isolation: isolate;
+}
+@media (min-width: 480px) {
+  .app-col {
+    border-radius: 36px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+    overflow: clip;
+  }
+}
+
+/* position: fixed 요소를 기둥 폭 안 가운데에 둔다. */
+.in-col {
+  left: 50%;
+  right: auto;
+  width: min(100%, var(--app-w));
+  translate: -50% 0;
+}
+
+/* 유리 면: 반투명 + 흐림 + 밝은 테두리. components 층이라 bg-* 같은 유틸리티가 덮어쓸 수 있다. */
+@layer components {
+  .glass {
+    background-color: var(--glass);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+  }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-tab { box-shadow: var(--shadow-tab); }
+}
+
+/* 유리 위 흰 테두리로는 목록 구분선이 안 보이므로 구분선만 옅은 잉크색 */
+.divide-line > :not(:last-child) { border-color: var(--hair); }
+
+/* 두 톤 큰 제목 */
+.headline {
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.headline-soft { display: block; color: var(--muted); font-weight: 500; }
+.headline-strong { display: block; color: var(--fg); font-weight: 800; }
+
 .screen-title {
   font-weight: 800;
-  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.5625rem);
+  font-size: 1.5rem;
   letter-spacing: -0.03em;
   line-height: 1.3;
 }

@@ -9,7 +9,7 @@ import { errorMessage } from "@/lib/errors";
 import { notifyUnreadChanged, v4NotificationEmoji, v4NotificationLink } from "@/lib/notifications";
 import { dateTimeText } from "@/lib/format";
 import { CONSOLE_URL } from "@/lib/config";
-import { Screen } from "@/components/ui";
+import { Headline, Screen, TopBar } from "@/components/ui";
 import { EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/states";
 
 const emoji: Partial<Record<NotificationType, string>> = {
@@ -79,11 +79,9 @@ export function NotificationsClient() {
 
   const unread = items.filter((x) => !x.read).length;
   return (
-    <Screen className="max-w-2xl">
-      <div className="flex items-end justify-between gap-3">
-        <h1 className="font-serif text-[26px] font-bold">알림</h1>
-        {user && unread > 0 && <button type="button" onClick={readAll} className="min-h-12 px-2 text-[15px] font-bold">모두 읽음</button>}
-      </div>
+    <Screen>
+      <TopBar title="알림" right={user && unread > 0 ? <button type="button" onClick={readAll} className="glass min-h-12 rounded-full px-4 text-[14px] font-bold">모두 읽음</button> : undefined} />
+      <Headline className="mt-2" soft={unread > 0 ? `안 읽은 소식 ${unread}개` : "새 소식을"} strong={unread > 0 ? "확인해 봐요" : "모아 뒀어요"} />
       {msg && <p role="status" className="mt-2 text-[14px] text-muted">{msg}</p>}
       <div className="mt-6">
         {!ready ? <Skeleton className="h-64" /> : !user ? <LoginPrompt what="주문·발효 일정·답변·채점 소식을 알림으로 받아요" next="/notifications" />
@@ -92,7 +90,7 @@ export function NotificationsClient() {
           : !items.length ? <EmptyState emoji="🔔" title="새 알림이 없어요" body="주문·예약, 발효 일정과 스타터 먹이, 커뮤니티 답변, 과제 채점, 팀 초대 소식이 오면 여기에 보여요." />
           : (
             <>
-              <ul className="divide-y divide-line rounded-[22px] border border-line">
+              <ul className="glass divide-y divide-line rounded-[28px] shadow-soft">
                 {items.map((n) => (
                   <li key={n.id}>
                     <button type="button" onClick={() => open(n)} className="flex min-h-16 w-full items-start gap-3 px-4 py-4 text-left">
@@ -102,13 +100,13 @@ export function NotificationsClient() {
                         <span className="block text-[15px] text-muted">{n.body}</span>
                         <span className="block text-[13px] text-muted">{dateTimeText(n.createdAt)}</span>
                       </span>
-                      {!n.read && <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-olive" aria-label="안 읽음" />}
+                      {!n.read && <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-sage" aria-label="안 읽음" />}
                     </button>
                   </li>
                 ))}
               </ul>
               {items.length < total && (
-                <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[28px] border border-line font-bold disabled:opacity-50">
+                <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="glass mt-4 min-h-12 w-full rounded-full font-bold disabled:opacity-50">
                   {loading ? "불러오는 중…" : "더 보기"}
                 </button>
               )}

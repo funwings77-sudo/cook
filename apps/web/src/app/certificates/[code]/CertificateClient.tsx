@@ -34,7 +34,7 @@ export function CertificateClient({ code }: { code: string }) {
             </article>
             <p className="mt-3 text-center text-[13px] text-muted">이 페이지 주소로 누구나 확인할 수 있어요.</p>
             <div className="mt-4 flex justify-center print:hidden">
-              <button type="button" onClick={() => window.print()} className="min-h-12 rounded-[28px] border border-line px-6 font-bold">인쇄하기</button>
+              <button type="button" onClick={() => window.print()} className="min-h-12 rounded-[28px] glass px-6 font-bold">인쇄하기</button>
             </div>
           </>
         ) : null}

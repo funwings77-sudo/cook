@@ -45,8 +45,8 @@ function Main({ i }: { i: IngredientInfo }) {
       <h1 className="font-serif text-[30px] font-bold leading-tight">{i.name}</h1>
       {(i.diets.length > 0 || i.allergens.length > 0) && (
         <div className="mt-3 flex flex-wrap gap-2">
-          {i.diets.map((d) => <span key={d} className="rounded-[20px] bg-tile-sage px-3 py-1 text-[13px] font-bold">{dietLabel[d]}</span>)}
-          {i.allergens.map((a) => <span key={a} className="rounded-[20px] border border-line px-3 py-1 text-[13px] font-bold">알레르기 · {allergenLabel[a]}</span>)}
+          {i.diets.map((d) => <span key={d} className="rounded-full bg-tile-sage px-3 py-1 text-[13px] font-bold">{dietLabel[d]}</span>)}
+          {i.allergens.map((a) => <span key={a} className="rounded-full glass px-3 py-1 text-[13px] font-bold">알레르기 · {allergenLabel[a]}</span>)}
         </div>
       )}
 
@@ -66,12 +66,12 @@ function Main({ i }: { i: IngredientInfo }) {
       ) : <p className="text-muted">손질법을 준비하고 있어요.</p>}
 
       <SectionTitle>보관하기</SectionTitle>
-      {i.storage.length ? <ul className="space-y-2">{i.storage.map((t, n) => <li key={n} className="rounded-[14px] border border-line px-4 py-3 text-[15px]">{t}</li>)}</ul>
+      {i.storage.length ? <ul className="space-y-2">{i.storage.map((t, n) => <li key={n} className="rounded-[14px] glass px-4 py-3 text-[15px]">{t}</li>)}</ul>
         : <p className="text-muted">보관법을 준비하고 있어요.</p>}
 
       <SectionTitle>없으면 이걸로</SectionTitle>
       {i.substitutes.length ? (
-        <ul className="divide-y divide-line rounded-[22px] border border-line">
+        <ul className="divide-y divide-line rounded-[22px] glass">
           {i.substitutes.map((s, n) => (
             <li key={n} className="px-4 py-3">
               <p className="font-bold">{s.slug ? <Link href={`/ingredients/${encodeURIComponent(s.slug)}`} className="underline">{s.name}</Link> : s.name} <span className="ml-1 text-[14px] font-semibold text-muted">{s.ratio}</span></p>
@@ -116,7 +116,7 @@ function Pane({ i }: { i: IngredientInfo }) {
   const cmp = useAsync(() => api.ingredients.compare(i.slug), [i.slug]);
   return (
     <div className="space-y-5">
-      <section className="rounded-[22px] border border-line p-5">
+      <section className="rounded-[22px] glass p-5">
         <h2 className="flex items-center gap-2 text-lg font-extrabold">100g 영양 <EstimateTag /></h2>
         {i.per100g ? (
           <dl className="mt-3 grid grid-cols-[1fr_auto] gap-y-1 text-[15px]">
@@ -129,7 +129,7 @@ function Pane({ i }: { i: IngredientInfo }) {
         ) : <p className="mt-2 text-[15px] text-muted">영양 정보를 준비하고 있어요.</p>}
         <p className="mt-2 text-[13px] text-muted">근사값이에요. 출처: {i.source}</p>
       </section>
-      <section className="rounded-[22px] border border-line p-5">
+      <section className="rounded-[22px] glass p-5">
         <h2 className="text-lg font-extrabold">마켓 100g당 가격</h2>
         {i.pricePer100gKrw !== undefined && (
           <p className="mt-1 flex items-center gap-2 text-[14px] text-muted">시장 평균 {won(i.pricePer100gKrw)} <EstimateTag /></p>

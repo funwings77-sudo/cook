@@ -10,7 +10,7 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync, useDebounced } from "@/lib/hooks";
 import { country, flag } from "@/lib/format";
-import { Chip, Screen, SectionTitle } from "@/components/ui";
+import { Chip, Headline, Screen, SectionTitle, TopBar } from "@/components/ui";
 import { CardGridSkeleton, EmptyState, ErrorState } from "@/components/states";
 import { FeedGrid } from "@/components/FeedGrid";
 import { ClockIcon, MinusIcon, PlusIcon, PotIcon, SearchIcon, XIcon } from "@/components/Icons";
@@ -24,7 +24,7 @@ const TIMES = [15, 30, 60, 120];
 const sortLabel: Record<Sort, string> = { VERIFIED: "검수 먼저", POPULAR: "인기 많은 순", NEW: "새로 올라온 순" };
 const COSTS = [2000, 3000, 5000, 8000];
 const list = (v: string | null) => (v ? v.split(",").filter(Boolean) : []);
-const selectCls = "h-12 rounded-[20px] bg-stone px-3 text-[15px] font-semibold text-fg";
+const selectCls = "glass h-12 rounded-full px-4 text-[15px] font-semibold text-fg";
 
 export function SearchClient() {
   const sp = useSearchParams();
@@ -103,15 +103,19 @@ export function SearchClient() {
   }
 
   return (
-    <Screen className="pt-0">
-      <div className="sticky top-0 z-30 -mx-[18px] bg-paper/95 px-[18px] pb-3 pt-4 backdrop-blur md:top-16 lg:top-0">
-        <h1 className="sr-only">레시피 찾기</h1>
-        <label className="flex h-14 items-center gap-3 rounded-[28px] bg-stone px-5">
-          <SearchIcon size={22} className="text-muted" />
+    <Screen>
+      <TopBar back={false} title="찾기" />
+      <Headline className="mt-2" soft="어떤 요리를" strong="찾아볼까요?" />
+      <div className="sticky top-0 z-30 -mx-[18px] px-[18px] pb-3 pt-4">
+        <h2 className="sr-only">레시피 찾기</h2>
+        <label className="glass flex h-14 items-center gap-3 rounded-full pl-5 pr-1 shadow-soft">
+          <PotIcon size={22} className="shrink-0 text-muted" />
           <span className="sr-only">레시피 이름이나 재료</span>
           <input value={q} onChange={(e) => setQ(e.target.value)} type="search" inputMode="search" enterKeyHint="search"
             placeholder="김치볶음밥, ㄱㅊㅂㅇㅂ 처럼 초성도 돼요" className="h-full flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted" />
-          {q && <button type="button" aria-label="지우기" onClick={() => setQ("")} className="-mr-2 flex h-12 w-12 items-center justify-center"><XIcon size={20} /></button>}
+          {q
+            ? <button type="button" aria-label="지우기" onClick={() => setQ("")} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-ink shadow-soft dark:bg-glass-strong dark:text-fg"><XIcon size={20} /></button>
+            : <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-ink shadow-soft dark:bg-glass-strong dark:text-fg"><SearchIcon size={20} /></span>}
         </label>
       </div>
 
@@ -124,15 +128,15 @@ export function SearchClient() {
       {mode === "have" && (
         <div className="mt-4">
           {!user ? (
-            <p className="rounded-[22px] bg-stone p-4 text-[15px]"><Link href="/login?next=/search" className="font-bold underline">로그인</Link>하고 <b>내 주방</b>에 가진 재료를 골라 두면 바로 찾아 줘요.</p>
+            <p className="glass rounded-[22px] p-4 text-[15px]"><Link href="/login?next=/search" className="font-bold underline">로그인</Link>하고 <b>내 주방</b>에 가진 재료를 골라 두면 바로 찾아 줘요.</p>
           ) : pantry.loading ? <p className="text-muted">가진 재료를 불러오는 중이에요…</p>
             : pantry.error ? <ErrorState compact error={pantry.error} onRetry={pantry.reload} />
-            : !have.length ? <p className="rounded-[22px] bg-stone p-4 text-[15px]">아직 고른 재료가 없어요. <Link href="/kitchen" className="font-bold underline">내 주방</Link>에서 골라 봐요.</p>
+            : !have.length ? <p className="glass rounded-[22px] p-4 text-[15px]">아직 고른 재료가 없어요. <Link href="/kitchen" className="font-bold underline">내 주방</Link>에서 골라 봐요.</p>
             : <p className="text-[15px] text-muted">가진 재료 {have.length}개로 찾고 있어요: {have.slice(0, 6).join(", ")}{have.length > 6 ? " 등" : ""}</p>}
         </div>
       )}
       {mode === "country" && (
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="no-scrollbar -mx-[18px] mt-4 flex gap-2 overflow-x-auto px-[18px]">
           {Object.keys(countryName).map((c) => (
             <Chip key={c} selected={ctry === c} onClick={() => { setCtry(ctry === c ? null : c); setRegion(null); }}><span aria-hidden>{flag(c)}</span>{country(c)}</Chip>
           ))}
@@ -176,7 +180,7 @@ export function SearchClient() {
           {(Object.keys(sortLabel) as Sort[]).map((s) => <option key={s} value={s}>{sortLabel[s]}</option>)}
         </select>
         <button type="button" onClick={() => setMoreOpen((o) => !o)} aria-expanded={moreOpen} aria-controls="more-filters"
-          className={`h-12 rounded-[20px] px-4 text-[15px] font-semibold ${extraCount ? "bg-inverse text-inverse-fg" : "border border-line"}`}>
+          className={`h-12 rounded-full px-4 text-[15px] font-semibold ${extraCount ? "bg-inverse text-inverse-fg" : "border border-line"}`}>
           자세히 거르기{extraCount ? ` ${extraCount}` : ""}
         </button>
       </div>
@@ -215,7 +219,7 @@ export function SearchClient() {
 function BigTile({ on, onClick, icon, label }: { on: boolean; onClick: () => void; icon: React.ReactNode; label: string }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={on}
-      className={`flex min-h-24 flex-col items-center justify-center gap-2 rounded-[22px] p-3 text-[15px] font-bold ${on ? "bg-inverse text-inverse-fg" : "border border-line"}`}>
+      className={`flex min-h-24 flex-col items-center justify-center gap-2 rounded-[28px] p-3 text-[15px] font-bold shadow-soft ${on ? "bg-inverse text-inverse-fg" : "glass"}`}>
       {icon}{label}
     </button>
   );
@@ -238,12 +242,12 @@ function MoreFilters(p: {
     setWord("");
   }
   return (
-    <section id="more-filters" aria-label="자세히 거르기" className="anim-fade mt-4 space-y-5 rounded-[22px] border border-line p-5">
+    <section id="more-filters" aria-label="자세히 거르기" className="anim-fade mt-4 space-y-5 rounded-[22px] glass p-5">
       <div>
         <p className="mb-2 text-[15px] font-bold">빼고 싶은 재료</p>
         <div className="flex flex-wrap gap-2">
           {p.exclude.map((w) => (
-            <span key={w} className="inline-flex min-h-10 items-center gap-1 rounded-[20px] bg-stone pl-4 pr-1 text-[15px] font-semibold">
+            <span key={w} className="inline-flex min-h-10 items-center gap-1 rounded-full bg-stone pl-4 pr-1 text-[15px] font-semibold">
               {w} 빼기
               <button type="button" aria-label={`${w} 다시 넣기`} onClick={() => p.setExclude(p.exclude.filter((x) => x !== w))} className="flex h-10 w-10 items-center justify-center"><XIcon size={16} /></button>
             </span>
@@ -252,7 +256,7 @@ function MoreFilters(p: {
         <form onSubmit={addWord} className="mt-2 flex gap-2">
           <label className="flex-1"><span className="sr-only">빼고 싶은 재료</span>
             <input value={word} onChange={(e) => setWord(e.target.value)} placeholder="예: 오이, 고수" className="h-12 w-full rounded-[14px] border border-line bg-stone px-4 text-[16px] outline-none focus:border-fg" /></label>
-          <button type="submit" className="h-12 rounded-[20px] bg-stone px-4 font-bold">넣기</button>
+          <button type="submit" className="h-12 rounded-full bg-stone px-4 font-bold">넣기</button>
         </form>
       </div>
       <div>
@@ -286,7 +290,7 @@ function MoreFilters(p: {
         </label>
         <div>
           <span className="mb-2 block text-[15px] font-bold" id="servings-label">인원</span>
-          <div className="flex items-center rounded-[20px] bg-stone" role="group" aria-labelledby="servings-label">
+          <div className="flex items-center rounded-full bg-stone" role="group" aria-labelledby="servings-label">
             <button type="button" aria-label="한 명 줄이기" disabled={!p.servings} onClick={() => p.setServings(p.servings && p.servings > 1 ? p.servings - 1 : null)} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><MinusIcon size={18} /></button>
             <span className="min-w-14 text-center font-bold" aria-live="polite">{p.servings ? `${p.servings}명` : "상관없음"}</span>
             <button type="button" aria-label="한 명 늘리기" disabled={(p.servings ?? 0) >= 12} onClick={() => p.setServings((p.servings ?? 0) + 1)} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><PlusIcon size={18} /></button>

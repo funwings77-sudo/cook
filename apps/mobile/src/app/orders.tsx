@@ -9,7 +9,7 @@ import { Chip } from "@/ui/Chip";
 import { Screen } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 
 const dt = (s: string) => new Date(s).toLocaleString("ko-KR", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
 
@@ -49,7 +49,7 @@ export default function Orders() {
               key={o.id}
               disabled={!o.paymentOrderNo}
               onPress={() => o.paymentOrderNo && router.push({ pathname: "/checkout-result", params: { orderNo: o.paymentOrderNo } })}
-              style={[styles.row, { borderColor: p.line }]}
+              style={[styles.row, glass(p)]}
               accessibilityRole="button"
             >
               <View style={{ flex: 1, gap: 2 }}>
@@ -76,7 +76,7 @@ export default function Orders() {
           <Pressable
             key={b.id}
             onPress={() => router.push({ pathname: "/experiences/[id]", params: { id: String(b.experienceId) } })}
-            style={[styles.row, { borderColor: p.line }]}
+            style={[styles.row, glass(p)]}
             accessibilityRole="button"
           >
             <View style={{ flex: 1, gap: 2 }}>

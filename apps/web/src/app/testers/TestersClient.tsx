@@ -16,7 +16,7 @@ import { Cover } from "@/components/Cover";
 
 export function TesterCampaignCard({ c }: { c: TesterCampaign }) {
   return (
-    <Link href={`/testers/${c.id}`} className="block rounded-[22px] border border-line p-3">
+    <Link href={`/testers/${c.id}`} className="block rounded-[22px] glass p-3">
       <div className="relative aspect-[4/3] overflow-hidden rounded-[14px]">
         <Cover src={c.product.imageUrl} alt={c.product.title} />
         <AdLabel className="absolute left-2 top-2" />
@@ -40,12 +40,12 @@ export function TestersClient() {
     <Screen>
       <PageHead title="체험단" sub="브랜드 상품을 무료로 먼저 써 보고 솔직한 리뷰를 남겨요." action={user ? <SecondaryButton href="/me/testers">내 체험단</SecondaryButton> : undefined} />
       <div className="mt-6">
-        {!ready || q.loading ? <div className="grid grid-cols-2 gap-3 md:grid-cols-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-64" />)}</div>
+        {!ready || q.loading ? <div className="grid grid-cols-2 gap-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-64" />)}</div>
           : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
           : !q.data?.items.length ? <EmptyState emoji="📦" title="지금 모집하는 체험단이 없어요" body="새 모집이 열리면 여기에 보여요." />
           : (
             <>
-              <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">{q.data.items.map((c) => <li key={c.id}><TesterCampaignCard c={c} /></li>)}</ul>
+              <ul className="grid grid-cols-2 gap-3">{q.data.items.map((c) => <li key={c.id}><TesterCampaignCard c={c} /></li>)}</ul>
               {(page > 0 || (page + 1) * q.data.size < q.data.total) && (
                 <div className="mt-5 flex justify-center gap-2">
                   <SecondaryButton disabled={page === 0} onClick={() => setPage((p) => p - 1)}>이전</SecondaryButton>

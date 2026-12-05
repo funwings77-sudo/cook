@@ -13,7 +13,7 @@ import { Cover } from "@/ui/Cover";
 import { Screen } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, size, usePalette } from "@/ui/theme";
+import { glass, radius, size, usePalette } from "@/ui/theme";
 
 /** 내 레시피(가져온·직접 쓴 개인 레시피). 나만 보이고 공개·판매되지 않는다. */
 export default function MyRecipes() {
@@ -50,7 +50,7 @@ export default function MyRecipes() {
         <ErrorState error={list.error} onRetry={list.reload} />
       ) : list.data?.length ? (
         list.data.map((r) => (
-          <View key={r.id} style={[styles.row, { borderColor: p.line }]}>
+          <View key={r.id} style={[styles.row, glass(p)]}>
             <Pressable
               onPress={() => router.push({ pathname: "/recipe/[id]", params: { id: String(r.id) } })}
               accessibilityRole="button"

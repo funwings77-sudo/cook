@@ -50,14 +50,14 @@ export function PricingClient() {
         ))}
       </div>
 
-      {(msg || pay.error) && <p role="status" className="anim-fade mt-4 rounded-[14px] border border-line p-4 font-semibold">{msg ?? pay.error}</p>}
+      {(msg || pay.error) && <p role="status" className="anim-fade mt-4 rounded-[14px] glass p-4 font-semibold">{msg ?? pay.error}</p>}
 
       {plans.loading ? (
-        <div className="mt-6 grid gap-3 md:grid-cols-3"><Skeleton className="h-80" /><Skeleton className="h-80" /><Skeleton className="h-80" /></div>
+        <div className="mt-6 grid gap-3"><Skeleton className="h-80" /><Skeleton className="h-80" /><Skeleton className="h-80" /></div>
       ) : plans.error ? (
         <div className="mt-6"><ErrorState error={plans.error} onRetry={plans.reload} /></div>
       ) : (
-        <div className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid gap-3">
           {list.map((p) => {
             const current = user?.plan === p.code;
             const price = period === "MONTHLY" ? p.monthlyKrw : p.yearlyKrw;
@@ -101,7 +101,7 @@ export function PricingClient() {
         </div>
       )}
 
-      <section className="mt-10 rounded-[22px] border border-line p-5 text-[15px]">
+      <section className="mt-10 rounded-[22px] glass p-5 text-[15px]">
         <h2 className="font-bold">무료로 쓸 수 있는 것 (솔직하게 알려 드려요)</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
           <li>무료 레시피는 처음부터 끝까지 다 볼 수 있고, 요리 모드·타이머·음성 명령도 다 돼요.</li>

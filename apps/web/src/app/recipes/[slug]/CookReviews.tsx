@@ -44,7 +44,7 @@ export function CookReviews({ recipe, onToast }: { recipe: RecipeDetail; onToast
   const replace = (c: PublicCook) => setItems((xs) => xs.map((x) => (x.id === c.id ? c : x)));
 
   return (
-    <section className="mt-10 lg:col-start-1" aria-labelledby="cooks-title">
+    <section id="cooks" className="glass mt-6 scroll-mt-4 rounded-[28px] p-4 shadow-soft" aria-labelledby="cooks-title">
       <div className="flex items-end justify-between gap-3">
         <h2 id="cooks-title" className="text-lg font-extrabold">만든 사람들의 인증 {total > 0 && <span className="text-[14px] font-semibold text-muted">{total}개</span>}</h2>
         {!writing && <SecondaryButton onClick={() => setWriting(true)}>📷 인증 남기기</SecondaryButton>}
@@ -56,11 +56,11 @@ export function CookReviews({ recipe, onToast }: { recipe: RecipeDetail; onToast
           : !items.length ? <EmptyState emoji="📷" title="아직 인증이 없어요" body="만들어 봤다면 첫 인증을 남겨 봐요." />
           : (
             <>
-              <ul className="grid gap-4 sm:grid-cols-2">
+              <ul className="grid gap-4">
                 {items.map((c) => <CookItem key={c.id} c={c} isCreator={isCreator} onChange={replace} />)}
               </ul>
               {items.length < total && (
-                <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[28px] border border-line font-bold disabled:opacity-50">
+                <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[28px] glass font-bold disabled:opacity-50">
                   {loading ? "불러오는 중…" : "인증 더 보기"}
                 </button>
               )}
@@ -93,7 +93,7 @@ function CookItem({ c, isCreator, onChange }: { c: PublicCook; isCreator: boolea
   }
 
   return (
-    <li className="overflow-hidden rounded-[22px] border border-line">
+    <li className="overflow-hidden rounded-[22px] glass">
       {c.videoUrl ? (
         <video src={c.videoUrl} poster={c.photoUrl} controls muted playsInline preload="metadata" className="aspect-square w-full bg-black object-cover" />
       ) : c.photoUrl ? (
@@ -126,7 +126,7 @@ function CookItem({ c, isCreator, onChange }: { c: PublicCook; isCreator: boolea
           <form onSubmit={sendReply} className="mt-2 flex gap-2">
             <label className="flex-1"><span className="sr-only">답글</span>
               <input value={reply} maxLength={300} onChange={(e) => setReply(e.target.value)} placeholder="고마운 마음을 전해 봐요" className="h-12 w-full rounded-[14px] border border-line bg-stone px-3 text-[15px] outline-none focus:border-fg" /></label>
-            <button type="submit" disabled={act.busy || !reply.trim()} className="h-12 rounded-[20px] bg-inverse px-4 font-bold text-inverse-fg disabled:opacity-50">보내기</button>
+            <button type="submit" disabled={act.busy || !reply.trim()} className="h-12 rounded-full bg-inverse px-4 font-bold text-inverse-fg disabled:opacity-50">보내기</button>
           </form>
         )}
         <ActionError className="mt-2" error={act.error} />
@@ -166,7 +166,7 @@ function ReviewForm({ recipe, onCancel, onDone }: { recipe: RecipeDetail; onCanc
   }
 
   return (
-    <form onSubmit={submit} className="anim-fade mt-4 space-y-4 rounded-[22px] border border-line p-5">
+    <form onSubmit={submit} className="anim-fade mt-4 space-y-4 rounded-[22px] glass p-5">
       <div>
         <p className="mb-2 text-[15px] font-bold">사진이나 짧은 영상</p>
         {preview ? (

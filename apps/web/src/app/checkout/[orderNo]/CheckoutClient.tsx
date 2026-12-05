@@ -25,13 +25,13 @@ export function CheckoutClient({ orderNo }: { orderNo: string }) {
   const app = fromApp || !!intent?.appReturnUrl;
 
   if (q.loading && !intent) {
-    return <Screen><Skeleton className="h-10 w-48 rounded-[10px]" /><div className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]"><Skeleton className="h-80" /><Skeleton className="h-64" /></div></Screen>;
+    return <Screen><Skeleton className="h-10 w-48 rounded-[10px]" /><div className="mt-6 grid gap-6"><Skeleton className="h-80" /><Skeleton className="h-64" /></div></Screen>;
   }
   if (!intent) {
     const kind = errorKind(q.error);
     return (
       <Screen className="max-w-2xl">
-        <h1 className="font-serif text-[26px] font-bold">결제하기</h1>
+        <h1 className="pt-2 text-[30px] font-extrabold leading-tight tracking-[-0.03em]">결제하기</h1>
         <div className="mt-6">
           {kind === "notfound" || kind === "unauthorized"
             ? <EmptyState emoji="⏰" title="결제 페이지를 열 수 없어요" body="결제할 수 있는 시간(30분)이 지났거나 주소가 바뀌었어요. 처음 화면에서 다시 시작해 주세요." />
@@ -44,7 +44,7 @@ export function CheckoutClient({ orderNo }: { orderNo: string }) {
   const phase: Phase = intent.status === "DONE" ? "done" : intent.status === "READY" ? "pay" : "failed";
   return (
     <Screen>
-      <h1 className="font-serif text-[26px] font-bold">{phase === "done" ? "결제 결과" : "결제하기"}</h1>
+      <h1 className="pt-2 text-[30px] font-extrabold leading-tight tracking-[-0.03em]">{phase === "done" ? "결제 결과" : "결제하기"}</h1>
       <p className="mt-1 text-muted">{phase === "done" ? "결제가 끝났어요." : "주문 내용을 확인하고 결제해요."}</p>
       <div className="mt-6">
         <SplitView paneLabel="결제 요약" paneFirst pane={<OrderSummary intent={intent} phase={phase} />}>
@@ -128,7 +128,7 @@ function PayPanel({ intent, t, app, onResult }: { intent: PaymentIntent; t?: str
   return (
     <div className="space-y-6">
       {dev && (
-        <div className="rounded-[22px] border border-line p-5">
+        <div className="rounded-[22px] glass p-5">
           <p className="font-bold">개발용 테스트 결제예요</p>
           <p className="mt-1 text-[15px] text-muted">결제 키가 없는 개발 서버라서 진짜 돈이 나가지 않아요. 버튼을 누르면 결제가 끝난 것처럼 처리돼요.</p>
         </div>
@@ -144,7 +144,7 @@ function PayPanel({ intent, t, app, onResult }: { intent: PaymentIntent; t?: str
         <p className="text-[15px] text-muted">다음 화면에서 자동 결제에 쓸 카드를 등록해요. 등록이 끝나면 첫 결제가 되고 구독이 시작돼요.</p>
       )}
       <PaymentTerms intent={intent} />
-      {err && <p role="alert" className="rounded-[14px] border border-line p-4 font-semibold">{err}</p>}
+      {err && <p role="alert" className="rounded-[14px] glass p-4 font-semibold">{err}</p>}
       <PrimaryButton onClick={() => { setErr(null); setConfirm(true); }} disabled={busy || (useWidget && !widgetReady)} large>{label}</PrimaryButton>
       {app && <AppReturn intent={{ ...intent, status: "READY" }} auto={false} />}
 

@@ -17,7 +17,7 @@ import { ResultCard } from "@/ui/ResultCard";
 import { Screen } from "@/ui/Screen";
 import { EmptyState } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 
 /** 계산기 한 개. 공식은 모두 @sotdam/shared calc(웹과 같은 공식). */
 export default function Tool() {
@@ -468,7 +468,7 @@ function Makgeolli() {
   const r = num(rice) ? multiStageBrew(num(rice)!, stages, num(nuruk) ?? 10, num(water) ?? 120) : null;
   return (
     <>
-      <View style={[styles.notice, { borderColor: p.line }]}>
+      <View style={[styles.notice, glass(p)]}>
         <Text variant="caption" color={p.muted}>
           집에서 마실 술만 다뤄요. 증류는 다루지 않고, 팔려면 주류 제조면허가 필요해요.
         </Text>

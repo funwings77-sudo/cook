@@ -14,7 +14,7 @@ import { Field } from "@/ui/Field";
 import { Screen } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, size, usePalette } from "@/ui/theme";
+import { glass, radius, size, usePalette } from "@/ui/theme";
 
 /** 가이드: 기법 · 손질 · 발효 기초 · 민속주(성인) · 안전. */
 export default function Guides() {
@@ -57,7 +57,7 @@ export default function Guides() {
                 onPress={() => router.push({ pathname: "/guides/[slug]", params: { slug: g.slug } })}
                 accessibilityRole="button"
                 accessibilityLabel={`${guideTypeLabel[g.type]}, ${g.title}, ${g.minutes}분`}
-                style={({ pressed }) => [styles.card, { borderColor: p.line, opacity: pressed ? 0.8 : 1 }]}
+                style={({ pressed }) => [styles.card, glass(p), { opacity: pressed ? 0.8 : 1 }]}
               >
                 {g.coverUrl ? <Cover uri={g.coverUrl} style={styles.img} rounded={14} /> : null}
                 <View style={{ flex: 1, gap: 2 }}>

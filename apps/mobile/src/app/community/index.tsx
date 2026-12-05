@@ -13,7 +13,7 @@ import { Chip } from "@/ui/Chip";
 import { Field } from "@/ui/Field";
 import { EmptyState, ErrorState, OfflineBanner, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, space, usePalette } from "@/ui/theme";
+import { glass, radius, skyBg, space, usePalette } from "@/ui/theme";
 
 /** 커뮤니티 Q&A: 게시판 · 전문가 상담 · 내 질문. */
 export default function Community() {
@@ -64,7 +64,7 @@ export default function Community() {
         onPress={() => router.push({ pathname: "/community/[id]", params: { id: String(t.id) } })}
         accessibilityRole="button"
         accessibilityLabel={`${boardLabel[t.board]} 게시판, ${t.title}, 답변 ${t.answerCount}개${t.acceptedAnswerId ? ", 채택됨" : ""}`}
-        style={({ pressed }) => [styles.row, { borderColor: p.line, opacity: pressed ? 0.8 : 1 }]}
+        style={({ pressed }) => [styles.row, glass(p), { opacity: pressed ? 0.8 : 1 }]}
       >
         <View style={styles.meta}>
           <Text variant="caption" color={p.muted}>
@@ -129,7 +129,7 @@ export default function Community() {
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: p.bg, paddingTop: insets.top }}>
+    <View style={[{ flex: 1, paddingTop: insets.top }, skyBg(p)]}>
       <OfflineBanner />
       <FlashList
         data={items}
@@ -143,7 +143,7 @@ export default function Community() {
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
       />
-      <View style={[styles.footer, { paddingBottom: insets.bottom + 12, backgroundColor: p.bg }]}>
+      <View style={[styles.footer, { paddingBottom: insets.bottom + 12, backgroundColor: p.bgBottom }]}>
         <PrimaryButton label="질문하기" onPress={() => requireLogin("질문하려면 로그인이 필요해요.") && router.push("/community/ask")} />
       </View>
     </View>

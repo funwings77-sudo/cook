@@ -46,7 +46,7 @@ export function CollectionsClient() {
             {q.loading && !list ? <Skeleton className="h-64" /> : q.error && !list ? <ErrorState error={q.error} onRetry={q.reload} />
               : !list?.length ? <EmptyState emoji="📦" title="아직 박스가 없어요" body="레시피 화면에서 ‘레시피 박스에 담기’를 누르거나 위에서 만들어 봐요." />
               : (
-                <ul className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3">
+                <ul className="grid grid-cols-2 gap-3">
                   {list.map((b) => (
                     <li key={b.id}>
                       <Link href={`/me/collections/${b.id}`} className="block">

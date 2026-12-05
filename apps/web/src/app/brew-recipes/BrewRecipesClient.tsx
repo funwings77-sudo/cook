@@ -14,7 +14,7 @@ import { SearchIcon } from "@/components/Icons";
 
 export function BrewRecipeRow({ r, adult }: { r: BrewRecipe; adult: boolean }) {
   return (
-    <Link href={`/brew-recipes/${r.id}`} className="block rounded-[22px] border border-line p-4">
+    <Link href={`/brew-recipes/${r.id}`} className="block rounded-[22px] glass p-4">
       <p className="text-[13px] font-semibold text-muted">{batchKindLabel[r.kind]}{r.style ? ` · ${r.style}` : ""}{r.volumeL ? ` · ${r.volumeL}L` : ""}</p>
       <h3 className="mt-0.5 font-serif text-[18px] font-bold leading-snug">{r.name}</h3>
       <p className="mt-1 line-clamp-2 text-[14px] text-muted">{r.summary}</p>
@@ -52,7 +52,7 @@ export function BrewRecipesClient() {
       {tab === "ALL" ? (
         <>
           <div className="mt-4 flex flex-wrap gap-2">
-            <label className="flex h-12 min-w-56 flex-1 items-center gap-2 rounded-[20px] bg-stone px-4">
+            <label className="flex h-12 min-w-56 flex-1 items-center gap-2 rounded-full bg-stone px-4">
               <SearchIcon size={18} className="text-muted" /><span className="sr-only">레시피 찾기</span>
               <input value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} type="search" placeholder="이름·재료로 찾기" className="h-full flex-1 bg-transparent text-[16px] outline-none" />
             </label>
@@ -66,12 +66,12 @@ export function BrewRecipesClient() {
             </select>
           </div>
           <div className="mt-5">
-            {!ready || list.loading ? <div className="grid gap-3 md:grid-cols-2">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-32" />)}</div>
+            {!ready || list.loading ? <div className="grid gap-3">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-32" />)}</div>
               : list.error ? <ErrorState error={list.error} onRetry={list.reload} />
               : !items.length ? <EmptyState emoji="📚" title={dq || kind ? "맞는 레시피가 없어요" : "아직 공유된 레시피가 없어요"} body="내 배치 화면에서 '레시피로 공유'를 누르면 여기에 올라와요." />
               : (
                 <>
-                  <ul className="grid gap-3 md:grid-cols-2">{items.map((r) => <li key={r.id}><BrewRecipeRow r={r} adult={adult} /></li>)}</ul>
+                  <ul className="grid gap-3">{items.map((r) => <li key={r.id}><BrewRecipeRow r={r} adult={adult} /></li>)}</ul>
                   {list.data && (page > 0 || (page + 1) * list.data.size < list.data.total) && (
                     <div className="mt-5 flex justify-center gap-2">
                       <SecondaryButton disabled={page === 0} onClick={() => setPage((p) => p - 1)}>이전</SecondaryButton>
@@ -87,7 +87,7 @@ export function BrewRecipesClient() {
           {mine.loading ? <Skeleton className="h-40" />
             : mine.error ? <ErrorState error={mine.error} onRetry={mine.reload} />
             : !mine.data?.length ? <EmptyState emoji="📚" title="공유한 레시피가 없어요" body="내 주방의 발효 중인 병에서 '레시피로 공유'를 눌러 보세요." action={<Link href="/kitchen#batches" className="inline-flex min-h-12 items-center rounded-[28px] bg-inverse px-6 font-bold text-inverse-fg">내 배치 보기</Link>} />
-            : <ul className="grid gap-3 md:grid-cols-2">{mine.data.map((r) => <li key={r.id}><BrewRecipeRow r={r} adult={adult} /></li>)}</ul>}
+            : <ul className="grid gap-3">{mine.data.map((r) => <li key={r.id}><BrewRecipeRow r={r} adult={adult} /></li>)}</ul>}
         </div>
       )}
       {!adult && <p className="mt-6 text-[13px] text-muted">술 레시피는 성인 확인을 한 사람에게만 보여요.</p>}

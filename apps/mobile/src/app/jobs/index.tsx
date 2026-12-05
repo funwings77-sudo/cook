@@ -13,7 +13,7 @@ import { Field } from "@/ui/Field";
 import { Screen } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, size, usePalette } from "@/ui/theme";
+import { glass, radius, size, usePalette } from "@/ui/theme";
 
 /** 채용: 주방·제과·양조 일자리. 지원은 수료 확인서를 함께 낼 수 있다. */
 export default function Jobs() {
@@ -82,7 +82,7 @@ function JobRow({ j }: { j: Job }) {
       onPress={() => router.push({ pathname: "/jobs/[id]", params: { id: String(j.id) } })}
       accessibilityRole="button"
       accessibilityLabel={`${j.studio.name}, ${j.title}, ${j.region}${j.appliedByMe ? ", 지원함" : ""}`}
-      style={({ pressed }) => [styles.row, { borderColor: p.line, opacity: pressed ? 0.8 : 1 }]}
+      style={({ pressed }) => [styles.row, glass(p), { opacity: pressed ? 0.8 : 1 }]}
     >
       <View style={{ flex: 1, gap: 2 }}>
         <Text variant="caption" color={p.muted}>

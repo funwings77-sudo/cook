@@ -3,7 +3,7 @@ import { useLocalSearchParams } from "expo-router";
 import { Pressable, StyleSheet, Switch, TextInput, View } from "react-native";
 import { FlashList } from "@shopify/flash-list";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { countryName, won, type Allergen, type Course, type Diet, type RecipeQuery, type RecipeQueryV3 } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { usePantry } from "@/lib/offline";
@@ -22,7 +22,8 @@ import { AdCardView, RecipeCardView } from "@/ui/RecipeCardView";
 import { TAB_BAR_SPACE } from "@/ui/Screen";
 import { CardGridSkeleton, EmptyState, ErrorState, OfflineBanner } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { fonts, radius, size, space, usePalette } from "@/ui/theme";
+import { fonts, glass, r5, size, skyBg, softShadow, space, usePalette } from "@/ui/theme";
+import { Headline, TopBar } from "@/ui/V5";
 
 type Mode = "have" | "country" | "time" | null;
 const TIMES = [15, 30, 60];
@@ -110,11 +111,10 @@ export default function Search() {
 
   const header = (
     <View style={{ gap: space.blockLg, paddingBottom: 16, paddingHorizontal: 6 }}>
-      <Text variant="title" accessibilityRole="header" style={{ paddingTop: 8 }}>
-        찾기
-      </Text>
-      <View style={[styles.search, { borderColor: p.line, borderWidth: 1 }]}>
-        <Ionicons name="search" size={20} color={p.muted} />
+      <TopBar title="찾기" />
+      <Headline soft="무엇을" strong="찾아볼까요?" />
+      <View style={[styles.search, glass(p), softShadow]}>
+        <MaterialCommunityIcons name="pot-steam-outline" size={22} color={p.text} />
         <TextInput
           ref={inputRef}
           value={text}
@@ -127,6 +127,14 @@ export default function Search() {
           accessibilityLabel="레시피 검색"
           clearButtonMode="while-editing"
         />
+        <Pressable
+          onPress={() => setQ(text.trim())}
+          accessibilityRole="button"
+          accessibilityLabel="찾기"
+          style={({ pressed }) => [styles.searchBtn, { backgroundColor: p.dark ? p.glassStrong : "#ffffff", opacity: pressed ? 0.7 : 1 }]}
+        >
+          <Ionicons name="search" size={20} color={p.text} />
+        </Pressable>
       </View>
       <View style={styles.tiles}>
         <BigTile icon="basket-outline" label="가진 재료로" on={mode === "have"} onPress={() => setMode(mode === "have" ? null : "have")} />
@@ -138,7 +146,7 @@ export default function Search() {
           onPress={() => setFilterOpen(true)}
           accessibilityRole="button"
           accessibilityLabel={filterCount ? `자세한 조건, ${filterCount}개 고름` : "자세한 조건"}
-          style={[styles.filterBtn, { borderColor: filterCount ? p.text : p.line }]}
+          style={[styles.filterBtn, glass(p), filterCount ? { borderColor: p.text } : null]}
         >
           <Ionicons name="options-outline" size={18} color={p.text} />
           <Text variant="bodyBold">자세한 조건{filterCount ? ` ${filterCount}` : ""}</Text>
@@ -216,7 +224,7 @@ export default function Search() {
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: p.bg, paddingTop: insets.top }}>
+    <View style={[{ flex: 1, paddingTop: insets.top }, skyBg(p)]}>
       <OfflineBanner />
       <FlashList
         data={query && !res.loading && !res.error && realCount > 0 ? items : []}
@@ -328,7 +336,7 @@ function BigTile({ icon, label, on, onPress }: { icon: keyof typeof Ionicons.gly
       onPress={onPress}
       accessibilityRole="button"
       accessibilityState={{ selected: on }}
-      style={({ pressed }) => [styles.tile, on ? { backgroundColor: p.primaryBg, borderColor: p.primaryBg, borderWidth: 1 } : { borderColor: p.line, borderWidth: 1 }, { opacity: pressed ? 0.85 : 1 }]}
+      style={({ pressed }) => [styles.tile, on ? { backgroundColor: p.primaryBg, borderColor: p.primaryBg, borderWidth: 1 } : glass(p), { opacity: pressed ? 0.85 : 1 }]}
     >
       <Ionicons name={icon} size={28} color={on ? p.primaryText : p.text} />
       <Text variant="bodyBold" color={on ? p.primaryText : p.text} center>
@@ -339,13 +347,14 @@ function BigTile({ icon, label, on, onPress }: { icon: keyof typeof Ionicons.gly
 }
 
 const styles = StyleSheet.create({
-  search: { minHeight: size.buttonH, borderRadius: radius.button, flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 18 },
+  search: { height: size.buttonH, borderRadius: r5.pill, flexDirection: "row", alignItems: "center", gap: 10, paddingLeft: 20, paddingRight: 4 },
+  searchBtn: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center" },
   input: { flex: 1, fontSize: 16, fontFamily: fonts.regular, minHeight: size.touchMin },
   tiles: { flexDirection: "row", gap: 10 },
-  tile: { flex: 1, minHeight: 96, borderRadius: radius.card, alignItems: "center", justifyContent: "center", gap: 6, padding: 8 },
+  tile: { flex: 1, minHeight: 96, borderRadius: r5.small, alignItems: "center", justifyContent: "center", gap: 6, padding: 8 },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  cell: { flex: 1, paddingHorizontal: 6, paddingBottom: 18 },
+  cell: { flex: 1, paddingHorizontal: 6, paddingBottom: 12 },
   switchRow: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: size.touchMin },
   filterRow: { flexDirection: "row", alignItems: "center", gap: 8 },
-  filterBtn: { flexDirection: "row", alignItems: "center", gap: 6, borderWidth: 1, borderRadius: radius.chip, paddingHorizontal: 16, minHeight: size.touchMin },
+  filterBtn: { flexDirection: "row", alignItems: "center", gap: 6, borderRadius: r5.pill, paddingHorizontal: 16, minHeight: size.touchMin },
 });

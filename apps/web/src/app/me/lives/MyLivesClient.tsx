@@ -28,12 +28,12 @@ export function MyLivesClient() {
           : (
             <>
               <SectionTitle>다가오는 라이브</SectionTitle>
-              {upcoming.length ? <ul className="grid gap-3 md:grid-cols-2">{upcoming.map((l) => <li key={l.id}><LiveCard l={l} /></li>)}</ul>
+              {upcoming.length ? <ul className="grid gap-3">{upcoming.map((l) => <li key={l.id}><LiveCard l={l} /></li>)}</ul>
                 : <p className="text-muted">다가오는 라이브가 없어요.</p>}
               {past.length > 0 && (
                 <>
                   <SectionTitle>지난 라이브</SectionTitle>
-                  <ul className="grid gap-3 md:grid-cols-2">{past.map((l) => <li key={l.id}><LiveCard l={l} /></li>)}</ul>
+                  <ul className="grid gap-3">{past.map((l) => <li key={l.id}><LiveCard l={l} /></li>)}</ul>
                 </>
               )}
             </>

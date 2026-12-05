@@ -11,7 +11,8 @@ import { useAsync } from "@/lib/hooks";
 import { readSettings, writeSettings, type LocalSettings } from "@/lib/storage";
 import { dateText } from "@/lib/format";
 import { CONSOLE_URL } from "@/lib/config";
-import { Chip, Field, Screen, SecondaryButton, SectionTitle, inputCls } from "@/components/ui";
+import { Chip, Field, Headline, IconCircle, Screen, SecondaryButton, SectionTitle, TopBar, inputCls } from "@/components/ui";
+import { moreLinks } from "@/components/Nav";
 import { ErrorState, LoginPrompt, Skeleton } from "@/components/states";
 import { Sheet } from "@/components/Sheet";
 import { BellIcon, XIcon } from "@/components/Icons";
@@ -31,26 +32,30 @@ export function MeClient() {
   if (!user) {
     return (
       <Screen>
-        <h1 className="screen-title">나</h1>
+        <TopBar back={false} title="나" />
+        <Headline className="mt-2" soft="반가워요," strong="솥담에 오셨네요" />
         <div className="mt-6"><LoginPrompt what="못 먹는 재료, 구독, 성인 확인을 관리할 수 있어요" next="/me" /></div>
+        <MoreLinks />
         <div className="mt-6"><LocalPrefs /></div>
       </Screen>
     );
   }
   const isCreator = user.roles.some((r) => r === "CREATOR" || r === "BUSINESS");
   return (
-    <Screen className="max-w-2xl">
-      <div className="flex items-center gap-4">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-olive font-serif text-2xl font-bold text-white">{user.displayName.slice(0, 1)}</span>
-        <div className="flex-1">
-          <h1 className="screen-title">{user.displayName}님</h1>
-          <p className="text-[14px] text-muted">{user.email} · {planName[user.plan] ?? user.plan}{user.adultVerified ? " · 성인 확인 완료" : ""}</p>
+    <Screen>
+      <TopBar back={false} title="나" right={<IconCircle label="알림" href="/notifications"><BellIcon size={22} /></IconCircle>} />
+      <div className="glass mt-3 flex items-center gap-4 rounded-[28px] p-4 shadow-soft">
+        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-white/80 bg-sage font-serif text-2xl font-bold text-on-sage">{user.displayName.slice(0, 1)}</span>
+        <div className="min-w-0 flex-1">
+          <p className="text-[13px] text-muted">안녕하세요,</p>
+          <h1 className="truncate text-[24px] font-extrabold tracking-[-0.03em]">{user.displayName}님</h1>
+          <p className="text-[13px] text-muted">{user.email} · {planName[user.plan] ?? user.plan}{user.adultVerified ? " · 성인 확인 완료" : ""}</p>
         </div>
       </div>
       <TeamBanner />
       <QuickLinks />
       <MoreLinks />
-      {isCreator && <a href={CONSOLE_URL} className="mt-3 flex min-h-12 items-center justify-between rounded-[22px] border border-line px-5 font-bold">크리에이터 스튜디오 열기 <span aria-hidden>↗</span></a>}
+      {isCreator && <a href={CONSOLE_URL} className="mt-3 flex min-h-12 items-center justify-between rounded-[22px] glass px-5 font-bold">크리에이터 스튜디오 열기 <span aria-hidden>↗</span></a>}
 
       <Preferences />
       <SubscriptionBox />
@@ -58,7 +63,7 @@ export function MeClient() {
       <SectionTitle>이 기기 설정</SectionTitle>
       <LocalPrefs />
 
-      <button type="button" onClick={() => { signOut(); router.push("/"); }} className="mt-10 min-h-12 w-full rounded-[28px] border border-line font-bold">로그아웃</button>
+      <button type="button" onClick={() => { signOut(); router.push("/"); }} className="glass mt-10 min-h-14 w-full rounded-full font-bold">로그아웃</button>
     </Screen>
   );
 }
@@ -68,7 +73,7 @@ function QuickLinks() {
   const unread = useUnreadCount(!!user);
   const row = "flex min-h-14 items-center justify-between gap-3 px-5 font-bold";
   return (
-    <ul className="mt-6 divide-y divide-line rounded-[22px] border border-line">
+    <ul className="glass mt-6 divide-y divide-line rounded-[28px] shadow-soft">
       <li>
         <Link href="/notifications" className={row}>
           <span className="flex items-center gap-3"><BellIcon size={20} /> 알림</span>
@@ -101,14 +106,18 @@ function MoreLinks() {
       { href: "/brew-recipes", emoji: "📚", label: "양조 레시피" }, { href: "/drinks", emoji: "🍵", label: "음료 페어링" },
     ] },
   ];
+  // 하단 탭에 없는 메뉴는 모두 여기서도 열 수 있게(DESIGN §10.1)
+  const listed = new Set(groups.flatMap((g) => g.links.map((l) => l.href)));
+  const rest = moreLinks.filter((l) => !listed.has(l.href));
+  if (rest.length) groups.push({ title: "둘러보기", links: rest.map((l) => ({ href: l.href, emoji: l.emoji, label: l.label })) });
   return (
-    <div className="mt-4 grid gap-4 sm:grid-cols-2">
+    <div className="mt-4 grid gap-4">
       {groups.map((g) => (
         <section key={g.title} aria-label={g.title}>
           <h2 className="mb-1.5 px-1 text-[14px] font-bold text-muted">{g.title}</h2>
-          <ul className="grid grid-cols-2 gap-1 rounded-[22px] border border-line p-1.5">
+          <ul className="glass grid grid-cols-2 gap-1 rounded-[28px] p-1.5 shadow-soft">
             {g.links.map((l) => (
-              <li key={l.href}><Link href={l.href} className="flex min-h-12 items-center gap-2 rounded-[14px] px-3 text-[15px] font-semibold hover:bg-stone"><span aria-hidden>{l.emoji}</span>{l.label}</Link></li>
+              <li key={l.href}><Link href={l.href} className="flex min-h-14 items-center gap-2 rounded-[22px] px-3 text-[15px] font-semibold hover:bg-glass-strong"><span aria-hidden>{l.emoji}</span>{l.label}</Link></li>
             ))}
           </ul>
         </section>
@@ -142,7 +151,7 @@ function Preferences() {
       <p className="mb-3 text-[15px] text-muted">알레르기가 있거나 안 먹는 재료를 적으면 추천에서 빼 줘요.</p>
       <div className="flex flex-wrap gap-2">
         {avoid.map((a) => (
-          <span key={a} className="inline-flex min-h-10 items-center gap-1 rounded-[20px] bg-stone pl-4 pr-1 text-[15px] font-semibold">
+          <span key={a} className="inline-flex min-h-10 items-center gap-1 rounded-full bg-stone pl-4 pr-1 text-[15px] font-semibold">
             {a}
             <button type="button" aria-label={`${a} 빼기`} onClick={() => { const next = avoid.filter((x) => x !== a); setAvoid(next); void save({ avoidIngredients: next }); }} className="flex h-10 w-10 items-center justify-center"><XIcon size={16} /></button>
           </span>
@@ -187,7 +196,7 @@ function SubscriptionBox() {
     <>
       <SectionTitle>구독</SectionTitle>
       {q.loading ? <Skeleton className="h-28" /> : q.error ? <ErrorState compact error={q.error} onRetry={q.reload} /> : s && (
-        <div className="rounded-[22px] border border-line p-5">
+        <div className="rounded-[22px] glass p-5">
           <p className="text-lg font-extrabold">{planName[s.plan] ?? s.plan}</p>
           <p className="text-[15px] text-muted">{statusText[s.status]}{s.currentPeriodEnd ? ` · ${dateText(s.currentPeriodEnd)}${s.willRenew ? "에 다음 결제" : "까지"}` : ""}</p>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -206,14 +215,14 @@ function SubscriptionBox() {
             <div className="space-y-3">
               {/* 확인 카드: 무엇이 일어나는지 한 장으로 */}
               <p className="text-[15px] font-bold">해지하면 이렇게 돼요</p>
-              <ul className="space-y-2 rounded-[22px] border border-line p-4 text-[15px]">
+              <ul className="space-y-2 rounded-[22px] glass p-4 text-[15px]">
                 <li>· {s?.currentPeriodEnd ? `${dateText(s.currentPeriodEnd)}까지` : "이번 기간 끝까지"} 지금처럼 계속 쓸 수 있어요.</li>
                 <li>· 그 뒤로는 결제되지 않고 무료로 바뀌어요.</li>
                 <li>· 저장한 레시피와 기록은 그대로 남아요.</li>
               </ul>
               {canPause && (
                 <button type="button" disabled={busy} onClick={() => run(() => api.billing.pause(1), "1달 동안 멈췄어요. 그동안 결제되지 않아요.")}
-                  className="w-full rounded-[22px] border border-line p-4 text-left disabled:opacity-50">
+                  className="w-full rounded-[22px] glass p-4 text-left disabled:opacity-50">
                   <span className="block font-bold">대신 1달만 쉬어 갈래요</span>
                   <span className="block text-[14px] text-muted">저장한 레시피와 기록은 그대로 있어요.</span>
                 </button>
@@ -289,7 +298,7 @@ function LocalPrefs() {
         <div className="mt-3 flex gap-2">
           {[{ v: 1, l: "보통" }, { v: 1.15, l: "크게" }, { v: 1.3, l: "아주 크게" }].map((o) => (
             <button key={o.v} type="button" aria-pressed={s.textScale === o.v} onClick={() => update({ ...s, textScale: o.v })}
-              className={`min-h-12 flex-1 rounded-[20px] font-semibold ${s.textScale === o.v ? "bg-inverse text-inverse-fg" : "bg-paper"}`}>{o.l}</button>
+              className={`min-h-12 flex-1 rounded-full font-semibold ${s.textScale === o.v ? "bg-inverse text-inverse-fg" : "bg-paper"}`}>{o.l}</button>
           ))}
         </div>
       </div>

@@ -17,7 +17,7 @@ import { Screen, Section } from "@/ui/Screen";
 import { Sheet } from "@/ui/Sheet";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 import { StatusPill } from "@/ui/V4";
 
 /** 체험단 상세 + 지원(질문 답하기 → 확인 → 지원). */
@@ -65,7 +65,7 @@ export default function TesterDetail() {
         <StatusPill label={testerCampaignStatusLabel[c.status]} tone={c.status === "RECRUITING" ? "dark" : "plain"} />
         {c.myApplication ? <StatusPill label={testerAppStatusLabel[c.myApplication.status]} tone="ok" /> : null}
       </View>
-      <View style={[styles.card, { borderColor: p.line }]}>
+      <View style={[styles.card, glass(p)]}>
         <Cover uri={c.product.imageUrl} style={styles.img} rounded={12} />
         <View style={{ flex: 1, gap: 2 }}>
           <Text variant="bodyBold" numberOfLines={2}>

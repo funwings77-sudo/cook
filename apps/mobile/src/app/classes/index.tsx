@@ -11,7 +11,7 @@ import { IconButton } from "@/ui/Button";
 import { Cover } from "@/ui/Cover";
 import { EmptyState, ErrorState, OfflineBanner, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, space, usePalette } from "@/ui/theme";
+import { glass, radius, skyBg, space, usePalette } from "@/ui/theme";
 
 export default function Classes() {
   const p = usePalette();
@@ -23,7 +23,7 @@ export default function Classes() {
       <Pressable
         onPress={() => router.push({ pathname: "/classes/[id]", params: { id: String(item.id) } })}
         accessibilityRole="button"
-        style={({ pressed }) => [styles.card, { borderColor: p.line, opacity: pressed ? 0.8 : 1 }]}
+        style={({ pressed }) => [styles.card, glass(p), { opacity: pressed ? 0.8 : 1 }]}
       >
         <Cover uri={item.coverUrl} style={styles.cover} rounded={16} />
         <View style={{ flex: 1, gap: 2 }}>
@@ -41,7 +41,7 @@ export default function Classes() {
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: p.bg, paddingTop: insets.top + 8 }}>
+    <View style={[{ flex: 1, paddingTop: insets.top + 8 }, skyBg(p)]}>
       <OfflineBanner />
       <FlashList
         data={list.data ?? []}

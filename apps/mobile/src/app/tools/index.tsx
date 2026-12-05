@@ -6,7 +6,7 @@ import { useIsAdult, useUser } from "@/lib/session";
 import { TextButton } from "@/ui/Button";
 import { Screen, Section } from "@/ui/Screen";
 import { Text } from "@/ui/Text";
-import { radius, size, usePalette } from "@/ui/theme";
+import { glass, radius, size, usePalette } from "@/ui/theme";
 
 /** 도구: 빵·발효·술 계산기. 결과는 모두 추정. 인터넷 없이도 된다. */
 export default function Tools() {
@@ -25,7 +25,7 @@ export default function Tools() {
                 onPress={() => router.push({ pathname: "/tools/[key]", params: { key: t.key } })}
                 accessibilityRole="button"
                 accessibilityLabel={`${t.title}, ${t.sub}`}
-                style={({ pressed }) => [styles.row, { borderColor: p.line, opacity: pressed ? 0.8 : 1 }]}
+                style={({ pressed }) => [styles.row, glass(p), { opacity: pressed ? 0.8 : 1 }]}
               >
                 <Ionicons name={t.icon} size={22} color={p.text} />
                 <View style={{ flex: 1 }}>

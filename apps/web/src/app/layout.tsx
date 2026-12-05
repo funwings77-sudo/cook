@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfaf7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1311" },
+    { media: "(prefers-color-scheme: light)", color: "#e8edf1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1416" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -31,12 +31,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ko" className={`${sans.variable} ${serif.variable}`}>
       <body className="min-h-dvh">
         <Providers>
-          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[14px] focus:bg-paper focus:p-3">본문으로 건너뛰기</a>
-          <Nav />
-          {/* 넓은 화면에서는 왼쪽 사이드바 폭만큼 비운다(Nav가 --sidebar-w를 정한다) */}
-          <div className="lg:pl-[var(--sidebar-w,248px)] lg:transition-[padding] lg:duration-200">
+          {/* 화면 폭과 상관없이 가운데 폭 440px 기둥 하나(DESIGN §10.1) */}
+          <div className="app-col">
+            <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-paper focus:p-3">본문으로 건너뛰기</a>
             <div id="main">{children}</div>
             <Footer />
+            <Nav />
           </div>
         </Providers>
       </body>

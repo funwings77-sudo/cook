@@ -48,8 +48,8 @@ export function RecipeBadges({ r }: { r: RecipeDetail }) {
   return (
     <div className="mt-3 space-y-2 text-[14px]">
       <div className="flex flex-wrap items-center gap-2">
-        {r.ownerOnly && <span className="rounded-[20px] bg-inverse px-3 py-0.5 text-[13px] font-bold text-inverse-fg">나만 보기</span>}
-        {r.course && <span className="rounded-[20px] bg-stone px-3 py-0.5 text-[13px] font-semibold">{courseLabel[r.course]}</span>}
+        {r.ownerOnly && <span className="rounded-full bg-inverse px-3 py-0.5 text-[13px] font-bold text-inverse-fg">나만 보기</span>}
+        {r.course && <span className="rounded-full bg-stone px-3 py-0.5 text-[13px] font-semibold">{courseLabel[r.course]}</span>}
         <DietBadges diets={r.diets} max={6} />
         {r.costPerServingKrw !== undefined && <CostText krw={r.costPerServingKrw} className="text-muted" />}
       </div>
@@ -69,7 +69,7 @@ export function NutritionCard({ r }: { r: RecipeDetail }) {
   if (!n) return null;
   const items: [string, string][] = [["열량", `${Math.round(n.kcal)}kcal`], ["탄수화물", `${fmt(n.carbs)}g`], ["단백질", `${fmt(n.protein)}g`], ["지방", `${fmt(n.fat)}g`], ["나트륨", `${Math.round(n.sodiumMg)}mg`]];
   return (
-    <section aria-labelledby="nut-title" className="mt-6 rounded-[22px] border border-line p-4">
+    <section aria-labelledby="nut-title" className="mt-6 rounded-[22px] glass p-4">
       <h2 id="nut-title" className="flex items-center gap-2 text-[16px] font-extrabold">1인분 영양 {(r.nutritionAuto || !r.perServing) && <EstimateTag />}</h2>
       <dl className="mt-2 grid grid-cols-5 gap-1 text-center">
         {items.map(([k, v]) => <div key={k}><dt className="text-[12px] text-muted">{k}</dt><dd className="text-[15px] font-extrabold">{v}</dd></div>)}
@@ -89,7 +89,7 @@ export function SubstituteSheet({ recipeId, ingredient, onClose }: { recipeId: n
       {q.loading ? <Skeleton className="h-40" /> : q.error ? <ErrorState compact error={q.error} onRetry={q.reload} />
         : !q.data?.options.length ? <p className="text-[15px] text-muted">알맞은 대체 재료를 찾지 못했어요.</p> : (
           <>
-            <ul className="divide-y divide-line rounded-[22px] border border-line">
+            <ul className="divide-y divide-line rounded-[22px] glass">
               {q.data.options.map((o, i) => (
                 <li key={i} className="px-4 py-3">
                   <p className="font-bold">{o.slug ? <Link href={`/ingredients/${encodeURIComponent(o.slug)}`} className="underline">{o.name}</Link> : o.name}
@@ -143,7 +143,7 @@ export function CollectionsSheet({ open, onClose, recipeId, onToast }: { open: b
         : boxes.error && !list ? <ErrorState compact error={boxes.error} onRetry={boxes.reload} /> : (
           <>
             {!list?.length ? <p className="text-[15px] text-muted">아직 박스가 없어요. 아래에서 하나 만들어 봐요.</p> : (
-              <ul className="divide-y divide-line rounded-[22px] border border-line">
+              <ul className="divide-y divide-line rounded-[22px] glass">
                 {list.map((b) => {
                   const on = inIds.includes(b.id);
                   return (
@@ -187,7 +187,7 @@ export function NoteEditor({ recipeId }: { recipeId: number }) {
     if (n) { setAt(n.updatedAt); setStatus("저장했어요"); }
   }
   return (
-    <details className="group mt-8 rounded-[22px] border border-line lg:col-start-1" open={!!q.data?.text || undefined}>
+    <details className="group mt-8 rounded-[22px] glass" open={!!q.data?.text || undefined}>
       <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between px-5 font-bold">
         내 메모 <span className="text-[13px] font-normal text-muted">나만 볼 수 있어요</span>
       </summary>

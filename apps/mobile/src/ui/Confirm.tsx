@@ -3,7 +3,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { PrimaryButton, TextButton } from "./Button";
 import { Sheet } from "./Sheet";
 import { Text } from "./Text";
-import { radius, usePalette } from "./theme";
+import { glass, r5, usePalette } from "./theme";
 
 export type ConfirmProps = {
   title: string;
@@ -22,7 +22,7 @@ export function ConfirmCard({ title, points, amount, confirmLabel, onConfirm, on
   const p = usePalette();
   return (
     <View style={{ gap: 14 }}>
-      <View style={[styles.card, { borderColor: p.line }]}>
+      <View style={[styles.card, glass(p, true)]}>
         <Text variant="h2">{title}</Text>
         {amount ? <Text variant="title">{amount}</Text> : null}
         {points.map((t) => (
@@ -56,6 +56,6 @@ export function ConfirmSheet({ visible, ...props }: ConfirmProps & { visible: bo
 }
 
 const styles = StyleSheet.create({
-  card: { borderWidth: 1, borderRadius: radius.card, padding: 16, gap: 8 },
+  card: { borderRadius: r5.small, padding: 18, gap: 8 },
   point: { flexDirection: "row", gap: 8 },
 });

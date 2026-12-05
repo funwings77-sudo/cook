@@ -21,7 +21,7 @@ import { Screen } from "@/ui/Screen";
 import { Sheet } from "@/ui/Sheet";
 import { ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { color, radius, size, usePalette } from "@/ui/theme";
+import { color, glass, radius, size, usePalette } from "@/ui/theme";
 
 const resync = () => api.batches.list().then((l) => syncBatchNotifications(l)).catch(() => undefined);
 
@@ -71,7 +71,7 @@ export default function BatchDetail() {
       footer={active ? <PrimaryButton label={starter ? "먹이 줬어요" : "오늘 기록 남기기"} onPress={() => setSheet(starter ? "feed" : "log")} /> : undefined}
     >
       {starter && active ? (
-        <View style={[styles.card, { borderColor: p.line }]}>
+        <View style={[styles.card, glass(p)]}>
           <Text variant="bodyBold">다음 먹이</Text>
           <Text variant="h2">{b.nextFeedAt ? dateTimeLabel(b.nextFeedAt) : "먹이를 주면 다음 시간을 알려 드려요"}</Text>
           <Text variant="caption" color={p.muted}>
@@ -86,7 +86,7 @@ export default function BatchDetail() {
       <StyleCard b={b} onChange={update} />
       {!starter && b.kind !== "BREAD" ? <DeviceCard b={b} onChange={(connected) => setB({ ...b, deviceConnected: connected })} /> : null}
 
-      <View style={[styles.card, { borderColor: p.line }]}>
+      <View style={[styles.card, glass(p)]}>
         <View style={styles.rowBetween}>
           <Text variant="bodyBold">상태가 걱정되나요?</Text>
           <Ionicons name="sparkles-outline" size={20} color={p.muted} />
@@ -98,7 +98,7 @@ export default function BatchDetail() {
       </View>
 
       {b.timeline.length ? (
-        <View style={[styles.card, { borderColor: p.line }]}>
+        <View style={[styles.card, glass(p)]}>
           <Text variant="bodyBold">일정</Text>
           <Checklist
             items={b.timeline.map((t, i) => ({
@@ -108,7 +108,7 @@ export default function BatchDetail() {
               state: t.done ? "done" : i === firstOpen ? "current" : "upcoming",
               right:
                 !t.done && active ? (
-                  <Pressable onPress={() => stepDone(i)} disabled={stepBusy !== null} accessibilityRole="button" accessibilityLabel={`${t.text} 끝냈어요`} style={[styles.doneBtn, { borderColor: p.line }]}>
+                  <Pressable onPress={() => stepDone(i)} disabled={stepBusy !== null} accessibilityRole="button" accessibilityLabel={`${t.text} 끝냈어요`} style={[styles.doneBtn, glass(p)]}>
                     <Text variant="caption">{stepBusy === i ? "…" : "끝냈어요"}</Text>
                   </Pressable>
                 ) : undefined,
@@ -123,7 +123,7 @@ export default function BatchDetail() {
           [...b.logs]
             .sort((x, y) => y.at.localeCompare(x.at))
             .map((l, i) => (
-              <View key={`${l.at}-${i}`} style={[styles.log, { borderColor: p.line }]}>
+              <View key={`${l.at}-${i}`} style={[styles.log, glass(p)]}>
                 {l.photoUrl ? <Image source={{ uri: l.photoUrl }} style={styles.logImg} contentFit="cover" accessibilityLabel="기록 사진" /> : null}
                 <View style={{ flex: 1, gap: 2 }}>
                   <Text variant="caption" color={p.muted}>
@@ -181,7 +181,7 @@ function StatsCard({ b, gravity }: { b: FermentBatch; gravity: boolean }) {
   if (s.lastTempC !== undefined) cells.push(["최근 온도", `${s.lastTempC}℃`]);
   if (gravity && b.og) cells.push(["처음 비중", b.og.toFixed(3)]);
   return (
-    <View style={[styles.card, { borderColor: p.line }]} accessibilityLabel={`발효 흐름: ${s.trendText}`}>
+    <View style={[styles.card, glass(p)]} accessibilityLabel={`발효 흐름: ${s.trendText}`}>
       <Text variant="bodyBold">지금 흐름</Text>
       <Text variant="body">{s.trendText}</Text>
       {cells.length ? (
@@ -241,7 +241,7 @@ function TrendChart({ b }: { b: FermentBatch }) {
   const span = max - min || 1;
   const fmt = (v: number) => (m === "gravity" ? v.toFixed(3) : String(Math.round(v * 10) / 10));
   return (
-    <View style={[styles.card, { borderColor: p.line }]}>
+    <View style={[styles.card, glass(p)]}>
       <View style={styles.rowBetween}>
         <Text variant="bodyBold">그래프</Text>
         <View style={{ flexDirection: "row", gap: 6 }}>

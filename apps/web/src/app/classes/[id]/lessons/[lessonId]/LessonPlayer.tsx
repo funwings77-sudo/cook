@@ -56,7 +56,7 @@ export function LessonPlayer({ classId, lessonId }: { classId: number; lessonId:
             <Video key={play.data.url} classId={classId} url={play.data.url} kind={play.data.kind} report={reportWatch} onExpired={play.reload}
               onEnded={() => { if (lesson && !lesson.completed) void markComplete(true); }} />
           ) : playErr === "plan" || playErr === "unauthorized" ? (
-            <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-[22px] border border-line p-6 text-center">
+            <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-[22px] glass p-6 text-center">
               <LockIcon size={32} />
               <p className="text-[17px] font-extrabold">{playErr === "unauthorized" ? "로그인하면 볼 수 있어요" : "이 강의는 잠겨 있어요"}</p>
               {playErr === "unauthorized"

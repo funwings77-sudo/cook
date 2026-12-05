@@ -1,31 +1,36 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import type { Category, HomeFeed, Level } from "@sotdam/shared";
+import type { Category, HomeFeed, Level, RecipeCard } from "@sotdam/shared";
 import { categoryLabel, levelLabel } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
+import { useUnreadCount } from "@/lib/notifications";
 import { latestCookProgress, type CookProgress } from "@/lib/storage";
 import { country, dateText, flag } from "@/lib/format";
-import { Screen, Chip, SectionTitle } from "@/components/ui";
-import { CardGridSkeleton, EmptyState, ErrorState } from "@/components/states";
+import { Screen, Chip, ChipLink, Headline, IconCircle, SearchPill, SectionTitle, TopBar } from "@/components/ui";
+import { CardGridSkeleton, EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { FeedGrid } from "@/components/FeedGrid";
-import { ArrowRight, BreadIcon, JarIcon, PotIcon, SearchIcon } from "@/components/Icons";
+import { RecipeHeroCard, isAd } from "@/components/RecipeCard";
+import { ArrowRight, BellIcon, SparkleIcon } from "@/components/Icons";
 import { RankingList } from "@/components/RankingList";
 import { TeamBanner } from "@/components/TeamBanner";
+import { moreLinks } from "@/components/Nav";
 
 const COUNTRIES = ["KR", "JP", "IT", "FR", "CN", "TH", "MX", "IN"];
-const defaultTiles: HomeFeed["tiles"] = [
-  { key: "COOKING", title: categoryLabel.COOKING, subtitle: "나라별 집밥부터 근사한 한 접시까지" },
-  { key: "BAKING", title: categoryLabel.BAKING, subtitle: "빵, 쿠키, 케이크" },
-  { key: "FERMENTATION", title: categoryLabel.FERMENTATION, subtitle: "김치, 장, 막걸리" },
+const CATS: Category[] = ["COOKING", "BAKING", "FERMENTATION"];
+/** 바로 가기: 자주 찾는 시작점 + 탭에 없는 메뉴 전부(DESIGN §10.1) */
+const quick = [
+  { href: "/search?mode=have", label: "가진 재료로 찾기", emoji: "🥕" },
+  { href: "/search?mode=time&maxMinutes=30", label: "30분 요리", emoji: "⏱" },
+  ...moreLinks,
 ];
 
 export function HomeClient() {
   const { user, ready } = useAuth();
+  const unread = useUnreadCount(ready && !!user);
   const feed = useAsync(() => api.home(), [user?.id], ready);
   const [local, setLocal] = useState<CookProgress | null>(null);
   useEffect(() => setLocal(latestCookProgress()), []);
@@ -38,32 +43,48 @@ export function HomeClient() {
     () => api.recipes.list({ category: cat ?? undefined, country: ctry ?? undefined, level: lvl ?? undefined, size: 6, sort: "VERIFIED" }),
     [cat, ctry, lvl], drilled,
   );
+  const pickCat = (k: Category | null) => { setCat(k); setCtry(null); setLvl(null); };
 
-  const tiles = feed.data?.tiles?.length ? feed.data.tiles : defaultTiles;
-  const tile = (k: Category) => tiles.find((t) => t.key === k) ?? defaultTiles.find((t) => t.key === k)!;
+  // 인기 레시피: 이번 주 순위가 있으면 그것, 없으면 추천에서 광고를 뺀 것
+  const popular: RecipeCard[] = feed.data
+    ? (feed.data.ranking?.length ? feed.data.ranking.map((e) => e.recipe) : feed.data.recommended.filter((x): x is RecipeCard => !isAd(x))).slice(0, 6)
+    : [];
+  const kitchenHref = user ? "/kitchen" : "/login?next=/kitchen";
 
   return (
     <Screen>
-      <p className="text-[15px] text-muted">{feed.data?.greeting ?? (user ? `${user.displayName}님, 안녕하세요` : "안녕하세요")}</p>
-      <h1 id="composer-title" className="mt-1 font-serif text-[28px] font-bold leading-tight tracking-[-0.02em] md:text-[34px]">무엇을 만들까요?</h1>
+      <TopBar back={false}
+        left={
+          <Link href={user ? "/me" : "/login"} className="flex min-h-12 min-w-0 items-center gap-3">
+            <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-white/80 bg-sage font-serif text-[18px] font-bold text-on-sage shadow-soft">
+              {user ? user.displayName.slice(0, 1) : "솥"}
+            </span>
+            <span className="min-w-0 leading-tight">
+              <span className="block text-[13px] text-muted">{user ? "안녕하세요," : "세계 레시피를 우리 집 부엌에서"}</span>
+              <span className="block truncate text-[16px] font-bold">{user ? `${user.displayName}님` : ready ? "솥담 · 로그인" : "솥담"}</span>
+            </span>
+          </Link>
+        }
+        right={<>
+          <IconCircle label="가진 재료로 AI 추천 받기" href={kitchenHref}><SparkleIcon size={22} /></IconCircle>
+          <IconCircle label={`알림${unread ? `, 안 읽은 알림 ${unread}개` : ""}`} href={user ? "/notifications" : "/login?next=/notifications"} dot={unread > 0}><BellIcon size={22} /></IconCircle>
+        </>} />
 
-      <Composer />
+      <Headline id="home-title" className="mt-4" soft="오늘은 뭘" strong="만들어 볼까요?" />
 
-      <TeamBanner />
-      <ContinueCard feed={feed.data} local={local} />
+      <div className="mt-5"><SearchPill href="/search" placeholder="요리 이름, 재료, 나라로 찾아요" /></div>
 
-      {/* 벤토 3칸: 요리(큰 칸) / 빵과 과자 / 발효와 담그기 */}
-      <div className="mt-5 grid grid-cols-2 grid-rows-2 gap-3 md:h-72">
-        <BentoTile big k="COOKING" t={tile("COOKING")} on={cat === "COOKING"} pick={() => { setCat("COOKING"); setCtry(null); setLvl(null); }} />
-        <BentoTile k="BAKING" t={tile("BAKING")} on={cat === "BAKING"} pick={() => { setCat("BAKING"); setCtry(null); setLvl(null); }} />
-        <BentoTile k="FERMENTATION" t={tile("FERMENTATION")} on={cat === "FERMENTATION"} pick={() => { setCat("FERMENTATION"); setCtry(null); setLvl(null); }} />
+      {/* 분류 칩 줄 */}
+      <div className="no-scrollbar -mx-[18px] mt-4 flex gap-2 overflow-x-auto px-[18px]" role="group" aria-label="분류">
+        <Chip selected={!drilled} onClick={() => pickCat(null)}>전체</Chip>
+        {CATS.map((k) => <Chip key={k} selected={cat === k} onClick={() => pickCat(k)}>{categoryLabel[k]}</Chip>)}
       </div>
 
       {drilled && (
-        <section aria-label="고르기" className="mt-6 space-y-4">
+        <section aria-label="고르기" className="mt-4 space-y-3">
           <div>
             <p className="mb-2 text-[15px] font-bold">어느 나라 음식이요?</p>
-            <div className="flex flex-wrap gap-2">
+            <div className="no-scrollbar -mx-[18px] flex gap-2 overflow-x-auto px-[18px]">
               <Chip selected={ctry === null} onClick={() => setCtry(null)}>모두</Chip>
               {COUNTRIES.map((c) => (
                 <Chip key={c} selected={ctry === c} onClick={() => setCtry(c)}><span aria-hidden>{flag(c)}</span>{country(c)}</Chip>
@@ -81,73 +102,52 @@ export function HomeClient() {
         </section>
       )}
 
-      <SectionTitle action={drilled ? <button type="button" onClick={() => { setCat(null); setCtry(null); setLvl(null); }} className="min-h-12 px-2 text-[14px] font-semibold text-muted">처음으로</button> : undefined}>
-        {drilled ? `${categoryLabel[cat!]} 추천 6개` : "오늘의 추천"}
-      </SectionTitle>
+      <TeamBanner />
+      <ContinueCard feed={feed.data} local={local} />
 
       {drilled ? (
-        picks.loading ? <CardGridSkeleton /> :
-        picks.error ? <ErrorState error={picks.error} onRetry={picks.reload} /> :
-        !picks.data?.items.length ? <EmptyState title="아직 맞는 레시피가 없어요" body="나라나 난이도를 바꿔 봐요." /> :
-        <FeedGrid items={picks.data.items.slice(0, 6)} />
+        <>
+          <SectionTitle action={<button type="button" onClick={() => pickCat(null)} className="min-h-12 px-2 text-[14px] font-semibold text-muted">처음으로</button>}>
+            {categoryLabel[cat!]} 추천 6개
+          </SectionTitle>
+          {picks.loading ? <CardGridSkeleton /> :
+            picks.error ? <ErrorState error={picks.error} onRetry={picks.reload} /> :
+            !picks.data?.items.length ? <EmptyState title="아직 맞는 레시피가 없어요" body="나라나 난이도를 바꿔 봐요." /> :
+            <FeedGrid items={picks.data.items.slice(0, 6)} />}
+        </>
       ) : (
-        feed.loading || !ready ? <CardGridSkeleton /> :
-        feed.error ? <ErrorState error={feed.error} onRetry={feed.reload} /> :
-        !feed.data?.recommended.length ? <EmptyState title="추천할 레시피를 준비하고 있어요" /> :
-        <FeedGrid items={feed.data.recommended.slice(0, 7)} />
+        <>
+          <section aria-labelledby="home-popular">
+            <SectionTitle action={<Link href="/ranking" className="inline-flex min-h-12 items-center px-2 text-[14px] font-semibold text-muted">순위 전체</Link>}>
+              <span id="home-popular">인기 레시피</span>
+            </SectionTitle>
+            {feed.loading || !ready ? (
+              <div className="flex gap-3" aria-busy="true" aria-label="불러오는 중이에요"><Skeleton className="aspect-[4/5] w-[82%] shrink-0 rounded-[28px]" /><Skeleton className="aspect-[4/5] w-[12%] shrink-0 rounded-[28px]" /></div>
+            ) : feed.error ? <ErrorState error={feed.error} onRetry={feed.reload} compact /> :
+              !popular.length ? <EmptyState title="인기 레시피를 모으고 있어요" /> : (
+              <div className="no-scrollbar -mx-[18px] flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-[18px] px-[18px] pb-1" aria-label="인기 레시피 넘겨 보기">
+                {popular.map((r) => <RecipeHeroCard key={r.id} r={r} className="w-[82%]" />)}
+              </div>
+            )}
+          </section>
+
+          <section aria-labelledby="home-quick">
+            <SectionTitle><span id="home-quick">바로 가기</span></SectionTitle>
+            <nav aria-labelledby="home-quick" className="no-scrollbar -mx-[18px] grid auto-cols-max grid-flow-col grid-rows-2 gap-2 overflow-x-auto px-[18px]">
+              {quick.map((l) => <ChipLink key={l.href} href={l.href}><span aria-hidden>{l.emoji}</span>{l.label}</ChipLink>)}
+            </nav>
+          </section>
+
+          <SectionTitle>오늘의 추천</SectionTitle>
+          {feed.loading || !ready ? <CardGridSkeleton /> :
+            feed.error ? <ErrorState error={feed.error} onRetry={feed.reload} /> :
+            !feed.data?.recommended.length ? <EmptyState title="추천할 레시피를 준비하고 있어요" /> :
+            <FeedGrid items={feed.data.recommended.slice(0, 7)} />}
+
+          {feed.data && <V3Sections feed={feed.data} />}
+        </>
       )}
-
-      {!drilled && feed.data && <V3Sections feed={feed.data} />}
     </Screen>
-  );
-}
-
-/**
- * 입력창이 먼저인 홈(DESIGN §9): 검색 · 가진 재료 · AI 추천을 한 입력창에서 시작한다.
- * 글자를 쓰면 찾기로, 제안 칩은 각 기능으로 바로 간다.
- */
-function Composer() {
-  const router = useRouter();
-  const { user } = useAuth();
-  const [text, setText] = useState("");
-  const chips = [
-    { label: "🥕 가진 재료로 찾기", href: "/search?mode=have" },
-    { label: "✨ 이걸로 만들 수 있는 것 보여 줘", href: user ? "/kitchen" : "/login?next=/kitchen" },
-    { label: "⏱ 30분 안에 끝나는 요리", href: "/search?mode=time&maxMinutes=30" },
-  ];
-  return (
-    <div className="mt-4">
-      <form role="search" aria-labelledby="composer-title" onSubmit={(e) => { e.preventDefault(); const q = text.trim(); router.push(q ? `/search?q=${encodeURIComponent(q)}` : "/search"); }}
-        className="flex min-h-16 items-center gap-3 rounded-[28px] border border-line bg-paper py-2 pl-5 pr-2 focus-within:border-fg">
-        <SearchIcon size={22} className="shrink-0 text-muted" />
-        <label className="flex-1">
-          <span className="sr-only">요리 이름, 재료, 나라</span>
-          <input value={text} onChange={(e) => setText(e.target.value)} type="search" enterKeyHint="search"
-            placeholder="김치볶음밥, 달걀이랑 두부, 이탈리아…" className="h-12 w-full bg-transparent text-[17px] outline-none placeholder:text-muted" />
-        </label>
-        <button type="submit" aria-label="찾기" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-inverse text-inverse-fg"><ArrowRight size={22} /></button>
-      </form>
-      <div className="mt-3 flex flex-wrap gap-2" aria-label="이렇게 시작해 봐요">
-        {chips.map((c) => (
-          <Link key={c.href} href={c.href} className="inline-flex min-h-12 items-center rounded-[20px] border border-line px-4 text-[15px] font-semibold hover:bg-stone">{c.label}</Link>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function BentoTile({ k, t, big, on, pick }: { k: Category; t: { title: string; subtitle: string }; big?: boolean; on: boolean; pick: () => void }) {
-  const bg = k === "COOKING" ? "bg-tile-cream" : k === "BAKING" ? "bg-tile-butter" : "bg-tile-sage";
-  const Icon = k === "COOKING" ? PotIcon : k === "BAKING" ? BreadIcon : JarIcon;
-  return (
-    <button type="button" onClick={pick} aria-pressed={on}
-      className={`${bg} ${big ? "row-span-2 min-h-56" : "min-h-[6.5rem]"} relative flex flex-col justify-between overflow-hidden rounded-[22px] p-4 text-left ${on ? "ring-2 ring-fg" : ""}`}>
-      <Icon size={big ? 44 : 30} strokeWidth={1.5} className="text-fg/70" />
-      <span>
-        <span className={`block font-serif font-bold ${big ? "text-2xl" : "text-lg"}`}>{t.title}</span>
-        <span className="mt-0.5 block text-[13px] text-muted">{t.subtitle}</span>
-      </span>
-    </button>
   );
 }
 
@@ -166,19 +166,19 @@ function ContinueCard({ feed, local }: { feed?: HomeFeed; local: CookProgress | 
   }
   if (!href) return null;
   return (
-    <Link href={href} className="mt-5 flex items-center gap-4 rounded-[22px] bg-olive p-5 text-white">
-      <span className="flex-1">
-        <span className="block text-[13px] font-semibold text-white/75">이어서 하기</span>
-        <span className="mt-0.5 block font-serif text-xl font-bold">{title}</span>
-        <span className="mt-0.5 block text-[14px] text-white/85">{sub}</span>
+    <Link href={href} className="glass mt-5 flex items-center gap-4 rounded-[28px] p-5 shadow-soft">
+      <span className="min-w-0 flex-1">
+        <span className="block text-[13px] font-semibold text-muted">이어서 하기</span>
+        <span className="mt-0.5 block truncate text-[19px] font-extrabold">{title}</span>
+        <span className="mt-0.5 block text-[14px] text-muted">{sub}</span>
       </span>
-      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-saffron text-ink"><ArrowRight /></span>
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sage text-on-sage"><ArrowRight /></span>
     </Link>
   );
 }
 
 
-/** v3 홈 섹션: 제철 · 이번 주 인기 · 팔로우한 크리에이터. 서버가 준 것만 조용히 보여 준다(가로 스크롤 줄 없이). */
+/** v3 홈 섹션: 제철 · 이번 주 인기 · 팔로우한 크리에이터. 서버가 준 것만 조용히 보여 준다. */
 function V3Sections({ feed }: { feed: HomeFeed }) {
   const more = (href: string, label = "더 보기") => <Link href={href} className="inline-flex min-h-12 items-center px-2 text-[14px] font-semibold text-muted">{label}</Link>;
   const s = feed.seasonal;
@@ -189,13 +189,13 @@ function V3Sections({ feed }: { feed: HomeFeed }) {
           <SectionTitle action={more("/seasonal")}><span id="home-seasonal">{s.month}월 제철{s.solarTerm ? ` · ${s.solarTerm.name}` : ""}</span></SectionTitle>
           {s.solarTerm && <p className="mb-3 text-[15px] text-muted">{s.solarTerm.description}</p>}
           {s.ingredients.length > 0 && (
-            <div className="mb-4 flex flex-wrap gap-2">
+            <div className="no-scrollbar -mx-[18px] mb-4 flex gap-2 overflow-x-auto px-[18px]">
               {s.ingredients.slice(0, 8).map((i) => (
-                <Link key={i.slug} href={`/ingredients/${encodeURIComponent(i.slug)}`} className="inline-flex min-h-12 items-center rounded-[20px] border border-line px-4 text-[15px] font-semibold hover:bg-stone">{i.name}</Link>
+                <ChipLink key={i.slug} href={`/ingredients/${encodeURIComponent(i.slug)}`}>{i.name}</ChipLink>
               ))}
             </div>
           )}
-          {s.recipes.length > 0 && <FeedGrid items={s.recipes.slice(0, 3)} />}
+          {s.recipes.length > 0 && <FeedGrid items={s.recipes.slice(0, 4)} />}
         </section>
       )}
       {feed.ranking && feed.ranking.length > 0 && (
@@ -207,7 +207,7 @@ function V3Sections({ feed }: { feed: HomeFeed }) {
       {feed.following && feed.following.length > 0 && (
         <section aria-labelledby="home-following">
           <SectionTitle action={more("/me/feed")}><span id="home-following">팔로우한 크리에이터의 새 레시피</span></SectionTitle>
-          <FeedGrid items={feed.following.slice(0, 3)} />
+          <FeedGrid items={feed.following.slice(0, 4)} />
         </section>
       )}
     </>

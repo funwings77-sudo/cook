@@ -2,9 +2,9 @@ import { memo } from "react";
 import { Pressable, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Text } from "./Text";
-import { radius, size, usePalette } from "./theme";
+import { glass, r5, size, usePalette } from "./theme";
 
-/** 선택 칩: 선택되면 잉크 면(사프란은 화면당 1곳이라 칩에는 쓰지 않는다). */
+/** 선택 칩(v5): 알약. 선택 = 잉크 바탕 흰 글자, 나머지 = 유리. */
 export const Chip = memo(function Chip({
   label,
   selected,
@@ -28,7 +28,7 @@ export const Chip = memo(function Chip({
       disabled={!onPress}
       style={({ pressed }) => [
         styles.chip,
-        selected ? { backgroundColor: p.primaryBg, borderColor: p.primaryBg } : { backgroundColor: "transparent", borderColor: p.line },
+        selected ? { backgroundColor: p.primaryBg, borderColor: p.primaryBg, borderWidth: 1 } : glass(p),
         { opacity: pressed ? 0.75 : 1 },
       ]}
     >
@@ -44,12 +44,12 @@ export const Chip = memo(function Chip({
 const styles = StyleSheet.create({
   chip: {
     minHeight: size.touchMin,
-    borderRadius: radius.chip,
-    paddingHorizontal: 16,
+    borderRadius: r5.pill,
+    paddingHorizontal: 18,
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
     gap: 6,
-    borderWidth: 1,
   },
   emoji: { fontSize: 18 },
 });

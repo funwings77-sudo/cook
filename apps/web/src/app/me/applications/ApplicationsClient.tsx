@@ -21,7 +21,7 @@ export function ApplicationsClient() {
           : q.loading ? <Skeleton className="h-48" /> : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
           : !q.data?.length ? <EmptyState emoji="📨" title="아직 지원한 공고가 없어요" action={<SecondaryButton href="/jobs">공고 보기</SecondaryButton>} />
           : (
-            <ul className="divide-y divide-line rounded-[22px] border border-line">
+            <ul className="divide-y divide-line rounded-[22px] glass">
               {q.data.map((a) => (
                 <li key={a.id}>
                   <Link href={`/jobs/${a.job.id}`} className="flex min-h-16 items-center gap-3 px-4 py-3">
@@ -29,7 +29,7 @@ export function ApplicationsClient() {
                       <span className="block font-bold">{a.job.title}</span>
                       <span className="block text-[13px] text-muted">{a.job.studio.name} · {dateText(a.createdAt)} 지원{a.certificates.length ? ` · 확인서 ${a.certificates.length}개` : ""}</span>
                     </span>
-                    <span className={`shrink-0 rounded-[20px] px-3 py-1 text-[13px] font-bold ${a.status === "HIRED" ? "bg-olive text-white" : a.status === "INTERVIEW" ? "bg-tile-butter" : "bg-stone"}`}>{applicationStatusLabel[a.status]}</span>
+                    <span className={`shrink-0 rounded-full px-3 py-1 text-[13px] font-bold ${a.status === "HIRED" ? "bg-olive text-white" : a.status === "INTERVIEW" ? "bg-tile-butter" : "bg-stone"}`}>{applicationStatusLabel[a.status]}</span>
                   </Link>
                 </li>
               ))}

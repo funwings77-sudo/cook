@@ -16,7 +16,7 @@ export const Checklist = memo(function Checklist({ items, dark, onPress }: { ite
   const p = usePalette();
   const text = dark ? color.cookText : p.text;
   const muted = dark ? color.cookMuted : p.muted;
-  const line = dark ? color.cookLine : p.line;
+  const line = dark ? color.cookLine : p.dark ? p.line : "rgba(17,20,19,0.18)";
   const okColor = dark ? color.ok : p.dark ? color.ok : color.olive;
   return (
     <View accessibilityRole="list">

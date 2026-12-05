@@ -25,7 +25,7 @@ import { ResultCard } from "@/ui/ResultCard";
 import { Screen, Section } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, size, usePalette } from "@/ui/theme";
+import { glass, radius, size, usePalette } from "@/ui/theme";
 
 const TILES = [
   { key: "shopping", label: "장보기", icon: "cart-outline", href: "/shopping" },
@@ -135,7 +135,7 @@ export default function Kitchen() {
   const cooks = useAsync(() => api.cooks.list(), [user?.id, online], !!user && online);
 
   return (
-    <Screen title="내 주방" tabs>
+    <Screen tabs topTitle="내 주방" headline={{ soft: "오늘 냉장고에", strong: "뭐가 있나요?" }}>
       <View style={styles.tiles}>
         {TILES.map((t) => (
           <Pressable
@@ -143,7 +143,7 @@ export default function Kitchen() {
             onPress={() => (t.key === "meal" || t.key === "batch") && !requireLogin("로그인하면 쓸 수 있어요.") ? undefined : router.push(t.href)}
             accessibilityRole="button"
             accessibilityLabel={t.key === "shopping" && toBuy.length ? `${t.label}, 살 것 ${toBuy.length}개` : t.label}
-            style={({ pressed }) => [styles.tile, { borderColor: p.line, opacity: pressed ? 0.8 : 1 }]}
+            style={({ pressed }) => [styles.tile, glass(p), { opacity: pressed ? 0.8 : 1 }]}
           >
             <Ionicons name={t.icon} size={26} color={p.text} />
             <Text variant="bodyBold">{t.label}</Text>
@@ -157,10 +157,10 @@ export default function Kitchen() {
           </Pressable>
         ))}
       </View>
-      <View style={[styles.list, { borderColor: p.line }]}>
+      <View style={[styles.list, glass(p)]}>
         {KITCHEN_ROWS.map((row, i) => (
           <View key={row.key}>
-            {i > 0 ? <View style={[styles.divider, { backgroundColor: p.line }]} /> : null}
+            {i > 0 ? <View style={[styles.divider, { backgroundColor: p.divider }]} /> : null}
             <Pressable
               onPress={() => (row.login && !requireLogin("로그인하면 쓸 수 있어요.") ? undefined : router.push(row.href))}
               accessibilityRole="button"
@@ -205,7 +205,7 @@ export default function Kitchen() {
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: on }}
                 accessibilityLabel={it.name}
-                style={[styles.pantry, on ? { backgroundColor: p.olive, borderColor: p.olive, borderWidth: 1 } : { borderColor: p.line, borderWidth: 1 }]}
+                style={[styles.pantry, on ? { backgroundColor: p.olive, borderColor: p.olive, borderWidth: 1 } : glass(p)]}
               >
                 <Text style={{ fontSize: 26 }}>{it.emoji}</Text>
                 <Text variant="caption" color={on ? p.onOlive : p.text} numberOfLines={1}>
@@ -291,7 +291,7 @@ export default function Kitchen() {
               onPress={() => router.push({ pathname: "/batch/[id]", params: { id: String(b.id) } })}
               accessibilityRole="button"
               accessibilityLabel={`${b.name}, ${b.day}일째${b.nextAction ? `, 다음 할 일 ${b.nextAction.text}` : ""}`}
-              style={({ pressed }) => [styles.jar, { borderColor: p.line, opacity: pressed ? 0.8 : 1 }]}
+              style={({ pressed }) => [styles.jar, glass(p), { opacity: pressed ? 0.8 : 1 }]}
             >
               <Text style={{ fontSize: 30 }}>{batchEmoji(b.kind)}</Text>
               <View style={{ flex: 1, gap: 2 }}>
@@ -421,7 +421,7 @@ function AiResult({ ai, adult }: { ai: AiPantryRecipeResult; adult: boolean }) {
 
 const styles = StyleSheet.create({
   tiles: { flexDirection: "row", gap: 8 },
-  list: { borderWidth: 1, borderRadius: radius.card, paddingHorizontal: 16 },
+  list: { borderWidth: 1, borderRadius: 28, paddingHorizontal: 16 },
   navRow: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 6 },
   divider: { height: StyleSheet.hairlineWidth },
   tile: { flex: 1, alignItems: "center", justifyContent: "center", gap: 6, borderWidth: 1, borderRadius: radius.card, paddingVertical: 14, minHeight: 84 },

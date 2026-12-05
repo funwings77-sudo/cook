@@ -32,7 +32,7 @@ function Result({ children, estimate = true }: { children: ReactNode; estimate?:
 }
 function Tool({ id, title, sub, children, formula }: { id: string; title: string; sub: string; children: ReactNode; formula: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-24 rounded-[22px] border border-line p-5">
+    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-24 rounded-[22px] glass p-5">
       <h2 id={`${id}-t`} className="font-serif text-[20px] font-bold">{title}</h2>
       <p className="text-[14px] text-muted">{sub}</p>
       <div className="mt-4">{children}</div>
@@ -61,7 +61,7 @@ export function ToolsClient() {
         {GROUPS.map((g) => (
           <div key={g.label} className="flex flex-wrap items-center gap-2">
             <span className="w-14 text-[14px] font-bold text-muted">{g.label}</span>
-            {g.items.map(([id, l]) => <a key={id} href={`#${id}`} className="inline-flex min-h-12 items-center rounded-[20px] border border-line px-4 text-[14px] font-semibold hover:bg-stone">{l}</a>)}
+            {g.items.map(([id, l]) => <a key={id} href={`#${id}`} className="inline-flex min-h-12 items-center rounded-full glass px-4 text-[14px] font-semibold">{l}</a>)}
           </div>
         ))}
       </nav>
@@ -108,7 +108,7 @@ function Bakers() {
           <div className="flex flex-wrap gap-2" role="group" aria-label="바꾸기">
             {([["dough", "반죽 총량으로"], ["flour", "밀가루 양으로"], ["hydration", "수화율 바꾸기"]] as const).map(([k, l]) => (
               <button key={k} type="button" aria-pressed={mode === k} onClick={() => { setMode(mode === k ? "none" : k); setTarget(""); }}
-                className={`min-h-12 rounded-[20px] px-4 text-[14px] font-semibold ${mode === k ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>{l}</button>
+                className={`min-h-12 rounded-full px-4 text-[14px] font-semibold ${mode === k ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>{l}</button>
             ))}
           </div>
           {mode !== "none" && (
@@ -129,7 +129,7 @@ function Ddt() {
   return (
     <Tool id="ddt" title="반죽 물 온도" sub="반죽이 원하는 온도가 되도록 넣을 물 온도를 알려 줘요."
       formula={<><p>물 온도 = 희망 반죽 온도 × 3 − 실내 − 밀가루 − 마찰열</p><p>사전 반죽(르방 등)이 있으면 ×4에서 그 온도도 뺍니다.</p><p>마찰열: 손반죽 약 2℃, 스탠드 믹서 약 11℃</p></>}>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3">
         <N label="희망 반죽 온도" unit="℃" value={ddt} set={setDdt} /><N label="실내 온도" unit="℃" value={room} set={setRoom} />
         <N label="밀가루 온도" unit="℃" value={flour} set={setFlour} /><N label="마찰열" unit="℃" value={fric} set={setFric} />
         <N label="르방 온도(선택)" unit="℃" value={pre} set={setPre} />
@@ -163,7 +163,7 @@ function Starter() {
       <div className="flex flex-wrap gap-2" role="group" aria-label="비율">
         {([[1, 1, 1], [1, 2, 2], [1, 5, 5]] as [number, number, number][]).map((r) => (
           <button key={r.join(":")} type="button" aria-pressed={ratio.join() === r.join()} onClick={() => setRatio(r)}
-            className={`min-h-12 rounded-[20px] px-4 text-[14px] font-semibold ${ratio.join() === r.join() ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>{r.join(":")}</button>
+            className={`min-h-12 rounded-full px-4 text-[14px] font-semibold ${ratio.join() === r.join() ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>{r.join(":")}</button>
         ))}
       </div>
       <div className="mt-3 max-w-xs"><N label="남길 스타터" unit="g" value={keep} set={setKeep} /></div>
@@ -244,7 +244,7 @@ function Nutrient() {
       <div className="grid grid-cols-2 gap-3"><N label="처음 비중" value={og} set={setOg} /><N label="부피" unit="L" value={vol} set={setVol} /></div>
       <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="효모 요구도">
         {([["LOW", "적게 먹는 효모"], ["MEDIUM", "보통"], ["HIGH", "많이 먹는 효모"]] as const).map(([k, l]) => (
-          <button key={k} type="button" aria-pressed={need === k} onClick={() => setNeed(k)} className={`min-h-12 rounded-[20px] px-4 text-[14px] font-semibold ${need === k ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>{l}</button>
+          <button key={k} type="button" aria-pressed={need === k} onClick={() => setNeed(k)} className={`min-h-12 rounded-full px-4 text-[14px] font-semibold ${need === k ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>{l}</button>
         ))}
       </div>
       {res && (
@@ -268,7 +268,7 @@ function Brew() {
     <Tool id="brew" title="막걸리 단양·이양·삼양 배합" sub="쌀 총량을 단계별로 나누고 누룩·물 양과 날짜를 짜요."
       formula={<><p>쌀 나누기: 이양 1:2, 삼양 1:2:3 · 누룩은 밑술에 쌀 총량 × 누룩 %</p><p>물 = 그 단계 쌀 × 물 % · 덧술 간격 3~4일, 마지막 덧술 뒤 2~3주에 거르기(흔히 쓰는 기본값)</p></>}>
       <div className="flex flex-wrap gap-2" role="group" aria-label="빚는 방법">
-        {([1, 2, 3] as const).map((s) => <button key={s} type="button" aria-pressed={stages === s} onClick={() => setStages(s)} className={`min-h-12 rounded-[20px] px-4 text-[14px] font-semibold ${stages === s ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>{["단양주", "이양주", "삼양주"][s - 1]}</button>)}
+        {([1, 2, 3] as const).map((s) => <button key={s} type="button" aria-pressed={stages === s} onClick={() => setStages(s)} className={`min-h-12 rounded-full px-4 text-[14px] font-semibold ${stages === s ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>{["단양주", "이양주", "삼양주"][s - 1]}</button>)}
       </div>
       <div className="mt-3 grid grid-cols-3 gap-3"><N label="쌀 총량" unit="g" value={rice} set={setRice} /><N label="누룩" unit="%" value={nuruk} set={setNuruk} /><N label="물" unit="%" value={water} set={setWater} /></div>
       {plan && (
@@ -312,7 +312,7 @@ function Measure() {
       </div>
       <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="밀도 고르기">
         {([["물", "1"], ["밀가루", "0.55"], ["설탕", "0.85"], ["기름", "0.92"], ["꿀", "1.4"]] as const).map(([l, d]) => (
-          <button key={l} type="button" aria-pressed={density === d} onClick={() => setDensity(d)} className={`min-h-12 rounded-[20px] px-3 text-[14px] font-semibold ${density === d ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>{l}</button>
+          <button key={l} type="button" aria-pressed={density === d} onClick={() => setDensity(d)} className={`min-h-12 rounded-full px-3 text-[14px] font-semibold ${density === d ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>{l}</button>
         ))}
       </div>
       {!parsed ? <Result estimate={false}>숫자와 단위로 써 주세요. 예: 2큰술, 200ml</Result>

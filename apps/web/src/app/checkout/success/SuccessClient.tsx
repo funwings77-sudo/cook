@@ -57,7 +57,7 @@ export function SuccessClient() {
   const app = fromApp || !!intent?.appReturnUrl;
   return (
     <Screen>
-      <h1 className="font-serif text-[26px] font-bold">결제 결과</h1>
+      <h1 className="pt-2 text-[30px] font-extrabold leading-tight tracking-[-0.03em]">결제 결과</h1>
       <div className="mt-6">
         {intent ? (
           <SplitView paneLabel="결제 요약" paneFirst pane={<OrderSummary intent={intent} phase={intent.status === "DONE" ? "done" : "failed"} />}>

@@ -47,7 +47,7 @@ export function ShortsClient() {
   if (!items.length) {
     return (
       <main className="mx-auto max-w-md px-[18px] py-8">
-        <h1 className="font-serif text-[26px] font-bold">숏폼</h1>
+        <h1 className="pt-2 text-[30px] font-extrabold leading-tight tracking-[-0.03em]">숏폼</h1>
         <div className="mt-6">
           {loading || (!error && !done) ? <div className="skeleton aspect-[9/16] w-full rounded-[22px]" aria-busy="true" aria-label="불러오는 중이에요" />
             : error ? <ErrorState error={error} onRetry={() => load()} />
@@ -58,7 +58,7 @@ export function ShortsClient() {
   }
 
   return (
-    <main aria-label="숏폼" className="mx-auto h-[calc(100dvh-104px)] max-w-md snap-y snap-mandatory overflow-y-auto overscroll-contain md:h-[calc(100dvh-64px)] lg:h-dvh">
+    <main aria-label="숏폼" className="mx-auto h-[calc(100dvh-104px)] max-w-md snap-y snap-mandatory overflow-y-auto overscroll-contain">
       <h1 className="sr-only">숏폼</h1>
       {items.map((it, i) => (
         <section key={isAd(it) ? `ad-${it.impressionId}` : it.id} className="relative flex h-full snap-start snap-always items-center justify-center p-2">
@@ -141,7 +141,7 @@ function AdItem({ ad }: { ad: AdSlot }) {
     <button type="button" onClick={open} className="relative h-full w-full overflow-hidden rounded-[22px] bg-stone text-left">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={ad.imageUrl} alt={ad.title} className="h-full w-full object-cover" />
-      <span className="absolute left-3 top-3 rounded-[20px] bg-white/90 px-3 py-1 text-[13px] font-bold text-ink">{ad.label ?? "광고"}</span>
+      <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[13px] font-bold text-ink">{ad.label ?? "광고"}</span>
       <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-16 text-white">
         <span className="block text-[13px] text-white/80">광고 · {ad.advertiser}</span>
         <span className="block text-[17px] font-bold">{ad.title}</span>

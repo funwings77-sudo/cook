@@ -9,7 +9,7 @@ import { Chip } from "@/ui/Chip";
 import { NumField, num } from "@/ui/Field";
 import { ResultCard } from "@/ui/ResultCard";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 
 /** v4 계산기: 공식은 @sotdam/shared calc(웹과 같은 공식). 결과는 모두 추정. */
 
@@ -27,7 +27,7 @@ function Formula({ children }: { children: ReactNode }) {
   return (
     <View style={{ gap: 4 }}>
       <TextButton label={open ? "공식 닫기" : "자세히 보기 (공식)"} onPress={() => setOpen(!open)} />
-      {open ? <View style={[styles.notice, { borderColor: p.line }]}>{children}</View> : null}
+      {open ? <View style={[styles.notice, glass(p)]}>{children}</View> : null}
     </View>
   );
 }

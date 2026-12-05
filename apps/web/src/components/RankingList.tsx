@@ -7,7 +7,7 @@ import { SponsorBadge } from "./v4ui";
 
 /** 순위 변화: ▲ 올라감(olive) · ▼ 내려감(회색) · 새로 들어옴 */
 export function Delta({ d }: { d: number | null }) {
-  if (d === null) return <span className="rounded-[20px] bg-tile-butter px-2 text-[12px] font-bold leading-5">NEW</span>;
+  if (d === null) return <span className="rounded-full bg-tile-butter px-2 text-[12px] font-bold leading-5">NEW</span>;
   if (d > 0) return <span className="text-[13px] font-bold text-olive dark:text-ok" aria-label={`${d}계단 올라감`}>▲{d}</span>;
   if (d < 0) return <span className="text-[13px] font-bold text-muted" aria-label={`${-d}계단 내려감`}>▼{-d}</span>;
   return <span className="text-[13px] text-muted" aria-label="그대로">–</span>;
@@ -15,7 +15,7 @@ export function Delta({ d }: { d: number | null }) {
 
 export function RankingList({ items, compact }: { items: RankingEntry[]; compact?: boolean }) {
   return (
-    <ol className="divide-y divide-line rounded-[22px] border border-line">
+    <ol className="divide-y divide-line rounded-[22px] glass">
       {items.map((e) => (
         <li key={e.recipe.id}>
           <Link href={`/recipes/${e.recipe.slug}`} className="flex min-h-16 items-center gap-3 px-4 py-3">

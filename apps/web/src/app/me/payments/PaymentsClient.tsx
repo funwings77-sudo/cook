@@ -30,7 +30,7 @@ export function PaymentsClient() {
       <h1 className="mt-2 font-serif text-[26px] font-bold">내 결제 내역</h1>
       {!ready ? <Skeleton className="mt-6 h-64" /> : !user ? <div className="mt-6"><LoginPrompt what="결제·주문·예약 내역을 볼 수 있어요" next="/me/payments" /></div> : (
         <>
-          <div role="tablist" aria-label="내역 종류" className="mt-5 inline-flex rounded-[28px] border border-line p-1">
+          <div role="tablist" aria-label="내역 종류" className="mt-5 inline-flex rounded-[28px] glass p-1">
             {tabs.map((t) => (
               <button key={t.key} type="button" role="tab" aria-selected={tab === t.key}
                 onClick={() => { setTab(t.key); history.replaceState(null, "", `#${t.key}`); }}
@@ -63,7 +63,7 @@ function Row({ title, sub, amount, status, href }: { title: string; sub: string;
 }
 
 function List({ children }: { children: React.ReactNode }) {
-  return <ul className="divide-y divide-line rounded-[22px] border border-line">{children}</ul>;
+  return <ul className="divide-y divide-line rounded-[22px] glass">{children}</ul>;
 }
 
 function Payments() {

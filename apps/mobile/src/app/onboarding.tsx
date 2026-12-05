@@ -7,7 +7,7 @@ import { PrimaryButton, TextButton } from "@/ui/Button";
 import { Chip } from "@/ui/Chip";
 import { Screen } from "@/ui/Screen";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 
 /** 처음 실행: 가입 없이 질문 2개만. 로그인은 저장·기록할 때만 묻는다. */
 export default function Onboarding() {
@@ -64,7 +64,7 @@ export default function Onboarding() {
               </View>
             );
           })}
-          <View style={[styles.note, { borderColor: p.line, borderWidth: 1 }]}>
+          <View style={[styles.note, glass(p)]}>
             <Text variant="body" color={p.muted}>
               가입하지 않아도 바로 쓸 수 있어요. 레시피를 저장하거나 기록할 때만 로그인을 물어봐요.
             </Text>

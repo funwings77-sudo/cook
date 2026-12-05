@@ -44,11 +44,11 @@ function LiveBody({ live, onChanged }: { live: LiveSession; onChanged: () => voi
         <article>
           <div className="relative aspect-[16/9] overflow-hidden rounded-[22px]">
             <Cover src={l.coverUrl} alt={l.title} iconSize={56} />
-            {l.status === "LIVE" && <span className="absolute left-3 top-3 rounded-[20px] bg-inverse px-3 py-1 text-[13px] font-bold text-inverse-fg">● 방송 중</span>}
+            {l.status === "LIVE" && <span className="absolute left-3 top-3 rounded-full bg-inverse px-3 py-1 text-[13px] font-bold text-inverse-fg">● 방송 중</span>}
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
             <Tag>{level(l.level)}</Tag><Tag>{minutesText(l.minutes)}</Tag>
-            {l.classId && <Link href={`/classes/${l.classId}`} className="inline-flex min-h-8 items-center rounded-[20px] bg-stone px-2.5 text-[13px] font-semibold underline">클래스 라이브</Link>}
+            {l.classId && <Link href={`/classes/${l.classId}`} className="inline-flex min-h-8 items-center rounded-full bg-stone px-2.5 text-[13px] font-semibold underline">클래스 라이브</Link>}
           </div>
           <h1 className="mt-3 font-serif text-[28px] font-bold leading-tight">{l.title}</h1>
           <p className="mt-1 text-[15px] text-muted">
@@ -103,12 +103,12 @@ function JoinPane({ l, onUpdate, onPaid }: { l: LiveSession; onUpdate: (l: LiveS
   ];
 
   if (l.status === "CANCELED") {
-    return <section className="rounded-[22px] border border-line p-5"><p className="font-serif text-[18px] font-bold">취소된 라이브예요</p><p className="mt-1 text-[15px] text-muted">결제했다면 결제 수단으로 돌려받아요.</p></section>;
+    return <section className="rounded-[22px] glass p-5"><p className="font-serif text-[18px] font-bold">취소된 라이브예요</p><p className="mt-1 text-[15px] text-muted">결제했다면 결제 수단으로 돌려받아요.</p></section>;
   }
 
   if (l.status === "ENDED") {
     return (
-      <section className="rounded-[22px] border border-line p-5">
+      <section className="rounded-[22px] glass p-5">
         <p className="font-serif text-[18px] font-bold">끝난 라이브예요</p>
         {l.replayAvailable ? (
           <>
@@ -129,7 +129,7 @@ function JoinPane({ l, onUpdate, onPaid }: { l: LiveSession; onUpdate: (l: LiveS
   }
 
   return (
-    <section className="rounded-[22px] border border-line p-5">
+    <section className="rounded-[22px] glass p-5">
       <div className="flex items-center justify-between gap-2">
         <p className="text-[22px] font-extrabold">{livePriceText(l)}</p>
         {l.status === "LIVE" ? <StatusPill tone="dark">● 방송 중</StatusPill> : <StatusPill>{remainText(start - now)}</StatusPill>}

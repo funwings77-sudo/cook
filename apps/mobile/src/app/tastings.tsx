@@ -17,7 +17,7 @@ import { Screen, Section } from "@/ui/Screen";
 import { Sheet } from "@/ui/Sheet";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, size, usePalette } from "@/ui/theme";
+import { glass, radius, size, usePalette } from "@/ui/theme";
 import { PhotoField, RatingPicker, ScoreStepper } from "@/ui/V4";
 
 /** 시음 기록: 마신 술·먹은 발효 음식을 맛 점수로 남긴다(나만 봐요). 술 종류는 성인만. */
@@ -55,7 +55,7 @@ export default function Tastings() {
   return (
     <Screen back title="시음 기록" subtitle="맛을 숫자로 남기면 내 입맛이 보여요. 나만 볼 수 있어요." onRefresh={reloadAll} refreshing={false} footer={<PrimaryButton label="새 기록" onPress={() => setEdit("new")} />}>
       {s && s.total > 0 ? (
-        <View style={[styles.card, { borderColor: p.line }]}>
+        <View style={[styles.card, glass(p)]}>
           <Text variant="bodyBold">모두 {s.total}개</Text>
           <Text variant="caption" color={p.muted}>
             평균 · {SCORE_KEYS.map((k) => `${tastingScoreLabel[k]} ${s.avgScores[k].toFixed(1)}`).join(" · ")}
@@ -94,7 +94,7 @@ export default function Tastings() {
               onPress={() => setEdit(t)}
               accessibilityRole="button"
               accessibilityLabel={`${t.name}, ${tastingKindLabel[t.kind]}, 별점 ${t.rating}점. 눌러서 고치기`}
-              style={({ pressed }) => [styles.row, { borderColor: p.line, opacity: pressed ? 0.85 : 1 }]}
+              style={({ pressed }) => [styles.row, glass(p), { opacity: pressed ? 0.85 : 1 }]}
             >
               {t.photoUrl ? <Cover uri={t.photoUrl} style={styles.img} rounded={12} /> : null}
               <View style={{ flex: 1, gap: 2 }}>

@@ -56,7 +56,7 @@ export function ExperienceDetail({ id }: { id: number }) {
               <div className="mt-3 grid grid-cols-2 gap-2">
                 {e.slots.map((s) => (
                   <button key={s.id} type="button" disabled={s.remaining <= 0} onClick={() => { setSlot(s.id); setPeople((p) => Math.min(p, s.remaining)); }} aria-pressed={slotId === s.id}
-                    className={`min-h-16 rounded-[20px] px-4 text-left disabled:opacity-40 ${slotId === s.id ? "bg-inverse text-inverse-fg" : "border border-line"}`}>
+                    className={`min-h-16 rounded-full px-4 text-left disabled:opacity-40 ${slotId === s.id ? "bg-inverse text-inverse-fg" : "border border-line"}`}>
                     <span className="block font-bold">{dateTimeText(s.startsAt)}</span>
                     <span className="block text-[13px] opacity-75">{s.remaining > 0 ? `${s.remaining}자리 남았어요` : "마감"}</span>
                   </button>
@@ -65,7 +65,7 @@ export function ExperienceDetail({ id }: { id: number }) {
             )}
 
             {slot && (
-              <div className="mt-6 flex items-center justify-between rounded-[22px] border border-line p-4">
+              <div className="mt-6 flex items-center justify-between rounded-[22px] glass p-4">
                 <span className="font-bold">사람 수</span>
                 <div className="flex items-center gap-2">
                   <button type="button" aria-label="한 명 줄이기" disabled={people <= 1} onClick={() => setPeople((p) => p - 1)} className="flex h-12 w-12 items-center justify-center rounded-full bg-stone disabled:opacity-40"><MinusIcon /></button>

@@ -65,7 +65,7 @@ function Signed() {
 
   const pane = (
     <div className="space-y-4">
-      <section className="rounded-[22px] border border-line p-5">
+      <section className="rounded-[22px] glass p-5">
         <h2 className="font-extrabold">이번 주 합계</h2>
         {plan ? (
           <dl className="mt-2 grid grid-cols-[1fr_auto] gap-y-1 text-[15px]">
@@ -86,12 +86,12 @@ function Signed() {
   );
 
   return (
-    <Screen className="lg:max-w-6xl">
+    <Screen className="">
       <PageHead title="주간 식단" sub="칸을 눌러 레시피를 넣거나, 조건을 주고 제안을 받아요." />
       <div className="mt-4 flex items-center gap-2">
-        <button type="button" onClick={() => setWeek(addDays(week, -7))} className="min-h-12 rounded-[20px] bg-stone px-4 font-bold" aria-label="지난주">‹ 지난주</button>
+        <button type="button" onClick={() => setWeek(addDays(week, -7))} className="min-h-12 rounded-full bg-stone px-4 font-bold" aria-label="지난주">‹ 지난주</button>
         <p className="flex-1 text-center font-bold">{dayLabel(week)} ~ {dayLabel(addDays(week, 6))}</p>
-        <button type="button" onClick={() => setWeek(addDays(week, 7))} className="min-h-12 rounded-[20px] bg-stone px-4 font-bold" aria-label="다음 주">다음 주 ›</button>
+        <button type="button" onClick={() => setWeek(addDays(week, 7))} className="min-h-12 rounded-full bg-stone px-4 font-bold" aria-label="다음 주">다음 주 ›</button>
       </div>
       <ActionError className="mt-3" error={act.error} />
       <div className="mt-4">
@@ -101,7 +101,7 @@ function Signed() {
               actions={<div className="grid grid-cols-2 gap-2"><SecondaryButton onClick={toShopping} disabled={act.busy}>장보기로 보내기</SecondaryButton><SecondaryButton onClick={() => setSuggested(false)}>닫기</SecondaryButton></div>} />
           )}
           {q.loading && !plan ? <Skeleton className="h-96" /> : q.error && !plan ? <ErrorState error={q.error} onRetry={q.reload} /> : (
-            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4 min-[1800px]:grid-cols-7">
+            <div className="grid gap-3">
               {days.map((d) => (
                 <section key={d.date} aria-label={dayLabel(d.date)} className={`rounded-[22px] border p-3 ${d.date === today ? "border-fg" : "border-line"}`}>
                   <h2 className="px-1 text-[15px] font-extrabold">{dayLabel(d.date)}{d.date === today && <span className="ml-1 text-[12px] font-bold text-muted">오늘</span>}</h2>
@@ -144,7 +144,7 @@ function Stepper({ label, value, set, min = 1, max = 12, unit = "" }: { label: s
   return (
     <div>
       <span className="mb-1 block text-[15px] font-bold">{label}</span>
-      <div className="inline-flex items-center rounded-[20px] bg-stone">
+      <div className="inline-flex items-center rounded-full bg-stone">
         <button type="button" aria-label={`${label} 줄이기`} disabled={value <= min} onClick={() => set(value - 1)} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><MinusIcon size={18} /></button>
         <span className="min-w-12 text-center font-bold" aria-live="polite">{value}{unit}</span>
         <button type="button" aria-label={`${label} 늘리기`} disabled={value >= max} onClick={() => set(value + 1)} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><PlusIcon size={18} /></button>
@@ -173,7 +173,7 @@ function AddSheet({ target, onClose, onAdded }: { target: { date: string; slot: 
       <div className="mt-3">
         {q.loading ? <Skeleton className="h-48" /> : q.error ? <ErrorState compact error={q.error} onRetry={q.reload} />
           : !q.data?.items.length ? <p className="text-[15px] text-muted">맞는 레시피가 없어요.</p> : (
-            <ul className="divide-y divide-line rounded-[22px] border border-line">
+            <ul className="divide-y divide-line rounded-[22px] glass">
               {q.data.items.map((r) => (
                 <li key={r.id}>
                   <button type="button" onClick={() => add(r)} disabled={act.busy} className="flex min-h-14 w-full items-center gap-3 px-3 py-2 text-left disabled:opacity-50">
@@ -228,7 +228,7 @@ function SuggestSheet({ open, week, limit, onClose, onDone }: { open: boolean; w
           <div className="grid grid-cols-3 gap-2">
             {STYLES.map((s) => (
               <button key={s.v} type="button" aria-pressed={style === s.v} onClick={() => setStyle(s.v)}
-                className={`min-h-16 rounded-[20px] p-2 text-center ${style === s.v ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>
+                className={`min-h-16 rounded-full p-2 text-center ${style === s.v ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>
                 <span className="block font-bold">{s.label}</span><span className="block text-[12px] opacity-75">{s.sub}</span>
               </button>
             ))}

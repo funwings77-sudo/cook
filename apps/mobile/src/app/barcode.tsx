@@ -14,7 +14,7 @@ import { Field } from "@/ui/Field";
 import { ResultCard } from "@/ui/ResultCard";
 import { Screen } from "@/ui/Screen";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 
 /**
  * 바코드: 포장의 숫자를 적으면 솥담 마켓 상품에서 찾는다(외부 바코드 DB 없음).
@@ -88,7 +88,7 @@ export default function Barcode() {
   return (
     <Screen back title="바코드로 찾기" subtitle="카메라로 읽거나 바코드 아래 숫자를 적어 주세요.">
       {scanning ? (
-        <View style={[styles.camera, { borderColor: p.line }]}>
+        <View style={[styles.camera, glass(p)]}>
           <CameraView
             style={StyleSheet.absoluteFill}
             facing="back"

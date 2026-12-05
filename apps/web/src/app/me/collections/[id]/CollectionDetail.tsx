@@ -54,7 +54,7 @@ export function CollectionDetail({ id }: { id: number }) {
             ) : (
               <div className="mt-3 flex items-end justify-between gap-3">
                 <div>
-                  <h1 className="font-serif text-[26px] font-bold"><span aria-hidden className="mr-1">{box.emoji || "📦"}</span>{box.name}</h1>
+                  <h1 className="pt-2 text-[30px] font-extrabold leading-tight tracking-[-0.03em]"><span aria-hidden className="mr-1">{box.emoji || "📦"}</span>{box.name}</h1>
                   <p className="text-muted">{box.count}개 담겨 있어요</p>
                 </div>
                 <div className="flex gap-1">
@@ -66,7 +66,7 @@ export function CollectionDetail({ id }: { id: number }) {
             <ActionError className="mt-3" error={act.error} />
             <div className="mt-6">
               {!recipes.length ? <EmptyState emoji="📦" title="박스가 비어 있어요" body="레시피 화면에서 ‘레시피 박스에 담기’를 눌러 담아 봐요." action={<SecondaryButton href="/search">레시피 찾기</SecondaryButton>} /> : (
-                <ul className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3">
+                <ul className="grid grid-cols-2 gap-3">
                   {recipes.map((r) => (
                     <li key={r.id}>
                       <RecipeCardView r={r} />

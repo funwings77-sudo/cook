@@ -6,7 +6,7 @@ import { login, signup } from "@/lib/session";
 import { PrimaryButton, TextButton } from "@/ui/Button";
 import { Screen } from "@/ui/Screen";
 import { Text } from "@/ui/Text";
-import { fonts, radius, size, usePalette } from "@/ui/theme";
+import { fonts, glass, radius, size, usePalette } from "@/ui/theme";
 
 /** 로그인은 저장·기록할 때만 나타나는 모달. */
 export default function Login() {
@@ -34,7 +34,7 @@ export default function Login() {
     }
   };
 
-  const input = [styles.input, { borderColor: p.line, borderWidth: 1, color: p.text }];
+  const input = [styles.input, glass(p), { color: p.text }];
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <Screen

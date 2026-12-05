@@ -40,7 +40,7 @@ export function CouponsClient() {
           : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
           : !q.data?.length ? <EmptyState emoji="🎟️" title={status === "USABLE" ? "쓸 수 있는 쿠폰이 없어요" : "받은 쿠폰이 없어요"} body="레시피 재료나 마켓 상품 화면에서 쿠폰을 받을 수 있어요." action={<Link href="/shop" className="inline-flex min-h-12 items-center rounded-[28px] bg-inverse px-6 font-bold text-inverse-fg">마켓 보기</Link>} />
           : (
-            <ul className="divide-y divide-line rounded-[22px] border border-line">
+            <ul className="divide-y divide-line rounded-[22px] glass">
               {q.data.map((c) => {
                 const st = couponState(c);
                 return (

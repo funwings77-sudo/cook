@@ -57,7 +57,7 @@ export function InventoryClient() {
                       {groups.map((g) => (
                         <section key={g.c} aria-label={inventoryCategoryLabel[g.c]}>
                           <h2 className="mb-2 text-[15px] font-bold text-muted">{inventoryCategoryLabel[g.c]} {g.list.length}</h2>
-                          <ul className="divide-y divide-line rounded-[22px] border border-line">
+                          <ul className="divide-y divide-line rounded-[22px] glass">
                             {g.list.map((i) => (
                               <li key={i.id} className="flex items-center gap-3 px-4 py-3">
                                 <button type="button" onClick={() => setEdit(i)} className="min-h-12 min-w-0 flex-1 text-left">
@@ -71,7 +71,7 @@ export function InventoryClient() {
                                   </span>
                                 </button>
                                 <span className="shrink-0 text-[17px] font-extrabold">{qtyText(i)}</span>
-                                <button type="button" onClick={() => setAdjust(i)} aria-label={`${i.name} 수량 바꾸기`} className="min-h-12 shrink-0 rounded-[20px] bg-stone px-3 text-[14px] font-bold">±</button>
+                                <button type="button" onClick={() => setAdjust(i)} aria-label={`${i.name} 수량 바꾸기`} className="min-h-12 shrink-0 rounded-full bg-stone px-3 text-[14px] font-bold">±</button>
                               </li>
                             ))}
                           </ul>
@@ -93,7 +93,7 @@ export function InventoryClient() {
 function Pane({ items, low, expiring, onUsed }: { items: InventoryItem[]; low: number; expiring: number; onUsed: () => void }) {
   return (
     <div className="space-y-5">
-      <section className="rounded-[22px] border border-line p-5">
+      <section className="rounded-[22px] glass p-5">
         <h2 className="font-extrabold">한눈에</h2>
         <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
           <div><dt className="text-[13px] text-muted">재료</dt><dd className="text-[22px] font-extrabold">{items.length}</dd></div>
@@ -129,7 +129,7 @@ function UseForRecipe({ onUsed, disabled }: { onUsed: () => void; disabled: bool
     if (r) { setResult(r); onUsed(); }
   }
   return (
-    <section className="rounded-[22px] border border-line p-5">
+    <section className="rounded-[22px] glass p-5">
       <h2 className="font-extrabold">레시피만큼 빼기</h2>
       <p className="mt-1 text-[14px] text-muted">만든 레시피의 재료만큼 재고에서 한 번에 빼요. 빼기 전에 무엇이 빠지는지 먼저 보여 드려요.</p>
       {saved.loading ? <Skeleton className="mt-3 h-12" />
@@ -145,7 +145,7 @@ function UseForRecipe({ onUsed, disabled }: { onUsed: () => void; disabled: bool
             </label>
             <div className="flex items-center justify-between">
               <span className="text-[14px] font-bold">인분</span>
-              <span className="flex items-center rounded-[20px] bg-stone">
+              <span className="flex items-center rounded-full bg-stone">
                 <button type="button" aria-label="1인분 줄이기" disabled={servings <= 1} onClick={() => setServings((s) => s - 1)} className="h-12 w-12 text-xl disabled:opacity-30">−</button>
                 <span className="w-8 text-center font-bold" aria-live="polite">{servings}</span>
                 <button type="button" aria-label="1인분 늘리기" disabled={servings >= 20} onClick={() => setServings((s) => s + 1)} className="h-12 w-12 text-xl disabled:opacity-30">+</button>

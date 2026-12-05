@@ -13,7 +13,7 @@ import { useAsync } from "@/lib/useAsync";
 import { remainText, useNow } from "@/lib/v4labels";
 import { IconButton, SecondaryButton } from "./Button";
 import { Text } from "./Text";
-import { color, radius, size, usePalette } from "./theme";
+import { color, glass, radius, size, usePalette } from "./theme";
 
 /** '광고' 표기(표시광고법). 판촉 쿠폰·협찬 레시피에서 빼지 않는다. */
 export function AdLabel() {
@@ -152,7 +152,7 @@ export function NavRow({ icon, label, sub, right, onPress }: { icon?: keyof type
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={sub ? `${label}, ${sub}` : label}
-      style={({ pressed }) => [styles.navRow, { borderColor: p.line, opacity: pressed ? 0.8 : 1 }]}
+      style={({ pressed }) => [styles.navRow, glass(p), { opacity: pressed ? 0.8 : 1 }]}
     >
       {icon ? <Ionicons name={icon} size={22} color={p.text} /> : null}
       <View style={{ flex: 1, gap: 2 }}>
@@ -229,7 +229,7 @@ export function CouponChips({ recipeId, productId, title = "받을 수 있는 �
   };
 
   return (
-    <View style={[styles.card, { borderColor: p.line }]} accessibilityLabel={title}>
+    <View style={[styles.card, glass(p)]} accessibilityLabel={title}>
       <View style={styles.row}>
         <Text variant="bodyBold">{title}</Text>
         <AdLabel />
@@ -298,7 +298,7 @@ export function useCouponPicker(lines: { productId: number; qty: number }[], ena
     });
   const node =
     !enabled || q.loading || q.error || !usable.length ? null : (
-      <View style={[styles.card, { borderColor: p.line }]}>
+      <View style={[styles.card, glass(p)]}>
         <View style={styles.row}>
           <Text variant="bodyBold">쓸 수 있는 쿠폰</Text>
           <AdLabel />

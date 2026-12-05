@@ -13,7 +13,7 @@ import { Field } from "@/ui/Field";
 import { Screen } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, size, usePalette } from "@/ui/theme";
+import { glass, radius, size, usePalette } from "@/ui/theme";
 
 /** 양조 레시피: 다른 사람이 공유한 발효·양조 기록을 찾아 내 새 병으로 복사. */
 export default function BrewRecipes() {
@@ -69,7 +69,7 @@ export default function BrewRecipes() {
               onPress={() => router.push({ pathname: "/brew-recipes/[id]", params: { id: String(r.id) } })}
               accessibilityRole="button"
               accessibilityLabel={`${r.name}, ${batchKindLabel[r.kind]}, 좋아요 ${r.likes}, 복사 ${r.clones}`}
-              style={({ pressed }) => [styles.row, { borderColor: p.line, opacity: pressed ? 0.85 : 1 }]}
+              style={({ pressed }) => [styles.row, glass(p), { opacity: pressed ? 0.85 : 1 }]}
             >
               <Text style={{ fontSize: 30 }}>{batchEmoji(r.kind)}</Text>
               <View style={{ flex: 1, gap: 2 }}>

@@ -13,7 +13,7 @@ import { Field, num } from "@/ui/Field";
 import { Screen } from "@/ui/Screen";
 import { ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 
 type StepRow = { text: string; timerMin: string };
 type Form = { title: string; summary: string; servings: string; minutes: string; category: Category; ingredients: Ingredient[]; steps: StepRow[]; sourceUrl?: string; country?: string; course?: RecipeDraft["course"] };
@@ -99,7 +99,7 @@ export default function EditMyRecipe() {
         footer={<PrimaryButton label="나만 보기로 저장" onPress={save} disabled={!valid} loading={busy} />}
       >
         {imported ? (
-          <View style={[styles.box, { borderColor: p.line }]}>
+          <View style={[styles.box, glass(p)]}>
             <Text variant="bodyBold">
               <Ionicons name="checkmark-circle-outline" size={16} />{" "}
               {imported.engine === "AI" ? "AI가 사진을 읽었어요" : imported.engine === "STRUCTURED_DATA" ? "페이지의 레시피 정보를 읽었어요" : "글을 재료와 순서로 나눴어요"}
@@ -147,7 +147,7 @@ export default function EditMyRecipe() {
 
         <Text variant="h2">만드는 순서</Text>
         {form.steps.map((s, k) => (
-          <View key={k} style={[styles.box, { borderColor: p.line }]}>
+          <View key={k} style={[styles.box, glass(p)]}>
             <View style={styles.rowBetween}>
               <Text variant="bodyBold">{k + 1}단계</Text>
               <IconButton icon="close" label={`${k + 1}단계 빼기`} onPress={() => set({ steps: form.steps.filter((_, x) => x !== k) })} />

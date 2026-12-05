@@ -87,11 +87,11 @@ export function CommunityClient() {
           : !items.length ? <EmptyState emoji="💬" title={mine ? "아직 쓴 글이 없어요" : "맞는 질문이 없어요"} body="궁금한 걸 처음으로 물어봐요." />
           : (
             <>
-              <ul className="divide-y divide-line rounded-[22px] border border-line">
+              <ul className="divide-y divide-line rounded-[22px] glass">
                 {items.map((t) => <ThreadRow key={t.id} t={t} />)}
               </ul>
               {items.length < total && (
-                <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[28px] border border-line font-bold disabled:opacity-50">{loading ? "불러오는 중…" : "더 보기"}</button>
+                <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[28px] glass font-bold disabled:opacity-50">{loading ? "불러오는 중…" : "더 보기"}</button>
               )}
             </>
           )}
@@ -108,8 +108,8 @@ function ThreadRow({ t }: { t: Thread }) {
       <Link href={`/community/${t.id}`} className="flex gap-3 px-4 py-4">
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-1.5 text-[12px] font-bold">
-            <span className="rounded-[20px] bg-stone px-2 leading-5">{boardLabel[t.board]}</span>
-            {t.expertRequested && <span className="rounded-[20px] bg-olive px-2 leading-5 text-white">전문가 상담</span>}
+            <span className="rounded-full bg-stone px-2 leading-5">{boardLabel[t.board]}</span>
+            {t.expertRequested && <span className="rounded-full bg-olive px-2 leading-5 text-white">전문가 상담</span>}
             {t.acceptedAnswerId && <span className="text-olive dark:text-ok">✓ 채택됨</span>}
           </span>
           <span className="mt-1 block font-bold leading-snug">{t.title}</span>
@@ -165,13 +165,13 @@ function AskSheet({ open, onClose, onDone, initialRecipeId, defaultBoard }: { op
         <div>
           <p className="mb-1 text-[15px] font-bold">관련 레시피(선택)</p>
           {recipe ? (
-            <p className="flex items-center gap-2 text-[15px]"><span className="rounded-[20px] bg-stone px-3 py-1 font-semibold">{recipe.title}</span>
+            <p className="flex items-center gap-2 text-[15px]"><span className="rounded-full bg-stone px-3 py-1 font-semibold">{recipe.title}</span>
               <button type="button" onClick={() => setRecipe(null)} aria-label="레시피 빼기" className="flex h-12 w-12 items-center justify-center"><XIcon size={16} /></button></p>
           ) : (
             <>
               <input className={inputCls} type="search" value={rq} onChange={(e) => setRq(e.target.value)} placeholder="레시피 이름" aria-label="관련 레시피 찾기" />
               {drq && found.data && (
-                <ul className="mt-1 divide-y divide-line rounded-[14px] border border-line">
+                <ul className="mt-1 divide-y divide-line rounded-[14px] glass">
                   {found.data.items.map((r) => <li key={r.id}><button type="button" onClick={() => { setRecipe(r); setRq(""); }} className="min-h-12 w-full px-3 text-left text-[15px]">{r.title}</button></li>)}
                   {!found.data.items.length && <li className="px-3 py-2 text-[14px] text-muted">맞는 레시피가 없어요</li>}
                 </ul>
@@ -192,7 +192,7 @@ function AskSheet({ open, onClose, onDone, initialRecipeId, defaultBoard }: { op
             {files.length < 4 && <FilePick multiple accept="image/jpeg,image/png,image/webp,image/heic" label="📷 사진" onPick={(fs) => setFiles([...files, ...fs].slice(0, 4))} />}
           </div>
         </div>
-        <label className="flex min-h-12 items-start justify-between gap-3 rounded-[14px] border border-line p-3">
+        <label className="flex min-h-12 items-start justify-between gap-3 rounded-[14px] glass p-3">
           <span><span className="block font-bold">전문가에게 묻기</span><span className="block text-[13px] text-muted">구독 회원은 검수 크리에이터가 48시간 안에 답해요.</span></span>
           <input type="checkbox" checked={expert} onChange={(e) => setExpert(e.target.checked)} className="mt-1 h-6 w-6" />
         </label>

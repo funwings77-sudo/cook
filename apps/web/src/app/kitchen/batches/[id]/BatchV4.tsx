@@ -32,7 +32,7 @@ export function StyleCard({ b, onChange }: { b: FermentBatch; onChange: (b: Ferm
   if (!styles.length) return null;
   const checks = b.styleCheck ?? {};
   return (
-    <section aria-label="스타일" className="mt-5 rounded-[22px] border border-line p-5">
+    <section aria-label="스타일" className="mt-5 rounded-[22px] glass p-5">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <label className="block flex-1">
           <span className="mb-1.5 block text-[15px] font-bold">스타일 <span className="text-[13px] font-semibold text-muted">솥담 자체 기준</span></span>
@@ -54,7 +54,7 @@ export function StyleCard({ b, onChange }: { b: FermentBatch; onChange: (b: Ferm
                   <dt className="text-[12px] text-muted">{label}</dt>
                   <dd className="text-[13px] font-semibold">{r}</dd>
                   <dd className="mt-1">
-                    {c ? <span className={`inline-flex rounded-[20px] px-2 text-[12px] font-bold leading-5 ${c === "IN" ? "bg-olive text-white" : "border border-line bg-paper"}`}>{checkLabel[c]}</span>
+                    {c ? <span className={`inline-flex rounded-full px-2 text-[12px] font-bold leading-5 ${c === "IN" ? "bg-olive text-white" : "border border-line bg-paper"}`}>{checkLabel[c]}</span>
                       : <span className="text-[12px] text-muted">기록 전</span>}
                   </dd>
                 </div>
@@ -92,7 +92,7 @@ export function DeviceCard({ b, onChange }: { b: FermentBatch; onChange: (b: Fer
   }
 
   return (
-    <section className="rounded-[22px] border border-line p-5">
+    <section className="rounded-[22px] glass p-5">
       <h2 className="font-extrabold">측정 기기 연결</h2>
       <p className="mt-1 text-[14px] text-muted">비중계·온도계 같은 기기가 이 주소로 측정값을 보내면 기록에 자동으로 쌓여요(1분에 1번까지).</p>
       {q.loading ? <Skeleton className="mt-3 h-20" />
@@ -105,7 +105,7 @@ export function DeviceCard({ b, onChange }: { b: FermentBatch; onChange: (b: Fer
               <p className="text-[13px] font-bold text-muted">보낼 주소</p>
               <div className="mt-1 flex items-center gap-2">
                 <code className="min-w-0 flex-1 break-all rounded-[10px] bg-stone px-3 py-2 text-[13px]">{t.endpoint}</code>
-                <button type="button" onClick={() => copy("주소", t.endpoint)} className="min-h-12 shrink-0 rounded-[20px] border border-line px-3 text-[14px] font-bold">복사</button>
+                <button type="button" onClick={() => copy("주소", t.endpoint)} className="min-h-12 shrink-0 rounded-full glass px-3 text-[14px] font-bold">복사</button>
               </div>
             </div>
             {fresh ? (
@@ -113,7 +113,7 @@ export function DeviceCard({ b, onChange }: { b: FermentBatch; onChange: (b: Fer
                 <p className="text-[13px] font-bold text-muted">토큰 — 지금 한 번만 보여요</p>
                 <div className="mt-1 flex items-center gap-2">
                   <code className="min-w-0 flex-1 break-all rounded-[10px] bg-stone px-3 py-2 text-[13px]">{fresh.token}</code>
-                  <button type="button" onClick={() => copy("토큰", fresh.token)} className="min-h-12 shrink-0 rounded-[20px] border border-line px-3 text-[14px] font-bold">복사</button>
+                  <button type="button" onClick={() => copy("토큰", fresh.token)} className="min-h-12 shrink-0 rounded-full glass px-3 text-[14px] font-bold">복사</button>
                 </div>
                 <p className="mt-1 text-[12px] text-muted">기기 설정에 넣어 두세요. 잃어버리면 새로 만들면 돼요.</p>
               </div>
@@ -162,7 +162,7 @@ export function ShareCard({ b }: { b: FermentBatch }) {
     if (r) setDone(r);
   }
   return (
-    <section className="rounded-[22px] border border-line p-5">
+    <section className="rounded-[22px] glass p-5">
       <h2 className="font-extrabold">레시피로 공유</h2>
       <p className="mt-1 text-[14px] text-muted">재료와 일정을 다른 사람이 복사해 쓸 수 있게 공개해요. 내 기록 사진·메모는 공개되지 않아요.</p>
       {blocked ? <p className="mt-3 text-[14px] font-semibold">술 레시피는 성인 확인을 한 사람만 공유할 수 있어요. <Link href="/me#adult" className="underline">성인 확인하기</Link></p>

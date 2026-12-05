@@ -26,6 +26,23 @@ export const color = {
 } as const;
 
 export const radius = { device: 36, sheet: 28, button: 28, card: 22, chip: 20, small: 14 } as const;
+
+/** v5 화면 스타일(DESIGN.md 10장): 하늘빛 배경 + 유리 면 + 세이지 강조. */
+export const sky = {
+  light: {
+    bgTop: "#e8edf1", bgBottom: "#c9d4dd", backdrop: "#9aa0a6",
+    glass: "rgba(255,255,255,0.72)", glassStrong: "rgba(255,255,255,0.92)", glassLine: "rgba(255,255,255,0.7)",
+    ink: "#111413", muted: "#5b6368", sage: "#5f7552", onSage: "#ffffff",
+  },
+  dark: {
+    bgTop: "#0f1416", bgBottom: "#151c20", backdrop: "#050607",
+    glass: "rgba(255,255,255,0.06)", glassStrong: "#1e2529", glassLine: "rgba(255,255,255,0.08)",
+    ink: "#f2f2ee", muted: "#9aa3a8", sage: "#7d956e", onSage: "#0f1416",
+  },
+  appWidth: 440,
+  shadow: "0 8px 24px rgba(30,45,60,0.08)",
+  tabShadow: "0 12px 30px rgba(0,0,0,0.25)",
+} as const;
 export const space = { screenX: 18, block: 12, blockLg: 16, unit: 4 } as const;
 export const size = { touchMin: 48, buttonH: 56, buttonHLg: 64, cookTextMin: 25, body: 16, captionMin: 12 } as const;
 

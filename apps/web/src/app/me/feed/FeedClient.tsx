@@ -41,7 +41,7 @@ export function FeedClient() {
           {following.data && following.data.length > 0 && (
             <div className="mt-5 flex flex-wrap gap-2" aria-label="팔로우한 크리에이터">
               {following.data.map((c) => (
-                <Link key={c.id} href={`/creators/${encodeURIComponent(c.handle)}`} className="inline-flex min-h-12 items-center rounded-[20px] border border-line px-4 text-[15px] font-semibold hover:bg-stone">{c.displayName}{c.verified ? " ✓" : ""}</Link>
+                <Link key={c.id} href={`/creators/${encodeURIComponent(c.handle)}`} className="inline-flex min-h-12 items-center rounded-full glass px-4 text-[15px] font-semibold">{c.displayName}{c.verified ? " ✓" : ""}</Link>
               ))}
             </div>
           )}
@@ -53,7 +53,7 @@ export function FeedClient() {
                 <>
                   <FeedGrid items={items} />
                   {items.length < total && (
-                    <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-6 min-h-12 w-full rounded-[28px] border border-line font-bold disabled:opacity-50">{loading ? "불러오는 중…" : "더 보기"}</button>
+                    <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-6 min-h-12 w-full rounded-[28px] glass font-bold disabled:opacity-50">{loading ? "불러오는 중…" : "더 보기"}</button>
                   )}
                 </>
               )}

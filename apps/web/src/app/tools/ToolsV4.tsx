@@ -28,7 +28,7 @@ function Result({ children }: { children: ReactNode }) {
 }
 function Tool({ id, title, sub, children, formula }: { id: string; title: string; sub: string; children: ReactNode; formula: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-24 rounded-[22px] border border-line p-5">
+    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-24 rounded-[22px] glass p-5">
       <h2 id={`${id}-t`} className="font-serif text-[20px] font-bold">{title}</h2>
       <p className="text-[14px] text-muted">{sub}</p>
       <div className="mt-4">{children}</div>
@@ -84,9 +84,9 @@ export function WaterTool() {
   return (
     <Tool id="water" title="물 미네랄 조정" sub="쓰는 물을 원하는 물에 가깝게 맞추려면 무엇을 얼마나 넣을지 알려 줘요. 넣기만 할 수 있고 뺄 수는 없어요."
       formula={<><p>각 염을 물 1L에 1g 녹였을 때 늘어나는 이온 양(분자량 비율)으로 셈해요.</p><p>순서: 베이킹소다(탄산수소염) → 황산마그네슘 → 소금 → 석고·염화칼슘, 칼슘이 모자라면 황산염·염화물 비율에 맞춰 채워요.</p><p>수돗물 성분은 지역 수도사업소가 공개하는 수질 정보를 보면 돼요.</p></>}>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4">
         {([["지금 물(ppm)", src, setSrc], ["원하는 물(ppm)", tgt, setTgt]] as const).map(([title, m, set]) => (
-          <fieldset key={title} className="rounded-[14px] border border-line p-3">
+          <fieldset key={title} className="rounded-[14px] glass p-3">
             <legend className="px-1 text-[14px] font-bold">{title}</legend>
             <div className="grid grid-cols-2 gap-2">
               {ION.map(([k, l]) => <N key={k} label={l} value={m[k]} set={(x) => set({ ...m, [k]: x })} />)}
@@ -185,7 +185,7 @@ export function StyleTable() {
   const rows = FERMENT_STYLES.filter((s) => (adult || !ALCOHOL_BATCH_KINDS.includes(s.kind)) && (!kind || s.kind === kind));
   const g = (r: [number, number]) => (r[1] === 0 ? "—" : `${r[0].toFixed(3)}–${r[1].toFixed(3)}`);
   return (
-    <section id="styles" aria-labelledby="styles-t" className="scroll-mt-24 rounded-[22px] border border-line p-5">
+    <section id="styles" aria-labelledby="styles-t" className="scroll-mt-24 rounded-[22px] glass p-5">
       <h2 id="styles-t" className="font-serif text-[20px] font-bold">스타일표 <span className="text-[14px] font-semibold text-muted">솥담 자체 기준</span></h2>
       <p className="text-[14px] text-muted">솥담이 직접 정리한 대략의 범위예요. 어떤 심사 기관·단체의 기준도 아니에요. 배치 화면에서 스타일을 고르면 내 기록과 비교해 줘요.</p>
       <div className="mt-3 flex flex-wrap gap-2">

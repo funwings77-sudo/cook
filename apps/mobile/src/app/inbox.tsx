@@ -10,10 +10,10 @@ import { refreshUnread, setUnread } from "@/lib/inbox";
 import { openNotification } from "@/lib/links";
 import { isV4Notification, v4NotificationLabel } from "@/lib/v4labels";
 import { useUser } from "@/lib/session";
-import { IconButton, TextButton } from "@/ui/Button";
+import { Headline, IconCircle, TopBar } from "@/ui/V5";
 import { EmptyState, ErrorState, OfflineBanner, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, space, usePalette } from "@/ui/theme";
+import { glass, radius, skyBg, space, usePalette } from "@/ui/theme";
 import { router } from "expo-router";
 
 const ICON: Partial<Record<AppNotification["type"], keyof typeof Ionicons.glyphMap>> = {
@@ -93,7 +93,7 @@ export default function Inbox() {
 
   const renderItem = useCallback(
     ({ item }: { item: AppNotification }) => (
-      <Pressable onPress={() => open(item)} accessibilityRole="button" accessibilityLabel={`${item.read ? "" : "안 읽음, "}${item.title}, ${item.body}`} style={[styles.row, { borderColor: p.line }]}>
+      <Pressable onPress={() => open(item)} accessibilityRole="button" accessibilityLabel={`${item.read ? "" : "안 읽음, "}${item.title}, ${item.body}`} style={[styles.row, glass(p), !item.read && { backgroundColor: p.glassStrong }]}>
         <Ionicons name={ICON[item.type] ?? "notifications-outline"} size={22} color={p.text} />
         <View style={{ flex: 1, gap: 2 }}>
           {isV4Notification(item.type) ? (
@@ -109,7 +109,7 @@ export default function Inbox() {
             {new Date(item.createdAt).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" })}
           </Text>
         </View>
-        {!item.read ? <View style={[styles.unread, { backgroundColor: p.text }]} /> : null}
+        {!item.read ? <View style={[styles.unread, { backgroundColor: p.sage }]} /> : null}
       </Pressable>
     ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -117,7 +117,7 @@ export default function Inbox() {
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: p.bg, paddingTop: insets.top + 8 }}>
+    <View style={[{ flex: 1, paddingTop: insets.top + 4 }, skyBg(p)]}>
       <OfflineBanner />
       <FlashList
         data={items}
@@ -128,13 +128,12 @@ export default function Inbox() {
         contentContainerStyle={{ paddingHorizontal: space.screenX, paddingBottom: insets.bottom + 24 }}
         ListHeaderComponent={
           <View style={{ gap: 8, paddingBottom: 16 }}>
-            <View style={styles.top}>
-              <IconButton icon="chevron-back" label="이전" onPress={() => router.back()} />
-              {items.some((n) => !n.read) ? <TextButton label="모두 읽음" onPress={readAll} /> : null}
-            </View>
-            <Text variant="serif" accessibilityRole="header">
-              알림
-            </Text>
+            <TopBar
+              back
+              title="알림"
+              right={items.some((n) => !n.read) ? <IconCircle icon="checkmark-done-outline" label="모두 읽음" onPress={readAll} /> : undefined}
+            />
+            <Headline soft="놓친 소식을" strong="모아 뒀어요" />
             {note ? (
               <Text variant="body" color={p.muted}>
                 {note}
@@ -153,6 +152,6 @@ export default function Inbox() {
 
 const styles = StyleSheet.create({
   top: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  row: { flexDirection: "row", gap: 12, borderWidth: 1, borderRadius: radius.card, padding: 14, alignItems: "flex-start" },
-  unread: { width: 8, height: 8, borderRadius: 4, marginTop: 8 },
+  row: { flexDirection: "row", gap: 12, borderRadius: radius.card, padding: 14, alignItems: "flex-start", minHeight: 56 },
+  unread: { width: 10, height: 10, borderRadius: 5, marginTop: 8 },
 });

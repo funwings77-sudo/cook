@@ -15,7 +15,7 @@ import { IconButton, TextButton } from "@/ui/Button";
 import { ConfirmSheet } from "@/ui/Confirm";
 import { ErrorState, OfflineBanner, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { fonts, radius, size, space, usePalette } from "@/ui/theme";
+import { fonts, glass, radius, size, skyBg, space, usePalette } from "@/ui/theme";
 
 /** 질문 상세: 답변 · 채택(확인 카드) · 도움돼요 · 답변 쓰기 · 신고. */
 export default function ThreadScreen() {
@@ -68,7 +68,7 @@ export default function ThreadScreen() {
 
   if (!d) {
     return (
-      <View style={{ flex: 1, backgroundColor: p.bg, paddingTop: insets.top + 8, paddingHorizontal: space.screenX, gap: 12 }}>
+      <View style={[{ flex: 1, paddingTop: insets.top + 8, paddingHorizontal: space.screenX, gap: 12 }, skyBg(p)]}>
         <IconButton icon="chevron-back" label="이전" onPress={() => router.back()} />
         {res.loading ? <Skeleton height={200} /> : <ErrorState error={res.error} onRetry={res.reload} />}
       </View>
@@ -77,7 +77,7 @@ export default function ThreadScreen() {
   const t = d.thread;
   const answers = [...d.answers].sort((a, b) => Number(b.accepted) - Number(a.accepted));
   return (
-    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: p.bg }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+    <KeyboardAvoidingView style={[{ flex: 1 }, skyBg(p)]} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <View style={{ paddingTop: insets.top }}>
         <OfflineBanner />
       </View>
@@ -106,7 +106,7 @@ export default function ThreadScreen() {
           </ScrollView>
         ) : null}
         {t.recipe ? (
-          <Pressable onPress={() => router.push({ pathname: "/recipe/[id]", params: { id: String(t.recipe!.id) } })} accessibilityRole="link" style={[styles.recipe, { borderColor: p.line }]}>
+          <Pressable onPress={() => router.push({ pathname: "/recipe/[id]", params: { id: String(t.recipe!.id) } })} accessibilityRole="link" style={[styles.recipe, glass(p)]}>
             <Ionicons name="book-outline" size={18} color={p.text} />
             <Text variant="body" style={{ flex: 1 }} numberOfLines={1}>
               {t.recipe.title}
@@ -141,12 +141,12 @@ export default function ThreadScreen() {
                 <Text variant="caption" color={p.muted} style={{ flex: 1 }}>
                   {dateTimeLabel(a.createdAt)}
                 </Text>
-                <Pressable onPress={() => helpful(a)} accessibilityRole="button" accessibilityState={{ selected: a.helpfulByMe }} accessibilityLabel={`도움돼요 ${a.helpful}`} style={[styles.pill, { borderColor: p.line }]}>
+                <Pressable onPress={() => helpful(a)} accessibilityRole="button" accessibilityState={{ selected: a.helpfulByMe }} accessibilityLabel={`도움돼요 ${a.helpful}`} style={[styles.pill, glass(p)]}>
                   <Ionicons name={a.helpfulByMe ? "thumbs-up" : "thumbs-up-outline"} size={16} color={p.text} />
                   <Text variant="caption">도움돼요 {a.helpful}</Text>
                 </Pressable>
                 {d.canAccept && !t.acceptedAnswerId ? (
-                  <Pressable onPress={() => setAccept(a)} accessibilityRole="button" accessibilityLabel="이 답변 채택" style={[styles.pill, { borderColor: p.line }]}>
+                  <Pressable onPress={() => setAccept(a)} accessibilityRole="button" accessibilityLabel="이 답변 채택" style={[styles.pill, glass(p)]}>
                     <Text variant="caption">채택</Text>
                   </Pressable>
                 ) : null}
@@ -166,7 +166,7 @@ export default function ThreadScreen() {
         ) : null}
       </ScrollView>
       {t.status !== "CLOSED" ? (
-        <View style={[styles.composer, { borderTopColor: p.line, paddingBottom: insets.bottom + 8, backgroundColor: p.bg }]}>
+        <View style={[styles.composer, { borderTopColor: p.divider, paddingBottom: insets.bottom + 8, backgroundColor: p.bgBottom }]}>
           <View style={[styles.inputWrap, { borderColor: p.line, backgroundColor: p.surface2 }]}>
             <TextInputLike value={text} onChange={setText} />
           </View>

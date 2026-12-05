@@ -11,7 +11,7 @@ import * as SystemUI from "expo-system-ui";
 import { useFonts } from "expo-font";
 import { NotoSansKR_400Regular, NotoSansKR_500Medium, NotoSansKR_700Bold, NotoSansKR_800ExtraBold } from "@expo-google-fonts/noto-sans-kr";
 import { NotoSerifKR_700Bold } from "@expo-google-fonts/noto-serif-kr";
-import { color } from "@sotdam/shared";
+import { color, sky } from "@sotdam/shared";
 import { prefsStore } from "@/lib/prefs";
 import { hydrateOffline } from "@/lib/offline";
 import { hydrateSession, isLoggedIn } from "@/lib/session";
@@ -60,7 +60,7 @@ export default function RootLayout() {
       .finally(() => setReady(true));
   }, []);
 
-  const bg = scheme === "dark" ? color.cookBg : color.paper;
+  const bg = scheme === "dark" ? sky.dark.bgTop : sky.light.bgTop;
   useEffect(() => {
     SystemUI.setBackgroundColorAsync(bg).catch(() => undefined);
   }, [bg]);

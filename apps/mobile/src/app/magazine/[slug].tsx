@@ -11,7 +11,7 @@ import { Cover } from "@/ui/Cover";
 import { Screen, Section } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, size, usePalette } from "@/ui/theme";
+import { glass, radius, size, usePalette } from "@/ui/theme";
 
 /** 매거진 한 호: 잠긴 섹션은 제목만 보이고 구독 안내(페이월)로. */
 export default function Issue() {
@@ -42,7 +42,7 @@ export default function Issue() {
             onPress={goPaywall}
             accessibilityRole="button"
             accessibilityLabel={`${s.heading}, 잠김. 구독하면 읽을 수 있어요`}
-            style={[styles.locked, { borderColor: p.line }]}
+            style={[styles.locked, glass(p)]}
           >
             <Ionicons name="lock-closed" size={20} color={p.text} />
             <View style={{ flex: 1 }}>

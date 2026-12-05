@@ -16,7 +16,7 @@ import { Chip } from "@/ui/Chip";
 import { Field } from "@/ui/Field";
 import { Screen } from "@/ui/Screen";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 
 type Tab = "URL" | "TEXT" | "IMAGE";
 
@@ -116,7 +116,7 @@ export default function ImportRecipe() {
         </Text>
       ) : null}
       {msg ? (
-        <View style={[styles.msg, { borderColor: p.line }]} accessibilityRole="alert">
+        <View style={[styles.msg, glass(p)]} accessibilityRole="alert">
           <Ionicons name="information-circle-outline" size={20} color={p.muted} />
           <Text variant="body" color={p.muted} style={{ flex: 1 }}>
             {msg}

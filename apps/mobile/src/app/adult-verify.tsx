@@ -6,7 +6,7 @@ import { setUser } from "@/lib/session";
 import { PrimaryButton } from "@/ui/Button";
 import { Screen } from "@/ui/Screen";
 import { Text } from "@/ui/Text";
-import { fonts, radius, size, usePalette } from "@/ui/theme";
+import { fonts, glass, radius, size, usePalette } from "@/ui/theme";
 
 /** 성인 확인(만 19세 이상). 운영에서는 휴대폰 본인확인으로 바뀐다. */
 export default function AdultVerify() {
@@ -35,7 +35,7 @@ export default function AdultVerify() {
     }
   };
 
-  const input = [styles.input, { borderColor: p.line, borderWidth: 1, color: p.text }];
+  const input = [styles.input, glass(p), { color: p.text }];
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <Screen back title="성인 확인" subtitle="술 빚기·담금주 레시피와 양조장 체험은 만 19세 이상만 볼 수 있어요." footer={<PrimaryButton label="확인하기" onPress={submit} disabled={!valid} loading={busy} />}>

@@ -13,7 +13,7 @@ import { Screen } from "@/ui/Screen";
 import { Sheet } from "@/ui/Sheet";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 
 const EMOJIS = ["📁", "🍚", "🥘", "🍞", "🫙", "🍰", "🥗", "🎉"];
 
@@ -64,7 +64,7 @@ export default function Collections() {
               onPress={() => router.push({ pathname: "/collections/[id]", params: { id: String(c.id) } })}
               accessibilityRole="button"
               accessibilityLabel={`${c.name}, 레시피 ${c.count}개`}
-              style={({ pressed }) => [styles.box, { borderColor: p.line, opacity: pressed ? 0.8 : 1 }]}
+              style={({ pressed }) => [styles.box, glass(p), { opacity: pressed ? 0.8 : 1 }]}
             >
               <View style={styles.covers}>
                 {c.coverUrls.length ? (

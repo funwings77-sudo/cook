@@ -12,7 +12,7 @@ import { Chip } from "@/ui/Chip";
 import { Field, NumField, num } from "@/ui/Field";
 import { Screen } from "@/ui/Screen";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 
 const IDEAS: Partial<Record<BatchKind, string[]>> = {
   KIMCHI: ["배추김치", "깍두기", "백김치"],
@@ -125,7 +125,7 @@ export default function NewBatch() {
 
         <TextButton label={more ? "내 일정 닫기" : "내 일정 직접 쓰기 (자세히)"} onPress={() => setMore(!more)} />
         {more ? (
-          <View style={[styles.box, { borderColor: p.line }]}>
+          <View style={[styles.box, glass(p)]}>
             <Text variant="caption" color={p.muted}>
               비워 두면 종류에 맞는 기본 일정을 써요.
             </Text>

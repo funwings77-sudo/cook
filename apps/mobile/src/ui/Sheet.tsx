@@ -11,7 +11,7 @@ import { floatingShadow, radius, space, usePalette } from "./theme";
  */
 export function Sheet({ visible, onClose, children, dark }: { visible: boolean; onClose: () => void; children: ReactNode; dark?: boolean }) {
   const p0 = usePalette();
-  const p = dark ? { bg: color.cookBg, line: color.cookLine } : p0;
+  const p = dark ? { bg: color.cookBg, line: color.cookLine } : { bg: p0.bgTop, line: p0.dark ? p0.line : "rgba(17,20,19,0.15)" };
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const reduce = useReducedMotion();

@@ -13,7 +13,7 @@ import { Cover } from "@/ui/Cover";
 import { Screen } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 import { AdLabel, StatusPill } from "@/ui/V4";
 
 /** 내 쿠폰: 받은 판촉 쿠폰. 주문할 때 장바구니에서 고른다. */
@@ -66,7 +66,7 @@ function CouponRow({ c }: { c: MyCoupon }) {
       }}
       accessibilityRole="button"
       accessibilityLabel={`${c.promotion.title}, ${won(c.promotion.discountKrw)} 할인, ${state ?? `${dayLabel(c.expiresAt, false)}까지`}`}
-      style={({ pressed }) => [styles.row, { borderColor: p.line, opacity: state ? 0.6 : pressed ? 0.85 : 1 }]}
+      style={({ pressed }) => [styles.row, glass(p), { opacity: state ? 0.6 : pressed ? 0.85 : 1 }]}
     >
       <Cover uri={c.promotion.product.imageUrl} style={styles.img} rounded={12} />
       <View style={{ flex: 1, gap: 3 }}>

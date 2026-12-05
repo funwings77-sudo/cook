@@ -12,7 +12,7 @@ import { Cover } from "@/ui/Cover";
 import { Screen } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 import { StatusPill } from "@/ui/V4";
 
 /** 체험단: 브랜드가 상품을 보내 주고 리뷰를 받는 모집. */
@@ -55,7 +55,7 @@ export default function Testers() {
               onPress={() => router.push({ pathname: "/testers/[id]", params: { id: String(c.id) } })}
               accessibilityRole="button"
               accessibilityLabel={`${c.title}, ${c.brand.displayName}, ${testerCampaignStatusLabel[c.status]}, ${c.slots}명 모집`}
-              style={({ pressed }) => [styles.row, { borderColor: p.line, opacity: pressed ? 0.85 : 1 }]}
+              style={({ pressed }) => [styles.row, glass(p), { opacity: pressed ? 0.85 : 1 }]}
             >
               <Cover uri={c.product.imageUrl} style={styles.img} rounded={12} />
               <View style={{ flex: 1, gap: 3 }}>

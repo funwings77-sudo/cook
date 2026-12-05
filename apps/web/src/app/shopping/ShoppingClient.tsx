@@ -84,7 +84,7 @@ function Signed() {
                   {groups.map(({ a, list: g }) => (
                     <section key={a} aria-label={aisleLabel[a]}>
                       <h2 className="mb-1.5 text-[14px] font-bold text-muted">{aisleLabel[a]} <span className="font-normal">{g.length}</span></h2>
-                      <ul className="divide-y divide-line rounded-[22px] border border-line px-2">
+                      <ul className="divide-y divide-line rounded-[22px] glass px-2">
                         {g.map((it) => <Row key={it.id} it={it} onToggle={() => toggle(it)} onRemove={() => remove(it)}
                           onSave={(b) => apply(() => api.shopping.update(it.id, b))} />)}
                       </ul>
@@ -92,7 +92,7 @@ function Signed() {
                   ))}
                 </div>
                 {checked.length > 0 && (
-                  <div className="mt-5 grid gap-2 sm:grid-cols-2">
+                  <div className="mt-5 grid gap-2">
                     <SecondaryButton onClick={() => setConfirmPantry(true)}>🧊 산 것 {checked.length}개 냉장고로 옮기기</SecondaryButton>
                     <SecondaryButton onClick={async () => { const r = await apply(() => api.shopping.clearChecked()); if (r) toast.show(`산 것 ${checked.length}개를 지웠어요`); }}>산 것 지우기</SecondaryButton>
                   </div>
@@ -106,9 +106,11 @@ function Signed() {
         onCancel={() => setConfirmPantry(false)}
         onConfirm={async () => { const r = await apply(() => api.shopping.checkedToPantry()); setConfirmPantry(false); if (r) toast.show("냉장고(가진 재료)로 옮겼어요"); }} />
       {undo && (
-        <div role="status" className="anim-fade fixed inset-x-4 bottom-[100px] z-40 mx-auto flex max-w-md items-center justify-between gap-3 rounded-[20px] bg-inverse px-5 py-3 text-inverse-fg md:bottom-6">
-          <span className="text-[15px]">{undo.name}을(를) 지웠어요</span>
-          <button type="button" onClick={restore} className="min-h-12 px-2 font-bold underline">되돌리기</button>
+        <div className="in-col fixed bottom-[100px] z-40 px-4">
+          <div role="status" className="anim-fade flex items-center justify-between gap-3 rounded-full bg-inverse py-1 pl-5 pr-3 text-inverse-fg shadow-soft">
+            <span className="text-[15px]">{undo.name}을(를) 지웠어요</span>
+            <button type="button" onClick={restore} className="min-h-12 px-2 font-bold underline">되돌리기</button>
+          </div>
         </div>
       )}
       {toast.node}
@@ -145,7 +147,7 @@ function Row({ it, onToggle, onRemove, onSave }: { it: ShoppingItem; onToggle: (
         <form className="flex flex-wrap gap-2 px-2" onSubmit={async (e) => { e.preventDefault(); const r = await onSave({ name: name.trim() || it.name, amount: amount.trim() }); if (r) setEdit(false); }}>
           <label className="min-w-32 flex-1"><span className="sr-only">이름</span><input className={`${inputCls} h-12`} value={name} onChange={(e) => setName(e.target.value)} /></label>
           <label className="w-24"><span className="sr-only">양</span><input className={`${inputCls} h-12`} value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="양" /></label>
-          <button type="submit" className="h-12 rounded-[20px] bg-inverse px-4 font-bold text-inverse-fg">저장</button>
+          <button type="submit" className="h-12 rounded-full bg-inverse px-4 font-bold text-inverse-fg">저장</button>
           <button type="button" onClick={() => setEdit(false)} className="h-12 px-3 font-bold text-muted">취소</button>
         </form>
       </li>
@@ -205,12 +207,12 @@ function Pane({ list, onChange }: { list: ShoppingList | null; onChange: (l: Sho
 
   return (
     <div className="space-y-4">
-      <section className="rounded-[22px] border border-line p-5">
+      <section className="rounded-[22px] glass p-5">
         <p className="text-[14px] text-muted">남은 재료 {left}개</p>
         <p className="mt-1 flex items-center gap-2 text-[24px] font-extrabold">{won(list?.estTotalKrw ?? 0)} <EstimateTag /></p>
         <p className="text-[13px] text-muted">시장 평균가로 셈한 예상 금액이에요.</p>
       </section>
-      <section className="rounded-[22px] border border-line p-5">
+      <section className="rounded-[22px] glass p-5">
         <h2 className="font-extrabold">마켓에서 사기</h2>
         <p className="mt-1 text-[14px] text-muted">마켓 상품이 연결된 재료를 장바구니에 한 번에 담아요.</p>
         <div className="mt-3"><PrimaryButton onClick={loadCart} disabled={act.busy || !items.length}>{act.busy ? "확인하는 중…" : "마켓에서 사기"}</PrimaryButton></div>

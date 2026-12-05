@@ -13,7 +13,7 @@ import { PageHead } from "@/components/v3ui";
 
 export function DrinkRow({ d, adult }: { d: Drink; adult: boolean }) {
   return (
-    <Link href={`/drinks/${encodeURIComponent(d.slug)}`} className="flex min-h-16 items-start gap-3 rounded-[22px] border border-line p-4">
+    <Link href={`/drinks/${encodeURIComponent(d.slug)}`} className="flex min-h-16 items-start gap-3 rounded-[22px] glass p-4">
       <span aria-hidden className="text-3xl leading-none">{d.alcoholic ? "🍶" : "🍵"}</span>
       <span className="min-w-0 flex-1">
         <span className="block text-[17px] font-bold">{d.name}
@@ -49,7 +49,7 @@ export function DrinksClient() {
         {!ready || q.loading ? <div className="space-y-2">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-24" />)}</div>
           : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
           : !list.length ? <EmptyState emoji="🍵" title="보여 줄 음료가 없어요" />
-          : <ul className="grid gap-3 md:grid-cols-2">{list.map((d) => <li key={d.slug}><DrinkRow d={d} adult={adult} /></li>)}</ul>}
+          : <ul className="grid gap-3">{list.map((d) => <li key={d.slug}><DrinkRow d={d} adult={adult} /></li>)}</ul>}
       </div>
       {!adult && <p className="mt-6 text-[13px] text-muted">술은 성인 확인을 한 사람에게만 보여요. {user ? <Link href="/me#adult" className="underline">성인 확인하기</Link> : <Link href="/login?next=/drinks" className="underline">로그인하기</Link>}</p>}
     </Screen>

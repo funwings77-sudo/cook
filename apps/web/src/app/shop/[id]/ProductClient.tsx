@@ -49,7 +49,7 @@ function ProductBody({ p }: { p: Product }) {
         {!!(p.ingredientsText || p.allergens?.length || p.nutrition || p.netGrams) && (
           <>
             <SectionTitle>상품 정보</SectionTitle>
-            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-[22px] border border-line p-5 text-[15px]">
+            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-[22px] glass p-5 text-[15px]">
               {!!p.netGrams && <><dt className="text-muted">내용량</dt><dd>{p.netGrams}g{p.unitPricePer100gKrw ? ` · 100g당 ${won(p.unitPricePer100gKrw)}` : ""}</dd></>}
               {p.ingredientsText && <><dt className="text-muted">원재료</dt><dd>{p.ingredientsText}</dd></>}
               {p.allergens && p.allergens.length > 0 && <><dt className="text-muted">알레르기</dt><dd>{p.allergens.map((a) => allergenLabel[a]).join(", ")}</dd></>}
@@ -76,12 +76,12 @@ function BuyPane({ p, onAdded }: { p: Product; onAdded: () => void }) {
     onAdded();
   }
   return (
-    <section className="rounded-[22px] border border-line p-5">
+    <section className="rounded-[22px] glass p-5">
       <p className="text-[24px] font-extrabold">{won(p.priceKrw)}</p>
       <p className="text-[13px] text-muted">부가세 포함 · 배송비는 판매자 안내를 따라요</p>
       <div className="mt-4 flex items-center justify-between">
         <span className="font-semibold">수량</span>
-        <span className="flex items-center rounded-[20px] bg-stone">
+        <span className="flex items-center rounded-full bg-stone">
           <button type="button" aria-label="하나 빼기" disabled={qty <= 1} onClick={() => setQty((n) => n - 1)} className="h-12 w-12 text-xl disabled:opacity-30">−</button>
           <span className="w-8 text-center font-bold" aria-live="polite">{qty}</span>
           <button type="button" aria-label="하나 더" disabled={!!p.stock && qty >= p.stock} onClick={() => setQty((n) => n + 1)} className="h-12 w-12 text-xl disabled:opacity-30">+</button>
@@ -108,7 +108,7 @@ function Reviews({ product }: { product: Product }) {
         <span id="reviews-title">리뷰{q.data ? ` ${q.data.total}` : ""}</span>
       </SectionTitle>
       {writing && (
-        <div className="mb-4 rounded-[22px] border border-line p-5">
+        <div className="mb-4 rounded-[22px] glass p-5">
           <p className="mb-2 text-[14px] text-muted">이 상품을 산 사람만 쓸 수 있어요(1명당 1개).</p>
           <ReviewForm onSubmit={async (b) => { const r = await api.products.review(product.id, b); setTick((t) => t + 1); return r; }} />
         </div>

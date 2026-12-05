@@ -30,7 +30,7 @@ export function CheckoutSteps({ phase }: { phase: Phase }) {
 export function OrderSummary({ intent, phase }: { intent: Pick<PaymentIntent, "orderName" | "kind" | "amountKrw" | "orderNo" | "expiresAt">; phase: Phase }) {
   return (
     <div className="space-y-6">
-      <section className="rounded-[22px] border border-line p-5">
+      <section className="rounded-[22px] glass p-5">
         <h2 className="text-[15px] font-bold text-muted">주문 내용</h2>
         <p className="mt-2 font-serif text-[19px] font-bold leading-snug">{intent.orderName}</p>
         <p className="text-[14px] text-muted">{kindLabel[intent.kind]}</p>
@@ -77,7 +77,7 @@ export function PaymentTerms({ intent }: { intent: Pick<PaymentIntent, "kind" | 
   lines.push("가격은 부가세를 포함한 금액이에요.");
   lines.push("결제는 토스페이먼츠가 처리하고, 카드 번호는 솥담에 저장되지 않아요.");
   return (
-    <section className="rounded-[22px] border border-line p-5">
+    <section className="rounded-[22px] glass p-5">
       <h2 className="text-[15px] font-bold">결제 전에 알아 두세요</h2>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-[14px] text-muted">{lines.map((l) => <li key={l}>{l}</li>)}</ul>
     </section>

@@ -19,7 +19,7 @@ import { PrimaryButton, SecondaryButton, TextButton } from "@/ui/Button";
 import { Chip } from "@/ui/Chip";
 import { Screen, Section } from "@/ui/Screen";
 import { Text } from "@/ui/Text";
-import { radius, size, usePalette } from "@/ui/theme";
+import { glass, radius, size, usePalette } from "@/ui/theme";
 
 const PLAN_NAME = { FREE: "무료", PLUS: "플러스", FAMILY: "패밀리", MASTER: "마스터" } as const;
 const STATUS: Record<Subscription["status"], string> = {
@@ -96,8 +96,8 @@ export default function Me() {
   const webChannel = s?.channel === "WEB_PG";
 
   return (
-    <Screen title="나" tabs>
-      <View style={[styles.card, { borderColor: p.line, borderWidth: 1 }]}>
+    <Screen tabs topTitle="나" headline={{ soft: user ? `${user.displayName}님의` : "나의", strong: "솥담 공간" }}>
+      <View style={[styles.card, glass(p)]}>
         {user ? (
           <>
             <Text variant="h2">{user.displayName}님</Text>
@@ -117,7 +117,7 @@ export default function Me() {
       </View>
 
       {team.data ? (
-        <View style={[styles.card, { borderColor: p.line }]} accessibilityLiveRegion="polite">
+        <View style={[styles.card, glass(p)]} accessibilityLiveRegion="polite">
           <Text variant="bodyBold">{team.data.status === "ACTIVE" ? `${team.data.studio} 팀 이용권` : `${team.data.studio}에서 팀 이용권에 초대했어요`}</Text>
           <Text variant="caption" color={p.muted}>
             {team.data.status === "ACTIVE"
@@ -137,44 +137,44 @@ export default function Me() {
         </View>
       ) : null}
 
-      <View style={[styles.list, { borderColor: p.line }]}>
+      <View style={[styles.list, glass(p)]}>
         <Row icon="file-tray-stacked-outline" label="레시피 박스" onPress={need("레시피 박스는 로그인하면 쓸 수 있어요.", () => router.push("/collections"))} />
-        <View style={[styles.divider, { backgroundColor: p.line }]} />
+        <View style={[styles.divider, { backgroundColor: p.divider }]} />
         <Row icon="create-outline" label="내 레시피" onPress={need("내 레시피는 로그인하면 쓸 수 있어요.", () => router.push("/my-recipes"))} />
-        <View style={[styles.divider, { backgroundColor: p.line }]} />
+        <View style={[styles.divider, { backgroundColor: p.divider }]} />
         <Row icon="people-outline" label="팔로우" onPress={() => router.push("/following")} />
-        <View style={[styles.divider, { backgroundColor: p.line }]} />
+        <View style={[styles.divider, { backgroundColor: p.divider }]} />
         <Row icon="chatbubbles-outline" label="커뮤니티" onPress={() => router.push("/community")} />
-        <View style={[styles.divider, { backgroundColor: p.line }]} />
+        <View style={[styles.divider, { backgroundColor: p.divider }]} />
         <Row icon="briefcase-outline" label="채용" onPress={() => router.push("/jobs")} />
-        <View style={[styles.divider, { backgroundColor: p.line }]} />
+        <View style={[styles.divider, { backgroundColor: p.divider }]} />
         <Row icon="ribbon-outline" label="수료 확인서" onPress={need("수료 확인서는 로그인하면 볼 수 있어요.", () => router.push("/certificates"))} />
       </View>
 
-      <View style={[styles.list, { borderColor: p.line }]}>
+      <View style={[styles.list, glass(p)]}>
         <Row icon="tv-outline" label="라이브" onPress={() => router.push("/lives")} />
-        <View style={[styles.divider, { backgroundColor: p.line }]} />
+        <View style={[styles.divider, { backgroundColor: p.divider }]} />
         <Row icon="newspaper-outline" label="매거진" onPress={() => router.push("/magazine")} />
-        <View style={[styles.divider, { backgroundColor: p.line }]} />
+        <View style={[styles.divider, { backgroundColor: p.divider }]} />
         <Row icon="gift-outline" label="체험단" onPress={() => router.push("/testers")} />
-        <View style={[styles.divider, { backgroundColor: p.line }]} />
+        <View style={[styles.divider, { backgroundColor: p.divider }]} />
         <Row icon="ticket-outline" label="내 쿠폰" onPress={need("쿠폰은 로그인하면 볼 수 있어요.", () => router.push("/coupons"))} />
-        <View style={[styles.divider, { backgroundColor: p.line }]} />
+        <View style={[styles.divider, { backgroundColor: p.divider }]} />
         <Row icon="wine-outline" label="시음 기록" onPress={need("시음 기록은 로그인하면 쓸 수 있어요.", () => router.push("/tastings"))} />
       </View>
 
-      <View style={[styles.list, { borderColor: p.line }]}>
+      <View style={[styles.list, glass(p)]}>
         <Row icon="notifications-outline" label="알림" badge={unread} onPress={() => (user ? router.push("/inbox") : requireLogin("알림은 로그인하면 볼 수 있어요."))} />
-        <View style={[styles.divider, { backgroundColor: p.line }]} />
+        <View style={[styles.divider, { backgroundColor: p.divider }]} />
         <Row icon="receipt-outline" label="주문 · 예약 내역" onPress={() => (user ? router.push("/orders") : requireLogin("내역은 로그인하면 볼 수 있어요."))} />
-        <View style={[styles.divider, { backgroundColor: p.line }]} />
+        <View style={[styles.divider, { backgroundColor: p.divider }]} />
         <Row icon="bag-outline" label="장바구니" badge={cartCount} onPress={() => router.push("/cart")} />
-        <View style={[styles.divider, { backgroundColor: p.line }]} />
+        <View style={[styles.divider, { backgroundColor: p.divider }]} />
         <Row icon="images-outline" label="사진 출처" onPress={() => router.push("/credits")} />
       </View>
 
       <Section title="구독">
-        <View style={[styles.card, { borderColor: p.line }]}>
+        <View style={[styles.card, glass(p)]}>
           <View style={styles.rowBetween}>
             <Text variant="bodyBold">{PLAN_NAME[user?.plan ?? "FREE"]}</Text>
             {s ? (
@@ -230,7 +230,7 @@ export default function Me() {
       </Section>
 
       <Section title="안전">
-        <View style={[styles.card, { borderColor: p.line }]}>
+        <View style={[styles.card, glass(p)]}>
           <View style={styles.rowBetween}>
             <View style={{ flex: 1, paddingRight: 12 }}>
               <Text variant="bodyBold">보호자 모드</Text>
@@ -240,7 +240,7 @@ export default function Me() {
             </View>
             <Switch value={guardian} onValueChange={(v) => setPrefs({ guardian: v })} accessibilityLabel="보호자 모드" />
           </View>
-          <View style={[styles.divider, { backgroundColor: p.line }]} />
+          <View style={[styles.divider, { backgroundColor: p.divider }]} />
           <Pressable
             style={styles.rowBetween}
             accessibilityRole="button"
@@ -305,7 +305,7 @@ function Row({ icon, label, badge, onPress }: { icon: keyof typeof Ionicons.glyp
 
 const styles = StyleSheet.create({
   card: { borderRadius: radius.card, padding: 16, gap: 8, borderWidth: 1 },
-  list: { borderWidth: 1, borderRadius: radius.card, paddingHorizontal: 16 },
+  list: { borderWidth: 1, borderRadius: 28, paddingHorizontal: 16 },
   navRow: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56 },
   badge: { minWidth: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center", paddingHorizontal: 6 },
   rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },

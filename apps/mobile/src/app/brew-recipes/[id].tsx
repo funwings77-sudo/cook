@@ -15,7 +15,7 @@ import { Field } from "@/ui/Field";
 import { Screen, Section } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { radius, usePalette } from "@/ui/theme";
+import { glass, radius, usePalette } from "@/ui/theme";
 
 /** 양조 레시피 상세: 재료 · 일정 · 좋아요 · 내 새 병으로 복사. */
 export default function BrewRecipeDetail() {
@@ -82,7 +82,7 @@ export default function BrewRecipeDetail() {
       footer={<PrimaryButton label="내 새 병으로 복사" onPress={() => requireLogin("복사하려면 로그인이 필요해요.") && setConfirm(true)} />}
     >
       <Text variant="body">{r.summary}</Text>
-      <View style={[styles.card, { borderColor: p.line }]}>
+      <View style={[styles.card, glass(p)]}>
         {style ? <Text variant="bodyBold">스타일 · {style.name}</Text> : null}
         <Text variant="body">
           {[r.volumeL ? `${r.volumeL}L` : "", r.og ? `처음 비중 ${r.og.toFixed(3)}` : "", r.fg ? `마지막 비중 ${r.fg.toFixed(3)}` : "", r.abv ? `약 ${r.abv}%` : ""].filter(Boolean).join(" · ") || "수치 기록 없음"}
