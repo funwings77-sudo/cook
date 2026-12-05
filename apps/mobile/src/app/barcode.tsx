@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { Linking, StyleSheet, View } from "react-native";
+import { CameraView, useCameraPermissions, type BarcodeScanningResult } from "expo-camera";
 import { router } from "expo-router";
 import { won, type BarcodeLookup } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
@@ -18,7 +19,7 @@ import { radius, usePalette } from "@/ui/theme";
 /**
  * 바코드: 포장의 숫자를 적으면 솥담 마켓 상품에서 찾는다(외부 바코드 DB 없음).
  * 찾으면 상품 화면으로, 재료가 연결돼 있으면 '냉장고에 넣기'.
- * 카메라로 읽기는 expo-camera가 필요해서 지금은 숫자 입력만 쓴다.
+ * 카메라로 읽거나(EAN-13·EAN-8·UPC) 숫자를 직접 적는다. 카메라는 '카메라로 읽기'를 누를 때만 켠다.
  */
 export default function Barcode() {
   const p = usePalette();
@@ -28,16 +29,39 @@ export default function Barcode() {
   const [searched, setSearched] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
   const [added, setAdded] = useState(false);
+  const [scanning, setScanning] = useState(false);
+  const [perm, requestPerm] = useCameraPermissions();
   const clean = code.replace(/\D/g, "");
 
-  const find = async () => {
+  const startScan = async () => {
+    setMsg(null);
+    if (!perm?.granted) {
+      const r = await requestPerm();
+      if (!r.granted) {
+        setMsg(r.canAskAgain ? "카메라를 허용하면 바코드를 읽을 수 있어요." : "설정에서 카메라를 허용해 주세요. 숫자로 적어도 찾을 수 있어요.");
+        return;
+      }
+    }
+    setScanning(true);
+  };
+  const onScanned = (r: BarcodeScanningResult) => {
+    if (!scanning) return;
+    const digits = r.data.replace(/\D/g, "");
+    if (digits.length < 8) return;
+    setScanning(false);
+    haptic.success();
+    setCode(digits);
+    void find(digits);
+  };
+
+  const find = async (value: string = clean) => {
     setBusy("find");
     setMsg(null);
     setAdded(false);
     try {
-      const r = await api.products.byBarcode(clean);
+      const r = await api.products.byBarcode(value);
       setFound(r);
-      setSearched(clean);
+      setSearched(value);
     } catch (e) {
       setFound(null);
       setMsg(errorMessage(e));
@@ -62,7 +86,26 @@ export default function Barcode() {
   };
 
   return (
-    <Screen back title="바코드로 찾기" subtitle="포장 뒷면 바코드 아래 숫자를 적어 주세요.">
+    <Screen back title="바코드로 찾기" subtitle="카메라로 읽거나 바코드 아래 숫자를 적어 주세요.">
+      {scanning ? (
+        <View style={[styles.camera, { borderColor: p.line }]}>
+          <CameraView
+            style={StyleSheet.absoluteFill}
+            facing="back"
+            barcodeScannerSettings={{ barcodeTypes: ["ean13", "ean8", "upc_a", "upc_e"] }}
+            onBarcodeScanned={scanning ? onScanned : undefined}
+            accessibilityLabel="바코드 카메라 화면"
+          />
+        </View>
+      ) : null}
+      {scanning ? (
+        <SecondaryButton label="카메라 끄기" icon="close" onPress={() => setScanning(false)} />
+      ) : (
+        <SecondaryButton label="카메라로 읽기" icon="scan-outline" onPress={startScan} />
+      )}
+      {perm && !perm.granted && !perm.canAskAgain ? (
+        <SecondaryButton label="설정 열기" icon="settings-outline" onPress={() => Linking.openSettings().catch(() => undefined)} />
+      ) : null}
       <Field
         label="바코드 숫자"
         value={code}
@@ -74,7 +117,7 @@ export default function Barcode() {
         onSubmitEditing={() => clean.length >= 8 && find()}
         hint="8~14자리 숫자예요. 솥담 마켓에 있는 상품만 찾을 수 있어요."
       />
-      <PrimaryButton label="찾기" onPress={find} loading={busy === "find"} disabled={clean.length < 8} />
+      <PrimaryButton label="찾기" onPress={() => find()} loading={busy === "find"} disabled={clean.length < 8} />
       {msg ? (
         <Text variant="body" accessibilityRole="alert">
           {msg}
@@ -118,7 +161,7 @@ export default function Barcode() {
       ) : null}
       {added ? <SecondaryButton label="내 주방에서 보기" icon="basket-outline" onPress={() => router.push("/kitchen")} /> : null}
       <Text variant="caption" color={p.muted}>
-        카메라로 바코드를 읽는 기능은 준비 중이에요.
+        카메라 화면은 기기 안에서만 쓰고 저장하거나 보내지 않아요.
       </Text>
     </Screen>
   );
@@ -127,4 +170,5 @@ export default function Barcode() {
 const styles = StyleSheet.create({
   row: { flexDirection: "row" },
   img: { width: 96, height: 96 },
+  camera: { height: 240, borderRadius: radius.card, overflow: "hidden", borderWidth: StyleSheet.hairlineWidth },
 });

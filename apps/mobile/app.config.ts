@@ -60,7 +60,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     [
       "expo-image-picker",
       {
-        cameraPermission: "완성한 요리 사진을 남길 때만 카메라를 써요.",
+        cameraPermission: "요리 사진을 찍거나 상품 바코드를 읽을 때만 카메라를 써요.",
         photosPermission: "완성한 요리 사진을 고를 때만 사진첩을 열어요.",
         microphonePermission: MIC,
       },
@@ -69,6 +69,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ["expo-speech-recognition", { microphonePermission: MIC, speechRecognitionPermission: SPEECH }],
     ["expo-video", { supportsBackgroundPlayback: false, supportsPictureInPicture: false }],
     "expo-web-browser",
+    // 바코드 읽기. 이미지 피커와 같은 카메라 설명을 쓴다(마이크는 쓰지 않음).
+    ["expo-camera", { cameraPermission: "요리 사진을 찍거나 상품 바코드를 읽을 때만 카메라를 써요.", recordAudioAndroid: false }],
   ],
   experiments: { typedRoutes: true },
   extra: {
