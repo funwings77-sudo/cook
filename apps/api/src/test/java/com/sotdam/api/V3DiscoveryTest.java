@@ -340,4 +340,22 @@ class V3DiscoveryTest {
 
         assertThat(call("GET", "/recipes?page=abc", null, null).status()).isEqualTo(400);
     }
+
+    @Test @Order(11)
+    void seedPhotosAreAttachedAndCredited() throws Exception {
+        JsonNode credits = get("/credits/images");
+        assertThat(credits.size()).isEqualTo(29);
+        for (JsonNode c : credits) {
+            assertThat(c.get("author").asText()).isNotBlank();
+            assertThat(c.get("license").asText()).isNotBlank();
+            assertThat(c.get("sourceUrl").asText()).startsWith("https://commons.wikimedia.org/");
+        }
+        String cover = get("/recipes/doenjang-stew").get("coverUrl").asText();
+        assertThat(cover).endsWith("/seed/recipe-doenjang-stew.jpg");
+        var img = http.send(HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/seed/recipe-doenjang-stew.jpg")).GET().build(),
+                HttpResponse.BodyHandlers.ofByteArray());
+        assertThat(img.statusCode()).isEqualTo(200);
+        assertThat(img.headers().firstValue("Content-Type").orElse("")).startsWith("image/jpeg");
+        assertThat(get("/guides/makgeolli", login("user@sotdam.dev")).get("coverUrl").asText()).endsWith("/seed/guide-makgeolli.jpg");
+    }
 }

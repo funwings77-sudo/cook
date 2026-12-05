@@ -157,6 +157,8 @@ export default function Me() {
         <Row icon="receipt-outline" label="주문 · 예약 내역" onPress={() => (user ? router.push("/orders") : requireLogin("내역은 로그인하면 볼 수 있어요."))} />
         <View style={[styles.divider, { backgroundColor: p.line }]} />
         <Row icon="bag-outline" label="장바구니" badge={cartCount} onPress={() => router.push("/cart")} />
+        <View style={[styles.divider, { backgroundColor: p.line }]} />
+        <Row icon="images-outline" label="사진 출처" onPress={() => router.push("/credits")} />
       </View>
 
       <Section title="구독">

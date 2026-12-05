@@ -4,7 +4,7 @@ import type {
   RecipeNote, MealPlan, MealSlot, MealSuggestRequest, ImportRequest, ImportResult, RecipeDraft, AiPantryRecipeRequest, AiPantryRecipeResult,
   AiFermentHelpRequest, AiFermentHelpResult, AiSubstituteResult, AiUsage, PublicCook, Board, Thread, ThreadDetail, Answer, ReportTarget, Report,
   CreatorPage, Submission, Certificate, Job, JobInput, JobApplication, JobRole, Employment, HiringStatus, Team, ApiKeyInfo, ApiUsage,
-  NutritionAnalysis, CampaignReport, PriceCompare, RecipeQueryV3,
+  NutritionAnalysis, CampaignReport, PriceCompare, RecipeQueryV3, ImageCredit,
 } from "./v3";
 import type { Page, RecipeCard, RecipeDetail, FermentBatch, BatchKind, CookLog, Category } from "./types";
 
@@ -171,6 +171,10 @@ export function v3Endpoints({ get, post, put, patch, del }: Http) {
       campaignReport: (id: number) => get<CampaignReport>(`/studio/campaigns/${id}/report`),
       updateProductInfo: (id: number, b: { netGrams?: number; ingredientSlug?: string; nutrition?: import("./types").Product["nutrition"]; allergens?: import("./types").Allergen[]; ingredientsText?: string }) =>
         put<import("./types").Product>(`/studio/products/${id}/info`, b),
+    },
+    credits: {
+      /** 공개: 시드 사진의 작가·라이선스·원본 링크 */
+      images: () => get<ImageCredit[]>("/credits/images"),
     },
     master: {
       guides: () => get<Guide[]>("/master/guides"),

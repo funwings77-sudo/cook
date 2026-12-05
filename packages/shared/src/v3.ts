@@ -208,4 +208,18 @@ export interface CampaignReport {
 // ───────── 마켓 가격 비교 ─────────
 export interface PriceCompare { ingredient: IngredientInfo | null; products: (import("./types").Product & { unitPricePer100gKrw?: number })[] }
 
+// ───────── 사진 출처(시드 사진의 자유 라이선스 표기) ─────────
+export interface ImageCredit {
+  kind: "RECIPE" | "CLASS" | "GUIDE";
+  /** 레시피·가이드는 slug, 클래스는 제목 */
+  key: string;
+  imageUrl: string;
+  title: string;
+  author: string;
+  license: string;
+  licenseUrl: string | null;
+  sourceUrl: string;
+  note: string | null;
+}
+
 export type { Level, Page, RecipeDetail };

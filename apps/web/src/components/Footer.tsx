@@ -28,6 +28,7 @@ export function Footer() {
           <Link href="/shopping">장보기</Link>
           <Link href="/guides">가이드</Link>
           <Link href="/jobs">채용</Link>
+          <Link href="/credits">사진 출처</Link>
           <span>이용약관</span>
           <span>개인정보처리방침</span>
         </p>

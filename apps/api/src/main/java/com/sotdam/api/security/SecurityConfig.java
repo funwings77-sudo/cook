@@ -38,7 +38,7 @@ public class SecurityConfig {
                 // 결제 페이지(앱의 인앱 브라우저 포함)는 로그인 대신 결제 토큰(t)으로도 접근 — 서비스에서 소유자/토큰을 확인
                 .requestMatchers(HttpMethod.GET, "/api/v1/payments/*").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/payments/confirm", "/api/v1/payments/billing/confirm", "/api/v1/payments/*/fail").permitAll()
-                .requestMatchers(HttpMethod.GET, "/files/*", "/api/v1/billing/store-products", "/api/v1/recipes/suggest", "/api/v1/recipes/*/similar",
+                .requestMatchers(HttpMethod.GET, "/seed/*", "/api/v1/credits/images", "/files/*", "/api/v1/billing/store-products", "/api/v1/recipes/suggest", "/api/v1/recipes/*/similar",
                         "/api/v1/classes/*/lessons", "/api/v1/classes/*/lessons/*/play").permitAll()
                 // v3 공개 조회(로그인 선택 — 로그인하면 likedByMe·following 등이 채워짐)
                 .requestMatchers(HttpMethod.GET, "/api/v1/recipes/ranking", "/api/v1/recipes/*/cooks", "/api/v1/ingredients", "/api/v1/ingredients/*",
