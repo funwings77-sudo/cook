@@ -204,3 +204,8 @@
 - 성인 전용 레시피는 성인 인증 사용자에게만, 알레르기·식단·뺄 재료 필터 존중. 비로그인은 저장 없이 분석만.
 
 ## v5 계약 변경 기록
+- (서버, 2026-12-06) `Ingredient.role?: "MAIN" | "SUB" | "SEASONING" | "GARNISH" | "OPTIONAL"` 추가(선택 — 크리에이터가 정하면 그 값, 비면 서버 추정). types.ts에 필드 추가만.
+- (서버) `IngredientMatch.enough`·`substitute`·`via`·`matchedWith`·`priceKrw`처럼 값이 없는 선택 필드는 응답에서 빠진다(null 대신 없음 — 화면은 `undefined`/`null` 둘 다 '모름'으로 처리). `expiringSoon`은 맞춘 줄에만 true/false, MISSING 줄에는 없음.
+- (서버) `counts`·점수·묶음 판단에서 OPTIONAL 재료는 뺀다(`counts.total` = 선택 재료를 뺀 줄 수). `ingredients`에는 선택 재료도 레시피 순서대로 들어 있다.
+- (서버) 내 재료를 하나도 쓰지 않는(기본 양념만 맞는) 요리는 결과에 넣지 않는다. `recognized`에는 사전으로 알아본 것과 후보가 있는 것, `unrecognized`에는 사전 slug를 못 정한 이름(후보가 있으면 양쪽에 모두)이 들어간다. 저장된 냉장고·재고에서 온 재료도 포함.
+- (서버) 대체 재료는 내가 가진 재료로만 맞춘다(여러 재료 대체 "우유+버터"는 모두 있어야 함, 그중 기본 양념은 다른 부분이 내 재료일 때만 채움). `allergenFree`에 든 알레르기 재료로는 대체하지 않는다. `RecipeCard.haveCount` = have+substitute+staple.

@@ -268,6 +268,7 @@ export default function Home() {
 
       <Section title="바로 가기">
         <View style={styles.wrap}>
+          <LinkChip icon="basket-outline" label="가진 재료로 찾기" onPress={() => router.push("/cook-now")} />
           <LinkChip icon="cart-outline" label="장보기" onPress={() => router.push("/shopping")} />
           <LinkChip icon="calendar-outline" label="식단" onPress={() => router.push("/meal-plan")} />
           <LinkChip icon="film-outline" label="숏폼" onPress={() => router.push("/shorts")} />

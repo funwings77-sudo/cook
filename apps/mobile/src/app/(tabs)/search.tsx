@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { Pressable, StyleSheet, Switch, TextInput, View } from "react-native";
 import { FlashList } from "@shopify/flash-list";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -9,7 +9,7 @@ import { api } from "@/lib/api";
 import { usePantry } from "@/lib/offline";
 import { ALLERGENS, allergenLabel, COURSES, courseLabel, DIETS, dietLabel } from "@/lib/labels";
 import { usePrefs } from "@/lib/prefs";
-import { PrimaryButton, TextButton } from "@/ui/Button";
+import { PrimaryButton, SecondaryButton, TextButton } from "@/ui/Button";
 import { Field } from "@/ui/Field";
 import { Sheet } from "@/ui/Sheet";
 import { ScrollView } from "react-native";
@@ -171,6 +171,9 @@ export default function Search() {
       ) : null}
       {mode === "have" && pantry.length === 0 ? (
         <EmptyState icon="basket-outline" title="가진 재료가 아직 없어요" body="'내 주방'에서 가진 재료를 눌러 두면 그걸로 찾아 줘요." />
+      ) : null}
+      {mode === "have" ? (
+        <SecondaryButton label="지금 만들 수 있는 요리 자세히 보기" icon="basket-outline" onPress={() => router.push("/cook-now")} />
       ) : null}
       {mode === "have" && pantry.length > 0 ? (
         <Text variant="body" color={p.muted}>

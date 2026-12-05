@@ -88,6 +88,7 @@ function QuickLinks() {
 function MoreLinks() {
   const groups: { title: string; links: { href: string; emoji: string; label: string }[] }[] = [
     { title: "내 부엌", links: [
+      { href: "/kitchen/cook-now", emoji: "🥕", label: "지금 만들 수 있는 요리" },
       { href: "/shopping", emoji: "🛒", label: "장보기" }, { href: "/plan", emoji: "🗓️", label: "식단" },
       { href: "/me/collections", emoji: "📦", label: "레시피 박스" }, { href: "/me/recipes", emoji: "📝", label: "내 레시피" },
       { href: "/me/feed", emoji: "👩‍🍳", label: "팔로우 피드" }, { href: "/tools", emoji: "🧮", label: "도구" },

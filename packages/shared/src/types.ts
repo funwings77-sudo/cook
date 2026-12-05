@@ -47,6 +47,7 @@ export interface Ingredient {
   note?: string;
   sponsoredProductId?: number; // 브랜드 솔루션: 재료 슬롯 추천 제품
   ingredientSlug?: string; // v3: 재료 사전 연결(손질법·대체 재료·영양)
+  role?: "MAIN" | "SUB" | "SEASONING" | "GARNISH" | "OPTIONAL"; // v5: 재료 무게(비면 서버가 추정)
 }
 export interface Step {
   order: number;

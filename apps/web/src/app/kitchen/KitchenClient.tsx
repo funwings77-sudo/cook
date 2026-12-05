@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { AiPantryRecipeResult, BatchKind, FermentBatch } from "@sotdam/shared";
+import type { AiPantryRecipeResult, BatchKind, FermentBatch, PantryEntry } from "@sotdam/shared";
+import { ZONES, guessZone, loadPantryEntries, savePantryEntries, zoneEmoji, zoneLabel } from "@/lib/pantry";
 import { multiStageBrew, won } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -29,6 +30,8 @@ export function KitchenClient() {
       <p className="mt-2 text-[15px] text-muted">가진 재료, 저장한 레시피, 만든 요리, 장볼 목록, 발효 중인 병을 한곳에서 봐요.</p>
       {!ready ? <Skeleton className="mt-6 h-64" /> : !user ? (
         <>
+          <div className="mt-6"><PrimaryButton href="/kitchen/cook-now">가진 재료로 지금 만들 수 있는 요리 보기</PrimaryButton></div>
+          <p className="mt-2 text-[13px] text-muted">로그인하지 않아도 재료를 적어서 바로 볼 수 있어요.</p>
           <div className="mt-6"><LoginPrompt what="가진 재료와 저장한 레시피를 볼 수 있어요" next="/kitchen" /></div>
           <QuickLinks />
         </>
@@ -49,8 +52,9 @@ export function KitchenClient() {
 // ───────── 가진 재료 ─────────
 function Pantry() {
   const { user } = useAuth();
-  const q = useAsync(() => api.pantry.get(), [user?.id]);
-  const [items, setItems] = useState<string[] | null>(null);
+  // v5: 두는 곳까지 담은 냉장고(entries). 아직 안 되면 예전 이름 목록(pantry.get/set)으로 대신한다.
+  const q = useAsync(() => loadPantryEntries(), [user?.id]);
+  const [entries, setEntries] = useState<PantryEntry[] | null>(null);
   const [status, setStatus] = useState<string | null>(null);
   const [suggest, setSuggest] = useState<AiPantryRecipeResult | null>(null);
   const [maxMinutes, setMaxMinutes] = useState<number | null>(null);
@@ -59,16 +63,18 @@ function Pantry() {
   const [missingMsg, setMissingMsg] = useState<string | null>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => { if (q.data) setItems(q.data); }, [q.data]);
-  const list = items ?? [];
+  useEffect(() => { if (q.data) setEntries(q.data.entries); }, [q.data]);
+  const items = entries;
+  const list = (entries ?? []).map((e) => e.name);
 
   function toggle(name: string) {
-    const next = list.includes(name) ? list.filter((x) => x !== name) : [...list, name];
-    setItems(next);
+    const cur = entries ?? [];
+    const next = cur.some((e) => e.name === name) ? cur.filter((e) => e.name !== name) : [...cur, { name, zone: guessZone(name) }];
+    setEntries(next);
     setStatus("저장하는 중…");
     if (saveTimer.current) clearTimeout(saveTimer.current);
     saveTimer.current = setTimeout(async () => {
-      try { setItems(await api.pantry.set(next)); setStatus("저장했어요"); }
+      try { setEntries(await savePantryEntries(next)); setStatus("저장했어요"); }
       catch (e) { setStatus(errorMessage(e)); }
     }, 600);
   }
@@ -92,7 +98,9 @@ function Pantry() {
       </SectionTitle>
       {q.loading && !items ? <Skeleton className="h-72" /> : q.error && !items ? <ErrorState error={q.error} onRetry={q.reload} /> : (
         <>
-          <p className="mb-3 text-[15px] text-muted">있는 재료를 눌러 골라요. {list.length}개 골랐어요.</p>
+          <ZoneSummary entries={entries ?? []} />
+          <div className="mt-3"><PrimaryButton href="/kitchen/cook-now">지금 만들 수 있는 요리 보기</PrimaryButton></div>
+          <p className="mb-3 mt-5 text-[15px] text-muted">자주 쓰는 재료는 눌러서 바로 넣고 빼요. {list.length}개 있어요.</p>
           <div className="grid grid-cols-4 gap-2">
             {PANTRY_ITEMS.map((p) => {
               const on = list.includes(p.name);
@@ -148,6 +156,23 @@ function Pantry() {
     </section>
   );
 }
+/** 두는 곳별 개수 — 누르면 그 칸이 열린 '지금 만들 수 있는 요리'로 간다 */
+function ZoneSummary({ entries }: { entries: PantryEntry[] }) {
+  return (
+    <div className="grid grid-cols-2 gap-2">
+      {ZONES.map((z) => {
+        const xs = entries.filter((e) => e.zone === z);
+        return (
+          <Link key={z} href={`/kitchen/cook-now?zone=${z}`} className="glass flex min-h-20 flex-col justify-center rounded-[22px] p-4 shadow-soft">
+            <span className="flex items-center gap-2 text-[15px] font-bold"><span aria-hidden>{zoneEmoji[z]}</span>{zoneLabel[z]} <span className="text-muted">{xs.length}</span></span>
+            <span className="mt-0.5 truncate text-[13px] text-muted">{xs.length ? xs.slice(0, 4).map((e) => e.name).join(", ") + (xs.length > 4 ? " 등" : "") : "비어 있어요 · 눌러서 적기"}</span>
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+
 // ───────── 저장한 레시피 ─────────
 function Saved() {
   const { user } = useAuth();

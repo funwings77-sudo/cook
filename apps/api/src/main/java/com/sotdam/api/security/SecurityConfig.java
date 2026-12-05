@@ -46,6 +46,8 @@ public class SecurityConfig {
                         "/api/v1/community/threads", "/api/v1/community/threads/*", "/api/v1/creators/*", "/api/v1/jobs", "/api/v1/jobs/*",
                         "/api/v1/certificates/*").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/ingredients/analyze").permitAll()
+                // v5 지금 만들 수 있는 요리: 정밀 분석·재료 알아보기(로그인 선택 — 로그인하면 저장된 냉장고·재고도 합친다)
+                .requestMatchers(HttpMethod.POST, "/api/v1/pantry/cookable", "/api/v1/pantry/recognize").permitAll()
                 // v4 공개 조회
                 // S2 발효·양조: 페어링·스타일·양조 레시피 라이브러리(로그인 선택), 기기 측정값(토큰 인증)
                 .requestMatchers(HttpMethod.GET, "/api/v1/drinks", "/api/v1/drinks/*", "/api/v1/drinks/*/pairings", "/api/v1/recipes/*/pairings",

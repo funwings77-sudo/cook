@@ -11,6 +11,7 @@ import { batchEmoji, dayLabel } from "@/lib/labels";
 import { useOnline } from "@/lib/network";
 import { syncBatchNotifications } from "@/lib/notifications";
 import { cacheSavedDetails, cookedStore, pantryStore, savedCards, usePantry, useSavedMap } from "@/lib/offline";
+import { addEntry, guessZone, reconcileWithLegacy, toggleEntry, useEntries, usePantryEntriesReady, ZONES } from "@/lib/pantryEntries";
 import { minutesLabel, visibleCards } from "@/lib/recipes";
 import { requireLogin, useIsAdult, useUser } from "@/lib/session";
 import { addShoppingItem, useShoppingState } from "@/lib/shopping";
@@ -52,25 +53,27 @@ export default function Kitchen() {
   const cooked = useStore(cookedStore, (s) => s);
   const toBuy = shopping.list.items.filter((i) => !i.checked);
 
-  // ── 가진 재료: 바꾸면 잠시 뒤 서버에 저장(로그인 시)
-  const syncTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const pushPantry = () => {
-    if (!user) return;
-    clearTimeout(syncTimer.current);
-    syncTimer.current = setTimeout(() => api.pantry.set(pantryStore.get()).catch(() => undefined), 800);
-  };
+  // ── 가진 재료: v5 냉장고(두는 곳·양·기한)와 이름 목록을 함께 맞추고, 로그인이면 잠시 뒤 서버에 저장
+  const entriesReady = usePantryEntriesReady();
+  const entries = useEntries();
+  useEffect(() => {
+    if (entriesReady) reconcileWithLegacy();
+  }, [pantry, entriesReady]);
+  const zoneCounts = useMemo(() => {
+    const c: Record<string, number> = {};
+    entries.forEach((e) => (c[e.zone] = (c[e.zone] ?? 0) + 1));
+    return c;
+  }, [entries]);
   const togglePantry = (name: string) => {
     haptic.tap();
-    pantryStore.set((l) => (l.includes(name) ? l.filter((x) => x !== name) : [...l, name]));
-    pushPantry();
+    toggleEntry(name, guessZone(name));
   };
   const [extra, setExtra] = useState("");
   const addExtra = () => {
     const n = extra.trim();
     if (!n) return;
-    pantryStore.set((l) => (l.includes(n) ? l : [...l, n]));
+    if (addEntry({ name: n, zone: guessZone(n) })) haptic.tap();
     setExtra("");
-    pushPantry();
   };
   const custom = pantry.filter((n) => !PANTRY_ITEMS.some((i) => i.name === n));
 
@@ -195,6 +198,22 @@ export default function Kitchen() {
       ) : null}
 
       <Section title="가진 재료" action={<Text variant="caption" color={p.muted}>{pantry.length}개 골랐어요</Text>}>
+        <Pressable
+          onPress={() => router.push("/cook-now")}
+          accessibilityRole="button"
+          accessibilityLabel={`지금 만들 수 있는 요리 보기. ${ZONES.map((z) => `${z.label} ${zoneCounts[z.key] ?? 0}개`).join(", ")}`}
+          style={({ pressed }) => [styles.cookNow, glass(p), { opacity: pressed ? 0.85 : 1 }]}
+        >
+          <View style={{ flex: 1, gap: 4 }}>
+            <Text variant="bodyBold">지금 만들 수 있는 요리</Text>
+            <Text variant="caption" color={p.muted} numberOfLines={1}>
+              {ZONES.map((z) => `${z.label} ${zoneCounts[z.key] ?? 0}`).join(" · ")}
+            </Text>
+          </View>
+          <View style={[styles.cookNowArrow, { backgroundColor: p.sage }]}>
+            <Ionicons name="arrow-forward" size={20} color={p.onSage} />
+          </View>
+        </Pressable>
         <View style={styles.grid}>
           {PANTRY_ITEMS.map((it) => {
             const on = pantry.includes(it.name);
@@ -429,6 +448,8 @@ const styles = StyleSheet.create({
   shopSum: { flexDirection: "row", alignItems: "center", gap: 10, borderRadius: radius.small, paddingHorizontal: 14, minHeight: size.buttonH },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   wrapRow: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  cookNow: { flexDirection: "row", alignItems: "center", gap: 12, borderRadius: radius.card, paddingVertical: 10, paddingLeft: 16, paddingRight: 8, minHeight: 64 },
+  cookNowArrow: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center" },
   pantry: { width: "23.5%", aspectRatio: 0.95, minHeight: size.touchMin, borderRadius: radius.small, alignItems: "center", justifyContent: "center", gap: 2 },
   check: { position: "absolute", top: 6, right: 6 },
   customChip: { flexDirection: "row", alignItems: "center", gap: 4, borderRadius: radius.chip, paddingHorizontal: 12, minHeight: size.touchMin },

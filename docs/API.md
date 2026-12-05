@@ -260,3 +260,13 @@
 - `SOLD_OUT`(409): 쿠폰 소진, 라이브 정원 마감
 - `NOT_READY`(409): 라이브 입장 링크는 시작 10분 전부터
 - `PAYMENT_REQUIRED`(402): 협찬 수락 뒤 결제 필요(지원 상태는 `ACCEPTED_UNPAID`로 저장됨)
+
+## v5 엔드포인트 — 지금 만들 수 있는 요리
+| 묶음 | 엔드포인트 |
+|---|---|
+| 정밀 분석(로그인 선택) | `POST /pantry/cookable` (`CookableQuery` → `CookableResult`). 로그인하면 `items` + 저장된 냉장고(`useSaved`) + 재고(`includeInventory`, 수량 > 0)를 합친다. 사용자(비로그인은 IP)마다 1분에 30번, 넘으면 429 `LIMIT_REACHED`(설정 `sotdam.cookable.per-minute`) |
+| 재료 알아보기(로그인 선택) | `POST /pantry/recognize` (`{inputs: string[]}`, 최대 100개 → `PantryRecognize[]`) — 양·단위·조사 떼기, 이름·다른 이름(모든 언어), 초성(2자 이상), 작은 오타(3자↑ 1자, 6자↑ 2자), 애매하면 후보 최대 5개 |
+| 내 냉장고(두는 곳·양·기한) | `GET /me/pantry/entries`, `PUT /me/pantry/entries` (`{items: PantryEntry[]}`, 최대 100개, 통째로 바꿈). `GET/PUT /me/pantry`(이름 목록)와 같은 데이터 — 이름 목록이 기준이고, 처음 보는 이름은 재료 사전으로 두는 곳을 추정. 잘못된 zone·unit·날짜는 422 `VALIDATION` |
+
+- 맞추기 순서: 같은 재료(EXACT) → 다른 이름(ALIAS) → 같은 종류(GROUP: 대파·쪽파, 돼지고기·삼겹살, 닭고기·닭가슴살, 설탕·흑설탕, 소금·천일염, 치즈·모차렐라 등 — 알레르기가 다르면 묶지 않음) → 대체 재료(SUBSTITUTE: 재료 사전 + 규칙 엔진) → 기본 양념(STAPLE) → 없음(MISSING).
+- 재료 무게는 레시피 저장 때 미리 계산(`recipes.ingredient_roles`, V8). 시작할 때 비어 있는 레시피는 채운다.

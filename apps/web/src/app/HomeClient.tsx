@@ -23,7 +23,7 @@ const COUNTRIES = ["KR", "JP", "IT", "FR", "CN", "TH", "MX", "IN"];
 const CATS: Category[] = ["COOKING", "BAKING", "FERMENTATION"];
 /** 바로 가기: 자주 찾는 시작점 + 탭에 없는 메뉴 전부(DESIGN §10.1) */
 const quick = [
-  { href: "/search?mode=have", label: "가진 재료로 찾기", emoji: "🥕" },
+  { href: "/kitchen/cook-now", label: "가진 재료로 찾기", emoji: "🥕" },
   { href: "/search?mode=time&maxMinutes=30", label: "30분 요리", emoji: "⏱" },
   ...moreLinks,
 ];

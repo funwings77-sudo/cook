@@ -7,12 +7,16 @@ import java.util.Map;
 public final class RecipeDtos {
     private RecipeDtos() {}
 
-    public record Ingredient(String name, String household, Double grams, String note, Long sponsoredProductId, String ingredientSlug) {
+    /** role(v5, 선택): 크리에이터가 직접 정한 재료 무게 MAIN|SUB|SEASONING|GARNISH|OPTIONAL — 비면 서버가 추정한다 */
+    public record Ingredient(String name, String household, Double grams, String note, Long sponsoredProductId, String ingredientSlug, String role) {
         /** v3 이전 모양(재료 사전 연결 없음) — ingredientSlug는 저장할 때 자동으로 채워진다 */
         public Ingredient(String name, String household, Double grams, String note, Long sponsoredProductId) {
-            this(name, household, grams, note, sponsoredProductId, null);
+            this(name, household, grams, note, sponsoredProductId, null, null);
         }
-        public Ingredient withSlug(String slug) { return new Ingredient(name, household, grams, note, sponsoredProductId, slug); }
+        public Ingredient(String name, String household, Double grams, String note, Long sponsoredProductId, String ingredientSlug) {
+            this(name, household, grams, note, sponsoredProductId, ingredientSlug, null);
+        }
+        public Ingredient withSlug(String slug) { return new Ingredient(name, household, grams, note, sponsoredProductId, slug, role); }
     }
 
     public record Step(int order, String text, List<String> needs, Integer timerSeconds, String timerLabel,

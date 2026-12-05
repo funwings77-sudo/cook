@@ -45,6 +45,7 @@ public class IngredientService {
 
     private final IngredientEntity.Repo repo;
     private volatile Index index = Index.EMPTY;
+    private final java.util.concurrent.atomic.AtomicLong version = new java.util.concurrent.atomic.AtomicLong();
 
     public IngredientService(IngredientEntity.Repo repo) {
         this.repo = repo;
@@ -74,7 +75,11 @@ public class IngredientService {
         }
         all.sort(Comparator.comparingInt((Alias a) -> a.norm().length()).reversed());
         index = new Index(Collections.unmodifiableMap(bySlug), exact, List.copyOf(all), true);
+        version.incrementAndGet();
     }
+
+    /** 색인을 다시 만들 때마다 오르는 번호(다른 서비스가 파생 색인을 다시 만들지 판단) */
+    public long version() { return version.get(); }
 
     /** 색인이 준비됐는지(시작 직후 엔티티 콜백에서 DB를 건드리지 않으려고 확인) */
     public boolean ready() { return index.loaded() && !index.bySlug().isEmpty(); }
@@ -84,7 +89,7 @@ public class IngredientService {
         return index;
     }
 
-    static List<String> allNames(IngredientInfo info) {
+    public static List<String> allNames(IngredientInfo info) {
         List<String> out = new ArrayList<>();
         out.add(info.name());
         out.add(info.slug().replace('-', ' '));

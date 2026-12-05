@@ -133,6 +133,14 @@ export function SearchClient() {
             : pantry.error ? <ErrorState compact error={pantry.error} onRetry={pantry.reload} />
             : !have.length ? <p className="glass rounded-[22px] p-4 text-[15px]">아직 고른 재료가 없어요. <Link href="/kitchen" className="font-bold underline">내 주방</Link>에서 골라 봐요.</p>
             : <p className="text-[15px] text-muted">가진 재료 {have.length}개로 찾고 있어요: {have.slice(0, 6).join(", ")}{have.length > 6 ? " 등" : ""}</p>}
+          <Link href="/kitchen/cook-now" className="glass mt-3 flex min-h-16 items-center gap-3 rounded-[22px] p-4 shadow-soft">
+            <span aria-hidden className="text-2xl">🥕</span>
+            <span className="flex-1">
+              <span className="block font-bold">지금 만들 수 있는 요리 자세히 보기</span>
+              <span className="block text-[13px] text-muted">냉장고·양념까지 적으면 바로 / 조금만 사면 / 장보면 으로 나눠 줘요. 로그인 없이도 돼요.</span>
+            </span>
+            <span aria-hidden className="text-muted">›</span>
+          </Link>
         </div>
       )}
       {mode === "country" && (

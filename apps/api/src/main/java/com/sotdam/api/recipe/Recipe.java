@@ -73,6 +73,8 @@ public class Recipe {
     private String tools = "";            // |무쇠팬|냄비|
     private Long sponsorBriefId;
     private String sponsorBrand;
+    // v5: 재료 줄마다 무게(MAIN|SUB|SEASONING|GARNISH|OPTIONAL)를 재료 순서대로 |로 이은 것 — RecipeDerivation 이 채운다
+    private String ingredientRoles = "";
 
     public List<String> toolList() { return codes(tools); }
     public void toolList(List<String> list) {

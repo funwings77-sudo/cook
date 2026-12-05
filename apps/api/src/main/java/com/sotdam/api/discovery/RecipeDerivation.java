@@ -72,6 +72,9 @@ public class RecipeDerivation {
             if (slug != null && !slugs.contains(slug)) slugs.add(slug);
         }
         if (changed) r.setIngredients(linked);
+        // v5 재료 무게(주재료·부재료·양념·고명·선택) — '지금 만들 수 있는 요리'가 빠르게 맞추도록 미리 계산
+        r.setIngredientRoles(com.sotdam.api.pantry.CookRules.encode(
+                com.sotdam.api.pantry.CookRules.inferRoles(linked, slug -> ingredients.find(slug).orElse(null))));
         r.setIngredientSlugs(slugs.isEmpty() ? "" : "|" + String.join("|", slugs) + "|");
         var a = c.analysis();
         r.setAllergens(a.allergens().isEmpty() ? "" : "|" + String.join("|", a.allergens()) + "|");

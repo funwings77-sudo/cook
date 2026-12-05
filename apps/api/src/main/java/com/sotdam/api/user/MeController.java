@@ -22,8 +22,11 @@ public class MeController {
     private final EntitlementService entitlements;
     private final UsageLog.Repo usage;
     private final RecipeService recipes;
+    private final com.sotdam.api.pantry.PantryEntryService pantryEntries;
 
-    public MeController(UserRepository users, UserViews views, EntitlementService entitlements, UsageLog.Repo usage, RecipeService recipes) {
+    public MeController(UserRepository users, UserViews views, EntitlementService entitlements, UsageLog.Repo usage, RecipeService recipes,
+                        com.sotdam.api.pantry.PantryEntryService pantryEntries) {
+        this.pantryEntries = pantryEntries;
         this.users = users;
         this.views = views;
         this.entitlements = entitlements;
@@ -81,6 +84,7 @@ public class MeController {
     public List<String> setPantry(@RequestBody PantryBody b) {
         User u = me();
         u.setPantry(b.items() == null ? List.of() : b.items().stream().map(String::trim).filter(s -> !s.isEmpty()).distinct().limit(100).toList());
+        pantryEntries.syncNames(u.getId(), u.getPantry()); // v5: 두는 곳·양·기한 정보도 같은 이름 목록에 맞춘다
         return u.getPantry();
     }
 
