@@ -13,7 +13,6 @@ import { EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/stat
 import { PageHead } from "@/components/v3ui";
 import { AdLabel, StatusPill } from "@/components/v4ui";
 import { Cover } from "@/components/Cover";
-import { ArrowLeft } from "@/components/Icons";
 
 function couponState(c: MyCoupon): { label: string; usable: boolean } {
   if (c.usedAt) return { label: `${dateText(c.usedAt)} 사용함`, usable: false };
@@ -27,8 +26,7 @@ export function CouponsClient() {
   const q = useAsync(() => api.promotions.myCoupons(status), [status, user?.id], ready && !!user);
   return (
     <Screen>
-      <Link href="/me" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 나</Link>
-      <PageHead title="내 쿠폰" sub="레시피·상품 화면에서 받은 할인 쿠폰이에요. 장바구니에서 주문할 때 골라 써요." />
+      <PageHead title="내 쿠폰" back="/me" soft="주문할 때 쓰는" strong="할인 쿠폰" sub="레시피·상품 화면에서 받은 할인 쿠폰이에요. 장바구니에서 주문할 때 골라 써요." />
       <div className="mt-5 flex gap-2">
         <Chip selected={status === "USABLE"} onClick={() => setStatus("USABLE")}>쓸 수 있는 쿠폰</Chip>
         <Chip selected={status === "ALL"} onClick={() => setStatus("ALL")}>모두</Chip>

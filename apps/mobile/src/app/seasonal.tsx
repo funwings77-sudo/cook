@@ -24,7 +24,7 @@ export default function Seasonal() {
   const f = res.data;
   const shift = (d: number) => setMonth((m) => ((m - 1 + d + 12) % 12) + 1);
   return (
-    <Screen back title="제철" onRefresh={res.reload} refreshing={false}>
+    <Screen back title="제철" headline={{ soft: "지금 가장 맛있는", strong: "제철 재료" }} onRefresh={res.reload} refreshing={false}>
       <View style={styles.monthRow}>
         <IconButton icon="chevron-back" label="지난달" onPress={() => shift(-1)} />
         <Text variant="h2" style={{ flex: 1 }} center accessibilityLiveRegion="polite">

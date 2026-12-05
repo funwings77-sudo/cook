@@ -19,6 +19,7 @@ import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { glass, radius, usePalette } from "@/ui/theme";
 import { CouponChips, PhotoField, RatingPicker, Stars, TesterBadge } from "@/ui/V4";
+import { IconCircle } from "@/ui/V5";
 
 /** 상품 상세: 쿠폰(광고) · 리뷰(체험단 표시) · 구매자 리뷰 쓰기 · 장바구니. */
 export default function ProductScreen() {
@@ -54,9 +55,10 @@ export default function ProductScreen() {
   return (
     <Screen
       back
-      title={x.title}
-      subtitle={`${x.seller.displayName} · ${won(x.priceKrw)}`}
-      right={cartCount ? <TextButton label={`장바구니 ${cartCount}`} onPress={() => router.push("/cart")} /> : undefined}
+      title="상품"
+      headline={{ soft: x.seller.displayName, strong: x.title }}
+      subtitle={won(x.priceKrw)}
+      right={cartCount ? <IconCircle icon="cart-outline" label="장바구니" badge={cartCount} onPress={() => router.push("/cart")} /> : undefined}
       footer={
         x.stock > 0 ? (
           <PrimaryButton

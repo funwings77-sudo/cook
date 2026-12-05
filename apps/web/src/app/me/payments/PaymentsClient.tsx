@@ -11,7 +11,7 @@ import { checkoutPath, kindLabel, statusLabel } from "@/lib/checkout";
 import { dateText, dateTimeText } from "@/lib/format";
 import { Screen } from "@/components/ui";
 import { EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/states";
-import { ArrowLeft } from "@/components/Icons";
+import { PageHead } from "@/components/v3ui";
 
 type Tab = "payments" | "orders" | "bookings";
 const tabs: { key: Tab; label: string }[] = [{ key: "payments", label: "결제" }, { key: "orders", label: "주문" }, { key: "bookings", label: "예약" }];
@@ -26,8 +26,7 @@ export function PaymentsClient() {
 
   return (
     <Screen className="max-w-2xl">
-      <Link href="/me" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 나</Link>
-      <h1 className="mt-2 font-serif text-[26px] font-bold">내 결제 내역</h1>
+      <PageHead title="결제 내역" back="/me" soft="결제·주문·예약을" strong="한곳에서 봐요" />
       {!ready ? <Skeleton className="mt-6 h-64" /> : !user ? <div className="mt-6"><LoginPrompt what="결제·주문·예약 내역을 볼 수 있어요" next="/me/payments" /></div> : (
         <>
           <div role="tablist" aria-label="내역 종류" className="mt-5 inline-flex rounded-[28px] glass p-1">

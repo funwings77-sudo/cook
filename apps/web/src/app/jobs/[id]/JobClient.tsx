@@ -16,7 +16,7 @@ import { ConfirmCard, ResultCard } from "@/components/Cards";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { ActionError, useAction } from "@/components/v3ui";
 import { ReportButton } from "@/components/ReportSheet";
-import { ArrowLeft } from "@/components/Icons";
+import { TopBar } from "@/components/TopBar";
 
 export function JobClient({ id }: { id: number }) {
   const { user, ready } = useAuth();
@@ -24,7 +24,7 @@ export function JobClient({ id }: { id: number }) {
   const j = q.data;
   return (
     <Screen>
-      <Link href="/jobs" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 채용</Link>
+      <TopBar title="채용 공고" backHref="/jobs" />
       {!ready || q.loading ? <Skeleton className="mt-4 h-96" />
         : q.error ? <div className="mt-4">{errorKind(q.error) === "notfound" ? <EmptyState emoji="💼" title="공고를 찾을 수 없어요" body="마감됐거나 내려간 공고일 수 있어요." /> : <ErrorState error={q.error} onRetry={q.reload} />}</div>
         : j ? (

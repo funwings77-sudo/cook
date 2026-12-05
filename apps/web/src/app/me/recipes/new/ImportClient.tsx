@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { ImportResult, RecipeDraft } from "@sotdam/shared";
@@ -12,7 +11,6 @@ import { PrimaryButton, Screen, SecondaryButton, inputCls } from "@/components/u
 import { LoginPrompt, Skeleton } from "@/components/states";
 import { ResultCard } from "@/components/Cards";
 import { ActionError, FilePick, PageHead, useAction } from "@/components/v3ui";
-import { ArrowLeft } from "@/components/Icons";
 import { RecipeEditor, emptyDraft } from "../RecipeEditor";
 
 type Tab = "URL" | "TEXT" | "IMAGE";
@@ -52,8 +50,7 @@ export function ImportClient() {
 
   return (
     <Screen className="max-w-2xl">
-      <Link href="/me/recipes" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 내 레시피</Link>
-      <div className="mt-2"><PageHead title="레시피 가져오기" sub="링크, 복사한 글, 손글씨·책 사진에서 재료와 순서를 읽어 와요." /></div>
+      <PageHead title="가져오기" back="/me/recipes" soft="링크·글·사진에서" strong="레시피 가져오기" sub="링크, 복사한 글, 손글씨·책 사진에서 재료와 순서를 읽어 와요." />
       {!ready ? <Skeleton className="mt-6 h-64" /> : !user ? <div className="mt-6"><LoginPrompt what="레시피를 가져올 수 있어요" next="/me/recipes/new" /></div>
         : draft ? (
           <div className="mt-6">

@@ -11,7 +11,8 @@ import { EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { FeedGrid } from "@/components/FeedGrid";
 import { PaywallSheet } from "@/components/PaywallSheet";
 import { Cover } from "@/components/Cover";
-import { ArrowLeft, LockIcon } from "@/components/Icons";
+import { LockIcon } from "@/components/Icons";
+import { TopBar } from "@/components/TopBar";
 
 export function IssueClient({ slug }: { slug: string }) {
   const { user, ready } = useAuth();
@@ -20,7 +21,7 @@ export function IssueClient({ slug }: { slug: string }) {
   const m = q.data;
   return (
     <Screen>
-      <Link href="/magazine" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 매거진</Link>
+      <TopBar title="매거진" backHref="/magazine" />
       {!ready || q.loading ? <Skeleton className="mt-4 h-96" />
         : q.error ? <div className="mt-4">{errorKind(q.error) === "notfound" ? <EmptyState emoji="📰" title="이 호를 찾을 수 없어요" /> : <ErrorState error={q.error} onRetry={q.reload} />}</div>
         : m ? (

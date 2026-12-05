@@ -24,7 +24,7 @@ export function MyRecipesClient() {
 
   return (
     <Screen className="max-w-3xl">
-      <PageHead title="내 레시피" sub="링크·글·사진에서 가져오거나 직접 쓴, 나만 보는 레시피예요." />
+      <PageHead title="내 레시피" back="/me" soft="나만 보는" strong="내 레시피" sub="링크·글·사진에서 가져오거나 직접 쓴, 나만 보는 레시피예요." />
       {!ready ? <Skeleton className="mt-6 h-64" /> : !user ? <div className="mt-6"><LoginPrompt what="레시피를 가져와 나만의 레시피로 둘 수 있어요" next="/me/recipes" /></div> : (
         <>
           <div className="mt-5"><PrimaryButton href="/me/recipes/new">레시피 가져오기</PrimaryButton></div>

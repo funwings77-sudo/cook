@@ -40,6 +40,7 @@ export default function Login() {
       <Screen
         back
         title={mode === "login" ? "로그인" : "가입하기"}
+        headline={mode === "login" ? { soft: "다시 만나서", strong: "반가워요" } : { soft: "솥담과 함께", strong: "요리를 시작해요" }}
         subtitle={reason ?? "저장하고 기록하려면 로그인이 필요해요."}
         footer={<PrimaryButton label={mode === "login" ? "로그인" : "가입하고 시작"} onPress={submit} disabled={!valid} loading={busy} />}
       >

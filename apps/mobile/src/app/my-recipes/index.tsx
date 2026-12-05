@@ -39,7 +39,8 @@ export default function MyRecipes() {
     <Screen
       back
       title="내 레시피"
-      subtitle="링크·글·사진에서 가져온 레시피를 나만 보게 모아 둬요."
+      headline={{ soft: "가져온 레시피를", strong: "나만 보게 모아요" }}
+      subtitle="링크·글·사진에서 가져온 레시피는 나만 볼 수 있어요."
       footer={user ? <PrimaryButton label="레시피 가져오기" onPress={() => router.push("/my-recipes/import")} /> : undefined}
     >
       {!user ? (

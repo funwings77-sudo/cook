@@ -22,6 +22,7 @@ import { Screen } from "@/ui/Screen";
 import { Sheet } from "@/ui/Sheet";
 import { ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
+import { Headline } from "@/ui/V5";
 import { glass, radius, size, usePalette } from "@/ui/theme";
 
 const ACCESS: Record<ClassLessons["access"], string> = {
@@ -75,18 +76,16 @@ export default function ClassDetail() {
   };
 
   if (!c) {
-    return <Screen back>{course.loading ? <Skeleton height={240} /> : <ErrorState error={course.error} onRetry={course.reload} />}</Screen>;
+    return <Screen back title="클래스">{course.loading ? <Skeleton height={240} /> : <ErrorState error={course.error} onRetry={course.reload} />}</Screen>;
   }
   const prog = L?.progress;
   const canLearn = !!L && L.access !== "NONE";
   return (
-    <Screen back onRefresh={lessons.reload} refreshing={false}>
+    <Screen back title="클래스" onRefresh={lessons.reload} refreshing={false}>
       <Cover uri={c.coverUrl} style={{ width: "100%", aspectRatio: 1.6 }} rounded={radius.card} />
-      <Text variant="serif" accessibilityRole="header">
-        {c.title}
-      </Text>
+      <Headline soft={c.creator.displayName} strong={c.title} />
       <Text variant="caption" color={p.muted}>
-        {c.creator.displayName} · {c.lessons}강 · {minutesLabel(c.minutes)} · {levelLabel[c.level]} · {c.includedInMaster ? "마스터 구독에 포함" : won(c.priceKrw)}
+        {c.lessons}강 · {minutesLabel(c.minutes)} · {levelLabel[c.level]} · {c.includedInMaster ? "마스터 구독에 포함" : won(c.priceKrw)}
       </Text>
       <Text variant="body">{c.summary}</Text>
 

@@ -8,9 +8,10 @@ import type { Board, Thread } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { BOARDS, boardLabel, dateTimeLabel } from "@/lib/labels";
 import { requireLogin, useUser } from "@/lib/session";
-import { IconButton, PrimaryButton } from "@/ui/Button";
+import { PrimaryButton } from "@/ui/Button";
 import { Chip } from "@/ui/Chip";
 import { Field } from "@/ui/Field";
+import { ScreenHeader } from "@/ui/Screen";
 import { EmptyState, ErrorState, OfflineBanner, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { glass, radius, skyBg, space, usePalette } from "@/ui/theme";
@@ -95,15 +96,7 @@ export default function Community() {
 
   const header = (
     <View style={{ gap: 12, paddingBottom: 12 }}>
-      <View style={styles.top}>
-        <IconButton icon="chevron-back" label="이전" onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} />
-      </View>
-      <Text variant="serif" accessibilityRole="header">
-        커뮤니티
-      </Text>
-      <Text variant="body" color={p.muted}>
-        요리·제빵·발효를 서로 묻고 답해요. 구독 회원은 전문가에게 물을 수 있어요.
-      </Text>
+      <ScreenHeader back title="커뮤니티" headline={{ soft: "요리·제빵·발효를", strong: "서로 묻고 답해요" }} subtitle="구독 회원은 전문가에게 물을 수 있어요." />
       <Field placeholder="질문 찾기" value={text} onChangeText={setText} returnKeyType="search" accessibilityLabel="질문 찾기" />
       <View style={styles.wrap}>
         <Chip label="전체" selected={!board} onPress={() => setBoard(undefined)} />
@@ -151,7 +144,6 @@ export default function Community() {
 }
 
 const styles = StyleSheet.create({
-  top: { flexDirection: "row", paddingTop: 8 },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   row: { borderWidth: 1, borderRadius: radius.card, padding: 14, gap: 4 },
   meta: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },

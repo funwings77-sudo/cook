@@ -32,7 +32,7 @@ export default function Issue() {
   const sections = m.sections.map((s, i) => ({ ...s, lockedHere: m.locked && i > 0 }));
   const goPaywall = () => router.push({ pathname: "/paywall", params: { reason: "magazine" } });
   return (
-    <Screen back title={m.title} subtitle={m.month} footer={m.locked ? <PrimaryButton label="구독하고 끝까지 읽기" onPress={goPaywall} /> : undefined}>
+    <Screen back title="매거진" headline={{ soft: m.month, strong: m.title }} footer={m.locked ? <PrimaryButton label="구독하고 끝까지 읽기" onPress={goPaywall} /> : undefined}>
       <Cover uri={m.coverUrl} style={styles.cover} rounded={radius.card} />
       <Text variant="body">{m.intro}</Text>
       {sections.map((s, i) =>

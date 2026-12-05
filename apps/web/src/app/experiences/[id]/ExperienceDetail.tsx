@@ -12,7 +12,8 @@ import { dateTimeText, minutesText } from "@/lib/format";
 import { Cover } from "@/components/Cover";
 import { PrimaryButton, Screen } from "@/components/ui";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
-import { ArrowLeft, MinusIcon, PlusIcon } from "@/components/Icons";
+import { MinusIcon, PlusIcon } from "@/components/Icons";
+import { TopBar } from "@/components/TopBar";
 
 export function ExperienceDetail({ id }: { id: number }) {
   const { user, ready } = useAuth();
@@ -38,7 +39,7 @@ export function ExperienceDetail({ id }: { id: number }) {
 
   return (
     <Screen className="max-w-2xl">
-      <Link href="/experiences" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 체험 목록</Link>
+      <TopBar title="체험" backHref="/experiences" />
       {q.loading || !ready ? <Skeleton className="mt-4 h-80" /> :
         q.error ? (errorKind(q.error) === "adult"
           ? <div className="mt-4"><EmptyState emoji="🔞" title="성인 확인이 필요한 체험이에요" action={<Link href="/me#adult" className="inline-flex min-h-12 items-center rounded-[28px] bg-inverse px-6 font-bold text-inverse-fg">성인 확인하기</Link>} /></div>

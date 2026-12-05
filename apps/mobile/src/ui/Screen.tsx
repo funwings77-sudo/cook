@@ -9,8 +9,11 @@ import { Headline, TopBar } from "./V5";
 /** 탭 막대에 가리지 않도록 아래 여백(막대 64 + 떠 있는 16 + 여유). */
 export const TAB_BAR_SPACE = 112;
 
-type Props = {
-  /** 큰 제목(두 톤 제목의 굵은 줄). headline을 주면 그쪽이 우선. */
+type HeaderProps = {
+  /**
+   * 화면 이름. back이 있으면 상단 막대 가운데 이름(topTitle 기본값)이 되고,
+   * back 없이 headline도 없으면 큰 제목(두 톤 제목의 굵은 줄)이 된다.
+   */
   title?: string;
   subtitle?: string;
   /** v5 두 톤 제목 */
@@ -21,6 +24,9 @@ type Props = {
   topBar?: ReactNode;
   back?: boolean;
   right?: ReactNode;
+};
+
+type Props = HeaderProps & {
   children: ReactNode;
   tabs?: boolean;
   scroll?: boolean;
@@ -30,14 +36,17 @@ type Props = {
   contentStyle?: ScrollViewProps["contentContainerStyle"];
 };
 
-/** 기본 화면 틀(v5): 하늘빛 그라데이션 + 안전 영역 + 상단 막대 + 두 톤 제목 + 오프라인 배너. */
-export function Screen({ title, subtitle, headline, topTitle, topBar, back, right, children, tabs, scroll = true, refreshing, onRefresh, footer, contentStyle }: Props) {
+/**
+ * v5 화면 머리(DESIGN.md 10.4): 상단 막대(원형 뒤로 · 가운데 짧은 이름 · 오른쪽 원형 버튼) → 두 톤 제목 → 설명.
+ * FlashList 화면은 ListHeaderComponent에 이걸 직접 넣는다.
+ */
+export function ScreenHeader({ title, subtitle, headline, topTitle, topBar, back, right }: HeaderProps) {
   const p = usePalette();
-  const insets = useSafeAreaInsets();
-  const head = headline ?? (title ? { strong: title } : undefined);
-  const header = (
+  const top = topTitle ?? (back ? title : undefined);
+  const head = headline ?? (title && !back ? { strong: title } : undefined);
+  return (
     <View style={styles.header}>
-      {topBar ?? (back || right || topTitle ? <TopBar back={back} title={topTitle} right={right} /> : null)}
+      {topBar ?? (back || right || top ? <TopBar back={back} title={top} right={right} /> : null)}
       {head ? <Headline soft={head.soft} strong={head.strong} style={{ marginTop: 4 }} /> : null}
       {subtitle ? (
         <Text variant="body" color={p.muted}>
@@ -46,6 +55,13 @@ export function Screen({ title, subtitle, headline, topTitle, topBar, back, righ
       ) : null}
     </View>
   );
+}
+
+/** 기본 화면 틀(v5): 하늘빛 그라데이션 + 안전 영역 + 상단 막대 + 두 톤 제목 + 오프라인 배너. */
+export function Screen({ title, subtitle, headline, topTitle, topBar, back, right, children, tabs, scroll = true, refreshing, onRefresh, footer, contentStyle }: Props) {
+  const p = usePalette();
+  const insets = useSafeAreaInsets();
+  const header = <ScreenHeader title={title} subtitle={subtitle} headline={headline} topTitle={topTitle} topBar={topBar} back={back} right={right} />;
   return (
     <View style={[styles.root, skyBg(p), { paddingTop: insets.top }]}>
       <OfflineBanner />

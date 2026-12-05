@@ -6,6 +6,7 @@ import { errorKind } from "@/lib/errors";
 import { dateText, minutesText } from "@/lib/format";
 import { Screen } from "@/components/ui";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
+import { TopBar } from "@/components/TopBar";
 
 /** 공개 확인 페이지: 누구나 코드로 수료 확인서를 확인할 수 있다. */
 export function CertificateClient({ code }: { code: string }) {
@@ -13,7 +14,8 @@ export function CertificateClient({ code }: { code: string }) {
   const c = q.data;
   return (
     <Screen className="max-w-2xl">
-      {q.loading ? <Skeleton className="h-96" />
+      <TopBar title="수료 확인서" className="print:hidden" />
+      {q.loading ? <Skeleton className="mt-2 h-96" />
         : q.error ? (errorKind(q.error) === "notfound"
           ? <EmptyState emoji="🔍" title="확인할 수 없는 확인서예요" body="코드를 다시 확인해 주세요. 지워졌거나 잘못된 코드일 수 있어요." />
           : <ErrorState error={q.error} onRetry={q.reload} />)

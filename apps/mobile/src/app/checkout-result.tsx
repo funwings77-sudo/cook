@@ -49,7 +49,19 @@ export default function CheckoutResult() {
   };
 
   return (
-    <Screen back title="결제 결과">
+    <Screen
+      back
+      title="결제 결과"
+      headline={
+        !intent
+          ? undefined
+          : intent.status === "DONE"
+            ? { soft: "결제가", strong: "끝났어요" }
+            : intent.status === "READY"
+              ? { soft: "결제를", strong: "확인하고 있어요" }
+              : { soft: "결제가", strong: "끝나지 않았어요" }
+      }
+    >
       {!intent ? (
         res.loading ? (
           <>

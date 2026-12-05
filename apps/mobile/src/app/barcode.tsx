@@ -86,7 +86,7 @@ export default function Barcode() {
   };
 
   return (
-    <Screen back title="바코드로 찾기" subtitle="카메라로 읽거나 바코드 아래 숫자를 적어 주세요.">
+    <Screen back title="바코드" headline={{ soft: "바코드 하나로", strong: "상품을 찾아요" }} subtitle="카메라로 읽거나 바코드 아래 숫자를 적어 주세요.">
       {scanning ? (
         <View style={[styles.camera, glass(p)]}>
           <CameraView

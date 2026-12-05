@@ -64,8 +64,8 @@ export default function BatchDetail() {
   return (
     <Screen
       back
-      title={`${batchEmoji(b.kind)} ${b.name}`}
-      subtitle={`${batchKindLabel[b.kind]} · ${b.day}일째${active ? "" : " · 끝냄"}`}
+      title="발효 병"
+      headline={{ soft: `${batchKindLabel[b.kind]} · ${b.day}일째${active ? "" : " · 끝냄"}`, strong: `${batchEmoji(b.kind)} ${b.name}` }}
       refreshing={false}
       onRefresh={res.reload}
       footer={active ? <PrimaryButton label={starter ? "먹이 줬어요" : "오늘 기록 남기기"} onPress={() => setSheet(starter ? "feed" : "log")} /> : undefined}

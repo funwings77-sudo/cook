@@ -118,7 +118,7 @@ function LiveBody({ l, setL, reload }: { l: LiveSession; setL: (l: LiveSession) 
     );
 
   return (
-    <Screen back title={l.title} subtitle={`${l.creator.displayName}${l.creator.verified ? " · 인증 크리에이터" : ""} · ${dateTimeLabel(l.startsAt)}`} footer={footer} onRefresh={reload} refreshing={false}>
+    <Screen back title="라이브" headline={{ soft: `${l.creator.displayName}${l.creator.verified ? " · 인증 크리에이터" : ""}`, strong: l.title }} subtitle={dateTimeLabel(l.startsAt)} footer={footer} onRefresh={reload} refreshing={false}>
       <View>
         <Cover uri={l.coverUrl} style={styles.cover} rounded={radius.card} />
         {l.status === "LIVE" ? (

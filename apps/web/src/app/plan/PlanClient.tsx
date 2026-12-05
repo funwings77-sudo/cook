@@ -31,7 +31,7 @@ export function PlanClient() {
   if (!user) {
     return (
       <Screen>
-        <PageHead title="주간 식단" sub="한 주 밥상을 미리 짜고 장보기까지 한 번에 해요." />
+        <PageHead title="주간 식단" soft="한 주 밥상을" strong="미리 짜 둬요" sub="한 주 밥상을 미리 짜고 장보기까지 한 번에 해요." />
         <div className="mt-6"><LoginPrompt what="한 주 식단을 짜고 장보기로 보낼 수 있어요" next="/plan" /></div>
       </Screen>
     );
@@ -87,7 +87,7 @@ function Signed() {
 
   return (
     <Screen className="">
-      <PageHead title="주간 식단" sub="칸을 눌러 레시피를 넣거나, 조건을 주고 제안을 받아요." />
+      <PageHead title="주간 식단" soft="한 주 밥상을" strong="미리 짜 둬요" sub="칸을 눌러 레시피를 넣거나, 조건을 주고 제안을 받아요." />
       <div className="mt-4 flex items-center gap-2">
         <button type="button" onClick={() => setWeek(addDays(week, -7))} className="min-h-12 rounded-full bg-stone px-4 font-bold" aria-label="지난주">‹ 지난주</button>
         <p className="flex-1 text-center font-bold">{dayLabel(week)} ~ {dayLabel(addDays(week, 6))}</p>

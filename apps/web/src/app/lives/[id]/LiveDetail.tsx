@@ -17,17 +17,17 @@ import { ConfirmCard } from "@/components/Cards";
 import { Checklist, type CheckState } from "@/components/Checklist";
 import { PrimaryButton, Screen, SecondaryButton, Tag } from "@/components/ui";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
-import { ArrowLeft } from "@/components/Icons";
 import { ActionError, useAction } from "@/components/v3ui";
 import { remainText, StatusPill, useNow } from "@/components/v4ui";
 import { joinWindow, livePriceText } from "@/components/LiveCard";
+import { TopBar } from "@/components/TopBar";
 
 export function LiveDetail({ id }: { id: number }) {
   const { user, ready } = useAuth();
   const q = useAsync(() => api.lives.get(id), [id, user?.id], ready && Number.isFinite(id));
   return (
     <Screen>
-      <Link href="/lives" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 라이브</Link>
+      <TopBar title="라이브" backHref="/lives" />
       {!ready || q.loading ? <Skeleton className="mt-4 h-96" />
         : q.error ? <div className="mt-4">{errorKind(q.error) === "notfound" ? <EmptyState emoji="📺" title="라이브를 찾을 수 없어요" body="취소됐거나 주소가 바뀌었을 수 있어요." /> : <ErrorState error={q.error} onRetry={q.reload} />}</div>
         : q.data ? <LiveBody live={q.data} onChanged={q.reload} /> : null}

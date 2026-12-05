@@ -36,7 +36,7 @@ export default function CreatorPage() {
   }, [res.data]);
 
   const c = res.data;
-  if (!c) return <Screen back>{res.loading ? <Skeleton height={220} /> : <ErrorState error={res.error} onRetry={res.reload} />}</Screen>;
+  if (!c) return <Screen back title="크리에이터">{res.loading ? <Skeleton height={220} /> : <ErrorState error={res.error} onRetry={res.reload} />}</Screen>;
   const me = user?.id === c.creator.id;
 
   const toggle = async () => {
@@ -60,20 +60,18 @@ export default function CreatorPage() {
   };
 
   return (
-    <Screen back onRefresh={res.reload} refreshing={false}>
+    <Screen back title="크리에이터" headline={{ soft: `@${c.creator.handle}`, strong: c.creator.displayName }} onRefresh={res.reload} refreshing={false}>
       <View style={styles.head}>
         <View style={[styles.avatar, { backgroundColor: p.surface }]}>
           {c.creator.avatarUrl ? <Image source={{ uri: c.creator.avatarUrl }} style={StyleSheet.absoluteFill} contentFit="cover" /> : <Text variant="title">{c.creator.displayName.slice(0, 1)}</Text>}
         </View>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text variant="serif" accessibilityRole="header">
-            {c.creator.displayName}
-          </Text>
-          <Text variant="caption" color={p.muted}>
-            @{c.creator.handle}
-            {c.creator.verified ? " · 인증 크리에이터" : ""}
-            {c.creator.kind === "BUSINESS" ? " · 사업자" : ""}
-          </Text>
+          <Text variant="bodyBold">{c.creator.verified ? "인증 크리에이터" : "크리에이터"}</Text>
+          {c.creator.kind === "BUSINESS" ? (
+            <Text variant="caption" color={p.muted}>
+              사업자
+            </Text>
+          ) : null}
         </View>
       </View>
       {c.bio ? <Text variant="body">{c.bio}</Text> : null}

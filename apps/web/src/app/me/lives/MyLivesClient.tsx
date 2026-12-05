@@ -8,7 +8,6 @@ import { Screen, SectionTitle } from "@/components/ui";
 import { EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/states";
 import { PageHead } from "@/components/v3ui";
 import { LiveCard } from "@/components/LiveCard";
-import { ArrowLeft } from "@/components/Icons";
 
 export function MyLivesClient() {
   const { user, ready } = useAuth();
@@ -17,8 +16,7 @@ export function MyLivesClient() {
   const past = (q.data ?? []).filter((l) => l.status === "ENDED" || l.status === "CANCELED");
   return (
     <Screen>
-      <Link href="/me" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 나</Link>
-      <PageHead title="내 라이브" sub="신청했거나 산 라이브를 모아 봐요." />
+      <PageHead title="내 라이브" back="/me" soft="신청하고 산" strong="라이브 모아 보기" sub="신청했거나 산 라이브를 모아 봐요." />
       <div className="mt-5">
         {!ready ? <Skeleton className="h-40" />
           : !user ? <LoginPrompt what="신청한 라이브를 볼 수 있어요" next="/me/lives" />

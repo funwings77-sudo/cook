@@ -38,7 +38,7 @@ export default function AdultVerify() {
   const input = [styles.input, glass(p), { color: p.text }];
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <Screen back title="성인 확인" subtitle="술 빚기·담금주 레시피와 양조장 체험은 만 19세 이상만 볼 수 있어요." footer={<PrimaryButton label="확인하기" onPress={submit} disabled={!valid} loading={busy} />}>
+      <Screen back title="성인 확인" headline={{ soft: "술 레시피를 보기 전에", strong: "나이를 확인해요" }} subtitle="술 빚기·담금주 레시피와 양조장 체험은 만 19세 이상만 볼 수 있어요." footer={<PrimaryButton label="확인하기" onPress={submit} disabled={!valid} loading={busy} />}>
         <View style={{ gap: 12 }}>
           <TextInput style={input} placeholder="이름" placeholderTextColor={p.muted} value={name} onChangeText={setName} accessibilityLabel="이름" textContentType="name" />
           <TextInput

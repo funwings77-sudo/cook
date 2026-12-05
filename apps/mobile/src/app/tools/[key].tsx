@@ -27,14 +27,14 @@ export default function Tool() {
   if (!t) return <Screen back title="도구"><EmptyState title="없는 도구예요" /></Screen>;
   if (t.adult && !adult) {
     return (
-      <Screen back title={t.title}>
+      <Screen back title="도구" headline={{ soft: "계산 도구", strong: t.title }}>
         <EmptyState icon="wine-outline" title="성인만 쓸 수 있는 계산기예요" action={<SecondaryButton label="성인 확인하기" onPress={() => router.push("/adult-verify")} />} />
       </Screen>
     );
   }
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <Screen back title={t.title} subtitle={t.sub}>
+      <Screen back title="도구" headline={{ soft: "계산 도구", strong: t.title }} subtitle={t.sub}>
         <Calc k={t.key} />
       </Screen>
     </KeyboardAvoidingView>

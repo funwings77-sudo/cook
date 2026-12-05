@@ -8,7 +8,7 @@ import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { glass, usePalette } from "@/ui/theme";
 
-const kindLabel: Record<ImageCredit["kind"], string> = { RECIPE: "레시피", CLASS: "클래스", GUIDE: "가이드" };
+const kindLabel: Record<ImageCredit["kind"], string> = { RECIPE: "레시피", CLASS: "클래스", GUIDE: "가이드", PRODUCT: "마켓 상품" };
 
 const open = (url: string | null) => {
   if (url) Linking.openURL(url).catch(() => undefined);
@@ -19,7 +19,7 @@ export default function Credits() {
   const p = usePalette();
   const list = useAsync(() => api.credits.images(), []);
   return (
-    <Screen back title="사진 출처" onRefresh={list.reload} refreshing={false}>
+    <Screen back title="사진 출처" headline={{ soft: "빌려 온 사진의", strong: "출처를 밝혀요" }} onRefresh={list.reload} refreshing={false}>
       <Text variant="caption" color={p.muted}>Wikimedia Commons에 자유 라이선스로 공개된 사진이에요. 눌러서 원본과 라이선스를 볼 수 있어요.</Text>
       {list.loading && !list.data ? (
         <View style={{ gap: 12 }}>{[0, 1, 2, 3].map((i) => <Skeleton key={i} height={72} />)}</View>

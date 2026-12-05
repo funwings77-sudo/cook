@@ -213,7 +213,7 @@ export interface PriceCompare { ingredient: IngredientInfo | null; products: (im
 
 // ───────── 사진 출처(시드 사진의 자유 라이선스 표기) ─────────
 export interface ImageCredit {
-  kind: "RECIPE" | "CLASS" | "GUIDE";
+  kind: "RECIPE" | "CLASS" | "GUIDE" | "PRODUCT"; // v5 PRODUCT: 마켓 시드 상품
   /** 레시피·가이드는 slug, 클래스는 제목 */
   key: string;
   imageUrl: string;

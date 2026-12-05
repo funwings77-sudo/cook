@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState, type ReactNode } from "react";
 import { ArrowLeft, PotIcon, SearchIcon } from "./Icons";
 
 /** 원형 아이콘 버튼(DESIGN §10.4): 48px 유리 원, 아이콘 22px. 링크 또는 버튼. */
@@ -20,11 +20,26 @@ export function IconCircle({ label, href, onClick, children, dot, pressed, class
   return <button type="button" onClick={onClick} aria-label={label} aria-pressed={pressed} className={cls}>{inner}</button>;
 }
 
-/** 뒤로 가기 원형 버튼. 기록이 없으면 fallback(기본 홈)으로. */
+/**
+ * 앱 안에서 지나온 화면 쌓기(어림). 처음 들어온 화면(새 탭·외부 링크·새로 고침)만 있으면
+ * '뒤로'가 사이트 밖으로 나가지 않고 fallback으로 간다. 바로 앞 화면으로 돌아오면 뒤로 간 것으로 본다.
+ * Nav(항상 떠 있음)에서 useTrackNavigation()으로 센다.
+ */
+const visited: string[] = [];
+export function useTrackNavigation() {
+  const path = usePathname();
+  useEffect(() => {
+    if (!path || visited[visited.length - 1] === path) return;
+    if (visited[visited.length - 2] === path) visited.pop();
+    else visited.push(path);
+  }, [path]);
+}
+
+/** 뒤로 가기 원형 버튼. 앱 안에서 지나온 화면이 없으면 fallback(기본 홈)으로. */
 export function BackCircle({ fallback = "/" }: { fallback?: string }) {
   const router = useRouter();
   return (
-    <IconCircle label="이전" onClick={() => (history.length > 1 ? router.back() : router.push(fallback))}>
+    <IconCircle label="이전 화면" onClick={() => (visited.length > 1 && history.length > 1 ? router.back() : router.push(fallback))}>
       <ArrowLeft size={22} />
     </IconCircle>
   );

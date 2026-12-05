@@ -24,7 +24,7 @@ export function ShoppingClient() {
   if (!user) {
     return (
       <Screen className="max-w-3xl">
-        <PageHead title="장보기" sub="레시피에서 담은 재료를 매대별로 모아 보여 줘요." />
+        <PageHead title="장보기" soft="레시피 재료를" strong="한 번에 장 봐요" sub="레시피에서 담은 재료를 매대별로 모아 보여 줘요." />
         <div className="mt-6"><LoginPrompt what="레시피 재료를 장보기 목록에 모을 수 있어요" next="/shopping" /></div>
       </Screen>
     );
@@ -69,7 +69,7 @@ function Signed() {
 
   return (
     <Screen>
-      <PageHead title="장보기" sub="같은 재료는 합쳐 두었어요. 산 것은 눌러서 체크해요." />
+      <PageHead title="장보기" soft="레시피 재료를" strong="한 번에 장 봐요" sub="같은 재료는 합쳐 두었어요. 산 것은 눌러서 체크해요." />
       <div className="mt-5">
         <SplitView paneLabel="합계와 마켓" pane={<Pane list={list} onChange={setList} />}>
           <AddForm onAdd={(b) => apply(() => api.shopping.add(b))} busy={act.busy} />

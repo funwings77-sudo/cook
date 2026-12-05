@@ -17,7 +17,7 @@ export default function CertificateView() {
   const res = useAsync(() => api.learning.verify(code), [code]);
   const c = res.data;
   return (
-    <Screen back title="수료 확인서">
+    <Screen back title="수료 확인서" headline={c ? { soft: "끝까지 해냈어요,", strong: "수료를 축하해요" } : undefined}>
       {c ? (
         <>
           <View style={[styles.cert, { borderColor: p.line, backgroundColor: p.surface }]} accessible accessibilityLabel={`${c.userName}님, ${c.classTitle} 수료, ${dayLabel(c.issuedAt)}`}>

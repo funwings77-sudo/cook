@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { AiFermentHelpResult, FermentBatch } from "@sotdam/shared";
 import { starterFeed } from "@sotdam/shared";
@@ -16,9 +15,9 @@ import { Checklist } from "@/components/Checklist";
 import { ConfirmCard, ResultCard } from "@/components/Cards";
 import { ErrorState, LoginPrompt, Skeleton } from "@/components/states";
 import { ActionError, EstimateTag, FilePick, SafetyNotice, StarInput, useAction, useToast } from "@/components/v3ui";
-import { ArrowLeft } from "@/components/Icons";
 import { BatchChart } from "./BatchChart";
 import { DeviceCard, ShareCard, StyleCard } from "./BatchV4";
+import { TopBar } from "@/components/TopBar";
 
 export function BatchDetail({ id }: { id: number }) {
   const { user, ready } = useAuth();
@@ -29,7 +28,7 @@ export function BatchDetail({ id }: { id: number }) {
 
   return (
     <Screen>
-      <Link href="/kitchen#batches" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 내 주방</Link>
+      <TopBar title="발효 기록" backHref="/kitchen#batches" />
       {!ready ? <Skeleton className="mt-4 h-64" /> : !user ? <div className="mt-4"><LoginPrompt what="발효 기록을 볼 수 있어요" next={`/kitchen/batches/${id}`} /></div>
         : q.loading && !b ? <Skeleton className="mt-4 h-96" /> : q.error && !b ? <div className="mt-4"><ErrorState error={q.error} onRetry={q.reload} /></div>
         : b ? (

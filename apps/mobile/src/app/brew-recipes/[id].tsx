@@ -77,8 +77,8 @@ export default function BrewRecipeDetail() {
   return (
     <Screen
       back
-      title={`${batchEmoji(r.kind)} ${r.name}`}
-      subtitle={`${batchKindLabel[r.kind]} · ${r.author.displayName}`}
+      title="양조 레시피"
+      headline={{ soft: `${batchKindLabel[r.kind]} · ${r.author.displayName}`, strong: `${batchEmoji(r.kind)} ${r.name}` }}
       footer={<PrimaryButton label="내 새 병으로 복사" onPress={() => requireLogin("복사하려면 로그인이 필요해요.") && setConfirm(true)} />}
     >
       <Text variant="body">{r.summary}</Text>

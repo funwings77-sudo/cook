@@ -16,7 +16,7 @@ export function RankingClient() {
   const q = useAsync(() => api.recipes.ranking({ period, category: cat ?? undefined, size: 30 }), [period, cat]);
   return (
     <Screen className="max-w-3xl">
-      <PageHead title="인기 순위" sub="많이 보고, 저장하고, 끝까지 만든 레시피예요. ▲▼는 지난번보다 오르내린 순위예요." />
+      <PageHead title="인기 순위" soft="많이 만들고 아끼는" strong="인기 레시피" sub="많이 보고, 저장하고, 끝까지 만든 레시피예요. ▲▼는 지난번보다 오르내린 순위예요." />
       <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="기간">
         <Chip selected={period === "WEEK"} onClick={() => setPeriod("WEEK")}>이번 주</Chip>
         <Chip selected={period === "MONTH"} onClick={() => setPeriod("MONTH")}>이번 달</Chip>

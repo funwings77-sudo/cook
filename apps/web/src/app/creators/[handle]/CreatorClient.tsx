@@ -13,6 +13,7 @@ import { Cover } from "@/components/Cover";
 import { FeedGrid } from "@/components/FeedGrid";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { ActionError, useAction } from "@/components/v3ui";
+import { TopBar } from "@/components/TopBar";
 
 export function CreatorClient({ handle }: { handle: string }) {
   const { user, ready } = useAuth();
@@ -33,7 +34,8 @@ export function CreatorClient({ handle }: { handle: string }) {
 
   return (
     <Screen>
-      {!ready || q.loading ? <Skeleton className="h-80" />
+      <TopBar title="크리에이터" backHref="/search" />
+      {!ready || q.loading ? <Skeleton className="mt-2 h-80" />
         : q.error ? (errorKind(q.error) === "notfound" ? <EmptyState emoji="👩‍🍳" title="크리에이터를 찾을 수 없어요" /> : <ErrorState error={q.error} onRetry={q.reload} />)
         : p ? (
           <>

@@ -38,7 +38,7 @@ export function TestersClient() {
   const q = useAsync(() => api.testers.list({ page }), [page, user?.id], ready);
   return (
     <Screen>
-      <PageHead title="체험단" sub="브랜드 상품을 무료로 먼저 써 보고 솔직한 리뷰를 남겨요." action={user ? <SecondaryButton href="/me/testers">내 체험단</SecondaryButton> : undefined} />
+      <PageHead title="체험단" soft="먼저 써 보고" strong="솔직하게 리뷰해요" sub="브랜드 상품을 무료로 먼저 써 보고 솔직한 리뷰를 남겨요." action={user ? <SecondaryButton href="/me/testers">내 체험단</SecondaryButton> : undefined} />
       <div className="mt-6">
         {!ready || q.loading ? <div className="grid grid-cols-2 gap-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-64" />)}</div>
           : q.error ? <ErrorState error={q.error} onRetry={q.reload} />

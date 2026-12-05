@@ -52,7 +52,7 @@ export default function MealPlanScreen() {
 
   if (!user) {
     return (
-      <Screen back title="이번 주 식단">
+      <Screen back title="식단" headline={{ soft: "이번 주에는", strong: "뭘 먹을까요?" }}>
         <EmptyState icon="calendar-outline" title="로그인하면 식단을 짤 수 있어요" action={<SecondaryButton label="로그인" onPress={() => requireLogin("식단은 로그인하면 쓸 수 있어요.")} />} />
       </Screen>
     );
@@ -100,6 +100,7 @@ export default function MealPlanScreen() {
     <Screen
       back
       title="식단"
+      headline={{ soft: "이번 주에는", strong: "뭘 먹을까요?" }}
       footer={hasMeals ? <PrimaryButton label="이 주 재료를 장보기로" onPress={toShopping} loading={busy} /> : <PrimaryButton label="식단 제안 받기" onPress={() => setSuggestOpen(true)} />}
     >
       <View style={styles.weekRow}>

@@ -49,8 +49,8 @@ export default function TesterDetail() {
   return (
     <Screen
       back
-      title={c.title}
-      subtitle={`${c.brand.displayName} · ${c.slots}명 모집`}
+      title="체험단"
+      headline={{ soft: `${c.brand.displayName} · ${c.slots}명 모집`, strong: c.title }}
       footer={
         applied ? (
           <SecondaryButton label="내 체험단 보기" icon="checkmark" onPress={() => router.push("/testers/mine")} />

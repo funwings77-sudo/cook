@@ -7,6 +7,7 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { errorKind, errorMessage } from "@/lib/errors";
 import { Field, PrimaryButton, Screen, inputCls } from "@/components/ui";
+import { PageHead } from "@/components/v3ui";
 
 export function safeNext(n: string | null): string {
   return n && n.startsWith("/") && !n.startsWith("//") ? n : "/";
@@ -34,8 +35,7 @@ export function LoginForm() {
 
   return (
     <Screen className="max-w-md">
-      <h1 className="screen-title">다시 만나서 반가워요</h1>
-      <p className="mt-1 text-muted">로그인하면 저장한 레시피와 가진 재료를 어디서나 볼 수 있어요.</p>
+      <PageHead title="로그인" soft="다시 만나서" strong="반가워요" sub="로그인하면 저장한 레시피와 가진 재료를 어디서나 볼 수 있어요." />
       <form onSubmit={submit} className="mt-6 space-y-4">
         <Field label="이메일"><input className={inputCls} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
         <Field label="비밀번호"><input className={inputCls} type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></Field>

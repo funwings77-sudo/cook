@@ -20,7 +20,7 @@ export function GuidesClient() {
   const q = useAsync(() => api.guides.list({ type: type ?? undefined, q: dq || undefined }), [type, dq]);
   return (
     <Screen className="max-w-3xl">
-      <PageHead title="가이드" sub="한 번 배워 두면 모든 요리에 쓰는 기본기예요." />
+      <PageHead title="가이드" soft="한 번 배워 두면" strong="두고두고 쓰는 기본기" sub="한 번 배워 두면 모든 요리에 쓰는 기본기예요." />
       <label className="mt-5 flex h-14 items-center gap-3 rounded-[28px] bg-stone px-5">
         <SearchIcon size={20} className="text-muted" />
         <span className="sr-only">가이드 찾기</span>

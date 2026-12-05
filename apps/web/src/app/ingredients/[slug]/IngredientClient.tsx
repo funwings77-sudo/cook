@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import type { IngredientInfo, PriceCompare } from "@sotdam/shared";
 import { won } from "@sotdam/shared";
 import { api } from "@/lib/api";
@@ -12,16 +11,15 @@ import { SplitView } from "@/components/SplitView";
 import { Cover } from "@/components/Cover";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { EstimateTag } from "@/components/v3ui";
-import { ArrowLeft } from "@/components/Icons";
 import { errorKind } from "@/lib/errors";
+import { TopBar } from "@/components/TopBar";
 
 export function IngredientClient({ slug }: { slug: string }) {
-  const router = useRouter();
   const q = useAsync(() => api.ingredients.get(slug), [slug]);
   const i = q.data;
   return (
     <Screen>
-      <button type="button" onClick={() => (history.length > 1 ? router.back() : router.push("/"))} className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 이전</button>
+      <TopBar title="재료" backHref="/search" />
       {q.loading ? <Skeleton className="mt-4 h-96" />
         : q.error ? (errorKind(q.error) === "notfound"
           ? <div className="mt-4"><EmptyState emoji="🥬" title="재료 사전에 없는 재료예요" body="이름을 바꿔 찾아보거나 레시피에서 다시 눌러 봐요." /></div>

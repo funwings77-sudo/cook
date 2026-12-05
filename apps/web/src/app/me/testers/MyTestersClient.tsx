@@ -12,7 +12,6 @@ import { Cover } from "@/components/Cover";
 import { Checklist, type CheckState } from "@/components/Checklist";
 import { Field, PrimaryButton, Screen, inputCls } from "@/components/ui";
 import { EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/states";
-import { ArrowLeft } from "@/components/Icons";
 import { ActionError, Details, PageHead, useAction } from "@/components/v3ui";
 import { StatusPill } from "@/components/v4ui";
 import { ReviewForm } from "@/components/ReviewForm";
@@ -22,8 +21,7 @@ export function MyTestersClient() {
   const q = useAsync(() => api.testers.mine(), [user?.id], ready && !!user);
   return (
     <Screen>
-      <Link href="/me" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 나</Link>
-      <PageHead title="내 체험단" sub="지원한 체험단의 진행 상황이에요." />
+      <PageHead title="내 체험단" back="/me" soft="지원한 체험단이" strong="어디까지 왔나요" sub="지원한 체험단의 진행 상황이에요." />
       <div className="mt-5">
         {!ready ? <Skeleton className="h-40" />
           : !user ? <LoginPrompt what="지원한 체험단을 볼 수 있어요" next="/me/testers" />

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import type { ImageCredit } from "@sotdam/shared";
 import { Screen } from "@/components/ui";
+import { PageHead } from "@/components/v3ui";
 import { EmptyState } from "@/components/states";
 import { serverApi } from "@/lib/api";
 
 export const metadata: Metadata = { title: "사진 출처", description: "솥담에 쓴 사진의 작가와 라이선스예요." };
 
-const kindLabel: Record<ImageCredit["kind"], string> = { RECIPE: "레시피", CLASS: "클래스", GUIDE: "가이드" };
+const kindLabel: Record<ImageCredit["kind"], string> = { RECIPE: "레시피", CLASS: "클래스", GUIDE: "가이드", PRODUCT: "마켓 상품" };
 
 async function load(): Promise<ImageCredit[] | null> {
   try {
@@ -21,8 +22,7 @@ export default async function CreditsPage() {
   const items = await load();
   return (
     <Screen className="max-w-3xl">
-      <h1 className="screen-title">사진 출처</h1>
-      <p className="mt-2 text-muted">아래 사진은 Wikimedia Commons에 자유 라이선스로 공개된 사진이에요. 작가와 라이선스, 원본 링크를 밝혀요.</p>
+      <PageHead title="사진 출처" soft="솥담에 쓴 사진의" strong="작가와 출처" sub="아래 사진은 Wikimedia Commons에 자유 라이선스로 공개된 사진이에요. 작가와 라이선스, 원본 링크를 밝혀요." />
       {items === null ? (
         <div className="mt-8"><EmptyState emoji="🖼️" title="출처 목록을 불러오지 못했어요" body="잠시 후 다시 열어 주세요." /></div>
       ) : items.length === 0 ? (

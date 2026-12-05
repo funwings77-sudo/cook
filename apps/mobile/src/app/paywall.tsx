@@ -92,7 +92,8 @@ export default function Paywall() {
     <Screen
       back
       title="솥담 구독"
-      subtitle={(reason && REASON[reason]) || "광고 없이, 모든 레시피를 끝까지."}
+      headline={{ soft: "광고 없이,", strong: "모든 레시피를 끝까지" }}
+      subtitle={(reason && REASON[reason]) || undefined}
       footer={
         storeReady() ? (
           <PrimaryButton

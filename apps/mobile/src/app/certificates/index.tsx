@@ -17,7 +17,7 @@ export default function Certificates() {
   const user = useUser();
   const res = useAsync(() => api.learning.myCertificates(), [user?.id], !!user);
   return (
-    <Screen back title="수료 확인서" subtitle="클래스를 모두 마치면 받아요." onRefresh={res.reload} refreshing={false}>
+    <Screen back title="수료 확인서" headline={{ soft: "끝까지 마친", strong: "클래스 기록" }} subtitle="클래스를 모두 마치면 받아요." onRefresh={res.reload} refreshing={false}>
       {res.loading && !res.data ? (
         <Skeleton height={80} />
       ) : res.error ? (

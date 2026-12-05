@@ -14,6 +14,7 @@ import { Screen } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { glass, radius, size, usePalette } from "@/ui/theme";
+import { Headline } from "@/ui/V5";
 
 /** 체험(실물 서비스) 예약은 웹 결제(토스)로 — 인앱결제 대상이 아니다. */
 export default function ExperienceDetail() {
@@ -47,7 +48,7 @@ export default function ExperienceDetail() {
 
   if (!e) {
     return (
-      <Screen back>
+      <Screen back title="체험">
         {res.loading ? (
           <Skeleton height={240} />
         ) : errorKind(res.error) === "adult" ? (
@@ -60,7 +61,7 @@ export default function ExperienceDetail() {
   }
   if (e.adultOnly && !adult) {
     return (
-      <Screen back>
+      <Screen back title="체험">
         <EmptyState icon="wine-outline" title="성인만 예약할 수 있는 체험이에요" body="'나'에서 성인 확인을 하면 볼 수 있어요." />
       </Screen>
     );
@@ -70,12 +71,13 @@ export default function ExperienceDetail() {
   return (
     <Screen
       back
+      title="체험"
       footer={<PrimaryButton label={slot ? `${won(e.priceKrw * people)} 예약하기` : "날짜를 골라요"} onPress={() => requireLogin("예약하려면 로그인이 필요해요.") && setConfirm(true)} disabled={!slot} />}
     >
       <Cover uri={e.coverUrl} style={{ width: "100%", aspectRatio: 1.5 }} rounded={radius.card} />
-      <Text variant="serif">{e.title}</Text>
+      <Headline soft={e.host.displayName} strong={e.title} />
       <Text variant="caption" color={p.muted}>
-        {e.host.displayName} · {e.region} · {minutesLabel(e.minutes)}
+        {e.region} · {minutesLabel(e.minutes)}
       </Text>
       <Text variant="body">{e.summary}</Text>
 

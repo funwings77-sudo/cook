@@ -24,7 +24,8 @@ export default function Onboarding() {
 
   return (
     <Screen
-      title={step === 0 ? "못 먹는 재료가 있나요?" : "재료 양은 어떻게 볼까요?"}
+      topTitle={`${step + 1} / 2`}
+      headline={step === 0 ? { soft: "먼저 알려 주세요,", strong: "못 먹는 재료가 있나요?" } : { soft: "하나만 더요,", strong: "재료 양은 어떻게 볼까요?" }}
       subtitle={step === 0 ? "고르면 그 재료가 든 레시피는 알려 드려요. 없으면 건너뛰어요." : "나중에 '나'에서 바꿀 수 있어요."}
       footer={
         step === 0 ? (

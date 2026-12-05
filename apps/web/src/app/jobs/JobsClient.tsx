@@ -43,7 +43,7 @@ export function JobsClient() {
 
   return (
     <Screen className="max-w-3xl">
-      <PageHead title="채용" sub="주방·제과·제빵·양조 일자리를 찾아요." action={<Link href="/me/applications" className="min-h-12 shrink-0 px-2 text-[14px] font-bold leading-[48px]">내 지원 내역</Link>} />
+      <PageHead title="채용" soft="주방에서 일할" strong="자리를 찾아요" sub="주방·제과·제빵·양조 일자리를 찾아요." action={<Link href="/me/applications" className="min-h-12 shrink-0 px-2 text-[14px] font-bold leading-[48px]">내 지원 내역</Link>} />
       <label className="mt-5 flex h-14 items-center gap-3 rounded-[28px] bg-stone px-5">
         <SearchIcon size={20} className="text-muted" />
         <span className="sr-only">공고 찾기</span>

@@ -61,7 +61,7 @@ export default function ImportRecipe() {
 
   const imgLeft = usage.data ? Math.max(0, usage.data.import.limit - usage.data.import.used) : undefined;
   return (
-    <Screen back title="레시피 가져오기" subtitle="가져온 레시피는 나만 볼 수 있어요. 공개하거나 팔 수 없어요." footer={<PrimaryButton label="가져오기" onPress={run} disabled={!ready || !online} loading={busy} />}>
+    <Screen back title="가져오기" headline={{ soft: "링크·글·사진에서", strong: "레시피를 가져와요" }} subtitle="가져온 레시피는 나만 볼 수 있어요. 공개하거나 팔 수 없어요." footer={<PrimaryButton label="가져오기" onPress={run} disabled={!ready || !online} loading={busy} />}>
       <View style={styles.tabs}>
         <View style={{ flex: 1 }}>
           <Chip label="링크" selected={tab === "URL"} onPress={() => setTab("URL")} />

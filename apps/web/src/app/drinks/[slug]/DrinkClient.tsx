@@ -9,8 +9,8 @@ import { flavorLabel } from "@/lib/labels";
 import { Screen, SectionTitle } from "@/components/ui";
 import { CardGridSkeleton, EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { FeedGrid } from "@/components/FeedGrid";
-import { ArrowLeft } from "@/components/Icons";
 import { SafetyNotice } from "@/components/v3ui";
+import { TopBar } from "@/components/TopBar";
 
 export function DrinkClient({ slug }: { slug: string }) {
   const { user, ready } = useAuth();
@@ -20,7 +20,7 @@ export function DrinkClient({ slug }: { slug: string }) {
   const blocked = d?.alcoholic && !adult;
   return (
     <Screen>
-      <Link href="/drinks" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 음료</Link>
+      <TopBar title="음료" backHref="/drinks" />
       {!ready || q.loading ? <><Skeleton className="mt-4 h-40" /><div className="mt-6"><CardGridSkeleton count={3} /></div></>
         : q.error ? (
           <div className="mt-4">{errorKind(q.error) === "adult"

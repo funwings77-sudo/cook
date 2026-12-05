@@ -66,7 +66,7 @@ export function CommunityClient() {
 
   return (
     <Screen className="max-w-3xl">
-      <PageHead title="커뮤니티" sub="막히는 곳을 물어보고, 아는 걸 나눠요."
+      <PageHead title="커뮤니티" soft="막히면 묻고," strong="아는 건 나눠요" sub="막히는 곳을 물어보고, 아는 걸 나눠요."
         action={<button type="button" onClick={openAsk} className="min-h-12 shrink-0 rounded-[28px] bg-inverse px-5 font-bold text-inverse-fg">질문하기</button>} />
       <label className="mt-5 flex h-14 items-center gap-3 rounded-[28px] bg-stone px-5">
         <SearchIcon size={20} className="text-muted" />

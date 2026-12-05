@@ -12,13 +12,13 @@ import { Cover } from "@/components/Cover";
 import { FeedGrid } from "@/components/FeedGrid";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { SafetyNotice } from "@/components/v3ui";
-import { ArrowLeft } from "@/components/Icons";
+import { TopBar } from "@/components/TopBar";
 
 export function GuideClient({ slug }: { slug: string }) {
   const q = useAsync(() => api.guides.get(slug), [slug]);
   return (
     <Screen className="max-w-3xl">
-      <Link href="/guides" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 가이드</Link>
+      <TopBar title="가이드" backHref="/guides" />
       {q.loading ? <Skeleton className="mt-4 h-96" />
         : q.error ? <div className="mt-4">{errorKind(q.error) === "notfound" ? <EmptyState emoji="📖" title="가이드를 찾을 수 없어요" /> : <ErrorState error={q.error} onRetry={q.reload} />}</div>
         : q.data ? <Body g={q.data} /> : null}

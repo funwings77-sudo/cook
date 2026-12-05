@@ -35,7 +35,7 @@ export default function Inventory() {
 
   if (!user) {
     return (
-      <Screen back title="재고">
+      <Screen back title="재고" headline={{ soft: "오래 두고 쓰는", strong: "재료 재고" }}>
         <EmptyState icon="cube-outline" title="로그인하면 재고를 기록할 수 있어요" action={<SecondaryButton label="로그인" onPress={() => requireLogin("재고는 로그인하면 쓸 수 있어요.")} />} />
       </Screen>
     );
@@ -47,6 +47,7 @@ export default function Inventory() {
     <Screen
       back
       title="재고"
+      headline={{ soft: "오래 두고 쓰는", strong: "재료 재고" }}
       subtitle="누룩·몰트·밀가루처럼 오래 두고 쓰는 재료를 적어 둬요."
       onRefresh={res.reload}
       refreshing={false}

@@ -6,10 +6,11 @@ import { LiveRow } from "@/features/LiveRow";
 import { api } from "@/lib/api";
 import { useUser } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
-import { SecondaryButton, TextButton } from "@/ui/Button";
+import { SecondaryButton } from "@/ui/Button";
 import { Chip } from "@/ui/Chip";
 import { Screen } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
+import { IconCircle } from "@/ui/V5";
 
 type Tab = "UPCOMING" | "ENDED";
 
@@ -32,10 +33,10 @@ export default function Lives() {
     <Screen
       back
       title="라이브"
-      subtitle="크리에이터와 같은 시간에 함께 만들어요."
+      headline={{ soft: "크리에이터와 같은 시간에", strong: "함께 만들어요" }}
       onRefresh={() => (page === 0 ? res.reload() : setPage(0))}
       refreshing={false}
-      right={user ? <TextButton label="내 라이브" onPress={() => router.push("/lives/mine")} /> : undefined}
+      right={user ? <IconCircle icon="tv-outline" label="내 라이브" onPress={() => router.push("/lives/mine")} /> : undefined}
     >
       <View style={styles.wrap}>
         <Chip label="다가오는 라이브" selected={tab === "UPCOMING"} onPress={() => setTab("UPCOMING")} />

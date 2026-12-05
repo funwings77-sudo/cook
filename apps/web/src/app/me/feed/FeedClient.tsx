@@ -35,7 +35,7 @@ export function FeedClient() {
 
   return (
     <Screen>
-      <PageHead title="팔로우 피드" sub="팔로우한 크리에이터의 새 레시피예요." />
+      <PageHead title="팔로우 피드" back="/me" soft="팔로우한 크리에이터의" strong="새 레시피" sub="팔로우한 크리에이터의 새 레시피예요." />
       {!ready ? <Skeleton className="mt-6 h-64" /> : !user ? <div className="mt-6"><LoginPrompt what="팔로우한 크리에이터의 새 레시피를 모아 볼 수 있어요" next="/me/feed" /></div> : (
         <>
           {following.data && following.data.length > 0 && (

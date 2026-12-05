@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Screen } from "@/components/ui";
+import { PageHead } from "@/components/v3ui";
 
 export const metadata: Metadata = { title: "담금주·발효 안전 수칙" };
 
@@ -15,8 +16,7 @@ const rules = [
 export default function SafetyPage() {
   return (
     <Screen className="max-w-2xl">
-      <h1 className="screen-title">담금주·발효 안전 수칙</h1>
-      <p className="mt-2 text-muted">안전하게 만들려면 꼭 지켜요.</p>
+      <PageHead title="안전 수칙" soft="담금주·발효," strong="꼭 지킬 안전 수칙" sub="안전하게 만들려면 꼭 지켜요." />
       <ol className="mt-6 space-y-3">
         {rules.map((r, i) => (
           <li key={i} className="flex gap-3 rounded-[22px] bg-stone p-4">

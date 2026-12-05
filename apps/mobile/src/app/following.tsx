@@ -32,13 +32,13 @@ export default function Following() {
 
   if (!user) {
     return (
-      <Screen back title="팔로우">
+      <Screen back title="팔로우" headline={{ soft: "팔로우한 크리에이터의", strong: "새 레시피" }}>
         <EmptyState icon="people-outline" title="로그인하면 팔로우한 크리에이터의 새 레시피가 모여요" action={<SecondaryButton label="로그인" onPress={() => requireLogin("팔로우는 로그인하면 쓸 수 있어요.")} />} />
       </Screen>
     );
   }
   return (
-    <Screen back title="팔로우" onRefresh={() => (page === 0 ? feed.reload() : setPage(0))} refreshing={false}>
+    <Screen back title="팔로우" headline={{ soft: "팔로우한 크리에이터의", strong: "새 레시피" }} onRefresh={() => (page === 0 ? feed.reload() : setPage(0))} refreshing={false}>
       {creators.data?.length ? (
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
           {creators.data.map((c) => (

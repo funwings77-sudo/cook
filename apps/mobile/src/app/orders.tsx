@@ -24,7 +24,7 @@ export default function Orders() {
   const cur = tab === "orders" ? orders : bookings;
 
   return (
-    <Screen back title="주문 · 예약 내역" onRefresh={cur.reload} refreshing={false}>
+    <Screen back title="주문 내역" headline={{ soft: "주문과 예약을", strong: "한곳에서 봐요" }} onRefresh={cur.reload} refreshing={false}>
       <View style={styles.tabs}>
         <View style={{ flex: 1 }}>
           <Chip label="주문" selected={tab === "orders"} onPress={() => setTab("orders")} />

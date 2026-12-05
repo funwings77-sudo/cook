@@ -7,7 +7,8 @@ import type { AdSlot, Short } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { EmptyState, ErrorState } from "@/components/states";
-import { useAction } from "@/components/v3ui";
+import { PageHead, useAction } from "@/components/v3ui";
+import { BackCircle } from "@/components/TopBar";
 import { HeartIcon } from "@/components/Icons";
 
 type Item = Short | AdSlot;
@@ -46,8 +47,8 @@ export function ShortsClient() {
 
   if (!items.length) {
     return (
-      <main className="mx-auto max-w-md px-[18px] py-8">
-        <h1 className="pt-2 text-[30px] font-extrabold leading-tight tracking-[-0.03em]">숏폼</h1>
+      <main className="mx-auto max-w-md px-[18px] pb-32 pt-3">
+        <PageHead title="숏폼" soft="짧게 보고" strong="바로 따라 해요" />
         <div className="mt-6">
           {loading || (!error && !done) ? <div className="skeleton aspect-[9/16] w-full rounded-[22px]" aria-busy="true" aria-label="불러오는 중이에요" />
             : error ? <ErrorState error={error} onRetry={() => load()} />
@@ -58,6 +59,8 @@ export function ShortsClient() {
   }
 
   return (
+    <div className="relative">
+    <div className="absolute left-4 top-4 z-10"><BackCircle /></div>
     <main aria-label="숏폼" className="mx-auto h-[calc(100dvh-104px)] max-w-md snap-y snap-mandatory overflow-y-auto overscroll-contain">
       <h1 className="sr-only">숏폼</h1>
       {items.map((it, i) => (
@@ -69,6 +72,7 @@ export function ShortsClient() {
         {loading ? "더 불러오는 중…" : error ? <button type="button" onClick={() => load(cursor)} className="min-h-12 font-bold underline">다시 불러오기</button> : done ? "다 봤어요" : ""}
       </div>
     </main>
+    </div>
   );
 }
 

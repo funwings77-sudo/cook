@@ -45,7 +45,7 @@ export default function GuideDetail() {
   }
   const folk = g.type === "FOLK_DRINK";
   return (
-    <Screen back title={g.title} subtitle={`${guideTypeLabel[g.type]}${g.region ? ` · ${g.region}` : ""} · ${g.minutes}분`}>
+    <Screen back title="가이드" headline={{ soft: `${guideTypeLabel[g.type]}${g.region ? ` · ${g.region}` : ""} · ${g.minutes}분`, strong: g.title }}>
       {g.coverUrl ? <Cover uri={g.coverUrl} style={{ width: "100%", aspectRatio: 1.6 }} rounded={radius.card} /> : null}
       <Text variant="body" color={p.muted}>
         {g.summary}

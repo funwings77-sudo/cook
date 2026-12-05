@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -10,11 +9,12 @@ import { minutesText } from "@/lib/format";
 import { SplitView } from "@/components/SplitView";
 import { Screen, SecondaryButton } from "@/components/ui";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
-import { ArrowLeft, LockIcon } from "@/components/Icons";
+import { LockIcon } from "@/components/Icons";
 import { LessonList } from "../../LessonList";
 import { Assignment } from "./Assignment";
 import { useAction } from "@/components/v3ui";
 import { ClassPaywall } from "../../ClassDetail";
+import { TopBar } from "@/components/TopBar";
 
 const CHUNK_MIN = 5; // 5분 볼 때마다 보고(서버는 1~30분 단위를 받는다)
 
@@ -44,7 +44,7 @@ export function LessonPlayer({ classId, lessonId }: { classId: number; lessonId:
 
   return (
     <Screen>
-      <Link href={`/classes/${classId}`} className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> {course.data?.title ?? "클래스"}</Link>
+      <TopBar title="강의" backHref={`/classes/${classId}`} />
       <div className="mt-2">
         <SplitView paneLabel="강의 목록" pane={
           <section>

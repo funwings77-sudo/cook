@@ -7,8 +7,8 @@ import { levelLabel, won, type ClassCourse } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { minutesLabel } from "@/lib/recipes";
 import { useAsync } from "@/lib/useAsync";
-import { IconButton } from "@/ui/Button";
 import { Cover } from "@/ui/Cover";
+import { ScreenHeader } from "@/ui/Screen";
 import { EmptyState, ErrorState, OfflineBanner, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { glass, radius, skyBg, space, usePalette } from "@/ui/theme";
@@ -41,7 +41,7 @@ export default function Classes() {
   );
 
   return (
-    <View style={[{ flex: 1, paddingTop: insets.top + 8 }, skyBg(p)]}>
+    <View style={[{ flex: 1, paddingTop: insets.top }, skyBg(p)]}>
       <OfflineBanner />
       <FlashList
         data={list.data ?? []}
@@ -50,14 +50,8 @@ export default function Classes() {
         ItemSeparatorComponent={() => <View style={{ height: 12 }} />}
         contentContainerStyle={{ paddingHorizontal: space.screenX, paddingBottom: insets.bottom + 24 }}
         ListHeaderComponent={
-          <View style={{ gap: 8, paddingBottom: 16 }}>
-            <IconButton icon="chevron-back" label="이전" onPress={() => router.back()} />
-            <Text variant="serif" accessibilityRole="header">
-              클래스
-            </Text>
-            <Text variant="body" color={p.muted}>
-              크리에이터에게 차근차근 배워요.
-            </Text>
+          <View style={{ gap: 12, paddingBottom: 16 }}>
+            <ScreenHeader back title="클래스" headline={{ soft: "셰프와 장인에게", strong: "차근차근 배워요" }} />
             {list.loading ? <Skeleton height={100} /> : null}
             {list.error ? <ErrorState error={list.error} onRetry={list.reload} /> : null}
             {list.data && !list.data.length ? <EmptyState title="아직 열린 클래스가 없어요" /> : null}

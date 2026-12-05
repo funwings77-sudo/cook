@@ -15,6 +15,7 @@ import { IconButton, TextButton } from "@/ui/Button";
 import { ConfirmSheet } from "@/ui/Confirm";
 import { ErrorState, OfflineBanner, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
+import { Headline, IconCircle, TopBar } from "@/ui/V5";
 import { fonts, glass, radius, size, skyBg, space, usePalette } from "@/ui/theme";
 
 /** 질문 상세: 답변 · 채택(확인 카드) · 도움돼요 · 답변 쓰기 · 신고. */
@@ -68,8 +69,8 @@ export default function ThreadScreen() {
 
   if (!d) {
     return (
-      <View style={[{ flex: 1, paddingTop: insets.top + 8, paddingHorizontal: space.screenX, gap: 12 }, skyBg(p)]}>
-        <IconButton icon="chevron-back" label="이전" onPress={() => router.back()} />
+      <View style={[{ flex: 1, paddingTop: insets.top + 4, paddingHorizontal: space.screenX, gap: 12 }, skyBg(p)]}>
+        <TopBar back title="질문" />
         {res.loading ? <Skeleton height={200} /> : <ErrorState error={res.error} onRetry={res.reload} />}
       </View>
     );
@@ -81,17 +82,15 @@ export default function ThreadScreen() {
       <View style={{ paddingTop: insets.top }}>
         <OfflineBanner />
       </View>
-      <ScrollView contentContainerStyle={{ padding: space.screenX, gap: 14, paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
-        <View style={styles.top}>
-          <IconButton icon="chevron-back" label="이전" onPress={() => (router.canGoBack() ? router.back() : router.replace("/community"))} />
-          <IconButton icon="flag-outline" label="이 질문 신고" onPress={() => setReport({ type: "THREAD", id: t.id })} />
-        </View>
+      <ScrollView contentContainerStyle={{ paddingHorizontal: space.screenX, paddingTop: 4, gap: 14, paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
+        <TopBar
+          back={() => (router.canGoBack() ? router.back() : router.replace("/community"))}
+          title="질문"
+          right={<IconCircle icon="flag-outline" label="이 질문 신고" onPress={() => setReport({ type: "THREAD", id: t.id })} />}
+        />
+        <Headline soft={`${boardLabel[t.board]}${t.expertRequested ? " · 전문가 상담" : ""}`} strong={t.title} />
         <Text variant="caption" color={p.muted}>
-          {boardLabel[t.board]}
-          {t.expertRequested ? " · 전문가 상담" : ""} · {t.status === "OPEN" ? "답변을 기다려요" : t.status === "ANSWERED" ? "채택됨" : "닫힘"}
-        </Text>
-        <Text variant="title" accessibilityRole="header">
-          {t.title}
+          {t.status === "OPEN" ? "답변을 기다려요" : t.status === "ANSWERED" ? "채택됨" : "닫힘"}
         </Text>
         <Text variant="caption" color={p.muted}>
           {t.author.displayName}
@@ -204,7 +203,6 @@ function TextInputLike({ value, onChange }: { value: string; onChange: (v: strin
 }
 
 const styles = StyleSheet.create({
-  top: { flexDirection: "row", justifyContent: "space-between" },
   photo: { width: 160, height: 160, borderRadius: radius.small },
   recipe: { flexDirection: "row", alignItems: "center", gap: 8, borderWidth: 1, borderRadius: radius.small, padding: 12, minHeight: size.touchMin },
   answer: { borderWidth: 1, borderRadius: radius.card, padding: 14, gap: 6 },

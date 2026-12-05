@@ -15,7 +15,7 @@ export default function Tools() {
   const user = useUser();
   const groups = (Object.keys(GROUP_LABEL) as (keyof typeof GROUP_LABEL)[]).filter((g) => adult || g !== "LIQUOR");
   return (
-    <Screen back title="도구" subtitle="계산 결과는 추정이에요. 반죽과 병의 상태를 함께 봐 주세요.">
+    <Screen back title="도구" headline={{ soft: "반죽과 발효를 돕는", strong: "계산 도구" }} subtitle="계산 결과는 추정이에요. 반죽과 병의 상태를 함께 봐 주세요.">
       {groups.map((g) => (
         <Section key={g} title={GROUP_LABEL[g]}>
           <View style={{ gap: 8 }}>

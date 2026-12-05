@@ -8,8 +8,8 @@ import { api } from "@/lib/api";
 import { minutesLabel } from "@/lib/recipes";
 import { useIsAdult } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
-import { IconButton } from "@/ui/Button";
 import { Cover } from "@/ui/Cover";
+import { ScreenHeader } from "@/ui/Screen";
 import { EmptyState, ErrorState, OfflineBanner, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { glass, radius, skyBg, space, usePalette } from "@/ui/theme";
@@ -44,7 +44,7 @@ export default function Experiences() {
   );
 
   return (
-    <View style={[{ flex: 1, paddingTop: insets.top + 8 }, skyBg(p)]}>
+    <View style={[{ flex: 1, paddingTop: insets.top }, skyBg(p)]}>
       <OfflineBanner />
       <FlashList
         data={items}
@@ -53,14 +53,8 @@ export default function Experiences() {
         ItemSeparatorComponent={() => <View style={{ height: 12 }} />}
         contentContainerStyle={{ paddingHorizontal: space.screenX, paddingBottom: insets.bottom + 24 }}
         ListHeaderComponent={
-          <View style={{ gap: 8, paddingBottom: 16 }}>
-            <IconButton icon="chevron-back" label="이전" onPress={() => router.back()} />
-            <Text variant="title" accessibilityRole="header">
-              체험 예약
-            </Text>
-            <Text variant="body" color={p.muted}>
-              쿠킹 스튜디오와 양조장에서 직접 해 봐요.
-            </Text>
+          <View style={{ gap: 12, paddingBottom: 16 }}>
+            <ScreenHeader back title="체험" headline={{ soft: "스튜디오와 양조장에서", strong: "직접 해 봐요" }} />
             {list.loading ? <Skeleton height={100} /> : null}
             {list.error ? <ErrorState error={list.error} onRetry={list.reload} /> : null}
             {list.data && !items.length ? <EmptyState icon="ticket-outline" title="지금 예약할 수 있는 체험이 없어요" /> : null}

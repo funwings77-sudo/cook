@@ -20,7 +20,7 @@ export function MyCertificatesClient() {
   }
   return (
     <Screen className="max-w-2xl">
-      <PageHead title="수료 확인서" sub="클래스를 모두 마치면 받는 솥담 확인서예요. 공인 자격은 아니에요." />
+      <PageHead title="수료 확인서" back="/me" soft="클래스를 마치고 받은" strong="수료 확인서" sub="클래스를 모두 마치면 받는 솥담 확인서예요. 공인 자격은 아니에요." />
       <div className="mt-6">
         {!ready ? <Skeleton className="h-48" /> : !user ? <LoginPrompt what="받은 수료 확인서를 볼 수 있어요" next="/me/certificates" />
           : q.loading ? <Skeleton className="h-48" /> : q.error ? <ErrorState error={q.error} onRetry={q.reload} />

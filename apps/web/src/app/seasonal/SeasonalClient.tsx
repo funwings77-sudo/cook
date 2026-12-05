@@ -23,7 +23,7 @@ export function SeasonalClient() {
   const f = q.data;
   return (
     <Screen>
-      <PageHead title={`${month}월의 제철`} sub="절기에 맞춰 먹던 음식과 지금 맛있는 재료를 모았어요." />
+      <PageHead title="제철" soft={`${month}월에 맛있는`} strong="제철 음식과 재료" sub="절기에 맞춰 먹던 음식과 지금 맛있는 재료를 모았어요." />
       <div className="no-scrollbar -mx-[18px] mt-5 flex gap-2 overflow-x-auto px-[18px]" role="group" aria-label="달 고르기">
         {MONTHS.map((m) => (
           <button key={m} type="button" onClick={() => setMonth(m)} aria-pressed={month === m}

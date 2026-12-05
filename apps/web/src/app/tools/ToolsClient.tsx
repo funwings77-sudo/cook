@@ -56,7 +56,7 @@ const GROUPS: { label: string; items: [string, string][] }[] = [
 export function ToolsClient() {
   return (
     <Screen className="max-w-3xl">
-      <PageHead title="도구" sub="빵·술·김치에 쓰는 계산기예요. 결과는 모두 추정이니 반죽과 병의 상태를 함께 봐요." />
+      <PageHead title="도구" soft="빵·술·김치에 쓰는" strong="계산 도구" sub="빵·술·김치에 쓰는 계산기예요. 결과는 모두 추정이니 반죽과 병의 상태를 함께 봐요." />
       <nav aria-label="계산기 목록" className="mt-5 space-y-2">
         {GROUPS.map((g) => (
           <div key={g.label} className="flex flex-wrap items-center gap-2">

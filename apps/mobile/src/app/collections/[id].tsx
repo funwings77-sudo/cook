@@ -6,13 +6,14 @@ import type { RecipeCard } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { useAsync } from "@/lib/useAsync";
-import { IconButton, TextButton } from "@/ui/Button";
+import { TextButton } from "@/ui/Button";
 import { ConfirmSheet } from "@/ui/Confirm";
 import { RecipeCardView } from "@/ui/RecipeCardView";
 import { Screen } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { usePalette } from "@/ui/theme";
+import { IconCircle } from "@/ui/V5";
 
 /** 박스 하나: 레시피 격자 + 빼기(5초 되돌리기) + 박스 지우기(확인 카드). */
 export default function CollectionDetail() {
@@ -68,7 +69,7 @@ export default function CollectionDetail() {
   const c = res.data?.collection;
   const recipes = (res.data?.recipes ?? []).filter((r) => !hidden.includes(r.id));
   return (
-    <Screen back title={c ? `${c.emoji ? c.emoji + " " : ""}${c.name}` : "레시피 박스"} right={c ? <IconButton icon="trash-outline" label="박스 지우기" onPress={() => setConfirm(true)} /> : undefined}>
+    <Screen back title="레시피 박스" headline={c ? { soft: "내 레시피 박스", strong: `${c.emoji ? c.emoji + " " : ""}${c.name}` } : undefined} right={c ? <IconCircle icon="trash-outline" label="박스 지우기" onPress={() => setConfirm(true)} /> : undefined}>
       {res.loading && !res.data ? (
         <Skeleton height={200} />
       ) : res.error ? (

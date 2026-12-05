@@ -7,13 +7,14 @@ import { api } from "@/lib/api";
 import { EMPLOYMENTS, employmentLabel, JOB_ROLES, jobRoleLabel } from "@/lib/labels";
 import { useUser } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
-import { SecondaryButton, TextButton } from "@/ui/Button";
+import { SecondaryButton } from "@/ui/Button";
 import { Chip } from "@/ui/Chip";
 import { Field } from "@/ui/Field";
 import { Screen } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { glass, radius, size, usePalette } from "@/ui/theme";
+import { IconCircle } from "@/ui/V5";
 
 /** 채용: 주방·제과·양조 일자리. 지원은 수료 확인서를 함께 낼 수 있다. */
 export default function Jobs() {
@@ -39,7 +40,7 @@ export default function Jobs() {
     [q, role, emp, page],
   );
   return (
-    <Screen back title="채용" subtitle="부엌에서 일할 곳을 찾아요." right={user ? <TextButton label="내 지원" onPress={() => router.push("/jobs/applications")} /> : undefined}>
+    <Screen back title="채용" headline={{ soft: "부엌에서", strong: "일할 곳을 찾아요" }} right={user ? <IconCircle icon="document-text-outline" label="내 지원" onPress={() => router.push("/jobs/applications")} /> : undefined}>
       <Field placeholder="찾기 (예: 제빵, 성수)" value={text} onChangeText={setText} returnKeyType="search" accessibilityLabel="공고 찾기" />
       <View style={styles.wrap}>
         {JOB_ROLES.map((r) => (

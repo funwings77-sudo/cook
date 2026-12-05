@@ -15,7 +15,7 @@ export function ApplicationsClient() {
   const q = useAsync(() => api.jobs.myApplications(), [user?.id], ready && !!user);
   return (
     <Screen className="max-w-2xl">
-      <PageHead title="내 지원 내역" />
+      <PageHead title="지원 내역" back="/me" soft="내가 지원한" strong="일자리 모아 보기" />
       <div className="mt-6">
         {!ready ? <Skeleton className="h-48" /> : !user ? <LoginPrompt what="지원한 공고와 진행 상황을 볼 수 있어요" next="/me/applications" />
           : q.loading ? <Skeleton className="h-48" /> : q.error ? <ErrorState error={q.error} onRetry={q.reload} />

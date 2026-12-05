@@ -14,8 +14,9 @@ import { Field, PrimaryButton, Screen, SecondaryButton, SectionTitle, inputCls }
 import { SplitView } from "@/components/SplitView";
 import { ConfirmCard } from "@/components/Cards";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
-import { ArrowLeft, HeartIcon } from "@/components/Icons";
+import { HeartIcon } from "@/components/Icons";
 import { ActionError, EstimateTag, UserName, useAction } from "@/components/v3ui";
+import { TopBar } from "@/components/TopBar";
 
 export function BrewRecipeDetail({ id }: { id: number }) {
   const { user, ready } = useAuth();
@@ -24,7 +25,7 @@ export function BrewRecipeDetail({ id }: { id: number }) {
   const blocked = r && ALCOHOL_BATCH_KINDS.includes(r.kind) && !user?.adultVerified;
   return (
     <Screen>
-      <Link href="/brew-recipes" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 양조 레시피</Link>
+      <TopBar title="양조 레시피" backHref="/brew-recipes" />
       {!ready || q.loading ? <Skeleton className="mt-4 h-96" />
         : q.error ? <div className="mt-4">{errorKind(q.error) === "adult" ? <AdultGate id={id} /> : errorKind(q.error) === "notfound" ? <EmptyState emoji="📚" title="레시피를 찾을 수 없어요" body="공유를 내렸을 수 있어요." /> : <ErrorState error={q.error} onRetry={q.reload} />}</div>
         : blocked ? <div className="mt-4"><AdultGate id={id} /></div>

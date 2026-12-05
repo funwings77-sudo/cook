@@ -9,6 +9,7 @@ import { errorMessage } from "@/lib/errors";
 import { CONSOLE_URL } from "@/lib/config";
 import { Field, PrimaryButton, Screen, inputCls } from "@/components/ui";
 import { safeNext } from "../login/LoginForm";
+import { PageHead } from "@/components/v3ui";
 
 export function SignupForm() {
   const router = useRouter();
@@ -33,8 +34,7 @@ export function SignupForm() {
 
   return (
     <Screen className="max-w-md">
-      <h1 className="screen-title">솥담에 가입해요</h1>
-      <p className="mt-1 text-muted">가입은 무료예요. 저장, 내 주방, 발효 기록을 쓸 수 있어요.</p>
+      <PageHead title="가입하기" soft="무료로" strong="솥담에 가입해요" sub="가입은 무료예요. 저장, 내 주방, 발효 기록을 쓸 수 있어요." />
       <form onSubmit={submit} className="mt-6 space-y-4">
         <Field label="이름(별명)"><input className={inputCls} autoComplete="nickname" required maxLength={20} value={displayName} onChange={(e) => setName(e.target.value)} /></Field>
         <Field label="이메일"><input className={inputCls} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></Field>

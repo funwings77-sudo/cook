@@ -22,7 +22,7 @@ export default function Drinks() {
   const [only, setOnly] = useState<"ALL" | "SOFT" | "ALCOHOL">("ALL");
   const list = (res.data ?? []).filter((d) => (adult || !d.alcoholic) && (only === "ALL" || (only === "SOFT" ? !d.alcoholic : d.alcoholic)));
   return (
-    <Screen back title="어울리는 음료" subtitle="음식 맛에 맞춰 곁들이기 좋은 음료를 골라 봤어요." onRefresh={res.reload} refreshing={false}>
+    <Screen back title="음료" headline={{ soft: "음식 맛에 맞춰", strong: "곁들일 음료" }} onRefresh={res.reload} refreshing={false}>
       {adult ? (
         <View style={styles.wrap}>
           <Chip label="모두" selected={only === "ALL"} onPress={() => setOnly("ALL")} />

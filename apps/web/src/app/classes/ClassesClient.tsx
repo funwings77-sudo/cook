@@ -9,14 +9,14 @@ import { useAsync } from "@/lib/hooks";
 import { level, minutesText } from "@/lib/format";
 import { Cover } from "@/components/Cover";
 import { Screen } from "@/components/ui";
+import { PageHead } from "@/components/v3ui";
 import { CardGridSkeleton, EmptyState, ErrorState } from "@/components/states";
 
 export function ClassesClient() {
   const q = useAsync(() => api.classes.list(), []);
   return (
     <Screen>
-      <h1 className="pt-2 text-[30px] font-extrabold leading-tight tracking-[-0.03em]">클래스</h1>
-      <p className="mt-1 text-muted">셰프와 장인에게 차근차근 배워요.</p>
+      <PageHead title="클래스" soft="셰프와 장인에게" strong="차근차근 배워요" />
       <div className="mt-6">
         {q.loading ? <CardGridSkeleton count={4} /> : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
           : !q.data?.length ? <EmptyState emoji="🎓" title="곧 클래스가 열려요" />

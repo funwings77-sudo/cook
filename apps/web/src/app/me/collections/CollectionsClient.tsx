@@ -33,7 +33,7 @@ export function CollectionsClient() {
 
   return (
     <Screen>
-      <PageHead title="레시피 박스" sub="주제별로 레시피를 나눠 담아 두세요." />
+      <PageHead title="레시피 박스" back="/me" soft="주제별로 나눠 담는" strong="레시피 박스" sub="주제별로 레시피를 나눠 담아 두세요." />
       {!ready ? <Skeleton className="mt-6 h-64" /> : !user ? <div className="mt-6"><LoginPrompt what="레시피를 박스에 나눠 담을 수 있어요" next="/me/collections" /></div> : (
         <>
           <form onSubmit={create} className="mt-5 flex gap-2">

@@ -16,7 +16,7 @@ export default function MyApplications() {
   const user = useUser();
   const res = useAsync(() => api.jobs.myApplications(), [user?.id], !!user);
   return (
-    <Screen back title="내 지원" onRefresh={res.reload} refreshing={false}>
+    <Screen back title="내 지원" headline={{ soft: "지원한 공고를", strong: "한눈에 봐요" }} onRefresh={res.reload} refreshing={false}>
       {res.loading && !res.data ? (
         <Skeleton height={96} />
       ) : res.error ? (

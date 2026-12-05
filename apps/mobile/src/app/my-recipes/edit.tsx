@@ -95,6 +95,7 @@ export default function EditMyRecipe() {
       <Screen
         back
         title={id ? "레시피 고치기" : imported ? "가져온 초안" : "직접 쓰기"}
+        headline={id ? { soft: "내 레시피를", strong: "고쳐요" } : imported ? { soft: "가져온 초안을", strong: "다듬어요" } : { soft: "나만의 레시피를", strong: "직접 써요" }}
         subtitle="저장하면 나만 볼 수 있어요."
         footer={<PrimaryButton label="나만 보기로 저장" onPress={save} disabled={!valid} loading={busy} />}
       >

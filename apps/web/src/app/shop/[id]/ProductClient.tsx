@@ -13,10 +13,10 @@ import { Cover } from "@/components/Cover";
 import { SplitView } from "@/components/SplitView";
 import { PrimaryButton, Screen, SectionTitle, SecondaryButton, Tag } from "@/components/ui";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
-import { ArrowLeft } from "@/components/Icons";
 import { useToast } from "@/components/v3ui";
 import { CouponChips, Stars } from "@/components/v4ui";
 import { ReviewForm, ReviewItem } from "@/components/ReviewForm";
+import { TopBar } from "@/components/TopBar";
 
 export function ProductClient({ id }: { id: number }) {
   const { user, ready } = useAuth();
@@ -26,7 +26,7 @@ export function ProductClient({ id }: { id: number }) {
   const hidden = p?.adultOnly && !user?.adultVerified;
   return (
     <Screen>
-      <Link href="/shop" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 마켓</Link>
+      <TopBar title="상품" backHref="/shop" />
       {!ready || q.loading ? <Skeleton className="mt-4 h-96" />
         : q.error ? <div className="mt-4"><ErrorState error={q.error} onRetry={q.reload} /></div>
         : !p ? <div className="mt-4"><EmptyState emoji="🧺" title="상품을 찾을 수 없어요" body="판매가 끝났거나 아직 심사 중인 상품일 수 있어요." /></div>

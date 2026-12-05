@@ -45,7 +45,7 @@ export default function Tastings() {
 
   if (!user) {
     return (
-      <Screen back title="시음 기록">
+      <Screen back title="시음 기록" headline={{ soft: "맛을 숫자로 남기면", strong: "내 입맛이 보여요" }}>
         <EmptyState icon="wine-outline" title="로그인하면 시음 기록을 남길 수 있어요" action={<SecondaryButton label="로그인" onPress={() => requireLogin("시음 기록은 로그인하면 쓸 수 있어요.")} />} />
       </Screen>
     );
@@ -53,7 +53,7 @@ export default function Tastings() {
   const shown = items.filter((t) => adult || !ALCOHOL_TASTING_KINDS.includes(t.kind));
   const s = stats.data;
   return (
-    <Screen back title="시음 기록" subtitle="맛을 숫자로 남기면 내 입맛이 보여요. 나만 볼 수 있어요." onRefresh={reloadAll} refreshing={false} footer={<PrimaryButton label="새 기록" onPress={() => setEdit("new")} />}>
+    <Screen back title="시음 기록" headline={{ soft: "맛을 숫자로 남기면", strong: "내 입맛이 보여요" }} subtitle="기록은 나만 볼 수 있어요." onRefresh={reloadAll} refreshing={false} footer={<PrimaryButton label="새 기록" onPress={() => setEdit("new")} />}>
       {s && s.total > 0 ? (
         <View style={[styles.card, glass(p)]}>
           <Text variant="bodyBold">모두 {s.total}개</Text>

@@ -13,8 +13,8 @@ import { ConfirmCard } from "@/components/Cards";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { ActionError, UserName, useAction, useToast } from "@/components/v3ui";
 import { ReportButton } from "@/components/ReportSheet";
-import { ArrowLeft } from "@/components/Icons";
 import { errorKind } from "@/lib/errors";
+import { TopBar } from "@/components/TopBar";
 
 export function ThreadClient({ id }: { id: number }) {
   const { user, ready } = useAuth();
@@ -38,7 +38,7 @@ export function ThreadClient({ id }: { id: number }) {
 
   return (
     <Screen className="max-w-3xl">
-      <Link href="/community" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 커뮤니티</Link>
+      <TopBar title="질문" backHref="/community" />
       {!ready || (q.loading && !d) ? <Skeleton className="mt-4 h-80" />
         : q.error && !d ? <div className="mt-4">{errorKind(q.error) === "notfound" ? <EmptyState emoji="💬" title="글을 찾을 수 없어요" body="지워졌을 수 있어요." /> : <ErrorState error={q.error} onRetry={q.reload} />}</div>
         : t && d ? (

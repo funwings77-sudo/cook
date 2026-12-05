@@ -44,7 +44,7 @@ export function BrewRecipesClient() {
 
   return (
     <Screen>
-      <PageHead title="양조 레시피" sub="다른 사람이 공유한 레시피를 찾고, 내 배치로 복사해 바로 시작해요." />
+      <PageHead title="양조 레시피" soft="다른 사람이 빚은" strong="양조 레시피" sub="다른 사람이 공유한 레시피를 찾고, 내 배치로 복사해 바로 시작해요." />
       <div className="mt-5 flex gap-2">
         <Chip selected={tab === "ALL"} onClick={() => setTab("ALL")}>모두</Chip>
         {user && <Chip selected={tab === "MINE"} onClick={() => setTab("MINE")}>내가 공유한 레시피</Chip>}

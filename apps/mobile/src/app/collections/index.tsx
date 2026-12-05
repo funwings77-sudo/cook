@@ -49,7 +49,7 @@ export default function Collections() {
   };
 
   return (
-    <Screen back title="레시피 박스" subtitle="저장한 레시피를 주제별로 묶어 둬요." footer={user ? <PrimaryButton label="새 박스 만들기" onPress={() => setOpen(true)} /> : undefined}>
+    <Screen back title="레시피 박스" headline={{ soft: "저장한 레시피를", strong: "주제별로 묶어요" }} footer={user ? <PrimaryButton label="새 박스 만들기" onPress={() => setOpen(true)} /> : undefined}>
       {!user ? (
         <EmptyState icon="folder-open-outline" title="로그인하면 박스를 만들 수 있어요" action={<SecondaryButton label="로그인" onPress={() => router.push({ pathname: "/login", params: { reason: "레시피 박스는 로그인하면 쓸 수 있어요." } })} />} />
       ) : list.loading && !list.data ? (

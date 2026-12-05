@@ -16,6 +16,7 @@ export const IconCircle = memo(function IconCircle({
   label,
   onPress,
   dot,
+  badge,
   tone = "glass",
   color: fgOverride,
   size: d = r5.circle,
@@ -24,6 +25,8 @@ export const IconCircle = memo(function IconCircle({
   label: string;
   onPress: () => void;
   dot?: boolean;
+  /** 개수 배지(장바구니 등). 0이면 숨김. */
+  badge?: number;
   tone?: "glass" | "white" | "ink";
   color?: string;
   size?: number;
@@ -35,13 +38,20 @@ export const IconCircle = memo(function IconCircle({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={dot ? `${label}, 새 소식 있음` : label}
+      accessibilityLabel={badge ? `${label} ${badge}개` : dot ? `${label}, 새 소식 있음` : label}
       onPress={onPress}
       hitSlop={d < size.touchMin ? (size.touchMin - d) / 2 : undefined}
       style={({ pressed }) => [styles.circle, { width: d, height: d, borderRadius: d / 2 }, bg, { opacity: pressed ? 0.7 : 1 }]}
     >
       <Ionicons name={icon} size={Math.round(d * 0.46)} color={fg} />
-      {dot ? <View style={[styles.dot, { backgroundColor: p.sage, borderColor: p.dark ? p.glassStrong : "#ffffff" }]} /> : null}
+      {dot && !badge ? <View style={[styles.dot, { backgroundColor: p.sage, borderColor: p.dark ? p.glassStrong : "#ffffff" }]} /> : null}
+      {badge ? (
+        <View style={[styles.badge, { backgroundColor: p.sage, borderColor: p.dark ? p.glassStrong : "#ffffff" }]} importantForAccessibility="no">
+          <Text variant="caption" color={p.onSage} style={styles.badgeText}>
+            {badge > 99 ? "99+" : badge}
+          </Text>
+        </View>
+      ) : null}
     </Pressable>
   );
 });
@@ -255,6 +265,8 @@ export function ListRow({
 
 const styles = StyleSheet.create({
   circle: { alignItems: "center", justifyContent: "center" },
+  badge: { position: "absolute", top: -2, right: -4, minWidth: 22, height: 22, borderRadius: 11, paddingHorizontal: 5, borderWidth: 2, alignItems: "center", justifyContent: "center" },
+  badgeText: { fontFamily: fonts.bold, fontSize: 11, lineHeight: 14 },
   dot: { position: "absolute", top: 10, right: 11, width: 10, height: 10, borderRadius: 5, borderWidth: 2 },
   bar: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 56, gap: 8 },
   side: { flexDirection: "row", alignItems: "center", gap: 8, flexShrink: 1, zIndex: 1 },

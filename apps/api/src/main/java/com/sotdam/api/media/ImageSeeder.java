@@ -1,5 +1,6 @@
 package com.sotdam.api.media;
 
+import com.sotdam.api.commerce.CommerceRepos;
 import com.sotdam.api.course.ClassCourseRepository;
 import com.sotdam.api.discovery.GuideEntity;
 import com.sotdam.api.recipe.RecipeRepository;
@@ -12,7 +13,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * 시드 콘텐츠(레시피·클래스·가이드)에 사진을 붙인다. 모든 시드가 끝난 뒤(ApplicationReady) 한 번 돌고,
+ * 시드 콘텐츠(레시피·클래스·가이드·마켓 상품)에 사진을 붙인다. 모든 시드가 끝난 뒤(ApplicationReady) 한 번 돌고,
  * 이미 사진이 있는 것(크리에이터가 올린 사진 포함)은 건드리지 않는다(멱등).
  */
 @Component
@@ -24,8 +25,10 @@ public class ImageSeeder {
     private final RecipeRepository recipes;
     private final ClassCourseRepository classes;
     private final GuideEntity.Repo guides;
+    private final CommerceRepos.Products products;
 
-    public ImageSeeder(ImageCredits credits, RecipeRepository recipes, ClassCourseRepository classes, GuideEntity.Repo guides) {
+    public ImageSeeder(ImageCredits credits, RecipeRepository recipes, ClassCourseRepository classes, GuideEntity.Repo guides, CommerceRepos.Products products) {
+        this.products = products;
         this.credits = credits;
         this.recipes = recipes;
         this.classes = classes;
@@ -53,6 +56,11 @@ public class ImageSeeder {
                 case "GUIDE" -> {
                     var g = guides.findById(e.key()).orElse(null);
                     if (g != null && empty(g.getCoverUrl())) { g.setCoverUrl(url); guides.save(g); n++; }
+                }
+                case "PRODUCT" -> {
+                    for (var pr : products.findAll()) {
+                        if (e.key().equals(pr.getTitle()) && empty(pr.getImageUrl())) { pr.setImageUrl(url); products.save(pr); n++; }
+                    }
                 }
                 default -> log.warn("알 수 없는 사진 종류: {}", e.kind());
             }

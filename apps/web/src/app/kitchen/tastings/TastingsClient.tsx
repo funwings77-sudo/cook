@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import type { TastingInput, TastingKind, TastingNote, TastingStats } from "@sotdam/shared";
 import { api } from "@/lib/api";
@@ -14,7 +13,6 @@ import { SplitView } from "@/components/SplitView";
 import { Sheet } from "@/components/Sheet";
 import { ConfirmCard } from "@/components/Cards";
 import { EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/states";
-import { ArrowLeft } from "@/components/Icons";
 import { ActionError, FilePick, PageHead, StarInput, useAction, useToast } from "@/components/v3ui";
 import { ScoreSlider } from "@/components/v4ui";
 
@@ -37,8 +35,7 @@ export function TastingsClient() {
 
   return (
     <Screen>
-      <Link href="/kitchen" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 내 주방</Link>
-      <PageHead title="시음 기록" sub="마셔 본 술·음료, 먹어 본 발효 음식을 나만 보는 기록장에 적어요."
+      <PageHead title="시음 기록" back="/kitchen" soft="마셔 보고 먹어 본" strong="맛을 기록해요" sub="마셔 본 술·음료, 먹어 본 발효 음식을 나만 보는 기록장에 적어요."
         action={user ? <SecondaryButton onClick={() => setEdit("new")}>+ 기록하기</SecondaryButton> : undefined} />
       <div className="mt-5">
         {!ready ? <Skeleton className="h-40" />

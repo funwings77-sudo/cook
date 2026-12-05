@@ -14,16 +14,16 @@ import { SplitView } from "@/components/SplitView";
 import { ConfirmCard, ResultCard } from "@/components/Cards";
 import { Field, PrimaryButton, Screen, SecondaryButton, inputCls } from "@/components/ui";
 import { EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/states";
-import { ArrowLeft } from "@/components/Icons";
 import { ActionError, useAction } from "@/components/v3ui";
 import { AdLabel, StatusPill } from "@/components/v4ui";
+import { TopBar } from "@/components/TopBar";
 
 export function TesterDetail({ id }: { id: number }) {
   const { user, ready } = useAuth();
   const q = useAsync(() => api.testers.get(id), [id, user?.id], ready && Number.isFinite(id));
   return (
     <Screen>
-      <Link href="/testers" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 체험단</Link>
+      <TopBar title="체험단" backHref="/testers" />
       {!ready || q.loading ? <Skeleton className="mt-4 h-96" />
         : q.error ? <div className="mt-4">{errorKind(q.error) === "notfound" ? <EmptyState emoji="📦" title="모집을 찾을 수 없어요" body="끝났거나 내려간 모집일 수 있어요." /> : <ErrorState error={q.error} onRetry={q.reload} />}</div>
         : q.data ? (

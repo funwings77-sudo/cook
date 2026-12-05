@@ -7,13 +7,14 @@ import { dayLabel } from "@/lib/labels";
 import { useIsAdult, useUser } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { testerAppStatusLabel, testerCampaignStatusLabel } from "@/lib/v4labels";
-import { SecondaryButton, TextButton } from "@/ui/Button";
+import { SecondaryButton } from "@/ui/Button";
 import { Cover } from "@/ui/Cover";
 import { Screen } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { glass, radius, usePalette } from "@/ui/theme";
 import { StatusPill } from "@/ui/V4";
+import { IconCircle } from "@/ui/V5";
 
 /** 체험단: 브랜드가 상품을 보내 주고 리뷰를 받는 모집. */
 export default function Testers() {
@@ -35,8 +36,8 @@ export default function Testers() {
     <Screen
       back
       title="체험단"
-      subtitle="상품을 먼저 써 보고 솔직한 리뷰를 남겨요."
-      right={user ? <TextButton label="내 체험단" onPress={() => router.push("/testers/mine")} /> : undefined}
+      headline={{ soft: "먼저 써 보고", strong: "솔직하게 리뷰해요" }}
+      right={user ? <IconCircle icon="gift-outline" label="내 체험단" onPress={() => router.push("/testers/mine")} /> : undefined}
       onRefresh={() => (page === 0 ? res.reload() : setPage(0))}
       refreshing={false}
     >

@@ -14,12 +14,12 @@ import { PaywallSheet } from "@/components/PaywallSheet";
 import { SplitView } from "@/components/SplitView";
 import { PrimaryButton, Screen, SecondaryButton } from "@/components/ui";
 import { ErrorState, Skeleton } from "@/components/states";
-import { ArrowLeft } from "@/components/Icons";
 import { ApiClientError } from "@sotdam/shared";
 import { ActionError, useAction } from "@/components/v3ui";
 import { TeamBanner } from "@/components/TeamBanner";
 import { LessonList } from "./LessonList";
 import { LiveCard } from "@/components/LiveCard";
+import { TopBar } from "@/components/TopBar";
 
 const accessText: Record<ClassLessons["access"], string> = {
   OWNED: "산 클래스예요. 모든 강의를 볼 수 있어요.",
@@ -37,7 +37,7 @@ export function ClassDetail({ id }: { id: number }) {
 
   return (
     <Screen>
-      <Link href="/classes" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 클래스 목록</Link>
+      <TopBar title="클래스" backHref="/classes" />
       {course.loading ? <Skeleton className="mt-4 h-80" /> : course.error || !course.data ? (
         <div className="mt-4"><ErrorState error={course.error ?? new Error("notfound")} onRetry={course.reload} /></div>
       ) : (

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import type { InventoryCategory, InventoryInput, InventoryItem, InventoryUseResult } from "@sotdam/shared";
 import { api } from "@/lib/api";
@@ -13,7 +12,6 @@ import { SplitView } from "@/components/SplitView";
 import { Sheet } from "@/components/Sheet";
 import { ConfirmCard, ResultCard } from "@/components/Cards";
 import { EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/states";
-import { ArrowLeft } from "@/components/Icons";
 import { ActionError, PageHead, useAction, useToast } from "@/components/v3ui";
 import { StatusPill } from "@/components/v4ui";
 
@@ -34,8 +32,7 @@ export function InventoryClient() {
 
   return (
     <Screen>
-      <Link href="/kitchen" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 내 주방</Link>
-      <PageHead title="재료 재고" sub="양조·제빵·발효 재료가 얼마나 남았는지 적어 둬요."
+      <PageHead title="재료 재고" back="/kitchen" soft="재료가 얼마나" strong="남았는지 적어요" sub="양조·제빵·발효 재료가 얼마나 남았는지 적어 둬요."
         action={user ? <SecondaryButton onClick={() => setEdit("new")}>+ 재료 넣기</SecondaryButton> : undefined} />
       <div className="mt-5">
         {!ready ? <Skeleton className="h-40" />

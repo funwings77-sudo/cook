@@ -23,7 +23,7 @@ export default function Coupons() {
   const [status, setStatus] = useState<"USABLE" | "ALL">("USABLE");
   const res = useAsync(() => api.promotions.myCoupons(status), [status, user?.id], !!user);
   return (
-    <Screen back title="내 쿠폰" subtitle="받은 쿠폰은 장바구니에서 주문할 때 골라 써요." onRefresh={res.reload} refreshing={false}>
+    <Screen back title="쿠폰" headline={{ soft: "주문할 때 쓰는", strong: "내 쿠폰" }} subtitle="받은 쿠폰은 장바구니에서 주문할 때 골라 써요." onRefresh={res.reload} refreshing={false}>
       {!user ? (
         <EmptyState icon="ticket-outline" title="로그인하면 쿠폰을 받을 수 있어요" action={<SecondaryButton label="로그인" onPress={() => requireLogin("쿠폰은 로그인하면 볼 수 있어요.")} />} />
       ) : (

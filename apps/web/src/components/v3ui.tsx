@@ -8,6 +8,8 @@ import { won } from "@sotdam/shared";
 import { errorKind, errorMessage } from "@/lib/errors";
 import { allergenLabel, badgeLabel, dietLabel } from "@/lib/labels";
 import { ArrowRight } from "./Icons";
+import { TopBar } from "./TopBar";
+import { Headline } from "./ui";
 
 /** "추정" 표시(DESIGN: 추정치는 항상 표시). */
 export function EstimateTag({ className = "" }: { className?: string }) {
@@ -167,15 +169,20 @@ export function Details({ summary = "자세히 보기", children, className = ""
   );
 }
 
-/** 페이지 머리말(세리프 큰 제목 + 한 줄 설명) */
-export function PageHead({ title, sub, action }: { title: ReactNode; sub?: ReactNode; action?: ReactNode }) {
+/**
+ * 탭이 아닌 화면의 머리말(DESIGN §10.4): 상단 막대(원형 뒤로 · 가운데 짧은 화면 이름 · 오른쪽 원형 버튼)
+ * → 두 톤 큰 제목(soft 첫 줄, strong 둘째 줄) → 한 줄 설명 → action(알약 버튼 등, 제목 아래 줄).
+ * back: 앱 안에서 지나온 화면이 없을 때 갈 곳(목록이나 상위 화면). bar={false}면 상단 막대 없이 제목만.
+ */
+export function PageHead({ title, soft, strong, sub, action, right, back = "/", bar = true }: {
+  title: ReactNode; soft?: ReactNode; strong?: ReactNode; sub?: ReactNode; action?: ReactNode; right?: ReactNode; back?: string; bar?: boolean;
+}) {
   return (
-    <div className="flex items-end justify-between gap-3 pt-2">
-      <div className="min-w-0">
-        <h1 className="text-[30px] font-extrabold leading-tight tracking-[-0.03em]">{title}</h1>
-        {sub && <p className="mt-1 text-muted">{sub}</p>}
-      </div>
-      {action}
-    </div>
+    <>
+      {bar && <TopBar title={title} backHref={back} right={right} />}
+      <Headline className="mt-2" soft={soft} strong={strong ?? title} />
+      {sub && <p className="mt-2 text-[15px] text-muted">{sub}</p>}
+      {action && <div className="mt-4 flex flex-wrap items-center gap-2">{action}</div>}
+    </>
   );
 }

@@ -13,7 +13,7 @@ export default function Magazine() {
   const p = usePalette();
   const res = useAsync(() => api.magazine.list(), []);
   return (
-    <Screen back title="매거진" subtitle="달마다 제철 이야기와 레시피를 묶어 보내요." onRefresh={res.reload} refreshing={false}>
+    <Screen back title="매거진" headline={{ soft: "달마다 보내는", strong: "제철 이야기" }} subtitle="제철 이야기와 레시피를 한 호에 묶었어요." onRefresh={res.reload} refreshing={false}>
       {res.loading && !res.data ? (
         <View style={{ gap: 12 }}>
           <Skeleton height={200} />

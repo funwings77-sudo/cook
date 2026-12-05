@@ -317,5 +317,104 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Citrongr%C3%A6s,_chili,_ingef%C3%A6r_og_hvidl%C3%B8g.jpg",
   "note": null
+ },
+ {
+  "kind": "PRODUCT",
+  "key": "전통 누룩 500g",
+  "file": "guide-handling-nuruk.jpg",
+  "title": "Geumjeongsanseong Makgeolli 06.jpg",
+  "author": "Republic of Korea (Korea.net)",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geumjeongsanseong_Makgeolli_06.jpg",
+  "note": null
+ },
+ {
+  "kind": "PRODUCT",
+  "key": "전통 누룩 1kg 대용량",
+  "file": "guide-handling-nuruk.jpg",
+  "title": "Geumjeongsanseong Makgeolli 06.jpg",
+  "author": "Republic of Korea (Korea.net)",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geumjeongsanseong_Makgeolli_06.jpg",
+  "note": null
+ },
+ {
+  "kind": "PRODUCT",
+  "key": "우리밀 막누룩 1kg",
+  "file": "product-nuruk.jpg",
+  "title": "Nuruk.jpg",
+  "author": "Eugene Kim",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nuruk.jpg",
+  "note": null
+ },
+ {
+  "kind": "PRODUCT",
+  "key": "이화곡(쌀누룩 덩이) 300g",
+  "file": "product-nuruk.jpg",
+  "title": "Nuruk.jpg",
+  "author": "Eugene Kim",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nuruk.jpg",
+  "note": "비슷한 누룩 덩이 사진"
+ },
+ {
+  "kind": "PRODUCT",
+  "key": "보리 엿기름 500g",
+  "file": "product-malt.jpg",
+  "title": "Crystal Malt 80L.jpg",
+  "author": "ArnOlson",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crystal_Malt_80L.jpg",
+  "note": "엿기름과 같은 싹 틔워 말린 보리"
+ },
+ {
+  "kind": "PRODUCT",
+  "key": "면보·발효통 세트",
+  "file": "product-cloth-set.jpg",
+  "title": "Cheesecloth on Sauerkraut (5504152472).jpg",
+  "author": "Veganbaking.net from USA",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cheesecloth_on_Sauerkraut_(5504152472).jpg",
+  "note": "면보를 씌운 발효 병"
+ },
+ {
+  "kind": "PRODUCT",
+  "key": "무쇠 냄비 24cm",
+  "file": "product-dutch-oven.jpg",
+  "title": "Sourdough bread baked in cast iron dutch oven.jpg",
+  "author": "Nutrition, Food Safety & Health",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sourdough_bread_baked_in_cast_iron_dutch_oven.jpg",
+  "note": null
+ },
+ {
+  "kind": "PRODUCT",
+  "key": "스테인리스 반죽 스크래퍼",
+  "file": "product-bench-scraper.jpg",
+  "title": "BenchScraper.JPG",
+  "author": "Schnolle",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:BenchScraper.JPG",
+  "note": null
+ },
+ {
+  "kind": "PRODUCT",
+  "key": "솔뫼 생막걸리 750ml ×2",
+  "file": "guide-makgeolli.jpg",
+  "title": "Makgeolri.jpg",
+  "author": "OpenCage",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Makgeolri.jpg",
+  "note": "예시 사진(상품 병 사진 아님)"
  }
 ]

@@ -106,7 +106,7 @@ export function SearchClient() {
     <Screen>
       <TopBar back={false} title="찾기" />
       <Headline className="mt-2" soft="어떤 요리를" strong="찾아볼까요?" />
-      <div className="sticky top-0 z-30 -mx-[18px] px-[18px] pb-3 pt-4">
+      <div className="sticky-band sticky top-0 z-30 -mx-[18px] px-[18px] pb-3 pt-4">
         <h2 className="sr-only">레시피 찾기</h2>
         <label className="glass flex h-14 items-center gap-3 rounded-full pl-5 pr-1 shadow-soft">
           <PotIcon size={22} className="shrink-0 text-muted" />

@@ -8,6 +8,7 @@ import { useAsync } from "@/lib/hooks";
 import { minutesText } from "@/lib/format";
 import { Cover } from "@/components/Cover";
 import { Screen } from "@/components/ui";
+import { PageHead } from "@/components/v3ui";
 import { CardGridSkeleton, EmptyState, ErrorState } from "@/components/states";
 
 export function ExperiencesClient() {
@@ -17,8 +18,7 @@ export function ExperiencesClient() {
   const list = (q.data ?? []).filter((e) => !e.adultOnly || user?.adultVerified);
   return (
     <Screen>
-      <h1 className="screen-title">체험</h1>
-      <p className="mt-1 text-muted">양조장과 쿠킹 스튜디오에서 직접 만들어 봐요.</p>
+      <PageHead title="체험" soft="양조장과 스튜디오에서" strong="직접 만들어 봐요" />
       <div className="mt-6">
         {q.loading || !ready ? <CardGridSkeleton count={4} /> : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
           : !list.length ? <EmptyState emoji="🏡" title="지금 열린 체험이 없어요" body="곧 새로운 체험이 올라와요." />

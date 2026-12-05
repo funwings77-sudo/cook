@@ -17,7 +17,7 @@ export default function Ranking() {
   const res = useAsync(() => api.recipes.ranking({ period, category, size: 30 }), [period, category]);
   const items = (res.data ?? []).filter((e) => adult || !e.recipe.adultOnly);
   return (
-    <Screen back title="인기 랭킹" subtitle="많이 저장하고 끝까지 만든 레시피예요." onRefresh={res.reload} refreshing={false}>
+    <Screen back title="랭킹" headline={{ soft: "많이 저장하고 끝까지 만든", strong: "인기 레시피" }} onRefresh={res.reload} refreshing={false}>
       <View style={{ flexDirection: "row", gap: 8 }}>
         <View style={{ flex: 1 }}>
           <Chip label="이번 주" selected={period === "WEEK"} onPress={() => setPeriod("WEEK")} />

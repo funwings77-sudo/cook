@@ -32,8 +32,8 @@ export default function JobDetail() {
   return (
     <Screen
       back
-      title={j.title}
-      subtitle={`${j.studio.name} · ${j.region}`}
+      title="공고"
+      headline={{ soft: `${j.studio.name} · ${j.region}`, strong: j.title }}
       footer={
         applied ? (
           <SecondaryButton label="내 지원 보기" icon="checkmark" onPress={() => router.push("/jobs/applications")} />

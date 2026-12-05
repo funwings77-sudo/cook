@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { RecipeCard, RecipeCollection } from "@sotdam/shared";
@@ -12,7 +11,7 @@ import { ConfirmCard } from "@/components/Cards";
 import { EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/states";
 import { RecipeCardView } from "@/components/RecipeCard";
 import { ActionError, useAction, useToast } from "@/components/v3ui";
-import { ArrowLeft } from "@/components/Icons";
+import { TopBar } from "@/components/TopBar";
 
 export function CollectionDetail({ id }: { id: number }) {
   const { user, ready } = useAuth();
@@ -40,7 +39,7 @@ export function CollectionDetail({ id }: { id: number }) {
 
   return (
     <Screen>
-      <Link href="/me/collections" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 레시피 박스</Link>
+      <TopBar title="레시피 박스" backHref="/me/collections" />
       {!ready ? <Skeleton className="mt-4 h-64" /> : !user ? <div className="mt-4"><LoginPrompt what="레시피 박스를 볼 수 있어요" next={`/me/collections/${id}`} /></div>
         : q.loading && !box ? <Skeleton className="mt-4 h-64" /> : q.error && !box ? <div className="mt-4"><ErrorState error={q.error} onRetry={q.reload} /></div>
         : box ? (

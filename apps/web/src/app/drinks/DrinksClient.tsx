@@ -37,7 +37,7 @@ export function DrinksClient() {
   const list = visible.filter((d) => kind === "ALL" || (kind === "SOFT" ? !d.alcoholic : d.alcoholic));
   return (
     <Screen>
-      <PageHead title="음료 페어링" sub="음식 맛에 어울리는 음료를 골라 봐요. 직접 빚는 법도 있어요." />
+      <PageHead title="음료 페어링" soft="음식에 어울리는" strong="음료를 골라요" sub="음식 맛에 어울리는 음료를 골라 봐요. 직접 빚는 법도 있어요." />
       {adult && (
         <div className="mt-5 flex gap-2">
           <Chip selected={kind === "ALL"} onClick={() => setKind("ALL")}>모두</Chip>

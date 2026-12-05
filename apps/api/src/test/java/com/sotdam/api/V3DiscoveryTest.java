@@ -344,7 +344,7 @@ class V3DiscoveryTest {
     @Test @Order(11)
     void seedPhotosAreAttachedAndCredited() throws Exception {
         JsonNode credits = get("/credits/images");
-        assertThat(credits.size()).isEqualTo(29);
+        assertThat(credits.size()).isEqualTo(38); // 레시피·클래스·가이드 29 + 마켓 상품 9
         for (JsonNode c : credits) {
             assertThat(c.get("author").asText()).isNotBlank();
             assertThat(c.get("license").asText()).isNotBlank();
@@ -357,5 +357,13 @@ class V3DiscoveryTest {
         assertThat(img.statusCode()).isEqualTo(200);
         assertThat(img.headers().firstValue("Content-Type").orElse("")).startsWith("image/jpeg");
         assertThat(get("/guides/makgeolli", login("user@sotdam.dev")).get("coverUrl").asText()).endsWith("/seed/guide-makgeolli.jpg");
+        boolean scraper = false;
+        for (JsonNode p : get("/products")) {
+            if ("스테인리스 반죽 스크래퍼".equals(p.get("title").asText())) {
+                scraper = true;
+                assertThat(p.get("imageUrl").asText()).endsWith("/seed/product-bench-scraper.jpg");
+            }
+        }
+        assertThat(scraper).isTrue();
     }
 }

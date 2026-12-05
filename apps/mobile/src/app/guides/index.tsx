@@ -31,7 +31,7 @@ export default function Guides() {
   const res = useAsync(() => api.guides.list({ type, q: q || undefined }), [type, q, user?.id, adult]);
   const types = GUIDE_TYPES.filter((t) => adult || t !== "FOLK_DRINK");
   return (
-    <Screen back title="가이드" subtitle="기법·손질·발효 기초를 쉬운 말로 정리했어요.">
+    <Screen back title="가이드" headline={{ soft: "기법·손질·발효", strong: "기초부터 쉽게" }}>
       <Field placeholder="찾기 (예: 누룩, 칼질)" value={text} onChangeText={setText} returnKeyType="search" accessibilityLabel="가이드 찾기" />
       <View style={styles.wrap}>
         <Chip label="전체" selected={!type} onPress={() => setType(undefined)} />

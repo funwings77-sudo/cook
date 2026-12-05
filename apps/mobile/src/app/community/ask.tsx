@@ -62,7 +62,7 @@ export default function Ask() {
   const valid = title.trim().length >= 2 && body.trim().length >= 5;
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <Screen back title="질문하기" footer={<PrimaryButton label={expert ? "전문가에게 묻기" : "올리기"} onPress={submit} disabled={!valid} loading={busy} />}>
+      <Screen back title="질문하기" headline={{ soft: "궁금한 것을", strong: "물어보세요" }} footer={<PrimaryButton label={expert ? "전문가에게 묻기" : "올리기"} onPress={submit} disabled={!valid} loading={busy} />}>
         <View style={styles.wrap}>
           {BOARDS.map((b) => (
             <Chip key={b} label={boardLabel[b]} selected={board === b} onPress={() => setBoard(b)} />

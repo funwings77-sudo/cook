@@ -72,7 +72,7 @@ export default function NewBatch() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <Screen back title="새 병 시작" subtitle="무엇을 담갔나요? 날짜를 세고 할 일을 알려 드려요." footer={<PrimaryButton label="오늘부터 시작" onPress={create} disabled={!name.trim()} loading={busy} />}>
+      <Screen back title="새 병" headline={{ soft: "오늘부터", strong: "새 병을 담가요" }} subtitle="무엇을 담갔나요? 날짜를 세고 할 일을 알려 드려요." footer={<PrimaryButton label="오늘부터 시작" onPress={create} disabled={!name.trim()} loading={busy} />}>
         <Text variant="bodyBold">종류</Text>
         <View style={styles.wrap}>
           {kinds.map((k) => (

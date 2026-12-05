@@ -30,7 +30,7 @@ export default function MyTesters() {
   const [review, setReview] = useState<TesterApplication | null>(null);
   const replace = (a: TesterApplication) => setList(items.map((x) => (x.id === a.id ? a : x)));
   return (
-    <Screen back title="내 체험단" onRefresh={() => (setList(null), res.reload())} refreshing={false}>
+    <Screen back title="내 체험단" headline={{ soft: "지원한 체험단을", strong: "한눈에 봐요" }} onRefresh={() => (setList(null), res.reload())} refreshing={false}>
       {!user ? (
         <EmptyState icon="gift-outline" title="로그인하면 체험단에 지원할 수 있어요" action={<SecondaryButton label="로그인" onPress={() => requireLogin("체험단은 로그인하면 쓸 수 있어요.")} />} />
       ) : res.loading && !res.data ? (

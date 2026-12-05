@@ -80,6 +80,7 @@ export default function Shopping() {
     <Screen
       back
       title="장보기"
+      headline={{ soft: "사야 할 재료를", strong: "하나씩 지워요" }}
       subtitle={list.items.length ? `${left}개 남았어요 · 예상 ${won(list.estTotalKrw)} (추정)` : undefined}
       footer={
         checkedCount ? (

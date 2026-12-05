@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { HomeIcon, PotIcon, SearchIcon, UserIcon } from "./Icons";
+import { useTrackNavigation } from "./TopBar";
 import { useAuth } from "@/lib/auth";
 import { useUnreadCount } from "@/lib/notifications";
 
@@ -52,6 +53,7 @@ export function Nav() {
   const path = usePathname() ?? "/";
   const { user, ready } = useAuth();
   const unread = useUnreadCount(ready && !!user);
+  useTrackNavigation();
   // 레시피 상세는 하단 탭 대신 떠 있는 '요리 시작' 알약을 쓴다(DESIGN §10.4)
   if (isFocusMode(path) || /^\/recipes\/[^/]+\/?$/.test(path)) return null;
 

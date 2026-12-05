@@ -42,7 +42,7 @@ export default function BrewRecipes() {
   );
   const shown = items.filter((r) => adult || !ALCOHOL_BATCH_KINDS.includes(r.kind));
   return (
-    <Screen back title="양조 레시피" subtitle="다른 사람이 공유한 기록을 내 병으로 복사해 시작해요." onRefresh={() => (page === 0 ? res.reload() : setPage(0))} refreshing={false}>
+    <Screen back title="양조 레시피" headline={{ soft: "다른 사람의 기록으로", strong: "나도 담가 봐요" }} subtitle="공유된 기록을 내 병으로 복사해 시작해요." onRefresh={() => (page === 0 ? res.reload() : setPage(0))} refreshing={false}>
       <Field placeholder="찾기 (예: 삼양주, 사과)" value={text} onChangeText={setText} returnKeyType="search" accessibilityLabel="양조 레시피 찾기" />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.hscroll}>
         <Chip label="모두" selected={!kind} onPress={() => setKind(undefined)} />

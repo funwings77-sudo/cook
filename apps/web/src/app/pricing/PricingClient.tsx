@@ -9,6 +9,7 @@ import { useCheckout } from "@/lib/checkout";
 import { useAsync } from "@/lib/hooks";
 import { PrimaryButton, Screen, SecondaryButton } from "@/components/ui";
 import { ErrorState, Skeleton } from "@/components/states";
+import { PageHead } from "@/components/v3ui";
 
 const savings = (p: Plan) => (p.monthlyKrw > 0 ? Math.round((1 - p.yearlyKrw / (p.monthlyKrw * 12)) * 100) : 0);
 
@@ -38,8 +39,7 @@ export function PricingClient() {
 
   return (
     <Screen>
-      <h1 className="screen-title">요금제</h1>
-      <p className="mt-1 text-muted">무료로도 충분히 요리할 수 있어요. 더 많이 쓰고 싶을 때 구독해요.</p>
+      <PageHead title="요금제" back="/me" soft="무료로도 충분하고," strong="더 쓰고 싶으면 구독" sub="무료로도 충분히 요리할 수 있어요. 더 많이 쓰고 싶을 때 구독해요." />
 
       <div role="radiogroup" aria-label="결제 주기" className="mt-5 inline-flex rounded-[28px] bg-stone p-1">
         {(["MONTHLY", "YEARLY"] as const).map((p) => (

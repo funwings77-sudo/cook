@@ -41,7 +41,7 @@ export default function IngredientGuide() {
     .slice(0, 6);
   const n = i.per100g;
   return (
-    <Screen back title={i.name} subtitle={ingredientGroupLabel[i.group]}>
+    <Screen back title="재료" headline={{ soft: ingredientGroupLabel[i.group], strong: i.name }}>
       <View style={styles.wrap}>
         {i.diets.map((d) => (
           <Pill key={d} label={dietLabel[d]} strong />

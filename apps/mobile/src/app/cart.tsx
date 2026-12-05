@@ -63,6 +63,7 @@ export default function Cart() {
     <Screen
       back
       title="장바구니"
+      headline={{ soft: "담아 둔 물건을", strong: "확인해요" }}
       footer={items.length ? <PrimaryButton label={`${won(payable)} 주문하기`} onPress={() => requireLogin("주문하려면 로그인이 필요해요.") && setConfirm(true)} /> : undefined}
     >
       {items.length ? (

@@ -15,7 +15,7 @@ export function MagazineClient() {
   const [first, ...rest] = q.data ?? [];
   return (
     <Screen>
-      <PageHead title="매거진" sub="매달 한 권, 계절의 레시피와 발효 이야기를 엮어요." />
+      <PageHead title="매거진" soft="매달 한 권," strong="계절을 담은 매거진" sub="매달 한 권, 계절의 레시피와 발효 이야기를 엮어요." />
       <div className="mt-6">
         {!ready || q.loading ? <div className="space-y-3"><Skeleton className="h-72" /><Skeleton className="h-40" /></div>
           : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
