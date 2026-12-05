@@ -7,6 +7,7 @@ import type {
   UploadPurpose, Upload, CookLog, ClassLesson,
 } from "./types";
 import { v3Endpoints, mergeApi } from "./v3api";
+import { v4Endpoints } from "./v4api";
 
 /** 웹·앱·콘솔이 함께 쓰는 얇은 fetch 클라이언트. 토큰 저장 방식은 각 앱이 주입한다. */
 export class ApiClientError extends Error {
@@ -52,7 +53,8 @@ export function createApi(opts: ClientOptions) {
   const patch = <T>(p: string, b?: unknown) => req<T>("PATCH", p, b ?? {});
   const del = <T>(p: string) => req<T>("DELETE", p);
 
-  return mergeApi({
+  const http = { get, post, put, patch, del };
+  return mergeApi(mergeApi({
     auth: {
       signup: (b: { email: string; password: string; displayName: string; asRole?: "CREATOR" | "BUSINESS" }) => post<AuthResponse>("/auth/signup", b),
       login: (b: { email: string; password: string }) => post<AuthResponse>("/auth/login", b),
@@ -195,7 +197,7 @@ export function createApi(opts: ClientOptions) {
       payments: (q?: { status?: PaymentIntent["status"]; page?: number }) => get<Page<PaymentIntent & { userId: number; paymentKey?: string; method?: string }>>("/master/payments", q),
       cancelPayment: (orderNo: string, reason: string) => post<PaymentIntent>(`/master/payments/${orderNo}/cancel`, { reason }),
     },
-  }, v3Endpoints({ get, post, put, patch, del }));
+  }, v3Endpoints(http)), v4Endpoints(http));
 }
 export type Api = ReturnType<typeof createApi>;
 
@@ -213,6 +215,7 @@ export interface StudioCampaign {
   landingRecipeId?: number;
   landingProductId?: number;
   targetCategory?: Category;
+  targeting?: import("./types").AdTargeting; // v4 문맥 타기팅(선택)
   status: "PENDING" | "ACTIVE" | "PAUSED" | "REJECTED" | "ENDED";
   spentKrw: number;
   impressions: number;

@@ -32,6 +32,7 @@ export interface SeasonalFeed {
   ingredients: IngredientInfo[];
   recipes: RecipeCard[];
   guides: GuideCard[];
+  drinks?: import("./v4").SeasonalDrink[]; // v4 이 달의 절기·명절 음료(술은 성인만)
 }
 export interface RankingEntry { rank: number; delta: number | null; recipe: RecipeCard } // delta: 지난 기간 대비 순위 변화(null=새로 진입)
 
@@ -43,6 +44,8 @@ export interface RecipeQueryV3 {
   maxCostKrw?: number; // 1인분 재료비 상한
   course?: Course;
   servings?: number; // 인원(가족 수) — 결과의 재료비를 이 인원 기준으로 다시 계산
+  region?: string; // v4 향토 지역
+  sponsored?: boolean; // v4 false면 협찬 레시피 빼기
 }
 
 // ───────── 가이드(기법·손질·민속주 아카이브·안전) ─────────

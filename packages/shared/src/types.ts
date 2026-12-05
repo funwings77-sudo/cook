@@ -90,6 +90,10 @@ export interface RecipeCard {
   diets?: Diet[]; // 채식·비건·저탄수 등
   course?: Course; // 밥·국·반찬 조합 식단용
   cookPhotoCount?: number; // 공개 조리 인증 수
+  // v4
+  region?: string; // 향토 지역(예: "전라도", "Provence") — 나라 안 지역 필터
+  sponsor?: import("./v4").SponsorLabel; // 브랜드 협찬 레시피면 '광고' 표시
+  flavors?: import("./v4").FlavorTag[]; // 재료로 자동 판정(페어링용)
 }
 export interface RecipeDetail extends RecipeCard {
   summary: string;
@@ -139,6 +143,9 @@ export interface FermentBatch {
   stats?: BatchStats;
   feedEveryHours?: number; // 사워도우 스타터 먹이 주기
   nextFeedAt?: string;
+  style?: string; // v4 스타일 가이드 코드(FermentStyle.code)
+  styleCheck?: { og?: "IN" | "LOW" | "HIGH"; fg?: "IN" | "LOW" | "HIGH"; abv?: "IN" | "LOW" | "HIGH" }; // v4 스타일 범위 비교
+  deviceConnected?: boolean; // v4 측정 기기 토큰 있음
   rating?: number; // 끝낼 때 별점
   finishNote?: string;
 }
@@ -178,7 +185,8 @@ export interface Subscription {
 
 // ───────── 단품 · 클래스 · 체험 · 커머스 ─────────
 export type PurchaseKind = "RECIPE" | "CLASS" | "TIP" | "SUBSCRIPTION" | "ORDER" | "BOOKING" | "PARTNER_PRO" | "DATA_API"
-  | "JOB_POST" | "HIRING_PLAN" | "TEAM_SEATS" | "API_PLAN";
+  | "JOB_POST" | "HIRING_PLAN" | "TEAM_SEATS" | "API_PLAN"
+  | "LIVE" | "SPONSORSHIP"; // v4
 export interface ClassCourse {
   id: number; title: string; coverUrl: string; creator: CreatorSummary;
   lessons: number; minutes: number; priceKrw: number; level: Level; includedInMaster: boolean; summary: string;
@@ -199,6 +207,11 @@ export interface Product {
   nutrition?: { kcal: number; carbs: number; protein: number; fat: number; sodiumMg: number; per: string };
   allergens?: Allergen[];
   ingredientsText?: string; // 원재료명
+  // v4
+  barcode?: string; // 판매자가 입력한 상품 바코드(EAN-13 등, 마켓 상품 안에서만 찾음)
+  reviewStatus?: import("./v4").ProductReviewStatus; // 입점 심사(새 상품은 PENDING_REVIEW → 마스터 승인 뒤 공개)
+  rating?: number; reviewCount?: number; // 상품 리뷰(체험단 포함)
+  tools?: string[]; // 주방용품이면 어떤 도구인지(예: "무쇠팬") — 레시피 도구 연결
 }
 export interface OrderRequest { items: { productId: number; qty: number }[]; attributionRecipeId?: number; channel: "WEB_PG" }
 
@@ -225,18 +238,21 @@ export interface MyBooking { id: number; experienceId: number; experience: strin
  * 앱은 디지털 상품(구독·레시피·클래스·응원)을 인앱결제로만 사고, 실물 상품(ORDER)·체험(BOOKING)만 이 흐름을 쓴다(returnTo: "app").
  */
 export type CheckoutKind = "SUBSCRIPTION" | "RECIPE" | "CLASS" | "TIP" | "ORDER" | "BOOKING" | "PARTNER_PRO"
-  | "JOB_POST" | "HIRING_PLAN" | "TEAM_SEATS" | "API_PLAN"; // v3 사업자(B2B) 상품 — 웹 결제 전용
+  | "JOB_POST" | "HIRING_PLAN" | "TEAM_SEATS" | "API_PLAN" // v3 사업자(B2B) 상품 — 웹 결제 전용
+  | "LIVE" | "SPONSORSHIP"; // v4: 라이브 강좌(앱은 인앱결제 상품 없음 → 웹 결제), 브랜드 협찬비(웹 결제 전용)
 export type CheckoutRequest = { returnTo?: "web" | "app" } & (
   | { kind: "SUBSCRIPTION"; plan: Exclude<PlanCode, "FREE">; period: BillingPeriod }
   | { kind: "RECIPE" | "CLASS"; targetId: number }
   | { kind: "TIP"; targetId: number; amountKrw: number }
-  | { kind: "ORDER"; items: { productId: number; qty: number }[]; attributionRecipeId?: number }
+  | { kind: "ORDER"; items: { productId: number; qty: number }[]; attributionRecipeId?: number; couponIds?: number[] } // v4 couponIds: 받은 판촉 쿠폰
   | { kind: "BOOKING"; experienceId: number; slotId: number; people: number }
   | { kind: "PARTNER_PRO" }
   | { kind: "JOB_POST"; jobId: number } // 공고 1건 30일 게시
   | { kind: "HIRING_PLAN" } // 채용 이용권 1개월(공고 무제한 + 상단 노출)
   | { kind: "TEAM_SEATS"; seats: number; months: 1 | 3 | 6 | 12 } // 팀 이용권(직원 교육)
   | { kind: "API_PLAN"; plan: "PRO" } // 데이터 API 프로 1개월
+  | { kind: "LIVE"; liveId: number } // v4 라이브 강좌 1회
+  | { kind: "SPONSORSHIP"; applicationId: number } // v4 협찬 지원 수락 = 협찬비 결제
 );
 export interface PaymentIntent {
   orderNo: string; // 토스 orderId로 그대로 쓴다
@@ -288,11 +304,15 @@ export type NotificationType =
   // v3
   | "BATCH_STEP" | "STARTER_FEED" | "NEW_ANSWER" | "ANSWER_ACCEPTED" | "EXPERT_QUESTION" | "COOK_REPLY" | "COOK_LIKED"
   | "NEW_FOLLOWER" | "NEW_RECIPE" | "ASSIGNMENT_SUBMITTED" | "ASSIGNMENT_GRADED" | "CERTIFICATE_ISSUED"
-  | "JOB_APPLICATION" | "APPLICATION_STATUS" | "TEAM_INVITE" | "REPORT_RESOLVED" | "MEAL_PLAN_READY";
+  | "JOB_APPLICATION" | "APPLICATION_STATUS" | "TEAM_INVITE" | "REPORT_RESOLVED" | "MEAL_PLAN_READY"
+  // v4
+  | "LIVE_STARTING" | "LIVE_CANCELED" | "LIVE_REPLAY" | "COUPON_EXPIRING" | "SPONSOR_APPLICATION" | "SPONSOR_STATUS"
+  | "TESTER_APPLICATION" | "TESTER_SELECTED" | "PRODUCT_REVIEWED" | "MAGAZINE_ISSUE" | "INVENTORY_LOW" | "INVENTORY_EXPIRING" | "BREW_RECIPE_CLONED";
 export interface AppNotification { id: number; type: NotificationType; title: string; body: string; link?: string; read: boolean; createdAt: string }
 
 export type UploadPurpose = "RECIPE_COVER" | "RECIPE_STEP" | "COOK_PHOTO" | "AVATAR" | "PRODUCT" | "EXPERIENCE" | "CLASS_COVER" | "CAMPAIGN" | "LESSON_VIDEO"
-  | "COOK_VIDEO" | "COMMUNITY" | "BATCH_PHOTO" | "ASSIGNMENT" | "IMPORT_IMAGE" | "GUIDE"; // v3
+  | "COOK_VIDEO" | "COMMUNITY" | "BATCH_PHOTO" | "ASSIGNMENT" | "IMPORT_IMAGE" | "GUIDE" // v3
+  | "LIVE_COVER" | "MAGAZINE" | "TESTER_REVIEW" | "TASTING"; // v4 (TASTING은 비공개 서명 URL)
 /** 이미지 10MB(jpeg·png·webp·heic), 강의 영상 500MB(mp4). url은 바로 <img src>에 쓴다(COOK_PHOTO·LESSON_VIDEO는 서명된 URL). */
 export interface Upload { id: string; url: string; purpose: UploadPurpose; contentType: string; bytes: number }
 
@@ -303,6 +323,8 @@ export interface CookLog {
 
 // ───────── 광고(브랜드 솔루션) ─────────
 export type Placement = "FEED" | "RECIPE_INGREDIENT" | "SEARCH_TOP" | "SHORTS"; // SHORTS: 숏폼 8개당 1개(FREE만)
+/** v4 문맥 타기팅: 캠페인에 붙이면 그 재료·나라·지역의 레시피 화면에서 우선 노출(비면 전체) */
+export interface AdTargeting { ingredientSlugs?: string[]; countries?: string[]; regions?: string[] }
 export type BillingModel = "CPM" | "CPC" | "CPCOOK" | "FLAT";
 export interface AdSlot {
   kind: "AD";
@@ -342,7 +364,9 @@ export type RevenueStream =
   | "TIEUP"
   | "DATA_LICENSE"
   | "DATA_API" // v3 데이터 API 매출 중 동의 크리에이터 몫
-  | "TEAM_POOL"; // v3 팀 이용권 매출 중 클래스 크리에이터 몫(시청 분 기준)
+  | "TEAM_POOL" // v3 팀 이용권 매출 중 클래스 크리에이터 몫(시청 분 기준)
+  | "LIVE_SALE" // v4 라이브 강좌 판매(크리에이터 몫)
+  | "SPONSORSHIP"; // v4 브랜드 협찬비 중 크리에이터 몫(85%)
 
 export interface Statement {
   id: number;
