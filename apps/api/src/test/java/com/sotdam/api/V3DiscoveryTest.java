@@ -321,4 +321,23 @@ class V3DiscoveryTest {
         body.put("group", "NOT_A_GROUP");
         assertThat(call("PUT", "/master/ingredients/tofu", master, body).status()).isEqualTo(422);
     }
+
+    @Test @Order(10)
+    void malformedRequestsAre400Not500() throws Exception {
+        String token = login("business@sotdam.dev");
+        // UTF-8이 아닌 바이트(CP949 '공')가 섞인 본문
+        var raw = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/v1/studio/jobs"))
+                .header("Content-Type", "application/json").header("Authorization", "Bearer " + token)
+                .POST(HttpRequest.BodyPublishers.ofByteArray(new byte[]{'{', '"', 't', 'i', 't', 'l', 'e', '"', ':', '"', (byte) 0xb0, (byte) 0xf8, '"', '}'})).build();
+        HttpResponse<String> r = http.send(raw, HttpResponse.BodyHandlers.ofString());
+        assertThat(r.statusCode()).isEqualTo(400);
+        assertThat(Json.MAPPER.readTree(r.body()).get("code").asText()).isEqualTo("BAD_REQUEST");
+
+        var broken = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/v1/studio/jobs"))
+                .header("Content-Type", "application/json").header("Authorization", "Bearer " + token)
+                .POST(HttpRequest.BodyPublishers.ofString("{not json")).build();
+        assertThat(http.send(broken, HttpResponse.BodyHandlers.ofString()).statusCode()).isEqualTo(400);
+
+        assertThat(call("GET", "/recipes?page=abc", null, null).status()).isEqualTo(400);
+    }
 }

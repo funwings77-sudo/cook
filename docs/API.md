@@ -184,3 +184,4 @@
 - `AI_UNAVAILABLE`(503): AI 키 없이 사진 가져오기
 - `URL_BLOCKED`(422): 가져오기 링크가 내부망·사설 IP·비표준 포트
 - `NOT_ELIGIBLE`(409): 수료 조건 미달(`fields.remaining…`)
+- `BAD_REQUEST`(400): 깨진 JSON·UTF-8이 아닌 본문·빠지거나 형식이 틀린 쿼리 값. `METHOD_NOT_ALLOWED`(405), `UNSUPPORTED_MEDIA_TYPE`(415)
