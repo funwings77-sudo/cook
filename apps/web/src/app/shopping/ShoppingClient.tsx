@@ -16,6 +16,7 @@ import { ConfirmCard } from "@/components/Cards";
 import { EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/states";
 import { ActionError, EstimateTag, PageHead, useAction, useToast } from "@/components/v3ui";
 import { CheckIcon, XIcon } from "@/components/Icons";
+import { useCouponPicker } from "@/components/v4ui";
 
 export function ShoppingClient() {
   const { user, ready } = useAuth();
@@ -199,6 +200,8 @@ function Pane({ list, onChange }: { list: ShoppingList | null; onChange: (l: Sho
     writeCart(cur);
   }
   const total = (lines ?? []).reduce((s, l) => s + l.qty * l.priceKrw, 0);
+  const coupons = useCouponPicker(lines ?? [], !!user && confirm && !!lines?.length);
+  const pay = Math.max(0, total - coupons.discount);
 
   return (
     <div className="space-y-4">
@@ -215,17 +218,19 @@ function Pane({ list, onChange }: { list: ShoppingList | null; onChange: (l: Sho
         <ActionError className="mt-2" error={act.error} />
         {checkout.error && <p role="alert" className="mt-2 font-semibold">{checkout.error}</p>}
       </section>
-      <ConfirmCard open={confirm} title="이 상품으로 주문할까요?" confirmLabel={`${won(total)} 주문하기`} busy={checkout.busy}
+      <ConfirmCard open={confirm} title="이 상품으로 주문할까요?" confirmLabel={`${won(pay)} 주문하기`} busy={checkout.busy}
         points={[
           ...(lines ?? []).slice(0, 5).map((l) => `${l.title} × ${l.qty} · ${won(l.priceKrw * l.qty)}`),
           ...((lines?.length ?? 0) > 5 ? [`그 밖에 ${(lines?.length ?? 0) - 5}개`] : []),
+          ...(coupons.node ? [coupons.node] : []),
+          ...(coupons.discount ? [`쿠폰 할인 −${won(coupons.discount)} (최종 금액은 결제 페이지에서 확인해요)`] : []),
           "결제 페이지에서 한 번 더 확인해요. 배송비는 판매자 안내를 따라요.",
         ]}
         onCancel={() => setConfirm(false)}
         onConfirm={async () => {
           if (!lines) return;
-          await checkout.start({ kind: "ORDER", items: lines.map((l) => ({ productId: l.productId, qty: l.qty })) }, {
-            loggedIn: !!user, onDone: () => { setConfirm(false); setMsg("주문했어요. 산 재료는 체크해 두세요."); void api.shopping.get().then(onChange, () => undefined); },
+          await checkout.start({ kind: "ORDER", items: lines.map((l) => ({ productId: l.productId, qty: l.qty })), couponIds: coupons.couponIds.length ? coupons.couponIds : undefined }, {
+            loggedIn: !!user, onDone: () => { setConfirm(false); coupons.reset(); setMsg("주문했어요. 산 재료는 체크해 두세요."); void api.shopping.get().then(onChange, () => undefined); },
           });
         }} />
       {lines && <p className="text-[14px]"><button type="button" onClick={() => { toCart(); setMsg("장바구니에 담았어요."); }} className="min-h-12 font-semibold underline">대신 장바구니에 담기</button> · <Link href="/shop" className="font-semibold underline">장바구니 보기</Link></p>}

@@ -152,6 +152,18 @@ export default function Me() {
       </View>
 
       <View style={[styles.list, { borderColor: p.line }]}>
+        <Row icon="tv-outline" label="라이브" onPress={() => router.push("/lives")} />
+        <View style={[styles.divider, { backgroundColor: p.line }]} />
+        <Row icon="newspaper-outline" label="매거진" onPress={() => router.push("/magazine")} />
+        <View style={[styles.divider, { backgroundColor: p.line }]} />
+        <Row icon="gift-outline" label="체험단" onPress={() => router.push("/testers")} />
+        <View style={[styles.divider, { backgroundColor: p.line }]} />
+        <Row icon="ticket-outline" label="내 쿠폰" onPress={need("쿠폰은 로그인하면 볼 수 있어요.", () => router.push("/coupons"))} />
+        <View style={[styles.divider, { backgroundColor: p.line }]} />
+        <Row icon="wine-outline" label="시음 기록" onPress={need("시음 기록은 로그인하면 쓸 수 있어요.", () => router.push("/tastings"))} />
+      </View>
+
+      <View style={[styles.list, { borderColor: p.line }]}>
         <Row icon="notifications-outline" label="알림" badge={unread} onPress={() => (user ? router.push("/inbox") : requireLogin("알림은 로그인하면 볼 수 있어요."))} />
         <View style={[styles.divider, { backgroundColor: p.line }]} />
         <Row icon="receipt-outline" label="주문 · 예약 내역" onPress={() => (user ? router.push("/orders") : requireLogin("내역은 로그인하면 볼 수 있어요."))} />

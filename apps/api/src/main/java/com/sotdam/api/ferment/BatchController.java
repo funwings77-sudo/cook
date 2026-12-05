@@ -29,6 +29,7 @@ public class BatchController {
         List<FermentBatch> findByUserIdOrderByStartedAtDesc(Long userId);
         long countByUserIdAndStatus(Long userId, String status);
         List<FermentBatch> findByStatus(String status);
+        java.util.Optional<FermentBatch> findByDeviceTokenHash(String deviceTokenHash); // v4(S2) 측정 기기
     }
 
     public record TimelineView(String at, String text, boolean done) {}
@@ -36,7 +37,9 @@ public class BatchController {
     public record BatchView(long id, String name, Long recipeId, String startedAt, long day, NextAction nextAction,
                             List<TimelineView> timeline, List<LogView> logs, String status,
                             String kind, Double og, Double targetFg, BatchStats.Stats stats, Integer feedEveryHours, String nextFeedAt,
-                            Integer rating, String finishNote) {}
+                            Integer rating, String finishNote,
+                            // v4(S2) 스타일 가이드·범위 비교·측정 기기 연결
+                            String style, com.sotdam.api.brew.FermentStyles.Check styleCheck, Boolean deviceConnected) {}
     public record NextAction(String at, String text) {}
 
     /** 정적 view(홈 화면 continueBatch)에서도 사진 서명 URL을 만들 수 있게 */
@@ -72,9 +75,11 @@ public class BatchController {
                 l.photoUploadId() == null || st == null ? null : st.urlForId(l.photoUploadId()).orElse(null),
                 l.kind() == null ? "LOG" : l.kind())).toList();
         String kind = b.getKind() == null ? "OTHER" : b.getKind();
+        BatchStats.Stats stats = BatchStats.compute(kind, b.getOg(), b.getTargetFg(), raw);
         return new BatchView(b.getId(), b.getName(), b.getRecipeId(), b.getStartedAt().toString(), day, next, timeline, logs, b.getStatus(),
-                kind, b.getOg(), b.getTargetFg(), BatchStats.compute(kind, b.getOg(), b.getTargetFg(), raw), b.getFeedEveryHours(),
-                b.getNextFeedAt() == null ? null : b.getNextFeedAt().toString(), b.getRating(), b.getFinishNote());
+                kind, b.getOg(), b.getTargetFg(), stats, b.getFeedEveryHours(),
+                b.getNextFeedAt() == null ? null : b.getNextFeedAt().toString(), b.getRating(), b.getFinishNote(),
+                b.getStyle(), com.sotdam.api.brew.BrewBatches.styleCheck(b, stats), b.getDeviceTokenHash() != null);
     }
 
     @GetMapping

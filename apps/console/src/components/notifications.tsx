@@ -38,6 +38,20 @@ const TYPE_LABEL: Record<NotificationType, string> = {
   TEAM_INVITE: "팀 초대",
   REPORT_RESOLVED: "신고 처리",
   MEAL_PLAN_READY: "식단",
+  // v4
+  LIVE_STARTING: "라이브 시작",
+  LIVE_CANCELED: "라이브 취소",
+  LIVE_REPLAY: "라이브 다시 보기",
+  COUPON_EXPIRING: "쿠폰 만료",
+  SPONSOR_APPLICATION: "협찬 지원",
+  SPONSOR_STATUS: "협찬 상태",
+  TESTER_APPLICATION: "체험단 지원",
+  TESTER_SELECTED: "체험단 선정",
+  PRODUCT_REVIEWED: "입점 심사",
+  MAGAZINE_ISSUE: "매거진",
+  INVENTORY_LOW: "재고 부족",
+  INVENTORY_EXPIRING: "유통기한",
+  BREW_RECIPE_CLONED: "양조 레시피",
 };
 
 /** 링크가 없을 때 콘솔에서 열 화면(스튜디오·마스터에서 받는 알림 위주). */
@@ -48,6 +62,10 @@ const TYPE_FALLBACK: Partial<Record<NotificationType, string>> = {
   PAYOUT_PAID: "/studio/earnings",
   CAMPAIGN_APPROVED: "/studio/campaigns",
   CAMPAIGN_REJECTED: "/studio/campaigns",
+  SPONSOR_APPLICATION: "/studio/briefs",
+  SPONSOR_STATUS: "/studio/sponsorships",
+  TESTER_APPLICATION: "/studio/testers",
+  PRODUCT_REVIEWED: "/studio/products",
   NEW_ORDER: "/studio/orders",
   NEW_BOOKING: "/studio/bookings",
   EXPERT_QUESTION: "/studio/expert-questions",

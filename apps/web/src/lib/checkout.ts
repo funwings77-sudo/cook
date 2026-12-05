@@ -11,6 +11,7 @@ import { readJson, writeJson } from "./storage";
 export const kindLabel: Record<CheckoutKind, string> = {
   SUBSCRIPTION: "구독", RECIPE: "레시피", CLASS: "클래스", TIP: "응원", ORDER: "상품 주문", BOOKING: "체험 예약", PARTNER_PRO: "파트너 프로",
   JOB_POST: "채용 공고", HIRING_PLAN: "채용 이용권", TEAM_SEATS: "팀 이용권", API_PLAN: "데이터 API",
+  LIVE: "라이브 강좌", SPONSORSHIP: "브랜드 협찬비",
 };
 export const statusLabel: Record<PaymentIntent["status"], string> = {
   READY: "결제 전", DONE: "결제 완료", FAILED: "결제 실패", CANCELED: "결제 취소", EXPIRED: "시간 지남",
@@ -41,6 +42,7 @@ export function boughtLink(intent: Pick<PaymentIntent, "orderNo" | "kind">): { h
     case "TIP": return { href: back ?? "/", label: "레시피로 돌아가기" };
     case "ORDER": return { href: "/me/payments#orders", label: "주문 내역 보기" };
     case "BOOKING": return { href: "/me/payments#bookings", label: "예약 내역 보기" };
+    case "LIVE": return { href: back ?? "/me/lives", label: "라이브 보러 가기" };
     case "JOB_POST": case "HIRING_PLAN": case "TEAM_SEATS": case "API_PLAN": return { href: "/me/payments", label: "결제 내역 보기" };
     default: return { href: "/me/payments", label: "결제 내역 보기" };
   }

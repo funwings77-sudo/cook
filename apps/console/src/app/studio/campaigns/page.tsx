@@ -1,13 +1,14 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { categoryLabel, type BillingModel, type Category, type Placement } from "@sotdam/shared";
+import { categoryLabel, countryName, type BillingModel, type Category, type Placement } from "@sotdam/shared";
 import { BusinessOnly } from "@/components/business-only";
 import { Async, Badge, Button, Card, Empty, Field, Modal, Notice, PageHeader, TableWrap } from "@/components/ui";
 import { FileUpload } from "@/components/upload";
 import { api, errorMessage, fieldErrors } from "@/lib/api";
 import { billingLabel, campaignStatusLabel, campaignStatusTone, dateLabel, num, pct, placementLabel, won } from "@/lib/format";
 import { useLoad } from "@/lib/useLoad";
+import { splitList } from "@/lib/v4";
 
 export default function CampaignsPage() {
   return <BusinessOnly><Campaigns /></BusinessOnly>;
@@ -17,6 +18,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 const blank = {
   name: "", placement: "FEED" as Placement, billing: "CPC" as BillingModel, dailyBudgetKrw: "30000", totalBudgetKrw: "300000",
   startDate: today(), endDate: "", title: "", imageUrl: "", landingRecipeId: "", landingProductId: "", targetCategory: "" as Category | "",
+  ingredientSlugs: "", countries: [] as string[], regions: "",
 };
 
 function Campaigns() {
@@ -28,6 +30,17 @@ function Campaigns() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
   const [fe, setFe] = useState<Record<string, string>>({});
+
+  function targeting() {
+    const ingredientSlugs = splitList(f.ingredientSlugs).map((x) => x.toLowerCase());
+    const regions = splitList(f.regions);
+    if (!ingredientSlugs.length && !f.countries.length && !regions.length) return undefined;
+    return {
+      ingredientSlugs: ingredientSlugs.length ? ingredientSlugs : undefined,
+      countries: f.countries.length ? f.countries : undefined,
+      regions: regions.length ? regions : undefined,
+    };
+  }
 
   async function create() {
     setError(undefined); setFe({});
@@ -44,6 +57,7 @@ function Campaigns() {
         landingRecipeId: f.landingRecipeId ? Number(f.landingRecipeId) : undefined,
         landingProductId: f.landingProductId ? Number(f.landingProductId) : undefined,
         targetCategory: f.targetCategory || undefined,
+        targeting: targeting(),
       });
       list.setData((prev) => [c, ...(prev ?? [])]);
       setOpen(false); setF(blank);
@@ -142,6 +156,30 @@ function Campaigns() {
               </select>
             </Field>
           </div>
+          <fieldset className="space-y-3 rounded-[14px] border border-line p-4">
+            <legend className="px-1 text-[14px] font-bold">문맥 타기팅(선택)</legend>
+            <p className="help -mt-1">고른 재료·나라·지역의 레시피 화면에서 먼저 보여요. 조건을 넣으면 맞지 않는 레시피에는 나오지 않아요. 비워 두면 전체에 나와요. 개인 정보로 고르지 않아요.</p>
+            <Field label="재료(재료 사전 이름표)" error={fe["targeting.ingredientSlugs"]} help="쉼표로 구분. 예: nuruk, rice — 재료 사전에 있는 영어 이름표를 써요.">
+              <input className="input" value={f.ingredientSlugs} onChange={(e) => setF({ ...f, ingredientSlugs: e.target.value })} placeholder="nuruk, rice" />
+            </Field>
+            <Field label={`나라${f.countries.length ? ` (${f.countries.length}개)` : ""}`} error={fe["targeting.countries"]}>
+              <div className="flex max-h-40 flex-wrap gap-1.5 overflow-y-auto">
+                {Object.entries(countryName).map(([code, name]) => {
+                  const on = f.countries.includes(code);
+                  return (
+                    <button key={code} type="button" aria-pressed={on}
+                      onClick={() => setF({ ...f, countries: on ? f.countries.filter((c) => c !== code) : [...f.countries, code] })}
+                      className={`min-h-12 rounded-full border px-3 text-[13px] font-semibold ${on ? "border-ink bg-ink text-white" : "border-line bg-white hover:bg-stone"}`}>
+                      {name}
+                    </button>
+                  );
+                })}
+              </div>
+            </Field>
+            <Field label="지역" error={fe["targeting.regions"]} help="쉼표로 구분. 예: 전라도, 경상도">
+              <input className="input" value={f.regions} onChange={(e) => setF({ ...f, regions: e.target.value })} />
+            </Field>
+          </fieldset>
           {error && <Notice tone="neutral">{error}</Notice>}
         </div>
       </Modal>

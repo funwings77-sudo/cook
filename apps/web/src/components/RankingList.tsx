@@ -3,6 +3,7 @@ import type { RankingEntry } from "@sotdam/shared";
 import { Cover } from "./Cover";
 import { flag, minutesText } from "@/lib/format";
 import { CostText } from "./v3ui";
+import { SponsorBadge } from "./v4ui";
 
 /** 순위 변화: ▲ 올라감(olive) · ▼ 내려감(회색) · 새로 들어옴 */
 export function Delta({ d }: { d: number | null }) {
@@ -25,6 +26,7 @@ export function RankingList({ items, compact }: { items: RankingEntry[]; compact
               <span className="flex flex-wrap items-center gap-x-2 text-[13px] text-muted">
                 <span><span aria-hidden>{flag(e.recipe.country)}</span> {minutesText(e.recipe.minutes)}</span>
                 {!compact && <CostText krw={e.recipe.costPerServingKrw} />}
+                {e.recipe.sponsor && <SponsorBadge sponsor={e.recipe.sponsor} />}
               </span>
             </span>
             <Delta d={e.delta} />

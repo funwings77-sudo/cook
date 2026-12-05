@@ -10,6 +10,7 @@ import {
 import { Screen } from "@/components/ui";
 import { Details, EstimateTag, PageHead } from "@/components/v3ui";
 import { XIcon } from "@/components/Icons";
+import { DoughPresetTool, MashPhTool, PrimingTool, StyleTable, SulfiteTool, V4_TOOL_GROUPS, WaterTool } from "./ToolsV4";
 
 // ───────── 공통 조각 ─────────
 const num = (s: string) => { const v = Number(s.replace(",", ".")); return s.trim() !== "" && Number.isFinite(v) ? v : null; };
@@ -45,10 +46,11 @@ function safe<T>(fn: () => T): { v?: T; err?: string } {
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
 const GROUPS: { label: string; items: [string, string][] }[] = [
-  { label: "빵", items: [["bakers", "베이커스 %"], ["ddt", "반죽 물 온도"], ["bulk", "1차 발효 시간"], ["starter", "스타터 먹이"]] },
+  { label: "빵", items: [["bakers", "베이커스 %"], ["ddt", "반죽 물 온도"], ["bulk", "1차 발효 시간"], ["starter", "스타터 먹이"], ["dough", "반죽 프리셋"]] },
   { label: "술", items: [["abv", "비중→도수"], ["hydro", "비중계 온도 보정"], ["sugar", "잠재 알코올·당"], ["break", "당 1/3 분해"], ["nutrient", "영양제 나눠 넣기"], ["brew", "막걸리 배합"]] },
   { label: "김치·장", items: [["brine", "소금물 농도"]] },
   { label: "계량", items: [["measure", "계량 변환"]] },
+  ...V4_TOOL_GROUPS,
 ];
 
 export function ToolsClient() {
@@ -65,6 +67,7 @@ export function ToolsClient() {
       </nav>
       <div className="mt-6 space-y-4">
         <Bakers /><Ddt /><Bulk /><Starter /><Abv /><Hydro /><Sugar /><Break /><Nutrient /><Brew /><Brine /><Measure />
+        <DoughPresetTool /><WaterTool /><MashPhTool /><SulfiteTool /><PrimingTool /><StyleTable />
       </div>
       <p className="mt-8 text-[13px] text-muted">술은 성인만, 판매하려면 주류 제조면허가 필요해요. 집에서 증류하는 방법은 다루지 않아요. <Link href="/safety" className="underline">안전 수칙</Link></p>
     </Screen>

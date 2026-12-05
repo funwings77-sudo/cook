@@ -90,13 +90,21 @@ public class PaymentService {
 
     // ───────── 요청·응답 ─────────
 
-    /** v3 B2B(B3): jobId(JOB_POST) · seats·months(TEAM_SEATS) · plan="PRO"(API_PLAN) */
+    /** v3 B2B(B3): jobId(JOB_POST) · seats·months(TEAM_SEATS) · plan="PRO"(API_PLAN) · v4(S1): couponIds(ORDER) · liveId(LIVE) · applicationId(SPONSORSHIP) */
     public record Payload(String plan, String period, Long targetId, Long amountKrw, List<CommerceService.Item> items, Long attributionRecipeId,
-                          Long experienceId, Long slotId, Integer people, Long jobId, Integer seats, Integer months) {}
+                          Long experienceId, Long slotId, Integer people, Long jobId, Integer seats, Integer months,
+                          List<Long> couponIds, Long liveId, Long applicationId) {}
 
     public record CheckoutRequest(String kind, String returnTo, String plan, String period, Long targetId, Long amountKrw,
                                   List<CommerceService.Item> items, Long attributionRecipeId, Long experienceId, Long slotId, Integer people,
-                                  Long jobId, Integer seats, Integer months) {}
+                                  Long jobId, Integer seats, Integer months,
+                                  List<Long> couponIds, Long liveId, Long applicationId) {}
+
+    /** v4(S1) 라이브 강좌(LIVE) · 브랜드 협찬비(SPONSORSHIP) */
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.sotdam.api.live.LiveService lives;
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.sotdam.api.sponsor.SponsorService sponsors;
 
     /** v3 사업자(B2B) 결제 4종: 채용 공고·채용 이용권·팀 이용권·데이터 API PRO */
     @org.springframework.beans.factory.annotation.Autowired
@@ -120,9 +128,9 @@ public class PaymentService {
         if (r == null || r.kind() == null) throw ApiException.invalid("kind가 필요해요");
         boolean app = "app".equals(r.returnTo());
         if (app && DIGITAL.contains(r.kind())) throw ApiException.invalid("앱에서는 구독·레시피·클래스·응원을 인앱결제로 구매해요(스토어 규정)");
-        if (app && com.sotdam.api.b2b.B2bCheckout.handles(r.kind())) throw ApiException.invalid("사업자 상품은 웹(스튜디오)에서만 결제해요");
+        if (app && (com.sotdam.api.b2b.B2bCheckout.handles(r.kind()) || "SPONSORSHIP".equals(r.kind()))) throw ApiException.invalid("사업자 상품은 웹(스튜디오)에서만 결제해요");
         Payload payload = new Payload(r.plan(), r.period(), r.targetId(), r.amountKrw(), r.items(), r.attributionRecipeId(), r.experienceId(), r.slotId(), r.people(),
-                r.jobId(), r.seats(), r.months());
+                r.jobId(), r.seats(), r.months(), r.couponIds(), r.liveId(), r.applicationId());
         Quote q = quote(uid, r.kind(), payload);
         if (q.amount() <= 0) throw ApiException.invalid("결제 금액이 0원이에요");
         return tx.execute(st -> {
@@ -175,8 +183,16 @@ public class PaymentService {
                 yield new Quote(pr.title(), pr.gross());
             }
             case "ORDER" -> {
-                var q = commerce.quote(uid, p.items());
+                var q = commerce.quote(uid, p.items(), p.couponIds());
                 yield new Quote(q.orderName(), q.amountKrw());
+            }
+            case "LIVE" -> {
+                var q = lives.quote(uid, p.liveId());
+                yield new Quote(q.orderName(), q.amount());
+            }
+            case "SPONSORSHIP" -> {
+                var q = sponsors.quote(uid, p.applicationId());
+                yield new Quote(q.orderName(), q.amount());
             }
             case "BOOKING" -> {
                 if (p.experienceId() == null || p.slotId() == null || p.people() == null) throw ApiException.invalid("체험·시간·인원이 필요해요");
@@ -284,7 +300,7 @@ public class PaymentService {
                 return pu.getId();
             }
             case "ORDER" -> {
-                var res = commerce.order(uid, p.items(), p.attributionRecipeId(), pi.getOrderNo());
+                var res = commerce.order(uid, p.items(), p.attributionRecipeId(), pi.getOrderNo(), p.couponIds());
                 if (res.amountKrw() != pi.getAmount()) throw ApiException.conflict("그사이 상품 가격이 바뀌었어요. 다시 주문해 주세요");
                 return res.orderId();
             }
@@ -302,6 +318,8 @@ public class PaymentService {
                 prof.setPartnerPro(true);
                 return pu.getId();
             }
+            case "LIVE" -> { return lives.fulfill(uid, p.liveId(), pi.getAmount(), externalId, pi.getOrderNo()).getId(); }
+            case "SPONSORSHIP" -> { return sponsors.fulfill(uid, p.applicationId(), pi.getAmount(), externalId, pi.getOrderNo()).getId(); }
             case "JOB_POST", "HIRING_PLAN", "TEAM_SEATS", "API_PLAN" ->
                     { return b2b.fulfill(uid, pi.getKind(), p.jobId(), p.seats(), p.months(), p.plan(), pi.getAmount(), externalId, pi.getOrderNo()).getId(); }
             default -> throw ApiException.invalid("이 결제는 자동결제(카드 등록)로 진행해요");
@@ -367,6 +385,8 @@ public class PaymentService {
             default -> {
                 Purchase pu = purchases.findById(pi.getResultId()).orElseThrow(() -> ApiException.notFound("구매"));
                 if (com.sotdam.api.b2b.B2bCheckout.handles(pi.getKind())) { b2b.reverse(pu, reason); return; }
+                if ("LIVE".equals(pi.getKind())) { lives.reverse(pu, reason); return; }
+                if ("SPONSORSHIP".equals(pi.getKind())) { sponsors.reverse(pu, reason); return; }
                 billing.refund(pu, reason);
                 if ("PARTNER_PRO".equals(pi.getKind())) profiles.findById(pi.getUserId()).ifPresent(p -> p.setPartnerPro(false));
                 if ("SUBSCRIPTION".equals(pi.getKind())) subs.findByUserId(pi.getUserId()).ifPresent(s -> { s.setBillingKey(null); s.setWillRenew(false); });
@@ -404,7 +424,7 @@ public class PaymentService {
         String name = "솥담 " + PlanCatalog.of(s.getPlan()).name() + ("YEARLY".equals(s.getBillingPeriod()) ? " 연간" : " 월간") + " 구독 갱신";
         PaymentIntent pi = new PaymentIntent();
         pi.setOrderNo(newOrderNo()); pi.setUserId(s.getUserId()); pi.setKind("SUBSCRIPTION");
-        pi.setPayload(Json.write(new Payload(s.getPlan(), s.getBillingPeriod(), null, null, null, null, null, null, null, null, null, null)));
+        pi.setPayload(Json.write(new Payload(s.getPlan(), s.getBillingPeriod(), null, null, null, null, null, null, null, null, null, null, null, null, null)));
         pi.setOrderName(name); pi.setAmount(amount); pi.setMode("BILLING"); pi.setProvider(gateway.provider());
         pi.setCustomerKey(s.getCustomerKey()); pi.setStatus("READY"); pi.setExpiresAt(now.plus(Duration.ofMinutes(ttlMinutes)));
         intents.save(pi);

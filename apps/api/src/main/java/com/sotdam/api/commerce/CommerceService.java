@@ -68,9 +68,17 @@ public class CommerceService {
 
     public record Quote(long amountKrw, String orderName) {}
 
+    /** v4(S1) 판촉 쿠폰 — 순환 의존을 피하려고 필드 주입 */
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.sotdam.api.promo.PromotionService promotions;
+
     /** 결제 전 검사·금액 계산(재고를 줄이지 않는다) */
     @Transactional(readOnly = true)
-    public Quote quote(long buyerId, List<Item> items) {
+    public Quote quote(long buyerId, List<Item> items) { return quote(buyerId, items, null); }
+
+    /** v4: couponIds(받은 판촉 쿠폰)의 할인액을 뺀 금액 */
+    @Transactional(readOnly = true)
+    public Quote quote(long buyerId, List<Item> items, List<Long> couponIds) {
         User buyer = users.findById(buyerId).orElseThrow(ApiException::unauthorized);
         long total = 0;
         String first = null;
@@ -79,6 +87,7 @@ public class CommerceService {
             total += pr.getPriceKrw() * it.qty();
             if (first == null) first = pr.getTitle();
         }
+        total -= promotions.resolve(buyerId, items, couponIds).total();
         return new Quote(total, items.size() == 1 ? first : first + " 외 " + (items.size() - 1) + "건");
     }
 
@@ -107,8 +116,18 @@ public class CommerceService {
 
     @Transactional
     public Result order(long buyerId, List<Item> items, Long attributionRecipeId, String paymentOrderNo) {
+        return order(buyerId, items, attributionRecipeId, paymentOrderNo, null);
+    }
+
+    /**
+     * v4 couponIds: 쿠폰 상품 줄에서 할인액을 뺀다(판매자 부담). 쿠폰이 쓰인 판매자 주문은 결제액(할인 후)의 5%를
+     * 성과 수수료(REVENUE:PROMO_FEE, 부가세 포함 금액으로 보고 공급가·VAT를 나눈다)로 판매자 정산에서 차감한다.
+     */
+    @Transactional
+    public Result order(long buyerId, List<Item> items, Long attributionRecipeId, String paymentOrderNo, List<Long> couponIds) {
         User buyer = users.findById(buyerId).orElseThrow(ApiException::unauthorized);
         RevenuePolicy p = policy.current();
+        var applied = promotions.resolve(buyerId, items, couponIds);
         Map<Long, List<Object[]>> bySeller = new LinkedHashMap<>();
         for (Item it : checkedItems(items)) {
             Product pr = checkProduct(buyer, it);
@@ -128,7 +147,7 @@ public class CommerceService {
             for (Object[] row : entry.getValue()) {
                 Product pr = (Product) row[0];
                 int qty = (int) row[1];
-                long line = pr.getPriceKrw() * qty;
+                long line = pr.getPriceKrw() * qty - applied.discount(pr.getId());
                 BigDecimal rate = p.commission(pr.getCategory());
                 if (partnerPro) rate = rate.subtract(p.partnerProCommissionDiscount());
                 amount += line;
@@ -140,7 +159,12 @@ public class CommerceService {
             long pgFee = MoneyCalculator.pct(amount, p.channelFee("WEB_PG"));
             long commissionSupply = MoneyCalculator.supplyOf(commission, p.vatRate());
             long commissionVat = commission - commissionSupply;
-            long sellerNet = amount - commission;
+            List<com.sotdam.api.promo.Promotion.Coupon> used = entry.getValue().stream()
+                    .map(row -> applied.coupons().get(((Product) row[0]).getId())).filter(java.util.Objects::nonNull).toList();
+            long promoFee = used.isEmpty() ? 0 : MoneyCalculator.pct(amount, com.sotdam.api.market.V4.PROMO_FEE_RATE);
+            long promoSupply = MoneyCalculator.supplyOf(promoFee, p.vatRate());
+            long promoVat = promoFee - promoSupply;
+            long sellerNet = amount - commission - promoFee;
             boolean attributed = attrCreator != null && attrCreator != sellerId && attrCreator != buyerId;
             long attribution = attributed ? MoneyCalculator.pct(commissionSupply, p.attributionShareOfCommission()) : 0;
 
@@ -157,13 +181,19 @@ public class CommerceService {
                     .debit("CASH", amount - pgFee)
                     .debit("CHANNEL_FEE", pgFee)
                     .credit("CREATOR_PAYABLE:" + sellerId, sellerNet)
-                    .credit("VAT_PAYABLE", commissionVat)
+                    .credit("VAT_PAYABLE", commissionVat + promoVat)
                     .credit("REVENUE:COMMERCE", commissionSupply)
+                    .credit("REVENUE:PROMO_FEE", promoSupply)
                     .debit("CREATOR_COST:COMMERCE_ATTRIBUTION", attribution)
                     .credit("CREATOR_PAYABLE:" + attrCreator, attribution)
                     .post();
             earnings.save(new EarningLine(sellerId, o.getYm(), Stream.COMMERCE_SALE, sellerNet, false, "ORDER:" + o.getId(),
-                    "상품 판매 " + amount + "원 − 수수료 " + commission + "원"));
+                    "상품 판매 " + amount + "원 − 수수료 " + commission + "원" + (promoFee > 0 ? " − 판촉 쿠폰 성과 수수료 " + promoFee + "원" : "")));
+            for (int i = 0; i < used.size(); i++) {
+                var c = used.get(i);
+                long pid = applied.coupons().entrySet().stream().filter(e -> e.getValue() == c).findFirst().orElseThrow().getKey();
+                promotions.markUsed(c, paymentOrderNo, o.getId(), applied.discount(pid), i == 0 ? amount : 0, i == 0 ? promoFee : 0);
+            }
             if (attribution > 0)
                 earnings.save(new EarningLine(attrCreator, o.getYm(), Stream.COMMERCE_ATTRIBUTION, attribution, false, "ORDER:" + o.getId(),
                         "레시피 재료 구매 기여 · 수수료 공급가 " + commissionSupply + "원의 " + p.attributionShareOfCommission().movePointRight(2).stripTrailingZeros().toPlainString() + "%"));
@@ -187,6 +217,7 @@ public class CommerceService {
             notifications.notify(o.getSellerId(), "PAYMENT_CANCELED", "주문이 취소됐어요", o.getItemsDesc() + " · " + reason, "/studio/orders");
         }
         if (any && items != null) for (Item it : items) products.findById(it.productId()).ifPresent(pr -> pr.setStock(pr.getStock() + it.qty()));
+        if (any) promotions.release(orderNo); // v4: 쓴 쿠폰을 되돌린다
     }
 
     public record MyOrder(long id, String createdAt, String seller, String items, long amountKrw, String status, String paymentOrderNo) {}

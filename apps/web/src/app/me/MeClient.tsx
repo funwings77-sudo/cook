@@ -90,6 +90,15 @@ function MoreLinks() {
     { title: "배움·일", links: [
       { href: "/me/certificates", emoji: "🎓", label: "수료 확인서" }, { href: "/me/applications", emoji: "📨", label: "내 지원 내역" },
       { href: "/community?mine=1", emoji: "💬", label: "커뮤니티 내 글" }, { href: "/jobs", emoji: "💼", label: "채용" },
+      { href: "/me/lives", emoji: "📺", label: "내 라이브" },
+    ] },
+    { title: "혜택·체험", links: [
+      { href: "/me/coupons", emoji: "🎟️", label: "내 쿠폰" }, { href: "/me/testers", emoji: "🧪", label: "내 체험단" },
+      { href: "/testers", emoji: "📦", label: "체험단 모집" }, { href: "/magazine", emoji: "📰", label: "매거진" },
+    ] },
+    { title: "발효·양조", links: [
+      { href: "/kitchen/inventory", emoji: "🧂", label: "재고" }, { href: "/kitchen/tastings", emoji: "🍶", label: "시음 기록" },
+      { href: "/brew-recipes", emoji: "📚", label: "양조 레시피" }, { href: "/drinks", emoji: "🍵", label: "음료 페어링" },
     ] },
   ];
   return (

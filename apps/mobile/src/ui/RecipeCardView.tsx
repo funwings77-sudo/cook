@@ -9,6 +9,7 @@ import { Cover } from "./Cover";
 import { RecipeBadges } from "./Badges";
 import { Text } from "./Text";
 import { radius, usePalette } from "./theme";
+import { SponsorBadge } from "./V4";
 
 /** 레시피 카드(목록 재사용, 메모화). */
 export const RecipeCardView = memo(function RecipeCardView({ r }: { r: RecipeCard }) {
@@ -19,7 +20,7 @@ export const RecipeCardView = memo(function RecipeCardView({ r }: { r: RecipeCar
     <Pressable
       onPress={open}
       accessibilityRole="button"
-      accessibilityLabel={`${r.title}, ${meta}${r.access !== "FREE" ? ", 잠김" : ""}`}
+      accessibilityLabel={`${r.sponsor ? `광고, ${r.sponsor.brand} 협찬, ` : ""}${r.title}, ${meta}${r.access !== "FREE" ? ", 잠김" : ""}`}
       style={({ pressed }) => [styles.card, { opacity: pressed ? 0.85 : 1 }]}
     >
       <Cover uri={r.coverUrl} category={r.category} style={styles.cover} rounded={radius.card} />
@@ -29,6 +30,11 @@ export const RecipeCardView = memo(function RecipeCardView({ r }: { r: RecipeCar
           <Text variant="caption" color={p.primaryText}>
             {r.access === "PAID" && r.priceKrw ? won(r.priceKrw) : "구독"}
           </Text>
+        </View>
+      ) : null}
+      {r.sponsor ? (
+        <View style={styles.sponsor} pointerEvents="none">
+          <SponsorBadge sponsor={r.sponsor} overlay />
         </View>
       ) : null}
       <Text variant="bodyBold" numberOfLines={2}>
@@ -74,5 +80,6 @@ const styles = StyleSheet.create({
   card: { flex: 1, gap: 6 },
   cover: { width: "100%", aspectRatio: 1 },
   badge: { position: "absolute", top: 10, left: 10, flexDirection: "row", alignItems: "center", gap: 4, borderRadius: 12, paddingHorizontal: 8, paddingVertical: 3 },
+  sponsor: { position: "absolute", left: 8, right: 8, top: 0, aspectRatio: 1, justifyContent: "flex-end", paddingBottom: 8 },
   adLabel: { position: "absolute", top: 10, right: 10, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2 },
 });

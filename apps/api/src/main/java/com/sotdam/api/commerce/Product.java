@@ -32,6 +32,16 @@ public class Product {
     private com.sotdam.api.discovery.DiscoveryDtos.ProductNutrition nutrition;
     private String allergens = "";   // |WHEAT|SOY|
     private String ingredientsText;
+    // v4(S1): 바코드 · 입점 심사(PENDING_REVIEW는 active=false로 숨겨 두고 승인 때 공개) · 리뷰 집계 · 주방용품 도구
+    private String barcode;
+    private String reviewStatus = "APPROVED";
+    private String reviewNote;
+    private String tools = "";       // |무쇠팬|
+    private long ratingSum;
+    private int reviewCount;
+
+    public List<String> toolList() { return tools == null ? List.of() : Arrays.stream(tools.split("[|]")).filter(s -> !s.isBlank()).toList(); }
+    public Double rating() { return reviewCount == 0 ? null : Math.round(ratingSum * 10.0 / reviewCount) / 10.0; }
 
     /** 100g당 가격(원, 반올림). 내용량을 모르면 null */
     public Long unitPricePer100gKrw() { return netGrams == null || netGrams <= 0 ? null : Math.round(priceKrw * 100.0 / netGrams); }

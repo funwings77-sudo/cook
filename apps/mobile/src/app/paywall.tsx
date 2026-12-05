@@ -25,6 +25,8 @@ const REASON: Record<string, string> = {
   mealplan: "무료로는 하루치 식단만 제안받아요. 구독하면 일주일을 한 번에 채워요.",
   import: "이번 달 사진 가져오기를 다 썼어요. 구독하면 한 달 30번까지 써요.",
   class: "마스터 구독이면 포함된 클래스를 모두 볼 수 있어요.",
+  magazine: "구독하면 매거진을 끝까지 읽을 수 있어요.",
+  live: "마스터 패스 라이브는 마스터 구독이면 무료로 볼 수 있어요.",
 };
 
 const savingPct = (pl: Plan) => (pl.monthlyKrw > 0 ? Math.round((1 - pl.yearlyKrw / (pl.monthlyKrw * 12)) * 100) : 0);

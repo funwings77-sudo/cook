@@ -7,7 +7,7 @@
 - 공용 패키지 참조: 각 앱 package.json에 `"@sotdam/shared": "file:../../packages/shared"`
 - 타입 원본: `packages/shared/src/types.ts`, 호출 함수: `packages/shared/src/api.ts` (`createApi`)
 - 금액: 정수(원). 날짜: ISO-8601 문자열. 월: `YYYY-MM`
-- 오류 본문: `{ code, message, fields? }` — 401 `UNAUTHORIZED`, 403 `FORBIDDEN` / `ADULT_REQUIRED` / `PLAN_REQUIRED`, 404 `NOT_FOUND`, 409 `CONFLICT`, 422 `VALIDATION` / `SAFETY_BLOCKED`, 429 `LIMIT_REACHED`
+- 오류 본문: `{ code, message, fields? }` — 401 `UNAUTHORIZED`, 403 `FORBIDDEN` / `ADULT_REQUIRED` / `PLAN_REQUIRED`, 404 `NOT_FOUND`, 409 `CONFLICT` / `SOLD_OUT`, 422 `VALIDATION` / `SAFETY_BLOCKED`, 429 `LIMIT_REACHED`
 
 ## 개발용 시드 계정 (비밀번호 모두 `sotdam1234!`)
 | 이메일 | 역할 | 용도 |
@@ -185,3 +185,78 @@
 - `URL_BLOCKED`(422): 가져오기 링크가 내부망·사설 IP·비표준 포트
 - `NOT_ELIGIBLE`(409): 수료 조건 미달(`fields.remaining…`)
 - `BAD_REQUEST`(400): 깨진 JSON·UTF-8이 아닌 본문·빠지거나 형식이 틀린 쿼리 값. `METHOD_NOT_ALLOWED`(405), `UNSUPPORTED_MEDIA_TYPE`(415)
+
+## v4 엔드포인트 (S2) — 발효·양조
+호출 함수와 정확한 타입은 `packages/shared/src/v4api.ts`(`v4Endpoints`의 `recipes.pairings`·`drinks`·`inventory`·`styles`·`brewRecipes`·`batches`·`tastings`)를 보세요. 규칙은 `docs/FEATURES.md` 7·9장, 계약 변경은 10장에 있습니다. 술 관련(술 음료·술 레시피·술 시음 기록·민속주 가이드)은 성인 인증 사용자만 — 비로그인·미인증은 무알코올만 보이고, 술 상세·작성은 403 `ADULT_REQUIRED`.
+
+### 공개 (로그인 선택)
+| Method | Path | 설명 |
+|---|---|---|
+| GET | /recipes/{id}/pairings | 레시피 맛 태그 + 어울리는 음료(점수 = 겹치는 맛 수 ÷ 레시피 맛 수 × 100, 최대 6개, 한국어 이유) + 상품(성인: 전통주·음료 상품, 그 밖: 무알코올 음료 상품만) |
+| GET | /drinks | 음료 목록(전통주·맥주·사이더·와인·무알코올). 미성년·비로그인은 무알코올만 |
+| GET | /drinks/{slug}/pairings | 그 음료와 맛이 겹치는 공개 레시피(최대 12). 술 음료는 성인만 |
+| GET | /ferment-styles | 솥담 자체 스타일 가이드(`kind=`). 공용 `FERMENT_STYLES`와 같은 값(원본 `seed/ferment-styles.json`) |
+| GET | /brew-recipes, /brew-recipes/{id} | 양조 레시피 라이브러리(`kind`·`q`·`sort=POPULAR\|NEW`·`page`, 20개씩). 술 레시피는 성인만 |
+| POST | /device/readings | 측정 기기 → `{ token, gravity?, tempC?, ph? }`. 토큰 인증(틀리면 401), 비중 0.98~1.2·온도 −5~60·pH 2~9(422), 토큰마다 1분 1번(429 `LIMIT_REACHED`) |
+
+레시피 카드·상세에 `flavors`(SPICY·SALTY·OILY·SWEET·SOUR·UMAMI·SMOKY·LIGHT·RICH, 재료로 자동 판정). `GET /seasonal` 응답에 `drinks`(이 달의 절기·명절 음료, 술은 성인만).
+
+### 로그인 사용자
+| 묶음 | Path |
+|---|---|
+| 재고 | `GET /me/inventory?category=`, `POST /me/inventory`, `PUT·DELETE /me/inventory/{id}`, `POST /me/inventory/{id}/adjust`(`delta`, 음수가 되면 422), `POST /me/inventory/use-recipe`(`recipeId`·`servings`·`dryRun` — 재료 사전 slug → 이름 순으로 맞추고 g·kg·ml·L·개 변환) |
+| 재고 알림 | `INVENTORY_LOW`: `lowAt` 아래로 내려가는 순간 한 번(다시 채우면 풀림). `INVENTORY_EXPIRING`: 매일 09:00(KST) 7일 안 유통기한 재료, 사용자마다 하루 한 번 |
+| 배치 스타일 | `PUT /me/batches/{id}/style`(`{style}` 또는 null, 배치 종류와 맞아야 함) → 배치에 `style`·`styleCheck`(OG는 늘, FG·도수는 끝났을 때)·`deviceConnected` |
+| 측정 기기 | `POST /me/batches/{id}/device-token`(발급·교체, 원문은 이 응답에서만), `GET`(가린 토큰 `••••abcd`, 없으면 `null`), `DELETE` |
+| 라이브러리 | `POST /me/batches/{id}/share`(술 종류는 성인만), `POST·DELETE /brew-recipes/{id}/like`, `POST /brew-recipes/{id}/clone`(새 배치·일정 복사, 작성자에게 `BREW_RECIPE_CLONED` — 자기 복사 제외, 동시 배치 한도 적용), `GET /me/brew-recipes`, `DELETE /me/brew-recipes/{id}` |
+| 시음 기록(비공개) | `GET /me/tastings?kind=&page=`, `GET·PUT·DELETE /me/tastings/{id}`, `POST /me/tastings`(사진은 업로드 용도 `TASTING`, 서명 URL), `GET /me/tastings/stats` |
+
+## v4 엔드포인트 (S1) — 커머스·마케팅
+호출 함수와 정확한 타입은 `packages/shared/src/v4api.ts`(`v4Endpoints`의 `lives`·`promotions`·`coupons`·`sponsorships`·`testers`·`reviews`·`products`·`magazine`·`recipes.tools`·`recipes.regions`·`brandInsights`)를 보세요. 계약 변경은 `docs/FEATURES.md` 10장, 돈의 흐름은 `docs/REVENUE_MODEL.md` 10장에 있습니다. 전통주 상품의 쿠폰·체험단은 성인 인증 사용자만(403 `ADULT_REQUIRED`).
+
+### 공개 (로그인 선택)
+| Method | Path | 설명 |
+|---|---|---|
+| GET | /lives | 라이브 목록(`status=UPCOMING\|LIVE\|ENDED`, `page`). 상태는 시작 시각·길이로 계산. 방송 주소는 목록·상세에 없음 |
+| GET | /lives/{id} | 상세 + 내 `access`(CREATOR·FREE·PURCHASED·MASTER·CLASS_OWNER·LOCKED), `rsvpByMe` |
+| GET | /promotions | 판촉 쿠폰(`productId` 또는 `recipeId`, 없으면 진행 중 전체). 조회가 노출로 집계 |
+| GET | /tester-campaigns, /tester-campaigns/{id} | 체험단(배송지는 어디에도 없음) |
+| GET | /products/{id} | 상품 1개(입점 심사 통과·판매 중만, 아니면 404) |
+| GET | /products/{id}/reviews | 상품 리뷰(체험단 리뷰는 `tester: true`) |
+| GET | /products/barcode/{code} | 8~14자리 숫자(아니면 422) → `{ product?, ingredientSlug? }` |
+| GET | /magazine, /magazine/{slug} | 월간 매거진. FREE·비로그인은 첫 섹션만 + `locked: true` |
+| GET | /recipes/{id}/tools | 레시피 도구 + 이름이 맞는 마켓 주방용품(KITCHENWARE·APPLIANCE) |
+| GET | /recipes/regions | 지역 목록(`country`) — `GET /recipes?region=`로 거름. `sponsored=true\|false`도 추가 |
+
+레시피 카드·상세에 `region`, 협찬 레시피는 `sponsor: { brand, label: "광고", briefId }`. 상품에 `barcode`·`reviewStatus`·`rating`·`reviewCount`·`tools`.
+
+### 로그인 사용자
+| 묶음 | Path |
+|---|---|
+| 라이브 | `POST·DELETE /lives/{id}/rsvp`(잠김 403 `PLAN_REQUIRED`, 정원 409 `SOLD_OUT`, 결제한 RSVP는 취소 409), `GET /lives/{id}/join`(잠김 403, 시작 10분 전부터 링크 — 그 전엔 409 `NOT_READY`, 끝남·취소 409), `GET /me/lives`. 유료는 결제 `kind: "LIVE"`·`liveId` |
+| 쿠폰 | `POST /promotions/{id}/claim`(1인 1장 409 `CONFLICT`, 소진 409 `SOLD_OUT`), `GET /me/coupons`. 주문 결제에 `couponIds` |
+| 체험단 | `POST /tester-campaigns/{id}/apply`(질문마다 답), `GET /me/tester-applications`, `PUT /me/tester-applications/{id}/shipping`(선정된 뒤만), `POST /me/tester-applications/{id}/review`(`tester: true`) |
+| 구매 리뷰 | `POST /products/{id}/reviews`(결제 완료 주문에 그 상품이 있어야, 1인 1개). 사진은 업로드 용도 `PRODUCT_REVIEW` |
+| 바코드 | `POST /me/pantry/barcode`(`{code}` → 그 상품의 재료를 냉장고에, 재료 정보 없으면 422) |
+
+### 스튜디오 (크리에이터·사업자)
+| 묶음 | Path |
+|---|---|
+| 라이브 | `GET·POST /studio/lives`, `PUT /studio/lives/{id}`, `POST /studio/lives/{id}/cancel`(결제분 자동 환불, `LIVE_CANCELED`), `POST /studio/lives/{id}/replay`(`lessonId` 또는 `replayUrl`), `GET /studio/lives/{id}/attendees`. 가격 0·5,900·9,900·19,900·29,900원, 방송 주소는 외부 https만(422) |
+| 판촉(사업자) | `GET·POST /studio/promotions`(승인 대기로 시작), `/{id}/pause`, `/{id}/resume`, `GET /studio/promotions/{id}/report`(받기·사용·매출·할인·수수료·ROAS) |
+| 협찬(사업자) | `GET·POST /studio/briefs`, `/{id}/close`, `GET /studio/briefs/{id}/applications`, `POST /studio/sponsor-applications/{id}/accept`(402 `PAYMENT_REQUIRED` → 결제 `kind: "SPONSORSHIP"`·`applicationId`, 웹만), `/reject` |
+| 협찬(크리에이터) | `GET /studio/brief-market`, `POST /studio/briefs/{id}/apply`, `GET /studio/my-sponsorships`, `POST /studio/my-sponsorships/{id}/deliver`(`recipeId` — 검수 통과 때 COMPLETED) |
+| 체험단(사업자) | `GET·POST /studio/tester-campaigns`, `GET /studio/tester-campaigns/{id}/applicants`(배송지는 이 브랜드만), `POST /studio/tester-campaigns/{id}/select` |
+| 상품·레시피 | `PUT /studio/products/{id}/extras`(`barcode` 중복 409, `tools`), `PUT /studio/recipes/{id}/region`, 레시피 저장에 `tools`. 새 상품은 `PENDING_REVIEW`(마켓에 안 보임) |
+| 광고·분석 | 캠페인 `targeting: { ingredientSlugs, countries, regions }`(맞는 레시피에서 먼저 노출, 안 맞으면 안 나감), `GET /studio/brand-insights?year=`(채널별 집행액·퍼널·등급 STANDARD/GOLD 300만/ROYAL 1,000만) |
+
+### 슈퍼 마스터
+`GET /master/lives`, `GET /master/promotions`, `POST /master/promotions/{id}/approve|reject`, `GET /master/sponsorships`, `GET /master/tester-campaigns`, `GET /master/magazine`, `GET·PUT·DELETE /master/magazine/{slug}`(첫 공개 때 구독자에게 `MAGAZINE_ISSUE`), `GET /master/products/pending`, `POST /master/products/{id}/review`(`approve`, 반려는 `note` 필수), `GET /master/brands?year=`
+
+### 스케줄러
+라이브 시작 30분 전 `LIVE_STARTING`(5분마다), 쿠폰 만료 24시간 전 `COUPON_EXPIRING`(매시), 제출 기한 지난 협찬 환불(매일 04:10), 체험단 배송지 삭제(리뷰 기한 30일 뒤, 매일).
+
+### v4 오류 코드 추가
+- `SOLD_OUT`(409): 쿠폰 소진, 라이브 정원 마감
+- `NOT_READY`(409): 라이브 입장 링크는 시작 10분 전부터
+- `PAYMENT_REQUIRED`(402): 협찬 수락 뒤 결제 필요(지원 상태는 `ACCEPTED_UNPAID`로 저장됨)

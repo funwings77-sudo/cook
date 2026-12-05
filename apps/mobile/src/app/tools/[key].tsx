@@ -7,6 +7,7 @@ import {
   waterTempForDDT,
 } from "@sotdam/shared";
 import { TOOLS, type ToolKey } from "@/features/tools";
+import { DoughPreset, MashPh, Priming, StyleTable, Sulfite, Water } from "@/features/ToolsV4";
 import { useIsAdult } from "@/lib/session";
 import { IconButton, SecondaryButton } from "@/ui/Button";
 import { Checklist } from "@/ui/Checklist";
@@ -70,6 +71,18 @@ function Calc({ k }: { k: ToolKey }) {
       return <Nutrient />;
     case "makgeolli":
       return <Makgeolli />;
+    case "dough":
+      return <DoughPreset />;
+    case "styles":
+      return <StyleTable />;
+    case "water":
+      return <Water />;
+    case "mashph":
+      return <MashPh />;
+    case "sulfite":
+      return <Sulfite />;
+    case "priming":
+      return <Priming />;
   }
 }
 

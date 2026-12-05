@@ -92,6 +92,9 @@ public class RecipeDerivation {
         } else {
             r.setNutritionAuto(false);
         }
+        // v4(S2) 페어링용 맛 태그 — 영양까지 정해진 뒤에 계산
+        r.setFlavors(com.sotdam.api.brew.Flavors.encode(com.sotdam.api.brew.Flavors.derive(r,
+                slug -> ingredients.find(slug).map(DiscoveryDtos.IngredientInfo::group).orElse(null))));
     }
 
     static int roundTo10(double v) { return (int) (Math.round(v / 10.0) * 10); }

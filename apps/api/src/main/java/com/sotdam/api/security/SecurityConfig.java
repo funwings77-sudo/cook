@@ -46,6 +46,15 @@ public class SecurityConfig {
                         "/api/v1/community/threads", "/api/v1/community/threads/*", "/api/v1/creators/*", "/api/v1/jobs", "/api/v1/jobs/*",
                         "/api/v1/certificates/*").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/ingredients/analyze").permitAll()
+                // v4 공개 조회
+                // S2 발효·양조: 페어링·스타일·양조 레시피 라이브러리(로그인 선택), 기기 측정값(토큰 인증)
+                .requestMatchers(HttpMethod.GET, "/api/v1/drinks", "/api/v1/drinks/*", "/api/v1/drinks/*/pairings", "/api/v1/recipes/*/pairings",
+                        "/api/v1/ferment-styles", "/api/v1/brew-recipes", "/api/v1/brew-recipes/*").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/device/readings").permitAll()
+                // S1 커머스·마케팅: 라이브·판촉 쿠폰·체험단·상품 리뷰·바코드·매거진·레시피 도구·지역(로그인 선택)
+                .requestMatchers(HttpMethod.GET, "/api/v1/lives", "/api/v1/lives/*", "/api/v1/promotions", "/api/v1/tester-campaigns",
+                        "/api/v1/tester-campaigns/*", "/api/v1/products/*", "/api/v1/products/*/reviews", "/api/v1/products/barcode/*", "/api/v1/magazine",
+                        "/api/v1/magazine/*", "/api/v1/recipes/*/tools", "/api/v1/recipes/regions").permitAll()
                 // 데이터 API: JWT 대신 X-Api-Key(PartnerApiKeyFilter가 확인)
                 .requestMatchers("/partner/v1/**").permitAll()
                 .requestMatchers("/api/v1/studio/**").hasAnyRole("CREATOR", "BUSINESS")

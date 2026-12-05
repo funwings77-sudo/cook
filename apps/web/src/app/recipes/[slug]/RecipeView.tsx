@@ -22,6 +22,8 @@ import { ArrowLeft, CheckIcon, ChevronDown, HeartIcon, LockIcon, MinusIcon, Plus
 import { ReportButton } from "@/components/ReportSheet";
 import { CollectionsSheet, NoteEditor, NutritionCard, RecipeBadges, SubstituteSheet, amountFor, canShowGrams, type UnitMode } from "./RecipeExtras";
 import { CookReviews } from "./CookReviews";
+import { FlavorChips, PairingsPanel, RecipeToolsPanel } from "./RecipeV4";
+import { CouponChips, SponsorBadge } from "@/components/v4ui";
 
 const QUALIFIED_MS = 30_000;
 
@@ -178,6 +180,8 @@ function RecipeBody({ recipe: r, onChanged }: { recipe: RecipeDetail; onChanged:
         <div className="lg:col-start-1">
         <div className="flex flex-wrap items-center gap-2">
           <Tag><span aria-hidden>{flag(r.country)}</span> {country(r.country)}</Tag>
+          {r.region && <Link href={`/search?mode=country&country=${encodeURIComponent(r.country)}&region=${encodeURIComponent(r.region)}`} className="inline-flex min-h-8 items-center gap-1 rounded-[20px] bg-stone px-2.5 py-0.5 text-[13px] font-semibold">📍 {r.region}</Link>}
+          {r.sponsor && <SponsorBadge sponsor={r.sponsor} />}
           {r.verified && <Tag><ShieldIcon size={14} /> 전문가 검수</Tag>}
           {r.access !== "FREE" && <Tag><LockIcon size={14} /> {r.access === "PAID" && r.priceKrw ? `단품 ${won(r.priceKrw)}` : "구독 레시피"}</Tag>}
         </div>
@@ -187,6 +191,7 @@ function RecipeBody({ recipe: r, onChanged }: { recipe: RecipeDetail; onChanged:
           <Link href={`/creators/${encodeURIComponent(r.creator.handle)}`} className="font-semibold hover:underline">{r.creator.displayName}{r.creator.verified ? " ✓" : ""}</Link>{r.rating > 0 ? ` · ★ ${r.rating.toFixed(1)}` : ""}{r.cookPhotoCount ? ` · 인증 ${r.cookPhotoCount}` : ""}
         </p>
         <RecipeBadges r={r} />
+        <FlavorChips flavors={r.flavors} className="mt-2" />
 
         {/* 사실 3칸 */}
         <div className="mt-5 grid grid-cols-3 divide-x divide-line rounded-[22px] bg-stone py-3 text-center">
@@ -251,7 +256,7 @@ function RecipeBody({ recipe: r, onChanged }: { recipe: RecipeDetail; onChanged:
                     <button type="button" onClick={() => setSubFor(ing.name)} aria-label={`${ing.name} 대신 쓸 재료`} className="-mr-2 min-h-12 min-w-12 rounded-[14px] px-1 text-[13px] font-semibold text-muted hover:text-fg">대체</button>
                   </div>
                   {sp && (
-                    <Link href={`/shop#product-${sp.id}`} className="ml-9 mt-2 flex items-center gap-3 rounded-[14px] bg-paper p-2">
+                    <Link href={`/shop/${sp.id}`} className="ml-9 mt-2 flex items-center gap-3 rounded-[14px] bg-paper p-2">
                       <span className="h-12 w-12 shrink-0 overflow-hidden rounded-[10px]"><Cover src={sp.imageUrl} alt={sp.title} iconSize={20} /></span>
                       <span className="flex-1">
                         <span className="block text-[12px] font-bold text-muted">광고·추천 제품</span>
@@ -269,6 +274,7 @@ function RecipeBody({ recipe: r, onChanged }: { recipe: RecipeDetail; onChanged:
             <SecondaryButton onClick={openBoxes}>📦 레시피 박스에 담기</SecondaryButton>
           </div>
           {user && <Link href="/shopping" className="mt-1 inline-flex min-h-12 items-center text-[14px] font-semibold text-muted underline">장보기 목록 보기</Link>}
+          <CouponChips recipeId={r.id} title="재료 할인 쿠폰" className="mt-3" />
         </section>
 
         {/* 단계 미리 보기 */}
@@ -296,6 +302,10 @@ function RecipeBody({ recipe: r, onChanged }: { recipe: RecipeDetail; onChanged:
             </button>
           )}
         </section>
+
+        <RecipeToolsPanel recipe={r} />
+
+        <PairingsPanel recipe={r} />
 
         {/* 자세히 보기 */}
         {(r.advanced && Object.keys(r.advanced).length > 0) || r.ingredients.some((i) => i.grams) || r.sources.length > 0 ? (

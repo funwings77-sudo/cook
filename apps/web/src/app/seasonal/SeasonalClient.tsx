@@ -10,12 +10,16 @@ import { CardGridSkeleton, EmptyState, ErrorState, Skeleton } from "@/components
 import { FeedGrid } from "@/components/FeedGrid";
 import { GuideCardView } from "@/components/GuideCardView";
 import { PageHead } from "@/components/v3ui";
+import { useAuth } from "@/lib/auth";
 
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
 
 export function SeasonalClient() {
   const [month, setMonth] = useState(() => new Date().getMonth() + 1);
-  const q = useAsync(() => api.seasonal.get(month), [month]);
+  const { user, ready } = useAuth();
+  // 절기 음료 중 술은 성인 인증 사용자에게만 내려온다 — 로그인 정보가 준비된 뒤 받는다.
+  const q = useAsync(() => api.seasonal.get(month), [month, user?.id], ready);
+  const adult = !!user?.adultVerified;
   const f = q.data;
   return (
     <Screen>
@@ -27,7 +31,7 @@ export function SeasonalClient() {
         ))}
       </div>
 
-      {q.loading ? <div className="mt-6 space-y-4"><Skeleton className="h-36" /><CardGridSkeleton count={3} /></div>
+      {q.loading || !ready ? <div className="mt-6 space-y-4"><Skeleton className="h-36" /><CardGridSkeleton count={3} /></div>
         : q.error ? <div className="mt-6"><ErrorState error={q.error} onRetry={q.reload} /></div>
         : !f ? null : (
           <>
@@ -56,6 +60,23 @@ export function SeasonalClient() {
 
             <SectionTitle>제철 레시피</SectionTitle>
             {!f.recipes.length ? <EmptyState emoji="🌿" title="이달의 레시피를 준비하고 있어요" /> : <FeedGrid items={f.recipes} />}
+
+            {f.drinks && f.drinks.filter((d) => !d.alcoholic || adult).length > 0 && (
+              <>
+                <SectionTitle action={<Link href="/drinks" className="min-h-12 px-2 text-[14px] font-semibold text-muted">음료 모두 보기</Link>}>절기·명절 음료</SectionTitle>
+                <ul className="grid gap-3 md:grid-cols-2">
+                  {f.drinks.filter((d) => !d.alcoholic || adult).map((d) => (
+                    <li key={d.name} className="rounded-[22px] border border-line p-5">
+                      <p className="text-[13px] font-semibold text-muted">{d.occasion} · {d.alcoholic ? "술" : "무알코올"}</p>
+                      <h3 className="mt-0.5 font-serif text-[20px] font-bold">{d.name}</h3>
+                      <p className="mt-1 text-[15px]">{d.description}</p>
+                      {d.guideSlug && <Link href={`/guides/${encodeURIComponent(d.guideSlug)}`} className="mt-2 inline-flex min-h-12 items-center text-[14px] font-semibold underline">만드는 법 보기</Link>}
+                    </li>
+                  ))}
+                </ul>
+                {!adult && <p className="mt-2 text-[13px] text-muted">술은 성인 확인을 한 사람에게만 보여요.</p>}
+              </>
+            )}
 
             {f.guides.length > 0 && (
               <>

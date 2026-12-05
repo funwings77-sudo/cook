@@ -8,7 +8,7 @@ import { visibleCards } from "@/lib/recipes";
 import { useIsAdult } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { CardGrid } from "@/ui/CardGrid";
-import { IconButton } from "@/ui/Button";
+import { IconButton, TextButton } from "@/ui/Button";
 import { Chip } from "@/ui/Chip";
 import { Screen, Section } from "@/ui/Screen";
 import { CardGridSkeleton, EmptyState, ErrorState, Skeleton } from "@/ui/States";
@@ -76,6 +76,36 @@ export default function Seasonal() {
           <Section title="제철 레시피">
             {f.recipes.length ? <CardGrid items={visibleCards(f.recipes, adult, true).slice(0, 8)} /> : <EmptyState title="아직 레시피가 없어요" />}
           </Section>
+          {f.drinks?.filter((d) => adult || !d.alcoholic).length ? (
+            <Section title="이 달의 음료" action={<TextButton label="음료 모두" onPress={() => router.push("/drinks")} />}>
+              {(f.drinks ?? [])
+                .filter((d) => adult || !d.alcoholic)
+                .map((d) => (
+                  <Pressable
+                    key={`${d.name}-${d.occasion}`}
+                    disabled={!d.guideSlug}
+                    onPress={() => d.guideSlug && router.push({ pathname: "/guides/[slug]", params: { slug: d.guideSlug } })}
+                    accessibilityRole={d.guideSlug ? "button" : "text"}
+                    accessibilityLabel={`${d.name}, ${d.occasion}${d.alcoholic ? ", 술" : ""}`}
+                    style={[styles.guide, { borderColor: p.line }]}
+                  >
+                    <Ionicons name={d.alcoholic ? "wine-outline" : "cafe-outline"} size={22} color={p.text} />
+                    <View style={{ flex: 1 }}>
+                      <Text variant="bodyBold">{d.name}</Text>
+                      <Text variant="caption" color={p.muted} numberOfLines={3}>
+                        {d.occasion} · {d.description}
+                      </Text>
+                    </View>
+                    {d.guideSlug ? <Ionicons name="chevron-forward" size={20} color={p.muted} /> : null}
+                  </Pressable>
+                ))}
+              {!adult ? (
+                <Text variant="caption" color={p.muted}>
+                  술은 성인 확인을 한 사람에게만 보여요.
+                </Text>
+              ) : null}
+            </Section>
+          ) : null}
           {f.guides.length ? (
             <Section title="함께 읽기">
               {f.guides.map((g) => (

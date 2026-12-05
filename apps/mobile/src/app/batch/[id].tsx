@@ -9,6 +9,7 @@ import { haptic } from "@/lib/haptics";
 import { batchEmoji, batchKindLabel, dateTimeLabel, dayLabel, GRAVITY_KINDS } from "@/lib/labels";
 import { pickMedia } from "@/lib/media";
 import { syncBatchNotifications } from "@/lib/notifications";
+import { DeviceCard, ShareCard, StyleCard } from "@/features/BatchV4";
 import { uploadImage } from "@/lib/upload";
 import { useAsync } from "@/lib/useAsync";
 import { IconButton, PrimaryButton, SecondaryButton, TextButton } from "@/ui/Button";
@@ -82,6 +83,8 @@ export default function BatchDetail() {
 
       <StatsCard b={b} gravity={gravity} />
       {b.logs.some((l) => l.gravity !== undefined || l.tempC !== undefined || l.ph !== undefined) ? <TrendChart b={b} /> : null}
+      <StyleCard b={b} onChange={update} />
+      {!starter && b.kind !== "BREAD" ? <DeviceCard b={b} onChange={(connected) => setB({ ...b, deviceConnected: connected })} /> : null}
 
       <View style={[styles.card, { borderColor: p.line }]}>
         <View style={styles.rowBetween}>
@@ -145,6 +148,7 @@ export default function BatchDetail() {
         )}
       </View>
 
+      <ShareCard b={b} />
       {active ? (
         <TextButton label="다 됐어요 · 이 병 끝내기" onPress={() => setSheet("finish")} />
       ) : b.rating ? (

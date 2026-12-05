@@ -35,11 +35,15 @@ public class StorageService {
     public static final Set<String> PURPOSES = Set.of("RECIPE_COVER", "RECIPE_STEP", "COOK_PHOTO", "AVATAR", "PRODUCT", "EXPERIENCE",
             "CLASS_COVER", "CAMPAIGN", "LESSON_VIDEO",
             "BATCH_PHOTO", "ASSIGNMENT", // v3 B3
-            "COOK_VIDEO", "COMMUNITY", "IMPORT_IMAGE", "GUIDE"); // v3 B2
+            "COOK_VIDEO", "COMMUNITY", "IMPORT_IMAGE", "GUIDE", // v3 B2
+            "TASTING", // v4 S2 시음 기록 사진(비공개)
+            "LIVE_COVER", "MAGAZINE", "TESTER_REVIEW", "PRODUCT_REVIEW"); // v4 S1 라이브 표지·매거진(스튜디오·마스터, 공개) · 체험단·구매자 리뷰 사진(공개)
     // 서명 URL로만 열리는 개인 파일. COOK_VIDEO도 비공개 기록일 수 있어 서명(공개 후기·숏폼 응답마다 새 서명 URL을 내려줌).
     // COMMUNITY(Q&A 사진)·GUIDE(가이드 그림)는 공개 URL.
-    private static final Set<String> PRIVATE = Set.of("COOK_PHOTO", "LESSON_VIDEO", "BATCH_PHOTO", "ASSIGNMENT", "COOK_VIDEO", "IMPORT_IMAGE");
-    private static final Set<String> STUDIO_ONLY = Set.of("RECIPE_COVER", "RECIPE_STEP", "PRODUCT", "EXPERIENCE", "CLASS_COVER", "CAMPAIGN", "LESSON_VIDEO", "GUIDE");
+    private static final Set<String> PRIVATE = Set.of("COOK_PHOTO", "LESSON_VIDEO", "BATCH_PHOTO", "ASSIGNMENT", "COOK_VIDEO", "IMPORT_IMAGE",
+            "TASTING"); // v4 S2
+    private static final Set<String> STUDIO_ONLY = Set.of("RECIPE_COVER", "RECIPE_STEP", "PRODUCT", "EXPERIENCE", "CLASS_COVER", "CAMPAIGN", "LESSON_VIDEO", "GUIDE",
+            "LIVE_COVER", "MAGAZINE"); // v4 S1
     private static final Set<String> VIDEO_PURPOSES = Set.of("LESSON_VIDEO", "COOK_VIDEO");
     private static final long IMAGE_MAX = 10L * 1024 * 1024;
     private static final long VIDEO_MAX = 500L * 1024 * 1024;

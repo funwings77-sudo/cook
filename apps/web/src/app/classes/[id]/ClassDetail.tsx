@@ -19,6 +19,7 @@ import { ApiClientError } from "@sotdam/shared";
 import { ActionError, useAction } from "@/components/v3ui";
 import { TeamBanner } from "@/components/TeamBanner";
 import { LessonList } from "./LessonList";
+import { LiveCard } from "@/components/LiveCard";
 
 const accessText: Record<ClassLessons["access"], string> = {
   OWNED: "산 클래스예요. 모든 강의를 볼 수 있어요.",
@@ -86,6 +87,7 @@ function Overview({ c, lessons, onBought }: { c: ClassCourse; lessons?: ClassLes
         )}
         {checkout.error && <p role="alert" className="font-semibold">{checkout.error}</p>}
       </div>
+      <ClassLives classId={c.id} />
     </article>
   );
 }
@@ -134,6 +136,19 @@ function Progress({ classId, p, onIssued }: { classId: number; p: NonNullable<Cl
       )}
       {notEligible ? <p role="alert" className="mt-2 text-[15px] font-semibold">아직 조금 남았어요{remain.length ? ` — ${remain.join(", ")}` : f.remaining ? ` — ${f.remaining}개` : ""}를 끝내면 받을 수 있어요.</p> : <ActionError className="mt-2" error={err} />}
       <p className="mt-2 text-[12px] text-muted">수료 확인서는 솥담 확인서이며 국가·민간 공인 자격이 아니에요.</p>
+    </section>
+  );
+}
+
+/** 이 클래스에 딸린 라이브(클래스 구매자·마스터 패스는 무료). 없으면 숨긴다. */
+function ClassLives({ classId }: { classId: number }) {
+  const { user, ready } = useAuth();
+  const q = useAsync(() => api.lives.list({ classId }), [classId, user?.id], ready);
+  if (q.loading || q.error || !q.data?.items.length) return null;
+  return (
+    <section aria-labelledby="class-lives" className="mt-8">
+      <h2 id="class-lives" className="mb-3 text-lg font-extrabold">이 클래스의 라이브</h2>
+      <ul className="space-y-3">{q.data.items.map((l) => <li key={l.id}><LiveCard l={l} /></li>)}</ul>
     </section>
   );
 }

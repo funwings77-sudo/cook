@@ -208,6 +208,11 @@ public class StudioService {
         if (in.sources() != null) r.setSources(in.sources());
         // v3: 식단 역할(밥·국·반찬…) — 비우면 저장할 때 재료·제목으로 추정(알레르기·식단·재료비·자동 영양은 재료 사전이 계산)
         if (in.course() != null) r.setCourse(com.sotdam.api.discovery.RecipeDerivation.checkCourse(in.course()));
+        // v4(S1): 레시피 도구(선택) — 마켓 주방용품 연결에 쓴다
+        if (in.tools() != null) {
+            if (in.tools().size() > 15 || in.tools().stream().anyMatch(t -> t != null && t.length() > 30)) throw ApiException.invalid("도구는 15개, 한 개 30자까지예요");
+            r.toolList(in.tools());
+        }
         boolean alcohol = r.getSteps().stream().anyMatch(s -> s.safety().contains("ALCOHOL"));
         r.setAdultOnly(Boolean.TRUE.equals(in.adultOnly()) || alcohol);
         if ("REJECTED".equals(r.getStatus()) || "PUBLISHED".equals(r.getStatus())) r.setStatus("DRAFT"); // 고치면 다시 검수

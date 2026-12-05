@@ -34,9 +34,11 @@ public class RecipeController {
             // v3(B1): 제외 재료·식단·알레르기 없음·1인분 재료비 상한·식단 역할·인원(쉼표 목록)
             @RequestParam(required = false) String exclude, @RequestParam(required = false) String diets,
             @RequestParam(required = false) String allergenFree, @RequestParam(required = false) Integer maxCostKrw,
-            @RequestParam(required = false) String course, @RequestParam(required = false) Integer servings) {
+            @RequestParam(required = false) String course, @RequestParam(required = false) Integer servings,
+            // v4(S1): 향토 지역 · 협찬 레시피 포함 여부
+            @RequestParam(required = false) String region, @RequestParam(required = false) Boolean sponsored) {
         List<String> haveList = have == null || have.isBlank() ? null : Arrays.stream(have.split(",")).map(String::trim).filter(s -> !s.isEmpty()).toList();
-        var filters = new RecipeService.Filters(csv(exclude), csv(diets), csv(allergenFree), maxCostKrw, course, servings);
+        var filters = new RecipeService.Filters(csv(exclude), csv(diets), csv(allergenFree), maxCostKrw, course, servings, region, sponsored);
         return service.search(new RecipeService.Query(q, category, country, level, maxMinutes, haveList, sort, page, size), filters, CurrentUser.idOptional().orElse(null));
     }
 

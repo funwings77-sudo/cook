@@ -29,7 +29,11 @@ public class RecipeService {
 
     /** v3(B1) 검색 확장: 제외 재료·식단·알레르기 없음·1인분 재료비 상한·식단 역할·인원(재료비 다시 계산) */
     public record Filters(List<String> exclude, List<String> diets, List<String> allergenFree, Integer maxCostKrw, String course,
-                          Integer servings) {}
+                          Integer servings, String region, Boolean sponsored) {
+        public Filters(List<String> exclude, List<String> diets, List<String> allergenFree, Integer maxCostKrw, String course, Integer servings) {
+            this(exclude, diets, allergenFree, maxCostKrw, course, servings, null, null);
+        }
+    }
 
     /** 재료 사전(다국어 별칭 → slug). 검색어 "tofu", "豆腐"도 두부 레시피를 찾게 한다. */
     @org.springframework.beans.factory.annotation.Autowired(required = false)
@@ -89,6 +93,10 @@ public class RecipeService {
                     if (a != null && !a.isBlank()) ps.add(cb.notLike(root.get("allergens"), "%|" + a.trim() + "|%"));
                 if (f.maxCostKrw() != null) ps.add(cb.le(root.get("costPerServingKrw"), f.maxCostKrw()));
                 if (f.course() != null && !f.course().isBlank()) ps.add(cb.equal(root.get("course"), f.course().trim().toUpperCase()));
+                // v4(S1): 향토 지역 · 협찬 레시피 빼기(sponsored=false)
+                if (f.region() != null && !f.region().isBlank()) ps.add(cb.equal(root.get("region"), f.region().trim()));
+                if (Boolean.FALSE.equals(f.sponsored())) ps.add(cb.isNull(root.get("sponsorBriefId")));
+                if (Boolean.TRUE.equals(f.sponsored())) ps.add(cb.isNotNull(root.get("sponsorBriefId")));
             }
             return cb.and(ps.toArray(Predicate[]::new));
         };

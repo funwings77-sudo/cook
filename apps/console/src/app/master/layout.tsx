@@ -15,6 +15,8 @@ function MasterInner({ children }: { children: React.ReactNode }) {
         { href: "/master/moderation", label: "검수 큐" },
         { href: "/master/reports", label: "신고" },
         { href: "/master/campaigns", label: "광고 심사" },
+        { href: "/master/products", label: "입점 심사" },
+        { href: "/master/promotions", label: "판촉 심사" },
       ],
     },
     {
@@ -22,6 +24,8 @@ function MasterInner({ children }: { children: React.ReactNode }) {
       items: [
         { href: "/master/guides", label: "가이드" },
         { href: "/master/ingredients", label: "재료 사전" },
+        { href: "/master/magazine", label: "매거진" },
+        { href: "/master/lives", label: "라이브" },
       ],
     },
     {
@@ -29,6 +33,9 @@ function MasterInner({ children }: { children: React.ReactNode }) {
       items: [
         { href: "/master/b2b", label: "B2B 현황" },
         { href: "/master/jobs", label: "채용 공고" },
+        { href: "/master/brands", label: "브랜드" },
+        { href: "/master/sponsorships", label: "협찬" },
+        { href: "/master/testers", label: "체험단" },
       ],
     },
     {

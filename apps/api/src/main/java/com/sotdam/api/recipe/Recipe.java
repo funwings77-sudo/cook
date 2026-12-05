@@ -66,12 +66,26 @@ public class Recipe {
     private String course;                // RICE | SOUP | SIDE ...
     private boolean nutritionAuto;
     private String ingredientSlugs = "";  // |tofu|garlic|
+    // v4(S2): 페어링용 맛 태그(재료로 자동 판정) |SPICY|OILY|
+    private String flavors = "";
+    // v4(S1): 향토 지역 · 레시피 도구 · 브랜드 협찬 표시(표시광고 — 협찬 레시피 제출 때 붙고 지우지 않음)
+    private String region;
+    private String tools = "";            // |무쇠팬|냄비|
+    private Long sponsorBriefId;
+    private String sponsorBrand;
+
+    public List<String> toolList() { return codes(tools); }
+    public void toolList(List<String> list) {
+        tools = list == null || list.isEmpty() ? "" : list.stream().map(String::trim).filter(x -> !x.isEmpty() && !x.contains("|")).distinct()
+                .collect(Collectors.joining("|", "|", "|"));
+    }
 
     /** 저장 직전 파생 필드 계산 훅(discovery 패키지가 설치). 색인이 준비되지 않았으면 아무것도 하지 않는다. */
     public static volatile java.util.function.Consumer<Recipe> deriver;
 
     public List<String> allergenList() { return codes(allergens); }
     public List<String> dietList() { return codes(diets); }
+    public List<String> flavorList() { return codes(flavors); }
     private static List<String> codes(String s) {
         return s == null ? List.of() : java.util.Arrays.stream(s.split("[|]")).filter(x -> !x.isBlank()).toList();
     }

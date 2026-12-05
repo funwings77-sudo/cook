@@ -15,7 +15,15 @@ public class CommerceController {
                               boolean adultOnly, int stock,
                               // v3(B1) 상품 정보 도구
                               Integer netGrams, Long unitPricePer100gKrw, String ingredientSlug,
-                              com.sotdam.api.discovery.DiscoveryDtos.ProductNutrition nutrition, List<String> allergens, String ingredientsText) {}
+                              com.sotdam.api.discovery.DiscoveryDtos.ProductNutrition nutrition, List<String> allergens, String ingredientsText,
+                              // v4(S1) 바코드 · 입점 심사 · 리뷰 · 주방용품 도구
+                              String barcode, String reviewStatus, Double rating, Integer reviewCount, List<String> tools) {
+        public static ProductView of(Product p, RecipeDtos.CreatorSummary seller) {
+            return new ProductView(p.getId(), p.getTitle(), p.getImageUrl(), p.getPriceKrw(), p.getCategory(), seller, p.isAdultOnly(), p.getStock(),
+                    p.getNetGrams(), p.unitPricePer100gKrw(), p.getIngredientSlug(), p.getNutrition(), p.allergenList(), p.getIngredientsText(),
+                    p.getBarcode(), p.getReviewStatus(), p.rating(), p.getReviewCount(), p.toolList().isEmpty() ? null : p.toolList());
+        }
+    }
 
     private final CommerceRepos.Products products;
     private final CommerceService service;
@@ -30,8 +38,7 @@ public class CommerceController {
     }
 
     public ProductView view(Product p) {
-        return new ProductView(p.getId(), p.getTitle(), p.getImageUrl(), p.getPriceKrw(), p.getCategory(), mapper.creator(p.getSellerId()), p.isAdultOnly(), p.getStock(),
-                p.getNetGrams(), p.unitPricePer100gKrw(), p.getIngredientSlug(), p.getNutrition(), p.allergenList(), p.getIngredientsText());
+        return ProductView.of(p, mapper.creator(p.getSellerId()));
     }
 
     @GetMapping("/products")

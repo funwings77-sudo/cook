@@ -34,6 +34,12 @@ const TILES = [
   { key: "tools", label: "도구", icon: "calculator-outline", href: "/tools" },
 ] as const;
 
+const KITCHEN_ROWS = [
+  { key: "inventory", label: "재고", sub: "누룩·몰트·밀가루 남은 양과 기한", icon: "cube-outline", href: "/inventory", login: true },
+  { key: "brew", label: "양조 레시피", sub: "공유된 기록을 내 병으로 복사", icon: "library-outline", href: "/brew-recipes", login: false },
+  { key: "barcode", label: "바코드", sub: "포장 숫자로 상품 찾기 · 냉장고에 넣기", icon: "barcode-outline", href: "/barcode", login: false },
+] as const;
+
 /** 내 주방: 바로가기(장보기·식단·발효·도구) · 가진 재료 → AI 레시피 · 저장한 레시피 · 발효 중인 병 · 만든 기록. */
 export default function Kitchen() {
   const p = usePalette();
@@ -149,6 +155,28 @@ export default function Kitchen() {
               </View>
             ) : null}
           </Pressable>
+        ))}
+      </View>
+      <View style={[styles.list, { borderColor: p.line }]}>
+        {KITCHEN_ROWS.map((row, i) => (
+          <View key={row.key}>
+            {i > 0 ? <View style={[styles.divider, { backgroundColor: p.line }]} /> : null}
+            <Pressable
+              onPress={() => (row.login && !requireLogin("로그인하면 쓸 수 있어요.") ? undefined : router.push(row.href))}
+              accessibilityRole="button"
+              accessibilityLabel={`${row.label}, ${row.sub}`}
+              style={({ pressed }) => [styles.navRow, { opacity: pressed ? 0.7 : 1 }]}
+            >
+              <Ionicons name={row.icon} size={22} color={p.text} />
+              <View style={{ flex: 1 }}>
+                <Text variant="body">{row.label}</Text>
+                <Text variant="caption" color={p.muted}>
+                  {row.sub}
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color={p.muted} />
+            </Pressable>
+          </View>
         ))}
       </View>
       {toBuy.length ? (
@@ -393,6 +421,9 @@ function AiResult({ ai, adult }: { ai: AiPantryRecipeResult; adult: boolean }) {
 
 const styles = StyleSheet.create({
   tiles: { flexDirection: "row", gap: 8 },
+  list: { borderWidth: 1, borderRadius: radius.card, paddingHorizontal: 16 },
+  navRow: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 6 },
+  divider: { height: StyleSheet.hairlineWidth },
   tile: { flex: 1, alignItems: "center", justifyContent: "center", gap: 6, borderWidth: 1, borderRadius: radius.card, paddingVertical: 14, minHeight: 84 },
   badge: { position: "absolute", top: 6, right: 6, minWidth: 22, height: 22, borderRadius: 11, alignItems: "center", justifyContent: "center", paddingHorizontal: 6 },
   shopSum: { flexDirection: "row", alignItems: "center", gap: 10, borderRadius: radius.small, paddingHorizontal: 14, minHeight: size.buttonH },

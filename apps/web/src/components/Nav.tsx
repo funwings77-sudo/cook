@@ -28,9 +28,20 @@ const more = [
   { href: "/ranking", label: "인기 순위", emoji: "🏆" },
   { href: "/seasonal", label: "제철", emoji: "🌿" },
   { href: "/classes", label: "클래스", emoji: "🎓" },
+  { href: "/lives", label: "라이브", emoji: "📺" },
+  { href: "/magazine", label: "매거진", emoji: "📰" },
+  { href: "/testers", label: "체험단", emoji: "📦" },
+  { href: "/drinks", label: "음료 페어링", emoji: "🍵" },
+  { href: "/brew-recipes", label: "양조 레시피", emoji: "📚" },
   { href: "/experiences", label: "체험", emoji: "🍶" },
   { href: "/shop", label: "마켓", emoji: "🧺" },
   { href: "/jobs", label: "채용", emoji: "💼" },
+] as const;
+/** 내 주방 하위 화면(사이드바에서 내 주방 아래에 들여 씀) */
+const kitchenSub = [
+  { href: "/kitchen/inventory", label: "재고", emoji: "🧂" },
+  { href: "/kitchen/tastings", label: "시음 기록", emoji: "🍶" },
+  { href: "/brew-recipes", label: "양조 레시피", emoji: "📚" },
 ] as const;
 export const moreLinks = [...daily, ...more];
 
@@ -107,12 +118,25 @@ export function Nav() {
         <nav aria-label="주요 메뉴" className="mt-6 flex flex-col gap-1">
           {tabs.map(({ href, label, Icon }) => {
             const on = active(path, href);
+            const showSub = href === "/kitchen" && !collapsed && (on || kitchenSub.some((k) => active(path, k.href)));
             return (
-              <Link key={href} href={href} aria-current={on ? "page" : undefined} title={collapsed ? label : undefined}
-                className={`relative flex min-h-12 items-center gap-3 rounded-[20px] px-3 text-[15px] font-bold ${collapsed ? "justify-center" : ""} ${on ? "bg-stone" : "text-muted hover:text-fg"}`}>
-                <Icon size={22} />{collapsed ? <span className="sr-only">{label}</span> : label}
-                {on && <span aria-hidden className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-full bg-saffron" />}
-              </Link>
+              <div key={href}>
+                <Link href={href} aria-current={on && path === href ? "page" : undefined} title={collapsed ? label : undefined}
+                  className={`relative flex min-h-12 items-center gap-3 rounded-[20px] px-3 text-[15px] font-bold ${collapsed ? "justify-center" : ""} ${on ? "bg-stone" : "text-muted hover:text-fg"}`}>
+                  <Icon size={22} />{collapsed ? <span className="sr-only">{label}</span> : label}
+                  {on && <span aria-hidden className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-full bg-saffron" />}
+                </Link>
+                {showSub && (
+                  <nav aria-label="내 주방 하위 메뉴" className="ml-6 mt-1 flex flex-col gap-0.5 border-l border-line pl-2">
+                    {kitchenSub.map((k) => (
+                      <Link key={k.href} href={k.href} aria-current={active(path, k.href) ? "page" : undefined}
+                        className={`flex min-h-12 items-center gap-2 rounded-[16px] px-3 text-[14px] ${active(path, k.href) ? "bg-stone font-bold" : "text-muted hover:text-fg"}`}>
+                        <span aria-hidden>{k.emoji}</span>{k.label}
+                      </Link>
+                    ))}
+                  </nav>
+                )}
+              </div>
             );
           })}
           {ready && user && (

@@ -51,7 +51,7 @@ export default function StudioRecipesPage() {
               <TableWrap>
                 <table className="tbl">
                   <thead>
-                    <tr><th>레시피</th><th>상태</th><th>나라·분류</th><th>난이도</th><th className="num">시간</th><th>이용</th><th className="num">별점</th></tr>
+                    <tr><th>레시피</th><th>상태</th><th>나라·지역·분류</th><th>난이도</th><th className="num">시간</th><th>이용</th><th className="num">별점</th></tr>
                   </thead>
                   <tbody>
                     {rows.map((r) => (
@@ -71,7 +71,7 @@ export default function StudioRecipesPage() {
                           </Link>
                         </td>
                         <td><StatusBadge status={r.status} /></td>
-                        <td className="whitespace-nowrap text-muted">{countryName[r.country] ?? r.country} · {categoryLabel[r.category]}</td>
+                        <td className="whitespace-nowrap text-muted">{countryName[r.country] ?? r.country}{r.region ? ` · ${r.region}` : ""} · {categoryLabel[r.category]}</td>
                         <td>{levelLabel[r.level]}</td>
                         <td className="num">{r.minutes}분</td>
                         <td className="whitespace-nowrap">{accessLabel[r.access]}{r.access === "PAID" && r.priceKrw ? ` ${won(r.priceKrw)}` : ""}</td>

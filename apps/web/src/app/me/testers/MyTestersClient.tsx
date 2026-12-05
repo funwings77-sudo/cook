@@ -1,0 +1,101 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import type { TesterApplication } from "@sotdam/shared";
+import { api } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
+import { useAsync } from "@/lib/hooks";
+import { dateText } from "@/lib/format";
+import { testerAppStatusLabel } from "@/lib/labels";
+import { Cover } from "@/components/Cover";
+import { Checklist, type CheckState } from "@/components/Checklist";
+import { Field, PrimaryButton, Screen, inputCls } from "@/components/ui";
+import { EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/states";
+import { ArrowLeft } from "@/components/Icons";
+import { ActionError, Details, PageHead, useAction } from "@/components/v3ui";
+import { StatusPill } from "@/components/v4ui";
+import { ReviewForm } from "@/components/ReviewForm";
+
+export function MyTestersClient() {
+  const { user, ready } = useAuth();
+  const q = useAsync(() => api.testers.mine(), [user?.id], ready && !!user);
+  return (
+    <Screen>
+      <Link href="/me" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 나</Link>
+      <PageHead title="내 체험단" sub="지원한 체험단의 진행 상황이에요." />
+      <div className="mt-5">
+        {!ready ? <Skeleton className="h-40" />
+          : !user ? <LoginPrompt what="지원한 체험단을 볼 수 있어요" next="/me/testers" />
+          : q.loading ? <div className="space-y-3">{[0, 1].map((i) => <Skeleton key={i} className="h-40" />)}</div>
+          : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
+          : !q.data?.length ? <EmptyState emoji="🧪" title="지원한 체험단이 없어요" body="마음에 드는 상품이 있으면 지원해 봐요." action={<Link href="/testers" className="inline-flex min-h-12 items-center rounded-[28px] bg-inverse px-6 font-bold text-inverse-fg">체험단 보러 가기</Link>} />
+          : <ul className="space-y-4">{q.data.map((a) => <li key={a.id}><AppCard a={a} onChanged={q.reload} /></li>)}</ul>}
+      </div>
+    </Screen>
+  );
+}
+
+function AppCard({ a: initial, onChanged }: { a: TesterApplication; onChanged: () => void }) {
+  const [a, setA] = useState(initial);
+  const c = a.campaign;
+  const selected = a.status === "SELECTED" || a.status === "REVIEWED";
+  const steps: { key: string; label: string; sub?: string; state: CheckState }[] = [
+    { key: "apply", label: "지원", sub: dateText(a.createdAt), state: "done" },
+    { key: "pick", label: a.status === "NOT_SELECTED" ? "이번엔 선정되지 않았어요" : "선정", sub: a.status === "APPLIED" ? "결과를 기다리고 있어요" : undefined, state: a.status === "APPLIED" ? "current" : "done" },
+    ...(a.status === "NOT_SELECTED" ? [] : [
+      { key: "ship", label: "배송지 적기", sub: a.shipping ? "적었어요" : undefined, state: (!selected ? "todo" : a.shipping ? "done" : "current") as CheckState },
+      { key: "review", label: "리뷰 남기기", sub: `${dateText(c.reviewBy)}까지`, state: (a.status === "REVIEWED" ? "done" : selected && a.shipping ? "current" : "todo") as CheckState },
+    ]),
+  ];
+  return (
+    <section className="rounded-[22px] border border-line p-5">
+      <div className="flex items-start gap-3">
+        <span className="h-16 w-16 shrink-0 overflow-hidden rounded-[14px]"><Cover src={c.product.imageUrl} alt="" iconSize={22} /></span>
+        <div className="min-w-0 flex-1">
+          <Link href={`/testers/${c.id}`} className="font-serif text-[18px] font-bold leading-snug hover:underline">{c.title}</Link>
+          <p className="text-[13px] text-muted">{c.brand.displayName} · {c.product.title}</p>
+          <p className="mt-1"><StatusPill tone={selected ? "ok" : "plain"}>{testerAppStatusLabel[a.status]}</StatusPill></p>
+        </div>
+      </div>
+      <Checklist className="mt-4" items={steps} />
+      {a.status === "SELECTED" && !a.shipping && <ShippingForm appId={a.id} onSaved={(x) => { setA(x); onChanged(); }} />}
+      {a.status === "SELECTED" && a.shipping && (
+        <>
+          <Details summary="배송지 보기·고치기" className="mt-2">
+            <p>{a.shipping.name} · {a.shipping.phone}</p><p>{a.shipping.address}</p>
+            <ShippingForm appId={a.id} initial={a.shipping} onSaved={(x) => { setA(x); onChanged(); }} bare />
+          </Details>
+          <div className="mt-4 rounded-[22px] border border-line p-4">
+            <p className="mb-2 font-bold">리뷰 남기기</p>
+            <ReviewForm tester withPhoto onSubmit={async (b) => { const r = await api.testers.review(a.id, b); setA({ ...a, status: "REVIEWED" }); return r; }} />
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
+function ShippingForm({ appId, initial, onSaved, bare }: { appId: number; initial?: TesterApplication["shipping"]; onSaved: (a: TesterApplication) => void; bare?: boolean }) {
+  const [name, setName] = useState(initial?.name ?? "");
+  const [phone, setPhone] = useState(initial?.phone ?? "");
+  const [address, setAddress] = useState(initial?.address ?? "");
+  const act = useAction();
+  const ok = name.trim() && /^[0-9-+ ]{8,}$/.test(phone.trim()) && address.trim().length >= 5;
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    const r = await act.run(() => api.testers.shipping(appId, { name: name.trim(), phone: phone.trim(), address: address.trim() }));
+    if (r) onSaved(r);
+  }
+  return (
+    <form onSubmit={save} className={`mt-3 space-y-3 ${bare ? "" : "rounded-[22px] border border-line p-4"}`}>
+      {!bare && <p className="font-bold">배송지 적기</p>}
+      <p className="rounded-[14px] bg-stone px-4 py-3 text-[14px] font-semibold">🔒 브랜드만 보고 캠페인 종료 30일 뒤 지워져요.</p>
+      <Field label="받는 사람"><input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={inputCls} /></Field>
+      <Field label="전화번호"><input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" autoComplete="tel" placeholder="010-0000-0000" className={inputCls} /></Field>
+      <Field label="주소"><input value={address} onChange={(e) => setAddress(e.target.value)} autoComplete="street-address" className={inputCls} /></Field>
+      <PrimaryButton type="submit" disabled={!ok || act.busy} accent={false}>{act.busy ? "저장하는 중…" : "배송지 저장"}</PrimaryButton>
+      <ActionError error={act.error} />
+    </form>
+  );
+}

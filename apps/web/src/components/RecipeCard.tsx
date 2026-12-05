@@ -5,6 +5,7 @@ import { Cover } from "./Cover";
 import { flag, level, minutesText } from "@/lib/format";
 import { LockIcon, ShieldIcon } from "./Icons";
 import { CostText, DietBadges } from "./v3ui";
+import { SponsorBadge } from "./v4ui";
 
 export function highlight(text: string, q?: string): React.ReactNode {
   if (!q) return text;
@@ -36,11 +37,13 @@ export function RecipeCardView({ r, q }: { r: Card; q?: string }) {
             <LockIcon size={13} /> {r.access === "PAID" && r.priceKrw ? won(r.priceKrw) : "구독"}
           </span>
         )}
+        {r.sponsor && <SponsorBadge sponsor={r.sponsor} overlay className="absolute bottom-2 left-2" />}
       </div>
       <h3 className="mt-2 line-clamp-2 font-serif text-[16px] font-bold leading-snug">{highlight(r.title, q)}</h3>
       <p className="mt-0.5 text-[13px] text-muted">
         <span aria-hidden>{flag(r.country)}</span> {minutesText(r.minutes)} · {level(r.level)}
         {r.verified && <span className="ml-1 inline-flex items-center gap-0.5 align-middle"><ShieldIcon size={13} /> 검수</span>}
+        {r.region && <span className="ml-1">· {r.region}</span>}
       </p>
       {r.haveCount !== undefined && (
         <p className="mt-0.5 text-[13px] font-semibold text-olive dark:text-ok">{r.totalIngredients}개 중 {r.haveCount}개 있어요</p>

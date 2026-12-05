@@ -7,7 +7,8 @@ import { Ionicons } from "@expo/vector-icons";
 import type { AppNotification } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { refreshUnread, setUnread } from "@/lib/inbox";
-import { openLink } from "@/lib/links";
+import { openNotification } from "@/lib/links";
+import { isV4Notification, v4NotificationLabel } from "@/lib/v4labels";
 import { useUser } from "@/lib/session";
 import { IconButton, TextButton } from "@/ui/Button";
 import { EmptyState, ErrorState, OfflineBanner, Skeleton } from "@/ui/States";
@@ -23,6 +24,20 @@ const ICON: Partial<Record<AppNotification["type"], keyof typeof Ionicons.glyphM
   SUBSCRIPTION_RENEWAL_FAILED: "alert-circle-outline",
   RECIPE_APPROVED: "checkmark-circle-outline",
   RECIPE_REJECTED: "create-outline",
+  // v4
+  LIVE_STARTING: "tv-outline",
+  LIVE_CANCELED: "close-circle-outline",
+  LIVE_REPLAY: "play-circle-outline",
+  COUPON_EXPIRING: "ticket-outline",
+  SPONSOR_APPLICATION: "people-outline",
+  SPONSOR_STATUS: "people-outline",
+  TESTER_APPLICATION: "mail-outline",
+  TESTER_SELECTED: "gift-outline",
+  PRODUCT_REVIEWED: "star-outline",
+  MAGAZINE_ISSUE: "newspaper-outline",
+  INVENTORY_LOW: "cube-outline",
+  INVENTORY_EXPIRING: "hourglass-outline",
+  BREW_RECIPE_CLONED: "library-outline",
 };
 
 /** 알림함: 누르면 읽음 처리 + 링크 화면으로. */
@@ -68,7 +83,7 @@ export default function Inbox() {
       setItems((l) => l.map((x) => (x.id === n.id ? { ...x, read: true } : x)));
       api.notifications.read([n.id]).then(() => refreshUnread(true)).catch(() => undefined);
     }
-    if (!openLink(n.link)) setNote(n.link ? "이 알림은 웹이나 콘솔에서 열 수 있어요." : null);
+    if (!openNotification(n.type, n.link)) setNote(n.link || isV4Notification(n.type) ? "이 알림은 웹이나 콘솔에서 열 수 있어요." : null);
   };
   const readAll = () => {
     setItems((l) => l.map((x) => ({ ...x, read: true })));
@@ -81,6 +96,11 @@ export default function Inbox() {
       <Pressable onPress={() => open(item)} accessibilityRole="button" accessibilityLabel={`${item.read ? "" : "안 읽음, "}${item.title}, ${item.body}`} style={[styles.row, { borderColor: p.line }]}>
         <Ionicons name={ICON[item.type] ?? "notifications-outline"} size={22} color={p.text} />
         <View style={{ flex: 1, gap: 2 }}>
+          {isV4Notification(item.type) ? (
+            <Text variant="caption" color={p.muted}>
+              {v4NotificationLabel[item.type]}
+            </Text>
+          ) : null}
           <Text variant={item.read ? "body" : "bodyBold"}>{item.title}</Text>
           <Text variant="caption" color={p.muted} numberOfLines={2}>
             {item.body}

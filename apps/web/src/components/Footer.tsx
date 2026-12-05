@@ -23,6 +23,9 @@ export function Footer() {
         <p className="flex flex-wrap gap-x-4 gap-y-1">
           <Link href="/pricing">요금제</Link>
           <Link href="/classes">클래스</Link>
+          <Link href="/lives">라이브</Link>
+          <Link href="/magazine">매거진</Link>
+          <Link href="/testers">체험단</Link>
           <Link href="/experiences">체험</Link>
           <Link href="/shop">마켓</Link>
           <Link href="/shopping">장보기</Link>

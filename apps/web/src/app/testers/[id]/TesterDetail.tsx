@@ -1,0 +1,102 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import type { TesterCampaign } from "@sotdam/shared";
+import { api } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
+import { useAsync } from "@/lib/hooks";
+import { errorKind, errorMessage } from "@/lib/errors";
+import { dateText } from "@/lib/format";
+import { testerAppStatusLabel, testerCampaignStatusLabel } from "@/lib/labels";
+import { Cover } from "@/components/Cover";
+import { SplitView } from "@/components/SplitView";
+import { ConfirmCard, ResultCard } from "@/components/Cards";
+import { Field, PrimaryButton, Screen, SecondaryButton, inputCls } from "@/components/ui";
+import { EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/states";
+import { ArrowLeft } from "@/components/Icons";
+import { ActionError, useAction } from "@/components/v3ui";
+import { AdLabel, StatusPill } from "@/components/v4ui";
+
+export function TesterDetail({ id }: { id: number }) {
+  const { user, ready } = useAuth();
+  const q = useAsync(() => api.testers.get(id), [id, user?.id], ready && Number.isFinite(id));
+  return (
+    <Screen>
+      <Link href="/testers" className="inline-flex min-h-12 items-center gap-2 font-bold"><ArrowLeft size={20} /> 체험단</Link>
+      {!ready || q.loading ? <Skeleton className="mt-4 h-96" />
+        : q.error ? <div className="mt-4">{errorKind(q.error) === "notfound" ? <EmptyState emoji="📦" title="모집을 찾을 수 없어요" body="끝났거나 내려간 모집일 수 있어요." /> : <ErrorState error={q.error} onRetry={q.reload} />}</div>
+        : q.data ? (
+          <div className="mt-2">
+            <SplitView paneLabel="지원하기" pane={<Apply c={q.data} onApplied={q.reload} />}>
+              <article>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[22px]">
+                  <Cover src={q.data.product.imageUrl} alt={q.data.product.title} iconSize={56} />
+                  <AdLabel className="absolute left-3 top-3" />
+                </div>
+                <div className="mt-4 flex flex-wrap gap-1.5"><StatusPill tone={q.data.status === "RECRUITING" ? "dark" : "plain"}>{testerCampaignStatusLabel[q.data.status]}</StatusPill></div>
+                <h1 className="mt-2 font-serif text-[28px] font-bold leading-tight">{q.data.title}</h1>
+                <p className="mt-1 text-[15px] text-muted">{q.data.brand.displayName} · <Link href={`/shop/${q.data.product.id}`} className="underline">{q.data.product.title}</Link></p>
+                <p className="mt-4 whitespace-pre-line text-[16px] leading-7">{q.data.description}</p>
+                <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-[22px] border border-line p-5 text-[15px]">
+                  <dt className="text-muted">모집</dt><dd>{q.data.slots}명 (지원 {q.data.applicants}명)</dd>
+                  <dt className="text-muted">지원 마감</dt><dd>{dateText(q.data.applyBy)}</dd>
+                  <dt className="text-muted">리뷰 마감</dt><dd>{dateText(q.data.reviewBy)}</dd>
+                </dl>
+                <p className="mt-4 text-[13px] text-muted">선정되면 배송지를 적어요. 배송지는 이 브랜드만 보고, 캠페인이 끝나고 30일 뒤 지워져요.</p>
+              </article>
+            </SplitView>
+          </div>
+        ) : null}
+    </Screen>
+  );
+}
+
+function Apply({ c, onApplied }: { c: TesterCampaign; onApplied: () => void }) {
+  const { user } = useAuth();
+  const [answers, setAnswers] = useState<string[]>(() => c.questions.map(() => ""));
+  const [confirm, setConfirm] = useState(false);
+  const act = useAction();
+  const [done, setDone] = useState(false);
+
+  if (!user) return <LoginPrompt what="체험단에 지원할 수 있어요" next={`/testers/${c.id}`} />;
+  if (c.myApplication || done) {
+    const st = c.myApplication?.status ?? "APPLIED";
+    return (
+      <ResultCard emoji="📮" title={testerAppStatusLabel[st]}
+        summary={st === "SELECTED" ? "배송지를 적어 주세요. 상품을 받은 뒤 리뷰를 남겨요." : st === "APPLIED" ? `선정 결과는 알림으로 알려 드려요.` : undefined}
+        actions={<SecondaryButton href="/me/testers" className="w-full">내 체험단 보기</SecondaryButton>} />
+    );
+  }
+  if (c.status !== "RECRUITING") return <section className="rounded-[22px] border border-line p-5"><p className="font-bold">지원을 받지 않는 모집이에요.</p></section>;
+
+  const ready = answers.every((a) => a.trim().length >= 2);
+  async function submit() {
+    const r = await act.run(() => api.testers.apply(c.id, answers.map((a) => a.trim())));
+    if (r) { setConfirm(false); setDone(true); onApplied(); }
+  }
+  return (
+    <section className="rounded-[22px] border border-line p-5">
+      <h2 className="text-lg font-extrabold">지원하기</h2>
+      <div className="mt-3 space-y-4">
+        {c.questions.map((qq, i) => (
+          <Field key={i} label={`${i + 1}. ${qq}`}>
+            <textarea value={answers[i]} rows={3} maxLength={500} onChange={(e) => setAnswers((a) => a.map((x, j) => (j === i ? e.target.value : x)))}
+              className={`${inputCls} h-auto py-3`} />
+          </Field>
+        ))}
+      </div>
+      <div className="mt-4"><PrimaryButton onClick={() => setConfirm(true)} disabled={!ready}>지원하기</PrimaryButton></div>
+      {!ready && c.questions.length > 0 && <p className="mt-2 text-[13px] text-muted">질문에 모두 답해 주세요.</p>}
+      <ConfirmCard open={confirm} title="이대로 지원할까요?" confirmLabel="지원하기" busy={act.busy} error={act.error ? errorMessage(act.error) : null}
+        points={[
+          `${c.brand.displayName}에 답변과 내 이름이 전해져요.`,
+          `선정 결과는 ${dateText(c.applyBy)} 뒤 알림으로 알려 드려요.`,
+          "선정되면 배송지를 적어요. 브랜드만 보고 캠페인 종료 30일 뒤 지워져요.",
+          `리뷰는 ${dateText(c.reviewBy)}까지 남겨 주세요. 리뷰에는 '체험단' 표시가 붙어요.`,
+        ]}
+        onCancel={() => setConfirm(false)} onConfirm={submit} />
+      <ActionError className="mt-2" error={confirm ? null : act.error} />
+    </section>
+  );
+}

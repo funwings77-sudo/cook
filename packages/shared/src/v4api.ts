@@ -45,6 +45,8 @@ export function v4Endpoints({ get, post, put, del }: Http) {
       /** 구매자 리뷰(그 상품을 산 사람만, 1인 1개) */
       review: (productId: number, b: { rating: number; text: string; photoUploadId?: string }) => post<ProductReview>(`/products/${productId}/reviews`, b),
       /** 마켓 상품 안에서만 찾는다(외부 바코드 DB 없음) */
+      /** 상품 1개(입점 심사 통과한 판매 중 상품만) */
+      get: (id: number) => get<Product>(`/products/${id}`),
       byBarcode: (code: string) => get<BarcodeLookup>(`/products/barcode/${encodeURIComponent(code)}`),
     },
     // ─────────── A5 매거진 ───────────
@@ -94,7 +96,9 @@ export function v4Endpoints({ get, post, put, del }: Http) {
       /** 배치를 레시피로 공유(공개). 술 종류는 성인만 */
       share: (id: number, b: { name: string; summary: string; volumeL?: number; style?: string }) => post<BrewRecipe>(`/me/batches/${id}/share`, b),
       setStyle: (id: number, style: string | null) => put<FermentBatch>(`/me/batches/${id}/style`, { style }),
+      /** 새 토큰 발급·교체 — 토큰 원문은 이 응답에서 한 번만(서버는 해시만 저장) */
       deviceToken: (id: number) => post<DeviceToken>(`/me/batches/${id}/device-token`),
+      /** token은 가린 값("••••" + 끝 4자), 없으면 null */
       getDeviceToken: (id: number) => get<DeviceToken | null>(`/me/batches/${id}/device-token`),
       revokeDeviceToken: (id: number) => del<void>(`/me/batches/${id}/device-token`),
     },

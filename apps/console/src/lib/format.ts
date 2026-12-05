@@ -66,6 +66,11 @@ export const streamLabel: Record<string, string> = {
   API_PLAN: "데이터 API 요금제",
   AD: "광고",
   ADS: "광고",
+  // v4
+  LIVE_SALE: "라이브 강좌",
+  SPONSORSHIP: "브랜드 협찬",
+  LIVE: "라이브 강좌",
+  PROMOTION: "판촉 쿠폰 수수료",
 };
 export const streamName = (s: string) => streamLabel[s] ?? s;
 
@@ -84,6 +89,8 @@ const STREAM_COLOR: Record<string, string> = {
   DATA_LICENSE: "#cfc8b8",
   DATA_API: "#6b7f73",
   TEAM_POOL: "#b8a46a",
+  LIVE_SALE: "#7d8f5a",
+  SPONSORSHIP: "#d9a441",
 };
 const FALLBACK = ["#1f3a2e", "#f0b429", "#4f7a63", "#111413", "#c99a2e", "#8fa99a", "#5b605c", "#e3c88a", "#2f5544", "#a3a79f", "#cfc8b8"];
 export function streamColor(s: string, i = 0): string {
@@ -183,11 +190,13 @@ export const streamHow: Record<RevenueStream, string> = {
   DATA_LICENSE: `데이터 라이선스 수익의 ${pct(R.dataLicenseCreatorShare)}를 동의한 크리에이터에게 기여도대로 나눠요(설정에서 동의).`,
   DATA_API: "사업자 데이터 API(PRO) 매출(부가세 제외)의 50%를, 그 달 API로 내보낸 내 레시피 수만큼 나눠요. 데이터 라이선스 참여에 동의한 무료 공개 레시피만 대상이에요.",
   TEAM_POOL: "회사 팀 이용권 매출(부가세 제외)의 50%를, 그 달 팀원들이 내 클래스를 본 시간(분) 비율로 나눠요.",
+  LIVE_SALE: "유료 라이브 판매 순매출(부가세·결제 수수료 제외)의 80%.",
+  SPONSORSHIP: "브랜드 협찬비(부가세 제외)의 85%. 협찬 레시피가 검수를 통과한 달에 정산돼요.",
 };
 
 export const STUDIO_STREAMS: RevenueStream[] = [
   "SUB_POOL", "CLASS_POOL", "AD_SHARE", "PAID_RECIPE", "CLASS_SALE", "TIP",
-  "COMMERCE_SALE", "COMMERCE_ATTRIBUTION", "BOOKING_SALE", "TIEUP", "DATA_LICENSE", "DATA_API", "TEAM_POOL",
+  "COMMERCE_SALE", "COMMERCE_ATTRIBUTION", "BOOKING_SALE", "TIEUP", "DATA_LICENSE", "DATA_API", "TEAM_POOL", "LIVE_SALE", "SPONSORSHIP",
 ];
 
 /** datetime-local 값 → ISO-8601(UTC). */

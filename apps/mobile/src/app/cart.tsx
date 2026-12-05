@@ -5,7 +5,8 @@ import { won } from "@sotdam/shared";
 import { errorMessage } from "@/lib/api";
 import { attributionRecipeId, cartTotal, removeFromCart, restoreCartItem, setQty, useCart, type CartItem } from "@/lib/cart";
 import { runCheckout } from "@/lib/checkout";
-import { requireLogin } from "@/lib/session";
+import { requireLogin, useUser } from "@/lib/session";
+import { useCouponPicker } from "@/ui/V4";
 import { IconButton, PrimaryButton, TextButton } from "@/ui/Button";
 import { ConfirmSheet } from "@/ui/Confirm";
 import { Cover } from "@/ui/Cover";
@@ -24,6 +25,12 @@ export default function Cart() {
   const [msg, setMsg] = useState<string | null>(null);
   const [undo, setUndo] = useState<CartItem | null>(null);
   const t = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const user = useUser();
+  const coupons = useCouponPicker(
+    items.map((i) => ({ productId: i.productId, qty: i.qty })),
+    !!user && items.length > 0,
+  );
+  const payable = Math.max(0, total - coupons.discount);
 
   const remove = (i: CartItem) => {
     removeFromCart(i.productId);
@@ -40,7 +47,9 @@ export default function Cart() {
         kind: "ORDER",
         items: items.map((i) => ({ productId: i.productId, qty: i.qty })),
         attributionRecipeId: attributionRecipeId(items),
+        couponIds: coupons.couponIds.length ? coupons.couponIds : undefined,
       });
+      coupons.reset();
       setConfirm(false);
       router.replace({ pathname: "/checkout-result", params: { orderNo: intent.orderNo } });
     } catch (e) {
@@ -54,7 +63,7 @@ export default function Cart() {
     <Screen
       back
       title="장바구니"
-      footer={items.length ? <PrimaryButton label={`${won(total)} 주문하기`} onPress={() => requireLogin("주문하려면 로그인이 필요해요.") && setConfirm(true)} /> : undefined}
+      footer={items.length ? <PrimaryButton label={`${won(payable)} 주문하기`} onPress={() => requireLogin("주문하려면 로그인이 필요해요.") && setConfirm(true)} /> : undefined}
     >
       {items.length ? (
         items.map((i) => (
@@ -81,6 +90,12 @@ export default function Cart() {
       ) : (
         <EmptyState icon="bag-outline" title="장바구니가 비었어요" body="레시피의 '이 레시피에 쓰는 물건'에서 담을 수 있어요." />
       )}
+      {coupons.node}
+      {coupons.discount ? (
+        <Text variant="bodyBold">
+          쿠폰 −{won(coupons.discount)} · 결제할 금액 약 {won(payable)}
+        </Text>
+      ) : null}
       {undo ? (
         <View style={[styles.undo, { backgroundColor: p.primaryBg }]} accessibilityRole="alert">
           <Text variant="body" color={p.primaryText} style={{ flex: 1 }} numberOfLines={1}>
@@ -102,8 +117,11 @@ export default function Cart() {
       <ConfirmSheet
         visible={confirm}
         title="이대로 주문할까요?"
-        amount={won(total)}
-        points={[`${items.length}가지 상품, 모두 ${items.reduce((n, i) => n + i.qty, 0)}개`, "결제 창이 열리고, 결제가 끝나면 판매자에게 주문이 전달돼요.", "주문 취소·환불은 판매자 안내를 따라요."]}
+        amount={won(payable)}
+        points={[
+          `${items.length}가지 상품, 모두 ${items.reduce((n, i) => n + i.qty, 0)}개`,
+          ...(coupons.couponIds.length ? [`쿠폰 ${coupons.couponIds.length}장 · −${won(coupons.discount)} (최종 금액은 결제 창에서 확인해요)`] : []),
+"결제 창이 열리고, 결제가 끝나면 판매자에게 주문이 전달돼요.", "주문 취소·환불은 판매자 안내를 따라요."]}
         confirmLabel="결제하러 가기"
         onConfirm={pay}
         onCancel={() => setConfirm(false)}

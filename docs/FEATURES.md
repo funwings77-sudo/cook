@@ -166,3 +166,24 @@
 - UI·UX: `docs/DESIGN.md`(9장 Cowork 참고 원칙), 빈 상태·불러오는 중·오류 상태, 터치 48px, 쉬운 말, 추정치는 '추정'.
 
 ## 10. v4 계약 변경 기록
+- S2: 레시피 카드·상세 `flavors`는 레시피 저장 훅(`RecipeDerivation`)에서 재료 사전 slug·무게 비율·1인분 영양·제목 낱말로 계산(`recipes.flavors` 열, 서버 시작 때 전부 다시 계산). 맛 태그가 없으면 페어링은 `LIGHT`로 본다.
+- S2: `GET /me/batches/{id}/device-token`의 `token`은 가린 값(`"••••" + 끝 4자`) — 서버는 SHA-256 해시와 끝 4자만 저장. 원문은 `POST`(발급·교체) 응답에서 한 번만. 토큰 형식 `sdt_` + 40자.
+- S2: `POST /device/readings`(계약 밖, 기기용) 응답 `{ accepted: true, batchId, at }`. 틀린 토큰 401 `UNAUTHORIZED`, 끝난 배치 409 `CONFLICT`. 기록은 배치 `logs`에 `note: "측정 기기"`로 남음.
+- S2: `FermentStyle`의 김치·장 스타일은 비중을 쓰지 않아 `og`·`fg`·`abv`가 `[0, 0]`(염도 범위는 `description`), `styleCheck`는 이때 비교하지 않음. 공용에 `styleCheck(style, {og, fg, abv})` 함수 추가(`styles.ts`).
+- S2: `styleCheck`의 `fg`·`abv`는 배치가 끝났거나(DONE) 비중이 멈췄을 때(STABLE)만 채움 — 발효 중에는 `og`만.
+- S2: `POST /me/inventory`에서 `ingredientSlug`를 비우면 이름으로 재료 사전에 자동 연결. `category` 기본값 `GENERAL`. `InventoryUseResult.used.qty`는 재고 단위, `missing.needG`는 모자란 그램.
+- S2: `TastingNote.tastedAt`은 날짜(`YYYY-MM-DD`)로 저장·응답(ISO 시각을 보내면 KST 날짜로). 미성년은 술 종류 기록이 목록·통계에서 빠짐.
+- S2: 양조 레시피 `POST /brew-recipes/{id}/like`·`DELETE …/like`는 204(본문 없음). 인기순 = 좋아요×2 + 복사×3, 같으면 새로운 순. `q`는 이름·소개·스타일 코드·스타일 이름을 찾음.
+- S2: 업로드 용도 `TASTING`(비공개 서명 URL) — `StorageService` PURPOSES·PRIVATE에 추가.
+- S1: `LiveSession.replayUrl?`(외부 https 다시 보기 주소, 볼 수 있는 사람에게만). `replayAvailable` = `lessonId` 또는 `replayUrl`이 있음.
+- S1: `GET /promotions`는 파라미터 없이도 진행 중 전체(마켓 카드 표시용). `quantity`는 스튜디오·마스터 응답에만.
+- S1: `GET /products/{id}` 추가(공개, 입점 심사 통과·판매 중만) — `v4api.ts` `products.get(id)`.
+- S1: (설명) `Product`의 `barcode`·`reviewStatus`·`rating`·`reviewCount`·`tools`는 계약대로 채움. 기존 상품은 마이그레이션에서 `APPROVED`, 스튜디오 새 상품만 `PENDING_REVIEW`(마켓·결제에서 숨김).
+- S1: 업로드 용도 `PRODUCT_REVIEW`(구매자 리뷰 사진, 공개) 추가. `LIVE_COVER`·`MAGAZINE`은 스튜디오·마스터만, `TESTER_REVIEW`·`PRODUCT_REVIEW`는 누구나(모두 공개 URL).
+- S1: 스튜디오 레시피 저장(`createRecipe`·`updateRecipe` 본문)에 `tools?: string[]`(최대 15개·30자) 추가 — `api.ts`.
+- S1: `MagazineInput.coverUrl?`(응답 전용, `GET /master/magazine/{slug}`에서 표지 URL) 추가. 마스터 조회는 비공개 호도 반환.
+- S1: (설명) 캠페인 `targeting`(`AdTargeting`)은 나라 코드를 대문자로 저장. 타기팅이 있으면 맞는 레시피에서만 노출되고 eCPM보다 먼저.
+- S1: 협찬 `POST /studio/sponsor-applications/{id}/accept`는 지원을 `ACCEPTED_UNPAID`로 저장한 뒤 402 `PAYMENT_REQUIRED` — 결제 확인 때 `ACCEPTED`. 앱 결제(`returnTo: "app"`)는 422.
+- S1: 판촉 쿠폰 승인·반려 알림은 `CAMPAIGN_APPROVED`·`CAMPAIGN_REJECTED` 재사용, 상품 입점 승인·반려와 새 리뷰는 판매자에게 `PRODUCT_REVIEWED`.
+- S1: `GET /studio/tester-campaigns/{id}/applicants`는 그 브랜드에게만 선정자 배송지 포함. 배송지는 리뷰 기한 30일 뒤 삭제, 로그에 남기지 않음.
+- S1: 오류 코드 `SOLD_OUT`(409) — 쿠폰 소진·라이브 정원.

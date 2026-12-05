@@ -6,7 +6,7 @@ import type { AppNotification, NotificationType } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { errorMessage } from "@/lib/errors";
-import { notifyUnreadChanged } from "@/lib/notifications";
+import { notifyUnreadChanged, v4NotificationEmoji, v4NotificationLink } from "@/lib/notifications";
 import { dateTimeText } from "@/lib/format";
 import { CONSOLE_URL } from "@/lib/config";
 import { Screen } from "@/components/ui";
@@ -19,6 +19,7 @@ const emoji: Partial<Record<NotificationType, string>> = {
   BATCH_STEP: "🫙", STARTER_FEED: "🍞", NEW_ANSWER: "💬", ANSWER_ACCEPTED: "✅", EXPERT_QUESTION: "🧑‍🍳", COOK_REPLY: "💌", COOK_LIKED: "❤️",
   NEW_FOLLOWER: "👋", NEW_RECIPE: "🍳", ASSIGNMENT_SUBMITTED: "📥", ASSIGNMENT_GRADED: "📝", CERTIFICATE_ISSUED: "🎓",
   JOB_APPLICATION: "📨", APPLICATION_STATUS: "💼", TEAM_INVITE: "🏢", REPORT_RESOLVED: "🛡️", MEAL_PLAN_READY: "🗓️",
+  ...v4NotificationEmoji,
 };
 
 /** 링크가 없을 때 종류별로 갈 곳. 크리에이터·사업자 일은 콘솔로. */
@@ -29,6 +30,7 @@ const fallbackLink: Partial<Record<NotificationType, string>> = {
   EXPERT_QUESTION: "/studio", ASSIGNMENT_SUBMITTED: "/studio", JOB_APPLICATION: "/studio", NEW_FOLLOWER: "/studio",
   RECIPE_APPROVED: "/studio", RECIPE_REJECTED: "/studio", STATEMENT_READY: "/studio", PAYOUT_PAID: "/studio", NEW_ORDER: "/studio", NEW_BOOKING: "/studio",
   CAMPAIGN_APPROVED: "/studio", CAMPAIGN_REJECTED: "/studio",
+  ...v4NotificationLink,
 };
 
 export function NotificationsClient() {

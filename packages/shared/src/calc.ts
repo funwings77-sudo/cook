@@ -217,3 +217,101 @@ export function multiStageBrew(totalRiceG: number, stages: 1 | 2 | 3, nurukPct =
   const strainDay = steps[steps.length - 1].day + (stages === 1 ? 7 : 18);
   return { steps, strainDay, totalWaterG: steps.reduce((s, x) => s + x.waterG, 0) };
 }
+
+// ═════════════════════ v4 (S2) 양조·제빵 계산기 ═════════════════════
+// 공개된 화학·제빵 기본식(분자량 비율, 이산화탄소 용해도 근사식, 베이커스 퍼센트)으로 직접 작성한 계산이에요. 결과는 모두 추정치.
+
+/** 물 속 이온 농도(ppm = mg/L) */
+export interface Minerals { ca: number; mg: number; na: number; so4: number; cl: number; hco3: number }
+
+/** 물 1L에 1g을 녹였을 때 늘어나는 이온(ppm) — 분자량 비율 */
+export const SALT_PPM_PER_G_L = {
+  gypsum: { ca: 232.8, so4: 557.9 }, // 황산칼슘 이수화물 CaSO4·2H2O (172.17)
+  calciumChloride: { ca: 272.6, cl: 482.3 }, // 염화칼슘 이수화물 CaCl2·2H2O (147.01)
+  epsom: { mg: 98.6, so4: 389.7 }, // 황산마그네슘 칠수화물 MgSO4·7H2O (246.47)
+  tableSalt: { na: 393.4, cl: 606.7 }, // 염화나트륨 NaCl (58.44)
+  bakingSoda: { na: 273.7, hco3: 726.3 }, // 탄산수소나트륨 NaHCO3 (84.01)
+} as const;
+
+const round1 = (n: number) => Math.round(n * 10) / 10;
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/**
+ * 물 미네랄 조정: 원래 물(source)을 목표(target)에 가깝게 만들 소금 양(g, 전체 volumeL 기준). 넣기만 하고 빼지는 못해요.
+ * 순서: 탄산수소나트륨(HCO₃) → 황산마그네슘(Mg) → 소금(남은 Na) → 석고(남은 SO₄)·염화칼슘(남은 Cl) → 칼슘이 아직 모자라면
+ * 목표의 SO₄가 Cl 이상이면 석고, 아니면 염화칼슘으로 채워요. result = 넣은 뒤 예상 농도(정수 ppm).
+ */
+export function waterAdjust(source: Minerals, target: Minerals, volumeL: number) {
+  const P = SALT_PPM_PER_G_L;
+  const d = (k: keyof Minerals) => target[k] - source[k];
+  const bakingSoda = Math.max(0, d("hco3")) / P.bakingSoda.hco3;
+  const epsom = Math.max(0, d("mg")) / P.epsom.mg;
+  const tableSalt = Math.max(0, d("na") - bakingSoda * P.bakingSoda.na) / P.tableSalt.na;
+  let gypsum = Math.max(0, d("so4") - epsom * P.epsom.so4) / P.gypsum.so4;
+  let calciumChloride = Math.max(0, d("cl") - tableSalt * P.tableSalt.cl) / P.calciumChloride.cl;
+  const caShort = d("ca") - gypsum * P.gypsum.ca - calciumChloride * P.calciumChloride.ca;
+  if (caShort > 0) {
+    if (target.so4 >= target.cl) gypsum += caShort / P.gypsum.ca;
+    else calciumChloride += caShort / P.calciumChloride.ca;
+  }
+  const v = volumeL > 0 ? volumeL : 0;
+  const saltsG = {
+    gypsum: round1(gypsum * v), calciumChloride: round1(calciumChloride * v), epsom: round1(epsom * v),
+    tableSalt: round1(tableSalt * v), bakingSoda: round1(bakingSoda * v),
+  };
+  const gl = (g: number) => (v > 0 ? g / v : 0);
+  const result: Minerals = {
+    ca: Math.round(source.ca + gl(saltsG.gypsum) * P.gypsum.ca + gl(saltsG.calciumChloride) * P.calciumChloride.ca),
+    mg: Math.round(source.mg + gl(saltsG.epsom) * P.epsom.mg),
+    na: Math.round(source.na + gl(saltsG.tableSalt) * P.tableSalt.na + gl(saltsG.bakingSoda) * P.bakingSoda.na),
+    so4: Math.round(source.so4 + gl(saltsG.gypsum) * P.gypsum.so4 + gl(saltsG.epsom) * P.epsom.so4),
+    cl: Math.round(source.cl + gl(saltsG.calciumChloride) * P.calciumChloride.cl + gl(saltsG.tableSalt) * P.tableSalt.cl),
+    hco3: Math.round(source.hco3 + gl(saltsG.bakingSoda) * P.bakingSoda.hco3),
+  };
+  return { saltsG, result };
+}
+
+/**
+ * 당화 pH 추정(화면에 '추정'으로 표시). 단순 선형 근사:
+ *  증류수 기준 pH ≈ 5.75 − 0.0065 × 곡물 평균 색(EBC) — 밝은 몰트 5.7 안팎, 진한 몰트가 많을수록 낮아져요.
+ *  물의 알칼리도(ppm, CaCO₃ 기준) 10ppm마다 약 +0.03(물:곡물 3L/kg 기준, 물이 많을수록 비례해서 커짐).
+ *  결과는 4.5~6.5 사이로 자르고 소수 둘째 자리까지.
+ */
+export function mashPh(waterAlkalinityPpm: number, grainColorEbc: number, grainKg: number, waterL: number): number {
+  const base = 5.75 - 0.0065 * Math.max(0, grainColorEbc);
+  const ratio = grainKg > 0 && waterL > 0 ? waterL / grainKg : 3;
+  const ph = base + 0.003 * waterAlkalinityPpm * (ratio / 3);
+  return round2(Math.min(6.5, Math.max(4.5, ph)));
+}
+
+/** 아황산 투입량: 메타중아황산칼륨은 무게의 57.6%가 SO₂ → g = L × ppm ÷ 1000 ÷ 0.576 (소수 둘째 자리) */
+export function sulfiteDose(volumeL: number, freeSo2Ppm: number) {
+  return { kmetaG: round2(Math.max(0, volumeL) * Math.max(0, freeSo2Ppm) / 1000 / 0.576) };
+}
+
+/**
+ * 병입 탄산용 설탕(백설탕) 양.
+ *  이미 녹아 있는 CO₂(부피) ≈ 3.0378 − 0.050062·°F + 0.00026555·°F² (발효가 끝난 맥주 온도 기준 근사식)
+ *  설탕 1g/L ≈ CO₂ 0.26부피 → 1부피당 3.84g/L(설탕 1g → CO₂ 0.514g, CO₂ 1부피 ≈ 1.977g/L)
+ */
+export function primingSugar(volumeL: number, beerTempC: number, targetCo2Vol: number) {
+  const f = beerTempC * 9 / 5 + 32;
+  const residual = 3.0378 - 0.050062 * f + 0.00026555 * f * f;
+  return { sugarG: Math.round(Math.max(0, targetCo2Vol - residual) * Math.max(0, volumeL) * 3.84) };
+}
+
+/** 반죽 프리셋(베이커스 퍼센트, 밀가루 = 100) — 가정용 오븐 기준 일반적인 배합 */
+const DOUGH_PRESETS: Record<"PIZZA" | "BAGEL" | "BAGUETTE" | "SHOKUPAN", [string, number][]> = {
+  PIZZA: [["밀가루(강력분)", 100], ["물", 63], ["소금", 2.5], ["인스턴트 이스트", 0.3], ["올리브유", 2]],
+  BAGEL: [["강력분", 100], ["물", 56], ["설탕(또는 꿀)", 4], ["소금", 2], ["인스턴트 이스트", 1]],
+  BAGUETTE: [["밀가루(중강력분)", 100], ["물", 70], ["소금", 2], ["인스턴트 이스트", 0.6]],
+  SHOKUPAN: [["강력분", 100], ["우유", 45], ["물", 25], ["설탕", 8], ["버터", 8], ["소금", 1.8], ["인스턴트 이스트", 1.5]],
+};
+export function doughPreset(kind: "PIZZA" | "BAGEL" | "BAGUETTE" | "SHOKUPAN", flourG: number): { name: string; grams: number }[] {
+  const rows = DOUGH_PRESETS[kind];
+  if (!rows) return [];
+  return rows.map(([name, pct]) => {
+    const g = (flourG * pct) / 100;
+    return { name, grams: g >= 10 ? Math.round(g) : round1(g) };
+  });
+}

@@ -54,7 +54,12 @@ export default function CampaignReviewPage() {
                         </div></td>
                         <td className="whitespace-nowrap">{c.advertiser}</td>
                         <td className="whitespace-nowrap text-[13px]">{placementLabel[c.placement]}<br /><span className="text-muted">{c.billing}</span></td>
-                        <td>{c.targetCategory ? categoryLabel[c.targetCategory] : <span className="text-muted">전체</span>}</td>
+                        <td className="text-[13px]">
+                          {c.targetCategory ? categoryLabel[c.targetCategory] : <span className="text-muted">전체</span>}
+                          {c.targeting?.ingredientSlugs?.length ? <div className="text-[12px] text-muted">재료 {c.targeting.ingredientSlugs.join(", ")}</div> : null}
+                          {c.targeting?.countries?.length ? <div className="text-[12px] text-muted">나라 {c.targeting.countries.join(", ")}</div> : null}
+                          {c.targeting?.regions?.length ? <div className="text-[12px] text-muted">지역 {c.targeting.regions.join(", ")}</div> : null}
+                        </td>
                         <td className="num text-[13px]">{won(c.dailyBudgetKrw)}<br /><span className="text-muted">{won(c.totalBudgetKrw)}</span></td>
                         <td className="whitespace-nowrap text-[13px] text-muted">{dateLabel(c.startDate)}<br />~ {dateLabel(c.endDate)}</td>
                         <td className="whitespace-nowrap text-[13px]">

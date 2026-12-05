@@ -31,6 +31,7 @@ export interface LiveSession {
   access: "FREE" | "PURCHASED" | "MASTER" | "CLASS_OWNER" | "CREATOR" | "LOCKED";
   replayLessonId?: number; // 끝난 뒤 다시 보기(클래스 강의) — 없으면 replayUrl
   replayAvailable: boolean;
+  replayUrl?: string; // 다시 보기 외부 주소(https) — 권한 있는 사람에게만
 }
 /** 입장 링크는 시작 10분 전부터, 권한이 있을 때만(아니면 403 PLAN_REQUIRED / 409 NOT_READY). 외부 방송 주소를 그대로 준다. */
 export interface LiveJoin { url: string; opensAt: string; endsAt: string }
@@ -138,7 +139,7 @@ export interface MagazineIssue extends MagazineIssueCard {
   sections: MagazineSection[]; // FREE는 첫 섹션만, 나머지는 locked
   locked: boolean;
 }
-export interface MagazineInput { slug: string; title: string; month: string; coverUploadId?: string; intro: string; published: boolean; sections: { heading: string; body: string; recipeIds: number[]; guideSlugs: string[] }[] }
+export interface MagazineInput { slug: string; title: string; month: string; coverUploadId?: string; coverUrl?: string; intro: string; published: boolean; sections: { heading: string; body: string; recipeIds: number[]; guideSlugs: string[] }[] }
 
 // ───────── A6. 레시피 도구 · 지역 ─────────
 export interface RecipeTools { tools: string[]; products: Product[] } // 도구 이름 + 마켓 주방용품 중 맞는 상품

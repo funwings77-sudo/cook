@@ -17,7 +17,7 @@ import { hydrateOffline } from "@/lib/offline";
 import { hydrateSession, isLoggedIn } from "@/lib/session";
 import { hydrateCart } from "@/lib/cart";
 import { refreshUnread } from "@/lib/inbox";
-import { openLink } from "@/lib/links";
+import { openNotification } from "@/lib/links";
 import { setOnPermissionGranted } from "@/lib/notifications";
 import { registerPush } from "@/lib/push";
 import { initPurchases } from "@/lib/purchases";
@@ -35,11 +35,11 @@ setOnPermissionGranted(() => {
 /** 알림을 눌렀을 때: 발효 로컬 알림 → 내 주방, 서버 푸시 → data.link 화면. */
 function handleResponse(resp: Notifications.NotificationResponse | null) {
   if (!resp) return;
-  const data = (resp.notification.request.content.data ?? {}) as { kind?: string; link?: string; url?: string; batchId?: number | string };
+  const data = (resp.notification.request.content.data ?? {}) as { kind?: string; type?: string; link?: string; url?: string; batchId?: number | string };
   if (data.kind === "batch") return data.batchId ? router.push({ pathname: "/batch/[id]", params: { id: String(data.batchId) } }) : router.push("/kitchen");
   if (data.kind === "timer") return;
   refreshUnread(isLoggedIn());
-  if (!openLink(data.link ?? data.url) && isLoggedIn()) router.push("/inbox");
+  if (!openNotification(data.type, data.link ?? data.url) && isLoggedIn()) router.push("/inbox");
 }
 
 export default function RootLayout() {

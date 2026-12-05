@@ -46,7 +46,10 @@ export function SearchClient() {
   const [maxCost, setMaxCost] = useState<number | null>(sp.get("maxCostKrw") ? Number(sp.get("maxCostKrw")) : null);
   const [course, setCourse] = useState<Course | "">((sp.get("course") as Course) ?? "");
   const [servings, setServings] = useState<number | null>(sp.get("servings") ? Number(sp.get("servings")) : null);
-  const extraCount = exclude.length + diets.length + allergenFree.length + (maxCost ? 1 : 0) + (course ? 1 : 0) + (servings ? 1 : 0);
+  // v4 향토 지역 · 협찬 빼기
+  const [region, setRegion] = useState<string | null>(sp.get("region"));
+  const [hideSponsored, setHideSponsored] = useState(sp.get("sponsored") === "false");
+  const extraCount = exclude.length + diets.length + allergenFree.length + (maxCost ? 1 : 0) + (course ? 1 : 0) + (servings ? 1 : 0) + (hideSponsored ? 1 : 0);
   const [moreOpen, setMoreOpen] = useState(extraCount > 0);
   const dq = useDebounced(q.trim(), 300);
 
@@ -67,17 +70,21 @@ export function SearchClient() {
     if (maxCost) p.set("maxCostKrw", String(maxCost));
     if (course) p.set("course", course);
     if (servings) p.set("servings", String(servings));
+    if (region) p.set("region", region);
+    if (hideSponsored) p.set("sponsored", "false");
     const s = p.toString();
     router.replace(s ? `${pathname}?${s}` : pathname, { scroll: false });
-  }, [dq, mode, ctry, maxMinutes, cat, lvl, exclude, diets, allergenFree, maxCost, course, servings, router, pathname]);
+  }, [dq, mode, ctry, maxMinutes, cat, lvl, exclude, diets, allergenFree, maxCost, course, servings, region, hideSponsored, router, pathname]);
 
-  const active = !!(dq || ctry || maxMinutes || cat || lvl || extraCount || (mode === "have" && have.length));
+  const regions = useAsync(() => api.recipes.regions(ctry ?? undefined), [ctry], ready && mode === "country" && !!ctry);
+  const active = !!(dq || ctry || region || maxMinutes || cat || lvl || extraCount || (mode === "have" && have.length));
   const query: RecipeQuery & RecipeQueryV3 = {
     q: dq || undefined, country: ctry ?? undefined, maxMinutes: maxMinutes ?? undefined,
     category: cat || undefined, level: lvl || undefined, have: have.length ? have : undefined, sort, size: 24,
     exclude: exclude.length ? exclude : undefined, diets: diets.length ? diets : undefined,
     allergenFree: allergenFree.length ? allergenFree : undefined, maxCostKrw: maxCost ?? undefined,
     course: course || undefined, servings: servings ?? undefined,
+    region: region ?? undefined, sponsored: hideSponsored ? false : undefined,
   };
   const results = useAsync(() => api.recipes.search(query), [JSON.stringify(query)], ready && active);
   const noResults = !!results.data && results.data.items.length === 0;
@@ -91,7 +98,7 @@ export function SearchClient() {
 
   function pickMode(m: Mode) {
     setMode(mode === m ? null : m);
-    if (m !== "country") setCtry(null);
+    if (m !== "country") { setCtry(null); setRegion(null); }
     if (m !== "time") setMax(null);
   }
 
@@ -127,8 +134,26 @@ export function SearchClient() {
       {mode === "country" && (
         <div className="mt-4 flex flex-wrap gap-2">
           {Object.keys(countryName).map((c) => (
-            <Chip key={c} selected={ctry === c} onClick={() => setCtry(ctry === c ? null : c)}><span aria-hidden>{flag(c)}</span>{country(c)}</Chip>
+            <Chip key={c} selected={ctry === c} onClick={() => { setCtry(ctry === c ? null : c); setRegion(null); }}><span aria-hidden>{flag(c)}</span>{country(c)}</Chip>
           ))}
+        </div>
+      )}
+      {mode === "country" && ctry && (
+        <div className="mt-3" aria-label="향토 지역">
+          <p className="mb-2 text-[15px] font-bold">{country(ctry)} 안에서 지역 고르기</p>
+          {regions.loading ? <p className="text-[15px] text-muted">지역을 불러오는 중이에요…</p>
+            : regions.error ? <ErrorState compact error={regions.error} onRetry={regions.reload} />
+            : !regions.data?.length ? <p className="text-[15px] text-muted">이 나라는 아직 지역별로 나눈 레시피가 없어요.</p>
+            : (
+              <div className="flex flex-wrap gap-2">
+                <Chip selected={!region} onClick={() => setRegion(null)}>모든 지역</Chip>
+                {regions.data.map((r) => (
+                  <Chip key={r.region} selected={region === r.region} onClick={() => setRegion(region === r.region ? null : r.region)}>
+                    {r.region} <span className="text-[13px] opacity-70">{r.count}</span>
+                  </Chip>
+                ))}
+              </div>
+            )}
         </div>
       )}
       {mode === "time" && (
@@ -161,7 +186,8 @@ export function SearchClient() {
           exclude={exclude} setExclude={setExclude} diets={diets} setDiets={setDiets}
           allergenFree={allergenFree} setAllergenFree={setAllergenFree} maxCost={maxCost} setMaxCost={setMaxCost}
           course={course} setCourse={setCourse} servings={servings} setServings={setServings}
-          onReset={() => { setExclude([]); setDiets([]); setAllergenFree([]); setMaxCost(null); setCourse(""); setServings(null); }} />
+          hideSponsored={hideSponsored} setHideSponsored={setHideSponsored}
+          onReset={() => { setExclude([]); setDiets([]); setAllergenFree([]); setMaxCost(null); setCourse(""); setServings(null); setHideSponsored(false); }} />
       )}
 
       {!active ? (
@@ -202,6 +228,7 @@ function MoreFilters(p: {
   exclude: string[]; setExclude: (v: string[]) => void; diets: Diet[]; setDiets: (v: Diet[]) => void;
   allergenFree: Allergen[]; setAllergenFree: (v: Allergen[]) => void; maxCost: number | null; setMaxCost: (v: number | null) => void;
   course: Course | ""; setCourse: (v: Course | "") => void; servings: number | null; setServings: (v: number | null) => void; onReset: () => void;
+  hideSponsored: boolean; setHideSponsored: (v: boolean) => void;
 }) {
   const [word, setWord] = useState("");
   function addWord(e: React.FormEvent) {
@@ -265,6 +292,10 @@ function MoreFilters(p: {
             <button type="button" aria-label="한 명 늘리기" disabled={(p.servings ?? 0) >= 12} onClick={() => p.setServings((p.servings ?? 0) + 1)} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><PlusIcon size={18} /></button>
           </div>
         </div>
+      </div>
+      <div>
+        <p className="mb-2 text-[15px] font-bold">협찬 레시피</p>
+        <Chip selected={p.hideSponsored} onClick={() => p.setHideSponsored(!p.hideSponsored)}>{p.hideSponsored ? "✓ " : ""}브랜드 협찬(광고) 레시피 빼고 보기</Chip>
       </div>
       <button type="button" onClick={p.onReset} className="min-h-12 text-[15px] font-semibold text-muted underline">거르기 모두 풀기</button>
     </section>

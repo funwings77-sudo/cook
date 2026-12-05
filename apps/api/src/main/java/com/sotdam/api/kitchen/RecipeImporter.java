@@ -129,7 +129,7 @@ public class RecipeImporter {
         return u;
     }
 
-    static boolean isInternal(InetAddress a) {
+    public static boolean isInternal(InetAddress a) {
         if (a.isAnyLocalAddress() || a.isLoopbackAddress() || a.isLinkLocalAddress() || a.isSiteLocalAddress() || a.isMulticastAddress()) return true;
         byte[] b = a.getAddress();
         if (a instanceof Inet4Address) {

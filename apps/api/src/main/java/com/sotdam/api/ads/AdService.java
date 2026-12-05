@@ -68,10 +68,13 @@ public class AdService {
                 .filter(c -> !today.isBefore(c.getStartDate()) && !today.isAfter(c.getEndDate()))
                 .filter(c -> c.getSpent() < c.getTotalBudget())
                 .filter(c -> ctx == null || c.getTargetCategory() == null || c.getTargetCategory().equals(ctx.getCategory()))
+                // v4(S1) 문맥 타기팅: 조건이 있는 캠페인은 맞는 레시피 화면에서만(레시피 문맥이 없는 화면은 그대로)
+                .filter(c -> ctx == null || c.targeting() == null || c.targeting().matches(ctx))
                 .filter(c -> ctx == null || !ctx.isAdultOnly())
                 .filter(c -> "anon".equals(key) || impressions.countByDeviceKeyAndServedDateAndCampaignId(key, today, c.getId()) < p.adFrequencyCapPerDay())
                 .filter(c -> "FLAT".equals(c.getBillingModel()) || impressions.spentOn(c.getId(), today) < Math.min(c.getDailyBudget(), c.getDailyBudget() * dayFraction * 1.2 + p.cpcookKrw()))
-                .max(Comparator.comparingDouble(c -> ecpm(c, p)));
+                .max(Comparator.<Campaign>comparingInt(c -> ctx != null && c.targeting() != null && c.targeting().matches(ctx) ? 1 : 0) // 맞는 타기팅 우선
+                        .thenComparingDouble(c -> ecpm(c, p)));
         if (pick.isEmpty()) return Optional.empty();
         Campaign c = pick.get();
 

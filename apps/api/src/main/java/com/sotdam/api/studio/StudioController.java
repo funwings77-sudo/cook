@@ -256,6 +256,8 @@ public class StudioController {
         pr.setCategory(b.category()); pr.setAdultOnly(liquor || Boolean.TRUE.equals(b.adultOnly())); pr.setStock(b.stock() == null ? 0 : b.stock());
         if (b.recipeIds() != null && !b.recipeIds().isEmpty())
             pr.setRecipeIds("|" + String.join("|", b.recipeIds().stream().map(String::valueOf).toList()) + "|");
+        pr.setReviewStatus("PENDING_REVIEW"); // v4(S1) 입점 심사: 마스터 승인 전에는 마켓에 안 보인다
+        pr.setActive(false);
         return commerceController.view(products.save(pr));
     }
 
@@ -317,11 +319,12 @@ public class StudioController {
     // ───────── 사업자: 광고 캠페인 ─────────
     public record CampaignView(long id, String name, String placement, String billing, long dailyBudgetKrw, long totalBudgetKrw, String startDate,
                                String endDate, String title, String imageUrl, Long landingRecipeId, Long landingProductId, String targetCategory,
-                               String status, long spentKrw, long impressions, long clicks, long cooks, String advertiser) {
+                               String status, long spentKrw, long impressions, long clicks, long cooks, String advertiser,
+                               Campaign.Targeting targeting) { // v4(S1) 문맥 타기팅
         public static CampaignView of(Campaign c, String advertiser) {
             return new CampaignView(c.getId(), c.getName(), c.getPlacement(), c.getBillingModel(), c.getDailyBudget(), c.getTotalBudget(),
                     c.getStartDate().toString(), c.getEndDate().toString(), c.getTitle(), c.getImageUrl(), c.getLandingRecipeId(), c.getLandingProductId(),
-                    c.getTargetCategory(), c.getStatus(), c.getSpent(), c.getImpressions(), c.getClicks(), c.getCooks(), advertiser);
+                    c.getTargetCategory(), c.getStatus(), c.getSpent(), c.getImpressions(), c.getClicks(), c.getCooks(), advertiser, c.targeting());
         }
     }
 
@@ -333,7 +336,8 @@ public class StudioController {
     }
 
     public record CampaignBody(String name, String placement, String billing, Long dailyBudgetKrw, Long totalBudgetKrw, String startDate, String endDate,
-                               String title, String imageUrl, Long landingRecipeId, Long landingProductId, String targetCategory, Long tieupCreatorId) {}
+                               String title, String imageUrl, Long landingRecipeId, Long landingProductId, String targetCategory, Long tieupCreatorId,
+                               Campaign.Targeting targeting) {}
 
     @PostMapping("/campaigns")
     @Transactional
@@ -352,6 +356,7 @@ public class StudioController {
         c.setDailyBudget(daily); c.setTotalBudget(b.totalBudgetKrw()); c.setStartDate(start); c.setEndDate(end);
         c.setTitle(b.title()); c.setImageUrl(b.imageUrl()); c.setLandingRecipeId(b.landingRecipeId()); c.setLandingProductId(b.landingProductId());
         c.setTargetCategory(b.targetCategory()); c.setTieupCreatorId(b.tieupCreatorId()); c.setStatus("PENDING");
+        c.targeting(Campaign.Targeting.clean(b.targeting()));
         return CampaignView.of(campaigns.save(c), null);
     }
 }

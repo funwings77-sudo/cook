@@ -123,6 +123,9 @@ public class MasterController {
     @org.springframework.beans.factory.annotation.Autowired
     private com.sotdam.api.community.FollowService follows;
 
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.sotdam.api.sponsor.SponsorService sponsors;
+
     public record ApproveBody(Boolean verified) {}
 
     @PostMapping("/moderation/{id}/approve")
@@ -136,6 +139,7 @@ public class MasterController {
         if (r.getPublishedAt() == null) r.setPublishedAt(Instant.now());
         notifications.notify(r.getCreatorId(), "RECIPE_APPROVED", "레시피가 공개됐어요", "'" + r.getTitle() + "'" + (r.isVerified() ? " · 전문가 검수 표시가 붙었어요" : ""), "/recipes/" + r.getSlug());
         follows.notifyNewRecipe(r); // v3 B2: 팔로워에게 NEW_RECIPE
+        sponsors.onRecipeApproved(r); // v4 S1: 협찬 레시피면 COMPLETED → 크리에이터 85% 정산
         return ResponseEntity.noContent().build();
     }
 

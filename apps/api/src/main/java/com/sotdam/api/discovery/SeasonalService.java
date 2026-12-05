@@ -150,7 +150,9 @@ public class SeasonalService {
         List<String> words = new ArrayList<>();
         seasonal.forEach(i -> words.add(i.name()));
         terms.forEach(t -> { words.add(t.name()); words.addAll(t.foods()); });
-        return new SeasonalFeed(m, terms, seasonal, cards, guides.related(words, viewerId, 6));
+        boolean adult = viewerId != null && users.findById(viewerId).map(User::isAdultVerified).orElse(false);
+        return new SeasonalFeed(m, terms, seasonal, cards, guides.related(words, viewerId, 6),
+                com.sotdam.api.brew.SeasonalDrinks.forMonth(m, adult));
     }
 
     /** 홈 카드용 요약: { month, solarTerm, ingredients:[{slug,name}], recipes } */

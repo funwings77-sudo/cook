@@ -34,7 +34,8 @@ public class RecipeMapper {
         return new RecipeDtos.RecipeCard(r.getId(), r.getSlug(), r.getTitle(), r.getCountry(), r.getCategory(), r.getDifficulty(),
                 r.getTotalMinutes(), r.getCoverUrl(), r.getAccessType(), r.getPriceKrw(), r.isVerified(), r.isAdultOnly(), r.rating(),
                 creator(r.getCreatorId()), haveCount(r, pantry), r.getIngredients().size(), r.getStatus(),
-                r.getCostPerServingKrw(), r.allergenList(), r.dietList(), r.getCourse(), total);
+                r.getCostPerServingKrw(), r.allergenList(), r.dietList(), r.getCourse(), total,
+                r.getRegion(), RecipeDtos.SponsorLabel.of(r), r.flavorList());
     }
 
     static RecipeDtos.PerServing perServing(Recipe r) {
@@ -52,7 +53,8 @@ public class RecipeMapper {
                 creator(r.getCreatorId()), haveCount(r, pantry), r.getIngredients().size(), r.getStatus(),
                 r.getSummary(), r.getServings(), r.getIngredients(), steps, locked,
                 locked ? null : r.getAdvanced(), r.getNutrition(), r.getSources(), r.getCreatedAt().toString(), r.getRejectReason(),
-                r.getCostPerServingKrw(), r.allergenList(), r.dietList(), r.getCourse(), r.isNutritionAuto(), perServing(r));
+                r.getCostPerServingKrw(), r.allergenList(), r.dietList(), r.getCourse(), r.isNutritionAuto(), perServing(r),
+                r.getRegion(), RecipeDtos.SponsorLabel.of(r), r.flavorList());
     }
 
     static Integer haveCount(Recipe r, List<String> pantry) {

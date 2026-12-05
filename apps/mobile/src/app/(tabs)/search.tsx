@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocalSearchParams } from "expo-router";
-import { Pressable, StyleSheet, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, Switch, TextInput, View } from "react-native";
 import { FlashList } from "@shopify/flash-list";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -33,7 +33,7 @@ export default function Search() {
   const paid = useIsPaid();
   const adult = useIsAdult();
   const pantry = usePantry();
-  const params = useLocalSearchParams<{ q?: string; mode?: string; focus?: string }>();
+  const params = useLocalSearchParams<{ q?: string; mode?: string; focus?: string; country?: string; region?: string }>();
   const [text, setText] = useState("");
   const inputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
   // 홈 입력창에서 넘어오면 그 말로 바로 찾는다
@@ -44,7 +44,10 @@ export default function Search() {
     }
     if (params.mode === "have" || params.mode === "country" || params.mode === "time") setMode(params.mode);
     if (params.focus) setTimeout(() => inputRef.current?.focus(), 250);
-  }, [params.q, params.mode, params.focus]);
+    // 레시피 화면의 지역 칩에서 넘어오면 그 나라·지역으로
+    if (params.country) setCountry(params.country);
+    if (params.region) setFilters((f) => ({ ...f, region: params.region }));
+  }, [params.q, params.mode, params.focus, params.country, params.region]);
   const [q, setQ] = useState("");
   const [mode, setMode] = useState<Mode>(null);
   const [country, setCountry] = useState<string>();
@@ -54,7 +57,10 @@ export default function Search() {
   const [filterOpen, setFilterOpen] = useState(false);
   const avoid = usePrefs((s) => s.avoidIngredients);
   const filterCount =
-    (filters.exclude?.length ?? 0) + (filters.diets?.length ?? 0) + (filters.allergenFree?.length ?? 0) + (filters.maxCostKrw ? 1 : 0) + (filters.course ? 1 : 0) + (filters.servings ? 1 : 0);
+    (filters.exclude?.length ?? 0) + (filters.diets?.length ?? 0) + (filters.allergenFree?.length ?? 0) + (filters.maxCostKrw ? 1 : 0) + (filters.course ? 1 : 0) + (filters.servings ? 1 : 0) +
+    (filters.region ? 1 : 0) + (filters.sponsored === false ? 1 : 0);
+  // 나라를 고르면 그 나라의 향토 지역(레시피 수와 함께)
+  const regions = useAsync(() => api.recipes.regions(country), [country], mode === "country" && !!country);
 
   // 입력이 멈추면 검색(초성 검색은 API가 처리)
   useEffect(() => {
@@ -81,7 +87,10 @@ export default function Search() {
     [JSON.stringify(query), paid],
     !!query,
   );
-  const items = useMemo(() => (res.data ? visibleCards(res.data, adult, paid) : []), [res.data, adult, paid]);
+  const items = useMemo(
+    () => (res.data ? visibleCards(res.data, adult, paid).filter((it) => isAd(it) || filters.sponsored !== false || !it.sponsor) : []),
+    [res.data, adult, paid, filters.sponsored],
+  );
   const realCount = items.filter((i) => !isAd(i)).length;
 
   // 0건이면 비슷한 레시피 3개: 검색어가 있으면 /recipes/suggest, 아니면 인기순
@@ -145,6 +154,8 @@ export default function Search() {
             filters.maxCostKrw ? `1인분 ${won(filters.maxCostKrw)} 이하` : "",
             filters.course ? courseLabel[filters.course] : "",
             filters.servings ? `${filters.servings}인분 기준` : "",
+            filters.region ? `${filters.region} 향토` : "",
+            filters.sponsored === false ? "협찬 레시피 빼고" : "",
           ]
             .filter(Boolean)
             .join(" · ")}
@@ -162,8 +173,23 @@ export default function Search() {
       {mode === "country" ? (
         <View style={styles.wrap}>
           {Object.keys(countryName).map((c) => (
-            <Chip key={c} label={countryName[c]} selected={country === c} onPress={() => setCountry(country === c ? undefined : c)} />
+            <Chip key={c} label={countryName[c]} selected={country === c} onPress={() => { setCountry(country === c ? undefined : c); setFilters((f) => ({ ...f, region: undefined })); }} />
           ))}
+        </View>
+      ) : null}
+      {mode === "country" && country && regions.data?.length ? (
+        <View style={{ gap: 8 }}>
+          <Text variant="bodyBold">지역으로 좁히기</Text>
+          <View style={styles.wrap}>
+            {regions.data.map((r) => (
+              <Chip
+                key={r.region}
+                label={`${r.region} ${r.count}`}
+                selected={filters.region === r.region}
+                onPress={() => setFilters((f) => ({ ...f, region: f.region === r.region ? undefined : r.region }))}
+              />
+            ))}
+          </View>
         </View>
       ) : null}
       {mode === "time" ? (
@@ -276,6 +302,19 @@ function FilterSheet({ visible, value, avoid, onClose, onApply }: { visible: boo
             <Chip key={n} label={`${n}명`} selected={f.servings === n} onPress={() => setF({ ...f, servings: f.servings === n ? undefined : n })} />
           ))}
         </View>
+        <View style={styles.switchRow}>
+          <View style={{ flex: 1 }}>
+            <Text variant="bodyBold">협찬 레시피 빼기</Text>
+            <Text variant="caption" color={p.muted}>
+              '광고 · 브랜드 협찬' 표시가 붙은 레시피를 결과에서 빼요.
+            </Text>
+          </View>
+          <Switch
+            value={f.sponsored === false}
+            onValueChange={(v) => setF({ ...f, sponsored: v ? false : undefined })}
+            accessibilityLabel="협찬 레시피 빼기"
+          />
+        </View>
       </ScrollView>
       <PrimaryButton label="이 조건으로 찾기" onPress={() => onApply(f)} />
     </Sheet>
@@ -306,6 +345,7 @@ const styles = StyleSheet.create({
   tile: { flex: 1, minHeight: 96, borderRadius: radius.card, alignItems: "center", justifyContent: "center", gap: 6, padding: 8 },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   cell: { flex: 1, paddingHorizontal: 6, paddingBottom: 18 },
+  switchRow: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: size.touchMin },
   filterRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   filterBtn: { flexDirection: "row", alignItems: "center", gap: 6, borderWidth: 1, borderRadius: radius.chip, paddingHorizontal: 16, minHeight: size.touchMin },
 });

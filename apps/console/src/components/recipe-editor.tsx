@@ -86,6 +86,9 @@ export function RecipeEditor({ initial }: { initial?: RecipeDetail & { status?: 
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   // 서버가 저장할 때마다 재료 사전으로 자동 계산하는 값(읽기 전용 미리보기)
   const [derived, setDerived] = useState<RecipeDetail | undefined>(initial);
+  // v4 향토 지역(나라 안 지역) — 저장할 때 따로 보낸다(PUT /studio/recipes/{id}/region)
+  const [region, setRegion] = useState(initial?.region ?? "");
+  const [savedRegion, setSavedRegion] = useState(initial?.region ?? "");
 
   const set = <K extends keyof Base>(k: K, v: Base[K]) => setBase((b) => ({ ...b, [k]: v }));
   const upd = <T,>(arr: T[], i: number, patch: Partial<T>) => arr.map((x, j) => (j === i ? { ...x, ...patch } : x));
@@ -166,6 +169,11 @@ export function RecipeEditor({ initial }: { initial?: RecipeDetail & { status?: 
     const r = res as RecipeDetail & { status?: RecipeStatus };
     if (r?.status) setStatus(r.status);
     if (r?.id) setDerived(r);
+    const rid = r?.id ?? id;
+    if (rid && region.trim() !== savedRegion) {
+      await api.studio.setRecipeRegion(rid, region.trim() || null);
+      setSavedRegion(region.trim());
+    }
     if (!id && r?.id) {
       setId(r.id);
       // 다시 마운트하지 않고 주소만 바꾼다(작성 중 상태 유지).
@@ -264,6 +272,9 @@ export function RecipeEditor({ initial }: { initial?: RecipeDetail & { status?: 
               <select className="input" value={base.country} onChange={(e) => set("country", e.target.value)}>
                 {Object.entries(countryName).map(([code, name]) => <option key={code} value={code}>{name}</option>)}
               </select>
+            </Field>
+            <Field label="향토 지역(선택)" help="나라 안의 지역이에요. 예: 전라도, 경상도 — 지역별로 레시피를 찾을 때 쓰여요.">
+              <input className="input" maxLength={40} value={region} onChange={(e) => setRegion(e.target.value)} placeholder="예: 전라도" />
             </Field>
             <Field label="분류">
               <select className="input" value={base.category} onChange={(e) => set("category", e.target.value as Category)}>

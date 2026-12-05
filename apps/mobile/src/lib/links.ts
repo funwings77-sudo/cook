@@ -1,4 +1,6 @@
 import { router, type Href } from "expo-router";
+import type { NotificationType } from "@sotdam/shared";
+import { isV4Notification, v4NotificationFallback } from "./v4labels";
 
 /**
  * 알림·푸시의 link(웹 경로 또는 sotdam:// 주소)를 앱 화면으로 바꾼다.
@@ -30,7 +32,38 @@ export function linkToHref(link?: string | null): Href | null {
       return qs.get("orderNo") ? { pathname: "/checkout-result", params: { orderNo: qs.get("orderNo")! } } : null;
     case "checkout-result":
       return qs.get("orderNo") ? { pathname: "/checkout-result", params: { orderNo: qs.get("orderNo")!, status: qs.get("status") ?? "" } } : null;
+    // ── v4
+    case "lives":
+      if (b === "mine") return "/lives/mine";
+      return b ? { pathname: "/lives/[id]", params: { id: b } } : "/lives";
+    case "testers":
+    case "tester-campaigns":
+      if (b === "mine") return "/testers/mine";
+      return b ? { pathname: "/testers/[id]", params: { id: b } } : "/testers";
+    case "magazine":
+      return b ? { pathname: "/magazine/[slug]", params: { slug: b } } : "/magazine";
+    case "brew-recipes":
+      return b ? { pathname: "/brew-recipes/[id]", params: { id: b } } : "/brew-recipes";
+    case "drinks":
+      return b ? { pathname: "/drinks/[slug]", params: { slug: b } } : "/drinks";
+    case "shop":
+    case "products":
+      return b && /^\d+$/.test(b) ? { pathname: "/products/[id]", params: { id: b } } : null;
+    case "barcode":
+      return "/barcode";
+    case "coupons":
+      return "/coupons";
+    case "inventory":
+      return "/inventory";
+    case "tastings":
+      return "/tastings";
     case "me":
+      if (b === "lives") return "/lives/mine";
+      if (b === "coupons") return "/coupons";
+      if (b === "testers" || b === "tester-applications") return "/testers/mine";
+      if (b === "tastings") return "/tastings";
+      if (b === "inventory") return "/inventory";
+      if (b === "brew-recipes") return "/brew-recipes";
       if (b === "orders" || b === "payments") return { pathname: "/orders", params: { tab: "orders" } };
       if (b === "bookings") return { pathname: "/orders", params: { tab: "bookings" } };
       if (b === "notifications") return "/inbox";
@@ -79,6 +112,9 @@ export function linkToHref(link?: string | null): Href | null {
     case "batches":
       return b ? { pathname: "/batch/[id]", params: { id: b } } : "/kitchen";
     case "kitchen":
+      if (b === "inventory") return "/inventory";
+      if (b === "tastings") return "/tastings";
+      if (b === "batches" && c) return { pathname: "/batch/[id]", params: { id: c } };
       return "/kitchen";
     case "search":
       return qs.get("q") ? { pathname: "/search", params: { q: qs.get("q")! } } : "/search";
@@ -96,4 +132,11 @@ export function openLink(link?: string | null): boolean {
   if (!href) return false;
   router.push(href);
   return true;
+}
+
+/** 알림 열기: 링크가 없거나 앱에 없는 화면이면 종류별 기본 화면으로(v4). */
+export function openNotification(type: NotificationType | string | undefined, link?: string | null): boolean {
+  if (openLink(link)) return true;
+  if (type && isV4Notification(type as NotificationType)) return openLink(v4NotificationFallback[type as keyof typeof v4NotificationFallback]);
+  return false;
 }

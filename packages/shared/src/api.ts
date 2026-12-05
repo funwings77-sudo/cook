@@ -152,8 +152,8 @@ export function createApi(opts: ClientOptions) {
       dashboard: (month?: string) => get<StudioDashboard>("/studio/dashboard", { month }),
       recipes: () => get<RecipeCard[]>("/studio/recipes"),
       recipe: (id: number) => get<RecipeDetail>(`/studio/recipes/${id}`),
-      createRecipe: (b: Partial<RecipeDetail>) => post<RecipeDetail>("/studio/recipes", b),
-      updateRecipe: (id: number, b: Partial<RecipeDetail>) => put<RecipeDetail>(`/studio/recipes/${id}`, b),
+      createRecipe: (b: Partial<RecipeDetail> & { tools?: string[] }) => post<RecipeDetail>("/studio/recipes", b),
+      updateRecipe: (id: number, b: Partial<RecipeDetail> & { tools?: string[] }) => put<RecipeDetail>(`/studio/recipes/${id}`, b),
       submit: (id: number) => post<RecipeDetail>(`/studio/recipes/${id}/submit`),
       statements: () => get<Statement[]>("/studio/statements"),
       simulate: (b: { subscribersReached: number; cookCompletes: number; saves: number; qualifiedViews: number; adImpressions: number; paidSales: number; paidPriceKrw: number; classSales: number; classPriceKrw: number; tips: number }) =>

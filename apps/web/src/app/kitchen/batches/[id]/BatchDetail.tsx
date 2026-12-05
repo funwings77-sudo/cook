@@ -18,6 +18,7 @@ import { ErrorState, LoginPrompt, Skeleton } from "@/components/states";
 import { ActionError, EstimateTag, FilePick, SafetyNotice, StarInput, useAction, useToast } from "@/components/v3ui";
 import { ArrowLeft } from "@/components/Icons";
 import { BatchChart } from "./BatchChart";
+import { DeviceCard, ShareCard, StyleCard } from "./BatchV4";
 
 export function BatchDetail({ id }: { id: number }) {
   const { user, ready } = useAuth();
@@ -63,6 +64,8 @@ function Main({ b, onChange, onToast }: { b: FermentBatch; onChange: (b: Ferment
         {s?.sugarBreakReached && <p className="mt-3 rounded-[14px] bg-stone px-4 py-2 text-[14px]">당 1/3 분해 지점을 지났어요 — 영양제를 나눠 넣는다면 지금이 마지막이에요.</p>}
         {s?.tempWarning && <p className="mt-3 rounded-[14px] bg-stone px-4 py-2 text-[14px] font-semibold">🌡️ {s.tempWarning}</p>}
       </section>
+
+      <StyleCard b={b} onChange={onChange} />
 
       <SectionTitle>그래프</SectionTitle>
       <BatchChart logs={b.logs} preferGravity={gravityKind} />
@@ -174,6 +177,8 @@ function Pane({ b, onChange, onToast }: { b: FermentBatch; onChange: (b: Ferment
         </section>
       )}
       {b.status === "ACTIVE" && <FermentHelp batchId={b.id} />}
+      {(b.status === "ACTIVE" || b.deviceConnected) && <DeviceCard b={b} onChange={onChange} />}
+      <ShareCard b={b} />
       <ActionError error={act.error} />
       {b.status === "ACTIVE" && (
         <section className="rounded-[22px] border border-line p-5">

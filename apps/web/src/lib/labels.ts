@@ -1,3 +1,4 @@
+import type { FlavorTag, InventoryCategory, InventoryItem, LiveSession, TastingKind, TesterApplication, TesterCampaignStatus } from "@sotdam/shared";
 import type {
   Aisle, Allergen, BatchKind, Board, Course, Diet, Employment, GuideType, IngredientGroup, JobApplication, JobRole, MealSlot,
 } from "@sotdam/shared";
@@ -71,3 +72,33 @@ export const langLabel: Record<string, string> = {
 };
 
 export const monthName = (m: number) => `${m}월`;
+
+// ───────── v4 ─────────
+
+export const flavorLabel: Record<FlavorTag, string> = {
+  SPICY: "매운맛", SALTY: "짠맛", OILY: "기름진 맛", SWEET: "단맛", SOUR: "신맛", UMAMI: "감칠맛", SMOKY: "불향", LIGHT: "산뜻함", RICH: "진한 맛",
+};
+export const inventoryCategoryLabel: Record<InventoryCategory, string> = { BREWING: "양조", BAKING: "제빵", FERMENTING: "발효", GENERAL: "일반" };
+export const INVENTORY_CATEGORIES = Object.keys(inventoryCategoryLabel) as InventoryCategory[];
+export const INVENTORY_UNITS: InventoryItem["unit"][] = ["g", "kg", "ml", "L", "ea"];
+export const unitLabel: Record<InventoryItem["unit"], string> = { g: "g", kg: "kg", ml: "ml", L: "L", ea: "개" };
+
+export const tastingKindLabel: Record<TastingKind, string> = {
+  MAKGEOLLI: "막걸리", YAKJU: "약주", FRUIT_WINE: "과실주", WINE: "와인", BEER: "맥주", CIDER: "사과술", MEAD: "꿀술", KOMBUCHA: "콤부차",
+  KIMCHI: "김치", JANG: "장", BREAD: "빵", OTHER: "기타",
+};
+export const TASTING_KINDS = Object.keys(tastingKindLabel) as TastingKind[];
+/** 술 종류(성인 인증 사용자만 기록) */
+export const ALCOHOL_TASTING_KINDS: TastingKind[] = ["MAKGEOLLI", "YAKJU", "FRUIT_WINE", "WINE", "BEER", "CIDER", "MEAD"];
+export const tastingScoreLabel = { sweet: "단맛", sour: "신맛", body: "무게감", fizz: "탄산", aroma: "향" } as const;
+
+export const liveStatusLabel: Record<LiveSession["status"], string> = { SCHEDULED: "예정", LIVE: "방송 중", ENDED: "끝남", CANCELED: "취소됨" };
+export const liveAccessLabel: Record<LiveSession["access"], string> = {
+  FREE: "무료", PURCHASED: "구매함", MASTER: "마스터 패스로 무료", CLASS_OWNER: "클래스 구매자 무료", CREATOR: "내 라이브", LOCKED: "결제 필요",
+};
+export const testerCampaignStatusLabel: Record<TesterCampaignStatus, string> = { RECRUITING: "모집 중", SELECTED: "선정 끝", REVIEWING: "리뷰 기간", ENDED: "끝남" };
+export const testerAppStatusLabel: Record<TesterApplication["status"], string> = {
+  APPLIED: "지원했어요", SELECTED: "선정됐어요", NOT_SELECTED: "이번엔 선정되지 않았어요", REVIEWED: "리뷰 완료",
+};
+/** 술 배치 종류(레시피 공유·복사는 성인만) */
+export const ALCOHOL_BATCH_KINDS: BatchKind[] = ["MAKGEOLLI", "YAKJU", "WINE", "MEAD", "CIDER", "BEER"];

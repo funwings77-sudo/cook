@@ -209,7 +209,7 @@ class V3DiscoveryTest {
         assertThat(anon.toString()).doesNotContain("FOLK_DRINK");
         String adult = login("user@sotdam.dev");
         JsonNode folk = get("/guides?type=FOLK_DRINK", adult);
-        assertThat(folk.size()).isEqualTo(7);
+        assertThat(folk.size()).isGreaterThanOrEqualTo(7); // v4(S2) 민속주 아카이브 확장 가이드가 더해짐
         assertThat(get("/guides", adult).size()).isGreaterThanOrEqualTo(16);
         assertThat(get("/guides?q=" + enc("누룩")).toString()).contains("handling-nuruk");
 

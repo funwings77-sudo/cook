@@ -215,9 +215,12 @@ function QuickLinks() {
     { href: "/me/collections", emoji: "📦", label: "레시피 박스" },
     { href: "/me/recipes", emoji: "📝", label: "내 레시피" },
     { href: "/tools", emoji: "🧮", label: "계산기" },
+    { href: "/kitchen/inventory", emoji: "🧂", label: "재고" },
+    { href: "/kitchen/tastings", emoji: "🍶", label: "시음 기록" },
+    { href: "/brew-recipes", emoji: "📚", label: "양조 레시피" },
   ];
   return (
-    <nav aria-label="내 주방 바로 가기" className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-5">
+    <nav aria-label="내 주방 바로 가기" className="mt-5 grid grid-cols-4 gap-2">
       {links.map((l) => (
         <Link key={l.href} href={l.href} className="flex min-h-16 flex-col items-center justify-center gap-1 rounded-[22px] border border-line p-2 text-[14px] font-semibold hover:bg-stone">
           <span aria-hidden className="text-2xl">{l.emoji}</span>{l.label}

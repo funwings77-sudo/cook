@@ -10,6 +10,7 @@ function StudioInner({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
   const settings = useLoad(() => api.studio.settings(), []);
   const kind = settings.data?.kind ?? (hasAny(user, ["BUSINESS"]) ? "BUSINESS" : "INDIVIDUAL");
+  const isCreator = hasAny(user, ["CREATOR"]);
 
   const nav: NavGroup[] = useMemo(() => {
     const g: NavGroup[] = [
@@ -18,6 +19,7 @@ function StudioInner({ children }: { children: React.ReactNode }) {
           { href: "/studio", label: "대시보드", exact: true },
           { href: "/studio/recipes", label: "레시피" },
           { href: "/studio/classes", label: "클래스" },
+          { href: "/studio/lives", label: "라이브" },
         ],
       },
       {
@@ -36,6 +38,7 @@ function StudioInner({ children }: { children: React.ReactNode }) {
         items: [
           { href: "/studio/earnings", label: "수익·정산" },
           { href: "/studio/simulator", label: "수익 시뮬레이터" },
+          ...(isCreator ? [{ href: "/studio/sponsorships", label: "협찬" }] : []),
         ],
       },
     ];
@@ -47,16 +50,25 @@ function StudioInner({ children }: { children: React.ReactNode }) {
           { href: "/studio/orders", label: "주문" },
           { href: "/studio/experiences", label: "체험" },
           { href: "/studio/bookings", label: "예약" },
-          { href: "/studio/campaigns", label: "광고 캠페인" },
           { href: "/studio/jobs", label: "채용" },
           { href: "/studio/team", label: "팀 이용권" },
           { href: "/studio/api", label: "데이터 API" },
         ],
       });
+      g.push({
+        title: "마케팅",
+        items: [
+          { href: "/studio/campaigns", label: "광고 캠페인" },
+          { href: "/studio/promotions", label: "판촉 쿠폰" },
+          { href: "/studio/briefs", label: "협찬 공고" },
+          { href: "/studio/testers", label: "체험단" },
+          { href: "/studio/insights", label: "브랜드 분석" },
+        ],
+      });
     }
     g.push({ items: [{ href: "/studio/settings", label: "설정" }] });
     return g;
-  }, [kind]);
+  }, [kind, isCreator]);
 
   const ctx = useMemo(() => ({
     kind: kind as "INDIVIDUAL" | "BUSINESS",

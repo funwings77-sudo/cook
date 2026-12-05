@@ -14,6 +14,7 @@ const STATUS_TONE: Record<Status, Tone> = { READY: "neutral", DONE: "olive", FAI
 const KIND_LABEL: Record<CheckoutKind, string> = {
   SUBSCRIPTION: "구독", RECIPE: "단품 레시피", CLASS: "클래스", TIP: "응원", ORDER: "상품 주문", BOOKING: "체험 예약", PARTNER_PRO: "파트너 프로",
   JOB_POST: "채용 공고", HIRING_PLAN: "채용 이용권", TEAM_SEATS: "팀 이용권", API_PLAN: "데이터 API 요금제",
+  LIVE: "라이브 강좌", SPONSORSHIP: "브랜드 협찬비",
 };
 const MODE_LABEL: Record<PaymentIntent["mode"], string> = { INSTANT: "개발 즉시 승인", PAYMENT: "일반 결제", BILLING: "자동결제" };
 const FILTERS: (Status | "")[] = ["", "DONE", "READY", "CANCELED", "FAILED", "EXPIRED"];

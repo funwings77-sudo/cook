@@ -13,6 +13,8 @@ import { addRecipeToShopping } from "@/lib/shopping";
 import { allergenLabel, courseLabel } from "@/lib/labels";
 import { amountText } from "@/features/recipe/amount";
 import { CookReviews, IngredientSheet, NoteCard, NutritionCard } from "@/features/recipe/RecipeExtras";
+import { RecipePairingsCard, RecipeToolsCard } from "@/features/recipe/RecipeV4";
+import { CouponChips, SponsorBadge } from "@/ui/V4";
 import { CollectionSheet } from "@/features/CollectionSheet";
 import { ReportSheet } from "@/features/ReportSheet";
 import { RecipeBadges } from "@/ui/Badges";
@@ -172,6 +174,18 @@ function RecipeBody({ r, fromCache, paid, reload }: { r: RecipeDetail; fromCache
                 <Text variant="caption">전문가 검수</Text>
               </View>
             ) : null}
+            {r.region ? (
+              <Pressable
+                onPress={() => router.push({ pathname: "/search", params: { mode: "country", country: r.country, region: r.region } })}
+                accessibilityRole="button"
+                accessibilityLabel={`${r.region} 향토 레시피 더 보기`}
+                style={[styles.country, styles.chipTap, { borderColor: p.line, borderWidth: 1 }]}
+              >
+                <Ionicons name="location-outline" size={14} color={p.text} />
+                <Text variant="caption">{r.region}</Text>
+              </Pressable>
+            ) : null}
+            <SponsorBadge sponsor={r.sponsor} />
           </View>
           <Text variant="serif" accessibilityRole="header">
             {r.title}
@@ -311,7 +325,13 @@ function RecipeBody({ r, fromCache, paid, reload }: { r: RecipeDetail; fromCache
             })}
           </View>
           <SecondaryButton label={added ? "넣었어요 · 장보기 목록 보기" : "장보기 목록에 넣기"} icon={added ? "checkmark" : "cart-outline"} onPress={addShopping} />
+          {user && !ownerOnly ? (
+            <SecondaryButton label="재고에서 이만큼 빼기" icon="cube-outline" onPress={() => router.push({ pathname: "/inventory", params: { recipeId: String(r.id) } })} />
+          ) : null}
+          {!fromCache && !ownerOnly ? <CouponChips recipeId={r.id} title="이 레시피 재료 쿠폰" /> : null}
+          {!fromCache ? <RecipeToolsCard recipeId={r.id} /> : null}
           <NutritionCard r={r} />
+          {!fromCache ? <RecipePairingsCard r={r} /> : null}
 
           {/* 단계 미리 보기 */}
           <Text variant="h2" style={{ marginTop: 8 }}>
@@ -476,6 +496,7 @@ const styles = StyleSheet.create({
   sheet: { marginTop: -radius.sheet, borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet, paddingHorizontal: space.screenX, paddingTop: 22, gap: 12 },
   chips: { flexDirection: "row", gap: 8 },
   country: { flexDirection: "row", alignItems: "center", gap: 4, borderRadius: radius.chip, paddingHorizontal: 12, paddingVertical: 4 },
+  chipTap: { minHeight: size.touchMin },
   notice: { borderRadius: radius.card, padding: 16, gap: 6 },
   facts: { flexDirection: "row", borderRadius: radius.card, paddingVertical: 12, alignItems: "center" },
   fact: { flex: 1, alignItems: "center", gap: 2 },

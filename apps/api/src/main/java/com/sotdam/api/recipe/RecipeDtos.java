@@ -26,7 +26,18 @@ public final class RecipeDtos {
                              String coverUrl, String access, Long priceKrw, boolean verified, boolean adultOnly, double rating,
                              CreatorSummary creator, Integer haveCount, int totalIngredients, String status,
                              // v3(B1) 재료 사전 자동 계산 · costTotalKrw는 검색에 servings(인원)를 줬을 때만
-                             Integer costPerServingKrw, List<String> allergens, List<String> diets, String course, Integer costTotalKrw) {}
+                             Integer costPerServingKrw, List<String> allergens, List<String> diets, String course, Integer costTotalKrw,
+                             // v4(S1) 향토 지역 · 협찬 표시('광고')
+                             String region, SponsorLabel sponsor,
+                             // v4(S2) 페어링용 맛 태그(재료로 자동 판정)
+                             List<String> flavors) {}
+
+    /** v4(S1): 브랜드 협찬 레시피 표시(표시광고법상 '광고' 표기) */
+    public record SponsorLabel(String brand, String label, long briefId) {
+        public static SponsorLabel of(Recipe r) {
+            return r.getSponsorBriefId() == null ? null : new SponsorLabel(r.getSponsorBrand() == null ? "브랜드" : r.getSponsorBrand(), "광고", r.getSponsorBriefId());
+        }
+    }
 
     /** v3: 1인분 영양(nutrition ÷ servings) */
     public record PerServing(int kcal, double carbs, double protein, double fat, int sodiumMg) {}
@@ -39,11 +50,17 @@ public final class RecipeDtos {
                                String rejectReason,
                                // v3(B1)
                                Integer costPerServingKrw, List<String> allergens, List<String> diets, String course,
-                               Boolean nutritionAuto, PerServing perServing) {}
+                               Boolean nutritionAuto, PerServing perServing,
+                               // v4(S1)
+                               String region, SponsorLabel sponsor,
+                               // v4(S2)
+                               List<String> flavors) {}
 
     /** 스튜디오 작성·수정 요청 */
     public record RecipeInput(String title, String summary, String country, String category, String level, Integer minutes,
                               Integer servings, String coverUrl, String access, Long priceKrw, Boolean adultOnly,
                               List<Ingredient> ingredients, List<Step> steps, Map<String, String> advanced,
-                              Nutrition nutrition, List<String> sources, String course) {}
+                              Nutrition nutrition, List<String> sources, String course,
+                              // v4(S1) 레시피 도구(선택, 계약 추가 필드)
+                              List<String> tools) {}
 }

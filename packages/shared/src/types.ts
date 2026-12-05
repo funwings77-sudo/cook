@@ -312,7 +312,8 @@ export interface AppNotification { id: number; type: NotificationType; title: st
 
 export type UploadPurpose = "RECIPE_COVER" | "RECIPE_STEP" | "COOK_PHOTO" | "AVATAR" | "PRODUCT" | "EXPERIENCE" | "CLASS_COVER" | "CAMPAIGN" | "LESSON_VIDEO"
   | "COOK_VIDEO" | "COMMUNITY" | "BATCH_PHOTO" | "ASSIGNMENT" | "IMPORT_IMAGE" | "GUIDE" // v3
-  | "LIVE_COVER" | "MAGAZINE" | "TESTER_REVIEW" | "TASTING"; // v4 (TASTING은 비공개 서명 URL)
+  | "LIVE_COVER" | "MAGAZINE" | "TESTER_REVIEW" | "TASTING" // v4 (TASTING은 비공개 서명 URL)
+  | "PRODUCT_REVIEW"; // v4 구매자 상품 리뷰 사진(공개)
 /** 이미지 10MB(jpeg·png·webp·heic), 강의 영상 500MB(mp4). url은 바로 <img src>에 쓴다(COOK_PHOTO·LESSON_VIDEO는 서명된 URL). */
 export interface Upload { id: string; url: string; purpose: UploadPurpose; contentType: string; bytes: number }
 
