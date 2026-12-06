@@ -241,7 +241,11 @@ function AdPage({ ad }: { ad: AdSlot }) {
   };
   return (
     <View style={styles.page}>
-      <Image source={{ uri: ad.imageUrl }} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityLabel={t("광고 이미지, {advertiser}", { advertiser: ad.advertiser })} />
+      {ad.imageUrl ? (
+        <Image source={{ uri: ad.imageUrl }} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityLabel={t("광고 이미지, {advertiser}", { advertiser: ad.advertiser })} />
+      ) : (
+        <Cover style={StyleSheet.absoluteFill} dish={{ title: ad.title }} emojiSize={64} />
+      )}
       <View style={styles.shade} pointerEvents="none" />
       <View style={[styles.adLabel, { top: insets.top + 64 }]}>
         <Text variant="caption" color={color.ink}>

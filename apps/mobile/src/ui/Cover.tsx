@@ -56,7 +56,8 @@ export const Cover = memo(function Cover({
   const [broken, setBroken] = useState<string | null>(null);
   const cat = category ?? "COOKING";
   const showImg = !!uri && broken !== uri;
-  const art = !showImg && dish ? dishArt({ ...dish, category: dish.category ?? cat }) : null;
+  // 사진이 없으면 늘 그림 표지(레시피가 아니면 분류 그림) — 밋밋한 빈 칸 금지
+  const art = !showImg ? dishArt({ ...(dish ?? {}), category: dish?.category ?? cat }) : null;
   return (
     <View
       style={[

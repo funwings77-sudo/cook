@@ -156,7 +156,7 @@ export function AdCardView({ ad, onClick }: { ad: AdSlot; onClick: (ad: AdSlot) 
   return (
     <button type="button" onClick={() => onClick(ad)} className="card block h-full w-full overflow-hidden text-left">
       <span className="relative block aspect-[4/3] overflow-hidden rounded-t-[18px]">
-        <Cover src={ad.imageUrl} alt="" food={false} />
+        <Cover src={ad.imageUrl} alt={ad.title} food={false} dish={{ title: ad.title }} />
         <span className="absolute left-2 top-2 rounded-full bg-inverse px-2.5 py-1 text-[12px] font-bold text-inverse-fg">{ad.label ?? t("광고")}</span>
       </span>
       <span className="block px-3 pb-3 pt-2.5">

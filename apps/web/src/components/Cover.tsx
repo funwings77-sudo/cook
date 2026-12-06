@@ -34,8 +34,9 @@ export function Cover({ src, alt, category, className = "", iconSize = 40, food,
       </span>
     );
   }
-  if (dish) {
-    const art = dishArt({ ...dish, category: dish.category ?? category });
+  // 사진이 없으면 늘 그림 표지(레시피가 아니어도 이름(alt)으로 그림을 고른다) — 빈 칸·밋밋한 아이콘 금지
+  if (dish || alt || category) {
+    const art = dishArt({ ...(dish ?? { title: alt || null }), category: dish?.category ?? category });
     return (
       <span role="img" aria-label={alt || undefined} aria-hidden={alt ? undefined : true}
         className={`dish-art relative flex h-full w-full items-center justify-center overflow-hidden ${className}`}

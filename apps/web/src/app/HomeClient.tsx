@@ -194,7 +194,7 @@ function ContinueCard({ feed, local }: { feed?: HomeFeed; local: CookProgress | 
     <Link href={href} className="card mt-5 flex items-center gap-4 p-3 pr-2">
       <span className="h-16 w-16 shrink-0 overflow-hidden rounded-[16px]">
         {cc ? <Cover src={cc.recipe.coverUrl} alt="" category={cc.recipe.category} iconSize={24} dish={cc.recipe} />
-          : <span aria-hidden className="food-glyph flex h-full w-full items-center justify-center text-[26px]">{batch && !local ? "🫙" : "🍳"}</span>}
+          : <Cover alt="" iconSize={24} category={batch && !local ? "FERMENTATION" : "COOKING"} dish={{ title: local ? local.title : batch?.name ?? null, category: batch && !local ? "FERMENTATION" : "COOKING" }} />}
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-[13px] font-semibold text-muted">{t("이어서 하기")}</span>

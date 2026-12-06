@@ -215,7 +215,7 @@ export const AdCardView = memo(function AdCardView({ ad }: { ad: AdSlot }) {
     <View style={[styles.card, glass(p)]}>
       <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={t("광고, {advertiser}, {title}", { advertiser: ad.advertiser, title: ad.title })} style={styles.press}>
         <View>
-          <Cover uri={ad.imageUrl} style={styles.cover} />
+          <Cover uri={ad.imageUrl} style={styles.cover} dish={{ title: ad.title }} />
           <View style={styles.adLabel}>
             <Text variant="caption" color="#111413" style={{ fontFamily: fonts.bold }}>
               {ad.label ?? t("광고")}

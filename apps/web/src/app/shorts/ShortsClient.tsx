@@ -1,5 +1,6 @@
 "use client";
 
+import { Cover } from "@/components/Cover";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -144,8 +145,7 @@ function AdItem({ ad }: { ad: AdSlot }) {
   }
   return (
     <button type="button" onClick={open} className="relative h-full w-full overflow-hidden rounded-[18px] bg-stone text-left">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={ad.imageUrl} alt={ad.title} className="h-full w-full object-cover" />
+      <Cover src={ad.imageUrl} alt={ad.title} food={false} iconSize={72} dish={{ title: ad.title }} />
       <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[13px] font-bold text-ink">{ad.label ?? t("광고")}</span>
       <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-16 text-white">
         <span className="block text-[13px] text-white/80">{t("광고")} · {ad.advertiser}</span>

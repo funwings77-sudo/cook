@@ -54,6 +54,7 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
   const steps = r.steps;
   const total = steps.length;
   const [idx, setIdx] = useState(0);
+  const [badVideo, setBadVideo] = useState<Set<string>>(() => new Set()); // 못 여는 단계 영상은 사진·그림으로
   const [finished, setFinished] = useState(false);
   const [timers, setTimers] = useState<Timer[]>([]);
   const [now, setNow] = useState(() => Date.now());
@@ -212,8 +213,9 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
       {/* 가운데: 한 단계 한 화면 */}
       <div className="flex-1 overflow-y-auto px-5 pb-4 pt-6">
         <div className="anim-fade mx-auto w-full max-w-2xl" key={idx}>
-          {step.loopVideoUrl ? (
-            <video src={step.loopVideoUrl} autoPlay loop muted playsInline className="mb-5 aspect-video w-full rounded-[22px] bg-cook-card object-cover" />
+          {step.loopVideoUrl && !badVideo.has(step.loopVideoUrl) ? (
+            <video src={step.loopVideoUrl} autoPlay loop muted playsInline onError={() => setBadVideo((s) => new Set(s).add(step.loopVideoUrl!))}
+              className="mb-5 aspect-video w-full rounded-[22px] bg-cook-card object-cover" />
           ) : (
             // 단계 사진이 있으면 그것, 없으면 완성 사진(또는 그림 표지)을 보여 무엇을 만드는지 늘 보이게
             <figure className="relative mb-5 aspect-video w-full overflow-hidden rounded-[22px] bg-cook-card">
