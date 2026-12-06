@@ -1,0 +1,75 @@
+# 운영 (Google Cloud 가상서버 · deploy/gcp) — systemd 가 SPRING_PROFILES_ACTIVE=prod 로 켠다
+#  값은 /srv/sotdam-shared/.env (deploy/gcp/env.example). 기본값이 없는 ${…} 는 .env 에 없으면 API 가 뜨지 않는다 (ProdGuard 가 한 번 더 본다)
+#  DB 는 서버 안 H2 파일 (/srv/sotdam-data/db/sotdam.mv.db) — 개발과 같은 MODE(PostgreSQL 흉내)
+spring:
+  datasource:
+    url: jdbc:h2:file:${SOTDAM_DB_PATH:/srv/sotdam-data/db/sotdam};MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;NON_KEYWORDS=VALUE,MONTH,DAY,YEAR,KEY;DB_CLOSE_ON_EXIT=FALSE
+    hikari:
+      maximum-pool-size: 8
+  h2:
+    console:
+      enabled: false
+  output:
+    ansi:
+      enabled: never
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+server:
+  port: ${SOTDAM_API_PORT:4100}
+  address: 127.0.0.1           # 밖에서는 nginx 로만 들어온다
+  forward-headers-strategy: native  # nginx 가 붙인 X-Forwarded-For · X-Forwarded-Proto 를 믿는다 (127.0.0.1 에서 온 것만)
+  shutdown: graceful
+  error:
+    include-stacktrace: never
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      # /actuator/health/readiness: 시드 · 공개 레시피 가져오기까지 끝나야 UP (release.sh 상태 확인 · 서버 안에서만 — nginx 는 /actuator 를 넘기지 않는다)
+      probes:
+        enabled: true
+
+# journald 가 시각 · 서비스 이름을 붙이므로 날짜 · 색 없이 한 줄씩 (journalctl -u sotdam-api)
+logging:
+  pattern:
+    console: "%5p [%15.15t] %-40.40logger{39} : %m%n%wEx"
+  level:
+    root: INFO
+    org.hibernate.SQL: WARN
+
+sotdam:
+  jwt:
+    secret: ${SOTDAM_JWT_SECRET}
+  cors:
+    origins: ${SOTDAM_CORS_ORIGINS}
+  webhooks:
+    revenuecat-secret: ${SOTDAM_RC_WEBHOOK_SECRET}
+    pg-secret: ${SOTDAM_PG_WEBHOOK_SECRET}
+  billing:
+    instant-web-checkout: false
+  web-base-url: ${SOTDAM_WEB_URL}
+  files-base-url: ${SOTDAM_FILES_URL}
+  pg:
+    dev-gateway: false
+  revenuecat:
+    trust-unverified-in-dev: false
+  storage:
+    dir: ${SOTDAM_UPLOAD_DIR:/srv/sotdam-data/uploads}
+  seed:
+    # 콘텐츠(레시피 · 가이드 · 사전 · 사진 · 상품 정보)는 넣는다. 시연 계정 · 가짜 거래는 절대 넣지 않는다 (환경 변수로도 못 켠다)
+    enabled: ${SOTDAM_SEED:true}
+    demo-accounts: false
+  import:
+    public-recipes: ${SOTDAM_IMPORT_PUBLIC:true}
+  backup:
+    token: ${SOTDAM_BACKUP_TOKEN}
+    dir: ${SOTDAM_BACKUP_DIR:/srv/sotdam-data/backups}
+  bootstrap:
+    master-file: ${SOTDAM_MASTER_FILE:/srv/sotdam-data/bootstrap-master}

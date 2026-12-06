@@ -85,6 +85,9 @@ public class DataSeeder implements ApplicationRunner {
     @org.springframework.beans.factory.annotation.Autowired
     private com.sotdam.api.course.ClassLesson.Repo lessons;
 
+    @org.springframework.beans.factory.annotation.Autowired
+    private SeedAccounts seed;
+
     private void lessons(ClassCourse c, List<String> titles, int minutesEach) {
         int i = 1;
         for (String t : titles) {
@@ -98,10 +101,13 @@ public class DataSeeder implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
-        if (users.count() > 0) return;
-        User master = user("master@sotdam.dev", "운영 마스터", "USER,ADMIN,SUPER_MASTER", true);
-        User member = user("user@sotdam.dev", "김요리", "USER", true);
-        User free = user("free@sotdam.dev", "이초보", "USER", false);
+        // 운영 DB는 파일이라 재시작해도 남는다 → 콘텐츠 작성자 계정이 있으면 이미 넣은 것 (첫 마스터 계정이 먼저 생겨도 콘텐츠는 넣는다)
+        if (users.findByEmailIgnoreCase("creator@sotdam.dev").isPresent()) return;
+        boolean demo = seed.demo();
+        // 시연용 계정(알려진 비밀번호)은 개발에서만. 운영(sotdam.seed.demo-accounts=false)은 아래 콘텐츠 작성자만, 그것도 무작위 비밀번호로 잠근다
+        User master = demo ? user("master@sotdam.dev", "운영 마스터", "USER,ADMIN,SUPER_MASTER", true) : null;
+        User member = demo ? user("user@sotdam.dev", "김요리", "USER", true) : null;
+        User free = demo ? user("free@sotdam.dev", "이초보", "USER", false) : null;
         User creator = user("creator@sotdam.dev", "한솥 셰프", "USER,CREATOR", true);
         User baker = user("baker@sotdam.dev", "밀가루 연구소", "USER,CREATOR", true);
         User biz = user("business@sotdam.dev", "솔뫼 양조장", "USER,BUSINESS", true);
@@ -228,7 +234,12 @@ public class DataSeeder implements ApplicationRunner {
         product(biz, "솔뫼 생막걸리 750ml ×2", 16_000, "TRADITIONAL_LIQUOR", true, 50, null);
         product(biz, "면보·발효통 세트", 24_000, "KITCHENWARE", false, 30, makgeolli.getId());
 
-        // 광고 캠페인
+        if (!demo) {
+            log.info("콘텐츠 시드 완료(운영): 작성자 계정 3개(로그인 불가), 레시피 {}개 — 시연 계정 · 광고 · 거래는 넣지 않음", recipes.count());
+            return;
+        }
+
+        // 광고 캠페인(시연용)
         campaign(biz, "누룩 체험 패키지", "FEED", "CPM", 30_000, 300_000, "집에서 막걸리 빚기, 누룩부터 시작해요", null, nuruk.getId(), "ACTIVE");
         campaign(biz, "막걸리 레시피 요리 완료", "FEED", "CPCOOK", 20_000, 200_000, "첫 막걸리 빚기 도전", makgeolli.getId(), null, "PENDING");
 
@@ -258,7 +269,7 @@ public class DataSeeder implements ApplicationRunner {
 
     private User user(String email, String name, String roles, boolean adult) {
         User u = new User();
-        u.setEmail(email); u.setPasswordHash(encoder.encode(PASSWORD)); u.setDisplayName(name); u.setRoles(roles); u.setAdultVerified(adult);
+        u.setEmail(email); u.setPasswordHash(seed.passwordHash()); u.setDisplayName(name); u.setRoles(roles); u.setAdultVerified(adult);
         if (adult) u.setBirthDate(LocalDate.of(1990, 1, 1));
         return users.save(u);
     }

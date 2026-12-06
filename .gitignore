@@ -13,3 +13,8 @@ apps/mobile/android/
 target-*/
 apps/api/data/
 *.tsbuildinfo
+# 운영 배포 빌드(deploy/gcp/deploy.sh — 개발 서버의 .next 와 따로)
+.next-deploy/
+
+# 배포 PC 설정(도메인 · 서버 주소) — deploy/gcp/deploy.env.example 을 복사해 쓴다
+deploy/gcp/deploy.env

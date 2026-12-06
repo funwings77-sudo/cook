@@ -1,0 +1,15 @@
+# SOTDAM DB 백업 (backup.sh) — sotdam-backup.timer 가 매일 04:30 KST 에 실행한다 (Frogs 백업 04:00 과 겹치지 않게)
+#  실패하면(스크립트가 시작조차 못 해도) sotdam-alert@ 이 notify.sh 로 알린다
+[Unit]
+Description=SOTDAM DB backup (H2 BACKUP TO → /srv/sotdam-data/backups · GCS)
+OnFailure=sotdam-alert@%n.service
+
+[Service]
+Type=oneshot
+# root 로 돈다: .env(600) 의 토큰을 읽고 · gcloud 는 VM 서비스 계정(또는 BACKUP_GCS_KEY)을 쓴다
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
+Environment=BACKUP_UNDER_SYSTEMD=1
+ExecStart=/bin/bash /srv/sotdam/deploy/gcp/backup.sh
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=30min

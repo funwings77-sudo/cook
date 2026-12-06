@@ -28,7 +28,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.annotation.Order;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.core.type.TypeReference;
@@ -50,10 +49,10 @@ public class DiscoverySeeder implements ApplicationRunner {
     private final ProductInfoService productInfo;
     private final UserRepository users;
     private final CreatorProfileRepository profiles;
-    private final PasswordEncoder encoder;
+    private final SeedAccounts seedAccounts;
 
     public DiscoverySeeder(IngredientService ingredients, GuideService guides, RecipeDerivation derivation, CommerceRepos.Products products,
-                           ProductInfoService productInfo, UserRepository users, CreatorProfileRepository profiles, PasswordEncoder encoder) {
+                           ProductInfoService productInfo, UserRepository users, CreatorProfileRepository profiles, SeedAccounts seedAccounts) {
         this.ingredients = ingredients;
         this.guides = guides;
         this.derivation = derivation;
@@ -61,7 +60,7 @@ public class DiscoverySeeder implements ApplicationRunner {
         this.productInfo = productInfo;
         this.users = users;
         this.profiles = profiles;
-        this.encoder = encoder;
+        this.seedAccounts = seedAccounts;
     }
 
     @Override
@@ -187,7 +186,7 @@ public class DiscoverySeeder implements ApplicationRunner {
 
         User mill = users.findByEmailIgnoreCase("nuruk@sotdam.dev").orElseGet(() -> {
             User u = new User();
-            u.setEmail("nuruk@sotdam.dev"); u.setPasswordHash(encoder.encode(DataSeeder.PASSWORD)); u.setDisplayName("우리밀 누룩방");
+            u.setEmail("nuruk@sotdam.dev"); u.setPasswordHash(seedAccounts.passwordHash()); u.setDisplayName("우리밀 누룩방"); // 운영은 무작위 비밀번호(로그인 불가)
             u.setRoles("USER,BUSINESS"); u.setAdultVerified(true); u.setBirthDate(LocalDate.of(1985, 3, 1));
             return users.save(u);
         });

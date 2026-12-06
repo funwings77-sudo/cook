@@ -1,0 +1,42 @@
+# SOTDAM 콘솔 (apps/console · Next.js standalone · 127.0.0.1:4102) — 크리에이터 · 사업자 · 운영 화면
+#  · 브라우저에서만 API 를 부른다 (콘솔 주소의 /api/v1 → nginx → 4100). 비밀값 없음
+#  · 메모리: V8 힙 220MB · 프로세스 전체 MemoryMax=350M · Nice=5
+#  로그: journalctl -u sotdam-console -f
+[Unit]
+Description=SOTDAM console (Next.js, 127.0.0.1:4102)
+After=network-online.target sotdam-api.service
+Wants=network-online.target
+OnFailure=sotdam-alert@%n.service
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+User=sotdam
+Group=sotdam
+WorkingDirectory=/srv/sotdam/console/apps/console
+Environment=NODE_ENV=production PORT=4102 HOSTNAME=127.0.0.1 NEXT_TELEMETRY_DISABLED=1
+Environment=NODE_OPTIONS=--max-old-space-size=220
+ExecStart=/usr/bin/env node server.js
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+Nice=5
+MemoryHigh=310M
+MemoryMax=350M
+TasksMax=100
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadOnlyPaths=/srv
+ReadWritePaths=/srv/sotdam-data
+InaccessiblePaths=-/srv/frogs-shared -/srv/frogs-data -/srv/frogs-releases
+
+[Install]
+WantedBy=multi-user.target

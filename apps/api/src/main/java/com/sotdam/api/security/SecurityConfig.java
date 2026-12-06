@@ -28,7 +28,10 @@ public class SecurityConfig {
             .cors(c -> {})
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a -> a
-                .requestMatchers("/actuator/health", "/actuator/info").permitAll()
+                .requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/info").permitAll()
+                // 운영: 살아 있는지(누구나 {"ok":true}) · DB 백업(서버 안 + 토큰 — OpsController 가 직접 확인, nginx 는 /internal 을 넘기지 않는다)
+                .requestMatchers(HttpMethod.GET, "/api/v1/health").permitAll()
+                .requestMatchers(HttpMethod.POST, "/internal/backup").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/auth/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/billing/webhooks/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/home", "/api/v1/recipes", "/api/v1/recipes/*",

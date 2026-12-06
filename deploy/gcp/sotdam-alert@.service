@@ -1,0 +1,8 @@
+# SOTDAM 서비스가 실패했을 때 알림 (OnFailure=sotdam-alert@%n.service · %i = 실패한 서비스 이름)
+#  받는 곳: /srv/sotdam-shared/.env 의 SOTDAM_ALERT_WEBHOOK_URL · SOTDAM_ALERT_TELEGRAM_BOT_TOKEN + SOTDAM_ALERT_TELEGRAM_CHAT_ID (notify.sh)
+[Unit]
+Description=SOTDAM failure alert for %i
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /srv/sotdam/deploy/gcp/notify.sh "%i 실패 — journalctl -u %i -n 50 으로 확인"

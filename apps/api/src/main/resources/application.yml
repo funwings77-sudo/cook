@@ -49,6 +49,8 @@ sotdam:
     toss-client-key: ${TOSS_CLIENT_KEY:}
     toss-secret-key: ${TOSS_SECRET_KEY:}
     toss-api-url: https://api.tosspayments.com
+    # 키가 없을 때 DEV 결제(테스트 버튼)를 허용할지. 운영(application-prod.yml)은 false → 결제를 막는다
+    dev-gateway: true
     intent-ttl-minutes: 30
   revenuecat:
     # RevenueCat 비밀 API 키(sk_). 비우면 웹훅 영수증으로만 확인하고, dev에서는 아래 옵션으로 확인 없이 승인
@@ -63,6 +65,15 @@ sotdam:
     signed-url-minutes: 60
   seed:
     enabled: ${SOTDAM_SEED:true}
+    # 시연 계정(master@·user@ 등, 비밀번호 sotdam1234!) · 가짜 거래 · 광고. 운영(application-prod.yml)은 늘 false — 콘텐츠만 넣는다
+    demo-accounts: ${SOTDAM_SEED_DEMO:true}
+  backup:
+    # POST /internal/backup (서버 안에서만 · deploy/gcp/backup.sh). 토큰이 비면 꺼진다(404)
+    token: ${SOTDAM_BACKUP_TOKEN:}
+    dir: ${SOTDAM_BACKUP_DIR:./data/backups}
+  bootstrap:
+    # 첫 마스터 계정 파일(두 줄: 이메일 · 비밀번호) — 있으면 시작할 때 계정을 만들고 지운다 (security/MasterBootstrap · deploy/gcp/create-master.sh)
+    master-file: ${SOTDAM_MASTER_FILE:}
   import:
     # v6 공개 레시피(식약처 조리식품의 레시피 DB · 퍼블릭 도메인 세계 레시피) 가져오기 — 개발·시드용. 테스트는 src/test/resources/config/application.yml 에서 끈다
     public-recipes: ${SOTDAM_IMPORT_PUBLIC:true}
