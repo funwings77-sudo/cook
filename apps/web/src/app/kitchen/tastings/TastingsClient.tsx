@@ -55,7 +55,7 @@ export function TastingsClient() {
                   : !items.length ? <EmptyState emoji="🍶" title="아직 기록이 없어요" body="맛을 점수로 남겨 두면 내 취향을 알 수 있어요." action={<div className="w-64"><PrimaryButton onClick={() => setEdit("new")}>첫 기록 남기기</PrimaryButton></div>} />
                   : (
                     <>
-                      <ul className="divide-y divide-line rounded-[22px] glass">
+                      <ul className="divide-y divide-line rounded-[18px] glass">
                         {items.map((n) => (
                           <li key={n.id}>
                             <button type="button" onClick={() => setEdit(n)} className="flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left">
@@ -67,7 +67,7 @@ export function TastingsClient() {
                                 <span className="block truncate text-[16px] font-bold">{n.name}</span>
                                 <span className="block text-[13px] text-muted">{tastingKindLabel[n.kind]}{n.maker ? ` · ${n.maker}` : ""}{n.abv !== undefined && adult ? ` · ${n.abv}%` : ""} · {dateText(n.tastedAt)}</span>
                               </span>
-                              <span className="shrink-0 text-saffron" aria-label={`별점 ${n.rating}점`}>{"★".repeat(n.rating)}<span className="text-line">{"★".repeat(Math.max(0, 5 - n.rating))}</span></span>
+                              <span className="shrink-0 text-star" aria-label={`별점 ${n.rating}점`}>{"★".repeat(n.rating)}<span className="text-white/20">{"★".repeat(Math.max(0, 5 - n.rating))}</span></span>
                             </button>
                           </li>
                         ))}
@@ -97,10 +97,10 @@ function StatsPane({ s, adult }: { s: AsyncState<TastingStats>; adult: boolean }
   if (s.loading) return <Skeleton className="h-64" />;
   if (s.error) return <ErrorState compact error={s.error} onRetry={s.reload} />;
   const d = s.data;
-  if (!d || d.total === 0) return <section className="rounded-[22px] glass p-5 text-[15px] text-muted">기록이 쌓이면 종류별 평균 별점과 맛 점수를 보여 드려요.</section>;
+  if (!d || d.total === 0) return <section className="rounded-[18px] glass p-5 text-[15px] text-muted">기록이 쌓이면 종류별 평균 별점과 맛 점수를 보여 드려요.</section>;
   const byKind = d.byKind.filter((k) => adult || !ALCOHOL_TASTING_KINDS.includes(k.kind));
   return (
-    <section className="space-y-4 rounded-[22px] glass p-5">
+    <section className="space-y-4 rounded-[18px] glass p-5">
       <h2 className="font-extrabold">내 기록 {d.total}개</h2>
       <div>
         <p className="mb-2 text-[13px] font-bold text-muted">평균 맛 점수</p>
@@ -182,7 +182,7 @@ function TastingForm({ base, kinds, adult, onSaved }: { base: TastingNote | null
       <Field label="만든 곳(선택)" hint="직접 적는 글이에요"><input value={maker} onChange={(e) => setMaker(e.target.value)} maxLength={60} className={inputCls} /></Field>
       {alcohol && adult && <Field label="도수 %(선택)"><input value={abv} onChange={(e) => setAbv(e.target.value)} inputMode="decimal" className={inputCls} /></Field>}
       <div><span className="mb-1 block text-[15px] font-bold">별점</span><StarInput value={rating} onChange={setRating} /></div>
-      <fieldset className="space-y-1 rounded-[22px] glass p-4">
+      <fieldset className="space-y-1 rounded-[18px] glass p-4">
         <legend className="px-1 text-[15px] font-bold">맛 점수(0~5)</legend>
         {SCORE_KEYS.map((k) => <ScoreSlider key={k} label={tastingScoreLabel[k]} value={scores[k]} onChange={(n) => setScores((s) => ({ ...s, [k]: n }))} />)}
       </fieldset>
@@ -196,7 +196,7 @@ function TastingForm({ base, kinds, adult, onSaved }: { base: TastingNote | null
       </div>
       <ActionError error={up.error} />
       <PrimaryButton type="submit" disabled={act.busy || up.busy}>{act.busy ? "저장하는 중…" : "저장"}</PrimaryButton>
-      {base && <button type="button" onClick={() => setDel(true)} className="min-h-12 w-full rounded-[28px] font-bold text-muted">이 기록 지우기</button>}
+      {base && <button type="button" onClick={() => setDel(true)} className="min-h-12 w-full rounded-[18px] font-bold text-muted">이 기록 지우기</button>}
       <ActionError error={act.error} />
       <ConfirmCard open={del} title="이 기록을 지울까요?" confirmLabel="지우기" accent={false} busy={act.busy}
         points={[`'${base?.name}' 기록과 사진이 없어져요.`, "되돌릴 수 없어요."]} onCancel={() => setDel(false)} onConfirm={remove} />

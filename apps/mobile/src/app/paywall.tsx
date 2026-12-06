@@ -161,7 +161,7 @@ export default function Paywall() {
               </View>
               {pl.features.slice(0, 4).map((f) => (
                 <View key={f} style={styles.feature}>
-                  <Ionicons name="checkmark" size={18} color={p.dark ? "#7fd09b" : p.olive} />
+                  <Ionicons name="checkmark" size={18} color={p.success} />
                   <Text variant="body" style={{ flex: 1 }}>
                     {f}
                   </Text>

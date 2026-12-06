@@ -18,10 +18,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#e8edf1" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1416" },
-  ],
+  themeColor: "#1a1411",
   width: "device-width",
   initialScale: 1,
 };
@@ -30,8 +27,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ko" className={`${sans.variable} ${serif.variable}`}>
       <body className="min-h-dvh">
+        {/* 자바스크립트 없이도 사진이 보이게(서서히 나타나기는 스크립트가 켠다) */}
+        <noscript><style>{".photo-in{opacity:1}"}</style></noscript>
         <Providers>
-          {/* 화면 폭과 상관없이 가운데 폭 440px 기둥 하나(DESIGN §10.1) */}
+          {/* 화면 폭과 상관없이 가운데 폭 440px 기둥 하나(DESIGN §10.1, §11 유지) */}
           <div className="app-col">
             <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-paper focus:p-3">본문으로 건너뛰기</a>
             <div id="main">{children}</div>

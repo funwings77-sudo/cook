@@ -1,0 +1,128 @@
+[
+ {
+  "id": "WD-BASED-test-rum-cake",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "럼 케이크",
+  "summary_ko": "럼을 넣어 구운 촉촉한 케이크예요.",
+  "country": "US",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "level": "MEDIUM",
+  "minutes": 60,
+  "servings": 8,
+  "adultOnly": true,
+  "ingredients": [
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "2컵(240g)",
+    "grams": 240,
+    "note_ko": null,
+    "optional": false,
+    "original": "2 cups flour"
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "1컵(200g)",
+    "grams": 200,
+    "note_ko": null,
+    "optional": false,
+    "original": "1 cup sugar"
+   },
+   {
+    "name_ko": "다크 럼",
+    "amount_ko": "120ml",
+    "grams": 115,
+    "note_ko": null,
+    "optional": false,
+    "original": "1/2 cup dark rum"
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "3개",
+    "grams": 150,
+    "note_ko": null,
+    "optional": false,
+    "original": "3 eggs"
+   }
+  ],
+  "steps": [
+   "밀가루와 설탕을 섞어요.",
+   "달걀과 럼을 넣어요.",
+   "180도 오븐에서 40분 구워요."
+  ],
+  "tips_ko": [
+   "술이 들어가요. 성인만 먹어요."
+  ]
+ },
+ {
+  "id": "WD-BASED-test-pancakes",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "간단 팬케이크",
+  "summary_ko": "밀가루·우유·달걀로 굽는 팬케이크예요.",
+  "country": "US",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "level": "EASY",
+  "minutes": 15,
+  "servings": 2,
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "1컵(120g)",
+    "grams": 120,
+    "note_ko": null,
+    "optional": false,
+    "original": "1 cup flour"
+   },
+   {
+    "name_ko": "우유",
+    "amount_ko": "1컵(240ml)",
+    "grams": 245,
+    "note_ko": null,
+    "optional": false,
+    "original": "1 cup milk"
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "1개",
+    "grams": 50,
+    "note_ko": null,
+    "optional": false,
+    "original": "1 egg"
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "1큰술",
+    "grams": 14,
+    "note_ko": "굽는 용",
+    "optional": true,
+    "original": "1 tbsp butter"
+   }
+  ],
+  "steps": [
+   "밀가루, 우유, 달걀을 거품기로 섞어요.",
+   "버터를 두른 팬에 한 국자씩 붓고 한 면에 2분씩 구워요."
+  ],
+  "tips_ko": []
+ },
+ {
+  "id": "WD-DANMUNZ-test-skipme",
+  "skip": true,
+  "skipReason": "날달걀을 익히지 않고 먹는 레시피",
+  "title_ko": null,
+  "summary_ko": null,
+  "country": null,
+  "category": null,
+  "course": null,
+  "level": null,
+  "minutes": null,
+  "servings": null,
+  "adultOnly": false,
+  "ingredients": [],
+  "steps": [],
+  "tips_ko": []
+ }
+]

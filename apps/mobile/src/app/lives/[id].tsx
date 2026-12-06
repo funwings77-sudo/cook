@@ -155,7 +155,7 @@ function LiveBody({ l, setL, reload }: { l: LiveSession; setL: (l: LiveSession) 
             {l.status === "LIVE" ? <StatusPill label="● 방송 중" tone="dark" /> : <StatusPill label={remainText(w.start - now)} />}
           </View>
           {!locked && l.priceKrw > 0 ? (
-            <Text variant="bodyBold" color={p.olive}>
+            <Text variant="bodyBold" color={p.success}>
               {liveAccessLabel[l.access]}
             </Text>
           ) : null}

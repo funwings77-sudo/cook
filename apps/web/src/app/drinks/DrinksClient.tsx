@@ -13,7 +13,7 @@ import { PageHead } from "@/components/v3ui";
 
 export function DrinkRow({ d, adult }: { d: Drink; adult: boolean }) {
   return (
-    <Link href={`/drinks/${encodeURIComponent(d.slug)}`} className="flex min-h-16 items-start gap-3 rounded-[22px] glass p-4">
+    <Link href={`/drinks/${encodeURIComponent(d.slug)}`} className="flex min-h-16 items-start gap-3 rounded-[18px] glass p-4">
       <span aria-hidden className="text-3xl leading-none">{d.alcoholic ? "🍶" : "🍵"}</span>
       <span className="min-w-0 flex-1">
         <span className="block text-[17px] font-bold">{d.name}

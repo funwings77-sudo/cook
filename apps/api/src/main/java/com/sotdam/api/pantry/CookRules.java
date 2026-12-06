@@ -110,6 +110,13 @@ public final class CookRules {
                 if (g != null && PROTEIN_STAPLE_GROUPS.contains(g) && (grams[k] >= 50 || grams[k] == 0)) { roles[k] = "MAIN"; mains++; }
             }
             if (mains == 0) roles[rest.get(0)] = "MAIN"; // 양을 하나도 모르면 첫 재료
+            // 아주 조금 쓰는 재료(5g 이하, 또는 양념 아닌 재료 무게의 3% 미만)는 곁들임: 없어도 '바로 가능'을 막지 않게
+            double total = 0;
+            for (int k : rest) total += grams[k];
+            for (int k : rest) {
+                if (roles[k] != null || grams[k] <= 0) continue;
+                if (grams[k] <= 5 || grams[k] < total * 0.03) roles[k] = "GARNISH";
+            }
         }
         List<String> out = new ArrayList<>(n);
         for (int k = 0; k < n; k++) out.add(roles[k] == null ? "SUB" : roles[k]);

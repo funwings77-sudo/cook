@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { COMMON_SEASONINGS, type Allergen, type Diet, type PantryEntry, type PantryZone } from "@sotdam/shared";
+import { COMMON_SEASONINGS, type Allergen, type CookingMethod, type Course, type Diet, type PantryEntry, type PantryZone } from "@sotdam/shared";
 import { api } from "./api";
 import { pantryStore } from "./offline";
 import { sessionStore } from "./session";
@@ -21,6 +21,8 @@ export type CookNowOptions = {
   allergenFree: Allergen[];
   includeInventory: boolean;
   assumeBasics: boolean;
+  course?: Course; // v6 음식 종류
+  cookingMethod?: CookingMethod; // v6 조리법
 };
 export const DEFAULT_COOKNOW_OPTIONS: CookNowOptions = {
   allowSubstitutes: true,

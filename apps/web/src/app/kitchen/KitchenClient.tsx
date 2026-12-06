@@ -25,12 +25,12 @@ export function KitchenClient() {
   const { user, ready } = useAuth();
   return (
     <Screen>
-      <TopBar back={false} title="내 주방" />
+      <TopBar backHref="/me" title="내 주방" />
       <Headline className="mt-2" soft="오늘 주방에는" strong="무엇이 있나요?" />
       <p className="mt-2 text-[15px] text-muted">가진 재료, 저장한 레시피, 만든 요리, 장볼 목록, 발효 중인 병을 한곳에서 봐요.</p>
       {!ready ? <Skeleton className="mt-6 h-64" /> : !user ? (
         <>
-          <div className="mt-6"><PrimaryButton href="/kitchen/cook-now">가진 재료로 지금 만들 수 있는 요리 보기</PrimaryButton></div>
+          <div className="mt-6"><PrimaryButton href="/kitchen/cook-now">냉장고털기 — 가진 재료로 만들 수 있는 요리</PrimaryButton></div>
           <p className="mt-2 text-[13px] text-muted">로그인하지 않아도 재료를 적어서 바로 볼 수 있어요.</p>
           <div className="mt-6"><LoginPrompt what="가진 재료와 저장한 레시피를 볼 수 있어요" next="/kitchen" /></div>
           <QuickLinks />
@@ -99,14 +99,14 @@ function Pantry() {
       {q.loading && !items ? <Skeleton className="h-72" /> : q.error && !items ? <ErrorState error={q.error} onRetry={q.reload} /> : (
         <>
           <ZoneSummary entries={entries ?? []} />
-          <div className="mt-3"><PrimaryButton href="/kitchen/cook-now">지금 만들 수 있는 요리 보기</PrimaryButton></div>
+          <div className="mt-3"><PrimaryButton href="/kitchen/cook-now">냉장고털기 열기</PrimaryButton></div>
           <p className="mb-3 mt-5 text-[15px] text-muted">자주 쓰는 재료는 눌러서 바로 넣고 빼요. {list.length}개 있어요.</p>
           <div className="grid grid-cols-4 gap-2">
             {PANTRY_ITEMS.map((p) => {
               const on = list.includes(p.name);
               return (
                 <button key={p.name} type="button" onClick={() => toggle(p.name)} aria-pressed={on}
-                  className={`relative flex aspect-square flex-col items-center justify-center gap-1 rounded-[22px] text-[14px] font-semibold ${on ? "bg-olive text-white" : "bg-stone"}`}>
+                  className={`relative flex aspect-square flex-col items-center justify-center gap-1 rounded-[18px] text-[14px] font-semibold ${on ? "bg-olive text-white" : "bg-stone"}`}>
                   <span aria-hidden className="text-[28px] leading-none">{p.emoji}</span>
                   {p.name}
                   {on && <span className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-white text-olive"><CheckIcon size={13} strokeWidth={3} /></span>}
@@ -117,7 +117,7 @@ function Pantry() {
           {extras.length > 0 && <p className="mt-3 text-[14px] text-muted">그 밖에: {extras.join(", ")}</p>}
           <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="시간">
             {[null, 15, 30, 60].map((m) => <button key={String(m)} type="button" aria-pressed={maxMinutes === m} onClick={() => setMaxMinutes(m)}
-              className={`min-h-12 rounded-full px-4 text-[15px] font-semibold ${maxMinutes === m ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>{m ? `${m}분 안에` : "시간 상관없이"}</button>)}
+              className={`min-h-12 rounded-full px-4 text-[15px] font-semibold ${maxMinutes === m ? "bg-sage text-on-sage" : "bg-stone"}`}>{m ? `${m}분 안에` : "시간 상관없이"}</button>)}
           </div>
           <div className="mt-3">
             <PrimaryButton onClick={ask} disabled={ai.busy || list.length === 0}>{ai.busy ? "찾는 중…" : "있는 재료로 뭐 만들지 보여 줘"}</PrimaryButton>
@@ -163,7 +163,7 @@ function ZoneSummary({ entries }: { entries: PantryEntry[] }) {
       {ZONES.map((z) => {
         const xs = entries.filter((e) => e.zone === z);
         return (
-          <Link key={z} href={`/kitchen/cook-now?zone=${z}`} className="glass flex min-h-20 flex-col justify-center rounded-[22px] p-4 shadow-soft">
+          <Link key={z} href={`/kitchen/cook-now?zone=${z}`} className="glass flex min-h-20 flex-col justify-center rounded-[18px] p-4 shadow-soft">
             <span className="flex items-center gap-2 text-[15px] font-bold"><span aria-hidden>{zoneEmoji[z]}</span>{zoneLabel[z]} <span className="text-muted">{xs.length}</span></span>
             <span className="mt-0.5 truncate text-[13px] text-muted">{xs.length ? xs.slice(0, 4).map((e) => e.name).join(", ") + (xs.length > 4 ? " 등" : "") : "비어 있어요 · 눌러서 적기"}</span>
           </Link>
@@ -201,7 +201,7 @@ function Cooks() {
           <div className="grid grid-cols-2 gap-3">
             {list.map((c) => (
               <Link key={c.id} href={`/recipes/${c.recipe.slug}`} className="block">
-                <div className="aspect-square overflow-hidden rounded-[22px]"><Cover src={c.photoUrl ?? c.recipe.coverUrl} alt={c.recipe.title} category={c.recipe.category} /></div>
+                <div className="aspect-square overflow-hidden rounded-[18px]"><Cover src={c.photoUrl ?? c.recipe.coverUrl} alt={c.recipe.title} category={c.recipe.category} /></div>
                 <p className="mt-2 line-clamp-1 font-serif font-bold">{c.recipe.title}</p>
                 <p className="text-[13px] text-muted">{dateText(c.cookedAt)}{c.rating ? ` · ★ ${c.rating}` : ""}{!c.photoUrl ? " · 사진 없음" : ""}</p>
                 {c.note && <p className="line-clamp-2 text-[14px]">{c.note}</p>}
@@ -221,7 +221,7 @@ function ShoppingSummary() {
   return (
     <section aria-labelledby="shop-title">
       <SectionTitle><span id="shop-title">장보기</span></SectionTitle>
-      <Link href="/shopping" className="flex min-h-16 items-center gap-4 rounded-[22px] glass p-5">
+      <Link href="/shopping" className="flex min-h-16 items-center gap-4 rounded-[18px] glass p-5">
         <span aria-hidden className="text-3xl">🛒</span>
         <span className="flex-1">
           {q.loading ? <span className="block text-muted">불러오는 중…</span> : q.error ? <span className="block text-muted">목록을 열어 확인해요</span>
@@ -248,7 +248,7 @@ function QuickLinks() {
   return (
     <nav aria-label="내 주방 바로 가기" className="mt-5 grid grid-cols-4 gap-2">
       {links.map((l) => (
-        <Link key={l.href} href={l.href} className="flex min-h-16 flex-col items-center justify-center gap-1 rounded-[22px] glass p-2 text-[14px] font-semibold">
+        <Link key={l.href} href={l.href} className="flex min-h-16 flex-col items-center justify-center gap-1 rounded-[18px] glass p-2 text-[14px] font-semibold">
           <span aria-hidden className="text-2xl">{l.emoji}</span>{l.label}
         </Link>
       ))}
@@ -279,7 +279,7 @@ function Batches() {
         : !active.length ? <EmptyState emoji="🫙" title="발효 중인 병이 없어요" body="김치, 장, 빵 반죽, 막걸리처럼 시간이 필요한 것을 기록해 봐요." />
         : <div className="space-y-3">{active.map((b) => <BatchCard key={b.id} b={b} onChange={replace} />)}</div>}
       {done.length > 0 && (
-        <details className="mt-4 rounded-[22px] bg-stone">
+        <details className="mt-4 rounded-[18px] bg-stone">
           <summary className="flex min-h-14 cursor-pointer items-center px-5 font-bold">다 만든 병 {done.length}개</summary>
           <ul className="px-3 pb-3 text-[15px]">{done.map((b) => <li key={b.id}><Link href={`/kitchen/batches/${b.id}`} className="flex min-h-12 items-center px-2 underline-offset-2 hover:underline">{b.name} · {dateText(b.startedAt)} 시작{b.rating ? ` · ★ ${b.rating}` : ""}</Link></li>)}</ul>
         </details>
@@ -328,7 +328,7 @@ function NewBatch({ onCreated, onLimit }: { onCreated: (b: FermentBatch) => void
   }
   const field = `${inputCls} bg-paper`;
   return (
-    <form onSubmit={submit} className="anim-fade mb-4 space-y-3 rounded-[22px] glass p-4">
+    <form onSubmit={submit} className="anim-fade mb-4 space-y-3 rounded-[18px] glass p-4">
       <Field label="무엇을 담갔나요?"><input className={field} required maxLength={40} value={name} onChange={(e) => setName(e.target.value)} placeholder="예: 배추김치, 사워도우 르방" /></Field>
       <div className="grid grid-cols-2 gap-2">
         <Field label="종류">
@@ -372,7 +372,7 @@ function NewBatch({ onCreated, onLimit }: { onCreated: (b: FermentBatch) => void
 function BatchCard({ b }: { b: FermentBatch; onChange: (b: FermentBatch) => void }) {
   const cur = b.timeline.findIndex((t) => !t.done);
   return (
-    <Link href={`/kitchen/batches/${b.id}`} className="block rounded-[22px] glass p-5/40">
+    <Link href={`/kitchen/batches/${b.id}`} className="block rounded-[18px] glass p-5/40">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="font-serif text-lg font-bold">{b.name}</h3>

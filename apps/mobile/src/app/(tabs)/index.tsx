@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { categoryLabel, countryName, levelLabel, type Category, type Level, type RecipeCard } from "@sotdam/shared";
@@ -12,22 +12,30 @@ import { useIsAdult, useIsPaid, useUser } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { CardGrid } from "@/ui/CardGrid";
 import { Chip } from "@/ui/Chip";
-import { Cover } from "@/ui/Cover";
-import { Screen, Section } from "@/ui/Screen";
-import { CardGridSkeleton, EmptyState, ErrorState } from "@/ui/States";
+import { Cover, hasPhoto } from "@/ui/Cover";
+import { TodayCard } from "@/ui/RecipeCardView";
+import { Screen } from "@/ui/Screen";
+import { CardGridSkeleton, EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { color, glass, r5, size, space, usePalette } from "@/ui/theme";
-import { RecipeHeroCard } from "@/ui/RecipeCardView";
-import { GlassCard, IconCircle, SearchPill, TopBar } from "@/ui/V5";
+import { fonts, glass, r5, size, space, usePalette } from "@/ui/theme";
+import { GlassCard, IconCircle, SearchPill } from "@/ui/V5";
+import { SectionHead } from "@/ui/V6";
 import { FadeIn } from "@/ui/FadeIn";
 import { RankRow } from "@/features/discover/RankRow";
 import { TextButton } from "@/ui/Button";
 
 const TOP_COUNTRIES = ["KR", "JP", "IT", "FR", "TH", "MX"];
-const DEFAULT_TILES: { key: Category; title: string; subtitle: string }[] = [
-  { key: "COOKING", title: categoryLabel.COOKING, subtitle: "나라별 집밥부터 파인다이닝까지" },
-  { key: "BAKING", title: categoryLabel.BAKING, subtitle: "빵 · 과자 · 디저트" },
-  { key: "FERMENTATION", title: categoryLabel.FERMENTATION, subtitle: "김치 · 장 · 전통주" },
+type Preset = { key: string; label: string; q: { category?: Category; country?: string; maxMinutes?: number; sort?: "VERIFIED" | "POPULAR" | "NEW" | "KCAL_ASC" } };
+/** 분류 칩(우리 분류): 전체 · 나라 · 시간 · 가벼운 · 빵 · 발효 */
+const PRESETS: Preset[] = [
+  { key: "all", label: "전체", q: {} },
+  { key: "kr", label: "한식", q: { country: "KR" } },
+  { key: "it", label: "양식", q: { country: "IT" } },
+  { key: "jp", label: "일식", q: { country: "JP" } },
+  { key: "quick", label: "간단 요리", q: { maxMinutes: 15 } },
+  { key: "light", label: "가벼운 한 끼", q: { sort: "KCAL_ASC" } },
+  { key: "BAKING", label: categoryLabel.BAKING, q: { category: "BAKING" } },
+  { key: "FERMENTATION", label: categoryLabel.FERMENTATION, q: { category: "FERMENTATION" } },
 ];
 
 export default function Home() {
@@ -40,31 +48,35 @@ export default function Home() {
   const saved = useSavedMap();
   const unread = useUnread();
 
-  const [category, setCategory] = useState<Category>();
+  const [preset, setPreset] = useState("all");
   const [country, setCountry] = useState<string>();
   const [level, setLevel] = useState<Level>();
+  const [filterOpen, setFilterOpen] = useState(false);
   const [moreCountries, setMoreCountries] = useState(false);
-  const filtered = !!(category || country || level);
+  const pq = PRESETS.find((x) => x.key === preset)?.q ?? {};
+  const filtered = preset !== "all" || !!country || !!level;
 
   const feed = useAsync(() => api.home(), [user?.id, user?.plan, online]);
   const list = useAsync(
     async () => {
       const [page, ad] = await Promise.all([
-        api.recipes.list({ category, country, level, size: 6, sort: "VERIFIED" }),
+        api.recipes.list({ ...pq, country: country ?? pq.country, level, size: 6, sort: pq.sort ?? "VERIFIED" }),
         paid ? Promise.resolve(null) : api.ads.serve("FEED").catch(() => null),
       ]);
       return withAd(page.items, ad, paid);
     },
-    [category, country, level, paid, user?.id],
+    [preset, country, level, paid, user?.id],
     filtered,
   );
 
+  const recommended = useMemo(() => (feed.data?.recommended ? visibleCards(feed.data.recommended, adult, paid) : undefined), [feed.data, adult, paid]);
+  // 오늘의 추천: 사진 있는 첫 레시피(DESIGN.md 11.2 — 사진 없는 레시피는 앞쪽에 쓰지 않는다)
+  const today = useMemo(() => (recommended ?? []).find((x): x is RecipeCard => !isAd(x) && hasPhoto(x)), [recommended]);
   const cards = useMemo(() => {
-    const src = filtered ? list.data : feed.data?.recommended;
-    return src ? visibleCards(src, adult, paid).slice(0, 7) : undefined;
-  }, [filtered, list.data, feed.data, adult, paid]);
+    if (filtered) return list.data ? visibleCards(list.data, adult, paid).slice(0, 7) : undefined;
+    return recommended?.filter((x) => isAd(x) || x.id !== today?.id).slice(0, 6);
+  }, [filtered, list.data, recommended, today, adult, paid]);
 
-  const tiles = feed.data?.tiles?.length ? feed.data.tiles : DEFAULT_TILES;
   const cont = progress
     ? { id: progress.recipeId, title: progress.title, cover: progress.coverUrl, done: progress.step, total: progress.total }
     : feed.data?.continueCooking
@@ -80,24 +92,24 @@ export default function Home() {
   const current = filtered ? list : feed;
   const offlineSaved = savedCards(saved).slice(0, 6);
 
-  // 발견: 제철 · 랭킹 TOP 5 · 팔로우 새 레시피(필터를 고르지 않았을 때만)
+  // 발견: 제철 · 랭킹 · 팔로우 새 레시피(필터를 고르지 않았을 때만)
   const month = new Date().getMonth() + 1;
   const seasonal = useAsync(() => api.seasonal.get(month), [month, online], online && !filtered);
-  const ranking = useAsync(() => api.recipes.ranking({ period: "WEEK", size: 5 }), [online], online && !filtered);
+  const ranking = useAsync(() => api.recipes.ranking({ period: "WEEK", size: 8 }), [online], online && !filtered);
   const following = useAsync(() => api.creators.feed(0), [user?.id, online], !!user && online && !filtered);
   const seasonCards = seasonal.data ? visibleCards(seasonal.data.recipes, adult, true).slice(0, 4) : [];
   const term = seasonal.data?.solarTerms[0];
-  const rank = (ranking.data ?? []).filter((e) => adult || !e.recipe.adultOnly).slice(0, 5);
+  const rank = (ranking.data ?? []).filter((e) => adult || !e.recipe.adultOnly);
   const follow = following.data ? visibleCards(following.data.items, adult, true).slice(0, 4) : [];
 
-  // 인기 레시피 캐러셀: 이번 주 랭킹이 있으면 그 순서, 없으면 추천 앞쪽
-  const heroes = useMemo(() => {
-    const fromRank = rank.map((e) => e.recipe);
-    const src = fromRank.length ? fromRank : (feed.data?.recommended ? visibleCards(feed.data.recommended, adult, paid) : []).filter((x): x is RecipeCard => !isAd(x));
-    return src.slice(0, 5);
-  }, [rank, feed.data, adult, paid]);
-  const { width } = useWindowDimensions();
-  const heroW = Math.min(360, Math.round(width * 0.74));
+  // 인기 레시피(2열): 이번 주 랭킹 사진 있는 것 4개, 없으면 추천 앞쪽
+  const popular = useMemo(() => {
+    const fromRank = rank.map((e) => e.recipe).filter(hasPhoto);
+    const src = fromRank.length ? fromRank : (recommended ?? []).filter((x): x is RecipeCard => !isAd(x) && hasPhoto(x) && x.id !== today?.id);
+    return src.slice(0, 4);
+  }, [rank, recommended, today]);
+
+  const sub = user ? `${user.displayName}님을 위한 오늘의 한 끼` : "오늘 추천하는 한 끼";
 
   return (
     <Screen
@@ -105,49 +117,114 @@ export default function Home() {
       refreshing={false}
       onRefresh={() => (filtered ? list.reload() : feed.reload())}
       topBar={
-        <TopBar
-          profile={{ name: user ? `${user.displayName}님` : "손님", onPress: () => router.navigate("/me") }}
-          right={
-            <>
-              <IconCircle icon="sparkles-outline" label="AI 추천" onPress={() => router.navigate({ pathname: "/kitchen", params: { ai: "1" } })} />
-              <IconCircle icon="notifications-outline" label="알림" dot={!!unread} onPress={() => router.push("/inbox")} />
-            </>
-          }
-        />
+        <View style={styles.head}>
+          <Pressable onPress={() => router.navigate("/me")} accessibilityRole="button" accessibilityLabel={user ? `${user.displayName}님, 내 정보` : "내 정보"} style={styles.avatarHit}>
+            <View style={[styles.avatar, glass(p, true)]}>
+              {user ? (
+                <Text variant="bodyBold" color={p.accent}>
+                  {Array.from(user.displayName.trim())[0] ?? "나"}
+                </Text>
+              ) : (
+                <Ionicons name="person" size={20} color={p.muted} />
+              )}
+            </View>
+          </Pressable>
+          <View style={{ flex: 1 }} accessible accessibilityRole="header" accessibilityLabel={`오늘의 레시피. ${sub}`}>
+            <Text variant="title" numberOfLines={1} style={{ fontSize: 24, lineHeight: 30 }}>
+              오늘의 레시피
+            </Text>
+            <Text variant="caption" color={p.muted} numberOfLines={1}>
+              {sub}
+            </Text>
+          </View>
+          <IconCircle icon="sparkles-outline" label="솥담 AI에게 물어보기" onPress={() => router.push("/ai")} color={p.accent} />
+          <IconCircle icon="notifications-outline" label="알림" dot={!!unread} onPress={() => router.push("/inbox")} />
+        </View>
       }
-      headline={{ soft: "오늘은 뭘", strong: "만들어 볼까요?" }}
-      subtitle={feed.data?.greeting}
     >
-      <SearchPill placeholder="요리 이름이나 재료를 써요" inputLabel="찾기. 요리 이름이나 재료로 찾아요" onPress={() => router.navigate({ pathname: "/search", params: { focus: "1" } })} />
+      {/* 오늘의 추천 카드 */}
+      {!filtered ? (
+        feed.loading && !today ? (
+          <Skeleton height={300} radius={r5.card} />
+        ) : today ? (
+          <TodayCard r={today} />
+        ) : null
+      ) : null}
 
-      {/* 분류 칩 줄(가로 넘기기) */}
+      <SearchPill
+        placeholder="레시피나 재료를 검색하세요"
+        inputLabel="찾기. 요리 이름이나 재료로 찾아요"
+        onPress={() => router.navigate({ pathname: "/search", params: { focus: "1" } })}
+        onFilter={() => setFilterOpen((v) => !v)}
+        filterOn={filterOpen || !!country || !!level}
+      />
+
+      {/* 거르기(깔때기): 나라 · 난이도 */}
+      {filterOpen ? (
+        <View style={[styles.filter, glass(p)]}>
+          <Text variant="caption" color={p.muted} style={{ fontFamily: fonts.bold }}>
+            나라
+          </Text>
+          <View style={styles.wrap}>
+            {(moreCountries ? Object.keys(countryName) : TOP_COUNTRIES).map((c) => (
+              <Chip key={c} label={countryName[c]} selected={country === c} onPress={() => setCountry(country === c ? undefined : c)} />
+            ))}
+            {!moreCountries ? <Chip label="더 보기" onPress={() => setMoreCountries(true)} /> : null}
+          </View>
+          <Text variant="caption" color={p.muted} style={{ fontFamily: fonts.bold, marginTop: 4 }}>
+            난이도
+          </Text>
+          <View style={styles.wrap}>
+            {(Object.keys(levelLabel) as Level[]).map((l) => (
+              <Chip key={l} label={levelLabel[l]} selected={level === l} onPress={() => setLevel(level === l ? undefined : l)} />
+            ))}
+          </View>
+          {country || level ? (
+            <TextButton
+              label="거르기 지우기"
+              onPress={() => {
+                setCountry(undefined);
+                setLevel(undefined);
+              }}
+            />
+          ) : null}
+        </View>
+      ) : null}
+
+      {/* 분류 칩: 선택 = orange 채움, 나머지 = 테두리 */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.chipRow}>
-        <Chip label="전체" selected={!category} onPress={() => setCategory(undefined)} />
-        {tiles.slice(0, 3).map((t) => (
-          <Chip key={t.key} label={t.title} selected={category === t.key} onPress={() => setCategory(category === t.key ? undefined : t.key)} />
-        ))}
-        <Chip label="가진 재료로" onPress={() => router.navigate({ pathname: "/search", params: { mode: "have" } })} />
-        {SUGGESTIONS.map((sg) => (
-          <Chip key={sg.label} label={sg.label} onPress={() => router.navigate({ pathname: "/search", params: sg.params })} />
+        {PRESETS.map((x) => (
+          <Chip key={x.key} label={x.label} selected={preset === x.key} onPress={() => setPreset(preset === x.key && x.key !== "all" ? "all" : x.key)} />
         ))}
       </ScrollView>
 
-      {!filtered && heroes.length ? (
-        <Section title="인기 레시피" action={<TextButton label="랭킹 전체" onPress={() => router.push("/ranking")} />}>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            snapToInterval={heroW + 12}
-            decelerationRate="fast"
-            disableIntervalMomentum
-            style={styles.bleed}
-            contentContainerStyle={styles.heroRow}
-          >
-            {heroes.map((h) => (
-              <RecipeHeroCard key={h.id} r={h} width={heroW} />
-            ))}
-          </ScrollView>
-        </Section>
+      {/* 냉장고털기 바로 가기 */}
+      {!filtered ? (
+        <Pressable
+          onPress={() => router.navigate("/fridge")}
+          accessibilityRole="button"
+          accessibilityLabel="냉장고털기, 우리 집 재료로 만들 수 있는 요리 보기"
+          style={({ pressed }) => [styles.batch, glass(p), { opacity: pressed ? 0.85 : 1 }]}
+        >
+          <View style={[styles.fridgeIcon, { backgroundColor: p.accentSoft, borderColor: p.accent }]}>
+            <Ionicons name="snow-outline" size={20} color={p.accent} />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text variant="bodyBold">냉장고털기</Text>
+            <Text variant="caption" color={p.muted} numberOfLines={1}>
+              우리 집 재료로 만들 수 있는 요리
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={18} color={p.muted} />
+        </Pressable>
+      ) : null}
+
+      {/* 인기 레시피 2열 */}
+      {!filtered && popular.length ? (
+        <View style={{ gap: 12 }}>
+          <SectionHead title="인기 레시피" action="더보기" onAction={() => router.push("/ranking")} />
+          <CardGrid items={popular} />
+        </View>
       ) : null}
 
       {cont ? (
@@ -155,22 +232,22 @@ export default function Home() {
           onPress={() => router.push({ pathname: "/cook/[id]", params: { id: String(cont.id), resume: "1" } })}
           accessibilityRole="button"
           accessibilityLabel={`이어서 하기, ${cont.title}, ${cont.total}단계 중 ${cont.done + 1}단계`}
-          style={[styles.continue, { backgroundColor: p.olive }]}
+          style={[styles.continue, glass(p)]}
         >
-          <Cover uri={cont.cover} style={styles.continueImg} rounded={20} />
+          <Cover uri={cont.cover} style={styles.continueImg} rounded={14} />
           <View style={{ flex: 1, gap: 2 }}>
-            <Text variant="caption" color={p.onOlive}>
-              이어서 하기
+            <Text variant="caption" color={p.muted}>
+              이어서 하기 · {cont.total}단계 중 {cont.done + 1}단계
             </Text>
-            <Text variant="bodyBold" color={p.onOlive} numberOfLines={1}>
+            <Text variant="bodyBold" numberOfLines={1}>
               {cont.title}
             </Text>
-            <View style={[styles.bar, { backgroundColor: "#ffffff30" }]}>
-              <View style={[styles.barFill, { width: `${Math.round(((cont.done + 1) / Math.max(1, cont.total)) * 100)}%` }]} />
+            <View style={[styles.bar, { backgroundColor: p.surface2 }]}>
+              <View style={[styles.barFill, { backgroundColor: p.accent, width: `${Math.round(((cont.done + 1) / Math.max(1, cont.total)) * 100)}%` }]} />
             </View>
           </View>
-          <View style={styles.arrow}>
-            <Ionicons name="play" size={20} color={color.ink} />
+          <View style={[styles.arrow, { backgroundColor: p.accent }]}>
+            <Ionicons name="play" size={20} color={p.onAccent} />
           </View>
         </Pressable>
       ) : null}
@@ -192,24 +269,8 @@ export default function Home() {
         </Pressable>
       ) : null}
 
-      <Section title="나라">
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.chipRow}>
-          {(moreCountries ? Object.keys(countryName) : TOP_COUNTRIES).map((c) => (
-            <Chip key={c} label={countryName[c]} selected={country === c} onPress={() => setCountry(country === c ? undefined : c)} />
-          ))}
-          {!moreCountries ? <Chip label="더 보기" onPress={() => setMoreCountries(true)} /> : null}
-        </ScrollView>
-      </Section>
-
-      <View style={styles.levels}>
-        {(Object.keys(levelLabel) as Level[]).map((l) => (
-          <View key={l} style={{ flex: 1 }}>
-            <Chip label={levelLabel[l]} selected={level === l} onPress={() => setLevel(level === l ? undefined : l)} />
-          </View>
-        ))}
-      </View>
-
-      <Section title={filtered ? "고른 조건의 레시피" : "오늘의 추천"}>
+      <View style={{ gap: 12 }}>
+        <SectionHead title={filtered ? "고른 조건의 레시피" : "더 많은 추천"} />
         {current.loading && !cards ? (
           <CardGridSkeleton />
         ) : current.error && !cards ? (
@@ -224,16 +285,17 @@ export default function Home() {
             <ErrorState error={current.error} onRetry={current.reload} />
           )
         ) : cards && cards.length ? (
-          <FadeIn key={`${category}-${country}-${level}`}>
+          <FadeIn key={`${preset}-${country}-${level}`}>
             <CardGrid items={cards} />
           </FadeIn>
         ) : (
-          <EmptyState title="아직 레시피가 없어요" body="다른 나라나 난이도를 골라 볼까요?" />
+          <EmptyState title="아직 레시피가 없어요" body="다른 분류나 나라를 골라 볼까요?" />
         )}
-      </Section>
+      </View>
 
       {!filtered && (seasonCards.length || term) ? (
-        <Section title={`${month}월 제철`} action={<TextButton label="더 보기" onPress={() => router.push("/seasonal")} />}>
+        <View style={{ gap: 12 }}>
+          <SectionHead title={`${month}월 제철`} action="더보기" onAction={() => router.push("/seasonal")} />
           {term ? (
             <Text variant="body" color={p.muted}>
               {term.name} · {term.description}
@@ -247,30 +309,35 @@ export default function Home() {
             </View>
           ) : null}
           {seasonCards.length ? <CardGrid items={seasonCards} /> : null}
-        </Section>
+        </View>
       ) : null}
 
       {!filtered && rank.length ? (
-        <Section title="이번 주 인기" action={<TextButton label="랭킹 전체" onPress={() => router.push("/ranking")} />}>
-          <GlassCard>
-            {rank.map((e) => (
+        <View style={{ gap: 12 }}>
+          <SectionHead title="이번 주 인기 순위" action="더보기" onAction={() => router.push("/ranking")} />
+          <GlassCard small>
+            {rank.slice(0, 5).map((e) => (
               <RankRow key={e.recipe.id} e={e} />
             ))}
           </GlassCard>
-        </Section>
+        </View>
       ) : null}
 
       {!filtered && follow.length ? (
-        <Section title="팔로우한 크리에이터" action={<TextButton label="더 보기" onPress={() => router.push("/following")} />}>
+        <View style={{ gap: 12 }}>
+          <SectionHead title="팔로우한 크리에이터" action="더보기" onAction={() => router.push("/following")} />
           <CardGrid items={follow} />
-        </Section>
+        </View>
       ) : null}
 
-      <Section title="바로 가기">
+      <View style={{ gap: 12 }}>
+        <SectionHead title="바로 가기" />
         <View style={styles.wrap}>
-          <LinkChip icon="basket-outline" label="가진 재료로 찾기" onPress={() => router.push("/cook-now")} />
+          <LinkChip icon="sparkles-outline" label="솥담 AI" onPress={() => router.push("/ai")} />
+          <LinkChip icon="snow-outline" label="냉장고털기" onPress={() => router.navigate("/fridge")} />
+          <LinkChip icon="restaurant-outline" label="내 주방" onPress={() => router.navigate("/kitchen")} />
           <LinkChip icon="cart-outline" label="장보기" onPress={() => router.push("/shopping")} />
-          <LinkChip icon="calendar-outline" label="식단" onPress={() => router.push("/meal-plan")} />
+          <LinkChip icon="calendar-outline" label="식단" onPress={() => router.navigate("/plan")} />
           <LinkChip icon="film-outline" label="숏폼" onPress={() => router.push("/shorts")} />
           <LinkChip icon="book-outline" label="가이드" onPress={() => router.push("/guides")} />
           <LinkChip icon="calculator-outline" label="도구" onPress={() => router.push("/tools")} />
@@ -280,16 +347,10 @@ export default function Home() {
           <LinkChip icon="play-circle-outline" label="클래스" onPress={() => router.push("/classes")} />
           <LinkChip icon="ticket-outline" label="체험 예약" onPress={() => router.push("/experiences")} />
         </View>
-      </Section>
+      </View>
     </Screen>
   );
 }
-
-const SUGGESTIONS: { label: string; params: { q?: string; mode?: string } }[] = [
-  { label: "15분 안에 저녁", params: { mode: "time" } },
-  { label: "김치로 뭐 하지?", params: { q: "김치" } },
-  { label: "처음 굽는 빵", params: { q: "빵" } },
-];
 
 function LinkChip({ icon, label, onPress }: { icon: keyof typeof Ionicons.glyphMap; label: string; onPress: () => void }) {
   const p = usePalette();
@@ -302,16 +363,19 @@ function LinkChip({ icon, label, onPress }: { icon: keyof typeof Ionicons.glyphM
 }
 
 const styles = StyleSheet.create({
+  head: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 60 },
+  avatarHit: { width: size.touchMin, height: size.touchMin, alignItems: "center", justifyContent: "center" },
+  avatar: { width: 44, height: 44, borderRadius: 22, overflow: "hidden", alignItems: "center", justifyContent: "center" },
+  filter: { borderRadius: r5.small, padding: 14, gap: 8 },
+  fridgeIcon: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, alignItems: "center", justifyContent: "center" },
   bleed: { marginHorizontal: -space.screenX },
   chipRow: { paddingHorizontal: space.screenX, gap: 8 },
-  heroRow: { paddingHorizontal: space.screenX, gap: 12, paddingVertical: 4 },
-  continue: { borderRadius: r5.card, padding: 10, paddingRight: 12, flexDirection: "row", alignItems: "center", gap: 12 },
-  continueImg: { width: 64, height: 64 },
+  continue: { borderRadius: r5.small, padding: 10, paddingRight: 12, flexDirection: "row", alignItems: "center", gap: 12 },
+  continueImg: { width: 60, height: 60 },
   bar: { height: 6, borderRadius: 3, overflow: "hidden", marginTop: 6 },
-  barFill: { height: 6, borderRadius: 3, backgroundColor: "#f4f1e8" },
-  arrow: { width: 48, height: 48, borderRadius: 24, backgroundColor: "#ffffff", alignItems: "center", justifyContent: "center" },
+  barFill: { height: 6, borderRadius: 3 },
+  arrow: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center" },
   batch: { borderRadius: r5.small, padding: 14, flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56 },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  levels: { flexDirection: "row", gap: 8 },
   link: { minHeight: size.touchMin, borderRadius: r5.pill, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 16 },
 });

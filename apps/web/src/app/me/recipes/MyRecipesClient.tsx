@@ -34,7 +34,7 @@ export function MyRecipesClient() {
             {q.loading && !list ? <Skeleton className="h-64" /> : q.error && !list ? <ErrorState error={q.error} onRetry={q.reload} />
               : !list?.length ? <EmptyState emoji="📝" title="아직 내 레시피가 없어요" body="좋아하는 레시피 링크나 손글씨 사진을 가져와 봐요." />
               : (
-                <ul className="divide-y divide-line rounded-[22px] glass">
+                <ul className="divide-y divide-line rounded-[18px] glass">
                   {list.map((r) => (
                     <li key={r.id} className="flex items-center gap-3 px-3 py-3">
                       <Link href={`/recipes/${r.slug}`} className="flex min-w-0 flex-1 items-center gap-3">

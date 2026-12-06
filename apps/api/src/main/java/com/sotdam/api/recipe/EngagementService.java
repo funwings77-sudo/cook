@@ -83,6 +83,7 @@ public class EngagementService {
             default -> throw ApiException.invalid("알 수 없는 이벤트예요: " + type);
         }
         if (userId == r.getCreatorId()) points = 0; // 셀프 참여는 배분에서 제외
+        if (r.isPublicSource()) points = 0; // v6 공개 레시피(시스템 계정)는 크리에이터 풀 배분 대상이 아니다
         long today = repo.pointsSince(userId, dayStart);
         if (today + points > DAILY_POINT_CAP) points = (int) Math.max(0, DAILY_POINT_CAP - today);
 

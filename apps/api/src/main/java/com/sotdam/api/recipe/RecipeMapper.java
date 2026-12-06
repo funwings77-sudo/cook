@@ -35,7 +35,8 @@ public class RecipeMapper {
                 r.getTotalMinutes(), r.getCoverUrl(), r.getAccessType(), r.getPriceKrw(), r.isVerified(), r.isAdultOnly(), r.rating(),
                 creator(r.getCreatorId()), haveCount(r, pantry), r.getIngredients().size(), r.getStatus(),
                 r.getCostPerServingKrw(), r.allergenList(), r.dietList(), r.getCourse(), total,
-                r.getRegion(), RecipeDtos.SponsorLabel.of(r), r.flavorList());
+                r.getRegion(), RecipeDtos.SponsorLabel.of(r), r.flavorList(),
+                RecipeDtos.RecipeSource.of(r), r.getOfficialKcal(), r.getCookingMethod());
     }
 
     static RecipeDtos.PerServing perServing(Recipe r) {
@@ -54,7 +55,11 @@ public class RecipeMapper {
                 r.getSummary(), r.getServings(), r.getIngredients(), steps, locked,
                 locked ? null : r.getAdvanced(), r.getNutrition(), r.getSources(), r.getCreatedAt().toString(), r.getRejectReason(),
                 r.getCostPerServingKrw(), r.allergenList(), r.dietList(), r.getCourse(), r.isNutritionAuto(), perServing(r),
-                r.getRegion(), RecipeDtos.SponsorLabel.of(r), r.flavorList());
+                r.getRegion(), RecipeDtos.SponsorLabel.of(r), r.flavorList(),
+                RecipeDtos.RecipeSource.of(r), r.getOfficialKcal(), r.getCookingMethod(),
+                // 원문은 번역 레시피에만, 잠긴 레시피에는 내리지 않는다
+                locked || r.getOriginal() == null || "ko".equals(r.getOriginalLanguage()) ? null : r.getOriginal(),
+                r.getTips() == null || r.getTips().isEmpty() || locked ? null : r.getTips(), r.isMinutesEstimated() ? Boolean.TRUE : null);
     }
 
     static Integer haveCount(Recipe r, List<String> pantry) {

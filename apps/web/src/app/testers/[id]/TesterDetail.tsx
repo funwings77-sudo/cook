@@ -30,7 +30,7 @@ export function TesterDetail({ id }: { id: number }) {
           <div className="mt-2">
             <SplitView paneLabel="지원하기" pane={<Apply c={q.data} onApplied={q.reload} />}>
               <article>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[22px]">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[18px]">
                   <Cover src={q.data.product.imageUrl} alt={q.data.product.title} iconSize={56} />
                   <AdLabel className="absolute left-3 top-3" />
                 </div>
@@ -38,7 +38,7 @@ export function TesterDetail({ id }: { id: number }) {
                 <h1 className="mt-2 font-serif text-[28px] font-bold leading-tight">{q.data.title}</h1>
                 <p className="mt-1 text-[15px] text-muted">{q.data.brand.displayName} · <Link href={`/shop/${q.data.product.id}`} className="underline">{q.data.product.title}</Link></p>
                 <p className="mt-4 whitespace-pre-line text-[16px] leading-7">{q.data.description}</p>
-                <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-[22px] glass p-5 text-[15px]">
+                <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-[18px] glass p-5 text-[15px]">
                   <dt className="text-muted">모집</dt><dd>{q.data.slots}명 (지원 {q.data.applicants}명)</dd>
                   <dt className="text-muted">지원 마감</dt><dd>{dateText(q.data.applyBy)}</dd>
                   <dt className="text-muted">리뷰 마감</dt><dd>{dateText(q.data.reviewBy)}</dd>
@@ -68,7 +68,7 @@ function Apply({ c, onApplied }: { c: TesterCampaign; onApplied: () => void }) {
         actions={<SecondaryButton href="/me/testers" className="w-full">내 체험단 보기</SecondaryButton>} />
     );
   }
-  if (c.status !== "RECRUITING") return <section className="rounded-[22px] glass p-5"><p className="font-bold">지원을 받지 않는 모집이에요.</p></section>;
+  if (c.status !== "RECRUITING") return <section className="rounded-[18px] glass p-5"><p className="font-bold">지원을 받지 않는 모집이에요.</p></section>;
 
   const ready = answers.every((a) => a.trim().length >= 2);
   async function submit() {
@@ -76,7 +76,7 @@ function Apply({ c, onApplied }: { c: TesterCampaign; onApplied: () => void }) {
     if (r) { setConfirm(false); setDone(true); onApplied(); }
   }
   return (
-    <section className="rounded-[22px] glass p-5">
+    <section className="rounded-[18px] glass p-5">
       <h2 className="text-lg font-extrabold">지원하기</h2>
       <div className="mt-3 space-y-4">
         {c.questions.map((qq, i) => (

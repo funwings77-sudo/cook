@@ -1,4 +1,4 @@
-import type { FlavorTag, InventoryCategory, InventoryItem, LiveSession, TastingKind, TesterApplication, TesterCampaignStatus } from "@sotdam/shared";
+import type { CookingMethod, FlavorTag, InventoryCategory, InventoryItem, LiveSession, TastingKind, TesterApplication, TesterCampaignStatus } from "@sotdam/shared";
 import type {
   Aisle, Allergen, BatchKind, Board, Course, Diet, Employment, GuideType, IngredientGroup, JobApplication, JobRole, MealSlot,
 } from "@sotdam/shared";
@@ -102,3 +102,14 @@ export const testerAppStatusLabel: Record<TesterApplication["status"], string> =
 };
 /** 술 배치 종류(레시피 공유·복사는 성인만) */
 export const ALCOHOL_BATCH_KINDS: BatchKind[] = ["MAKGEOLLI", "YAKJU", "WINE", "MEAD", "CIDER", "BEER"];
+
+// ───────── v6 ─────────
+
+/** 조리법(식약처 분류). 거르기에는 '기타'를 빼고 다섯 가지만 보여 준다. */
+export const cookingMethodLabel: Record<CookingMethod, string> = { BOIL: "끓이기", STIR_FRY: "볶기", STEAM: "찌기", GRILL: "굽기", FRY: "튀기기", OTHER: "기타" };
+export const COOKING_METHODS: CookingMethod[] = ["BOIL", "STIR_FRY", "STEAM", "GRILL", "FRY"];
+/** 거르기에 먼저 보여 줄 음식 종류(식약처 분류와 겹치는 다섯 가지) */
+export const MAIN_COURSES: Course[] = ["RICE", "SOUP", "SIDE", "MAIN", "DESSERT"];
+/** 1인분 열량 상한 칩 */
+export const KCAL_LIMITS = [300, 500, 700];
+export const recipeSourceLabel: Record<"PUBLIC" | "CREATOR", string> = { PUBLIC: "공개 레시피", CREATOR: "크리에이터" };

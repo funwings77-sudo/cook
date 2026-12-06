@@ -29,11 +29,19 @@ public class RecipeService {
 
     /** v3(B1) 검색 확장: 제외 재료·식단·알레르기 없음·1인분 재료비 상한·식단 역할·인원(재료비 다시 계산) */
     public record Filters(List<String> exclude, List<String> diets, List<String> allergenFree, Integer maxCostKrw, String course,
-                          Integer servings, String region, Boolean sponsored) {
+                          Integer servings, String region, Boolean sponsored,
+                          // v6: 조리법 · 1인분 열량 상한 · 출처(PUBLIC 공개 레시피만 / CREATOR 크리에이터 레시피만)
+                          String cookingMethod, Integer maxKcal, String source) {
         public Filters(List<String> exclude, List<String> diets, List<String> allergenFree, Integer maxCostKrw, String course, Integer servings) {
             this(exclude, diets, allergenFree, maxCostKrw, course, servings, null, null);
         }
+        public Filters(List<String> exclude, List<String> diets, List<String> allergenFree, Integer maxCostKrw, String course,
+                       Integer servings, String region, Boolean sponsored) {
+            this(exclude, diets, allergenFree, maxCostKrw, course, servings, region, sponsored, null, null, null);
+        }
     }
+
+    public static final List<String> COOKING_METHODS = List.of("BOIL", "STIR_FRY", "STEAM", "GRILL", "FRY", "OTHER");
 
     /** 재료 사전(다국어 별칭 → slug). 검색어 "tofu", "豆腐"도 두부 레시피를 찾게 한다. */
     @org.springframework.beans.factory.annotation.Autowired(required = false)
@@ -97,6 +105,11 @@ public class RecipeService {
                 if (f.region() != null && !f.region().isBlank()) ps.add(cb.equal(root.get("region"), f.region().trim()));
                 if (Boolean.FALSE.equals(f.sponsored())) ps.add(cb.isNull(root.get("sponsorBriefId")));
                 if (Boolean.TRUE.equals(f.sponsored())) ps.add(cb.isNotNull(root.get("sponsorBriefId")));
+                // v6: 조리법 · 열량 상한(공식 열량, 없으면 추정 1인분 열량 — 모르는 레시피는 빠진다) · 출처
+                if (f.cookingMethod() != null && !f.cookingMethod().isBlank()) ps.add(cb.equal(root.get("cookingMethod"), f.cookingMethod().trim().toUpperCase()));
+                if (f.maxKcal() != null) ps.add(cb.le(root.get("kcalPerServing"), f.maxKcal()));
+                if ("PUBLIC".equalsIgnoreCase(f.source())) ps.add(cb.isNotNull(root.get("sourceKind")));
+                if ("CREATOR".equalsIgnoreCase(f.source())) ps.add(cb.isNull(root.get("sourceKind")));
             }
             return cb.and(ps.toArray(Predicate[]::new));
         };
@@ -106,6 +119,8 @@ public class RecipeService {
         Sort sort = switch (q.sort() == null ? "VERIFIED" : q.sort()) {
             case "POPULAR" -> Sort.by(Sort.Order.desc("cookCount"), Sort.Order.desc("id"));
             case "NEW" -> Sort.by(Sort.Order.desc("publishedAt"), Sort.Order.desc("id"));
+            // v6 열량 낮은 순: 1인분 열량을 모르는 레시피는 뒤로
+            case "KCAL_ASC" -> Sort.by(Sort.Order.asc("kcalPerServing").nullsLast(), Sort.Order.desc("id"));
             default -> Sort.by(Sort.Order.desc("verified"), Sort.Order.desc("ratingSum"), Sort.Order.desc("id"));
         };
         if (byHave) {

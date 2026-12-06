@@ -15,7 +15,7 @@ export function Delta({ d }: { d: number | null }) {
 
 export function RankingList({ items, compact }: { items: RankingEntry[]; compact?: boolean }) {
   return (
-    <ol className="divide-y divide-line rounded-[22px] glass">
+    <ol className="divide-y divide-line rounded-[18px] glass">
       {items.map((e) => (
         <li key={e.recipe.id}>
           <Link href={`/recipes/${e.recipe.slug}`} className="flex min-h-16 items-center gap-3 px-4 py-3">

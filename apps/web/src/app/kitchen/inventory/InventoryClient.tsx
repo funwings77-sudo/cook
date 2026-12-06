@@ -54,7 +54,7 @@ export function InventoryClient() {
                       {groups.map((g) => (
                         <section key={g.c} aria-label={inventoryCategoryLabel[g.c]}>
                           <h2 className="mb-2 text-[15px] font-bold text-muted">{inventoryCategoryLabel[g.c]} {g.list.length}</h2>
-                          <ul className="divide-y divide-line rounded-[22px] glass">
+                          <ul className="divide-y divide-line rounded-[18px] glass">
                             {g.list.map((i) => (
                               <li key={i.id} className="flex items-center gap-3 px-4 py-3">
                                 <button type="button" onClick={() => setEdit(i)} className="min-h-12 min-w-0 flex-1 text-left">
@@ -90,7 +90,7 @@ export function InventoryClient() {
 function Pane({ items, low, expiring, onUsed }: { items: InventoryItem[]; low: number; expiring: number; onUsed: () => void }) {
   return (
     <div className="space-y-5">
-      <section className="rounded-[22px] glass p-5">
+      <section className="rounded-[18px] glass p-5">
         <h2 className="font-extrabold">한눈에</h2>
         <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
           <div><dt className="text-[13px] text-muted">재료</dt><dd className="text-[22px] font-extrabold">{items.length}</dd></div>
@@ -126,7 +126,7 @@ function UseForRecipe({ onUsed, disabled }: { onUsed: () => void; disabled: bool
     if (r) { setResult(r); onUsed(); }
   }
   return (
-    <section className="rounded-[22px] glass p-5">
+    <section className="rounded-[18px] glass p-5">
       <h2 className="font-extrabold">레시피만큼 빼기</h2>
       <p className="mt-1 text-[14px] text-muted">만든 레시피의 재료만큼 재고에서 한 번에 빼요. 빼기 전에 무엇이 빠지는지 먼저 보여 드려요.</p>
       {saved.loading ? <Skeleton className="mt-3 h-12" />
@@ -232,7 +232,7 @@ function ItemForm({ base, onSaved }: { base: InventoryItem | null; onSaved: (msg
         </div>
       </Field>
       <PrimaryButton type="submit" disabled={act.busy}>{act.busy ? "저장하는 중…" : "저장"}</PrimaryButton>
-      {base && <button type="button" onClick={() => setDel(true)} className="min-h-12 w-full rounded-[28px] font-bold text-muted">이 재료 지우기</button>}
+      {base && <button type="button" onClick={() => setDel(true)} className="min-h-12 w-full rounded-[18px] font-bold text-muted">이 재료 지우기</button>}
       <ActionError error={act.error} />
       <ConfirmCard open={del} title="이 재료를 지울까요?" confirmLabel="지우기" accent={false} busy={act.busy}
         points={[`'${base?.name}' 기록이 없어져요.`, "되돌릴 수 없어요."]} onCancel={() => setDel(false)} onConfirm={remove} />

@@ -66,7 +66,12 @@ export default function CreatorPage() {
           {c.creator.avatarUrl ? <Image source={{ uri: c.creator.avatarUrl }} style={StyleSheet.absoluteFill} contentFit="cover" /> : <Text variant="title">{c.creator.displayName.slice(0, 1)}</Text>}
         </View>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text variant="bodyBold">{c.creator.verified ? "인증 크리에이터" : "크리에이터"}</Text>
+          <Text variant="bodyBold">{c.creator.kind === "SYSTEM" ? "솥담 공개 레시피" : c.creator.verified ? "인증 크리에이터" : "크리에이터"}</Text>
+          {c.creator.kind === "SYSTEM" ? (
+            <Text variant="caption" color={p.muted}>
+              공공데이터·퍼블릭 도메인 레시피를 모아 둔 곳이에요
+            </Text>
+          ) : null}
           {c.creator.kind === "BUSINESS" ? (
             <Text variant="caption" color={p.muted}>
               사업자
@@ -80,7 +85,7 @@ export default function CreatorPage() {
         <Stat label="레시피" value={c.recipeCount} />
         <Stat label="답변한 상담" value={c.guidesAnswered} />
       </View>
-      {!me ? (
+      {!me && c.creator.kind !== "SYSTEM" ? (
         following ? (
           <SecondaryButton label="팔로우 중" icon="checkmark" onPress={toggle} disabled={busy} />
         ) : (

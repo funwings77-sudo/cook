@@ -6,29 +6,28 @@ import type { BottomTabBarProps } from "expo-router/js-tabs";
 import { haptic } from "@/lib/haptics";
 import { useUnread } from "@/lib/inbox";
 import { Text } from "./Text";
-import { color, floatingShadow, r5, sky, size, usePalette } from "./theme";
+import { floatingShadow, fonts, r5, size, usePalette } from "./theme";
 
+/** 탭 막대에 보이는 5칸. '내 주방'(kitchen)은 탭 경로로 남겨 두되 막대에는 없다(나·홈에서 연다). */
 export const TABS: { name: string; label: string; icon: keyof typeof Ionicons.glyphMap; iconOn: keyof typeof Ionicons.glyphMap }[] = [
   { name: "index", label: "홈", icon: "home-outline", iconOn: "home" },
   { name: "search", label: "찾기", icon: "search-outline", iconOn: "search" },
-  { name: "kitchen", label: "내 주방", icon: "restaurant-outline", iconOn: "restaurant" },
+  { name: "fridge", label: "냉장고털기", icon: "snow-outline", iconOn: "snow" },
+  { name: "plan", label: "식단", icon: "calendar-outline", iconOn: "calendar" },
   { name: "me", label: "나", icon: "person-outline", iconOn: "person" },
 ];
 
 /**
- * 떠 있는 탭(v5): 잉크 알약 막대(높이 64, 안쪽 여백 6) + 흰 원형 아이콘(48).
- * 선택 탭만 세이지 알약으로 늘어나 "흰 원 아이콘 + 글자"를 보인다. 안전 영역 위 16px에 뜬다.
+ * 떠 있는 탭(v6.1, DESIGN.md 12.2): surface 알약 막대(높이 64) 안 5칸 아이콘 + 글자(홈·찾기·냉장고털기·식단·나).
+ * 선택 = orange 아이콘 + 글자. 떨어진 ✦ 버튼 없음 — AI는 홈 머리·검색·상세에서 연다.
  */
 export const FloatingTabBar = memo(function FloatingTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const unread = useUnread();
   const p = usePalette();
-  // 막대 바탕은 밝은 테마에서 잉크, 어두운 테마에서도 배경보다 한 단계 짙은 잉크(흰 원이 또렷하게)
-  const barBg = p.dark ? "#050708" : color.ink;
-  const sage = sky.light.sage; // 흰 글자 대비 5:1 — 어두운 테마에서도 같은 세이지를 쓴다
   return (
-    <View pointerEvents="box-none" style={[styles.wrap, { bottom: insets.bottom + 16 }]}>
-      <View style={[styles.bar, floatingShadow, { backgroundColor: barBg }]} accessibilityRole="tablist">
+    <View pointerEvents="box-none" style={[styles.wrap, { bottom: insets.bottom + 12 }]}>
+      <View style={[styles.bar, floatingShadow, { backgroundColor: p.surface, borderColor: p.line }]} accessibilityRole="tablist">
         {state.routes.map((route, i) => {
           const tab = TABS.find((t) => t.name === route.name);
           if (!tab) return null;
@@ -41,6 +40,7 @@ export const FloatingTabBar = memo(function FloatingTabBar({ state, emitter, nav
             }
           };
           const badge = tab.name === "me" && !!unread;
+          const fg = focused ? p.accent : p.muted;
           return (
             <Pressable
               key={route.key}
@@ -48,17 +48,15 @@ export const FloatingTabBar = memo(function FloatingTabBar({ state, emitter, nav
               accessibilityRole="tab"
               accessibilityState={{ selected: focused }}
               accessibilityLabel={badge ? `${tab.label}, 새 알림 ${unread}개` : tab.label}
-              style={({ pressed }) => [styles.item, focused && [styles.itemOn, { backgroundColor: sage }], { opacity: pressed ? 0.8 : 1 }]}
+              style={({ pressed }) => [styles.item, { opacity: pressed ? 0.7 : 1 }]}
             >
-              <View style={styles.circle}>
-                <Ionicons name={focused ? tab.iconOn : tab.icon} size={22} color={color.ink} />
-                {badge ? <View style={[styles.badge, { backgroundColor: sage }]} /> : null}
+              <View>
+                <Ionicons name={focused ? tab.iconOn : tab.icon} size={22} color={fg} />
+                {badge ? <View style={[styles.badge, { backgroundColor: p.accent, borderColor: p.surface }]} /> : null}
               </View>
-              {focused ? (
-                <Text variant="bodyBold" color="#ffffff" style={styles.label} numberOfLines={1} maxFontSizeMultiplier={1.3}>
-                  {tab.label}
-                </Text>
-              ) : null}
+              <Text variant="caption" color={fg} maxFontSizeMultiplier={1.2} numberOfLines={1} adjustsFontSizeToFit style={[styles.label, focused && { fontFamily: fonts.bold }]}>
+                {tab.label}
+              </Text>
             </Pressable>
           );
         })}
@@ -70,17 +68,17 @@ export const FloatingTabBar = memo(function FloatingTabBar({ state, emitter, nav
 const styles = StyleSheet.create({
   wrap: { position: "absolute", left: 18, right: 18, alignItems: "center" },
   bar: {
+    width: "100%",
+    maxWidth: 404,
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "space-around",
     height: 64,
-    padding: 6,
-    gap: 6,
+    paddingHorizontal: 6,
     borderRadius: r5.pill,
-    maxWidth: 440,
+    borderWidth: 1,
   },
-  item: { height: size.touchMin + 4, minWidth: size.touchMin + 4, borderRadius: r5.pill, flexDirection: "row", alignItems: "center", justifyContent: "center" },
-  itemOn: { paddingLeft: 2, paddingRight: 18, gap: 10, justifyContent: "flex-start" },
-  circle: { width: size.touchMin, height: size.touchMin, borderRadius: size.touchMin / 2, backgroundColor: "#ffffff", alignItems: "center", justifyContent: "center" },
-  label: { fontSize: 15, lineHeight: 20 },
-  badge: { position: "absolute", top: 8, right: 9, width: 10, height: 10, borderRadius: 5, borderWidth: 2, borderColor: "#ffffff" },
+  item: { flex: 1, height: 60, minWidth: size.touchMin, paddingHorizontal: 2, alignItems: "center", justifyContent: "center", gap: 2 },
+  label: { fontSize: 11, lineHeight: 15 },
+  badge: { position: "absolute", top: -2, right: -5, width: 10, height: 10, borderRadius: 5, borderWidth: 2 },
 });

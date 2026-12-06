@@ -12,14 +12,14 @@ export function LessonList({ classId, lessons, currentId, onLocked }: {
   classId: number; lessons: ClassLesson[]; currentId?: number; onLocked: (l: ClassLesson) => void;
 }) {
   const sorted = lessons.slice().sort((a, b) => a.order - b.order);
-  if (!sorted.length) return <p className="rounded-[22px] glass p-5 text-[15px] text-muted">아직 올라온 강의가 없어요.</p>;
+  if (!sorted.length) return <p className="rounded-[18px] glass p-5 text-[15px] text-muted">아직 올라온 강의가 없어요.</p>;
   return (
-    <ol className="divide-y divide-line rounded-[22px] glass">
+    <ol className="divide-y divide-line rounded-[18px] glass">
       {sorted.map((l) => {
         const current = l.id === currentId;
         const inner = (
           <>
-            <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[14px] font-extrabold ${l.completed ? "bg-olive text-white" : current ? "bg-inverse text-inverse-fg" : "bg-stone"}`}
+            <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[14px] font-extrabold ${l.completed ? "bg-olive text-white" : current ? "bg-sage text-on-sage" : "bg-stone"}`}
               aria-label={l.completed ? `${l.order}강, 다 봤어요` : undefined}>{l.completed ? "✓" : l.order}</span>
             <span className="flex-1">
               <span className={`block text-[15px] leading-snug ${current ? "font-extrabold" : "font-semibold"}`}>{l.title}</span>

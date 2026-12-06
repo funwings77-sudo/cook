@@ -28,6 +28,17 @@ export function CookReviews({ recipe, onToast }: { recipe: RecipeDetail; onToast
   const [error, setError] = useState<unknown>(null);
   const [tick, setTick] = useState(0);
   const [writing, setWriting] = useState(false);
+  // AI 도우미의 '사진 올리기'(#write-cook)로 오면 인증 쓰기를 열고 그 자리로 옮긴다.
+  useEffect(() => {
+    const check = () => {
+      if (window.location.hash !== "#write-cook") return;
+      setWriting(true);
+      document.getElementById("cooks")?.scrollIntoView({ block: "start" });
+    };
+    check();
+    window.addEventListener("hashchange", check);
+    return () => window.removeEventListener("hashchange", check);
+  }, []);
   const isCreator = !!user && user.id === recipe.creator.id; // creator.id는 작성자 사용자 id
 
   useEffect(() => {
@@ -44,9 +55,9 @@ export function CookReviews({ recipe, onToast }: { recipe: RecipeDetail; onToast
   const replace = (c: PublicCook) => setItems((xs) => xs.map((x) => (x.id === c.id ? c : x)));
 
   return (
-    <section id="cooks" className="glass mt-6 scroll-mt-4 rounded-[28px] p-4 shadow-soft" aria-labelledby="cooks-title">
+    <section id="cooks" className="glass mt-6 scroll-mt-4 rounded-[18px] p-4" aria-labelledby="cooks-title">
       <div className="flex items-end justify-between gap-3">
-        <h2 id="cooks-title" className="text-lg font-extrabold">만든 사람들의 인증 {total > 0 && <span className="text-[14px] font-semibold text-muted">{total}개</span>}</h2>
+        <h2 id="cooks-title" className="dish-title text-[20px]">만든 사람들의 인증 {total > 0 && <span className="text-[14px] font-semibold text-muted">{total}개</span>}</h2>
         {!writing && <SecondaryButton onClick={() => setWriting(true)}>📷 인증 남기기</SecondaryButton>}
       </div>
       {writing && <ReviewForm recipe={recipe} onCancel={() => setWriting(false)} onDone={() => { setWriting(false); setPage(0); setTick((t) => t + 1); onToast("인증을 남겼어요. 고마워요!"); }} />}
@@ -60,7 +71,7 @@ export function CookReviews({ recipe, onToast }: { recipe: RecipeDetail; onToast
                 {items.map((c) => <CookItem key={c.id} c={c} isCreator={isCreator} onChange={replace} />)}
               </ul>
               {items.length < total && (
-                <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[28px] glass font-bold disabled:opacity-50">
+                <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[18px] glass font-bold disabled:opacity-50">
                   {loading ? "불러오는 중…" : "인증 더 보기"}
                 </button>
               )}
@@ -93,19 +104,19 @@ function CookItem({ c, isCreator, onChange }: { c: PublicCook; isCreator: boolea
   }
 
   return (
-    <li className="overflow-hidden rounded-[22px] glass">
+    <li className="overflow-hidden rounded-[18px] glass">
       {c.videoUrl ? (
         <video src={c.videoUrl} poster={c.photoUrl} controls muted playsInline preload="metadata" className="aspect-square w-full bg-black object-cover" />
       ) : c.photoUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={c.photoUrl} alt={`${c.user.displayName}님이 만든 사진`} loading="lazy" className="aspect-square w-full object-cover" />
+        <img src={c.photoUrl} alt={`${c.user.displayName}님이 만든 사진`} loading="lazy" className="food-photo aspect-square w-full object-cover" />
       ) : null}
       <div className="p-4">
         <div className="flex items-center justify-between gap-2">
           <UserName u={c.user} className="text-[14px]" />
           <span className="text-[13px] text-muted">{dateText(c.createdAt)}</span>
         </div>
-        {c.rating ? <p className="mt-1 text-saffron" aria-label={`별점 ${c.rating}점`}>{"★".repeat(c.rating)}<span className="text-line">{"★".repeat(5 - c.rating)}</span></p> : null}
+        {c.rating ? <p className="mt-1 text-star" aria-label={`별점 ${c.rating}점`}>{"★".repeat(c.rating)}<span className="text-white/20">{"★".repeat(5 - c.rating)}</span></p> : null}
         {c.comment && <p className="mt-1 text-[15px]">{c.comment}</p>}
         {c.creatorReply && (
           <div className="mt-3 rounded-[14px] bg-stone px-3 py-2 text-[14px]">
@@ -126,7 +137,7 @@ function CookItem({ c, isCreator, onChange }: { c: PublicCook; isCreator: boolea
           <form onSubmit={sendReply} className="mt-2 flex gap-2">
             <label className="flex-1"><span className="sr-only">답글</span>
               <input value={reply} maxLength={300} onChange={(e) => setReply(e.target.value)} placeholder="고마운 마음을 전해 봐요" className="h-12 w-full rounded-[14px] border border-line bg-stone px-3 text-[15px] outline-none focus:border-fg" /></label>
-            <button type="submit" disabled={act.busy || !reply.trim()} className="h-12 rounded-full bg-inverse px-4 font-bold text-inverse-fg disabled:opacity-50">보내기</button>
+            <button type="submit" disabled={act.busy || !reply.trim()} className="h-12 rounded-full bg-sage px-4 font-bold text-on-sage disabled:opacity-50">보내기</button>
           </form>
         )}
         <ActionError className="mt-2" error={act.error} />
@@ -147,7 +158,7 @@ function ReviewForm({ recipe, onCancel, onDone }: { recipe: RecipeDetail; onCanc
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
   if (!user) {
-    return <p className="mt-3 rounded-[22px] bg-stone p-4 text-[15px]"><Link href={`/login?next=${encodeURIComponent(pathname ?? "/")}`} className="font-bold underline">로그인</Link>하면 인증을 남길 수 있어요.</p>;
+    return <p className="mt-3 rounded-[18px] bg-stone p-4 text-[15px]"><Link href={`/login?next=${encodeURIComponent(pathname ?? "/")}`} className="font-bold underline">로그인</Link>하면 인증을 남길 수 있어요.</p>;
   }
   const isVideo = !!file && file.type.startsWith("video/");
 
@@ -166,7 +177,7 @@ function ReviewForm({ recipe, onCancel, onDone }: { recipe: RecipeDetail; onCanc
   }
 
   return (
-    <form onSubmit={submit} className="anim-fade mt-4 space-y-4 rounded-[22px] glass p-5">
+    <form onSubmit={submit} className="anim-fade mt-4 space-y-4 rounded-[18px] glass p-5">
       <div>
         <p className="mb-2 text-[15px] font-bold">사진이나 짧은 영상</p>
         {preview ? (
@@ -174,7 +185,7 @@ function ReviewForm({ recipe, onCancel, onDone }: { recipe: RecipeDetail; onCanc
             {isVideo ? <video src={preview} muted playsInline className="aspect-square w-full object-cover" />
               // eslint-disable-next-line @next/next/no-img-element
               : <img src={preview} alt="고른 사진" className="aspect-square w-full object-cover" />}
-            <button type="button" onClick={() => { setFile(null); setPreview(null); }} className="absolute right-1 top-1 min-h-12 rounded-full bg-black/60 px-3 text-[13px] font-bold text-white">빼기</button>
+            <button type="button" onClick={() => { setFile(null); setPreview(null); }} className="absolute right-1 top-1 min-h-12 rounded-full on-photo px-3 text-[13px] font-bold">빼기</button>
           </div>
         ) : (
           <FilePick accept="image/jpeg,image/png,image/webp,image/heic,video/mp4" label="📷 사진·영상 고르기" onPick={(fs) => { setFile(fs[0]); setPreview(URL.createObjectURL(fs[0])); }} />

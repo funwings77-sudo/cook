@@ -22,7 +22,7 @@ export function MagazineClient() {
           : !first ? <EmptyState emoji="📰" title="아직 나온 호가 없어요" body="첫 호가 나오면 여기에 보여요." />
           : (
             <>
-              <Link href={`/magazine/${encodeURIComponent(first.slug)}`} className="block overflow-hidden rounded-[22px] glass">
+              <Link href={`/magazine/${encodeURIComponent(first.slug)}`} className="block overflow-hidden rounded-[18px] glass">
                 <div className="aspect-[16/9]"><Cover src={first.coverUrl} alt={first.title} iconSize={56} /></div>
                 <div className="p-5">
                   <p className="text-[13px] font-bold text-muted">{first.month} · 이번 호</p>
@@ -35,7 +35,7 @@ export function MagazineClient() {
                   {rest.map((m) => (
                     <li key={m.slug}>
                       <Link href={`/magazine/${encodeURIComponent(m.slug)}`} className="block">
-                        <div className="aspect-[3/4] overflow-hidden rounded-[22px]"><Cover src={m.coverUrl} alt={m.title} /></div>
+                        <div className="aspect-[3/4] overflow-hidden rounded-[18px]"><Cover src={m.coverUrl} alt={m.title} /></div>
                         <p className="mt-2 text-[13px] font-bold text-muted">{m.month}</p>
                         <h3 className="line-clamp-2 font-serif text-[16px] font-bold leading-snug">{m.title}</h3>
                       </Link>

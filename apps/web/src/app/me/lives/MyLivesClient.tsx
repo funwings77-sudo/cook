@@ -22,7 +22,7 @@ export function MyLivesClient() {
           : !user ? <LoginPrompt what="신청한 라이브를 볼 수 있어요" next="/me/lives" />
           : q.loading ? <div className="space-y-3">{[0, 1].map((i) => <Skeleton key={i} className="h-32" />)}</div>
           : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
-          : !q.data?.length ? <EmptyState emoji="📺" title="신청한 라이브가 없어요" body="마음에 드는 라이브에 참석 신청을 해 봐요." action={<Link href="/lives" className="inline-flex min-h-12 items-center rounded-[28px] bg-inverse px-6 font-bold text-inverse-fg">라이브 보러 가기</Link>} />
+          : !q.data?.length ? <EmptyState emoji="📺" title="신청한 라이브가 없어요" body="마음에 드는 라이브에 참석 신청을 해 봐요." action={<Link href="/lives" className="inline-flex min-h-12 items-center rounded-[18px] bg-sage px-6 font-bold text-on-sage">라이브 보러 가기</Link>} />
           : (
             <>
               <SectionTitle>다가오는 라이브</SectionTitle>

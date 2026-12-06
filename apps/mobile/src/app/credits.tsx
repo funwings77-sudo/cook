@@ -1,6 +1,6 @@
 import { Linking, Pressable, StyleSheet, View } from "react-native";
 import { Image } from "expo-image";
-import type { ImageCredit } from "@sotdam/shared";
+import type { ImageCredit, RecipeCredit } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAsync } from "@/lib/useAsync";
 import { Screen } from "@/ui/Screen";
@@ -8,18 +8,65 @@ import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { glass, usePalette } from "@/ui/theme";
 
+const recipeKindLabel: Record<RecipeCredit["kind"], string> = { PUBLIC_DATA: "공공데이터", PUBLIC_DOMAIN: "퍼블릭 도메인" };
 const kindLabel: Record<ImageCredit["kind"], string> = { RECIPE: "레시피", CLASS: "클래스", GUIDE: "가이드", PRODUCT: "마켓 상품" };
 
 const open = (url: string | null) => {
   if (url) Linking.openURL(url).catch(() => undefined);
 };
 
-/** 사진 출처: 시드 사진의 작가·라이선스·원본 링크(CC BY·BY-SA 표기 의무). */
+/** 사진·레시피 출처: 공개 레시피 출처(v6)와 시드 사진의 작가·라이선스·원본 링크(CC BY·BY-SA 표기 의무). */
 export default function Credits() {
   const p = usePalette();
   const list = useAsync(() => api.credits.images(), []);
+  const recipes = useAsync(() => api.credits.recipes(), []);
+  const reload = () => {
+    list.reload();
+    recipes.reload();
+  };
   return (
-    <Screen back title="사진 출처" headline={{ soft: "빌려 온 사진의", strong: "출처를 밝혀요" }} onRefresh={list.reload} refreshing={false}>
+    <Screen back title="사진·레시피 출처" headline={{ soft: "빌려 온 사진과 레시피의", strong: "출처를 밝혀요" }} onRefresh={reload} refreshing={false}>
+      <Text variant="h2" accessibilityRole="header">
+        레시피 출처
+      </Text>
+      <Text variant="caption" color={p.muted}>
+        누구나 쓸 수 있게 공개된 레시피를 '솥담 공개 레시피'로 옮겼어요. 영어 레시피는 솥담이 쉬운 말로 번역했어요.
+      </Text>
+      {recipes.loading && !recipes.data ? (
+        <View style={{ gap: 12 }}>{[0, 1].map((i) => <Skeleton key={i} height={96} />)}</View>
+      ) : recipes.error ? (
+        <ErrorState error={recipes.error} onRetry={recipes.reload} />
+      ) : !recipes.data?.length ? (
+        <EmptyState icon="book-outline" title="표시할 레시피 출처가 없어요" />
+      ) : (
+        <View style={{ gap: 10 }}>
+          {recipes.data.map((c) => (
+            <View key={`${c.kind}:${c.name}`} style={[styles.card, glass(p)]}>
+              <View style={styles.cardHead}>
+                <Text variant="caption" color={p.muted}>
+                  {recipeKindLabel[c.kind]}
+                </Text>
+                <Text variant="caption" color={p.muted}>
+                  레시피 {c.count.toLocaleString("ko-KR")}개
+                </Text>
+              </View>
+              <Pressable onPress={() => open(c.url)} disabled={!c.url} accessibilityRole="link" accessibilityLabel={`${c.name} 원본 열기`} hitSlop={8} style={styles.linkLg}>
+                <Text variant="bodyBold" numberOfLines={2} style={{ textDecorationLine: "underline" }}>
+                  {c.name}
+                </Text>
+              </Pressable>
+              <Text variant="caption" color={p.muted}>
+                {c.license}
+              </Text>
+              {c.attribution ? <Text variant="caption">{c.attribution}</Text> : null}
+            </View>
+          ))}
+        </View>
+      )}
+
+      <Text variant="h2" accessibilityRole="header" style={{ marginTop: 12 }}>
+        사진 출처
+      </Text>
       <Text variant="caption" color={p.muted}>Wikimedia Commons에 자유 라이선스로 공개된 사진이에요. 눌러서 원본과 라이선스를 볼 수 있어요.</Text>
       {list.loading && !list.data ? (
         <View style={{ gap: 12 }}>{[0, 1, 2, 3].map((i) => <Skeleton key={i} height={72} />)}</View>
@@ -55,4 +102,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", gap: 12, paddingVertical: 12, borderBottomWidth: StyleSheet.hairlineWidth, alignItems: "center" },
   thumb: { width: 72, height: 56, borderRadius: 12 },
   link: { minHeight: 32, justifyContent: "center" },
+  linkLg: { minHeight: 48, justifyContent: "center" },
+  card: { borderRadius: 16, padding: 14, gap: 4 },
+  cardHead: { flexDirection: "row", justifyContent: "space-between" },
 });

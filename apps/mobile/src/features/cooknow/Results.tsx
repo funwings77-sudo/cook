@@ -1,5 +1,5 @@
-import { memo, useState } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { memo, useMemo, useState } from "react";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import {
@@ -13,30 +13,64 @@ import {
   type IngredientRole,
 } from "@sotdam/shared";
 import { haptic } from "@/lib/haptics";
+import { cookingMethodLabel, courseLabel } from "@/lib/labels";
 import { minutesLabel } from "@/lib/recipes";
 import { addShoppingItem } from "@/lib/shopping";
 import { PrimaryButton, SecondaryButton } from "@/ui/Button";
+import { Chip } from "@/ui/Chip";
 import { Cover } from "@/ui/Cover";
 import { Text } from "@/ui/Text";
-import { color, fonts, glass, r5, size, usePalette } from "@/ui/theme";
-import { GlassCard, TimePill } from "@/ui/V5";
+import { color, fonts, glass, r5, size, space, usePalette } from "@/ui/theme";
+import { GlassCard } from "@/ui/V5";
 
 const roleLabel: Record<IngredientRole, string> = { MAIN: "주재료", SUB: "부재료", SEASONING: "양념", GARNISH: "고명", OPTIONAL: "선택" };
 
-/** 묶음 세 개 + 이것만 사면 + 어떻게 골랐나요 */
+export type CookSort = "best" | "missing" | "uses" | "expiring" | "time";
+export const COOK_SORTS: { key: CookSort; label: string }[] = [
+  { key: "best", label: "만들 수 있는 순" },
+  { key: "missing", label: "빠진 재료 적은 순" },
+  { key: "uses", label: "가진 재료 많이 쓰는 순" },
+  { key: "expiring", label: "곧 기한 재료 먼저" },
+  { key: "time", label: "시간 짧은 순" },
+];
+const TIER_RANK = { READY: 0, ALMOST: 1, SHOPPING: 2 } as const;
+const byScore = (a: CookableRecipe, b: CookableRecipe) => b.score - a.score;
+const byBest = (a: CookableRecipe, b: CookableRecipe) => TIER_RANK[a.tier] - TIER_RANK[b.tier] || byScore(a, b) || a.counts.missing - b.counts.missing;
+const COMPARE: Record<CookSort, (a: CookableRecipe, b: CookableRecipe) => number> = {
+  best: byBest,
+  missing: (a, b) => a.counts.missing - b.counts.missing || byScore(a, b),
+  uses: (a, b) => b.counts.have + b.counts.substitute - (a.counts.have + a.counts.substitute) || byScore(a, b),
+  expiring: (a, b) => b.usesExpiring.length - a.usesExpiring.length || byScore(a, b),
+  time: (a, b) => a.recipe.minutes - b.recipe.minutes || byBest(a, b),
+};
+/** 하나의 목록으로 합쳐 정렬(서버 응답 그대로, 계약 변경 없음). 같은 레시피가 두 묶음에 있으면 앞 것만. */
+export function sortCookable(data: CookableResult, sort: CookSort, adult: boolean): CookableRecipe[] {
+  const seen = new Set<number>();
+  return [...data.ready, ...data.almost, ...data.shopping]
+    .filter((c) => (adult || !c.recipe.adultOnly) && (seen.has(c.recipe.id) ? false : (seen.add(c.recipe.id), true)))
+    .sort(COMPARE[sort]);
+}
+
+const PAGE = 20;
+
+/** 냉장고털기 결과: 정렬 고르기 → 한 목록(기본 정렬에서만 묶음 머리) → 이것만 사면 → 어떻게 골랐나요. */
 export function CookNowResults({ data, adult, maxMissing }: { data: CookableResult; adult: boolean; maxMissing: number }) {
   const p = usePalette();
-  const vis = (l: CookableRecipe[]) => l.filter((c) => adult || !c.recipe.adultOnly);
-  const ready = vis(data.ready);
-  const almost = vis(data.almost);
-  const shopping = vis(data.shopping);
+  const [sort, setSort] = useState<CookSort>("best");
   const [showShopping, setShowShopping] = useState(false);
-  const none = ready.length + almost.length + shopping.length === 0;
+  const [shown, setShown] = useState(PAGE);
+  const all = useMemo(() => sortCookable(data, sort, adult), [data, sort, adult]);
+  const none = all.length === 0;
+  const ready = all.filter((c) => c.tier === "READY");
+  const almost = all.filter((c) => c.tier === "ALMOST");
+  const shopping = all.filter((c) => c.tier === "SHOPPING");
 
   return (
     <View style={{ gap: 18 }}>
       <View style={{ gap: 2 }} accessibilityLiveRegion="polite">
-        <Text variant="bodyBold">레시피 {data.analyzedRecipes.toLocaleString("ko-KR")}개를 살펴봤어요</Text>
+        <Text variant="bodyBold">
+          레시피 {data.analyzedRecipes.toLocaleString("ko-KR")}개 중 {ready.length + almost.length}개를 만들 수 있어요
+        </Text>
         {data.basicsAssumed.length ? (
           <Text variant="caption" color={p.muted}>
             {data.basicsAssumed.join("·")}은 있다고 봤어요
@@ -44,31 +78,61 @@ export function CookNowResults({ data, adult, maxMissing }: { data: CookableResu
         ) : null}
       </View>
 
-      {none ? <ZeroTips /> : null}
+      {none ? (
+        <ZeroTips />
+      ) : (
+        <>
+          {/* 정렬 고르기 */}
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.sortRow} accessibilityLabel="정렬">
+            {COOK_SORTS.map((x) => (
+              <Chip
+                key={x.key}
+                label={x.label}
+                selected={sort === x.key}
+                onPress={() => {
+                  haptic.tap();
+                  setSort(x.key);
+                  setShown(PAGE);
+                }}
+              />
+            ))}
+          </ScrollView>
+
+          {sort === "best" ? (
+            <>
+              <Group title="지금 바로" sub="빠진 재료 없이 만들 수 있어요" items={ready} empty="아직 바로 만들 수 있는 요리는 없어요." />
+              <Group title={`${maxMissing <= 2 ? "1~2" : `1~${maxMissing}`}개만 있으면`} sub="주재료는 있고 조금만 사면 돼요" items={almost} empty="조금만 사면 되는 요리는 없어요." />
+              {shopping.length ? (
+                <View style={{ gap: 10 }}>
+                  <Pressable
+                    onPress={() => setShowShopping((v) => !v)}
+                    accessibilityRole="button"
+                    accessibilityState={{ expanded: showShopping }}
+                    accessibilityLabel={`장보면, ${shopping.length}개`}
+                    style={styles.groupHead}
+                  >
+                    <Text variant="h2" style={{ flex: 1 }}>
+                      장보면 <Text variant="h2" color={p.muted}>{shopping.length}</Text>
+                    </Text>
+                    <Ionicons name={showShopping ? "chevron-up" : "chevron-down"} size={22} color={p.text} />
+                  </Pressable>
+                  {showShopping ? shopping.slice(0, shown).map((c) => <CookRow key={c.recipe.id} c={c} />) : null}
+                  {showShopping && shopping.length > shown ? <SecondaryButton label={`${shopping.length - shown}개 더 보기`} onPress={() => setShown((n) => n + PAGE)} /> : null}
+                </View>
+              ) : null}
+            </>
+          ) : (
+            <View style={{ gap: 10 }}>
+              {all.slice(0, shown).map((c) => (
+                <CookRow key={c.recipe.id} c={c} />
+              ))}
+              {all.length > shown ? <SecondaryButton label={`${all.length - shown}개 더 보기`} onPress={() => setShown((n) => n + PAGE)} /> : null}
+            </View>
+          )}
+        </>
+      )}
 
       {data.bestBuys.length ? <BestBuys items={data.bestBuys} /> : null}
-
-      {!none ? (
-        <>
-          <Group title="지금 바로" sub="빠진 재료 없이 만들 수 있어요" items={ready} empty="아직 바로 만들 수 있는 요리는 없어요." />
-          <Group title={`${maxMissing <= 2 ? "1~2" : `1~${maxMissing}`}개만 있으면`} sub="주재료는 있고 조금만 사면 돼요" items={almost} empty="조금만 사면 되는 요리는 없어요." />
-          <View style={{ gap: 10 }}>
-            <Pressable
-              onPress={() => setShowShopping((v) => !v)}
-              accessibilityRole="button"
-              accessibilityState={{ expanded: showShopping }}
-              accessibilityLabel={`장보면, ${shopping.length}개`}
-              style={styles.groupHead}
-            >
-              <Text variant="h2" style={{ flex: 1 }}>
-                장보면 <Text variant="h2" color={p.muted}>{shopping.length}</Text>
-              </Text>
-              <Ionicons name={showShopping ? "chevron-up" : "chevron-down"} size={22} color={p.text} />
-            </Pressable>
-            {showShopping ? shopping.map((c) => <CookRow key={c.recipe.id} c={c} />) : null}
-          </View>
-        </>
-      ) : null}
 
       <HowWePicked />
     </View>
@@ -104,7 +168,10 @@ const CookRow = memo(function CookRow({ c }: { c: CookableRecipe }) {
   const [added, setAdded] = useState(false);
   const r = c.recipe;
   const missing = c.ingredients.filter((i) => i.status === "MISSING");
-  const score = Math.max(0, Math.min(100, Math.round(c.score)));
+  // 있는 것 = 가진 것 + 대체 + 기본 양념
+  const have = c.counts.have + c.counts.substitute + c.counts.staple;
+  const total = c.counts.total;
+  const tierText = c.tier === "READY" ? "바로 가능" : c.tier === "ALMOST" ? "조금만 사면" : "";
 
   const addMissing = () => {
     missing.forEach((i) => addShoppingItem(i.name, i.amountText));
@@ -118,34 +185,60 @@ const CookRow = memo(function CookRow({ c }: { c: CookableRecipe }) {
         onPress={() => setOpen((v) => !v)}
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
-        accessibilityLabel={`${r.title}, ${minutesLabel(r.minutes)}, 맞춤 ${score}퍼센트. ${c.reason}`}
+        accessibilityLabel={`${tierText ? `${tierText}, ` : ""}${r.title}, ${minutesLabel(r.minutes)}, 재료 ${total}개 중 ${have}개 있어요${missing.length ? `, 없는 재료 ${missing.map((i) => i.name).join(", ")}` : ""}. ${c.reason}`}
         style={({ pressed }) => [styles.rowMain, { opacity: pressed ? 0.85 : 1 }]}
       >
-        <Cover uri={r.coverUrl} category={r.category} style={styles.cover} rounded={r5.small - 6} />
+        <Cover uri={r.coverUrl} category={r.category} style={styles.cover} rounded={12} />
         <View style={{ flex: 1, gap: 4 }}>
+          <View style={styles.meta}>
+            {c.tier === "READY" ? (
+              <View style={[styles.tier, { backgroundColor: "rgba(143,176,124,0.16)", borderColor: p.success }]}>
+                <Text variant="caption" color={p.success} style={{ fontFamily: fonts.bold }}>
+                  바로 가능
+                </Text>
+              </View>
+            ) : c.tier === "ALMOST" ? (
+              <View style={[styles.tier, { backgroundColor: p.accentSoft, borderColor: p.accent }]}>
+                <Text variant="caption" color={p.accent} style={{ fontFamily: fonts.bold }}>
+                  조금만 사면
+                </Text>
+              </View>
+            ) : null}
+            <Text variant="caption" color={p.muted}>
+              ⏱ {minutesLabel(r.minutes)}
+              {r.course ? ` · ${courseLabel[r.course]}` : ""}
+              {r.cookingMethod && r.cookingMethod !== "OTHER" ? ` · ${cookingMethodLabel[r.cookingMethod]}` : ""}
+            </Text>
+          </View>
           <Text variant="bodyBold" numberOfLines={2}>
             {r.title}
           </Text>
-          <View style={styles.meta}>
-            <TimePill small label={minutesLabel(r.minutes)} />
-            <Text variant="caption" color={p.muted}>
-              맞춤 {score}%
+          <View style={styles.matchRow}>
+            <View style={[styles.bar, { backgroundColor: p.surface2, flex: 1 }]} importantForAccessibility="no">
+              <View style={[styles.barFill, { width: `${Math.round((have / Math.max(1, total)) * 100)}%`, backgroundColor: c.tier === "READY" ? p.success : p.accent }]} />
+            </View>
+            <Text variant="caption" style={{ fontFamily: fonts.bold }}>
+              재료 {have}/{total}개 있어요
             </Text>
-          </View>
-          <View style={[styles.bar, { backgroundColor: p.divider }]} importantForAccessibility="no">
-            <View style={[styles.barFill, { width: `${score}%`, backgroundColor: p.sage }]} />
           </View>
         </View>
         <Ionicons name={open ? "chevron-up" : "chevron-down"} size={20} color={p.muted} />
       </Pressable>
 
+      {missing.length ? (
+        <Text variant="caption" color={p.muted} numberOfLines={2}>
+          <Text variant="caption" color={p.tomato} style={{ fontFamily: fonts.bold }}>
+            없는 재료{" "}
+          </Text>
+          {missing.map((i) => i.name).join(", ")}
+        </Text>
+      ) : null}
       <Text variant="caption" color={p.text}>
         {c.reason}
       </Text>
       <View style={styles.badges}>
         {c.usesExpiring.length ? <Badge label={`곧 기한 · ${c.usesExpiring.join(", ")}`} tone="warn" /> : null}
         {c.counts.substitute ? <Badge label={`대체 ${c.counts.substitute}`} /> : null}
-        {c.counts.missing ? <Badge label={`부족 ${c.counts.missing}`} tone="miss" /> : null}
         {c.missingCostKrw ? <Badge label={`${won(c.missingCostKrw)} 추정`} /> : null}
       </View>
 
@@ -180,9 +273,9 @@ function IngredientLine({ i }: { i: IngredientMatch }) {
   const p = usePalette();
   const icon =
     i.status === "HAVE"
-      ? { name: "checkmark-circle" as const, color: p.sage, label: "있어요" }
+      ? { name: "checkmark-circle" as const, color: p.success, label: "있어요" }
       : i.status === "SUBSTITUTE"
-        ? { name: "swap-horizontal" as const, color: color.saffron, label: "대신 쓸 수 있어요" }
+        ? { name: "swap-horizontal" as const, color: p.accent, label: "대신 쓸 수 있어요" }
         : i.status === "STAPLE"
           ? { name: "ellipse-outline" as const, color: p.muted, label: "기본 양념" }
           : { name: "close-circle" as const, color: color.tomato, label: "없어요" };
@@ -221,10 +314,10 @@ function IngredientLine({ i }: { i: IngredientMatch }) {
 
 function Badge({ label, tone }: { label: string; tone?: "warn" | "miss" }) {
   const p = usePalette();
-  const bg = tone === "warn" ? color.saffron : tone === "miss" ? (p.dark ? "rgba(255,255,255,0.12)" : "rgba(17,20,19,0.08)") : p.glassStrong;
+  const bg = tone === "warn" ? p.accentSoft : tone === "miss" ? "rgba(255,255,255,0.10)" : p.glassStrong;
   return (
-    <View style={[styles.badge, { backgroundColor: bg }]}>
-      <Text variant="caption" color={tone === "warn" ? "#1a1a1a" : p.text} numberOfLines={1}>
+    <View style={[styles.badge, { backgroundColor: bg }, tone === "warn" && { borderWidth: 1, borderColor: p.accent }]}>
+      <Text variant="caption" color={tone === "warn" ? p.accent : p.text} numberOfLines={1}>
         {label}
       </Text>
     </View>
@@ -318,10 +411,14 @@ function HowWePicked() {
 
 const styles = StyleSheet.create({
   groupHead: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: size.touchMin },
+  bleed: { marginHorizontal: -space.screenX },
+  sortRow: { paddingHorizontal: space.screenX, gap: 8 },
+  tier: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 1 },
+  matchRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   row: { borderRadius: r5.small, padding: 12, gap: 8 },
   rowMain: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: size.touchMin },
-  cover: { width: 72, height: 72 },
-  meta: { flexDirection: "row", alignItems: "center", gap: 8 },
+  cover: { width: 76, height: 76 },
+  meta: { flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" },
   bar: { height: 6, borderRadius: 3, overflow: "hidden" },
   barFill: { height: 6, borderRadius: 3 },
   badges: { flexDirection: "row", flexWrap: "wrap", gap: 6 },

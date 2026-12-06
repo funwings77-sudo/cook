@@ -3,11 +3,11 @@ import { router, useLocalSearchParams } from "expo-router";
 import { Pressable, StyleSheet, Switch, TextInput, View } from "react-native";
 import { FlashList } from "@shopify/flash-list";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
+import { Ionicons } from "@expo/vector-icons";
 import { countryName, won, type Allergen, type Course, type Diet, type RecipeQuery, type RecipeQueryV3 } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { usePantry } from "@/lib/offline";
-import { ALLERGENS, allergenLabel, COURSES, courseLabel, DIETS, dietLabel } from "@/lib/labels";
+import { ALLERGENS, allergenLabel, COOKING_METHODS, cookingMethodLabel, COURSES, courseLabel, DIETS, dietLabel } from "@/lib/labels";
 import { usePrefs } from "@/lib/prefs";
 import { PrimaryButton, SecondaryButton, TextButton } from "@/ui/Button";
 import { Field } from "@/ui/Field";
@@ -22,11 +22,14 @@ import { AdCardView, RecipeCardView } from "@/ui/RecipeCardView";
 import { TAB_BAR_SPACE } from "@/ui/Screen";
 import { CardGridSkeleton, EmptyState, ErrorState, OfflineBanner } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { fonts, glass, r5, size, skyBg, softShadow, space, usePalette } from "@/ui/theme";
+import { fonts, glass, r5, size, skyBg, space, usePalette } from "@/ui/theme";
 import { Headline, TopBar } from "@/ui/V5";
 
 type Mode = "have" | "country" | "time" | null;
 const TIMES = [15, 30, 60];
+/** 자세한 조건: v3 거르기 + 정렬(v6 열량 낮은 순) */
+type Filters = RecipeQueryV3 & { sort?: RecipeQuery["sort"] };
+const sourceLabel = { PUBLIC: "공개 레시피", CREATOR: "크리에이터" } as const;
 
 export default function Search() {
   const p = usePalette();
@@ -54,12 +57,13 @@ export default function Search() {
   const [country, setCountry] = useState<string>();
   const [maxMinutes, setMaxMinutes] = useState<number>();
   // 자세한 조건(빼고 싶은 재료 · 식단 · 알레르기 · 1인분 재료비 · 코스 · 인원)
-  const [filters, setFilters] = useState<RecipeQueryV3>({});
+  const [filters, setFilters] = useState<Filters>({});
   const [filterOpen, setFilterOpen] = useState(false);
   const avoid = usePrefs((s) => s.avoidIngredients);
   const filterCount =
     (filters.exclude?.length ?? 0) + (filters.diets?.length ?? 0) + (filters.allergenFree?.length ?? 0) + (filters.maxCostKrw ? 1 : 0) + (filters.course ? 1 : 0) + (filters.servings ? 1 : 0) +
-    (filters.region ? 1 : 0) + (filters.sponsored === false ? 1 : 0);
+    (filters.region ? 1 : 0) + (filters.sponsored === false ? 1 : 0) +
+    (filters.cookingMethod ? 1 : 0) + (filters.maxKcal ? 1 : 0) + (filters.source ? 1 : 0) + (filters.sort === "KCAL_ASC" ? 1 : 0);
   // 나라를 고르면 그 나라의 향토 지역(레시피 수와 함께)
   const regions = useAsync(() => api.recipes.regions(country), [country], mode === "country" && !!country);
 
@@ -112,9 +116,9 @@ export default function Search() {
   const header = (
     <View style={{ gap: space.blockLg, paddingBottom: 16, paddingHorizontal: 6 }}>
       <TopBar title="찾기" />
-      <Headline soft="무엇을" strong="찾아볼까요?" />
-      <View style={[styles.search, glass(p), softShadow]}>
-        <MaterialCommunityIcons name="pot-steam-outline" size={22} color={p.text} />
+      <Headline strong="무엇을 찾아볼까요?" />
+      <View style={[styles.search, glass(p)]}>
+        <Ionicons name="search" size={20} color={p.muted} />
         <TextInput
           ref={inputRef}
           value={text}
@@ -126,18 +130,36 @@ export default function Search() {
           style={[styles.input, { color: p.text }]}
           accessibilityLabel="레시피 검색"
           clearButtonMode="while-editing"
+          selectionColor={p.accent}
         />
         <Pressable
           onPress={() => setQ(text.trim())}
           accessibilityRole="button"
           accessibilityLabel="찾기"
-          style={({ pressed }) => [styles.searchBtn, { backgroundColor: p.dark ? p.glassStrong : "#ffffff", opacity: pressed ? 0.7 : 1 }]}
+          style={({ pressed }) => [styles.searchBtn, { backgroundColor: p.accent, opacity: pressed ? 0.8 : 1 }]}
         >
-          <Ionicons name="search" size={20} color={p.text} />
+          <Ionicons name="arrow-forward" size={20} color={p.onAccent} />
         </Pressable>
       </View>
+      <Pressable
+        onPress={() => router.push("/ai")}
+        accessibilityRole="button"
+        accessibilityLabel="AI에게 물어보기. 가진 재료·보관법·대체 재료를 물어봐요"
+        style={({ pressed }) => [styles.aiCard, glass(p), { opacity: pressed ? 0.85 : 1 }]}
+      >
+        <View style={[styles.aiIcon, { backgroundColor: p.accentSoft, borderColor: p.accent }]}>
+          <Text style={{ color: p.accent, fontSize: 18, lineHeight: 22 }}>✦</Text>
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text variant="bodyBold">AI에게 물어보기</Text>
+          <Text variant="caption" color={p.muted} numberOfLines={1}>
+            가진 재료·보관법·대체 재료를 물어봐요
+          </Text>
+        </View>
+        <Ionicons name="chevron-forward" size={18} color={p.muted} />
+      </Pressable>
       <View style={styles.tiles}>
-        <BigTile icon="basket-outline" label="가진 재료로" on={mode === "have"} onPress={() => setMode(mode === "have" ? null : "have")} />
+        <BigTile icon="snow-outline" label="가진 재료로" on={false} onPress={() => router.navigate("/fridge")} />
         <BigTile icon="earth-outline" label="나라로" on={mode === "country"} onPress={() => setMode(mode === "country" ? null : "country")} />
         <BigTile icon="time-outline" label="시간으로" on={mode === "time"} onPress={() => setMode(mode === "time" ? null : "time")} />
       </View>
@@ -161,6 +183,10 @@ export default function Search() {
             filters.allergenFree?.length ? `${filters.allergenFree.map((a) => allergenLabel[a]).join("·")} 없이` : "",
             filters.maxCostKrw ? `1인분 ${won(filters.maxCostKrw)} 이하` : "",
             filters.course ? courseLabel[filters.course] : "",
+            filters.cookingMethod ? cookingMethodLabel[filters.cookingMethod] : "",
+            filters.maxKcal ? `1인분 ${filters.maxKcal}kcal 이하` : "",
+            filters.source ? `${sourceLabel[filters.source]}만` : "",
+            filters.sort === "KCAL_ASC" ? "열량 낮은 순" : "",
             filters.servings ? `${filters.servings}인분 기준` : "",
             filters.region ? `${filters.region} 향토` : "",
             filters.sponsored === false ? "협찬 레시피 빼고" : "",
@@ -173,7 +199,7 @@ export default function Search() {
         <EmptyState icon="basket-outline" title="가진 재료가 아직 없어요" body="'내 주방'에서 가진 재료를 눌러 두면 그걸로 찾아 줘요." />
       ) : null}
       {mode === "have" ? (
-        <SecondaryButton label="지금 만들 수 있는 요리 자세히 보기" icon="basket-outline" onPress={() => router.push("/cook-now")} />
+        <SecondaryButton label="지금 만들 수 있는 요리 자세히 보기" icon="basket-outline" onPress={() => router.navigate("/fridge")} />
       ) : null}
       {mode === "have" && pantry.length > 0 ? (
         <Text variant="body" color={p.muted}>
@@ -252,9 +278,11 @@ const toggle = <T,>(l: T[] | undefined, v: T) => {
   return n.length ? n : undefined;
 };
 
-function FilterSheet({ visible, value, avoid, onClose, onApply }: { visible: boolean; value: RecipeQueryV3; avoid: string[]; onClose: () => void; onApply: (f: RecipeQueryV3) => void }) {
+const KCALS = [300, 500, 700];
+
+function FilterSheet({ visible, value, avoid, onClose, onApply }: { visible: boolean; value: Filters; avoid: string[]; onClose: () => void; onApply: (f: Filters) => void }) {
   const p = usePalette();
-  const [f, setF] = useState<RecipeQueryV3>(value);
+  const [f, setF] = useState<Filters>(value);
   const [ex, setEx] = useState("");
   useEffect(() => {
     if (visible) setF(value);
@@ -301,11 +329,41 @@ function FilterSheet({ visible, value, avoid, onClose, onApply }: { visible: boo
             <Chip key={c} label={`${won(c)} 이하`} selected={f.maxCostKrw === c} onPress={() => setF({ ...f, maxCostKrw: f.maxCostKrw === c ? undefined : c })} />
           ))}
         </View>
-        <Text variant="bodyBold">코스</Text>
+        <Text variant="bodyBold">음식 종류</Text>
         <View style={styles.wrap}>
           {COURSES.map((c) => (
             <Chip key={c} label={courseLabel[c as Course]} selected={f.course === c} onPress={() => setF({ ...f, course: f.course === c ? undefined : c })} />
           ))}
+        </View>
+        <Text variant="bodyBold">조리법</Text>
+        <View style={styles.wrap}>
+          {COOKING_METHODS.map((m) => (
+            <Chip key={m} label={cookingMethodLabel[m]} selected={f.cookingMethod === m} onPress={() => setF({ ...f, cookingMethod: f.cookingMethod === m ? undefined : m })} />
+          ))}
+        </View>
+        <Text variant="caption" color={p.muted}>
+          조리법은 공개 레시피에만 적혀 있어요. 고르면 크리에이터 레시피는 대부분 빠져요.
+        </Text>
+        <Text variant="bodyBold">1인분 열량</Text>
+        <View style={styles.wrap}>
+          {KCALS.map((k) => (
+            <Chip key={k} label={`${k}kcal 이하`} selected={f.maxKcal === k} onPress={() => setF({ ...f, maxKcal: f.maxKcal === k ? undefined : k })} />
+          ))}
+        </View>
+        <Text variant="caption" color={p.muted}>
+          공식 열량이 있으면 그걸로, 없으면 재료로 추정한 열량으로 걸러요. 열량을 모르는 레시피는 빠져요.
+        </Text>
+        <Text variant="bodyBold">출처</Text>
+        <View style={styles.wrap}>
+          <Chip label="전체" selected={!f.source} onPress={() => setF({ ...f, source: undefined })} />
+          {(["PUBLIC", "CREATOR"] as const).map((s) => (
+            <Chip key={s} label={sourceLabel[s]} selected={f.source === s} onPress={() => setF({ ...f, source: s })} />
+          ))}
+        </View>
+        <Text variant="bodyBold">순서</Text>
+        <View style={styles.wrap}>
+          <Chip label="기본 순서" selected={f.sort !== "KCAL_ASC"} onPress={() => setF({ ...f, sort: undefined })} />
+          <Chip label="열량 낮은 순" selected={f.sort === "KCAL_ASC"} onPress={() => setF({ ...f, sort: "KCAL_ASC" })} />
         </View>
         <Text variant="bodyBold">몇 명이 먹나요</Text>
         <View style={styles.wrap}>
@@ -350,8 +408,10 @@ function BigTile({ icon, label, on, onPress }: { icon: keyof typeof Ionicons.gly
 }
 
 const styles = StyleSheet.create({
-  search: { height: size.buttonH, borderRadius: r5.pill, flexDirection: "row", alignItems: "center", gap: 10, paddingLeft: 20, paddingRight: 4 },
-  searchBtn: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center" },
+  aiCard: { flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 18, padding: 12, minHeight: 64 },
+  aiIcon: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, alignItems: "center", justifyContent: "center" },
+  search: { height: 52, borderRadius: r5.pill, flexDirection: "row", alignItems: "center", gap: 10, paddingLeft: 18, paddingRight: 4 },
+  searchBtn: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" },
   input: { flex: 1, fontSize: 16, fontFamily: fonts.regular, minHeight: size.touchMin },
   tiles: { flexDirection: "row", gap: 10 },
   tile: { flex: 1, minHeight: 96, borderRadius: r5.small, alignItems: "center", justifyContent: "center", gap: 6, padding: 8 },

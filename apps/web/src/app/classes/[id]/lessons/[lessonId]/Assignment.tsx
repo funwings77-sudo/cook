@@ -35,7 +35,7 @@ export function Assignment({ classId, lesson, onSubmitted }: { classId: number; 
   }
 
   return (
-    <section aria-label="과제" className="mt-6 rounded-[22px] glass p-5">
+    <section aria-label="과제" className="mt-6 rounded-[18px] glass p-5">
       <h2 className="font-extrabold">과제</h2>
       <p className="mt-1 whitespace-pre-line text-[16px]">{lesson.assignment}</p>
       {status && (

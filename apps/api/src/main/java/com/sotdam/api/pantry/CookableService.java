@@ -198,6 +198,9 @@ public class CookableService {
         List<String> diets = clean(q.diets());
         String category = q.category() == null || q.category().isBlank() ? null : q.category().trim().toUpperCase(Locale.ROOT);
         String country = q.country() == null || q.country().isBlank() ? null : q.country().trim().toUpperCase(Locale.ROOT);
+        String course = q.course() == null || q.course().isBlank() ? null : q.course().trim().toUpperCase(Locale.ROOT);
+        String method = q.cookingMethod() == null || q.cookingMethod().isBlank() ? null : q.cookingMethod().trim().toUpperCase(Locale.ROOT);
+        String srcFilter = q.source() == null || q.source().isBlank() ? null : q.source().trim().toUpperCase(Locale.ROOT);
 
         List<Eval> ready = new ArrayList<>(), almost = new ArrayList<>(), shopping = new ArrayList<>();
         int analyzed = 0;
@@ -208,6 +211,10 @@ public class CookableService {
             if (q.maxMinutes() != null && r.getTotalMinutes() > q.maxMinutes()) continue;
             if (category != null && !category.equals(r.getCategory())) continue;
             if (country != null && !country.equalsIgnoreCase(r.getCountry())) continue;
+            if (course != null && !course.equals(r.getCourse())) continue;
+            if (method != null && !method.equals(r.getCookingMethod())) continue;
+            if ("PUBLIC".equals(srcFilter) && !r.isPublicSource()) continue;
+            if ("CREATOR".equals(srcFilter) && r.isPublicSource()) continue;
             if (!diets.isEmpty() && !r.dietList().containsAll(diets)) continue;
             if (!allergenFree.isEmpty() && r.allergenList().stream().anyMatch(allergenFree::contains)) continue;
             if (excluded(p, excl)) continue;
@@ -506,6 +513,7 @@ public class CookableService {
         return new RecipeDtos.RecipeCard(r.getId(), r.getSlug(), r.getTitle(), r.getCountry(), r.getCategory(), r.getDifficulty(),
                 r.getTotalMinutes(), r.getCoverUrl(), r.getAccessType(), r.getPriceKrw(), r.isVerified(), r.isAdultOnly(), r.rating(),
                 c, have, r.getIngredients().size(), r.getStatus(), r.getCostPerServingKrw(), r.allergenList(), r.dietList(), r.getCourse(), total,
-                r.getRegion(), RecipeDtos.SponsorLabel.of(r), r.flavorList());
+                r.getRegion(), RecipeDtos.SponsorLabel.of(r), r.flavorList(),
+                RecipeDtos.RecipeSource.of(r), r.getOfficialKcal(), r.getCookingMethod());
     }
 }

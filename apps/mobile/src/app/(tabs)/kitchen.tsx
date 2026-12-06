@@ -138,7 +138,7 @@ export default function Kitchen() {
   const cooks = useAsync(() => api.cooks.list(), [user?.id, online], !!user && online);
 
   return (
-    <Screen tabs topTitle="내 주방" headline={{ soft: "오늘 냉장고에", strong: "뭐가 있나요?" }}>
+    <Screen tabs back topTitle="내 주방" headline={{ soft: "오늘 냉장고에", strong: "뭐가 있나요?" }}>
       <View style={styles.tiles}>
         {TILES.map((t) => (
           <Pressable
@@ -199,7 +199,7 @@ export default function Kitchen() {
 
       <Section title="가진 재료" action={<Text variant="caption" color={p.muted}>{pantry.length}개 골랐어요</Text>}>
         <Pressable
-          onPress={() => router.push("/cook-now")}
+          onPress={() => router.navigate("/fridge")}
           accessibilityRole="button"
           accessibilityLabel={`지금 만들 수 있는 요리 보기. ${ZONES.map((z) => `${z.label} ${zoneCounts[z.key] ?? 0}개`).join(", ")}`}
           style={({ pressed }) => [styles.cookNow, glass(p), { opacity: pressed ? 0.85 : 1 }]}
@@ -354,7 +354,7 @@ export default function Kitchen() {
         <Section title="만든 요리 기록">
           {cooked.slice(0, 5).map((c, i) => (
             <View key={`${c.recipeId}-${c.at}-${i}`} style={styles.cookedRow}>
-              <Ionicons name="checkmark-done" size={20} color={p.olive} />
+              <Ionicons name="checkmark-done" size={20} color={p.success} />
               <Text variant="body" style={{ flex: 1 }} numberOfLines={1}>
                 {c.title}
               </Text>

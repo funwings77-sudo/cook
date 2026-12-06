@@ -128,7 +128,7 @@ function PayPanel({ intent, t, app, onResult }: { intent: PaymentIntent; t?: str
   return (
     <div className="space-y-6">
       {dev && (
-        <div className="rounded-[22px] glass p-5">
+        <div className="rounded-[18px] glass p-5">
           <p className="font-bold">개발용 테스트 결제예요</p>
           <p className="mt-1 text-[15px] text-muted">결제 키가 없는 개발 서버라서 진짜 돈이 나가지 않아요. 버튼을 누르면 결제가 끝난 것처럼 처리돼요.</p>
         </div>

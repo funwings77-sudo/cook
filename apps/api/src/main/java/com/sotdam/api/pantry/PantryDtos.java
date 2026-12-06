@@ -37,7 +37,16 @@ public final class PantryDtos {
 
     public record CookableQuery(List<PantryEntry> items, Boolean useSaved, Boolean includeInventory, Boolean assumeBasics,
                                 Boolean allowSubstitutes, Integer maxMissing, Integer servings, Integer maxMinutes, String category,
-                                String country, List<String> diets, List<String> allergenFree, List<String> exclude, Integer limit) {}
+                                String country, List<String> diets, List<String> allergenFree, List<String> exclude, Integer limit,
+                                // v6: 음식 종류(course) · 조리법 · 출처(PUBLIC|CREATOR) 거르기
+                                String course, String cookingMethod, String source) {
+        public CookableQuery(List<PantryEntry> items, Boolean useSaved, Boolean includeInventory, Boolean assumeBasics,
+                             Boolean allowSubstitutes, Integer maxMissing, Integer servings, Integer maxMinutes, String category,
+                             String country, List<String> diets, List<String> allergenFree, List<String> exclude, Integer limit) {
+            this(items, useSaved, includeInventory, assumeBasics, allowSubstitutes, maxMissing, servings, maxMinutes, category, country,
+                    diets, allergenFree, exclude, limit, null, null, null);
+        }
+    }
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public record BestBuy(String name, String slug, int unlocks, List<Long> recipeIds, Integer priceKrw) {}

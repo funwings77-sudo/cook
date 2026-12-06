@@ -5,6 +5,8 @@ export * from "./v4";
 export * from "./v4api";
 export * from "./v5";
 export * from "./v5api";
+export * from "./v6";
+export * from "./v6api";
 export * from "./api";
 export * from "./tokens";
 export * from "./calc";

@@ -52,7 +52,7 @@ function Main({ b, onChange, onToast }: { b: FermentBatch; onChange: (b: Ferment
       <h1 className="font-serif text-[28px] font-bold leading-tight">{b.name} <span className="text-[18px] text-muted">{b.day}일째</span></h1>
 
       {/* 통계 카드 */}
-      <section aria-label="발효 상태" className="mt-5 rounded-[22px] glass p-5">
+      <section aria-label="발효 상태" className="mt-5 rounded-[18px] glass p-5">
         <p className="text-[16px] font-bold">{s?.trendText || "기록이 쌓이면 발효 흐름을 알려 줘요."}</p>
         <dl className="mt-3 grid grid-cols-2 gap-3">
           {s?.abvEstimate !== undefined && <Stat k={<>도수 <EstimateTag /></>} v={`${s.abvEstimate}%`} />}
@@ -119,7 +119,7 @@ function LogForm({ b, onChange, onToast }: { b: FermentBatch; onChange: (b: Ferm
   }
   const f = `${inputCls} h-12`;
   return (
-    <form onSubmit={submit} className="anim-fade space-y-3 rounded-[22px] glass p-4">
+    <form onSubmit={submit} className="anim-fade space-y-3 rounded-[18px] glass p-4">
       <div className="grid grid-cols-3 gap-2">
         <Field label="온도(℃)"><input className={f} inputMode="decimal" value={tempC} onChange={(e) => setTemp(e.target.value)} /></Field>
         <Field label="비중"><input className={f} inputMode="decimal" placeholder="1.020" value={gravity} onChange={(e) => setGravity(e.target.value)} /></Field>
@@ -161,7 +161,7 @@ function Pane({ b, onChange, onToast }: { b: FermentBatch; onChange: (b: Ferment
   return (
     <div className="space-y-5">
       {starter && b.status === "ACTIVE" && (
-        <section className="rounded-[22px] glass p-5">
+        <section className="rounded-[18px] glass p-5">
           <h2 className="font-extrabold">스타터 먹이</h2>
           <p className="mt-1 text-[15px]">{b.nextFeedAt ? `다음 먹이 · ${dateTimeText(b.nextFeedAt)}` : "먹이 시간을 아직 몰라요."}{b.feedEveryHours ? ` (${b.feedEveryHours}시간마다)` : ""}</p>
           <p className="mt-1 text-[13px] text-muted">1:1:1이면 스타터 {feedPlan.starterG}g에 가루 {feedPlan.flourG}g, 물 {feedPlan.waterG}g</p>
@@ -169,7 +169,7 @@ function Pane({ b, onChange, onToast }: { b: FermentBatch; onChange: (b: Ferment
         </section>
       )}
       {b.timeline.length > 0 && (
-        <section className="rounded-[22px] glass p-5">
+        <section className="rounded-[18px] glass p-5">
           <h2 className="mb-3 font-extrabold">일정</h2>
           <Checklist onPick={b.status === "ACTIVE" ? stepDone : undefined}
             items={b.timeline.map((t, i) => ({ key: i, label: t.text, sub: `${dateText(t.at)}${!t.done && i === cur && b.status === "ACTIVE" ? " · 눌러서 끝내기" : ""}`, state: t.done ? "done" : i === cur ? "current" : "todo" }))} />
@@ -180,7 +180,7 @@ function Pane({ b, onChange, onToast }: { b: FermentBatch; onChange: (b: Ferment
       <ShareCard b={b} />
       <ActionError error={act.error} />
       {b.status === "ACTIVE" && (
-        <section className="rounded-[22px] glass p-5">
+        <section className="rounded-[18px] glass p-5">
           <h2 className="font-extrabold">다 만들었나요?</h2>
           <div className="mt-2"><StarInput value={rating} onChange={setRating} label="이번 병 별점" /></div>
           <label className="mt-2 block"><span className="sr-only">마무리 메모</span>
@@ -211,7 +211,7 @@ function FermentHelp({ batchId }: { batchId: number }) {
     if (r) setRes(r);
   }
   return (
-    <section className="rounded-[22px] glass p-5">
+    <section className="rounded-[18px] glass p-5">
       <h2 className="font-extrabold">발효 상태 물어보기</h2>
       <form onSubmit={ask} className="mt-3 space-y-3">
         <label className="block"><span className="sr-only">어떤 상태인가요?</span>

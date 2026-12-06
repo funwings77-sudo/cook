@@ -1,0 +1,46 @@
+package com.sotdam.api.publicdata;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.sotdam.api.recipe.RecipeDtos;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * tools/import/prepare_public_recipes.py 가 만드는 정규화 파일(resources/import/public-recipes.json)의 모양.
+ * 파일 머리(sources·summary·dropped·skipped)는 마스터 콘솔 현황에 그대로 쓴다.
+ */
+@JsonIgnoreProperties(ignoreUnknown = true)
+public record PublicRecipeFile(Integer format, List<SourceMeta> sources, Map<String, SourceSummary> summary, List<Dropped> dropped,
+                               List<Skipped> skipped, List<Item> recipes) {
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record SourceMeta(String key, String kind, String name, String url, String license, String attribution) {}
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record SourceSummary(int input, int kept, int droppedDuplicates, Map<String, Integer> skipped) {}
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record Dropped(String id, String keptId, String title) {}
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record Skipped(String id, String reason) {}
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record Item(String originalId, String sourceKey, String title, String summary, String country, String category, String course,
+                       String cookingMethod, String level, Integer minutes, Boolean minutesEstimated, Integer servings, Integer officialKcal,
+                       Boolean adultOnly, String cover, List<Ing> ingredients, List<StepIn> steps, List<String> tips, Source source,
+                       RecipeDtos.Original original, String hash) {}
+
+    /** amount = 원문 양(예: "100g(1/2개)"), grams = g으로 바꾼 값(모르면 null), group = 원문 묶음(양념장·장식…), role = 정해진 무게(선택) */
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record Ing(String name, String amount, Double grams, String note, String group, String role) {}
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record StepIn(String text, Integer timerSeconds) {}
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record Source(String kind, String name, String url, String license, String attribution, String originalId, String originalLanguage) {}
+
+    /** recipes 를 뺀 머리(실행 기록에 남긴다) */
+    public PublicRecipeFile header() { return new PublicRecipeFile(format, sources, summary, dropped, skipped, null); }
+}

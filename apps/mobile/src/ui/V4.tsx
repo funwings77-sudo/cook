@@ -55,10 +55,10 @@ export function TesterBadge() {
 /** 작은 상태 알약 */
 export function StatusPill({ label, tone = "plain" }: { label: string; tone?: "plain" | "ok" | "dark" }) {
   const p = usePalette();
-  const bg = tone === "ok" ? p.olive : tone === "dark" ? p.primaryBg : p.surface;
-  const fg = tone === "ok" ? p.onOlive : tone === "dark" ? p.primaryText : p.text;
+  const bg = tone === "ok" ? p.olive : tone === "dark" ? p.accentSoft : p.surface;
+  const fg = tone === "ok" ? p.onOlive : tone === "dark" ? p.accent : p.text;
   return (
-    <View style={[styles.tag, { backgroundColor: bg, borderColor: bg }]}>
+    <View style={[styles.tag, { backgroundColor: bg, borderColor: tone === "dark" ? p.accent : bg }]}>
       <Text variant="caption" color={fg} style={styles.bold} numberOfLines={1}>
         {label}
       </Text>
@@ -73,7 +73,7 @@ export function Stars({ value, count }: { value?: number; count?: number }) {
   const v = (value ?? 0).toFixed(1);
   return (
     <View style={styles.row} accessibilityLabel={`별점 ${v}점${count !== undefined ? `, 리뷰 ${count}개` : ""}`}>
-      <Text variant="caption" color={color.saffron}>
+      <Text variant="caption" color={p.star}>
         ★
       </Text>
       <Text variant="caption" style={styles.bold}>
@@ -106,7 +106,7 @@ export function RatingPicker({ value, onChange, label = "별점" }: { value: num
             accessibilityLabel={`${n}점`}
             style={styles.star}
           >
-            <Ionicons name={n <= value ? "star" : "star-outline"} size={28} color={n <= value ? color.saffron : p.muted} />
+            <Ionicons name={n <= value ? "star" : "star-outline"} size={28} color={n <= value ? p.star : p.muted} />
           </Pressable>
         ))}
       </View>

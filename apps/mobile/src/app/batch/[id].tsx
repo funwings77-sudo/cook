@@ -21,7 +21,7 @@ import { Screen } from "@/ui/Screen";
 import { Sheet } from "@/ui/Sheet";
 import { ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { color, glass, radius, size, usePalette } from "@/ui/theme";
+import { color, ember, glass, radius, size, usePalette } from "@/ui/theme";
 
 const resync = () => api.batches.list().then((l) => syncBatchNotifications(l)).catch(() => undefined);
 
@@ -531,7 +531,7 @@ function FinishSheet({ visible, b, onClose, onDone }: { visible: boolean; b: Fer
       <View style={styles.stars} accessibilityRole="radiogroup" accessibilityLabel="얼마나 잘 됐나요">
         {[1, 2, 3, 4, 5].map((n) => (
           <Pressable key={n} onPress={() => setRating(n)} accessibilityRole="radio" accessibilityState={{ checked: rating === n }} accessibilityLabel={`별 ${n}개`} style={styles.star}>
-            <Ionicons name={rating && n <= rating ? "star" : "star-outline"} size={32} color={rating && n <= rating ? color.saffron : p.muted} />
+            <Ionicons name={rating && n <= rating ? "star" : "star-outline"} size={32} color={rating && n <= rating ? ember.star : p.muted} />
           </Pressable>
         ))}
       </View>

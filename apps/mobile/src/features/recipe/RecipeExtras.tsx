@@ -18,7 +18,7 @@ import { ResultCard } from "@/ui/ResultCard";
 import { Sheet } from "@/ui/Sheet";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { color, glass, radius, size, usePalette } from "@/ui/theme";
+import { color, ember, glass, radius, size, usePalette } from "@/ui/theme";
 
 // ───────── 1인분 영양(추정) ─────────
 export function NutritionCard({ r }: { r: RecipeDetail }) {
@@ -326,7 +326,7 @@ function InlineVideo({ url }: { url: string }) {
   return <VideoView player={player} style={{ width: "100%", aspectRatio: 9 / 12, borderRadius: radius.small, backgroundColor: "#000" }} nativeControls contentFit="contain" />;
 }
 
-function WriteReviewSheet({ recipeId, visible, onClose, onDone }: { recipeId: number; visible: boolean; onClose: () => void; onDone: () => void }) {
+export function WriteReviewSheet({ recipeId, visible, onClose, onDone }: { recipeId: number; visible: boolean; onClose: () => void; onDone: () => void }) {
   const p = usePalette();
   const [rating, setRating] = useState<number>();
   const [comment, setComment] = useState("");
@@ -377,7 +377,7 @@ function WriteReviewSheet({ recipeId, visible, onClose, onDone }: { recipeId: nu
         <View style={styles.stars} accessibilityRole="radiogroup" accessibilityLabel="별점">
           {[1, 2, 3, 4, 5].map((n) => (
             <Pressable key={n} onPress={() => setRating(n)} accessibilityRole="radio" accessibilityState={{ checked: rating === n }} accessibilityLabel={`별 ${n}개`} style={styles.star}>
-              <Ionicons name={rating && n <= rating ? "star" : "star-outline"} size={32} color={rating && n <= rating ? color.saffron : p.muted} />
+              <Ionicons name={rating && n <= rating ? "star" : "star-outline"} size={32} color={rating && n <= rating ? ember.star : p.muted} />
             </Pressable>
           ))}
         </View>

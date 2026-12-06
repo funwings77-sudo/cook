@@ -3,21 +3,51 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowLeft, PotIcon, SearchIcon } from "./Icons";
+import { ArrowLeft, ArrowRight, FilterIcon, SearchIcon, SparkleIcon } from "./Icons";
 
-/** 원형 아이콘 버튼(DESIGN §10.4): 48px 유리 원, 아이콘 22px. 링크 또는 버튼. */
-export function IconCircle({ label, href, onClick, children, dot, pressed, className = "" }: {
-  label: string; href?: string; onClick?: () => void; children: ReactNode; dot?: boolean; pressed?: boolean; className?: string;
+/**
+ * 원형 아이콘 버튼(DESIGN §11.4): 어두운 면 원(48px 터치), 아이콘 22px. 링크 또는 버튼.
+ * photo: 사진 위에 올리는 반투명 검정 + 흐림 원.
+ */
+export function IconCircle({ label, href, onClick, children, dot, pressed, className = "", photo }: {
+  label: string; href?: string; onClick?: () => void; children: ReactNode; dot?: boolean; pressed?: boolean; className?: string; photo?: boolean;
 }) {
-  const cls = `glass relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-fg shadow-soft ${className}`;
+  const cls = `${photo ? "on-photo" : "glass text-fg"} relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${className}`;
   const inner = (
     <>
       {children}
-      {dot && <span aria-hidden className="absolute right-2.5 top-2.5 h-2.5 w-2.5 rounded-full bg-sage ring-2 ring-white" />}
+      {dot && <span aria-hidden className="absolute right-2.5 top-2.5 h-2.5 w-2.5 rounded-full bg-sage ring-2 ring-[var(--glass)]" />}
     </>
   );
   if (href) return <Link href={href} aria-label={label} className={cls}>{inner}</Link>;
   return <button type="button" onClick={onClick} aria-label={label} aria-pressed={pressed} className={cls}>{inner}</button>;
+}
+
+/** 지금 시각에 맞춘 인사말. 서버 렌더와 어긋나지 않게 처음엔 '안녕하세요,'로 그리고, 화면에 붙은 뒤 바꾼다. */
+export function useGreeting() {
+  const [text, setText] = useState("안녕하세요,");
+  useEffect(() => {
+    const h = new Date().getHours();
+    setText(h >= 5 && h < 11 ? "좋은 아침이에요," : h >= 11 && h < 17 ? "좋은 오후예요," : h >= 17 && h < 22 ? "좋은 저녁이에요," : "편안한 밤이에요,");
+  }, []);
+  return text;
+}
+
+/** 홈 상단 왼쪽: 프로필 원(40px) + 시간대 인사 작게 + 이름 굵게. */
+export function Greeting({ name, href, avatarUrl, fallback }: { name?: string | null; href: string; avatarUrl?: string | null; fallback: string }) {
+  const hello = useGreeting();
+  return (
+    <Link href={href} className="flex min-h-12 min-w-0 items-center gap-3">
+      <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-sage font-serif text-[16px] font-bold text-on-sage ring-2 ring-white/10">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {avatarUrl ? <img src={avatarUrl} alt="" className="h-full w-full object-cover" /> : (name ? name.slice(0, 1) : "솥")}
+      </span>
+      <span className="min-w-0 leading-tight">
+        <span className="block text-[13px] text-muted">{name ? hello : "세계 레시피를 우리 집 부엌에서"}</span>
+        <span className="block truncate text-[17px] font-bold">{name ? `${name}님` : fallback}</span>
+      </span>
+    </Link>
+  );
 }
 
 /**
@@ -36,10 +66,10 @@ export function useTrackNavigation() {
 }
 
 /** 뒤로 가기 원형 버튼. 앱 안에서 지나온 화면이 없으면 fallback(기본 홈)으로. */
-export function BackCircle({ fallback = "/" }: { fallback?: string }) {
+export function BackCircle({ fallback = "/", photo }: { fallback?: string; photo?: boolean }) {
   const router = useRouter();
   return (
-    <IconCircle label="이전 화면" onClick={() => (visited.length > 1 && history.length > 1 ? router.back() : router.push(fallback))}>
+    <IconCircle label="이전 화면" photo={photo} onClick={() => (visited.length > 1 && history.length > 1 ? router.back() : router.push(fallback))}>
       <ArrowLeft size={22} />
     </IconCircle>
   );
@@ -62,39 +92,49 @@ export function TopBar({ title, back = true, backHref, left, right, className = 
 }
 
 /**
- * 검색 알약(높이 56): 왼쪽 냄비 아이콘 + 안내 문구, 오른쪽 안쪽에 흰 원형 돋보기.
- * href를 주면 누르면 그 화면으로 가는 링크, 아니면 입력창(onSubmit).
+ * 검색 줄(DESIGN §12.2): 면 알약(높이 48) 안 돋보기 + 안내 문구, 오른쪽에 깔때기(거르기) 아이콘.
+ * href를 주면 누르면 그 화면으로 가는 링크, 아니면 입력창(onSubmit). filterHref가 있으면 깔때기를 그 화면으로 잇는다.
+ * recommendHref(예전 '✦ 추천')는 filterHref가 없을 때 주황 '✦' 원으로 남긴다.
  */
-export function SearchPill({ href, placeholder = "무엇을 만들어 볼까요?", onSubmit, defaultValue = "", label = "레시피 찾기" }: {
-  href?: string; placeholder?: string; onSubmit?: (q: string) => void; defaultValue?: string; label?: string;
+export function SearchPill({ href, placeholder = "레시피나 재료를 검색하세요", onSubmit, defaultValue = "", label = "레시피 찾기", recommendHref, recommendLabel = "가진 재료로 추천 받기", filterHref, filterLabel = "거르기 — 시간·난이도·나라로 좁히기" }: {
+  href?: string; placeholder?: string; onSubmit?: (q: string) => void; defaultValue?: string; label?: string; recommendHref?: string; recommendLabel?: string; filterHref?: string; filterLabel?: string;
 }) {
   const [text, setText] = useState(defaultValue);
-  const round = (
-    <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-ink shadow-soft dark:bg-glass-strong dark:text-fg">
-      <SearchIcon size={20} />
-    </span>
-  );
+  const right = filterHref ? (
+    <Link href={filterHref} aria-label={filterLabel} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-fg hover:text-sage">
+      <FilterIcon size={20} />
+    </Link>
+  ) : recommendHref ? (
+    <Link href={recommendHref} aria-label={recommendLabel}
+      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-sage">
+      <SparkleIcon size={20} />
+    </Link>
+  ) : null;
   if (href) {
     return (
-      <Link href={href} aria-label={label} className="glass flex h-14 items-center gap-3 rounded-full pl-5 pr-1 shadow-soft">
-        <PotIcon size={22} className="shrink-0 text-muted" />
-        <span className="flex-1 truncate text-[16px] text-muted">{placeholder}</span>
-        {round}
-      </Link>
+      <div className="glass flex h-12 items-center gap-2 rounded-full pl-4 pr-0">
+        <Link href={href} aria-label={label} className="flex min-h-12 min-w-0 flex-1 items-center gap-3">
+          <SearchIcon size={20} className="shrink-0 text-muted" />
+          <span className="flex-1 truncate text-[15px] text-muted">{placeholder}</span>
+        </Link>
+        {right}
+      </div>
     );
   }
   return (
     <form role="search" onSubmit={(e) => { e.preventDefault(); onSubmit?.(text.trim()); }}
-      className="glass flex h-14 items-center gap-3 rounded-full pl-5 pr-1 shadow-soft focus-within:border-fg">
-      <PotIcon size={22} className="shrink-0 text-muted" />
+      className="glass flex h-12 items-center gap-2 rounded-full pl-4 pr-0 focus-within:border-sage">
+      <SearchIcon size={20} className="shrink-0 text-muted" />
       <label className="flex-1">
         <span className="sr-only">{label}</span>
         <input value={text} onChange={(e) => setText(e.target.value)} type="search" enterKeyHint="search" placeholder={placeholder}
-          className="h-12 w-full bg-transparent text-[16px] outline-none placeholder:text-muted" />
+          className="h-11 w-full bg-transparent text-[15px] outline-none placeholder:text-muted" />
       </label>
-      <button type="submit" aria-label="찾기" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-ink shadow-soft dark:bg-glass-strong dark:text-fg">
-        <SearchIcon size={20} />
-      </button>
+      {right ?? (
+        <button type="submit" aria-label="찾기" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-fg hover:text-sage">
+          <ArrowRight size={20} />
+        </button>
+      )}
     </form>
   );
 }

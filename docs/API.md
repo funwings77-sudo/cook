@@ -270,3 +270,16 @@
 
 - 맞추기 순서: 같은 재료(EXACT) → 다른 이름(ALIAS) → 같은 종류(GROUP: 대파·쪽파, 돼지고기·삼겹살, 닭고기·닭가슴살, 설탕·흑설탕, 소금·천일염, 치즈·모차렐라 등 — 알레르기가 다르면 묶지 않음) → 대체 재료(SUBSTITUTE: 재료 사전 + 규칙 엔진) → 기본 양념(STAPLE) → 없음(MISSING).
 - 재료 무게는 레시피 저장 때 미리 계산(`recipes.ingredient_roles`, V8). 시작할 때 비어 있는 레시피는 채운다.
+
+## v6 엔드포인트 — 공개 레시피(식약처 조리식품의 레시피 DB · 퍼블릭 도메인 세계 레시피)
+| 묶음 | 엔드포인트 |
+|---|---|
+| 레시피 찾기(추가 파라미터) | `GET /recipes?cookingMethod=BOIL|STIR_FRY|STEAM|GRILL|FRY|OTHER&maxKcal=400&source=PUBLIC|CREATOR&sort=KCAL_ASC` — 열량은 1인분(공식 열량, 없으면 추정), 모르는 레시피는 `maxKcal`에서 빠지고 `KCAL_ASC`에서 뒤로 |
+| 카드·상세(추가 필드) | `source`(출처 띠), `officialKcal`(공식 배지), `cookingMethod`; 상세에만 `original`(번역 레시피 원문), `tips`, `minutesEstimated` |
+| 레시피 출처(공개) | `GET /credits/recipes` → `[{kind, name, license, url, attribution, count}]` (공개 중인 레시피 수, 10분 캐시) |
+| 지금 만들 수 있는 요리 | `POST /pantry/cookable`에 `course`, `cookingMethod`, `source` 거르기 추가 |
+| 마스터(ADMIN·SUPER_MASTER) | `GET /master/public-import` → 출처별 원본·남김·중복 제외·건너뜀(이유별)·DB 수(공개/숨김), 중복으로 뺀 것(남긴 쪽 id), 건너뛴 것, 마지막 실행(새로·고침·그대로·숨김·실패와 이유), 새 재료 후보 상위 100(`nowMatched` = 지금은 사전에 있음) |
+| 레시피 숨기기 | `POST /master/recipes/{id}/hide`, `POST /master/recipes/{id}/unhide`(숨긴 것만, 아니면 422) → `{id, status}` |
+
+- 작성자: 시스템 계정 "솥담 공개 레시피"(`@sotdam-public`, `creator.kind = "SYSTEM"`). 모두 무료(`access = FREE`), 전문가 검수 표시 없음.
+- 가져오기: 시작할 때(`sotdam.import.public-recipes=true`) `classpath:import/public-recipes.json`을 읽는다. 파일은 `python -I tools/import/prepare_public_recipes.py <recipes_world_dataset> <번역 폴더>`로 만든다.

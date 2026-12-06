@@ -14,7 +14,8 @@ import { clock, minutesText } from "@/lib/format";
 import { errorKind } from "@/lib/errors";
 import { Cover } from "@/components/Cover";
 import { PaywallSheet } from "@/components/PaywallSheet";
-import { ArrowLeft, ArrowRight, CameraIcon, MicIcon, StarIcon, XIcon } from "@/components/Icons";
+import { ArrowLeft, ArrowRight, CameraIcon, MicIcon, SparkleIcon, StarIcon, XIcon } from "@/components/Icons";
+import { AiHelperSheet } from "@/components/AiHelper";
 import { Checklist } from "@/components/Checklist";
 import { errorMessage } from "@/lib/errors";
 
@@ -64,8 +65,11 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
 
   // 저장된 진행 위치에서 다시 시작
   useEffect(() => {
+    // 상세의 단계 카드에서 ?step=N(1부터)으로 들어오면 그 단계부터
+    const asked = Number(new URLSearchParams(window.location.search).get("step"));
     const p = readCookProgress(r.slug);
-    if (p && !p.done && p.step < total) setIdx(p.step);
+    if (asked >= 1 && asked <= total) setIdx(asked - 1);
+    else if (p && !p.done && p.step < total) setIdx(p.step);
     setGuardian(readSettings().guardian);
   }, [r.slug, total]);
 
@@ -251,7 +255,7 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
         <button type="button" onClick={prev} disabled={idx === 0} className="flex min-h-16 items-center justify-center gap-2 rounded-[28px] bg-cook-card text-[18px] font-bold disabled:opacity-40">
           <ArrowLeft /> 이전
         </button>
-        <button type="button" onClick={next} className="col-span-2 flex min-h-16 items-center justify-center gap-2 rounded-[28px] bg-saffron text-[19px] font-extrabold text-ink">
+        <button type="button" onClick={next} className="col-span-2 flex min-h-16 items-center justify-center gap-2 rounded-[28px] bg-saffron text-[19px] font-extrabold text-white">
           {isLast ? (r.locked ? "다음 단계 열기" : "다 했어요") : "다음"} <ArrowRight />
         </button>
       </div>
@@ -289,6 +293,7 @@ function Complete({ recipe: r }: { recipe: RecipeDetail }) {
   }, [r.id]);
   const nextTwo = (recs.data ?? []).filter((x) => x.id !== r.id).slice(0, 2);
 
+  const [helper, setHelper] = useState(false);
   function rate(n: number) {
     if (rating) return;
     setRating(n);
@@ -306,7 +311,7 @@ function Complete({ recipe: r }: { recipe: RecipeDetail }) {
         <div className="mt-2 flex justify-center gap-1" role="radiogroup" aria-label="별점">
           {[1, 2, 3, 4, 5].map((n) => (
             <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n}점`} onClick={() => rate(n)} disabled={!!rating && rating !== n}
-              className={`flex h-14 w-14 items-center justify-center ${n <= rating ? "text-saffron" : "text-cook-muted"}`}>
+              className={`flex h-14 w-14 items-center justify-center ${n <= rating ? "text-star" : "text-cook-muted"}`}>
               <StarIcon size={36} filled={n <= rating} />
             </button>
           ))}
@@ -314,6 +319,14 @@ function Complete({ recipe: r }: { recipe: RecipeDetail }) {
         {!token && <p className="mt-1 text-[13px] text-cook-muted">로그인하면 별점이 크리에이터에게 전해져요.</p>}
 
         <CookLogForm recipe={r} rating={rating} />
+
+        <button type="button" onClick={() => setHelper(true)} aria-haspopup="dialog"
+          className="mt-6 flex min-h-14 w-full items-center gap-3 rounded-[22px] bg-cook-card px-5 text-left">
+          <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-saffron text-white"><SparkleIcon size={20} /></span>
+          <span className="flex-1"><span className="block font-bold">다음 할 일</span><span className="block text-[13px] text-cook-muted">남은 음식 보관법 · 다시 데우는 법 · 남은 재료로 만들 요리</span></span>
+          <ArrowRight size={20} />
+        </button>
+        <AiHelperSheet open={helper} onClose={() => setHelper(false)} recipe={r} />
 
         {nextTwo.length > 0 && (
           <>

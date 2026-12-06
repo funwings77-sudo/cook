@@ -19,7 +19,7 @@ export function AdLabel({ className = "" }: { className?: string }) {
 export function SponsorBadge({ sponsor, className = "", overlay }: { sponsor?: SponsorLabel | null; className?: string; overlay?: boolean }) {
   if (!sponsor) return null;
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-bold ${overlay ? "bg-white/90 text-ink" : "border border-line text-fg"} ${className}`}>
+    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-bold ${overlay ? "on-photo" : "border border-line text-fg"} ${className}`}>
       {sponsor.label ?? "광고"} · {sponsor.brand} 협찬
     </span>
   );
@@ -27,7 +27,7 @@ export function SponsorBadge({ sponsor, className = "", overlay }: { sponsor?: S
 
 /** 체험단 표시(무상 제공 고지) */
 export function TesterBadge({ className = "" }: { className?: string }) {
-  return <span className={`inline-flex items-center rounded-full bg-tile-butter px-2 text-[12px] font-bold leading-5 text-ink ${className}`}>체험단</span>;
+  return <span className={`inline-flex items-center rounded-full bg-tile-butter px-2 text-[12px] font-bold leading-5 text-fg ${className}`}>체험단</span>;
 }
 
 /** 별점 표시(읽기 전용) */
@@ -35,7 +35,7 @@ export function Stars({ value, count, className = "" }: { value?: number; count?
   if (!value && !count) return null;
   return (
     <span className={`inline-flex items-center gap-1 text-[13px] text-muted ${className}`}>
-      <span aria-hidden className="text-saffron">★</span>
+      <span aria-hidden className="text-star">★</span>
       <span className="font-semibold text-fg">{(value ?? 0).toFixed(1)}</span>
       {count !== undefined && <span>({count})</span>}
       <span className="sr-only">별점 {(value ?? 0).toFixed(1)}점, 리뷰 {count ?? 0}개</span>
@@ -76,7 +76,7 @@ export function Countdown({ to, className = "" }: { to: string; className?: stri
 
 /** 작은 행 단위 상태 줄(목록 상단 상태 문구용) */
 export function StatusPill({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "ok" | "dark" }) {
-  const cls = tone === "ok" ? "bg-olive text-white" : tone === "dark" ? "bg-inverse text-inverse-fg" : "bg-stone text-fg";
+  const cls = tone === "ok" ? "bg-olive text-white" : tone === "dark" ? "bg-sage text-on-sage" : "bg-stone text-fg";
   return <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[12px] font-bold ${cls}`}>{children}</span>;
 }
 
@@ -107,7 +107,7 @@ export function CouponChips({ recipeId, productId, className = "", title = "받�
   }
 
   return (
-    <section aria-label={title} className={`rounded-[22px] glass p-4 ${className}`}>
+    <section aria-label={title} className={`rounded-[18px] glass p-4 ${className}`}>
       <p className="flex items-center gap-2 text-[15px] font-bold">{title} <AdLabel /></p>
       <ul className="mt-2 space-y-2">
         {list.map((p) => {
@@ -121,7 +121,7 @@ export function CouponChips({ recipeId, productId, className = "", title = "받�
                 </span>
               </span>
               <button type="button" onClick={() => claim(p)} disabled={got || busy === p.id || p.remaining <= 0}
-                className={`min-h-12 shrink-0 rounded-full px-4 text-[14px] font-bold disabled:opacity-60 ${got ? "bg-stone text-muted" : "bg-inverse text-inverse-fg"}`}>
+                className={`min-h-12 shrink-0 rounded-full px-4 text-[14px] font-bold disabled:opacity-60 ${got ? "bg-stone text-muted" : "bg-sage text-on-sage"}`}>
                 {got ? "받았어요" : p.remaining <= 0 ? "다 나갔어요" : busy === p.id ? "받는 중…" : "받기"}
               </button>
             </li>

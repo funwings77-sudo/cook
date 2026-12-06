@@ -16,6 +16,7 @@ import { compressImage, uploadImage } from "@/lib/upload";
 import { useAsync } from "@/lib/useAsync";
 import { PrimaryButton, SecondaryButton } from "@/ui/Button";
 import { Cover } from "@/ui/Cover";
+import { AiHelperSheet } from "@/features/AiHelper";
 import { Text } from "@/ui/Text";
 import { radius, space } from "@/ui/theme";
 
@@ -29,6 +30,7 @@ export function Completion({ r }: { r: RecipeDetail }) {
   const insets = useSafeAreaInsets();
   const adult = useIsAdult();
   const [photo, setPhoto] = useState<Photo>();
+  const [helper, setHelper] = useState(false);
   const [rating, setRating] = useState<number>();
   const [leaving, setLeaving] = useState(false);
   const [note, setNote] = useState<string | null>(null);
@@ -190,7 +192,9 @@ export function Completion({ r }: { r: RecipeDetail }) {
         </View>
       ) : null}
 
+      <SecondaryButton label="✦ 다음 할 일 · 남은 음식 보관법 묻기" fg={color.cookText} onPress={() => setHelper(true)} />
       <PrimaryButton label="홈으로" tone="light" accent={false} loading={leaving || photo?.state === "uploading"} onPress={() => leave("/")} />
+      <AiHelperSheet recipe={r} visible={helper} onClose={() => setHelper(false)} />
     </ScrollView>
   );
 }

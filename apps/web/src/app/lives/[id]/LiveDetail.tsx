@@ -42,7 +42,7 @@ function LiveBody({ live, onChanged }: { live: LiveSession; onChanged: () => voi
     <div className="mt-2">
       <SplitView paneLabel="참석" pane={<JoinPane l={l} onUpdate={(x) => { setL(x); }} onPaid={onChanged} />}>
         <article>
-          <div className="relative aspect-[16/9] overflow-hidden rounded-[22px]">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-[18px]">
             <Cover src={l.coverUrl} alt={l.title} iconSize={56} />
             {l.status === "LIVE" && <span className="absolute left-3 top-3 rounded-full bg-inverse px-3 py-1 text-[13px] font-bold text-inverse-fg">● 방송 중</span>}
           </div>
@@ -103,12 +103,12 @@ function JoinPane({ l, onUpdate, onPaid }: { l: LiveSession; onUpdate: (l: LiveS
   ];
 
   if (l.status === "CANCELED") {
-    return <section className="rounded-[22px] glass p-5"><p className="font-serif text-[18px] font-bold">취소된 라이브예요</p><p className="mt-1 text-[15px] text-muted">결제했다면 결제 수단으로 돌려받아요.</p></section>;
+    return <section className="rounded-[18px] glass p-5"><p className="font-serif text-[18px] font-bold">취소된 라이브예요</p><p className="mt-1 text-[15px] text-muted">결제했다면 결제 수단으로 돌려받아요.</p></section>;
   }
 
   if (l.status === "ENDED") {
     return (
-      <section className="rounded-[22px] glass p-5">
+      <section className="rounded-[18px] glass p-5">
         <p className="font-serif text-[18px] font-bold">끝난 라이브예요</p>
         {l.replayAvailable ? (
           <>
@@ -129,7 +129,7 @@ function JoinPane({ l, onUpdate, onPaid }: { l: LiveSession; onUpdate: (l: LiveS
   }
 
   return (
-    <section className="rounded-[22px] glass p-5">
+    <section className="rounded-[18px] glass p-5">
       <div className="flex items-center justify-between gap-2">
         <p className="text-[22px] font-extrabold">{livePriceText(l)}</p>
         {l.status === "LIVE" ? <StatusPill tone="dark">● 방송 중</StatusPill> : <StatusPill>{remainText(start - now)}</StatusPill>}

@@ -2,20 +2,20 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { Allergen, Diet, MealEntry, MealPlan, MealSlot, MealSuggestRequest, RecipeCard } from "@sotdam/shared";
+import type { Allergen, Diet, MealEntry, MealPlan, MealSlot, MealSuggestRequest, RecipeCard, ShoppingItem, ShoppingList } from "@sotdam/shared";
 import { won } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync, useDebounced } from "@/lib/hooks";
 import { ALLERGENS, DIETS, MEAL_SLOTS, allergenLabel, dietLabel, mealSlotLabel } from "@/lib/labels";
-import { Chip, PrimaryButton, Screen, SecondaryButton, inputCls } from "@/components/ui";
+import { CheckBox, Chip, IconCircle, PrimaryButton, Screen, SecondaryButton, TopBar, inputCls } from "@/components/ui";
+import { minutesText } from "@/lib/format";
 import { Sheet } from "@/components/Sheet";
-import { SplitView } from "@/components/SplitView";
 import { ResultCard } from "@/components/Cards";
 import { Cover } from "@/components/Cover";
 import { ErrorState, LoginPrompt, Skeleton } from "@/components/states";
 import { ActionError, EstimateTag, PageHead, useAction, useToast } from "@/components/v3ui";
-import { MinusIcon, PlusIcon, XIcon } from "@/components/Icons";
+import { CalendarIcon, ChevronLeft, ChevronRight, MinusIcon, PlusIcon, XIcon } from "@/components/Icons";
 
 // ───────── 날짜 도우미(이 기기 시간 기준) ─────────
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -39,20 +39,41 @@ export function PlanClient() {
   return <Signed />;
 }
 
+/** "12월 첫째 주": 그 주 목요일이 속한 달 기준 */
+function weekLabel(monday: string) {
+  const th = addDays(monday, 3);
+  const [, m, d] = th.split("-").map(Number);
+  const nth = ["첫째", "둘째", "셋째", "넷째", "다섯째"][Math.ceil(d / 7) - 1];
+  return `${m}월 ${nth} 주`;
+}
+/** 지금 시각의 끼니 */
+function currentSlot(): MealSlot {
+  const h = new Date().getHours();
+  return h < 10 ? "BREAKFAST" : h < 15 ? "LUNCH" : h < 21 ? "DINNER" : "SNACK";
+}
+
 function Signed() {
   const [week, setWeek] = useState(() => ymd(mondayOf(new Date())));
   const q = useAsync(() => api.mealPlan.get(week), [week]);
   const [plan, setPlan] = useState<MealPlan | null>(null);
   const [adding, setAdding] = useState<{ date: string; slot: MealSlot } | null>(null);
+  const [cell, setCell] = useState<{ date: string; slot: MealSlot } | null>(null);
   const [suggestOpen, setSuggestOpen] = useState(false);
   const [suggested, setSuggested] = useState(false);
+  const [nowSlot, setNowSlot] = useState<MealSlot | null>(null);
+  const [today, setToday] = useState("");
   const act = useAction();
   const toast = useToast();
+  const shop = useAsync(() => api.shopping.get(), []);
+  const [list, setList] = useState<ShoppingList | null>(null);
+  useEffect(() => { if (shop.data) setList(shop.data); }, [shop.data]);
   useEffect(() => { setPlan(null); }, [week]);
   useEffect(() => { if (q.data) setPlan(q.data); }, [q.data]);
+  useEffect(() => { setNowSlot(currentSlot()); setToday(ymd(new Date())); }, []);
 
   const days = plan?.days ?? Array.from({ length: 7 }, (_, i) => ({ date: addDays(week, i), meals: [] as MealEntry[] }));
-  const today = ymd(new Date());
+  const thisWeek = today !== "" && week === ymd(mondayOf(new Date()));
+  const cellMeals = cell ? days.find((d) => d.date === cell.date)?.meals.filter((m) => m.slot === cell.slot) ?? [] : [];
 
   async function remove(e: MealEntry) {
     const res = await act.run(() => api.mealPlan.remove(e.id));
@@ -60,83 +81,173 @@ function Signed() {
   }
   async function toShopping() {
     const res = await act.run(() => api.mealPlan.toShopping(week));
-    if (res) toast.show(`장보기로 보냈어요 · ${res.items.filter((i) => !i.checked).length}개`);
+    if (res) { setList(res); toast.show(`장보기로 보냈어요 · ${res.items.filter((i) => !i.checked).length}개`); }
+  }
+  async function toggleItem(it: ShoppingItem) {
+    if (!list) return;
+    setList({ ...list, items: list.items.map((x) => (x.id === it.id ? { ...x, checked: !x.checked } : x)) });
+    const res = await act.run(() => api.shopping.update(it.id, { checked: !it.checked }));
+    if (res) setList(res); else shop.reload();
   }
 
-  const pane = (
-    <div className="space-y-4">
-      <section className="rounded-[22px] glass p-5">
-        <h2 className="font-extrabold">이번 주 합계</h2>
+  const items = list?.items ?? [];
+  const doneN = items.filter((i) => i.checked).length;
+  const pct = items.length ? Math.round((doneN / items.length) * 100) : 0;
+
+  return (
+    <Screen>
+      <TopBar back backHref="/" right={
+        <IconCircle label="이번 주로" onClick={() => setWeek(ymd(mondayOf(new Date())))}><CalendarIcon size={21} /></IconCircle>
+      } />
+      <h1 className="text-[28px] font-extrabold tracking-[-0.03em]">주간 식단</h1>
+      <div className="mt-0.5 flex items-center gap-1">
+        <button type="button" onClick={() => setWeek(addDays(week, -7))} aria-label="지난주" className="-ml-3 flex h-12 w-12 items-center justify-center text-muted hover:text-fg"><ChevronLeft size={20} /></button>
+        <p className="text-[15px] font-semibold text-muted" aria-live="polite">{weekLabel(week)} <span className="text-[13px] text-faint">· {dayLabel(week)} ~ {dayLabel(addDays(week, 6))}</span></p>
+        <button type="button" onClick={() => setWeek(addDays(week, 7))} aria-label="다음 주" className="flex h-12 w-12 items-center justify-center text-muted hover:text-fg"><ChevronRight size={20} /></button>
+      </div>
+      <ActionError className="mt-2" error={act.error} />
+
+      {suggested && plan && (
+        <ResultCard className="mt-3" emoji="🗓️" title="식단을 짰어요" summary={`${plan.totals.recipes}개 레시피 · 재료비 ${won(plan.totals.costKrw)} (추정)`}
+          actions={<div className="grid grid-cols-2 gap-2"><SecondaryButton onClick={toShopping} disabled={act.busy}>장보기로 보내기</SecondaryButton><SecondaryButton onClick={() => setSuggested(false)}>닫기</SecondaryButton></div>} />
+      )}
+
+      {/* 요일 머리(오늘 아래 주황 점) */}
+      <div className="mt-3 grid grid-cols-7 px-2 text-center" aria-hidden>
+        {days.map((d, i) => (
+          <div key={d.date} className="flex flex-col items-center">
+            <span className={`text-[13px] font-bold ${d.date === today ? "text-sage" : "text-muted"}`}>{WD[i]}</span>
+            <span className="text-[11px] text-faint">{Number(d.date.slice(8))}</span>
+            <span className={`mt-0.5 h-1.5 w-1.5 rounded-full ${d.date === today ? "bg-sage" : "bg-transparent"}`} />
+          </div>
+        ))}
+      </div>
+
+      {q.loading && !plan ? <Skeleton className="mt-2 h-80" /> : q.error && !plan ? <div className="mt-2"><ErrorState error={q.error} onRetry={q.reload} /></div> : (
+        <div className="mt-1 space-y-2.5">
+          {MEAL_SLOTS.map((slot) => {
+            const now = thisWeek && nowSlot === slot;
+            return (
+              <section key={slot} aria-label={mealSlotLabel[slot]} className={`card px-2 pb-2 pt-2 ${now ? "!border-sage" : ""}`}>
+                <h2 className={`px-1.5 text-[13px] font-bold ${now ? "text-sage" : "text-muted"}`}>{mealSlotLabel[slot]}{now && <span className="ml-1 text-[11px]">· 지금</span>}</h2>
+                <div className="mt-1 grid grid-cols-7">
+                  {days.map((d, i) => {
+                    const meals = d.meals.filter((m) => m.slot === slot);
+                    const first = meals[0];
+                    const label = `${dayLabel(d.date)} ${mealSlotLabel[slot]}`;
+                    return first ? (
+                      <button key={d.date} type="button" onClick={() => setCell({ date: d.date, slot })} aria-label={`${label}: ${meals.map((m) => m.recipe.title).join(", ")}`}
+                        className="flex min-h-[68px] flex-col items-center gap-1 px-0.5 pt-0.5">
+                        <span className="relative">
+                          <span className={`block h-11 w-11 overflow-hidden rounded-full ${d.date === today ? "ring-2 ring-sage" : "ring-1 ring-[var(--line)]"}`}><Cover src={first.recipe.coverUrl} alt="" category={first.recipe.category} iconSize={16} /></span>
+                          {meals.length > 1 && <span className="absolute -right-1 -top-1 rounded-full bg-sage px-1 text-[10px] font-bold leading-4 text-on-sage">+{meals.length - 1}</span>}
+                        </span>
+                        <span className="line-clamp-1 w-full text-center text-[10px] font-semibold leading-tight">{first.recipe.title}</span>
+                      </button>
+                    ) : (
+                      <button key={d.date} type="button" onClick={() => setAdding({ date: d.date, slot })} aria-label={`${label}에 넣기`}
+                        className="group flex min-h-[68px] flex-col items-center gap-1 px-0.5 pt-0.5">
+                        <span aria-hidden className={`flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-dashed text-faint group-hover:border-sage group-hover:text-sage ${i === days.findIndex((x) => x.date === today) ? "border-sage/60" : "border-[#5b4e46]"}`}><PlusIcon size={16} /></span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      )}
+      {plan && !plan.totals.recipes && <p className="mt-3 text-center text-[14px] text-muted">아직 비어 있어요. 빈 칸 ‘+’를 누르거나 ‘식단 제안 받기’로 한 번에 채워 봐요.</p>}
+
+      {/* 합계와 제안 */}
+      <section className="card mt-4 p-4" aria-labelledby="plan-total">
+        <h2 id="plan-total" className="text-[16px] font-extrabold">이번 주 합계</h2>
         {plan ? (
-          <dl className="mt-2 grid grid-cols-[1fr_auto] gap-y-1 text-[15px]">
+          <dl className="mt-2 grid grid-cols-[1fr_auto] gap-y-1 text-[14px]">
             <dt className="text-muted">레시피</dt><dd className="font-bold">{plan.totals.recipes}개</dd>
             <dt className="flex items-center gap-1 text-muted">재료비 <EstimateTag /></dt><dd className="font-bold">{won(plan.totals.costKrw)}</dd>
             {plan.totals.kcalPerDayAvg !== undefined && <><dt className="flex items-center gap-1 text-muted">하루 평균 열량 <EstimateTag /></dt><dd className="font-bold">{Math.round(plan.totals.kcalPerDayAvg)}kcal</dd></>}
           </dl>
         ) : <Skeleton className="mt-2 h-16" />}
-        <div className="mt-4 space-y-2">
-          <PrimaryButton onClick={() => setSuggestOpen(true)}>식단 제안 받기</PrimaryButton>
-          <SecondaryButton onClick={toShopping} disabled={act.busy || !plan?.totals.recipes} className="w-full">🛒 장보기로 보내기</SecondaryButton>
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <PrimaryButton onClick={() => setSuggestOpen(true)} className="!h-12 !text-[15px]">식단 제안 받기</PrimaryButton>
+          <SecondaryButton onClick={toShopping} disabled={act.busy || !plan?.totals.recipes} className="!rounded-[16px]">🛒 장보기로 보내기</SecondaryButton>
         </div>
         {plan && plan.limits.suggestDays <= 1 && (
           <p className="mt-3 text-[13px] text-muted">무료로는 하루치만 제안해요. <Link href="/pricing" className="font-semibold underline">구독하면 7일치</Link>를 한 번에 짜 줘요.</p>
         )}
       </section>
-    </div>
-  );
 
-  return (
-    <Screen className="">
-      <PageHead title="주간 식단" soft="한 주 밥상을" strong="미리 짜 둬요" sub="칸을 눌러 레시피를 넣거나, 조건을 주고 제안을 받아요." />
-      <div className="mt-4 flex items-center gap-2">
-        <button type="button" onClick={() => setWeek(addDays(week, -7))} className="min-h-12 rounded-full bg-stone px-4 font-bold" aria-label="지난주">‹ 지난주</button>
-        <p className="flex-1 text-center font-bold">{dayLabel(week)} ~ {dayLabel(addDays(week, 6))}</p>
-        <button type="button" onClick={() => setWeek(addDays(week, 7))} className="min-h-12 rounded-full bg-stone px-4 font-bold" aria-label="다음 주">다음 주 ›</button>
-      </div>
-      <ActionError className="mt-3" error={act.error} />
-      <div className="mt-4">
-        <SplitView paneLabel="합계와 제안" pane={pane} paneFirst>
-          {suggested && plan && (
-            <ResultCard className="mb-4" emoji="🗓️" title="식단을 짰어요" summary={`${plan.totals.recipes}개 레시피 · 재료비 ${won(plan.totals.costKrw)} (추정)`}
-              actions={<div className="grid grid-cols-2 gap-2"><SecondaryButton onClick={toShopping} disabled={act.busy}>장보기로 보내기</SecondaryButton><SecondaryButton onClick={() => setSuggested(false)}>닫기</SecondaryButton></div>} />
-          )}
-          {q.loading && !plan ? <Skeleton className="h-96" /> : q.error && !plan ? <ErrorState error={q.error} onRetry={q.reload} /> : (
-            <div className="grid gap-3">
-              {days.map((d) => (
-                <section key={d.date} aria-label={dayLabel(d.date)} className={`rounded-[22px] border p-3 ${d.date === today ? "border-fg" : "border-line"}`}>
-                  <h2 className="px-1 text-[15px] font-extrabold">{dayLabel(d.date)}{d.date === today && <span className="ml-1 text-[12px] font-bold text-muted">오늘</span>}</h2>
-                  <div className="mt-2 space-y-2">
-                    {MEAL_SLOTS.filter((s) => s !== "SNACK" || d.meals.some((m) => m.slot === "SNACK")).map((slot) => {
-                      const meals = d.meals.filter((m) => m.slot === slot);
-                      return (
-                        <div key={slot}>
-                          <p className="px-1 text-[12px] font-bold text-muted">{mealSlotLabel[slot]}</p>
-                          {meals.map((m) => (
-                            <div key={m.id} className="mt-1 flex items-center gap-2 rounded-[14px] bg-stone p-1.5">
-                              <Link href={`/recipes/${m.recipe.slug}`} className="flex min-w-0 flex-1 items-center gap-2">
-                                <span className="h-10 w-10 shrink-0 overflow-hidden rounded-[10px]"><Cover src={m.recipe.coverUrl} alt="" category={m.recipe.category} iconSize={16} /></span>
-                                <span className="min-w-0"><span className="line-clamp-2 block text-[13px] font-semibold leading-tight">{m.recipe.title}</span><span className="text-[12px] text-muted">{m.servings}인분</span></span>
-                              </Link>
-                              <button type="button" onClick={() => remove(m)} aria-label={`${m.recipe.title} 빼기`} className="flex h-12 w-10 shrink-0 items-center justify-center text-muted"><XIcon size={16} /></button>
-                            </div>
-                          ))}
-                          <button type="button" onClick={() => setAdding({ date: d.date, slot })} className="mt-1 min-h-12 w-full rounded-[14px] border border-dashed border-line text-[13px] font-semibold text-muted hover:text-fg">+ 넣기</button>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </section>
+      {/* 장보기 리스트 */}
+      <section className="card mt-4 p-4" aria-labelledby="plan-shop">
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <h2 id="plan-shop" className="text-[18px] font-extrabold">장보기 리스트</h2>
+            <p className="text-[13px] text-muted">{items.length ? `${items.length}개 중 ${doneN}개 샀어요` : "식단을 장보기로 보내면 여기에 모여요"}</p>
+          </div>
+          <ProgressRing pct={pct} />
+        </div>
+        {shop.loading && !list ? <Skeleton className="mt-3 h-32" /> : shop.error && !list ? <div className="mt-3"><ErrorState compact error={shop.error} onRetry={shop.reload} /></div>
+          : !items.length ? null : (
+            <ul className="mt-2 divide-y divide-line">
+              {items.slice(0, 8).map((it) => (
+                <li key={it.id}>
+                  <button type="button" role="checkbox" aria-checked={it.checked} onClick={() => toggleItem(it)} className="flex min-h-12 w-full items-center gap-3 py-1 text-left">
+                    <CheckBox checked={it.checked} />
+                    <span className={`min-w-0 flex-1 truncate text-[15px] font-semibold ${it.checked ? "text-faint line-through" : ""}`}>{it.name}</span>
+                    {it.amount && <span className={`text-[13px] ${it.checked ? "text-faint" : "text-muted"}`}>{it.amount}</span>}
+                    {it.recipes.length > 0 && <span className="surface2 min-w-6 rounded-full px-1.5 text-center text-[11px] font-bold leading-5 text-muted" aria-label={`요리 ${it.recipes.length}개에 써요`}>{it.recipes.length}</span>}
+                  </button>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
-          {plan && !plan.totals.recipes && <p className="mt-4 text-center text-[15px] text-muted">아직 비어 있어요. ‘식단 제안 받기’로 한 번에 채워 봐요.</p>}
-        </SplitView>
-      </div>
+        <Link href="/shopping" className="mt-1 inline-flex min-h-12 items-center gap-0.5 text-[14px] font-bold text-sage">{items.length > 8 ? `전체 ${items.length}개 보기` : "장보기 화면으로"} <ChevronRight size={16} /></Link>
+      </section>
+
+      <CellSheet target={cell} meals={cellMeals} busy={act.busy} onClose={() => setCell(null)} onRemove={remove}
+        onAdd={() => { const c = cell; setCell(null); setAdding(c); }} />
       <AddSheet target={adding} onClose={() => setAdding(null)} onAdded={(p) => { setPlan(p); setAdding(null); toast.show("식단에 넣었어요"); }} />
       <SuggestSheet open={suggestOpen} week={week} limit={plan?.limits.suggestDays ?? 7} onClose={() => setSuggestOpen(false)}
         onDone={(p) => { setPlan(p); setSuggestOpen(false); setSuggested(true); }} />
       {toast.node}
     </Screen>
+  );
+}
+
+/** 진행 원(주황 호 + 가운데 %) */
+function ProgressRing({ pct }: { pct: number }) {
+  const r = 22, c = 2 * Math.PI * r;
+  return (
+    <span className="relative flex h-14 w-14 shrink-0 items-center justify-center" role="img" aria-label={`${pct}% 샀어요`}>
+      <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden className="-rotate-90">
+        <circle cx="28" cy="28" r={r} fill="none" stroke="var(--glass-strong)" strokeWidth="5" />
+        <circle cx="28" cy="28" r={r} fill="none" stroke="var(--sage)" strokeWidth="5" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - pct / 100)} className="transition-[stroke-dashoffset] duration-500" />
+      </svg>
+      <span className="absolute text-[13px] font-extrabold">{pct}%</span>
+    </span>
+  );
+}
+
+/** 채워진 칸 누르면: 그 끼니의 레시피들(열기·빼기) + 더 넣기 */
+function CellSheet({ target, meals, busy, onClose, onRemove, onAdd }: {
+  target: { date: string; slot: MealSlot } | null; meals: MealEntry[]; busy: boolean; onClose: () => void; onRemove: (m: MealEntry) => void; onAdd: () => void;
+}) {
+  return (
+    <Sheet open={!!target && meals.length > 0} onClose={onClose} title={target ? `${dayLabel(target.date)} ${mealSlotLabel[target.slot]}` : ""}>
+      <ul className="card divide-y divide-line">
+        {meals.map((m) => (
+          <li key={m.id} className="flex items-center gap-2 p-2">
+            <Link href={`/recipes/${m.recipe.slug}`} className="flex min-h-12 min-w-0 flex-1 items-center gap-3">
+              <span className="h-12 w-12 shrink-0 overflow-hidden rounded-full"><Cover src={m.recipe.coverUrl} alt="" category={m.recipe.category} iconSize={16} /></span>
+              <span className="min-w-0"><span className="block truncate text-[15px] font-bold">{m.recipe.title}</span><span className="text-[13px] text-muted">{m.servings}인분 · {minutesText(m.recipe.minutes)}</span></span>
+            </Link>
+            <button type="button" onClick={() => onRemove(m)} disabled={busy} aria-label={`${m.recipe.title} 빼기`} className="flex h-12 w-12 shrink-0 items-center justify-center text-muted disabled:opacity-40"><XIcon size={18} /></button>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4"><SecondaryButton onClick={onAdd} className="w-full !rounded-[16px]"><PlusIcon size={18} /> 이 끼니에 더 넣기</SecondaryButton></div>
+    </Sheet>
   );
 }
 
@@ -173,7 +284,7 @@ function AddSheet({ target, onClose, onAdded }: { target: { date: string; slot: 
       <div className="mt-3">
         {q.loading ? <Skeleton className="h-48" /> : q.error ? <ErrorState compact error={q.error} onRetry={q.reload} />
           : !q.data?.items.length ? <p className="text-[15px] text-muted">맞는 레시피가 없어요.</p> : (
-            <ul className="divide-y divide-line rounded-[22px] glass">
+            <ul className="divide-y divide-line rounded-[18px] glass">
               {q.data.items.map((r) => (
                 <li key={r.id}>
                   <button type="button" onClick={() => add(r)} disabled={act.busy} className="flex min-h-14 w-full items-center gap-3 px-3 py-2 text-left disabled:opacity-50">
@@ -228,7 +339,7 @@ function SuggestSheet({ open, week, limit, onClose, onDone }: { open: boolean; w
           <div className="grid grid-cols-3 gap-2">
             {STYLES.map((s) => (
               <button key={s.v} type="button" aria-pressed={style === s.v} onClick={() => setStyle(s.v)}
-                className={`min-h-16 rounded-full p-2 text-center ${style === s.v ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>
+                className={`min-h-16 rounded-full p-2 text-center ${style === s.v ? "bg-sage text-on-sage" : "bg-stone"}`}>
                 <span className="block font-bold">{s.label}</span><span className="block text-[12px] opacity-75">{s.sub}</span>
               </button>
             ))}

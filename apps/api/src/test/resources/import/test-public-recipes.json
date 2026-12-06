@@ -1,0 +1,83 @@
+{
+ "format": 1,
+ "sources": [
+  {
+   "key": "MFDS",
+   "kind": "PUBLIC_DATA",
+   "name": "식품의약품안전처 조리식품의 레시피 DB",
+   "url": "https://www.data.go.kr/data/15060073/openapi.do",
+   "license": "공공데이터 이용허락범위 제한 없음(출처 표시)",
+   "attribution": "식품의약품안전처 「조리식품의 레시피 DB」(COOKRCP01), 식품안전나라 / 공공데이터포털(data.go.kr/data/15060073)"
+  },
+  {
+   "key": "BASED",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "based.cooking",
+   "url": "https://based.cooking/",
+   "license": "퍼블릭 도메인(Unlicense)",
+   "attribution": "based.cooking contributors — github.com/lukesmithxyz/based.cooking (퍼블릭 도메인 레시피를 솥담이 번역)"
+  },
+  {
+   "key": "DANMUNZ",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "danmunz/recipes",
+   "url": "https://github.com/danmunz/recipes",
+   "license": "퍼블릭 도메인(저작자 기증)",
+   "attribution": "Dan Munz — github.com/danmunz/recipes (퍼블릭 도메인 레시피를 솥담이 번역)"
+  }
+ ],
+ "summary": {
+  "MFDS": {
+   "input": 5,
+   "kept": 3,
+   "droppedDuplicates": 1,
+   "skipped": {
+    "DISTILLATION": 1
+   }
+  },
+  "BASED": {
+   "input": 3,
+   "kept": 2,
+   "droppedDuplicates": 0,
+   "skipped": {
+    "NO_TRANSLATION": 1
+   }
+  },
+  "DANMUNZ": {
+   "input": 1,
+   "kept": 0,
+   "droppedDuplicates": 0,
+   "skipped": {
+    "TRANSLATOR_SKIP": 1
+   }
+  }
+ },
+ "dropped": [
+  {
+   "id": "KR-MFDS-90003",
+   "keptId": "KR-MFDS-90002",
+   "title": "두부 된장국"
+  }
+ ],
+ "skipped": [
+  {
+   "id": "KR-MFDS-90005",
+   "reason": "DISTILLATION"
+  },
+  {
+   "id": "WD-BASED-test-untranslated",
+   "reason": "NO_TRANSLATION"
+  },
+  {
+   "id": "WD-DANMUNZ-test-skipme",
+   "reason": "TRANSLATOR_SKIP:날달걀을 익히지 않고 먹는 레시피"
+  }
+ ],
+ "recipes": [
+  {"originalId":"KR-MFDS-90001","sourceKey":"MFDS","title":"고구마맛탕","summary":null,"country":"KR","category":"COOKING","course":"SIDE","cookingMethod":"FRY","level":"EASY","minutes":35,"minutesEstimated":true,"servings":1,"officialKcal":250,"adultOnly":false,"cover":null,"ingredients":[{"name":"고구마","amount":"100g(1/2개)","grams":100.0,"note":null,"group":"고구마맛탕"},{"name":"식용유","amount":"200ml(1컵)","grams":180.0,"note":null,"group":"고구마맛탕"},{"name":"설탕","amount":"20g(1⅓큰술)","grams":20.0,"note":null,"group":"양념장"},{"name":"물엿","amount":"15g(1큰술)","grams":15.0,"note":null,"group":"양념장"},{"name":"검은깨","amount":"약간","grams":null,"note":null,"group":"양념장"}],"steps":[{"text":"고구마는 껍질을 벗겨 한입 크기로 썬다."},{"text":"170도 기름에 5분간 튀긴다.","timerSeconds":300},{"text":"팬에 설탕과 물엿을 녹여 고구마를 버무리고 검은깨를 뿌린다."}],"tips":[],"source":{"kind":"PUBLIC_DATA","name":"식품의약품안전처 조리식품의 레시피 DB","url":"https://www.data.go.kr/data/15060073/openapi.do","license":"공공데이터 이용허락범위 제한 없음(출처 표시)","attribution":"식품의약품안전처 「조리식품의 레시피 DB」(COOKRCP01), 식품안전나라 / 공공데이터포털(data.go.kr/data/15060073)","originalId":"KR-MFDS-90001","originalLanguage":"ko"},"hash":"4b63106db1a19787f708f1eeeda1bc40"},
+  {"originalId":"KR-MFDS-90002","sourceKey":"MFDS","title":"두부된장국","summary":null,"country":"KR","category":"COOKING","course":"SOUP","cookingMethod":"BOIL","level":"EASY","minutes":35,"minutesEstimated":true,"servings":1,"officialKcal":120,"adultOnly":false,"cover":null,"ingredients":[{"name":"두부","amount":"100g(1/3모)","grams":100.0,"note":null,"group":null},{"name":"애호박","amount":"50g","grams":50.0,"note":null,"group":null},{"name":"된장","amount":"20g(1큰술)","grams":20.0,"note":null,"group":null},{"name":"대파","amount":"10g","grams":10.0,"note":null,"group":null},{"name":"물","amount":"400ml(2컵)","grams":400.0,"note":null,"group":null},{"name":"솥담시험잎","amount":"5g","grams":5.0,"note":null,"group":null}],"steps":[{"text":"냄비에 물을 붓고 된장을 푼다."},{"text":"애호박과 두부를 넣고 10분간 끓인다.","timerSeconds":600},{"text":"대파와 솥담시험잎을 넣고 한소끔 더 끓인다."}],"tips":[],"source":{"kind":"PUBLIC_DATA","name":"식품의약품안전처 조리식품의 레시피 DB","url":"https://www.data.go.kr/data/15060073/openapi.do","license":"공공데이터 이용허락범위 제한 없음(출처 표시)","attribution":"식품의약품안전처 「조리식품의 레시피 DB」(COOKRCP01), 식품안전나라 / 공공데이터포털(data.go.kr/data/15060073)","originalId":"KR-MFDS-90002","originalLanguage":"ko"},"hash":"ad5afaf4a4b63d74d6d1fe2ca2e1ea68"},
+  {"originalId":"KR-MFDS-90004","sourceKey":"MFDS","title":"닭가슴살찜","summary":null,"country":"KR","category":"COOKING","course":"MAIN","cookingMethod":"STEAM","level":"EASY","minutes":40,"minutesEstimated":true,"servings":1,"officialKcal":380,"adultOnly":false,"cover":null,"ingredients":[{"name":"닭가슴살","amount":"150g","grams":150.0,"note":null,"group":null},{"name":"양파","amount":"50g(1/4개)","grams":50.0,"note":null,"group":null},{"name":"간장","amount":"10g(2작은술)","grams":10.0,"note":null,"group":null},{"name":"참기름","amount":"5g(1작은술)","grams":5.0,"note":null,"group":null},{"name":"통깨","amount":"약간","grams":null,"note":null,"group":null},{"name":"쪽파","amount":"5g","grams":5.0,"note":null,"group":"장식","role":"GARNISH"}],"steps":[{"text":"닭가슴살에 간장과 참기름을 버무린다."},{"text":"김 오른 찜기에 양파와 함께 20분간 찐다.","timerSeconds":1200},{"text":"쪽파와 통깨를 올린다."}],"tips":[],"source":{"kind":"PUBLIC_DATA","name":"식품의약품안전처 조리식품의 레시피 DB","url":"https://www.data.go.kr/data/15060073/openapi.do","license":"공공데이터 이용허락범위 제한 없음(출처 표시)","attribution":"식품의약품안전처 「조리식품의 레시피 DB」(COOKRCP01), 식품안전나라 / 공공데이터포털(data.go.kr/data/15060073)","originalId":"KR-MFDS-90004","originalLanguage":"ko"},"hash":"c6fe63455da98f2a5e4554762a0e6088"},
+  {"originalId":"WD-BASED-test-pancakes","sourceKey":"BASED","title":"간단 팬케이크","summary":"밀가루·우유·달걀로 굽는 팬케이크예요.","country":"US","category":"COOKING","course":"DESSERT","cookingMethod":"STIR_FRY","level":"EASY","minutes":15,"minutesEstimated":false,"servings":2,"officialKcal":null,"adultOnly":false,"cover":null,"ingredients":[{"name":"밀가루","amount":"1컵(120g)","grams":120.0,"note":null,"group":null},{"name":"우유","amount":"1컵(240ml)","grams":245.0,"note":null,"group":null},{"name":"달걀","amount":"1개","grams":50.0,"note":null,"group":null},{"name":"버터","amount":"1큰술","grams":14.0,"note":"굽는 용","group":null,"role":"OPTIONAL"}],"steps":[{"text":"밀가루, 우유, 달걀을 거품기로 섞어요."},{"text":"버터를 두른 팬에 한 국자씩 붓고 한 면에 2분씩 구워요.","timerSeconds":120}],"tips":[],"source":{"kind":"PUBLIC_DOMAIN","name":"based.cooking","url":"https://based.cooking/","license":"퍼블릭 도메인(Unlicense)","attribution":"based.cooking contributors — github.com/lukesmithxyz/based.cooking (퍼블릭 도메인 레시피를 솥담이 번역)","originalId":"WD-BASED-test-pancakes","originalLanguage":"en"},"original":{"language":"en","title":"Simple Pancakes","ingredients":["1 cup flour","1 cup milk","1 egg","1 tbsp butter"],"steps":["Whisk flour, milk and egg.","Fry ladlefuls in butter for 2 minutes per side."]},"hash":"b77554fec58ab89eedbc1c662126b0e8"},
+  {"originalId":"WD-BASED-test-rum-cake","sourceKey":"BASED","title":"럼 케이크","summary":"럼을 넣어 구운 촉촉한 케이크예요.","country":"US","category":"BAKING","course":"DESSERT","cookingMethod":"GRILL","level":"MEDIUM","minutes":60,"minutesEstimated":false,"servings":8,"officialKcal":null,"adultOnly":true,"cover":null,"ingredients":[{"name":"밀가루","amount":"2컵(240g)","grams":240.0,"note":null,"group":null},{"name":"설탕","amount":"1컵(200g)","grams":200.0,"note":null,"group":null},{"name":"다크 럼","amount":"120ml","grams":115.0,"note":null,"group":null},{"name":"달걀","amount":"3개","grams":150.0,"note":null,"group":null}],"steps":[{"text":"밀가루와 설탕을 섞어요."},{"text":"달걀과 럼을 넣어요."},{"text":"180도 오븐에서 40분 구워요.","timerSeconds":2400}],"tips":["술이 들어가요. 성인만 먹어요."],"source":{"kind":"PUBLIC_DOMAIN","name":"based.cooking","url":"https://based.cooking/","license":"퍼블릭 도메인(Unlicense)","attribution":"based.cooking contributors — github.com/lukesmithxyz/based.cooking (퍼블릭 도메인 레시피를 솥담이 번역)","originalId":"WD-BASED-test-rum-cake","originalLanguage":"en"},"original":{"language":"en","title":"Rum Cake","ingredients":["2 cups flour","1 cup sugar","1/2 cup dark rum","3 eggs"],"steps":["Mix flour and sugar.","Add eggs and rum.","Bake at 180C for 40 minutes."]},"hash":"b7d544ee96a77a9138088bebc14a8ff8"}
+ ]
+}

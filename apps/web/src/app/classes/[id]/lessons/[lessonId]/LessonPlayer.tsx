@@ -56,7 +56,7 @@ export function LessonPlayer({ classId, lessonId }: { classId: number; lessonId:
             <Video key={play.data.url} classId={classId} url={play.data.url} kind={play.data.kind} report={reportWatch} onExpired={play.reload}
               onEnded={() => { if (lesson && !lesson.completed) void markComplete(true); }} />
           ) : playErr === "plan" || playErr === "unauthorized" ? (
-            <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-[22px] glass p-6 text-center">
+            <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-[18px] glass p-6 text-center">
               <LockIcon size={32} />
               <p className="text-[17px] font-extrabold">{playErr === "unauthorized" ? "로그인하면 볼 수 있어요" : "이 강의는 잠겨 있어요"}</p>
               {playErr === "unauthorized"
@@ -72,7 +72,7 @@ export function LessonPlayer({ classId, lessonId }: { classId: number; lessonId:
           {lesson && canLearn && (
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <button type="button" onClick={() => markComplete(!lesson.completed)} disabled={done.busy} aria-pressed={!!lesson.completed}
-                className={`min-h-12 rounded-[28px] px-5 font-bold disabled:opacity-50 ${lesson.completed ? "bg-olive text-white" : "border border-line"}`}>
+                className={`min-h-12 rounded-[18px] px-5 font-bold disabled:opacity-50 ${lesson.completed ? "bg-olive text-white" : "border border-line"}`}>
                 {lesson.completed ? "✓ 다 봤어요" : "다 봤어요"}
               </button>
               {lesson.completed && <span className="text-[13px] text-muted">다시 누르면 ‘안 봤어요’로 돌려요. 영상을 끝까지 보면 저절로 체크돼요.</span>}
@@ -114,7 +114,7 @@ function Video({ classId, url, kind, report, onExpired, onEnded }: { classId: nu
 
   return (
     <div>
-      <video src={url} controls playsInline preload="metadata" className="aspect-video w-full rounded-[22px] bg-black"
+      <video src={url} controls playsInline preload="metadata" className="aspect-video w-full rounded-[18px] bg-black"
         onTimeUpdate={(e) => {
           const v = e.currentTarget;
           if (last.current !== null && !v.paused) {

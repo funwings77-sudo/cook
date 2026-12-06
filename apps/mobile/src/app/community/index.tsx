@@ -74,7 +74,7 @@ export default function Community() {
           </Text>
           {t.acceptedAnswerId ? (
             <View style={styles.flag}>
-              <Ionicons name="checkmark-circle" size={14} color={p.olive} />
+              <Ionicons name="checkmark-circle" size={14} color={p.success} />
               <Text variant="caption">채택</Text>
             </View>
           ) : null}

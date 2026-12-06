@@ -21,7 +21,7 @@ export function CertificateClient({ code }: { code: string }) {
           : <ErrorState error={q.error} onRetry={q.reload} />)
         : c ? (
           <>
-            <article className="rounded-[28px] border-2 border-line p-8 text-center print:border-black">
+            <article className="rounded-[18px] border-2 border-white/30 p-8 text-center print:border-black">
               <p className="text-[14px] font-bold tracking-widest text-muted">솥담 수료 확인서</p>
               <h1 className="mt-4 font-serif text-[32px] font-bold leading-tight">{c.userName}</h1>
               <p className="mt-3 text-[17px]">위 사람은 <b>{c.creatorName}</b>의 클래스</p>
@@ -36,7 +36,7 @@ export function CertificateClient({ code }: { code: string }) {
             </article>
             <p className="mt-3 text-center text-[13px] text-muted">이 페이지 주소로 누구나 확인할 수 있어요.</p>
             <div className="mt-4 flex justify-center print:hidden">
-              <button type="button" onClick={() => window.print()} className="min-h-12 rounded-[28px] glass px-6 font-bold">인쇄하기</button>
+              <button type="button" onClick={() => window.print()} className="min-h-12 rounded-[18px] glass px-6 font-bold">인쇄하기</button>
             </div>
           </>
         ) : null}

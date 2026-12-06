@@ -35,14 +35,14 @@ export function TeamBanner({ className = "mt-5" }: { className?: string }) {
 
   if (team.status === "INVITED") {
     return (
-      <div className={`anim-fade flex flex-wrap items-center gap-3 rounded-[22px] glass p-5 ${className}`}>
+      <div className={`anim-fade flex flex-wrap items-center gap-3 rounded-[18px] glass p-5 ${className}`}>
         <span aria-hidden className="text-2xl">🏢</span>
         <div className="min-w-0 flex-1">
           <p className="font-bold">‘{team.studio}’에서 팀 이용권 초대를 보냈어요</p>
           <p className="text-[14px] text-muted">받으면 회사가 낸 이용권으로 클래스를 볼 수 있어요.</p>
           {msg && <p role="status" className="mt-1 text-[14px] font-semibold">{msg}</p>}
         </div>
-        <button type="button" onClick={accept} disabled={busy} className="min-h-12 rounded-[28px] bg-inverse px-5 font-bold text-inverse-fg disabled:opacity-50">{busy ? "받는 중…" : "초대 받기"}</button>
+        <button type="button" onClick={accept} disabled={busy} className="min-h-12 rounded-[18px] bg-sage px-5 font-bold text-on-sage disabled:opacity-50">{busy ? "받는 중…" : "초대 받기"}</button>
       </div>
     );
   }

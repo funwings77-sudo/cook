@@ -21,7 +21,7 @@ export function GuidesClient() {
   return (
     <Screen className="max-w-3xl">
       <PageHead title="가이드" soft="한 번 배워 두면" strong="두고두고 쓰는 기본기" sub="한 번 배워 두면 모든 요리에 쓰는 기본기예요." />
-      <label className="mt-5 flex h-14 items-center gap-3 rounded-[28px] bg-stone px-5">
+      <label className="mt-5 flex h-14 items-center gap-3 rounded-[18px] bg-stone px-5">
         <SearchIcon size={20} className="text-muted" />
         <span className="sr-only">가이드 찾기</span>
         <input value={text} onChange={(e) => setText(e.target.value)} type="search" placeholder="예: 칼질, 누룩, 소금물" className="h-full flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted" />

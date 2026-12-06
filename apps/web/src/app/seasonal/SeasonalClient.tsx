@@ -27,7 +27,7 @@ export function SeasonalClient() {
       <div className="no-scrollbar -mx-[18px] mt-5 flex gap-2 overflow-x-auto px-[18px]" role="group" aria-label="달 고르기">
         {MONTHS.map((m) => (
           <button key={m} type="button" onClick={() => setMonth(m)} aria-pressed={month === m}
-            className={`min-h-12 min-w-12 shrink-0 rounded-full px-3 text-[15px] font-semibold ${month === m ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>{m}월</button>
+            className={`min-h-12 min-w-12 shrink-0 rounded-full px-3 text-[15px] font-semibold ${month === m ? "bg-sage text-on-sage" : "bg-stone"}`}>{m}월</button>
         ))}
       </div>
 
@@ -39,7 +39,7 @@ export function SeasonalClient() {
             {!f.solarTerms.length ? <p className="text-muted">이달의 절기 정보가 아직 없어요.</p> : (
               <div className="grid gap-3">
                 {f.solarTerms.map((t) => (
-                  <article key={t.name} className="rounded-[22px] glass p-5">
+                  <article key={t.name} className="rounded-[18px] glass p-5">
                     <p className="text-[13px] font-semibold text-muted">{dateText(t.date)}</p>
                     <h3 className="font-serif text-[22px] font-bold">{t.name}{t.hanja && <span className="ml-2 text-[15px] font-normal text-muted">{t.hanja}</span>}</h3>
                     <p className="mt-2 text-[15px]">{t.description}</p>
@@ -66,7 +66,7 @@ export function SeasonalClient() {
                 <SectionTitle action={<Link href="/drinks" className="min-h-12 px-2 text-[14px] font-semibold text-muted">음료 모두 보기</Link>}>절기·명절 음료</SectionTitle>
                 <ul className="grid gap-3">
                   {f.drinks.filter((d) => !d.alcoholic || adult).map((d) => (
-                    <li key={d.name} className="rounded-[22px] glass p-5">
+                    <li key={d.name} className="rounded-[18px] glass p-5">
                       <p className="text-[13px] font-semibold text-muted">{d.occasion} · {d.alcoholic ? "술" : "무알코올"}</p>
                       <h3 className="mt-0.5 font-serif text-[20px] font-bold">{d.name}</h3>
                       <p className="mt-1 text-[15px]">{d.description}</p>

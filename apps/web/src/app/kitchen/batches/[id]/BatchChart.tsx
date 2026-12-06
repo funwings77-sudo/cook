@@ -25,7 +25,7 @@ export function BatchChart({ logs, preferGravity }: { logs: FermentBatch["logs"]
       .filter((p) => Number.isFinite(p.t)).sort((a, b) => a.t - b.t);
   }, [logs, series]);
 
-  if (!available.length || !series) return <p className="rounded-[22px] glass p-5 text-[15px] text-muted">온도·비중·pH를 적으면 그래프로 보여 줘요.</p>;
+  if (!available.length || !series) return <p className="rounded-[18px] glass p-5 text-[15px] text-muted">온도·비중·pH를 적으면 그래프로 보여 줘요.</p>;
   const m = META[series];
   const vmin = Math.min(...pts.map((p) => p.v)), vmax = Math.max(...pts.map((p) => p.v));
   const pad = (vmax - vmin) * 0.1 || (series === "gravity" ? 0.005 : 1);
@@ -46,11 +46,11 @@ export function BatchChart({ logs, preferGravity }: { logs: FermentBatch["logs"]
         <div className="mb-2 flex gap-2" role="group" aria-label="그래프 값 고르기">
           {available.map((k) => (
             <button key={k} type="button" aria-pressed={series === k} onClick={() => { setPick(k); setHover(null); }}
-              className={`min-h-12 rounded-full px-4 text-[14px] font-semibold ${series === k ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>{META[k].label}</button>
+              className={`min-h-12 rounded-full px-4 text-[14px] font-semibold ${series === k ? "bg-sage text-on-sage" : "bg-stone"}`}>{META[k].label}</button>
           ))}
         </div>
       )}
-      <div className="relative rounded-[22px] glass p-2 text-fg">
+      <div className="relative rounded-[18px] glass p-2 text-fg">
         <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={summary} onMouseLeave={() => setHover(null)}>
           {ticks.map((v, i) => (
             <g key={i}>

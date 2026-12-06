@@ -32,7 +32,7 @@ export function StyleCard({ b, onChange }: { b: FermentBatch; onChange: (b: Ferm
   if (!styles.length) return null;
   const checks = b.styleCheck ?? {};
   return (
-    <section aria-label="스타일" className="mt-5 rounded-[22px] glass p-5">
+    <section aria-label="스타일" className="mt-5 rounded-[18px] glass p-5">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <label className="block flex-1">
           <span className="mb-1.5 block text-[15px] font-bold">스타일 <span className="text-[13px] font-semibold text-muted">솥담 자체 기준</span></span>
@@ -54,7 +54,7 @@ export function StyleCard({ b, onChange }: { b: FermentBatch; onChange: (b: Ferm
                   <dt className="text-[12px] text-muted">{label}</dt>
                   <dd className="text-[13px] font-semibold">{r}</dd>
                   <dd className="mt-1">
-                    {c ? <span className={`inline-flex rounded-full px-2 text-[12px] font-bold leading-5 ${c === "IN" ? "bg-olive text-white" : "border border-line bg-paper"}`}>{checkLabel[c]}</span>
+                    {c ? <span className={`inline-flex rounded-full px-2 text-[12px] font-bold leading-5 ${c === "IN" ? "bg-olive text-white" : "border border-white/20 bg-paper"}`}>{checkLabel[c]}</span>
                       : <span className="text-[12px] text-muted">기록 전</span>}
                   </dd>
                 </div>
@@ -92,7 +92,7 @@ export function DeviceCard({ b, onChange }: { b: FermentBatch; onChange: (b: Fer
   }
 
   return (
-    <section className="rounded-[22px] glass p-5">
+    <section className="rounded-[18px] glass p-5">
       <h2 className="font-extrabold">측정 기기 연결</h2>
       <p className="mt-1 text-[14px] text-muted">비중계·온도계 같은 기기가 이 주소로 측정값을 보내면 기록에 자동으로 쌓여요(1분에 1번까지).</p>
       {q.loading ? <Skeleton className="mt-3 h-20" />
@@ -162,7 +162,7 @@ export function ShareCard({ b }: { b: FermentBatch }) {
     if (r) setDone(r);
   }
   return (
-    <section className="rounded-[22px] glass p-5">
+    <section className="rounded-[18px] glass p-5">
       <h2 className="font-extrabold">레시피로 공유</h2>
       <p className="mt-1 text-[14px] text-muted">재료와 일정을 다른 사람이 복사해 쓸 수 있게 공개해요. 내 기록 사진·메모는 공개되지 않아요.</p>
       {blocked ? <p className="mt-3 text-[14px] font-semibold">술 레시피는 성인 확인을 한 사람만 공유할 수 있어요. <Link href="/me#adult" className="underline">성인 확인하기</Link></p>

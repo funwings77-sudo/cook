@@ -85,7 +85,10 @@ public class AdService {
         imp.setDeviceKey(key);
         imp.setServedDate(today);
         imp.setYm(Months.ym(imp.getServedAt()));
-        if (ctx != null) { imp.setContextRecipeId(ctx.getId()); imp.setContextCreatorId(ctx.getCreatorId()); }
+        if (ctx != null) { // v6 공개 레시피 화면 광고는 크리에이터 몫 배분 없음(시스템 계정)
+            imp.setContextRecipeId(ctx.getId());
+            if (!ctx.isPublicSource()) imp.setContextCreatorId(ctx.getCreatorId());
+        }
         if ("CPM".equals(c.getBillingModel())) charge(c, imp, p.cpmKrw() / 1000);
         c.setImpressions(c.getImpressions() + 1);
         impressions.save(imp);

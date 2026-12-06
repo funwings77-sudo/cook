@@ -30,7 +30,7 @@ function ClassCard({ c }: { c: ClassCourse }) {
   const { user } = useAuth();
   const included = c.includedInMaster && user?.plan === "MASTER";
   return (
-    <Link href={`/classes/${c.id}`} className="group block overflow-hidden rounded-[22px] glass">
+    <Link href={`/classes/${c.id}`} className="group block overflow-hidden rounded-[18px] glass">
       <div className="aspect-[16/9]"><Cover src={c.coverUrl} alt={c.title} /></div>
       <div className="p-5">
         <h2 className="font-serif text-lg font-bold">{c.title}</h2>
@@ -38,7 +38,7 @@ function ClassCard({ c }: { c: ClassCourse }) {
         <p className="mt-2 line-clamp-2 text-[15px]">{c.summary}</p>
         <div className="mt-4 flex items-center justify-between gap-3">
           <p className="font-extrabold">{included ? "마스터 구독에 포함" : won(c.priceKrw)}{c.includedInMaster && !included && <span className="block text-[13px] font-normal text-muted">마스터 구독이면 무료예요</span>}</p>
-          <span className="inline-flex min-h-12 items-center rounded-[28px] bg-stone px-5 text-[15px] font-bold">강의 보기</span>
+          <span className="inline-flex min-h-12 items-center rounded-[18px] bg-stone px-5 text-[15px] font-bold">강의 보기</span>
         </div>
       </div>
     </Link>

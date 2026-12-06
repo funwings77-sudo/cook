@@ -16,7 +16,7 @@ import { Cover } from "@/components/Cover";
 
 export function TesterCampaignCard({ c }: { c: TesterCampaign }) {
   return (
-    <Link href={`/testers/${c.id}`} className="block rounded-[22px] glass p-3">
+    <Link href={`/testers/${c.id}`} className="block rounded-[18px] glass p-3">
       <div className="relative aspect-[4/3] overflow-hidden rounded-[14px]">
         <Cover src={c.product.imageUrl} alt={c.product.title} />
         <AdLabel className="absolute left-2 top-2" />

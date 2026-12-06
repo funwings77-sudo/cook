@@ -24,6 +24,7 @@ function MasterInner({ children }: { children: React.ReactNode }) {
       items: [
         { href: "/master/guides", label: "가이드" },
         { href: "/master/ingredients", label: "재료 사전" },
+        { href: "/master/public-recipes", label: "공개 레시피" },
         { href: "/master/magazine", label: "매거진" },
         { href: "/master/lives", label: "라이브" },
       ],

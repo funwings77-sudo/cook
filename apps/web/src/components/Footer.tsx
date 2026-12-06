@@ -9,7 +9,7 @@ export function Footer() {
   if (isFocusMode(path)) return null;
   return (
     <footer className="px-[18px] pb-28 text-[12px] leading-relaxed text-muted">
-      <div className="glass space-y-2 rounded-[22px] p-4">
+      <div className="glass space-y-2 rounded-[18px] p-4">
         <p className="font-serif text-[16px] font-bold text-fg">솥담</p>
         <ul className="space-y-1">
           <li>영양 정보는 추정치예요. 건강 상태에 맞게 전문가와 상의해요.</li>
@@ -31,7 +31,7 @@ export function Footer() {
           <Link href="/shopping">장보기</Link>
           <Link href="/guides">가이드</Link>
           <Link href="/jobs">채용</Link>
-          <Link href="/credits">사진 출처</Link>
+          <Link href="/credits">사진·레시피 출처</Link>
           <span>이용약관</span>
           <span>개인정보처리방침</span>
         </p>

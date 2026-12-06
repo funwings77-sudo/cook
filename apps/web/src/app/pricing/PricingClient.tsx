@@ -41,10 +41,10 @@ export function PricingClient() {
     <Screen>
       <PageHead title="요금제" back="/me" soft="무료로도 충분하고," strong="더 쓰고 싶으면 구독" sub="무료로도 충분히 요리할 수 있어요. 더 많이 쓰고 싶을 때 구독해요." />
 
-      <div role="radiogroup" aria-label="결제 주기" className="mt-5 inline-flex rounded-[28px] bg-stone p-1">
+      <div role="radiogroup" aria-label="결제 주기" className="mt-5 inline-flex rounded-[18px] bg-stone p-1">
         {(["MONTHLY", "YEARLY"] as const).map((p) => (
           <button key={p} type="button" role="radio" aria-checked={period === p} onClick={() => setPeriod(p)}
-            className={`min-h-12 rounded-[24px] px-5 font-bold ${period === p ? "bg-inverse text-inverse-fg" : ""}`}>
+            className={`min-h-12 rounded-[24px] px-5 font-bold ${period === p ? "bg-sage text-on-sage" : ""}`}>
             {p === "MONTHLY" ? "매달" : `1년${maxSave > 0 ? ` · 최대 ${maxSave}% 아껴요` : ""}`}
           </button>
         ))}
@@ -63,7 +63,7 @@ export function PricingClient() {
             const price = period === "MONTHLY" ? p.monthlyKrw : p.yearlyKrw;
             const save = savings(p);
             return (
-              <article key={p.code} className={`flex flex-col rounded-[22px] p-5 ${p.code === featured ? "bg-olive text-white" : "bg-stone"}`}>
+              <article key={p.code} className={`flex flex-col rounded-[18px] p-5 ${p.code === featured ? "bg-olive text-white" : "bg-stone"}`}>
                 <h2 className="font-serif text-xl font-bold">{p.name}</h2>
                 <p className="mt-2 text-[28px] font-extrabold tracking-tight">
                   {p.code === "FREE" ? "₩0" : won(price)}
@@ -101,7 +101,7 @@ export function PricingClient() {
         </div>
       )}
 
-      <section className="mt-10 rounded-[22px] glass p-5 text-[15px]">
+      <section className="mt-10 rounded-[18px] glass p-5 text-[15px]">
         <h2 className="font-bold">무료로 쓸 수 있는 것 (솔직하게 알려 드려요)</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
           <li>무료 레시피는 처음부터 끝까지 다 볼 수 있고, 요리 모드·타이머·음성 명령도 다 돼요.</li>

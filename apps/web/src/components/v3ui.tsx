@@ -51,10 +51,10 @@ export function SafetyNotice({ title, children, className = "" }: { title: strin
 /** 구독이 필요할 때(402 PLAN_REQUIRED) 보여 주는 차분한 카드. */
 export function UpgradeCard({ reason, className = "" }: { reason?: string; className?: string }) {
   return (
-    <div className={`glass anim-fade rounded-[22px] p-5 ${className}`}>
+    <div className={`glass anim-fade rounded-[18px] p-5 ${className}`}>
       <p className="font-serif text-[18px] font-bold">구독하면 쓸 수 있어요</p>
       <p className="mt-1 text-[15px] text-muted">{reason ?? "이 기능은 구독 회원에게 열려 있어요."}</p>
-      <Link href="/pricing" className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-inverse px-5 font-bold text-inverse-fg">요금제 보기 <ArrowRight size={18} /></Link>
+      <Link href="/pricing" className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-sage px-5 font-bold text-on-sage">요금제 보기 <ArrowRight size={18} /></Link>
     </div>
   );
 }
@@ -140,7 +140,7 @@ export function StarInput({ value, onChange, label = "별점" }: { value: number
     <div role="radiogroup" aria-label={label} className="flex">
       {[1, 2, 3, 4, 5].map((n) => (
         <button key={n} type="button" role="radio" aria-checked={value === n} aria-label={`${n}점`} onClick={() => onChange(value === n ? 0 : n)}
-          className={`flex h-12 w-12 items-center justify-center text-[26px] ${n <= value ? "text-saffron" : "text-line"}`}>★</button>
+          className={`flex h-12 w-12 items-center justify-center text-[26px] ${n <= value ? "text-star" : "text-white/25"}`}>★</button>
       ))}
     </div>
   );
@@ -160,7 +160,7 @@ export function FilePick({ accept, label, onPick, disabled, multiple }: { accept
 /** 접히는 '자세히 보기' */
 export function Details({ summary = "자세히 보기", children, className = "" }: { summary?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <details className={`glass group rounded-[22px] ${className}`}>
+    <details className={`glass group rounded-[18px] ${className}`}>
       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-5 text-[15px] font-bold">
         {summary}<span aria-hidden className="transition-transform group-open:rotate-180">⌄</span>
       </summary>

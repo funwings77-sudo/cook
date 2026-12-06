@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { HomeIcon, PotIcon, SearchIcon, UserIcon } from "./Icons";
+import { CalendarIcon, FridgeIcon, HomeIcon, SearchIcon, UserIcon } from "./Icons";
 import { useTrackNavigation } from "./TopBar";
 import { useAuth } from "@/lib/auth";
 import { useUnreadCount } from "@/lib/notifications";
@@ -10,13 +10,15 @@ import { useUnreadCount } from "@/lib/notifications";
 const tabs = [
   { href: "/", label: "홈", Icon: HomeIcon },
   { href: "/search", label: "찾기", Icon: SearchIcon },
-  { href: "/kitchen", label: "내 주방", Icon: PotIcon },
+  { href: "/kitchen/cook-now", label: "냉장고털기", Icon: FridgeIcon },
+  { href: "/plan", label: "식단", Icon: CalendarIcon },
   { href: "/me", label: "나", Icon: UserIcon },
 ] as const;
-/** 자주 쓰는 것 — 홈 '바로 가기' 줄과 '나' 화면 목록에서 연다(DESIGN §10.1) */
+/** 자주 쓰는 것 — 홈 '바로 가기' 줄과 '나' 화면 목록에서 연다 */
 const daily = [
   { href: "/shopping", label: "장보기", emoji: "🛒" },
-  { href: "/plan", label: "식단", emoji: "🗓️" },
+  { href: "/kitchen", label: "내 주방", emoji: "🍲" },
+  { href: "/ai", label: "솥담 AI", emoji: "✦" },
   { href: "/community", label: "커뮤니티", emoji: "💬" },
   { href: "/shorts", label: "숏폼", emoji: "🎬" },
 ] as const;
@@ -46,32 +48,30 @@ export const isCookMode = (path: string | null) => !!path && /^\/recipes\/[^/]+\
 export const isFocusMode = (path: string | null) => isCookMode(path) || (!!path && path.startsWith("/checkout"));
 
 /**
- * 떠 있는 하단 탭(DESIGN §10.4): 잉크색 알약 막대 안에 흰 원형 아이콘.
- * 선택 탭만 sage 알약으로 늘어나 "흰 원 아이콘 + 글자". 화면 아래 16px, 앱 기둥 폭 안 가운데.
+ * 떠 있는 하단 탭(DESIGN §12.2): 면 알약 막대(높이 64) 안 5칸 아이콘 + 글자(홈·찾기·냉장고털기·식단·나). 선택 = 주황 아이콘+글자.
+ * 떨어진 ✦ 버튼은 없다 — AI는 홈 머리·찾기·레시피 상세에서 /ai 로 연다.
  */
 export function Nav() {
   const path = usePathname() ?? "/";
   const { user, ready } = useAuth();
   const unread = useUnreadCount(ready && !!user);
   useTrackNavigation();
-  // 레시피 상세는 하단 탭 대신 떠 있는 '요리 시작' 알약을 쓴다(DESIGN §10.4)
-  if (isFocusMode(path) || /^\/recipes\/[^/]+\/?$/.test(path)) return null;
+  // 레시피 상세는 하단 탭 대신 고정 '요리 시작' 버튼, AI 대화는 아래 입력창을 쓴다
+  if (isFocusMode(path) || /^\/recipes\/[^/]+\/?$/.test(path) || path === "/ai") return null;
 
   return (
-    <nav aria-label="주요 메뉴" className="in-col pointer-events-none fixed bottom-4 z-40 flex justify-center px-4" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
-      <div className="shadow-tab pointer-events-auto flex h-16 items-center gap-1.5 rounded-full bg-ink p-1.5 ring-1 ring-white/10">
+    <nav aria-label="주요 메뉴" className="in-col pointer-events-none fixed bottom-3 z-40 px-4" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+      <div className="shadow-tab pointer-events-auto grid h-16 grid-cols-5 items-center rounded-full border border-line bg-glass px-1.5">
         {tabs.map(({ href, label, Icon }) => {
-          const on = active(path, href);
+          const on = active(path, href) || (href === "/kitchen/cook-now" && path === "/fridge");
           const badge = href === "/me" && unread > 0;
-          const aria = badge ? `${label}, 안 읽은 알림 ${unread > 99 ? "99개 넘게" : `${unread}개`}` : label;
+          const aria = badge ? `${label}, 안 읽은 알림 ${unread > 99 ? "99개 넘게" : `${unread}개`}` : undefined;
           return (
             <Link key={href} href={href} aria-current={on ? "page" : undefined} aria-label={aria}
-              className={`relative flex h-[52px] items-center rounded-full transition-[background-color,padding] duration-200 ${on ? "gap-2 bg-sage pl-1 pr-4 text-on-sage" : ""}`}>
-              <span className={`flex h-12 w-12 items-center justify-center rounded-full bg-white text-ink ${on ? "h-11 w-11" : ""}`}>
-                <Icon size={21} />
-              </span>
-              {on && <span aria-hidden className="whitespace-nowrap text-[15px] font-bold">{label}</span>}
-              {badge && <span aria-hidden className="absolute right-0.5 top-0.5 h-3 w-3 rounded-full bg-sage ring-2 ring-ink" />}
+              className={`relative flex h-14 flex-col items-center justify-center gap-0.5 rounded-full transition-colors duration-200 ${on ? "text-sage" : "text-muted hover:text-fg"}`}>
+              <Icon size={22} strokeWidth={on ? 2.4 : 2} />
+              <span className={`whitespace-nowrap text-[11px] leading-none tracking-[-0.02em] ${on ? "font-bold" : "font-medium"}`}>{label}</span>
+              {badge && <span aria-hidden className="absolute right-[26%] top-2 h-2.5 w-2.5 rounded-full bg-sage ring-2 ring-[var(--glass)]" />}
             </Link>
           );
         })}

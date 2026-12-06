@@ -1,6 +1,7 @@
 import type { PantryEntry, PantryZone } from "@sotdam/shared";
 import { COMMON_SEASONINGS } from "@sotdam/shared";
 import { api } from "./api";
+import { readJson, writeJson } from "./storage";
 import { groupOf } from "@/app/kitchen/ingredients";
 
 /** v5 냉장고(두는 곳·양·기한) 도우미 — 화면 두 곳(내 주방, 지금 만들 수 있는 요리)이 같이 쓴다. */
@@ -67,3 +68,8 @@ export function daysLeft(date?: string): number | null {
   const t = new Date(); t.setHours(0, 0, 0, 0);
   return Math.round((d.getTime() - t.getTime()) / 86400000);
 }
+
+/** 로그인하지 않았을 때 이 기기에 적어 둔 냉장고(냉장고털기 화면이 쓴다) */
+const LOCAL_PANTRY_KEY = "cookNowItems";
+export const loadLocalPantry = (): PantryEntry[] => readJson<PantryEntry[]>(LOCAL_PANTRY_KEY, []).map(cleanEntry);
+export const saveLocalPantry = (items: PantryEntry[]) => writeJson(LOCAL_PANTRY_KEY, items.map(cleanEntry));

@@ -9,8 +9,8 @@ import { glass, r5, usePalette } from "./theme";
 export function Pill({ label, strong }: { label: string; strong?: boolean }) {
   const p = usePalette();
   return (
-    <View style={[styles.pill, strong ? { backgroundColor: p.primaryBg, borderColor: p.primaryBg } : glass(p)]}>
-      <Text variant="caption" color={strong ? p.primaryText : p.muted} numberOfLines={1}>
+    <View style={[styles.pill, strong ? { backgroundColor: p.accentSoft, borderColor: p.accent } : glass(p)]}>
+      <Text variant="caption" color={strong ? p.accent : p.muted} numberOfLines={1}>
         {label}
       </Text>
     </View>

@@ -66,12 +66,12 @@ function Apply({ job }: { job: Job }) {
   useEffect(() => setApplied(!!job.appliedByMe), [job.appliedByMe]);
 
   if (applied) {
-    return <ResultCard emoji="📨" title="지원했어요" summary="사업자가 확인하면 알림으로 알려 드려요." actions={<Link href="/me/applications" className="inline-flex min-h-12 items-center justify-center rounded-[28px] bg-stone font-bold">내 지원 내역</Link>} />;
+    return <ResultCard emoji="📨" title="지원했어요" summary="사업자가 확인하면 알림으로 알려 드려요." actions={<Link href="/me/applications" className="inline-flex min-h-12 items-center justify-center rounded-[18px] bg-stone font-bold">내 지원 내역</Link>} />;
   }
   if (job.status !== "OPEN") return null;
   if (!user) {
     return (
-      <section className="rounded-[22px] glass p-5">
+      <section className="rounded-[18px] glass p-5">
         <h2 className="font-extrabold">지원하기</h2>
         <p className="mt-1 text-[15px] text-muted">로그인하면 수료 확인서와 함께 지원할 수 있어요.</p>
         <div className="mt-3"><PrimaryButton onClick={() => router.push(`/login?next=${encodeURIComponent(pathname ?? "/jobs")}`)}>로그인하고 지원하기</PrimaryButton></div>
@@ -84,7 +84,7 @@ function Apply({ job }: { job: Job }) {
     if (r) setApplied(true);
   }
   return (
-    <section className="rounded-[22px] glass p-5">
+    <section className="rounded-[18px] glass p-5">
       <h2 className="font-extrabold">지원하기</h2>
       <form onSubmit={(e) => { e.preventDefault(); setConfirm(true); }} className="mt-3 space-y-3">
         <label className="block"><span className="mb-1 block text-[15px] font-bold">자기소개</span>

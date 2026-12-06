@@ -159,7 +159,7 @@ export default function Barcode() {
           <ResultCard icon="search-outline" title="찾지 못했어요" summary="솥담 마켓에 없는 상품이에요. 숫자를 다시 확인해 주세요." />
         )
       ) : null}
-      {added ? <PrimaryButton label="지금 만들 수 있는 요리 보기" onPress={() => router.push("/cook-now")} /> : null}
+      {added ? <PrimaryButton label="지금 만들 수 있는 요리 보기" onPress={() => router.navigate("/fridge")} /> : null}
       {added ? <SecondaryButton label="내 주방에서 보기" icon="basket-outline" onPress={() => router.push("/kitchen")} /> : null}
       <Text variant="caption" color={p.muted}>
         카메라 화면은 기기 안에서만 쓰고 저장하거나 보내지 않아요.

@@ -81,7 +81,7 @@ export function ShopClient() {
       {/* 좁은 화면: 장바구니 막대 → 시트 */}
       {count > 0 && (
         <div className="in-col fixed bottom-[96px] z-30 px-4">
-          <button type="button" onClick={() => setCartOpen(true)} className="anim-fade flex min-h-14 w-full items-center justify-between rounded-full bg-inverse px-6 font-bold text-inverse-fg shadow-[0_10px_30px_rgba(0,0,0,0.2)]">
+          <button type="button" onClick={() => setCartOpen(true)} className="anim-fade flex min-h-14 w-full items-center justify-between rounded-full bg-sage px-6 font-bold text-on-sage shadow-[0_10px_30px_rgba(0,0,0,0.2)]">
             <span>장바구니 {count}개</span><span>{won(total)}</span>
           </button>
         </div>
@@ -109,7 +109,7 @@ function CartPanel({ cart, bare }: { cart: ReturnType<typeof useCart>; bare?: bo
   }
 
   return (
-    <section className={bare ? "" : "rounded-[22px] border border-line p-5"}>
+    <section className={bare ? "" : "rounded-[18px] border border-line p-5"}>
       {!bare && <h2 className="text-lg font-extrabold">장바구니</h2>}
       {!cart.lines.length ? (
         <p className="mt-2 text-[15px] text-muted">{msg ?? "담은 상품이 없어요. ‘담기’를 눌러 골라요."}</p>
@@ -148,8 +148,8 @@ function CartPanel({ cart, bare }: { cart: ReturnType<typeof useCart>; bare?: bo
 
 function ProductCard({ p, inCart, onAdd, coupon }: { p: Product; inCart: number; onAdd: () => void; coupon?: boolean }) {
   return (
-    <article id={`product-${p.id}`} className="glass scroll-mt-24 rounded-[28px] p-2 shadow-soft">
-      <Link href={`/shop/${p.id}`} aria-label={`${p.title} 자세히 보기`} className="block aspect-square overflow-hidden rounded-[22px]"><Cover src={p.imageUrl} alt={p.title} category={p.category === "TRADITIONAL_LIQUOR" ? "FERMENTATION" : "COOKING"} /></Link>
+    <article id={`product-${p.id}`} className="glass scroll-mt-24 rounded-[18px] p-2 shadow-soft">
+      <Link href={`/shop/${p.id}`} aria-label={`${p.title} 자세히 보기`} className="block aspect-square overflow-hidden rounded-[18px]"><Cover src={p.imageUrl} alt={p.title} category={p.category === "TRADITIONAL_LIQUOR" ? "FERMENTATION" : "COOKING"} food={false} /></Link>
       <h2 className="mt-2 line-clamp-2 px-1 text-[16px] font-bold leading-snug"><Link href={`/shop/${p.id}`} className="hover:underline">{p.title}</Link></h2>
       <p className="px-1 text-[13px] text-muted">{p.seller.displayName}</p>
       <Stars value={p.rating} count={p.reviewCount} className="px-1" />

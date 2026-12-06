@@ -10,7 +10,42 @@ import { minutesText } from "@/lib/format";
 import { Cover } from "@/components/Cover";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { EstimateTag } from "@/components/v3ui";
+import { cookingMethodLabel, courseLabel } from "@/lib/labels";
 import { CheckIcon, ChevronDown, XIcon } from "@/components/Icons";
+
+/** 정렬(화면에서): 만들 수 있는 순 · 빠진 재료 적은 순 · 가진 재료 많이 쓰는 순 · 곧 기한 재료 먼저 · 시간 짧은 순 */
+export type CookSort = "FIT" | "MISSING" | "USES" | "EXPIRING" | "TIME";
+const SORTS: CookSort[] = ["FIT", "MISSING", "USES", "EXPIRING", "TIME"];
+const sortLabel: Record<CookSort, string> = { FIT: "만들 수 있는 순", MISSING: "빠진 재료 적은 순", USES: "가진 재료 많이 쓰는 순", EXPIRING: "곧 기한 재료 먼저", TIME: "시간 짧은 순" };
+const TIER_RANK = { READY: 0, ALMOST: 1, SHOPPING: 2 } as const;
+const fit = (a: CookableRecipe, b: CookableRecipe) => b.score - a.score || a.counts.missing - b.counts.missing;
+const byFit = (xs: CookableRecipe[]) => [...xs].sort(fit);
+export function sortCookable(xs: CookableRecipe[], sort: CookSort): CookableRecipe[] {
+  const list = [...xs];
+  const tier = (a: CookableRecipe, b: CookableRecipe) => TIER_RANK[a.tier] - TIER_RANK[b.tier];
+  switch (sort) {
+    case "MISSING": return list.sort((a, b) => a.counts.missing - b.counts.missing || tier(a, b) || fit(a, b));
+    case "USES": return list.sort((a, b) => (b.counts.have + b.counts.substitute) - (a.counts.have + a.counts.substitute) || fit(a, b));
+    case "EXPIRING": return list.sort((a, b) => b.usesExpiring.length - a.usesExpiring.length || b.score - a.score);
+    case "TIME": return list.sort((a, b) => a.recipe.minutes - b.recipe.minutes || tier(a, b) || fit(a, b));
+    default: return list.sort((a, b) => tier(a, b) || fit(a, b));
+  }
+}
+
+function SortBar({ sort, setSort }: { sort: CookSort; setSort: (s: CookSort) => void }) {
+  return (
+    <div className="mt-4">
+      <p id="sort-label" className="text-[13px] font-bold text-muted">정렬</p>
+      <div role="radiogroup" aria-labelledby="sort-label" className="no-scrollbar -mx-[18px] flex gap-2 overflow-x-auto px-[18px]">
+        {SORTS.map((k) => (
+          <button key={k} type="button" role="radio" aria-checked={sort === k} onClick={() => setSort(k)} className="group inline-flex min-h-12 shrink-0 items-center">
+            <span className={`inline-flex h-9 items-center whitespace-nowrap rounded-full border px-4 text-[14px] font-semibold ${sort === k ? "border-sage bg-sage text-on-sage" : "border-line text-muted group-hover:text-fg"}`}>{sortLabel[k]}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 type AddShopping = (lines: { name: string; amount?: string }[], from?: string) => void;
 
@@ -20,14 +55,15 @@ export function CookResults({ result, busy, error, onRetry, maxMissing, allowSub
   result: CookableResult | null; busy: boolean; error: unknown; onRetry: () => void;
   maxMissing: number; allowSubstitutes: boolean; onAllowSubstitutes: () => void; onRaiseMissing: () => void; onAddShopping: AddShopping;
 }) {
+  const [sort, setSort] = useState<CookSort>("FIT");
   if (error && !busy) {
     if (errorKind(error) === "limit") {
       return (
-        <div role="alert" className="glass mt-6 rounded-[28px] px-6 py-8 text-center">
+        <div role="alert" className="glass mt-6 rounded-[18px] px-6 py-8 text-center">
           <div aria-hidden className="text-4xl">⏳</div>
           <p className="mt-2 text-[17px] font-extrabold">조금 천천히 해 볼까요?</p>
           <p className="mt-1 text-[15px] text-muted">1분에 30번까지 살펴볼 수 있어요. 1분쯤 뒤에 다시 눌러 봐요.</p>
-          <button type="button" onClick={onRetry} className="mt-4 min-h-12 rounded-full bg-inverse px-6 font-bold text-inverse-fg">다시 해 보기</button>
+          <button type="button" onClick={onRetry} className="mt-4 min-h-12 rounded-full bg-sage px-6 font-bold text-on-sage">다시 해 보기</button>
         </div>
       );
     }
@@ -37,16 +73,18 @@ export function CookResults({ result, busy, error, onRetry, maxMissing, allowSub
     return (
       <div className="mt-6 space-y-3" aria-busy="true" aria-label="살펴보는 중이에요">
         <Skeleton className="h-6 w-2/3" />
-        {[0, 1, 2].map((i) => <Skeleton key={i} className="h-28 rounded-[28px]" />)}
+        {[0, 1, 2].map((i) => <Skeleton key={i} className="h-28 rounded-[18px]" />)}
       </div>
     );
   }
 
-  const total = result.ready.length + result.almost.length + result.shopping.length;
+  const all = [...result.ready, ...result.almost, ...result.shopping];
+  const total = all.length;
+  const sorted = sortCookable(all, sort);
   const recognizedOk = result.recognized.filter((r) => r.slug).length;
   return (
     <div className={`mt-6 transition-opacity ${busy ? "opacity-60" : ""}`} aria-busy={busy}>
-      <div role="status" className="glass rounded-[22px] p-4">
+      <div role="status" className="card p-4">
         <p className="text-[16px] font-extrabold">레시피 {result.analyzedRecipes.toLocaleString("ko-KR")}개를 살펴봤어요{busy ? " · 다시 살펴보는 중…" : ""}</p>
         <p className="mt-1 text-[14px] text-muted">
           알아본 재료 {recognizedOk}개{result.unrecognized.length ? ` · 사전에 없는 말 ${result.unrecognized.length}개(${result.unrecognized.slice(0, 3).join(", ")}${result.unrecognized.length > 3 ? " 등" : ""}, 이름으로 맞춰 봤어요)` : ""}
@@ -59,7 +97,7 @@ export function CookResults({ result, busy, error, onRetry, maxMissing, allowSub
           <EmptyState emoji="🥲" title="맞는 요리를 찾지 못했어요" body="조건을 조금 풀면 더 찾아볼 수 있어요."
             action={
               <div className="flex flex-col gap-2">
-                {!allowSubstitutes && <button type="button" onClick={onAllowSubstitutes} className="min-h-12 rounded-full bg-inverse px-5 font-bold text-inverse-fg">대체 재료 허용하기</button>}
+                {!allowSubstitutes && <button type="button" onClick={onAllowSubstitutes} className="min-h-12 rounded-full bg-sage px-5 font-bold text-on-sage">대체 재료 허용하기</button>}
                 {maxMissing < 5 && <button type="button" onClick={onRaiseMissing} className="glass min-h-12 rounded-full px-5 font-bold">빠져도 되는 재료 {maxMissing + 1}개로 늘리기</button>}
                 <p className="text-[13px] text-muted">재료를 더 적거나 ‘자세히’에서 시간·식단 조건을 풀어 봐도 좋아요.</p>
               </div>
@@ -67,12 +105,21 @@ export function CookResults({ result, busy, error, onRetry, maxMissing, allowSub
         </div>
       ) : (
         <>
-          <Tier id="ready" title="지금 바로 만들 수 있어요" emoji="🍳" list={result.ready} onAddShopping={onAddShopping}
-            empty="아직 바로 만들 수 있는 요리는 없어요. 아래에서 조금만 사면 되는 요리를 봐요." />
+          <SortBar sort={sort} setSort={setSort} />
+          {sort === "FIT" ? (
+            <>
+              <Tier id="ready" title="지금 바로 만들 수 있어요" emoji="🍳" list={byFit(result.ready)} onAddShopping={onAddShopping}
+                empty="아직 바로 만들 수 있는 요리는 없어요. 아래에서 조금만 사면 되는 요리를 봐요." />
+              <Tier id="almost" title={maxMissing <= 2 ? `${maxMissing === 1 ? "1개" : "1~2개"}만 있으면 돼요` : `${maxMissing}개까지만 있으면 돼요`} emoji="🛒" list={byFit(result.almost)} onAddShopping={onAddShopping}
+                empty="여기에 들어갈 요리가 없어요." />
+              <Tier id="shopping" title="장보면 만들 수 있어요" emoji="🧺" list={byFit(result.shopping)} onAddShopping={onAddShopping} collapsible />
+            </>
+          ) : (
+            <section aria-label={`${sortLabel[sort]}으로 본 요리`} className="mt-4">
+              <ul className="space-y-2.5">{sorted.map((c) => <CookRow key={c.recipe.id} c={c} onAddShopping={onAddShopping} />)}</ul>
+            </section>
+          )}
           {result.bestBuys.length > 0 && <BestBuys buys={result.bestBuys} onAddShopping={onAddShopping} />}
-          <Tier id="almost" title={maxMissing <= 2 ? `${maxMissing === 1 ? "1개" : "1~2개"}만 있으면 돼요` : `${maxMissing}개까지만 있으면 돼요`} emoji="🛒" list={result.almost} onAddShopping={onAddShopping}
-            empty="여기에 들어갈 요리가 없어요." />
-          <Tier id="shopping" title="장보면 만들 수 있어요" emoji="🧺" list={result.shopping} onAddShopping={onAddShopping} collapsible />
         </>
       )}
 
@@ -86,13 +133,13 @@ function Tier({ id, title, emoji, list, onAddShopping, empty, collapsible }: {
 }) {
   const [open, setOpen] = useState(!collapsible);
   const head = (
-    <span className="flex items-center gap-2 text-[19px] font-extrabold tracking-[-0.02em]">
+    <span className="flex items-center gap-2 text-[18px] font-extrabold tracking-[-0.02em]">
       <span aria-hidden>{emoji}</span>{title}
-      <span className="rounded-full bg-glass-strong px-2.5 py-0.5 text-[14px] font-bold ring-1 ring-line">{list.length}</span>
+      <span className="accent-soft rounded-full px-2.5 py-0.5 text-[13px] font-bold">{list.length}</span>
     </span>
   );
   return (
-    <section aria-labelledby={`tier-${id}`} className="mt-8">
+    <section aria-labelledby={`tier-${id}`} className="mt-6">
       {collapsible ? (
         <h2 id={`tier-${id}`}>
           <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls={`tier-list-${id}`} className="flex min-h-12 w-full items-center justify-between gap-2">
@@ -102,31 +149,23 @@ function Tier({ id, title, emoji, list, onAddShopping, empty, collapsible }: {
       ) : <h2 id={`tier-${id}`} className="mb-3">{head}</h2>}
       {open && (
         list.length === 0
-          ? (empty ? <p className="glass rounded-[22px] p-4 text-[15px] text-muted">{empty}</p> : null)
-          : <ul id={`tier-list-${id}`} className={`space-y-3 ${collapsible ? "mt-3" : ""}`}>{list.map((c) => <CookRow key={c.recipe.id} c={c} onAddShopping={onAddShopping} />)}</ul>
+          ? (empty ? <p className="glass rounded-[18px] p-4 text-[15px] text-muted">{empty}</p> : null)
+          : <ul id={`tier-list-${id}`} className={`space-y-2.5 ${collapsible ? "mt-3" : ""}`}>{list.map((c) => <CookRow key={c.recipe.id} c={c} onAddShopping={onAddShopping} />)}</ul>
       )}
     </section>
   );
 }
 
-function ScoreRing({ score }: { score: number }) {
-  const s = Math.max(0, Math.min(100, Math.round(score)));
-  const r = 20, len = 2 * Math.PI * r;
-  return (
-    <span className="relative flex h-14 w-14 shrink-0 items-center justify-center" aria-label={`맞춤 ${s}%`} role="img">
-      <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden className="-rotate-90">
-        <circle cx="28" cy="28" r={r} fill="none" strokeWidth="6" className="stroke-stone" />
-        <circle cx="28" cy="28" r={r} fill="none" strokeWidth="6" strokeLinecap="round" className="stroke-sage"
-          strokeDasharray={len} strokeDashoffset={len * (1 - s / 100)} />
-      </svg>
-      <span aria-hidden className="absolute text-[14px] font-extrabold">{s}</span>
-    </span>
-  );
+/** READY = 바로 가능(초록) · ALMOST = N개만 사면(주황 옅게) · SHOPPING = 장보기 */
+function TierBadge({ c }: { c: CookableRecipe }) {
+  if (c.tier === "READY") return <span className="shrink-0 rounded-full bg-ok-soft px-2 py-0.5 text-[11px] font-bold text-[#141414]">바로 가능</span>;
+  if (c.tier === "ALMOST") return <span className="accent-soft shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold">{c.counts.missing}개만 사면</span>;
+  return <span className="shrink-0 rounded-full border border-line px-2 py-0.5 text-[11px] font-bold text-muted">장보기</span>;
 }
 
 function Badge({ children, tone = "plain" }: { children: React.ReactNode; tone?: "plain" | "warn" | "sage" }) {
-  const cls = tone === "warn" ? "bg-saffron/25 text-fg" : tone === "sage" ? "bg-sage text-on-sage" : "bg-glass-strong ring-1 ring-line";
-  return <span className={`inline-flex min-h-7 items-center rounded-full px-2.5 text-[12px] font-bold ${cls}`}>{children}</span>;
+  const cls = tone === "warn" ? "accent-soft" : tone === "sage" ? "bg-ok-soft text-[#141414]" : "bg-glass-strong ring-1 ring-line";
+  return <span className={`inline-flex min-h-6 items-center rounded-full px-2 text-[11px] font-bold ${cls}`}>{children}</span>;
 }
 
 function CookRow({ c, onAddShopping }: { c: CookableRecipe; onAddShopping: AddShopping }) {
@@ -134,25 +173,36 @@ function CookRow({ c, onAddShopping }: { c: CookableRecipe; onAddShopping: AddSh
   const r = c.recipe;
   const missing = c.ingredients.filter((i) => i.status === "MISSING" && i.role !== "OPTIONAL");
   const bodyId = `cook-${r.id}`;
+  const haveN = Math.max(0, c.counts.total - c.counts.missing);
+  const pct = c.counts.total ? Math.round((haveN / c.counts.total) * 100) : 0;
   return (
-    <li className="glass overflow-hidden rounded-[28px] shadow-soft">
+    <li className="card overflow-hidden">
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls={bodyId} className="flex w-full gap-3 p-3 text-left">
-        <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-[18px]"><Cover src={r.coverUrl} alt="" category={r.category} iconSize={28} /></span>
+        <span className="relative h-[84px] w-[84px] shrink-0 overflow-hidden rounded-[14px]"><Cover src={r.coverUrl} alt="" category={r.category} iconSize={28} /></span>
         <span className="min-w-0 flex-1">
-          <span className="line-clamp-2 text-[16px] font-bold leading-snug">{r.title}</span>
-          <span className="mt-0.5 block text-[13px] text-muted">{minutesText(r.minutes)} · 맞춤 {Math.round(c.score)}%{c.missingCostKrw ? ` · 더 살 것 약 ${won(c.missingCostKrw)}(추정)` : ""}</span>
-          <span className="mt-1 line-clamp-2 block text-[14px]">{c.reason}</span>
-          <span className="mt-1.5 flex flex-wrap gap-1">
-            {c.usesExpiring.length > 0 && <Badge tone="warn">곧 기한 재료 사용</Badge>}
-            {c.counts.substitute > 0 && <Badge>대체 {c.counts.substitute}</Badge>}
-            {c.counts.missing > 0 && <Badge>부족 {c.counts.missing}</Badge>}
-            {c.counts.missing === 0 && <Badge tone="sage">재료 다 있어요</Badge>}
+          <span className="flex items-start gap-2">
+            <span className="line-clamp-2 flex-1 text-[16px] font-bold leading-snug">{r.title}</span>
+            <TierBadge c={c} />
           </span>
+          <span className="mt-0.5 block text-[12px] text-muted">{minutesText(r.minutes)} · 맞춤 {Math.round(c.score)}%{c.missingCostKrw ? ` · 더 살 것 약 ${won(c.missingCostKrw)}(추정)` : ""}</span>
+          {/* 맞춤 막대: 재료 N/M개 있어요 */}
+          <span className="mt-1.5 flex items-center gap-2">
+            <span aria-hidden className="h-1.5 flex-1 overflow-hidden rounded-full bg-glass-strong"><span className="block h-full rounded-full bg-sage" style={{ width: `${pct}%` }} /></span>
+            <span className="shrink-0 text-[12px] font-bold">재료 {haveN}/{c.counts.total}개 있어요</span>
+          </span>
+          {missing.length > 0
+            ? <span className="mt-1 line-clamp-1 block text-[12px] text-muted"><span className="font-semibold text-fg">빠진 재료</span> · {missing.map((m) => m.name).join(", ")}</span>
+            : <span className="mt-1 block text-[12px] font-semibold text-ok-soft">재료가 다 있어요</span>}
+          {(c.usesExpiring.length > 0 || c.counts.substitute > 0 || r.course) && (
+            <span className="mt-1 flex flex-wrap gap-1">
+              {c.usesExpiring.length > 0 && <Badge tone="warn">곧 기한 {c.usesExpiring.length}</Badge>}
+              {c.counts.substitute > 0 && <Badge>대체 {c.counts.substitute}</Badge>}
+              {r.course && <Badge>{courseLabel[r.course]}</Badge>}
+              {r.cookingMethod && r.cookingMethod !== "OTHER" && <Badge>{cookingMethodLabel[r.cookingMethod]}</Badge>}
+            </span>
+          )}
         </span>
-        <span className="flex flex-col items-center justify-between">
-          <ScoreRing score={c.score} />
-          <ChevronDown size={20} className={`text-muted transition-transform ${open ? "rotate-180" : ""}`} />
-        </span>
+        <ChevronDown size={20} className={`mt-1 shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
         <div id={bodyId} className="anim-fade border-t border-line px-4 pb-4 pt-3">
@@ -206,17 +256,17 @@ function IngLine({ m }: { m: IngredientMatch }) {
 
 function BestBuys({ buys, onAddShopping }: { buys: CookableResult["bestBuys"]; onAddShopping: AddShopping }) {
   return (
-    <section aria-labelledby="best-buys" className="mt-8 rounded-[28px] bg-inverse p-5 text-inverse-fg shadow-soft">
+    <section aria-labelledby="best-buys" className="card mt-6 p-4">
       <h2 id="best-buys" className="text-[18px] font-extrabold">이것만 사면</h2>
-      <p className="text-[13px] opacity-80">하나만 더 있으면 만들 수 있는 요리가 가장 많이 늘어나는 재료예요.</p>
+      <p className="text-[13px] text-muted">하나만 더 있으면 만들 수 있는 요리가 가장 많이 늘어나는 재료예요.</p>
       <ul className="mt-3 space-y-2">
         {buys.slice(0, 5).map((b) => (
-          <li key={b.slug ?? b.name} className="flex items-center gap-3 rounded-[22px] bg-white/10 p-3">
+          <li key={b.slug ?? b.name} className="surface2 flex items-center gap-3 rounded-[18px] p-3">
             <span className="min-w-0 flex-1 text-[15px]">
               <b>{b.name}</b>{josa(b.name, "을", "를")} 사면 <b>{b.unlocks}개</b>를 더 만들 수 있어요
-              {b.priceKrw !== undefined && <span className="block text-[13px] opacity-80">약 {won(b.priceKrw)}(추정)</span>}
+              {b.priceKrw !== undefined && <span className="block text-[13px] text-muted">약 {won(b.priceKrw)}(추정)</span>}
             </span>
-            <button type="button" onClick={() => onAddShopping([{ name: b.name }], "지금 만들 수 있는 요리")}
+            <button type="button" onClick={() => onAddShopping([{ name: b.name }], "냉장고털기")}
               className="min-h-12 shrink-0 rounded-full bg-sage px-4 text-[14px] font-bold text-on-sage">장보기 추가</button>
           </li>
         ))}
@@ -228,7 +278,7 @@ function BestBuys({ buys, onAddShopping }: { buys: CookableResult["bestBuys"]; o
 function HowWePicked() {
   const w = COOKABLE_WEIGHTS, m = COOKABLE_MATCH;
   return (
-    <details className="glass group mt-8 rounded-[22px] px-4">
+    <details className="card group mt-6 px-4">
       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-[15px] font-bold">
         어떻게 골랐나요?<ChevronDown size={20} className="transition-transform group-open:rotate-180" />
       </summary>

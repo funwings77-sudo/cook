@@ -29,7 +29,7 @@ export function GuideClient({ slug }: { slug: string }) {
 function Body({ g }: { g: Guide }) {
   return (
     <article className="mt-2">
-      {g.coverUrl && <div className="aspect-[16/9] overflow-hidden rounded-[22px]"><Cover src={g.coverUrl} alt={g.title} /></div>}
+      {g.coverUrl && <div className="aspect-[16/9] overflow-hidden rounded-[18px]"><Cover src={g.coverUrl} alt={g.title} /></div>}
       <div className="mt-4 flex flex-wrap gap-2">
         <Tag>{guideTypeLabel[g.type]}</Tag>
         {g.region && <Tag>{g.region}</Tag>}
@@ -49,8 +49,8 @@ function Body({ g }: { g: Guide }) {
         {g.sections.map((s, i) => (
           <section key={i}>
             <h2 className="font-serif text-[22px] font-bold">{s.heading}</h2>
-            {s.imageUrl && <div className="mt-3 aspect-[16/9] overflow-hidden rounded-[22px]"><Cover src={s.imageUrl} alt={s.heading} /></div>}
-            {s.videoUrl && <video src={s.videoUrl} controls muted playsInline preload="metadata" className="mt-3 aspect-video w-full rounded-[22px] bg-black" />}
+            {s.imageUrl && <div className="mt-3 aspect-[16/9] overflow-hidden rounded-[18px]"><Cover src={s.imageUrl} alt={s.heading} /></div>}
+            {s.videoUrl && <video src={s.videoUrl} controls muted playsInline preload="metadata" className="mt-3 aspect-video w-full rounded-[18px] bg-black" />}
             <p className="mt-3 whitespace-pre-line text-[16px] leading-7">{s.text}</p>
             {s.tip && <p className="mt-3 rounded-[14px] bg-stone px-4 py-3 text-[15px]"><b>도움말</b> · {s.tip}</p>}
           </section>

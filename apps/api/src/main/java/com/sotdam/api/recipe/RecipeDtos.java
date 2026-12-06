@@ -34,7 +34,21 @@ public final class RecipeDtos {
                              // v4(S1) 향토 지역 · 협찬 표시('광고')
                              String region, SponsorLabel sponsor,
                              // v4(S2) 페어링용 맛 태그(재료로 자동 판정)
-                             List<String> flavors) {}
+                             List<String> flavors,
+                             // v6 공개 레시피 출처 · 공식 1인분 열량(식약처) · 조리법
+                             RecipeSource source, Integer officialKcal, String cookingMethod) {}
+
+    /** v6: 레시피 출처(공개 데이터·퍼블릭 도메인). 크리에이터 레시피는 null. translated = 영어 원문을 솥담이 번역한 레시피 */
+    public record RecipeSource(String kind, String name, String license, String url, String attribution, Boolean translated) {
+        public static RecipeSource of(Recipe r) {
+            if (r.getSourceKind() == null) return null;
+            boolean tr = r.getOriginalLanguage() != null && !"ko".equals(r.getOriginalLanguage());
+            return new RecipeSource(r.getSourceKind(), r.getSourceName(), r.getSourceLicense(), r.getSourceUrl(), r.getSourceAttribution(), tr ? Boolean.TRUE : null);
+        }
+    }
+
+    /** v6: 번역 레시피의 원문('원문 보기') */
+    public record Original(String language, String title, List<String> ingredients, List<String> steps) {}
 
     /** v4(S1): 브랜드 협찬 레시피 표시(표시광고법상 '광고' 표기) */
     public record SponsorLabel(String brand, String label, long briefId) {
@@ -58,7 +72,10 @@ public final class RecipeDtos {
                                // v4(S1)
                                String region, SponsorLabel sponsor,
                                // v4(S2)
-                               List<String> flavors) {}
+                               List<String> flavors,
+                               // v6
+                               RecipeSource source, Integer officialKcal, String cookingMethod, Original original, List<String> tips,
+                               Boolean minutesEstimated) {}
 
     /** 스튜디오 작성·수정 요청 */
     public record RecipeInput(String title, String summary, String country, String category, String level, Integer minutes,

@@ -3,20 +3,20 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import type { Allergen, CookableQuery, CookableResult, Diet, PantryEntry, PantryZone } from "@sotdam/shared";
+import type { Allergen, CookableQuery, CookableResult, CookingMethod, Course, Diet, PantryEntry, PantryZone } from "@sotdam/shared";
 import { BASIC_SEASONINGS, COMMON_SEASONINGS } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync, useDebounced } from "@/lib/hooks";
-import { readJson, writeJson, addToShopping } from "@/lib/storage";
+import { addToShopping } from "@/lib/storage";
 import { errorMessage } from "@/lib/errors";
-import { UNITS, ZONES, cleanEntry, daysLeft, guessZone, loadPantryEntries, savePantryEntries, zoneEmoji, zoneLabel } from "@/lib/pantry";
-import { ALLERGENS, DIETS, allergenLabel, dietLabel } from "@/lib/labels";
-import { Chip, PrimaryButton, Screen, SecondaryButton, inputCls } from "@/components/ui";
-import { PageHead, useToast } from "@/components/v3ui";
+import { UNITS, ZONES, cleanEntry, daysLeft, guessZone, loadLocalPantry, loadPantryEntries, saveLocalPantry, savePantryEntries, zoneEmoji, zoneLabel } from "@/lib/pantry";
+import { ALLERGENS, COOKING_METHODS, DIETS, MAIN_COURSES, allergenLabel, cookingMethodLabel, courseLabel, dietLabel } from "@/lib/labels";
+import { Chip, Screen, SecondaryButton, inputCls } from "@/components/ui";
+import { useToast } from "@/components/v3ui";
 import { Sheet } from "@/components/Sheet";
 import { Skeleton } from "@/components/states";
-import { MinusIcon, PlusIcon, XIcon } from "@/components/Icons";
+import { FridgeIcon, MinusIcon, PlusIcon, XIcon } from "@/components/Icons";
 import { CookResults } from "./CookResults";
 
 /** 화면 안의 재료 한 줄: 서버 모양(PantryEntry) + 알아보기 상태 */
@@ -28,7 +28,6 @@ export type Item = PantryEntry & {
   checking?: boolean;
 };
 
-const LOCAL_KEY = "cookNowItems";
 const QUICK = ["달걀", "두부", "양파", "대파", "김치", "감자", "돼지고기", "밥"];
 const TIMES = [15, 30, 60];
 let seq = 0;
@@ -64,6 +63,9 @@ export function CookNowClient() {
   const [diets, setDiets] = useState<Diet[]>([]);
   const [allergenFree, setAllergenFree] = useState<Allergen[]>([]);
   const [includeInventory, setIncludeInventory] = useState(true);
+  // v6 음식 종류 · 조리법(고르지 않으면 모두)
+  const [course, setCourse] = useState<Course | null>(null);
+  const [method, setMethod] = useState<CookingMethod | null>(null);
   const [moreOpen, setMoreOpen] = useState(false);
 
   // ── 불러오기: 로그인이면 내 냉장고, 아니면 이 기기에 적어 둔 것 ──
@@ -71,7 +73,7 @@ export function CookNowClient() {
     if (!ready) return;
     setLoaded(false); setLoadErr(null);
     if (!user) {
-      setItems(readJson<PantryEntry[]>(LOCAL_KEY, []).map((e) => ({ ...cleanEntry(e), key: newKey() })));
+      setItems(loadLocalPantry().map((e) => ({ ...e, key: newKey() })));
       setLoaded(true);
       return;
     }
@@ -87,7 +89,7 @@ export function CookNowClient() {
   const entriesKey = JSON.stringify(entries);
   useEffect(() => {
     if (!loaded || !dirty.current) return;
-    if (!user) { writeJson(LOCAL_KEY, entries); return; }
+    if (!user) { saveLocalPantry(entries); return; }
     if (loadErr) return; // 불러오지 못했으면 빈 목록으로 덮어쓰지 않는다
     setSaveText("저장하는 중…");
     const t = setTimeout(async () => {
@@ -98,7 +100,9 @@ export function CookNowClient() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [entriesKey, loaded, user?.id, loadErr]);
 
-  const change = useCallback((fn: (xs: Item[]) => Item[]) => { dirty.current = true; setItems(fn); }, []);
+  // 처음 열었을 때(아직 안 고침): 로그인이면 빈 items를 보내 서버가 저장된 냉장고+재고를 합쳐 보게 한다
+  const [edited, setEdited] = useState(false);
+  const change = useCallback((fn: (xs: Item[]) => Item[]) => { dirty.current = true; setEdited(true); setItems(fn); }, []);
 
   /** 적은 말들을 넣고, 재료 사전으로 알아본다(오타·다른 이름·외국어). */
   const addTexts = useCallback((texts: string[], zone: PantryZone) => {
@@ -139,14 +143,17 @@ export function CookNowClient() {
 
   // ── 분석 ──
   const query: CookableQuery = useMemo(() => ({
-    items: entries,
-    useSaved: false, // 저장된 냉장고는 이미 화면에 불러와 items로 보낸다
+    // 로그인 + 아직 안 고침: items를 비워 서버가 저장된 냉장고(+재고)를 합친다. 고친 뒤에는 화면 목록을 그대로 보낸다.
+    items: user && !edited && !loadErr ? [] : entries,
+    useSaved: !!user && !edited && !loadErr,
+    limit: 50,
     includeInventory: user ? includeInventory : false,
     assumeBasics, allowSubstitutes, maxMissing,
     servings: servings ?? undefined, maxMinutes: maxMinutes ?? undefined,
     diets: diets.length ? diets : undefined, allergenFree: allergenFree.length ? allergenFree : undefined,
     exclude: exclude.length ? exclude : undefined,
-  }), [entries, user, includeInventory, assumeBasics, allowSubstitutes, maxMissing, servings, maxMinutes, diets, allergenFree, exclude]);
+    course: course ?? undefined, cookingMethod: method ?? undefined,
+  }), [entries, edited, loadErr, user, includeInventory, assumeBasics, allowSubstitutes, maxMissing, servings, maxMinutes, diets, allergenFree, exclude, course, method]);
   const queryKey = JSON.stringify(query);
   const debouncedKey = useDebounced(queryKey, 600);
   const [result, setResult] = useState<CookableResult | null>(null);
@@ -157,7 +164,7 @@ export function CookNowClient() {
 
   const analyze = useCallback(async (key: string) => {
     const q = JSON.parse(key) as CookableQuery;
-    if (!q.items?.length) { setResult(null); setErr(null); return; }
+    if (!q.items?.length && !q.useSaved) { setResult(null); setErr(null); return; }
     const id = ++reqId.current;
     setBusy(true); setErr(null);
     try {
@@ -191,35 +198,41 @@ export function CookNowClient() {
 
   return (
     <Screen>
-      <PageHead title="지금 만들 수 있는 요리" back="/kitchen" soft="가진 재료로" strong="지금 뭘 만들까요?"
-        sub="냉장고·냉동실·실온 재료와 양념을 적으면, 레시피마다 재료를 하나씩 맞춰 봐요." />
+      <header className="flex min-h-16 items-center gap-3 pt-2">
+        <span aria-hidden className="accent-soft flex h-11 w-11 shrink-0 items-center justify-center rounded-full"><FridgeIcon size={22} /></span>
+        <div className="min-w-0 flex-1 leading-tight">
+          <h1 className="text-[24px] font-extrabold tracking-[-0.03em]">냉장고털기</h1>
+          <p className="mt-0.5 truncate text-[13px] text-muted">우리 집 재료로 만들 수 있는 요리</p>
+        </div>
+        <Link href="/kitchen" className="inline-flex min-h-12 items-center px-2 text-[13px] font-semibold text-muted hover:text-fg">내 주방</Link>
+      </header>
 
       {!ready || !loaded ? <Skeleton className="mt-6 h-56" /> : (
         <>
           {!user && (
-            <p className="glass mt-4 rounded-[22px] p-4 text-[14px]">
+            <p className="glass mt-4 rounded-[18px] p-4 text-[14px]">
               로그인하지 않아도 쓸 수 있어요. 적은 재료는 이 기기에만 남아요. <Link href="/login?next=/kitchen/cook-now" className="font-bold underline">로그인</Link>하면 내 냉장고에 저장되고 재고도 같이 봐요.
             </p>
           )}
           {loadErr != null && (
-            <div role="alert" className="glass mt-4 rounded-[22px] p-4 text-[14px]">
+            <div role="alert" className="glass mt-4 rounded-[18px] p-4 text-[14px]">
               <p className="font-bold">내 냉장고를 불러오지 못했어요.</p>
               <p className="text-muted">{errorMessage(loadErr)} 지금 적는 재료로 분석은 할 수 있지만 저장은 하지 않아요.</p>
-              <button type="button" onClick={loadSaved} className="mt-2 min-h-12 rounded-full bg-inverse px-5 font-bold text-inverse-fg">다시 불러오기</button>
+              <button type="button" onClick={loadSaved} className="mt-2 min-h-12 rounded-full bg-sage px-5 font-bold text-on-sage">다시 불러오기</button>
             </div>
           )}
 
           {/* 두는 곳 탭 */}
-          <div role="tablist" aria-label="두는 곳" className="glass mt-5 grid grid-cols-4 gap-1 rounded-full p-1 shadow-soft">
+          <div role="tablist" aria-label="두는 곳" className="glass mt-3 grid grid-cols-4 gap-1 rounded-full p-1">
             {ZONES.map((z) => (
               <button key={z} role="tab" type="button" aria-selected={tab === z} aria-controls="zone-panel" onClick={() => setTab(z)}
                 className={`flex min-h-12 items-center justify-center gap-1 rounded-full px-1 text-[15px] font-bold transition-colors ${tab === z ? "bg-sage text-on-sage" : "text-fg"}`}>
-                {zoneLabel[z]}{counts[z] > 0 && <span className={`rounded-full px-1.5 text-[12px] ${tab === z ? "bg-white/25" : "bg-glass-strong"}`}>{counts[z]}</span>}
+                {zoneLabel[z]}{counts[z] > 0 && <span className={`rounded-full px-1.5 text-[12px] ${tab === z ? "bg-black/15" : "bg-glass-strong"}`}>{counts[z]}</span>}
               </button>
             ))}
           </div>
 
-          <section id="zone-panel" role="tabpanel" aria-label={zoneLabel[tab]} className="glass mt-3 rounded-[28px] p-4 shadow-soft">
+          <section id="zone-panel" role="tabpanel" aria-label={zoneLabel[tab]} className="card mt-3 p-4">
             <ItemInput zone={tab} onAddTexts={addTexts} onPick={addPicked} />
 
             {tab === "SEASONING" && (
@@ -240,10 +253,21 @@ export function CookNowClient() {
 
           {saveText && user && <p role="status" className="mt-2 text-[13px] text-muted">{saveText}</p>}
 
+          {/* 어떤 요리(음식 종류·조리법) — 고르지 않아도 돼요 */}
+          <div className="mt-4" role="group" aria-labelledby="kind-label">
+            <p id="kind-label" className="mb-2 text-[15px] font-bold">어떤 요리가 좋아요? <span className="text-[13px] font-normal text-muted">고르지 않아도 돼요</span></p>
+            <div className="no-scrollbar -mx-[18px] flex gap-2 overflow-x-auto px-[18px] pb-1" aria-label="음식 종류">
+              {MAIN_COURSES.map((c) => <Chip key={c} selected={course === c} onClick={() => setCourse(course === c ? null : c)}>{courseLabel[c]}</Chip>)}
+            </div>
+            <div className="no-scrollbar -mx-[18px] mt-2 flex gap-2 overflow-x-auto px-[18px] pb-1" aria-label="조리법">
+              {COOKING_METHODS.map((m) => <Chip key={m} selected={method === m} onClick={() => setMethod(method === m ? null : m)}>{cookingMethodLabel[m]}</Chip>)}
+            </div>
+          </div>
+
           {/* 자세히 */}
           <div className="mt-4">
             <button type="button" onClick={() => setMoreOpen((o) => !o)} aria-expanded={moreOpen} aria-controls="cook-options"
-              className={`min-h-12 rounded-full px-5 text-[15px] font-bold ${optCount ? "bg-inverse text-inverse-fg" : "glass"}`}>
+              className={`min-h-12 rounded-full px-5 text-[15px] font-bold ${optCount ? "bg-sage text-on-sage" : "glass"}`}>
               자세히{optCount ? ` ${optCount}` : ""} <span aria-hidden>{moreOpen ? "▴" : "▾"}</span>
             </button>
             {moreOpen && (
@@ -255,13 +279,13 @@ export function CookNowClient() {
             )}
           </div>
 
-          <div className="mt-4">
-            <PrimaryButton onClick={() => analyze(queryKey)} disabled={busy || !hasItems}>{busy ? "살펴보는 중…" : "분석하기"}</PrimaryButton>
-            <p className="mt-2 text-center text-[13px] text-muted">재료나 고르기를 바꾸면 알아서 다시 살펴봐요.</p>
+          <div className="mt-2 flex items-center justify-between gap-2">
+            <p className="text-[13px] text-muted">재료나 고르기를 바꾸면 알아서 다시 살펴봐요.</p>
+            <button type="button" onClick={() => analyze(queryKey)} disabled={busy || (!hasItems && !query.useSaved)} className="min-h-12 shrink-0 px-2 text-[14px] font-bold text-sage disabled:opacity-40">{busy ? "살펴보는 중…" : "다시 살펴보기"}</button>
           </div>
 
-          {!hasItems ? (
-            <div className="glass mt-6 rounded-[28px] px-5 py-8 text-center">
+          {!hasItems && !(query.useSaved && (busy || err || (result && result.ready.length + result.almost.length + result.shopping.length > 0))) ? (
+            <div className="glass mt-6 rounded-[18px] px-5 py-8 text-center">
               <div aria-hidden className="text-4xl">🧺</div>
               <p className="mt-2 text-[17px] font-extrabold">냉장고에 뭐가 있나요?</p>
               <p className="mt-1 text-[15px] text-muted">재료를 하나만 적어도 만들 수 있는 요리를 찾아 줘요. 자주 있는 재료부터 눌러 봐요.</p>
@@ -314,11 +338,11 @@ function ItemInput({ zone, onAddTexts, onPick }: { zone: PantryZone; onAddTexts:
             role="combobox" aria-expanded={focus && list.length > 0} aria-controls="ing-suggest" aria-autocomplete="list"
             className={inputCls} />
         </label>
-        <button type="submit" aria-label="넣기" disabled={!text.trim()} className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-inverse text-inverse-fg disabled:opacity-40"><PlusIcon size={22} /></button>
+        <button type="submit" aria-label="넣기" disabled={!text.trim()} className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-sage text-on-sage disabled:opacity-40"><PlusIcon size={22} /></button>
       </form>
       <p className="mt-1.5 px-1 text-[12px] text-muted">쉼표나 줄바꿈으로 여러 개를 한 번에 붙여 넣어도 돼요.</p>
       {focus && list.length > 0 && (
-        <ul id="ing-suggest" role="listbox" aria-label="재료 사전에서 찾은 것" className="absolute inset-x-0 top-[60px] z-20 overflow-hidden rounded-[22px] bg-paper shadow-soft ring-1 ring-line">
+        <ul id="ing-suggest" role="listbox" aria-label="재료 사전에서 찾은 것" className="absolute inset-x-0 top-[60px] z-20 overflow-hidden rounded-[18px] bg-paper shadow-soft ring-1 ring-line">
           {list.map((ing) => (
             <li key={ing.slug} role="option" aria-selected={false}>
               <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { onPick({ slug: ing.slug, name: ing.name }, zone); setText(""); }}
@@ -377,7 +401,7 @@ function SeasoningPanel({ items, assumeBasics, setAssumeBasics, onToggle }: { it
           const assumed = !on && assumeBasics && basics.includes(n);
           return (
             <button key={n} type="button" aria-pressed={on} onClick={() => onToggle(n)}
-              className={`flex min-h-12 flex-col items-center justify-center rounded-[18px] px-1 text-[14px] font-semibold ${on ? "bg-inverse text-inverse-fg" : assumed ? "border border-dashed border-sage bg-glass-strong" : "bg-glass-strong"}`}>
+              className={`flex min-h-12 flex-col items-center justify-center rounded-[18px] px-1 text-[14px] font-semibold ${on ? "bg-sage text-on-sage" : assumed ? "border border-dashed border-sage bg-glass-strong" : "bg-glass-strong"}`}>
               {on ? `✓ ${n}` : n}
               {assumed && <span className="text-[11px] font-normal text-muted">있다고 봐요</span>}
             </button>
@@ -433,7 +457,7 @@ function Options(p: {
     setWord("");
   }
   return (
-    <section id="cook-options" aria-label="자세히 고르기" className="glass anim-fade mt-3 space-y-5 rounded-[28px] p-5 shadow-soft">
+    <section id="cook-options" aria-label="자세히 고르기" className="glass anim-fade mt-3 space-y-5 rounded-[18px] p-5 shadow-soft">
       <div className="flex flex-wrap gap-5">
         <Stepper label="인원" value={p.servings} text={p.servings ? `${p.servings}명` : "상관없음"}
           decDisabled={!p.servings} onDec={() => p.setServings(p.servings && p.servings > 1 ? p.servings - 1 : null)}
@@ -525,7 +549,7 @@ function ItemSheet({ it, onClose, onChange, onRemove }: { it: Item | null; onClo
           </div>
           <div className="flex gap-2">
             <SecondaryButton onClick={onRemove} className="flex-1">이 재료 빼기</SecondaryButton>
-            <button type="button" onClick={onClose} className="min-h-12 flex-1 rounded-full bg-inverse px-5 font-bold text-inverse-fg">다 했어요</button>
+            <button type="button" onClick={onClose} className="min-h-12 flex-1 rounded-full bg-sage px-5 font-bold text-on-sage">다 했어요</button>
           </div>
         </div>
       )}

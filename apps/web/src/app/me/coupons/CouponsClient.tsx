@@ -36,9 +36,9 @@ export function CouponsClient() {
           : !user ? <LoginPrompt what="받은 쿠폰을 볼 수 있어요" next="/me/coupons" />
           : q.loading ? <div className="space-y-2">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-20" />)}</div>
           : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
-          : !q.data?.length ? <EmptyState emoji="🎟️" title={status === "USABLE" ? "쓸 수 있는 쿠폰이 없어요" : "받은 쿠폰이 없어요"} body="레시피 재료나 마켓 상품 화면에서 쿠폰을 받을 수 있어요." action={<Link href="/shop" className="inline-flex min-h-12 items-center rounded-[28px] bg-inverse px-6 font-bold text-inverse-fg">마켓 보기</Link>} />
+          : !q.data?.length ? <EmptyState emoji="🎟️" title={status === "USABLE" ? "쓸 수 있는 쿠폰이 없어요" : "받은 쿠폰이 없어요"} body="레시피 재료나 마켓 상품 화면에서 쿠폰을 받을 수 있어요." action={<Link href="/shop" className="inline-flex min-h-12 items-center rounded-[18px] bg-sage px-6 font-bold text-on-sage">마켓 보기</Link>} />
           : (
-            <ul className="divide-y divide-line rounded-[22px] glass">
+            <ul className="divide-y divide-line rounded-[18px] glass">
               {q.data.map((c) => {
                 const st = couponState(c);
                 return (

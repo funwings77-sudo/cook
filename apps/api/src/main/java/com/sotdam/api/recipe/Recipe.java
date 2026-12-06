@@ -75,6 +75,34 @@ public class Recipe {
     private String sponsorBrand;
     // v5: 재료 줄마다 무게(MAIN|SUB|SEASONING|GARNISH|OPTIONAL)를 재료 순서대로 |로 이은 것 — RecipeDerivation 이 채운다
     private String ingredientRoles = "";
+    // v6: 공개 레시피 출처(크리에이터 레시피는 모두 null) · 공식 열량 · 조리법 · 팁 · 원문(번역 레시피)
+    private String sourceKind;            // PUBLIC_DATA | PUBLIC_DOMAIN
+    private String sourceName;
+    private String sourceUrl;
+    private String sourceLicense;
+    private String sourceAttribution;
+    private String sourceOriginalId;      // KR-MFDS-00018 · WD-BASED-…
+    private String sourceHash;
+    private String originalLanguage;
+    @Convert(converter = RecipeJson.OriginalConv.class)
+    @Column(name = "original_json")
+    private RecipeDtos.Original original;
+    @Convert(converter = JsonConverters.StringList.class)
+    @Column(name = "tips_json")
+    private List<String> tips = new ArrayList<>();
+    private boolean minutesEstimated;
+    private Integer officialKcal;         // 식약처 공식 1인분 열량
+    private String cookingMethod;         // BOIL | STIR_FRY | STEAM | GRILL | FRY | OTHER
+    private Integer kcalPerServing;       // 공식 열량, 없으면 nutrition ÷ 인원 — 저장할 때 계산(거르기·정렬용)
+
+    public boolean isPublicSource() { return sourceKind != null; }
+
+    /** 1인분 열량: 공식 열량 → 영양(전체) ÷ 인원 → 모름 */
+    public static Integer kcalPerServingOf(Integer official, RecipeDtos.Nutrition n, int servings) {
+        if (official != null && official > 0) return official;
+        if (n == null || n.kcal() <= 0) return null;
+        return Math.round((float) n.kcal() / Math.max(1, servings));
+    }
 
     public List<String> toolList() { return codes(tools); }
     public void toolList(List<String> list) {
@@ -99,6 +127,7 @@ public class Recipe {
         if (d != null) d.accept(this);
         titleChosung = Chosung.of(title);
         ingredientNames = ingredients.stream().map(i -> i.name().toLowerCase()).collect(Collectors.joining("|", "|", "|"));
+        kcalPerServing = kcalPerServingOf(officialKcal, nutrition, servings);
         updatedAt = Instant.now();
     }
 

@@ -138,6 +138,10 @@ export default function Me() {
       ) : null}
 
       <View style={[styles.list, glass(p)]}>
+        <Row icon="restaurant-outline" label="내 주방 · 저장한 레시피 · 장보기" onPress={() => router.navigate("/kitchen")} />
+        <View style={[styles.divider, { backgroundColor: p.divider }]} />
+        <Row icon="sparkles-outline" label="솥담 AI에게 물어보기" onPress={() => router.push("/ai")} />
+        <View style={[styles.divider, { backgroundColor: p.divider }]} />
         <Row icon="file-tray-stacked-outline" label="레시피 박스" onPress={need("레시피 박스는 로그인하면 쓸 수 있어요.", () => router.push("/collections"))} />
         <View style={[styles.divider, { backgroundColor: p.divider }]} />
         <Row icon="create-outline" label="내 레시피" onPress={need("내 레시피는 로그인하면 쓸 수 있어요.", () => router.push("/my-recipes"))} />
@@ -170,7 +174,7 @@ export default function Me() {
         <View style={[styles.divider, { backgroundColor: p.divider }]} />
         <Row icon="bag-outline" label="장바구니" badge={cartCount} onPress={() => router.push("/cart")} />
         <View style={[styles.divider, { backgroundColor: p.divider }]} />
-        <Row icon="images-outline" label="사진 출처" onPress={() => router.push("/credits")} />
+        <Row icon="images-outline" label="사진·레시피 출처" onPress={() => router.push("/credits")} />
       </View>
 
       <Section title="구독">
@@ -253,7 +257,7 @@ export default function Me() {
                 {user?.adultVerified ? "확인했어요. 술 빚기 레시피를 볼 수 있어요." : "술 빚기·담금주는 성인 확인 뒤에 보여요."}
               </Text>
             </View>
-            {user?.adultVerified ? <Ionicons name="checkmark-circle" size={24} color={p.olive} /> : <Ionicons name="chevron-forward" size={22} color={p.muted} />}
+            {user?.adultVerified ? <Ionicons name="checkmark-circle" size={24} color={p.success} /> : <Ionicons name="chevron-forward" size={22} color={p.muted} />}
           </Pressable>
         </View>
       </Section>
@@ -287,13 +291,13 @@ function Row({ icon, label, badge, onPress }: { icon: keyof typeof Ionicons.glyp
   const p = usePalette();
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={badge ? `${label}, ${badge}개` : label} style={styles.navRow}>
-      <Ionicons name={icon} size={22} color={p.text} />
+      <Ionicons name={icon} size={22} color={p.accent} />
       <Text variant="body" style={{ flex: 1 }}>
         {label}
       </Text>
       {badge ? (
-        <View style={[styles.badge, { backgroundColor: p.text }]}>
-          <Text variant="caption" color={p.bg}>
+        <View style={[styles.badge, { backgroundColor: p.surface2 }]}>
+          <Text variant="caption" color={p.text}>
             {badge > 99 ? "99+" : badge}
           </Text>
         </View>
@@ -305,7 +309,7 @@ function Row({ icon, label, badge, onPress }: { icon: keyof typeof Ionicons.glyp
 
 const styles = StyleSheet.create({
   card: { borderRadius: radius.card, padding: 16, gap: 8, borderWidth: 1 },
-  list: { borderWidth: 1, borderRadius: 28, paddingHorizontal: 16 },
+  list: { borderWidth: 1, borderRadius: 18, paddingHorizontal: 16 },
   navRow: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56 },
   badge: { minWidth: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center", paddingHorizontal: 6 },
   rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },

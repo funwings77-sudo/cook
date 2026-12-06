@@ -14,7 +14,7 @@ import { SearchIcon } from "@/components/Icons";
 
 export function BrewRecipeRow({ r, adult }: { r: BrewRecipe; adult: boolean }) {
   return (
-    <Link href={`/brew-recipes/${r.id}`} className="block rounded-[22px] glass p-4">
+    <Link href={`/brew-recipes/${r.id}`} className="block rounded-[18px] glass p-4">
       <p className="text-[13px] font-semibold text-muted">{batchKindLabel[r.kind]}{r.style ? ` · ${r.style}` : ""}{r.volumeL ? ` · ${r.volumeL}L` : ""}</p>
       <h3 className="mt-0.5 font-serif text-[18px] font-bold leading-snug">{r.name}</h3>
       <p className="mt-1 line-clamp-2 text-[14px] text-muted">{r.summary}</p>
@@ -86,7 +86,7 @@ export function BrewRecipesClient() {
         <div className="mt-5">
           {mine.loading ? <Skeleton className="h-40" />
             : mine.error ? <ErrorState error={mine.error} onRetry={mine.reload} />
-            : !mine.data?.length ? <EmptyState emoji="📚" title="공유한 레시피가 없어요" body="내 주방의 발효 중인 병에서 '레시피로 공유'를 눌러 보세요." action={<Link href="/kitchen#batches" className="inline-flex min-h-12 items-center rounded-[28px] bg-inverse px-6 font-bold text-inverse-fg">내 배치 보기</Link>} />
+            : !mine.data?.length ? <EmptyState emoji="📚" title="공유한 레시피가 없어요" body="내 주방의 발효 중인 병에서 '레시피로 공유'를 눌러 보세요." action={<Link href="/kitchen#batches" className="inline-flex min-h-12 items-center rounded-[18px] bg-sage px-6 font-bold text-on-sage">내 배치 보기</Link>} />
             : <ul className="grid gap-3">{mine.data.map((r) => <li key={r.id}><BrewRecipeRow r={r} adult={adult} /></li>)}</ul>}
         </div>
       )}

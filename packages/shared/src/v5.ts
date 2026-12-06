@@ -75,6 +75,9 @@ export interface CookableQuery {
   allergenFree?: Allergen[];
   exclude?: string[]; // 빼고 싶은 재료
   limit?: number; // 묶음마다 최대 개수(기본 20, 최대 50)
+  course?: import("./types").Course; // v6 음식 종류
+  cookingMethod?: import("./v6").CookingMethod; // v6 조리법
+  source?: "PUBLIC" | "CREATOR"; // v6 출처
 }
 
 export interface CookableResult {

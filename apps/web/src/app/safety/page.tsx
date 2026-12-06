@@ -19,7 +19,7 @@ export default function SafetyPage() {
       <PageHead title="안전 수칙" soft="담금주·발효," strong="꼭 지킬 안전 수칙" sub="안전하게 만들려면 꼭 지켜요." />
       <ol className="mt-6 space-y-3">
         {rules.map((r, i) => (
-          <li key={i} className="flex gap-3 rounded-[22px] bg-stone p-4">
+          <li key={i} className="flex gap-3 rounded-[18px] bg-stone p-4">
             <span aria-hidden className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-tomato" />
             <span className="text-[16px]">{r}</span>
           </li>

@@ -127,7 +127,7 @@ export default function ThreadScreen() {
             <View key={a.id} style={[styles.answer, { borderColor: a.accepted ? p.olive : p.line }]}>
               {a.accepted ? (
                 <View style={styles.flag}>
-                  <Ionicons name="checkmark-circle" size={16} color={p.olive} />
+                  <Ionicons name="checkmark-circle" size={16} color={p.success} />
                   <Text variant="caption">질문한 사람이 채택했어요</Text>
                 </View>
               ) : null}

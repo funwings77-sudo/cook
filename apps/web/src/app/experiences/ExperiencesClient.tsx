@@ -25,7 +25,7 @@ export function ExperiencesClient() {
           : (
             <div className="grid gap-4">
               {list.map((e) => (
-                <Link key={e.id} href={`/experiences/${e.id}`} className="block overflow-hidden rounded-[22px] bg-stone">
+                <Link key={e.id} href={`/experiences/${e.id}`} className="block overflow-hidden rounded-[18px] bg-stone">
                   <div className="aspect-[16/9]"><Cover src={e.coverUrl} alt={e.title} category={e.adultOnly ? "FERMENTATION" : "COOKING"} /></div>
                   <div className="p-5">
                     <h2 className="font-serif text-lg font-bold">{e.title}</h2>

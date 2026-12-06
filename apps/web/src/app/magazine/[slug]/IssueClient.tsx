@@ -26,7 +26,7 @@ export function IssueClient({ slug }: { slug: string }) {
         : q.error ? <div className="mt-4">{errorKind(q.error) === "notfound" ? <EmptyState emoji="📰" title="이 호를 찾을 수 없어요" /> : <ErrorState error={q.error} onRetry={q.reload} />}</div>
         : m ? (
           <article className="mx-auto mt-2 max-w-2xl">
-            <div className="aspect-[16/9] overflow-hidden rounded-[22px]"><Cover src={m.coverUrl} alt={m.title} iconSize={56} /></div>
+            <div className="aspect-[16/9] overflow-hidden rounded-[18px]"><Cover src={m.coverUrl} alt={m.title} iconSize={56} /></div>
             <p className="mt-4 text-[14px] font-bold text-muted">{m.month}</p>
             <h1 className="font-serif text-[30px] font-bold leading-tight">{m.title}</h1>
             <p className="mt-3 text-[17px] leading-8 text-muted">{m.intro}</p>
@@ -43,7 +43,7 @@ export function IssueClient({ slug }: { slug: string }) {
               </section>
             ))}
             {m.locked && (
-              <button type="button" onClick={() => setPaywall(true)} className="mt-10 flex w-full items-center gap-4 rounded-[22px] glass p-5 text-left">
+              <button type="button" onClick={() => setPaywall(true)} className="mt-10 flex w-full items-center gap-4 rounded-[18px] glass p-5 text-left">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-stone"><LockIcon /></span>
                 <span className="flex-1">
                   <span className="block font-bold">나머지 이야기는 구독하면 볼 수 있어요</span>

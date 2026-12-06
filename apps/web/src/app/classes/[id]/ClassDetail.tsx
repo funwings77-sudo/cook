@@ -65,7 +65,7 @@ function Overview({ c, lessons, onBought }: { c: ClassCourse; lessons?: ClassLes
   const hasAll = lessons && lessons.access !== "NONE";
   return (
     <article>
-      <div className="aspect-[16/9] overflow-hidden rounded-[22px]"><Cover src={c.coverUrl} alt={c.title} /></div>
+      <div className="aspect-[16/9] overflow-hidden rounded-[18px]"><Cover src={c.coverUrl} alt={c.title} /></div>
       <h1 className="mt-4 font-serif text-[28px] font-bold leading-tight">{c.title}</h1>
       <p className="text-[15px] text-muted">{c.creator.displayName} · {c.lessons}강 · {minutesText(c.minutes)} · {level(c.level)}</p>
       <p className="mt-3 text-[16px]">{c.summary}</p>
@@ -116,7 +116,7 @@ function Progress({ classId, p, onIssued }: { classId: number; p: NonNullable<Cl
   const f = notEligible ? (err as ApiClientError).body.fields ?? {} : {};
   const remain = [f.remainingLessons && Number(f.remainingLessons) > 0 ? `강의 ${f.remainingLessons}개` : null, f.remainingAssignments && Number(f.remainingAssignments) > 0 ? `과제 ${f.remainingAssignments}개` : null].filter(Boolean);
   return (
-    <section aria-label="진도" className="mt-5 rounded-[22px] glass p-5">
+    <section aria-label="진도" className="mt-5 rounded-[18px] glass p-5">
       <div className="flex items-end justify-between">
         <p className="font-bold">{p.total}강 중 {p.completed}강 끝</p>
         <p className="text-[14px] text-muted">{Math.round(p.percent)}%</p>
@@ -125,10 +125,10 @@ function Progress({ classId, p, onIssued }: { classId: number; p: NonNullable<Cl
         <div className="h-full rounded-full bg-olive transition-[width] duration-300" style={{ width: `${Math.min(100, p.percent)}%` }} />
       </div>
       {code ? (
-        <Link href={`/certificates/${encodeURIComponent(code)}`} className="mt-4 inline-flex min-h-12 items-center rounded-[28px] bg-stone px-5 font-bold">🎓 수료 확인서 보기</Link>
+        <Link href={`/certificates/${encodeURIComponent(code)}`} className="mt-4 inline-flex min-h-12 items-center rounded-[18px] bg-stone px-5 font-bold">🎓 수료 확인서 보기</Link>
       ) : (
         <div className="mt-4">
-          <button type="button" onClick={claim} disabled={act.busy || p.percent < 100} className="min-h-12 rounded-[28px] glass px-5 font-bold disabled:opacity-50">
+          <button type="button" onClick={claim} disabled={act.busy || p.percent < 100} className="min-h-12 rounded-[18px] glass px-5 font-bold disabled:opacity-50">
             {act.busy ? "확인하는 중…" : "수료 확인서 받기"}
           </button>
           {p.percent < 100 && <p className="mt-1 text-[13px] text-muted">모든 강의를 보고 과제를 통과하면 받을 수 있어요.</p>}

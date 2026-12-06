@@ -25,7 +25,7 @@ export function joinWindow(l: LiveSession, now: number) {
 export function LiveCard({ l }: { l: LiveSession }) {
   const upcoming = l.status === "SCHEDULED";
   return (
-    <Link href={`/lives/${l.id}`} className="glass group flex gap-4 rounded-[28px] p-3 shadow-soft">
+    <Link href={`/lives/${l.id}`} className="glass group flex gap-4 rounded-[18px] p-3 shadow-soft">
       <div className="relative aspect-[4/3] w-32 shrink-0 overflow-hidden rounded-[14px]">
         <Cover src={l.coverUrl} alt={l.title} iconSize={28} />
         {l.status === "LIVE" && <span className="absolute left-2 top-2 rounded-full bg-inverse px-2 text-[12px] font-bold leading-5 text-inverse-fg">● 방송 중</span>}

@@ -44,7 +44,7 @@ export function JobsClient() {
   return (
     <Screen className="max-w-3xl">
       <PageHead title="채용" soft="주방에서 일할" strong="자리를 찾아요" sub="주방·제과·제빵·양조 일자리를 찾아요." action={<Link href="/me/applications" className="min-h-12 shrink-0 px-2 text-[14px] font-bold leading-[48px]">내 지원 내역</Link>} />
-      <label className="mt-5 flex h-14 items-center gap-3 rounded-[28px] bg-stone px-5">
+      <label className="mt-5 flex h-14 items-center gap-3 rounded-[18px] bg-stone px-5">
         <SearchIcon size={20} className="text-muted" />
         <span className="sr-only">공고 찾기</span>
         <input value={text} onChange={(e) => setText(e.target.value)} type="search" placeholder="예: 페이스트리, 한식 조리" className="h-full flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted" />
@@ -68,7 +68,7 @@ export function JobsClient() {
               <ul className="space-y-3">
                 {items.map((j) => (
                   <li key={j.id}>
-                    <Link href={`/jobs/${j.id}`} className={`block rounded-[22px] border p-5 ${j.featured ? "border-fg" : "border-line"}`}>
+                    <Link href={`/jobs/${j.id}`} className={`block rounded-[18px] border p-5 ${j.featured ? "border-fg" : "border-line"}`}>
                       <p className="flex flex-wrap items-center gap-1.5 text-[12px] font-bold">
                         {j.featured && <span className="rounded-full bg-tile-butter px-2 leading-5">추천 공고</span>}
                         <span className="rounded-full bg-stone px-2 leading-5">{jobRoleLabel[j.role]}</span>
@@ -81,7 +81,7 @@ export function JobsClient() {
                   </li>
                 ))}
               </ul>
-              {items.length < total && <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[28px] glass font-bold disabled:opacity-50">{loading ? "불러오는 중…" : "더 보기"}</button>}
+              {items.length < total && <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[18px] glass font-bold disabled:opacity-50">{loading ? "불러오는 중…" : "더 보기"}</button>}
             </>
           )}
       </div>

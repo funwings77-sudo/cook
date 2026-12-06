@@ -65,7 +65,7 @@ export interface CreatorSummary {
   handle: string;
   avatarUrl?: string;
   verified: boolean;
-  kind: "INDIVIDUAL" | "BUSINESS";
+  kind: "INDIVIDUAL" | "BUSINESS" | "SYSTEM"; // v6 SYSTEM: 시스템 계정 "솥담 공개 레시피"
 }
 export interface RecipeCard {
   id: number;
@@ -95,6 +95,10 @@ export interface RecipeCard {
   region?: string; // 향토 지역(예: "전라도", "Provence") — 나라 안 지역 필터
   sponsor?: import("./v4").SponsorLabel; // 브랜드 협찬 레시피면 '광고' 표시
   flavors?: import("./v4").FlavorTag[]; // 재료로 자동 판정(페어링용)
+  // v6 공개 레시피
+  source?: import("./v6").RecipeSource; // 공개 레시피 출처(크리에이터 레시피는 없음)
+  officialKcal?: number; // 식약처 공식 1인분 열량('공식' 표시). 그 밖의 영양은 추정
+  cookingMethod?: import("./v6").CookingMethod;
 }
 export interface RecipeDetail extends RecipeCard {
   summary: string;
@@ -112,6 +116,10 @@ export interface RecipeDetail extends RecipeCard {
   perServing?: { kcal: number; carbs: number; protein: number; fat: number; sodiumMg: number }; // 1인분
   ownerOnly?: boolean; // PRIVATE 레시피(가져온 레시피)
   sourceUrl?: string; // 가져온 레시피의 원문 링크
+  // v6
+  original?: import("./v6").RecipeOriginal; // 번역 레시피에만('원문 보기'), 잠긴 레시피에는 없음
+  tips?: string[]; // 요리 팁
+  minutesEstimated?: boolean; // 조리 시간이 원본에 없어 추정한 값
 }
 export type EngagementType = "QUALIFIED_VIEW" | "SAVE" | "COOK_START" | "COOK_COMPLETE" | "RATE";
 

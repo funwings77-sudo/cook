@@ -1,0 +1,402 @@
+[
+ {
+  "source": "MFDS_COOKRCP01",
+  "country": "대한민국",
+  "cuisine": "Korean",
+  "language": "ko",
+  "servings": "1인분",
+  "prep_time": "",
+  "cook_time": "",
+  "tags": [],
+  "source_url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=COOKRCP01",
+  "license": "공공데이터포털 이용허락범위 제한 없음",
+  "attribution": "식품의약품안전처 조리식품의 레시피 DB(시험용 가짜 데이터)",
+  "recipe_id": "KR-MFDS-90001",
+  "source_id": "90001",
+  "title": "고구마맛탕",
+  "category": "반찬",
+  "method": "튀기기",
+  "kcal_per_serving": 250,
+  "ingredients_raw": "고구마맛탕\n고구마 100g(1/2개), 식용유 200ml(1컵)\n양념장\n설탕 20g(1⅓큰술), 물엿 15g(1큰술), 검은깨 약간",
+  "ingredients": [],
+  "steps": [
+   {
+    "order": 1,
+    "text": "고구마는 껍질을 벗겨 한입 크기로 썬다.",
+    "image_url": "https://example.invalid/step.png",
+    "image_file": ""
+   },
+   {
+    "order": 2,
+    "text": "170도 기름에 5분간 튀긴다.",
+    "image_url": "https://example.invalid/step.png",
+    "image_file": ""
+   },
+   {
+    "order": 3,
+    "text": "팬에 설탕과 물엿을 녹여 고구마를 버무리고 검은깨를 뿌린다.",
+    "image_url": "https://example.invalid/step.png",
+    "image_file": ""
+   }
+  ],
+  "main_image_file": "images/kr/90001.webp"
+ },
+ {
+  "source": "MFDS_COOKRCP01",
+  "country": "대한민국",
+  "cuisine": "Korean",
+  "language": "ko",
+  "servings": "1인분",
+  "prep_time": "",
+  "cook_time": "",
+  "tags": [],
+  "source_url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=COOKRCP01",
+  "license": "공공데이터포털 이용허락범위 제한 없음",
+  "attribution": "식품의약품안전처 조리식품의 레시피 DB(시험용 가짜 데이터)",
+  "recipe_id": "KR-MFDS-90002",
+  "source_id": "90002",
+  "title": "두부된장국",
+  "category": "국&찌개",
+  "method": "끓이기",
+  "kcal_per_serving": 120,
+  "ingredients_raw": "두부 100g(1/3모), 애호박 50g, 된장 20g(1큰술), 대파 10g, 물 400ml(2컵), 솥담시험잎 5g",
+  "ingredients": [],
+  "steps": [
+   {
+    "order": 1,
+    "text": "냄비에 물을 붓고 된장을 푼다.",
+    "image_url": "https://example.invalid/step.png",
+    "image_file": ""
+   },
+   {
+    "order": 2,
+    "text": "애호박과 두부를 넣고 10분간 끓인다.",
+    "image_url": "https://example.invalid/step.png",
+    "image_file": ""
+   },
+   {
+    "order": 3,
+    "text": "대파와 솥담시험잎을 넣고 한소끔 더 끓인다.",
+    "image_url": "https://example.invalid/step.png",
+    "image_file": ""
+   }
+  ],
+  "main_image_file": "images/kr/90002.webp"
+ },
+ {
+  "source": "MFDS_COOKRCP01",
+  "country": "대한민국",
+  "cuisine": "Korean",
+  "language": "ko",
+  "servings": "1인분",
+  "prep_time": "",
+  "cook_time": "",
+  "tags": [],
+  "source_url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=COOKRCP01",
+  "license": "공공데이터포털 이용허락범위 제한 없음",
+  "attribution": "식품의약품안전처 조리식품의 레시피 DB(시험용 가짜 데이터)",
+  "recipe_id": "KR-MFDS-90003",
+  "source_id": "90003",
+  "title": "두부 된장국",
+  "category": "국&찌개",
+  "method": "끓이기",
+  "kcal_per_serving": 118,
+  "ingredients_raw": "두부 100g, 애호박 50g, 된장 20g, 대파 10g, 물 400ml, 솥담시험잎 5g",
+  "ingredients": [],
+  "steps": [
+   {
+    "order": 1,
+    "text": "물에 된장을 푼다.",
+    "image_url": "https://example.invalid/step.png",
+    "image_file": ""
+   },
+   {
+    "order": 2,
+    "text": "재료를 넣고 끓인다.",
+    "image_url": "https://example.invalid/step.png",
+    "image_file": ""
+   }
+  ],
+  "main_image_file": "images/kr/90003.webp"
+ },
+ {
+  "source": "MFDS_COOKRCP01",
+  "country": "대한민국",
+  "cuisine": "Korean",
+  "language": "ko",
+  "servings": "1인분",
+  "prep_time": "",
+  "cook_time": "",
+  "tags": [],
+  "source_url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=COOKRCP01",
+  "license": "공공데이터포털 이용허락범위 제한 없음",
+  "attribution": "식품의약품안전처 조리식품의 레시피 DB(시험용 가짜 데이터)",
+  "recipe_id": "KR-MFDS-90004",
+  "source_id": "90004",
+  "title": "닭가슴살찜",
+  "category": "일품",
+  "method": "찌기",
+  "kcal_per_serving": 380,
+  "ingredients_raw": "닭가슴살 150g, 양파 50g(1/4개), 간장 10g(2작은술), 참기름 5g(1작은술), 통깨 약간 장식\n쪽파 5g",
+  "ingredients": [],
+  "steps": [
+   {
+    "order": 1,
+    "text": "닭가슴살에 간장과 참기름을 버무린다.",
+    "image_url": "https://example.invalid/step.png",
+    "image_file": ""
+   },
+   {
+    "order": 2,
+    "text": "김 오른 찜기에 양파와 함께 20분간 찐다.",
+    "image_url": "https://example.invalid/step.png",
+    "image_file": ""
+   },
+   {
+    "order": 3,
+    "text": "쪽파와 통깨를 올린다.",
+    "image_url": "https://example.invalid/step.png",
+    "image_file": ""
+   }
+  ],
+  "main_image_file": "images/kr/90004.webp"
+ },
+ {
+  "source": "MFDS_COOKRCP01",
+  "country": "대한민국",
+  "cuisine": "Korean",
+  "language": "ko",
+  "servings": "1인분",
+  "prep_time": "",
+  "cook_time": "",
+  "tags": [],
+  "source_url": "https://www.foodsafetykorea.go.kr/api/openApiInfo.do?svc_no=COOKRCP01",
+  "license": "공공데이터포털 이용허락범위 제한 없음",
+  "attribution": "식품의약품안전처 조리식품의 레시피 DB(시험용 가짜 데이터)",
+  "recipe_id": "KR-MFDS-90005",
+  "source_id": "90005",
+  "title": "집에서 만드는 소주",
+  "category": "기타",
+  "method": "기타",
+  "kcal_per_serving": 90,
+  "ingredients_raw": "쌀 1000g, 누룩 200g, 물 1500ml",
+  "ingredients": [],
+  "steps": [
+   {
+    "order": 1,
+    "text": "쌀로 술을 빚는다.",
+    "image_url": "https://example.invalid/step.png",
+    "image_file": ""
+   },
+   {
+    "order": 2,
+    "text": "다 익은 술을 증류한다.",
+    "image_url": "https://example.invalid/step.png",
+    "image_file": ""
+   }
+  ],
+  "main_image_file": "images/kr/90005.webp"
+ },
+ {
+  "country": "",
+  "cuisine": "",
+  "language": "en",
+  "category": "",
+  "method": "",
+  "prep_time": "",
+  "cook_time": "",
+  "kcal_per_serving": null,
+  "tags": [],
+  "license": "Public Domain",
+  "attribution": "test",
+  "recipe_id": "WD-BASED-test-rum-cake",
+  "source": "based.cooking",
+  "source_id": "test-rum-cake",
+  "title": "Rum Cake",
+  "servings": "8",
+  "ingredients_raw": "2 cups flour\n1 cup sugar\n1/2 cup dark rum\n3 eggs",
+  "ingredients": [
+   {
+    "group": "",
+    "name": "2 cups flour",
+    "amount": ""
+   },
+   {
+    "group": "",
+    "name": "1 cup sugar",
+    "amount": ""
+   },
+   {
+    "group": "",
+    "name": "1/2 cup dark rum",
+    "amount": ""
+   },
+   {
+    "group": "",
+    "name": "3 eggs",
+    "amount": ""
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "text": "Mix flour and sugar.",
+    "image_url": "",
+    "image_file": ""
+   },
+   {
+    "order": 2,
+    "text": "Add eggs and rum.",
+    "image_url": "",
+    "image_file": ""
+   },
+   {
+    "order": 3,
+    "text": "Bake at 180C for 40 minutes.",
+    "image_url": "",
+    "image_file": ""
+   }
+  ],
+  "main_image_file": "",
+  "source_url": "https://example.invalid/WD-BASED-test-rum-cake"
+ },
+ {
+  "country": "",
+  "cuisine": "",
+  "language": "en",
+  "category": "",
+  "method": "",
+  "prep_time": "",
+  "cook_time": "",
+  "kcal_per_serving": null,
+  "tags": [],
+  "license": "Public Domain",
+  "attribution": "test",
+  "recipe_id": "WD-BASED-test-pancakes",
+  "source": "based.cooking",
+  "source_id": "test-pancakes",
+  "title": "Simple Pancakes",
+  "servings": "2",
+  "ingredients_raw": "1 cup flour\n1 cup milk\n1 egg\n1 tbsp butter",
+  "ingredients": [
+   {
+    "group": "",
+    "name": "1 cup flour",
+    "amount": ""
+   },
+   {
+    "group": "",
+    "name": "1 cup milk",
+    "amount": ""
+   },
+   {
+    "group": "",
+    "name": "1 egg",
+    "amount": ""
+   },
+   {
+    "group": "",
+    "name": "1 tbsp butter",
+    "amount": ""
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "text": "Whisk flour, milk and egg.",
+    "image_url": "",
+    "image_file": ""
+   },
+   {
+    "order": 2,
+    "text": "Fry ladlefuls in butter for 2 minutes per side.",
+    "image_url": "",
+    "image_file": ""
+   }
+  ],
+  "main_image_file": "",
+  "source_url": "https://example.invalid/WD-BASED-test-pancakes"
+ },
+ {
+  "country": "",
+  "cuisine": "",
+  "language": "en",
+  "category": "",
+  "method": "",
+  "prep_time": "",
+  "cook_time": "",
+  "kcal_per_serving": null,
+  "tags": [],
+  "license": "Public Domain",
+  "attribution": "test",
+  "recipe_id": "WD-DANMUNZ-test-skipme",
+  "source": "danmunz/recipes",
+  "source_id": "test-skipme",
+  "title": "Raw Egg Nog",
+  "servings": "",
+  "ingredients_raw": "4 raw eggs\n1 cup milk",
+  "ingredients": [
+   {
+    "group": "",
+    "name": "4 raw eggs",
+    "amount": ""
+   },
+   {
+    "group": "",
+    "name": "1 cup milk",
+    "amount": ""
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "text": "Whisk.",
+    "image_url": "",
+    "image_file": ""
+   }
+  ],
+  "main_image_file": "",
+  "source_url": "https://example.invalid/WD-DANMUNZ-test-skipme"
+ },
+ {
+  "country": "",
+  "cuisine": "",
+  "language": "en",
+  "category": "",
+  "method": "",
+  "prep_time": "",
+  "cook_time": "",
+  "kcal_per_serving": null,
+  "tags": [],
+  "license": "Public Domain",
+  "attribution": "test",
+  "recipe_id": "WD-BASED-test-untranslated",
+  "source": "based.cooking",
+  "source_id": "test-untranslated",
+  "title": "Untranslated Stew",
+  "servings": "2",
+  "ingredients_raw": "1 onion\n2 carrots",
+  "ingredients": [
+   {
+    "group": "",
+    "name": "1 onion",
+    "amount": ""
+   },
+   {
+    "group": "",
+    "name": "2 carrots",
+    "amount": ""
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "text": "Cook.",
+    "image_url": "",
+    "image_file": ""
+   }
+  ],
+  "main_image_file": "",
+  "source_url": "https://example.invalid/WD-BASED-test-untranslated"
+ }
+]

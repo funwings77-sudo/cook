@@ -67,8 +67,8 @@ export function CommunityClient() {
   return (
     <Screen className="max-w-3xl">
       <PageHead title="커뮤니티" soft="막히면 묻고," strong="아는 건 나눠요" sub="막히는 곳을 물어보고, 아는 걸 나눠요."
-        action={<button type="button" onClick={openAsk} className="min-h-12 shrink-0 rounded-[28px] bg-inverse px-5 font-bold text-inverse-fg">질문하기</button>} />
-      <label className="mt-5 flex h-14 items-center gap-3 rounded-[28px] bg-stone px-5">
+        action={<button type="button" onClick={openAsk} className="min-h-12 shrink-0 rounded-[18px] bg-sage px-5 font-bold text-on-sage">질문하기</button>} />
+      <label className="mt-5 flex h-14 items-center gap-3 rounded-[18px] bg-stone px-5">
         <SearchIcon size={20} className="text-muted" />
         <span className="sr-only">질문 찾기</span>
         <input value={text} onChange={(e) => setText(e.target.value)} type="search" placeholder="예: 반죽이 안 부풀어요" className="h-full flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted" />
@@ -87,11 +87,11 @@ export function CommunityClient() {
           : !items.length ? <EmptyState emoji="💬" title={mine ? "아직 쓴 글이 없어요" : "맞는 질문이 없어요"} body="궁금한 걸 처음으로 물어봐요." />
           : (
             <>
-              <ul className="divide-y divide-line rounded-[22px] glass">
+              <ul className="divide-y divide-line rounded-[18px] glass">
                 {items.map((t) => <ThreadRow key={t.id} t={t} />)}
               </ul>
               {items.length < total && (
-                <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[28px] glass font-bold disabled:opacity-50">{loading ? "불러오는 중…" : "더 보기"}</button>
+                <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[18px] glass font-bold disabled:opacity-50">{loading ? "불러오는 중…" : "더 보기"}</button>
               )}
             </>
           )}

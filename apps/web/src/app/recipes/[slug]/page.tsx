@@ -31,7 +31,7 @@ function jsonLd(r: RecipeDetail) {
     name: r.title,
     description: r.summary,
     image: r.coverUrl ? [r.coverUrl] : undefined,
-    author: { "@type": "Person", name: r.creator.displayName },
+    author: { "@type": r.creator.kind === "SYSTEM" ? "Organization" : "Person", name: r.creator.kind === "SYSTEM" ? "솥담 공개 레시피" : r.creator.displayName },
     datePublished: r.createdAt,
     recipeCuisine: countryName[r.country] ?? r.country,
     recipeCategory: categoryLabel[r.category],

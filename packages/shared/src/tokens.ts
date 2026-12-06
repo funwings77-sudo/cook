@@ -27,6 +27,27 @@ export const color = {
 
 export const radius = { device: 36, sheet: 28, button: 28, card: 22, chip: 20, small: 14 } as const;
 
+/** v6.1 화면 스타일(DESIGN.md 12장): 따뜻한 갈색 바탕 + 주황 강조. 11장 dine의 색을 대신한다. */
+export const ember = {
+  bg: "#1a1411", bgBottom: "#120e0c", surface: "#241c18", surface2: "#2e2520", line: "rgba(255,236,220,0.10)",
+  text: "#f6efe9", muted: "#b3a69c", faint: "#857870",
+  accent: "#f26a1b", onAccent: "#ffffff", accentSoft: "rgba(242,106,27,0.14)", star: "#f5a524",
+  sage: "#8fb07c", tomato: "#ff6b4a", backdrop: "#0a0807",
+  photoPlaceholder: "#2a2018",
+  appWidth: 440,
+} as const;
+
+/** v6 화면 스타일(DESIGN.md 11장): 어두운 식탁 + 사프란 강조. 10장(sky)을 대신한다. */
+export const dine = {
+  bg: "#0e0f0e", bgGlow: "#161816", surface: "#1c1e1c", surface2: "#262926", line: "rgba(255,255,255,0.08)",
+  text: "#f4f3ef", muted: "#a3a8a3", faint: "#7c827c",
+  accent: "#f5b82e", onAccent: "#141414", sage: "#8fb07c", tomato: "#ff6b4a", backdrop: "#050505",
+  photoFilter: "saturate(1.12) contrast(1.06) brightness(1.02)",
+  photoPlaceholder: "#2a2018",
+  heroFade: "linear-gradient(180deg, rgba(14,15,14,0) 40%, rgba(14,15,14,0.85) 78%, #0e0f0e 100%)",
+  appWidth: 440,
+} as const;
+
 /** v5 화면 스타일(DESIGN.md 10장): 하늘빛 배경 + 유리 면 + 세이지 강조. */
 export const sky = {
   light: {

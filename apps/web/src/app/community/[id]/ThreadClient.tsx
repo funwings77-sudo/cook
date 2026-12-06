@@ -69,16 +69,16 @@ export function ThreadClient({ id }: { id: number }) {
 
             <h2 className="mt-6 text-lg font-extrabold">답변 {answers.length}개</h2>
             <ActionError className="mt-2" error={act.error} />
-            {!answers.length ? <p className="mt-3 rounded-[22px] glass p-5 text-[15px] text-muted">아직 답변이 없어요. 아는 게 있다면 먼저 알려 주세요.</p> : (
+            {!answers.length ? <p className="mt-3 rounded-[18px] glass p-5 text-[15px] text-muted">아직 답변이 없어요. 아는 게 있다면 먼저 알려 주세요.</p> : (
               <ul className="mt-3 space-y-3">
                 {answers.map((a) => (
-                  <li key={a.id} className={`rounded-[22px] border p-5 ${a.accepted ? "border-olive border-2" : "border-line"}`}>
+                  <li key={a.id} className={`rounded-[18px] border p-5 ${a.accepted ? "border-ok-soft border-2" : "border-line"}`}>
                     {a.accepted && <p className="mb-2 text-[14px] font-extrabold text-olive dark:text-ok">✓ 질문한 사람이 채택한 답이에요</p>}
                     <p className="flex flex-wrap items-center gap-2 text-[14px] text-muted"><UserName u={a.author} /> · {dateTimeText(a.createdAt)}</p>
                     <p className="mt-2 whitespace-pre-line text-[16px] leading-7">{a.body}</p>
                     <div className="mt-2 flex flex-wrap items-center gap-2">
                       <button type="button" onClick={() => (user ? helpful(a) : act.run(() => api.community.helpful(a.id)))} disabled={a.helpfulByMe} aria-pressed={a.helpfulByMe}
-                        className={`min-h-12 rounded-full px-4 text-[14px] font-bold ${a.helpfulByMe ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>👍 도움돼요 {a.helpful}</button>
+                        className={`min-h-12 rounded-full px-4 text-[14px] font-bold ${a.helpfulByMe ? "bg-sage text-on-sage" : "bg-stone"}`}>👍 도움돼요 {a.helpful}</button>
                       {d.canAccept && !accepted && <button type="button" onClick={() => setAccepting(a)} className="min-h-12 rounded-full glass px-4 text-[14px] font-bold">채택하기</button>}
                       <span className="flex-1" />
                       <ReportButton targetType="ANSWER" targetId={a.id} />
@@ -109,14 +109,14 @@ function AnswerForm({ threadId, closed, onAnswered }: { threadId: number; closed
   const [body, setBody] = useState("");
   const act = useAction();
   if (closed) return <p className="mt-6 text-[15px] text-muted">닫힌 질문이라 답을 더 달 수 없어요.</p>;
-  if (!user) return <p className="mt-6 rounded-[22px] bg-stone p-4 text-[15px]"><Link href={`/login?next=${encodeURIComponent(`/community/${threadId}`)}`} className="font-bold underline">로그인</Link>하면 답을 달 수 있어요.</p>;
+  if (!user) return <p className="mt-6 rounded-[18px] bg-stone p-4 text-[15px]"><Link href={`/login?next=${encodeURIComponent(`/community/${threadId}`)}`} className="font-bold underline">로그인</Link>하면 답을 달 수 있어요.</p>;
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const a = await act.run(() => api.community.answer(threadId, body.trim()));
     if (a) { setBody(""); onAnswered(a); }
   }
   return (
-    <form onSubmit={submit} className="mt-6 space-y-3 rounded-[22px] glass p-5">
+    <form onSubmit={submit} className="mt-6 space-y-3 rounded-[18px] glass p-5">
       <label className="block"><span className="mb-1 block text-[15px] font-bold">답변 쓰기</span>
         <textarea required rows={4} maxLength={3000} value={body} onChange={(e) => setBody(e.target.value)} placeholder="해 본 방법과 이유를 쉬운 말로 알려 주세요"
           className="w-full rounded-[14px] border border-line bg-stone p-4 text-[16px] outline-none focus:border-fg" /></label>

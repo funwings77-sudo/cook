@@ -1,101 +1,99 @@
-import { Platform, useColorScheme, type ViewStyle } from "react-native";
-import { color, radius, sky, space, size } from "@sotdam/shared";
+import { Platform, type ViewStyle } from "react-native";
+import { color, dine, ember, radius, sky, space, size } from "@sotdam/shared";
 
-export { color, radius, sky, space, size };
+export { color, dine, ember, radius, sky, space, size };
 
+/**
+ * v6.1 팔레트(DESIGN.md 12장 "따뜻한 갈색 식탁 + 주황"): 항상 어두움.
+ * v5 키 이름(bgTop·glass·sage…)은 화면 코드가 그대로 컴파일되도록 남기고, 뜻을 v6.1 면에 맞춰 옮긴다.
+ */
 export type Palette = {
-  /** 단색 배경(그라데이션을 못 쓰는 곳: 시트·고정 바닥). 하늘빛 중간색. */
+  /** 단색 앱 바탕(가장자리 #0e0f0e) */
   bg: string;
-  /** v5 하늘빛 세로 그라데이션 위·아래 */
+  /** 위쪽 은은한 빛 → 아래 바탕 */
   bgTop: string;
   bgBottom: string;
-  /** 유리 면(카드·검색창·칩·원형 버튼) */
+  /** (v5 유리 면) → v6 surface: 카드·검색창·칩·원형 버튼 */
   glass: string;
-  /** 진한 유리(카드 아래 정보 판, 입력칸) */
+  /** (v5 진한 유리) → v6 surface2: 타일 안 칸·선택 안 된 칩·입력칸 */
   glassStrong: string;
-  /** 유리 면 테두리(밝은 선) */
+  /** (v5 밝은 테두리) → v6 hairline */
   glassLine: string;
-  /** 세이지 강조: 선택된 탭 알약, 시간 배지, 주요 행동 알약 */
+  /** (v5 세이지 주요 행동) → v6 saffron 강조: 주요 행동·선택된 탭·AI 버튼 */
   sage: string;
   onSage: string;
+  /** saffron 강조(sage와 같은 값, 새 코드는 이 이름을 쓴다) */
+  accent: string;
+  onAccent: string;
+  /** 주황 옅은 바탕(선택된 제안 칩·시간 배지·'추천' 배지) — orange 테두리와 함께 */
+  accentSoft: string;
+  /** 별점 */
+  star: string;
+  /** '있어요'·성공 체크(v6 sage 초록) */
+  success: string;
   surface: string;
   surface2: string;
   text: string;
   muted: string;
+  /** 보조 숫자 단위에만 */
+  faint: string;
   line: string;
-  /** 유리 면 안의 구분선(밝은 선은 흰 면 위에서 안 보여서 따로 둔다) */
   divider: string;
   olive: string;
   onOlive: string;
   saffron: string;
   tomato: string;
+  /** 선택된 칩·잠금 배지: 밝은 크림 바탕 + 검은 글자(saffron은 화면당 1~2곳만) */
   primaryBg: string;
   primaryText: string;
   tileCream: string;
   tileButter: string;
   tileSage: string;
   tileText: string;
+  /** 음식 사진이 불러와지기 전 따뜻한 갈색 */
+  photo: string;
   dark: boolean;
 };
 
-const light: Palette = {
-  bg: "#d9e1e7",
-  bgTop: sky.light.bgTop,
-  bgBottom: sky.light.bgBottom,
-  glass: sky.light.glass,
-  glassStrong: sky.light.glassStrong,
-  glassLine: sky.light.glassLine,
-  sage: sky.light.sage,
-  onSage: sky.light.onSage,
-  surface: sky.light.glass,
-  surface2: sky.light.glassStrong,
-  text: sky.light.ink,
-  // 하늘빛 아래쪽(#c9d4dd) 맨바탕에서도 4.5:1을 넘도록 토큰보다 한 단계 진하게
-  muted: "#535b60",
-  line: sky.light.glassLine,
-  divider: "rgba(17,20,19,0.09)",
-  olive: color.olive,
-  onOlive: "#f4f1e8",
-  saffron: color.saffron,
-  tomato: color.tomato,
-  primaryBg: sky.light.ink,
-  primaryText: "#ffffff",
-  tileCream: color.tileCream,
-  tileButter: color.tileButter,
-  tileSage: color.tileSage,
-  tileText: color.ink,
-  dark: false,
-};
-
 const dark: Palette = {
-  bg: "#12181b",
-  bgTop: sky.dark.bgTop,
-  bgBottom: sky.dark.bgBottom,
-  glass: sky.dark.glass,
-  glassStrong: sky.dark.glassStrong,
-  glassLine: sky.dark.glassLine,
-  sage: sky.dark.sage,
-  onSage: sky.dark.onSage,
-  surface: sky.dark.glass,
-  surface2: sky.dark.glassStrong,
-  text: sky.dark.ink,
-  muted: sky.dark.muted,
-  line: sky.dark.glassLine,
-  divider: "rgba(255,255,255,0.08)",
-  olive: "#2a4d3d",
-  onOlive: "#f4f1e8",
-  saffron: color.saffron,
-  tomato: color.tomato,
-  primaryBg: sky.dark.ink,
-  primaryText: color.ink,
-  tileCream: "#2a2823",
-  tileButter: "#3a3222",
-  tileSage: "#232c25",
-  tileText: sky.dark.ink,
+  bg: ember.bg,
+  bgTop: ember.bg,
+  bgBottom: ember.bgBottom,
+  glass: ember.surface,
+  glassStrong: ember.surface2,
+  glassLine: ember.line,
+  sage: ember.accent,
+  onSage: ember.onAccent,
+  accent: ember.accent,
+  onAccent: ember.onAccent,
+  accentSoft: ember.accentSoft,
+  star: ember.star,
+  success: ember.sage,
+  surface: ember.surface,
+  surface2: ember.surface2,
+  text: ember.text,
+  muted: ember.muted,
+  faint: ember.faint,
+  line: ember.line,
+  divider: ember.line,
+  // 선택된 재료 칩 등 '켜짐' 면: 따뜻한 짙은 주황 갈색 + 크림 글자
+  olive: "#5a2e14",
+  onOlive: ember.text,
+  saffron: ember.accent,
+  tomato: ember.tomato,
+  // 선택된 칩·잠금 배지: v6.1은 orange 채움 + 흰 글자
+  primaryBg: ember.accent,
+  primaryText: ember.onAccent,
+  // 분류 자리표시 타일: 어두운 따뜻한 톤(빈 회색 칸 금지)
+  tileCream: "#2a2018",
+  tileButter: "#2e2414",
+  tileSage: "#1e2619",
+  tileText: ember.text,
+  photo: ember.photoPlaceholder,
   dark: true,
 };
 
-/** 요리 모드는 항상 다크(하늘빛이 아닌 기존 요리 모드 색). */
+/** 요리 모드는 항상 기존 요리 모드 색. */
 export const cookPalette: Palette = {
   ...dark,
   bg: color.cookBg,
@@ -114,22 +112,36 @@ export const cookPalette: Palette = {
   primaryText: color.ink,
 };
 
+/** 시스템 밝은/어두운 설정과 상관없이 v6.1은 언제나 어두운 팔레트. */
 export function usePalette(): Palette {
-  return useColorScheme() === "dark" ? dark : light;
+  return dark;
 }
 
-/** 하늘빛 세로 그라데이션 배경(RN 새 구조의 CSS backgroundImage, 못 그리면 중간 단색). */
+/** 앱 바탕: 따뜻한 갈색 검정 위 #1a1411 → 아래 #120e0c(못 그리면 단색). 이름은 v5 그대로. */
 export function skyBg(p: Palette): ViewStyle {
   return { backgroundColor: p.bg, backgroundImage: `linear-gradient(180deg, ${p.bgTop} 0%, ${p.bgBottom} 100%)` };
 }
 
-/** 유리 면: 반투명 흰 면 + 밝은 테두리(흐림 효과는 성능 때문에 쓰지 않는다). */
+/** v6.1 면: surface + 얇은 hairline(유리·흐림 없음). strong이면 surface2. */
 export function glass(p: Palette, strong?: boolean): ViewStyle {
   return { backgroundColor: strong ? p.glassStrong : p.glass, borderColor: p.glassLine, borderWidth: 1 };
 }
 
-/** v5 모서리: 화면 카드 28 · 작은 카드 22 · 알약 999 · 원형 버튼 48 */
-export const r5 = { card: 28, small: 22, pill: 999, circle: 48 } as const;
+/** 사진 위 반투명 검정 원(뒤로·공유·저장, 시간 알약). */
+export const scrimCircle = "rgba(10,10,10,0.55)";
+
+/** 사진 아래쪽 어두운 그라데이션(글자를 올리는 자리). */
+export function heroFade(strength: "soft" | "strong" = "strong"): ViewStyle {
+  return {
+    backgroundImage:
+      strength === "strong"
+        ? "linear-gradient(180deg, rgba(26,20,17,0) 0%, rgba(26,20,17,0.55) 45%, rgba(26,20,17,0.92) 80%, #1a1411 100%)"
+        : "linear-gradient(180deg, rgba(26,20,17,0) 0%, rgba(26,20,17,0.6) 60%, rgba(26,20,17,0.9) 100%)",
+  };
+}
+
+/** 모서리(v6.1): 큰 카드 22 · 목록 카드 18 · 알약 999 · 원형 버튼 44(+여백으로 48) */
+export const r5 = { card: 22, small: 18, pill: 999, circle: 44 } as const;
 
 /** 글꼴 패밀리(Android는 굵기별 파일 이름으로 지정해야 한다). */
 export const fonts = {
@@ -140,11 +152,11 @@ export const fonts = {
   serif: "NotoSerifKR_700Bold",
 } as const;
 
-/** 아주 옅은 그림자(카드). */
-export const softShadow: ViewStyle = { boxShadow: "0 8px 24px rgba(30,45,60,0.08)" };
+/** 카드 그림자: 어두운 바탕에서는 아주 옅게만(테두리가 면을 나눈다). */
+export const softShadow: ViewStyle = { boxShadow: "0 10px 28px rgba(0,0,0,0.35)" };
 
 /** 진한 그림자: 떠 있는 탭 막대·모달·떠 있는 행동 버튼에만. */
 export const floatingShadow: ViewStyle =
   Platform.OS === "ios"
-    ? { shadowColor: "#000", shadowOpacity: 0.25, shadowRadius: 15, shadowOffset: { width: 0, height: 12 } }
-    : { elevation: 12 };
+    ? { shadowColor: "#000", shadowOpacity: 0.5, shadowRadius: 18, shadowOffset: { width: 0, height: 12 } }
+    : { elevation: 14 };

@@ -1,0 +1,4 @@
+# 테스트 공통: 공개 레시피 1,100여 개 가져오기는 끈다(V6PublicImportTest만 작은 파일로 켠다)
+sotdam:
+  import:
+    public-recipes: false

@@ -67,9 +67,9 @@ export function CollectionsClient() {
 
 export function Mosaic({ urls }: { urls: string[] }) {
   const four = [...urls.slice(0, 4)];
-  if (!four.length) return <div className="aspect-square overflow-hidden rounded-[22px]"><Cover alt="" /></div>;
+  if (!four.length) return <div className="aspect-square overflow-hidden rounded-[18px]"><Cover alt="" /></div>;
   return (
-    <div className="grid aspect-square grid-cols-2 grid-rows-2 gap-0.5 overflow-hidden rounded-[22px]">
+    <div className="grid aspect-square grid-cols-2 grid-rows-2 gap-0.5 overflow-hidden rounded-[18px]">
       {Array.from({ length: 4 }).map((_, i) => <div key={i} className="overflow-hidden">{four[i] ? <Cover src={four[i]} alt="" iconSize={20} /> : <div className="h-full w-full bg-stone" />}</div>)}
     </div>
   );

@@ -97,13 +97,13 @@ export default function CollectionDetail() {
         </Text>
       ) : null}
       {removed ? (
-        <View style={[styles.undo, { backgroundColor: p.primaryBg }]} accessibilityRole="alert">
-          <Text variant="body" color={p.primaryText} style={{ flex: 1 }} numberOfLines={1}>
+        <View style={[styles.undo, { backgroundColor: p.surface2, borderColor: p.accent, borderWidth: 1 }]} accessibilityRole="alert">
+          <Text variant="body" color={p.text} style={{ flex: 1 }} numberOfLines={1}>
             {removed.title}을(를) 뺐어요
           </Text>
           <TextButton
             label="되돌리기"
-            color={p.primaryText}
+            color={p.accent}
             onPress={undoRemove}
           />
         </View>

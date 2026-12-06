@@ -69,7 +69,7 @@ function Main({ i }: { i: IngredientInfo }) {
 
       <SectionTitle>없으면 이걸로</SectionTitle>
       {i.substitutes.length ? (
-        <ul className="divide-y divide-line rounded-[22px] glass">
+        <ul className="divide-y divide-line rounded-[18px] glass">
           {i.substitutes.map((s, n) => (
             <li key={n} className="px-4 py-3">
               <p className="font-bold">{s.slug ? <Link href={`/ingredients/${encodeURIComponent(s.slug)}`} className="underline">{s.name}</Link> : s.name} <span className="ml-1 text-[14px] font-semibold text-muted">{s.ratio}</span></p>
@@ -91,7 +91,7 @@ function Main({ i }: { i: IngredientInfo }) {
         </>
       )}
       <p className="mt-8 text-[13px] text-muted">출처: {i.source}</p>
-      <Link href={`/search?q=${encodeURIComponent(i.name)}`} className="mt-4 inline-flex min-h-12 items-center rounded-[28px] bg-stone px-5 font-bold">{i.name}(으)로 만드는 레시피 찾기</Link>
+      <Link href={`/search?q=${encodeURIComponent(i.name)}`} className="mt-4 inline-flex min-h-12 items-center rounded-[18px] bg-stone px-5 font-bold">{i.name}(으)로 만드는 레시피 찾기</Link>
     </article>
   );
 }
@@ -114,7 +114,7 @@ function Pane({ i }: { i: IngredientInfo }) {
   const cmp = useAsync(() => api.ingredients.compare(i.slug), [i.slug]);
   return (
     <div className="space-y-5">
-      <section className="rounded-[22px] glass p-5">
+      <section className="rounded-[18px] glass p-5">
         <h2 className="flex items-center gap-2 text-lg font-extrabold">100g 영양 <EstimateTag /></h2>
         {i.per100g ? (
           <dl className="mt-3 grid grid-cols-[1fr_auto] gap-y-1 text-[15px]">
@@ -127,7 +127,7 @@ function Pane({ i }: { i: IngredientInfo }) {
         ) : <p className="mt-2 text-[15px] text-muted">영양 정보를 준비하고 있어요.</p>}
         <p className="mt-2 text-[13px] text-muted">근사값이에요. 출처: {i.source}</p>
       </section>
-      <section className="rounded-[22px] glass p-5">
+      <section className="rounded-[18px] glass p-5">
         <h2 className="text-lg font-extrabold">마켓 100g당 가격</h2>
         {i.pricePer100gKrw !== undefined && (
           <p className="mt-1 flex items-center gap-2 text-[14px] text-muted">시장 평균 {won(i.pricePer100gKrw)} <EstimateTag /></p>

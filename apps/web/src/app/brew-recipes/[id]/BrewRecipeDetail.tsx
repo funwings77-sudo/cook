@@ -37,7 +37,7 @@ export function BrewRecipeDetail({ id }: { id: number }) {
 function AdultGate({ id }: { id: number }) {
   const { user } = useAuth();
   return <EmptyState emoji="🔞" title="성인 확인이 필요한 레시피예요" body="술 레시피는 성인 확인을 한 사람만 볼 수 있어요."
-    action={<Link href={user ? "/me#adult" : `/login?next=/brew-recipes/${id}`} className="inline-flex min-h-12 items-center rounded-[28px] bg-inverse px-6 font-bold text-inverse-fg">{user ? "성인 확인하기" : "로그인하기"}</Link>} />;
+    action={<Link href={user ? "/me#adult" : `/login?next=/brew-recipes/${id}`} className="inline-flex min-h-12 items-center rounded-[18px] bg-sage px-6 font-bold text-on-sage">{user ? "성인 확인하기" : "로그인하기"}</Link>} />;
 }
 
 function Body({ r: initial }: { r: BrewRecipe }) {
@@ -52,7 +52,7 @@ function Body({ r: initial }: { r: BrewRecipe }) {
           <div className="mt-2"><UserName u={r.author} /></div>
           <p className="mt-4 whitespace-pre-line text-[16px] leading-7">{r.summary}</p>
           {!!(r.volumeL || r.og || r.fg || r.abv !== undefined) && (
-            <dl className="mt-5 grid grid-cols-2 gap-3 rounded-[22px] glass p-5">
+            <dl className="mt-5 grid grid-cols-2 gap-3 rounded-[18px] glass p-5">
               {!!r.volumeL && <div><dt className="text-[13px] text-muted">양</dt><dd className="text-[18px] font-extrabold">{r.volumeL}L</dd></div>}
               {!!r.og && <div><dt className="text-[13px] text-muted">처음 비중</dt><dd className="text-[18px] font-extrabold">{r.og.toFixed(3)}</dd></div>}
               {!!r.fg && <div><dt className="text-[13px] text-muted">마지막 비중</dt><dd className="text-[18px] font-extrabold">{r.fg.toFixed(3)}</dd></div>}
@@ -61,7 +61,7 @@ function Body({ r: initial }: { r: BrewRecipe }) {
           )}
           <SectionTitle>재료</SectionTitle>
           {!r.ingredients.length ? <p className="text-muted">적힌 재료가 없어요.</p> : (
-            <ul className="divide-y divide-line rounded-[22px] glass px-4">
+            <ul className="divide-y divide-line rounded-[18px] glass px-4">
               {r.ingredients.map((i, n) => (
                 <li key={n} className="flex min-h-12 items-center justify-between gap-3 py-2 text-[16px]">
                   <span>{i.name}</span><span className="font-semibold">{i.grams ? `${i.grams}g` : i.amount ?? ""}</span>
@@ -105,8 +105,8 @@ function ClonePane({ r, onLike }: { r: BrewRecipe; onLike: (r: BrewRecipe) => vo
     if (b) router.push(`/kitchen/batches/${b.id}`);
   }
   return (
-    <section className="space-y-3 rounded-[22px] glass p-5">
-      <button type="button" onClick={toggleLike} aria-pressed={r.likedByMe} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[28px] glass font-bold">
+    <section className="space-y-3 rounded-[18px] glass p-5">
+      <button type="button" onClick={toggleLike} aria-pressed={r.likedByMe} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[18px] glass font-bold">
         <HeartIcon filled={r.likedByMe} size={20} /> {r.likedByMe ? "좋아요 함" : "좋아요"} · {r.likes}
       </button>
       <ActionError error={like.error} />

@@ -29,7 +29,7 @@ export function DrinkClient({ slug }: { slug: string }) {
             : <ErrorState error={q.error} onRetry={q.reload} />}</div>
         ) : blocked ? (
           <div className="mt-4"><EmptyState emoji="🔞" title="성인 확인이 필요해요" body="술 정보는 성인 확인을 한 사람에게만 보여요."
-            action={<Link href={user ? "/me#adult" : `/login?next=/drinks/${encodeURIComponent(slug)}`} className="inline-flex min-h-12 items-center rounded-[28px] bg-inverse px-6 font-bold text-inverse-fg">{user ? "성인 확인하기" : "로그인하기"}</Link>} /></div>
+            action={<Link href={user ? "/me#adult" : `/login?next=/drinks/${encodeURIComponent(slug)}`} className="inline-flex min-h-12 items-center rounded-[18px] bg-sage px-6 font-bold text-on-sage">{user ? "성인 확인하기" : "로그인하기"}</Link>} /></div>
         ) : d && q.data ? (
           <article className="mt-2">
             <p aria-hidden className="text-5xl">{d.alcoholic ? "🍶" : "🍵"}</p>
@@ -39,7 +39,7 @@ export function DrinkClient({ slug }: { slug: string }) {
             {d.flavors.length > 0 && (
               <div className="mt-4 flex flex-wrap gap-2">{d.flavors.map((f) => <span key={f} className="rounded-full bg-stone px-3 py-1.5 text-[14px] font-semibold">{flavorLabel[f]}</span>)}</div>
             )}
-            {d.guideSlug && <Link href={`/guides/${encodeURIComponent(d.guideSlug)}`} className="mt-5 inline-flex min-h-12 items-center rounded-[28px] glass px-5 font-bold">📖 직접 빚는 법 보기</Link>}
+            {d.guideSlug && <Link href={`/guides/${encodeURIComponent(d.guideSlug)}`} className="mt-5 inline-flex min-h-12 items-center rounded-[18px] glass px-5 font-bold">📖 직접 빚는 법 보기</Link>}
             {d.alcoholic && <SafetyNotice className="mt-5" title="술은 적당히, 성인만">판매하려면 주류 제조면허가 필요해요. 집에서 증류는 하지 않아요.</SafetyNotice>}
             <SectionTitle>이 음료와 어울리는 레시피</SectionTitle>
             {q.data.recipes.length ? <FeedGrid items={q.data.recipes} /> : <EmptyState emoji="🍽️" title="아직 연결된 레시피가 없어요" />}

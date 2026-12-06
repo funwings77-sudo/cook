@@ -46,6 +46,9 @@ export interface RecipeQueryV3 {
   servings?: number; // 인원(가족 수) — 결과의 재료비를 이 인원 기준으로 다시 계산
   region?: string; // v4 향토 지역
   sponsored?: boolean; // v4 false면 협찬 레시피 빼기
+  cookingMethod?: import("./v6").CookingMethod; // v6 조리법
+  maxKcal?: number; // v6 1인분 열량 상한(공식 열량, 없으면 추정 — 모르는 레시피는 빠짐)
+  source?: "PUBLIC" | "CREATOR"; // v6 공개 레시피만 / 크리에이터 레시피만
 }
 
 // ───────── 가이드(기법·손질·민속주 아카이브·안전) ─────────

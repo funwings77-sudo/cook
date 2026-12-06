@@ -1,5 +1,5 @@
 import type {
-  Aisle, Allergen, BatchKind, Board, Course, Diet, Employment, GuideType, IngredientGroup, JobApplication, JobRole, MealSlot,
+  Aisle, Allergen, BatchKind, Board, CookingMethod, Course, Diet, Employment, GuideType, IngredientGroup, JobApplication, JobRole, MealSlot,
 } from "@sotdam/shared";
 
 /** v3 화면에서 쓰는 쉬운 한국어 이름표(웹과 같은 낱말). */
@@ -22,6 +22,11 @@ export const courseLabel: Record<Course, string> = {
   DRINK: "음료", SAUCE: "소스", PRESERVE: "저장 음식",
 };
 export const COURSES = Object.keys(courseLabel) as Course[];
+/** v6 조리법(식약처 분류). 거르기 칩에는 OTHER(기타)를 빼고 보여 준다. */
+export const cookingMethodLabel: Record<CookingMethod, string> = { BOIL: "끓이기", STIR_FRY: "볶기", STEAM: "찌기", GRILL: "굽기", FRY: "튀기기", OTHER: "기타" };
+export const COOKING_METHODS: CookingMethod[] = ["BOIL", "STIR_FRY", "STEAM", "GRILL", "FRY"];
+/** v6 음식 종류 칩(공개 레시피 분류와 맞춘 자주 쓰는 것 먼저) */
+export const MAIN_COURSES: Course[] = ["RICE", "SOUP", "SIDE", "MAIN", "NOODLE", "DESSERT"];
 
 export const aisleLabel: Record<Aisle, string> = {
   PRODUCE: "채소·과일", MEAT_SEAFOOD: "고기·해산물", DAIRY_EGG: "달걀·유제품", GRAIN_BAKERY: "곡물·빵", SEASONING: "양념",

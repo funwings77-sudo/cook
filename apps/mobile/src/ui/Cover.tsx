@@ -1,42 +1,75 @@
-import { memo } from "react";
+import { memo, useState } from "react";
 import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { Image } from "expo-image";
+import { useReducedMotion } from "react-native-reanimated";
 import type { Category } from "@sotdam/shared";
 import { Text } from "./Text";
 import { usePalette } from "./theme";
 
 const EMOJI: Record<Category, string> = { COOKING: "🍲", BAKING: "🥐", FERMENTATION: "🫙" };
 
-/** 표지: API coverUrl만 쓴다(외부 사진 핫링크 금지). 없으면 차분한 자리표시. */
+/** 깨진/없는 사진 자리: 어두운 따뜻한 그라데이션(빈 회색 칸 금지). */
+const WARM: Record<Category, string> = {
+  COOKING: "radial-gradient(circle at 50% 40%, #4a3020 0%, #2a2018 55%, #17120d 100%)",
+  BAKING: "radial-gradient(circle at 50% 40%, #54401f 0%, #2e2414 55%, #18130b 100%)",
+  FERMENTATION: "radial-gradient(circle at 50% 40%, #33402a 0%, #1e2619 55%, #10140d 100%)",
+};
+
+/** 사진이 있는 레시피만(홈 대표·인기 줄은 사진 없는 레시피를 쓰지 않는다 — DESIGN.md 11.2). */
+export const hasPhoto = (r: { coverUrl?: string | null }) => !!r.coverUrl && r.coverUrl.trim().length > 0;
+
+/**
+ * 음식 사진(v6): API coverUrl만 쓴다(외부 사진 핫링크 금지).
+ * 불러오는 동안 사진 평균색(dominantColor) 또는 따뜻한 갈색으로 채우고 0.3초 서서히 나타난다.
+ * 사진이 없거나 깨지면 분류 그림 + 어두운 따뜻한 그라데이션.
+ */
 export const Cover = memo(function Cover({
   uri,
   category,
   style,
   rounded = 0,
+  placeholderColor,
+  position = "center",
 }: {
   uri?: string | null;
   category?: Category;
   style?: StyleProp<ViewStyle>;
   rounded?: number;
+  /** 서버가 주는 사진 평균색(있으면) */
+  placeholderColor?: string;
+  /** 음식이 가운데 오게: 기본 가운데(상세 위쪽은 "top"이 아닌 가운데 55% 근처) */
+  position?: "center" | "top";
 }) {
   const p = usePalette();
-  const tile = category === "BAKING" ? p.tileButter : category === "FERMENTATION" ? p.tileSage : p.tileCream;
+  const reduce = useReducedMotion();
+  const [broken, setBroken] = useState<string | null>(null);
+  const cat = category ?? "COOKING";
+  const showImg = !!uri && broken !== uri;
   return (
-    <View style={[{ backgroundColor: tile, borderRadius: rounded, overflow: "hidden" }, style]}>
-      <View style={[StyleSheet.absoluteFill, styles.center]} importantForAccessibility="no-hide-descendants">
-        <Text style={{ fontSize: 40 }}>{EMOJI[category ?? "COOKING"]}</Text>
-      </View>
-      {uri ? (
+    <View
+      style={[
+        { backgroundColor: showImg ? (placeholderColor ?? p.photo) : p.tileCream, borderRadius: rounded, overflow: "hidden" },
+        !showImg && { backgroundImage: WARM[cat] },
+        style,
+      ]}
+    >
+      {!showImg ? (
+        <View style={[StyleSheet.absoluteFill, styles.center]} importantForAccessibility="no-hide-descendants">
+          <Text style={{ fontSize: 40, opacity: 0.9 }}>{EMOJI[cat]}</Text>
+        </View>
+      ) : (
         <Image
           source={{ uri }}
           style={StyleSheet.absoluteFill}
           contentFit="cover"
+          contentPosition={position === "top" ? "top" : { top: "55%", left: "50%" }}
           cachePolicy="memory-disk"
-          transition={180}
+          transition={reduce ? 0 : 300}
           recyclingKey={uri}
+          onError={() => setBroken(uri ?? null)}
           accessibilityIgnoresInvertColors
         />
-      ) : null}
+      )}
     </View>
   );
 });

@@ -21,7 +21,7 @@ export function ApplicationsClient() {
           : q.loading ? <Skeleton className="h-48" /> : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
           : !q.data?.length ? <EmptyState emoji="📨" title="아직 지원한 공고가 없어요" action={<SecondaryButton href="/jobs">공고 보기</SecondaryButton>} />
           : (
-            <ul className="divide-y divide-line rounded-[22px] glass">
+            <ul className="divide-y divide-line rounded-[18px] glass">
               {q.data.map((a) => (
                 <li key={a.id}>
                   <Link href={`/jobs/${a.job.id}`} className="flex min-h-16 items-center gap-3 px-4 py-3">

@@ -67,7 +67,7 @@ export function ImportClient() {
             <div className="grid grid-cols-3 gap-2" role="tablist" aria-label="가져올 곳">
               {(Object.keys(tabLabel) as Tab[]).map((t) => (
                 <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => { setTab(t); imp.clear(); }}
-                  className={`min-h-12 rounded-full text-[15px] font-bold ${tab === t ? "bg-inverse text-inverse-fg" : "bg-stone"}`}>{tabLabel[t]}</button>
+                  className={`min-h-12 rounded-full text-[15px] font-bold ${tab === t ? "bg-sage text-on-sage" : "bg-stone"}`}>{tabLabel[t]}</button>
               ))}
             </div>
             <div className="mt-4 space-y-3" role="tabpanel">

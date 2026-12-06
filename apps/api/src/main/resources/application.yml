@@ -63,6 +63,10 @@ sotdam:
     signed-url-minutes: 60
   seed:
     enabled: ${SOTDAM_SEED:true}
+  import:
+    # v6 공개 레시피(식약처 조리식품의 레시피 DB · 퍼블릭 도메인 세계 레시피) 가져오기 — 개발·시드용. 테스트는 src/test/resources/config/application.yml 에서 끈다
+    public-recipes: ${SOTDAM_IMPORT_PUBLIC:true}
+    public-recipes-file: classpath:import/public-recipes.json
 
 spring.servlet.multipart:
   max-file-size: 500MB

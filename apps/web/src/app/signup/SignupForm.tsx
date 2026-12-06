@@ -43,10 +43,10 @@ export function SignupForm() {
         <PrimaryButton type="submit" disabled={busy}>{busy ? "만드는 중…" : "가입하기"}</PrimaryButton>
       </form>
 
-      <div className="mt-8 rounded-[22px] bg-stone p-5">
+      <div className="mt-8 rounded-[18px] bg-stone p-5">
         <p className="font-bold">레시피를 올리거나 가게를 운영해요?</p>
         <p className="mt-1 text-[15px] text-muted">크리에이터 스튜디오에서 레시피·클래스·상품을 올리고 정산을 받을 수 있어요.</p>
-        <a href={`${CONSOLE_URL}/signup`} className="mt-3 inline-flex min-h-12 items-center rounded-[28px] bg-paper px-5 font-bold">크리에이터·사업자로 시작 →</a>
+        <a href={`${CONSOLE_URL}/signup`} className="mt-3 inline-flex min-h-12 items-center rounded-[18px] bg-paper px-5 font-bold">크리에이터·사업자로 시작 →</a>
       </div>
 
       <p className="mt-6 text-center text-[15px] text-muted">

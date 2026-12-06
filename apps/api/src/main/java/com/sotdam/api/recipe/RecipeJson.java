@@ -27,6 +27,12 @@ final class RecipeJson {
     }
 
     @Converter
+    static class OriginalConv implements AttributeConverter<RecipeDtos.Original, String> {
+        public String convertToDatabaseColumn(RecipeDtos.Original v) { return v == null ? null : Json.write(v); }
+        public RecipeDtos.Original convertToEntityAttribute(String s) { return s == null || s.isBlank() ? null : Json.read(s, RecipeDtos.Original.class); }
+    }
+
+    @Converter
     static class NutritionConv implements AttributeConverter<RecipeDtos.Nutrition, String> {
         public String convertToDatabaseColumn(RecipeDtos.Nutrition v) { return v == null ? null : Json.write(v); }
         public RecipeDtos.Nutrition convertToEntityAttribute(String s) { return s == null || s.isBlank() ? null : Json.read(s, RecipeDtos.Nutrition.class); }

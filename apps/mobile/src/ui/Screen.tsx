@@ -6,7 +6,7 @@ import { skyBg, space, usePalette } from "./theme";
 import { OfflineBanner } from "./States";
 import { Headline, TopBar } from "./V5";
 
-/** 탭 막대에 가리지 않도록 아래 여백(막대 64 + 떠 있는 16 + 여유). */
+/** 탭 막대에 가리지 않도록 아래 여백(막대 60 + 떠 있는 14 + 여유). */
 export const TAB_BAR_SPACE = 112;
 
 type HeaderProps = {
@@ -37,7 +37,7 @@ type Props = HeaderProps & {
 };
 
 /**
- * v5 화면 머리(DESIGN.md 10.4): 상단 막대(원형 뒤로 · 가운데 짧은 이름 · 오른쪽 원형 버튼) → 두 톤 제목 → 설명.
+ * v6 화면 머리(DESIGN.md 11.4): 상단 막대(원형 뒤로 + 세리프 화면 이름 · 오른쪽 원형 버튼) → 세리프 큰 제목 → 설명.
  * FlashList 화면은 ListHeaderComponent에 이걸 직접 넣는다.
  */
 export function ScreenHeader({ title, subtitle, headline, topTitle, topBar, back, right }: HeaderProps) {
@@ -57,7 +57,7 @@ export function ScreenHeader({ title, subtitle, headline, topTitle, topBar, back
   );
 }
 
-/** 기본 화면 틀(v5): 하늘빛 그라데이션 + 안전 영역 + 상단 막대 + 두 톤 제목 + 오프라인 배너. */
+/** 기본 화면 틀(v6): 어두운 식탁 바탕(위쪽 은은한 빛) + 안전 영역 + 상단 막대 + 세리프 제목 + 오프라인 배너. */
 export function Screen({ title, subtitle, headline, topTitle, topBar, back, right, children, tabs, scroll = true, refreshing, onRefresh, footer, contentStyle }: Props) {
   const p = usePalette();
   const insets = useSafeAreaInsets();
@@ -73,7 +73,7 @@ export function Screen({ title, subtitle, headline, topTitle, topBar, back, righ
             { paddingBottom: (tabs ? TAB_BAR_SPACE : 32) + (footer ? 80 : 0) + insets.bottom },
             contentStyle,
           ]}
-          refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} /> : undefined}
+          refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor={p.accent} colors={[p.accent]} progressBackgroundColor={p.surface} /> : undefined}
           keyboardShouldPersistTaps="handled"
         >
           {header}

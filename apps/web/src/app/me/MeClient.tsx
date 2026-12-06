@@ -44,8 +44,8 @@ export function MeClient() {
   return (
     <Screen>
       <TopBar back={false} title="나" right={<IconCircle label="알림" href="/notifications"><BellIcon size={22} /></IconCircle>} />
-      <div className="glass mt-3 flex items-center gap-4 rounded-[28px] p-4 shadow-soft">
-        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-white/80 bg-sage font-serif text-2xl font-bold text-on-sage">{user.displayName.slice(0, 1)}</span>
+      <div className="glass mt-3 flex items-center gap-4 rounded-[18px] p-4 shadow-soft">
+        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-sage font-serif text-2xl font-bold text-on-sage ring-2 ring-white/10">{user.displayName.slice(0, 1)}</span>
         <div className="min-w-0 flex-1">
           <p className="text-[13px] text-muted">안녕하세요,</p>
           <h1 className="truncate text-[24px] font-extrabold tracking-[-0.03em]">{user.displayName}님</h1>
@@ -55,7 +55,7 @@ export function MeClient() {
       <TeamBanner />
       <QuickLinks />
       <MoreLinks />
-      {isCreator && <a href={CONSOLE_URL} className="mt-3 flex min-h-12 items-center justify-between rounded-[22px] glass px-5 font-bold">크리에이터 스튜디오 열기 <span aria-hidden>↗</span></a>}
+      {isCreator && <a href={CONSOLE_URL} className="mt-3 flex min-h-12 items-center justify-between rounded-[18px] glass px-5 font-bold">크리에이터 스튜디오 열기 <span aria-hidden>↗</span></a>}
 
       <Preferences />
       <SubscriptionBox />
@@ -73,7 +73,7 @@ function QuickLinks() {
   const unread = useUnreadCount(!!user);
   const row = "flex min-h-14 items-center justify-between gap-3 px-5 font-bold";
   return (
-    <ul className="glass mt-6 divide-y divide-line rounded-[28px] shadow-soft">
+    <ul className="glass mt-6 divide-y divide-line rounded-[18px] shadow-soft">
       <li>
         <Link href="/notifications" className={row}>
           <span className="flex items-center gap-3"><BellIcon size={20} /> 알림</span>
@@ -116,9 +116,9 @@ function MoreLinks() {
       {groups.map((g) => (
         <section key={g.title} aria-label={g.title}>
           <h2 className="mb-1.5 px-1 text-[14px] font-bold text-muted">{g.title}</h2>
-          <ul className="glass grid grid-cols-2 gap-1 rounded-[28px] p-1.5 shadow-soft">
+          <ul className="glass grid grid-cols-2 gap-1 rounded-[18px] p-1.5 shadow-soft">
             {g.links.map((l) => (
-              <li key={l.href}><Link href={l.href} className="flex min-h-14 items-center gap-2 rounded-[22px] px-3 text-[15px] font-semibold hover:bg-glass-strong"><span aria-hidden>{l.emoji}</span>{l.label}</Link></li>
+              <li key={l.href}><Link href={l.href} className="flex min-h-14 items-center gap-2 rounded-[18px] px-3 text-[15px] font-semibold hover:bg-glass-strong"><span aria-hidden>{l.emoji}</span>{l.label}</Link></li>
             ))}
           </ul>
         </section>
@@ -197,7 +197,7 @@ function SubscriptionBox() {
     <>
       <SectionTitle>구독</SectionTitle>
       {q.loading ? <Skeleton className="h-28" /> : q.error ? <ErrorState compact error={q.error} onRetry={q.reload} /> : s && (
-        <div className="rounded-[22px] glass p-5">
+        <div className="rounded-[18px] glass p-5">
           <p className="text-lg font-extrabold">{planName[s.plan] ?? s.plan}</p>
           <p className="text-[15px] text-muted">{statusText[s.status]}{s.currentPeriodEnd ? ` · ${dateText(s.currentPeriodEnd)}${s.willRenew ? "에 다음 결제" : "까지"}` : ""}</p>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -216,20 +216,20 @@ function SubscriptionBox() {
             <div className="space-y-3">
               {/* 확인 카드: 무엇이 일어나는지 한 장으로 */}
               <p className="text-[15px] font-bold">해지하면 이렇게 돼요</p>
-              <ul className="space-y-2 rounded-[22px] glass p-4 text-[15px]">
+              <ul className="space-y-2 rounded-[18px] glass p-4 text-[15px]">
                 <li>· {s?.currentPeriodEnd ? `${dateText(s.currentPeriodEnd)}까지` : "이번 기간 끝까지"} 지금처럼 계속 쓸 수 있어요.</li>
                 <li>· 그 뒤로는 결제되지 않고 무료로 바뀌어요.</li>
                 <li>· 저장한 레시피와 기록은 그대로 남아요.</li>
               </ul>
               {canPause && (
                 <button type="button" disabled={busy} onClick={() => run(() => api.billing.pause(1), "1달 동안 멈췄어요. 그동안 결제되지 않아요.")}
-                  className="w-full rounded-[22px] glass p-4 text-left disabled:opacity-50">
+                  className="w-full rounded-[18px] glass p-4 text-left disabled:opacity-50">
                   <span className="block font-bold">대신 1달만 쉬어 갈래요</span>
                   <span className="block text-[14px] text-muted">저장한 레시피와 기록은 그대로 있어요.</span>
                 </button>
               )}
               <button type="button" disabled={busy} onClick={() => run(() => api.billing.cancel(), "해지했어요. 기간이 끝날 때까지는 계속 쓸 수 있어요.")}
-                className="min-h-14 w-full rounded-[28px] bg-inverse font-bold text-inverse-fg disabled:opacity-50">{busy ? "처리하는 중…" : "해지할게요"}</button>
+                className="min-h-14 w-full rounded-[18px] bg-inverse font-bold text-inverse-fg disabled:opacity-50">{busy ? "처리하는 중…" : "해지할게요"}</button>
               <button type="button" onClick={() => setOpen(false)} className="min-h-12 w-full font-bold text-muted">취소</button>
               {msg && <p role="alert" className="text-center">{msg}</p>}
             </div>
@@ -264,9 +264,9 @@ function AdultVerification() {
     <section id="adult" className="scroll-mt-24">
       <SectionTitle>성인 확인</SectionTitle>
       {user?.adultVerified ? (
-        <p className="rounded-[22px] bg-stone p-5 text-[15px]">성인 확인을 마쳤어요. 술 빚기·담금주 레시피와 전통주 상품을 볼 수 있어요.</p>
+        <p className="rounded-[18px] bg-stone p-5 text-[15px]">성인 확인을 마쳤어요. 술 빚기·담금주 레시피와 전통주 상품을 볼 수 있어요.</p>
       ) : (
-        <form onSubmit={submit} className="space-y-3 rounded-[22px] bg-stone p-5">
+        <form onSubmit={submit} className="space-y-3 rounded-[18px] bg-stone p-5">
           <p className="text-[15px] text-muted">술 빚기·담금주 레시피는 만 19세 이상만 볼 수 있어요. 나중에는 휴대폰 본인 확인으로 바뀔 예정이에요.</p>
           <Field label="이름"><input className={`${inputCls} bg-paper`} required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></Field>
           <Field label="생년월일"><input className={`${inputCls} bg-paper`} required type="date" value={birthDate} onChange={(e) => setBirth(e.target.value)} autoComplete="bday" /></Field>
@@ -284,22 +284,22 @@ function LocalPrefs() {
   const update = (next: LocalSettings) => { setS(next); writeSettings(next); };
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-4 rounded-[22px] bg-stone p-5">
+      <div className="flex items-center justify-between gap-4 rounded-[18px] bg-stone p-5">
         <div>
           <p className="font-bold">보호자 설정</p>
           <p className="text-[14px] text-muted">불·칼·뜨거운 단계 전에 “어른이 옆에 있나요?”라고 물어봐요.</p>
         </div>
         <button type="button" role="switch" aria-checked={s.guardian} aria-label="보호자 설정" onClick={() => update({ ...s, guardian: !s.guardian })}
-          className={`relative h-8 w-14 shrink-0 rounded-full transition-colors ${s.guardian ? "bg-olive" : "bg-line"}`}>
+          className={`relative h-8 w-14 shrink-0 rounded-full transition-colors ${s.guardian ? "bg-olive" : "bg-white/20"}`}>
           <span className={`absolute top-1 h-6 w-6 rounded-full bg-white transition-all ${s.guardian ? "left-7" : "left-1"}`} />
         </button>
       </div>
-      <div className="rounded-[22px] bg-stone p-5">
+      <div className="rounded-[18px] bg-stone p-5">
         <p className="font-bold">글자 크기</p>
         <div className="mt-3 flex gap-2">
           {[{ v: 1, l: "보통" }, { v: 1.15, l: "크게" }, { v: 1.3, l: "아주 크게" }].map((o) => (
             <button key={o.v} type="button" aria-pressed={s.textScale === o.v} onClick={() => update({ ...s, textScale: o.v })}
-              className={`min-h-12 flex-1 rounded-full font-semibold ${s.textScale === o.v ? "bg-inverse text-inverse-fg" : "bg-paper"}`}>{o.l}</button>
+              className={`min-h-12 flex-1 rounded-full font-semibold ${s.textScale === o.v ? "bg-sage text-on-sage" : "bg-paper"}`}>{o.l}</button>
           ))}
         </div>
       </div>

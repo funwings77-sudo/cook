@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* v6는 항상 어두운 화면: 예전 dark: 클래스가 운영체제 설정과 상관없이 늘 켜지게 한다. */
+@custom-variant dark (&:where(*));
+
 /*
  * 색 토큰은 packages/shared/src/tokens.ts 와 같은 값을 쓴다.
  * 의미가 있는 색: olive(브랜드·가진 재료), ink(본문·주요 버튼), saffron(화면당 1곳),
@@ -13,54 +16,38 @@
  *   --line   : glassLine(밝은 테두리). 목록 구분선은 --hair.
  */
 :root {
-  --sky-top: #e8edf1;
-  --sky-bottom: #c9d4dd;
-  --backdrop: #9aa0a6;
-  --glass: rgba(255, 255, 255, 0.72);
-  --glass-strong: rgba(255, 255, 255, 0.92);
-  --sage: #5f7552;
+  /* v6.1 "따뜻한 갈색 식탁 + 주황"(DESIGN §12). 값은 packages/shared/src/tokens.ts 의 ember 와 같다.
+   * 예전 변수 이름은 그대로 두고 값만 바꿨다: --sage 는 주요 행동 강조(주황), --glass 는 카드 면. 항상 어두운 화면. */
+  --sky-top: #1a1411;
+  --sky-bottom: #120e0c;
+  --backdrop: #0a0807;
+  --glass: #241c18;
+  --glass-strong: #2e2520;
+  --sage: #f26a1b;
   --on-sage: #ffffff;
+  --accent-soft: rgba(242, 106, 27, 0.14);
+  --star: #f5a524;
+  --ok: #8fb07c;
   --app-w: 440px;
-  --shadow-soft: 0 8px 24px rgba(30, 45, 60, 0.08);
-  --shadow-tab: 0 12px 30px rgba(0, 0, 0, 0.25);
+  --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.35);
+  --shadow-tab: 0 14px 34px rgba(0, 0, 0, 0.55);
+  --photo-filter: saturate(1.12) contrast(1.06) brightness(1.02);
+  --photo-placeholder: #2a2018;
+  --hero-fade: linear-gradient(180deg, rgba(26,20,17,0) 40%, rgba(26,20,17,0.85) 78%, #1a1411 100%);
 
-  --paper: #eef2f5;
+  --paper: #1a1411;
   --stone: var(--glass);
-  --fg: #111413;
-  --muted: #5b6368;
-  --line: rgba(255, 255, 255, 0.7);
-  --hair: rgba(17, 20, 19, 0.08);
-  --tile-cream: #e9e5dc;
-  --tile-butter: #f3e3bf;
-  --tile-sage: #dfe6df;
-  --inverse: #111413;
-  --inverse-fg: #fbfaf7;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --sky-top: #0f1416;
-    --sky-bottom: #151c20;
-    --backdrop: #050607;
-    --glass: rgba(255, 255, 255, 0.06);
-    --glass-strong: #1e2529;
-    --sage: #7d956e;
-    --on-sage: #0f1416;
-    --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.3);
-
-    --paper: #141a1d;
-    --fg: #f2f2ee;
-    --muted: #9aa3a8;
-    --line: rgba(255, 255, 255, 0.08);
-    --hair: rgba(255, 255, 255, 0.08);
-    --tile-cream: #24221d;
-    --tile-butter: #2e2818;
-    --tile-sage: #1d2620;
-    --inverse: #f2f2ee;
-    --inverse-fg: #111413;
-    color-scheme: dark;
-  }
+  --fg: #f6efe9;
+  --muted: #b3a69c;
+  --faint: #857870;
+  --line: rgba(255, 236, 220, 0.10);
+  --hair: rgba(255, 236, 220, 0.10);
+  --tile-cream: #2b221c;
+  --tile-butter: #33261a;
+  --tile-sage: #222619;
+  --inverse: #f6efe9;
+  --inverse-fg: #1a1411;
+  color-scheme: dark;
 }
 
 /*
@@ -75,17 +62,21 @@
 }
 
 @theme inline {
-  --color-olive: #1f3a2e;
-  --color-olive-deep: #14261e;
+  --color-olive: #4a6b3d; /* 어두운 바탕에서도 보이는 '있어요' 초록(흰 글자 대비 6:1) */
+  --color-olive-deep: #354f2c;
   --color-ink: #111413;
-  --color-saffron: #f0b429;
-  --color-tomato: #e4572e;
+  --color-saffron: #f26a1b;
+  --color-accent-soft: var(--accent-soft);
+  --color-star: var(--star);
+  --color-faint: var(--faint);
+  --color-ok-soft: var(--ok);
+  --color-tomato: #ff6b4a;
   --color-ok: #7fd09b;
-  --color-cook-bg: #0f1311;
-  --color-cook-card: #1a1f1c;
-  --color-cook-line: #262c28;
-  --color-cook-text: #f2f2ee;
-  --color-cook-muted: #9ba19c;
+  --color-cook-bg: #120e0c;
+  --color-cook-card: #241c18;
+  --color-cook-line: #3a2f29;
+  --color-cook-text: #f6efe9;
+  --color-cook-muted: #b3a69c;
   --color-cook-warn: #ffb39e;
 
   --color-paper: var(--paper);
@@ -112,7 +103,8 @@
   --radius-small: 14px;
 
   --font-sans: var(--font-noto-sans), "Noto Sans KR", system-ui, sans-serif;
-  --font-serif: var(--font-noto-serif), "Noto Serif KR", serif;
+  /* v6.1: 시안처럼 제목도 굵은 고딕(font-serif 클래스는 이름만 남는다) */
+  --font-serif: var(--font-noto-sans), "Noto Sans KR", system-ui, sans-serif;
 }
 
 html {
@@ -159,14 +151,38 @@ body {
   translate: -50% 0;
 }
 
-/* 유리 면: 반투명 + 흐림 + 밝은 테두리. components 층이라 bg-* 같은 유틸리티가 덮어쓸 수 있다. */
+/* 면(예전 이름 glass): 어두운 카드 면 + 옅은 테두리. components 층이라 bg-* 유틸리티가 덮어쓸 수 있다. */
 @layer components {
   .glass {
     background-color: var(--glass);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
     border: 1px solid var(--line);
   }
+  /* 사진 위 원형 버튼: 반투명 검정 + 흐림 */
+  .on-photo {
+    background-color: rgba(10, 10, 10, 0.45);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  /* 음식 사진: 아주 약한 색 보정 + 불러오는 동안 따뜻한 색 */
+  .food-photo { filter: var(--photo-filter); background-color: var(--photo-placeholder); object-fit: cover; object-position: center 55%; }
+  /* 사진이 다 받아지면 0.3초 서서히 나타나기(칸은 따뜻한 갈색으로 먼저 채워져 있다) */
+  .photo-in { opacity: 0; transition: opacity 300ms ease-out; }
+  .photo-in.is-loaded { opacity: 1; }
+  /* 가장자리 비네트(18%) — 사진 위에 겹치는 칸 */
+  .photo-vignette { background: radial-gradient(ellipse at center, rgba(0,0,0,0) 58%, rgba(0,0,0,0.18) 100%); }
+  /* 사진이 없거나 깨졌을 때: 분류 그림 + 어두운 따뜻한 그라데이션 */
+  .food-glyph { background: radial-gradient(120% 90% at 30% 20%, #3b2b1d 0%, #261c14 55%, #17120e 100%); }
+  /* 사진 위 글자 그림자(어두운 그라데이션과 함께 대비 확보) */
+  .text-on-photo { color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,0.55); }
+  .surface2 { background-color: var(--glass-strong); }
+  .hero-fade { background-image: var(--hero-fade); }
+  /* 주황 옅은 배지·고른 제안 칩(DESIGN §12.1 orangeSoft) */
+  .accent-soft { background-color: var(--accent-soft); border: 1px solid var(--sage); color: var(--sage); }
+  /* 카드(모서리 18) */
+  .card { background-color: var(--glass); border: 1px solid var(--line); border-radius: 18px; }
+  .vignette { box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.18); }
   .shadow-soft { box-shadow: var(--shadow-soft); }
   .shadow-tab { box-shadow: var(--shadow-tab); }
 }
@@ -176,12 +192,15 @@ body {
 
 /* 두 톤 큰 제목 */
 .headline {
-  font-size: 32px;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 28px;
   line-height: 1.2;
   letter-spacing: -0.03em;
 }
-.headline-soft { display: block; color: var(--muted); font-weight: 500; }
+.headline-soft { display: block; color: var(--muted); font-weight: 600; font-size: 15px; letter-spacing: -0.01em; margin-bottom: 2px; }
 .headline-strong { display: block; color: var(--fg); font-weight: 800; }
+.dish-title { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
 
 /* 위에 붙는 검색줄 등: 아래 카드가 비치지 않게 하늘빛 띠 + 흐림 */
 .sticky-band {
@@ -198,7 +217,7 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid #f0b429;
+  outline: 3px solid #ff9a5c;
   outline-offset: 2px;
 }
 

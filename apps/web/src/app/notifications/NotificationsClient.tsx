@@ -90,7 +90,7 @@ export function NotificationsClient() {
           : !items.length ? <EmptyState emoji="🔔" title="새 알림이 없어요" body="주문·예약, 발효 일정과 스타터 먹이, 커뮤니티 답변, 과제 채점, 팀 초대 소식이 오면 여기에 보여요." />
           : (
             <>
-              <ul className="glass divide-y divide-line rounded-[28px] shadow-soft">
+              <ul className="glass divide-y divide-line rounded-[18px] shadow-soft">
                 {items.map((n) => (
                   <li key={n.id}>
                     <button type="button" onClick={() => open(n)} className="flex min-h-16 w-full items-start gap-3 px-4 py-4 text-left">

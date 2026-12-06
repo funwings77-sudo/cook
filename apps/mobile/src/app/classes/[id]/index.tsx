@@ -133,7 +133,7 @@ export default function ClassDetail() {
                   accessibilityLabel={`${l.order}강 ${l.title}${l.locked ? ", 잠김" : l.completed ? ", 다 봄" : l.preview ? ", 미리보기" : ""}${l.assignment ? ", 과제 있음" : ""}`}
                   style={({ pressed }) => [styles.lessonMain, { opacity: pressed ? 0.75 : 1 }]}
                 >
-                  {l.completed ? <Ionicons name="checkmark-circle" size={24} color={p.olive} /> : <Text variant="bodyBold" color={p.muted} style={{ width: 24, textAlign: "center" }}>{l.order}</Text>}
+                  {l.completed ? <Ionicons name="checkmark-circle" size={24} color={p.success} /> : <Text variant="bodyBold" color={p.muted} style={{ width: 24, textAlign: "center" }}>{l.order}</Text>}
                   <View style={{ flex: 1 }}>
                     <Text variant="body" color={l.locked ? p.muted : p.text}>
                       {l.title}

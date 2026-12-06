@@ -30,7 +30,7 @@ export function ProductClient({ id }: { id: number }) {
       {!ready || q.loading ? <Skeleton className="mt-4 h-96" />
         : q.error ? <div className="mt-4"><ErrorState error={q.error} onRetry={q.reload} /></div>
         : !p ? <div className="mt-4"><EmptyState emoji="🧺" title="상품을 찾을 수 없어요" body="판매가 끝났거나 아직 심사 중인 상품일 수 있어요." /></div>
-        : hidden ? <div className="mt-4"><EmptyState emoji="🔞" title="성인 확인이 필요한 상품이에요" body="전통주는 성인 확인을 한 사람에게만 보여요." action={<Link href={user ? "/me#adult" : "/login?next=/shop"} className="inline-flex min-h-12 items-center rounded-[28px] bg-inverse px-6 font-bold text-inverse-fg">{user ? "성인 확인하기" : "로그인하기"}</Link>} /></div>
+        : hidden ? <div className="mt-4"><EmptyState emoji="🔞" title="성인 확인이 필요한 상품이에요" body="전통주는 성인 확인을 한 사람에게만 보여요." action={<Link href={user ? "/me#adult" : "/login?next=/shop"} className="inline-flex min-h-12 items-center rounded-[18px] bg-sage px-6 font-bold text-on-sage">{user ? "성인 확인하기" : "로그인하기"}</Link>} /></div>
         : <ProductBody p={p} />}
     </Screen>
   );
@@ -41,7 +41,7 @@ function ProductBody({ p }: { p: Product }) {
   return (
     <div className="mt-2">
       <SplitView paneLabel="담기" pane={<BuyPane p={p} onAdded={() => toast.show(`장바구니에 담았어요 · ${p.title}`)} />}>
-        <div className="aspect-[4/3] overflow-hidden rounded-[22px]"><Cover src={p.imageUrl} alt={p.title} category={p.category === "TRADITIONAL_LIQUOR" ? "FERMENTATION" : "COOKING"} iconSize={64} /></div>
+        <div className="aspect-[4/3] overflow-hidden rounded-[18px]"><Cover src={p.imageUrl} alt={p.title} category={p.category === "TRADITIONAL_LIQUOR" ? "FERMENTATION" : "COOKING"} food={false} iconSize={64} /></div>
         <h1 className="mt-4 font-serif text-[28px] font-bold leading-tight">{p.title}</h1>
         <p className="mt-1 flex flex-wrap items-center gap-2 text-[15px] text-muted">{p.seller.displayName}{p.seller.verified ? " ✓" : ""} <Stars value={p.rating} count={p.reviewCount} /></p>
         {p.tools && p.tools.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{p.tools.map((t) => <Tag key={t}>{t}</Tag>)}</div>}
@@ -49,7 +49,7 @@ function ProductBody({ p }: { p: Product }) {
         {!!(p.ingredientsText || p.allergens?.length || p.nutrition || p.netGrams) && (
           <>
             <SectionTitle>상품 정보</SectionTitle>
-            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-[22px] glass p-5 text-[15px]">
+            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-[18px] glass p-5 text-[15px]">
               {!!p.netGrams && <><dt className="text-muted">내용량</dt><dd>{p.netGrams}g{p.unitPricePer100gKrw ? ` · 100g당 ${won(p.unitPricePer100gKrw)}` : ""}</dd></>}
               {p.ingredientsText && <><dt className="text-muted">원재료</dt><dd>{p.ingredientsText}</dd></>}
               {p.allergens && p.allergens.length > 0 && <><dt className="text-muted">알레르기</dt><dd>{p.allergens.map((a) => allergenLabel[a]).join(", ")}</dd></>}
@@ -76,7 +76,7 @@ function BuyPane({ p, onAdded }: { p: Product; onAdded: () => void }) {
     onAdded();
   }
   return (
-    <section className="rounded-[22px] glass p-5">
+    <section className="rounded-[18px] glass p-5">
       <p className="text-[24px] font-extrabold">{won(p.priceKrw)}</p>
       <p className="text-[13px] text-muted">부가세 포함 · 배송비는 판매자 안내를 따라요</p>
       <div className="mt-4 flex items-center justify-between">
@@ -108,7 +108,7 @@ function Reviews({ product }: { product: Product }) {
         <span id="reviews-title">리뷰{q.data ? ` ${q.data.total}` : ""}</span>
       </SectionTitle>
       {writing && (
-        <div className="mb-4 rounded-[22px] glass p-5">
+        <div className="mb-4 rounded-[18px] glass p-5">
           <p className="mb-2 text-[14px] text-muted">이 상품을 산 사람만 쓸 수 있어요(1명당 1개).</p>
           <ReviewForm onSubmit={async (b) => { const r = await api.products.review(product.id, b); setTick((t) => t + 1); return r; }} />
         </div>

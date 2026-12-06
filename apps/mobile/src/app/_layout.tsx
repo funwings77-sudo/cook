@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useColorScheme } from "react-native";
 import { Stack } from "expo-router/stack";
 import { router, SplashScreen } from "expo-router";
 import * as Notifications from "expo-notifications";
@@ -11,7 +10,7 @@ import * as SystemUI from "expo-system-ui";
 import { useFonts } from "expo-font";
 import { NotoSansKR_400Regular, NotoSansKR_500Medium, NotoSansKR_700Bold, NotoSansKR_800ExtraBold } from "@expo-google-fonts/noto-sans-kr";
 import { NotoSerifKR_700Bold } from "@expo-google-fonts/noto-serif-kr";
-import { color, sky } from "@sotdam/shared";
+import { color, ember } from "@sotdam/shared";
 import { prefsStore } from "@/lib/prefs";
 import { hydrateOffline } from "@/lib/offline";
 import { hydrateSession, isLoggedIn } from "@/lib/session";
@@ -43,7 +42,6 @@ function handleResponse(resp: Notifications.NotificationResponse | null) {
 }
 
 export default function RootLayout() {
-  const scheme = useColorScheme();
   const [ready, setReady] = useState(false);
   const [fontsLoaded, fontError] = useFonts({
     NotoSansKR_400Regular,
@@ -60,7 +58,8 @@ export default function RootLayout() {
       .finally(() => setReady(true));
   }, []);
 
-  const bg = scheme === "dark" ? sky.dark.bgTop : sky.light.bgTop;
+  // v6.1: 시스템 설정과 상관없이 늘 따뜻한 갈색 식탁(DESIGN.md 12.1)
+  const bg = ember.bg;
   useEffect(() => {
     SystemUI.setBackgroundColorAsync(bg).catch(() => undefined);
   }, [bg]);
@@ -91,7 +90,7 @@ function App({ bg }: { bg: string }) {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <StatusBar style="auto" />
+        <StatusBar style="light" />
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: bg } }}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: "fade" }} />

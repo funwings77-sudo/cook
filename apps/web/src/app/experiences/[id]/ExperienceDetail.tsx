@@ -42,11 +42,11 @@ export function ExperienceDetail({ id }: { id: number }) {
       <TopBar title="체험" backHref="/experiences" />
       {q.loading || !ready ? <Skeleton className="mt-4 h-80" /> :
         q.error ? (errorKind(q.error) === "adult"
-          ? <div className="mt-4"><EmptyState emoji="🔞" title="성인 확인이 필요한 체험이에요" action={<Link href="/me#adult" className="inline-flex min-h-12 items-center rounded-[28px] bg-inverse px-6 font-bold text-inverse-fg">성인 확인하기</Link>} /></div>
+          ? <div className="mt-4"><EmptyState emoji="🔞" title="성인 확인이 필요한 체험이에요" action={<Link href="/me#adult" className="inline-flex min-h-12 items-center rounded-[18px] bg-sage px-6 font-bold text-on-sage">성인 확인하기</Link>} /></div>
           : <div className="mt-4"><ErrorState error={q.error} onRetry={q.reload} /></div>) :
         e && (!e.adultOnly || user?.adultVerified) ? (
           <article className="mt-2">
-            <div className="aspect-[16/9] overflow-hidden rounded-[22px]"><Cover src={e.coverUrl} alt={e.title} /></div>
+            <div className="aspect-[16/9] overflow-hidden rounded-[18px]"><Cover src={e.coverUrl} alt={e.title} /></div>
             <h1 className="mt-4 font-serif text-[28px] font-bold">{e.title}</h1>
             <p className="text-[15px] text-muted">{e.region} · {minutesText(e.minutes)} · {e.host.displayName}</p>
             <p className="mt-3 text-[16px]">{e.summary}</p>
@@ -57,7 +57,7 @@ export function ExperienceDetail({ id }: { id: number }) {
               <div className="mt-3 grid grid-cols-2 gap-2">
                 {e.slots.map((s) => (
                   <button key={s.id} type="button" disabled={s.remaining <= 0} onClick={() => { setSlot(s.id); setPeople((p) => Math.min(p, s.remaining)); }} aria-pressed={slotId === s.id}
-                    className={`min-h-16 rounded-full px-4 text-left disabled:opacity-40 ${slotId === s.id ? "bg-inverse text-inverse-fg" : "border border-line"}`}>
+                    className={`min-h-16 rounded-full px-4 text-left disabled:opacity-40 ${slotId === s.id ? "bg-sage text-on-sage" : "border border-line"}`}>
                     <span className="block font-bold">{dateTimeText(s.startsAt)}</span>
                     <span className="block text-[13px] opacity-75">{s.remaining > 0 ? `${s.remaining}자리 남았어요` : "마감"}</span>
                   </button>
@@ -66,7 +66,7 @@ export function ExperienceDetail({ id }: { id: number }) {
             )}
 
             {slot && (
-              <div className="mt-6 flex items-center justify-between rounded-[22px] glass p-4">
+              <div className="mt-6 flex items-center justify-between rounded-[18px] glass p-4">
                 <span className="font-bold">사람 수</span>
                 <div className="flex items-center gap-2">
                   <button type="button" aria-label="한 명 줄이기" disabled={people <= 1} onClick={() => setPeople((p) => p - 1)} className="flex h-12 w-12 items-center justify-center rounded-full bg-stone disabled:opacity-40"><MinusIcon /></button>

@@ -6,7 +6,7 @@ import { Cover } from "./Cover";
 
 export function GuideCardView({ g }: { g: GuideCard }) {
   return (
-    <Link href={`/guides/${encodeURIComponent(g.slug)}`} className="flex gap-4 rounded-[22px] glass p-3">
+    <Link href={`/guides/${encodeURIComponent(g.slug)}`} className="flex gap-4 rounded-[18px] glass p-3">
       <span className="h-20 w-20 shrink-0 overflow-hidden rounded-[14px]">
         <Cover src={g.coverUrl} alt="" category={g.type === "FOLK_DRINK" || g.type === "FERMENT_BASICS" ? "FERMENTATION" : "COOKING"} iconSize={24} />
       </span>

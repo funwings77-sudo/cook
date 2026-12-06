@@ -9,6 +9,7 @@ import type {
 import { v3Endpoints, mergeApi } from "./v3api";
 import { v4Endpoints } from "./v4api";
 import { v5Endpoints } from "./v5api";
+import { v6Endpoints } from "./v6api";
 
 /** 웹·앱·콘솔이 함께 쓰는 얇은 fetch 클라이언트. 토큰 저장 방식은 각 앱이 주입한다. */
 export class ApiClientError extends Error {
@@ -23,7 +24,7 @@ export interface ClientOptions {
 
 export type RecipeQuery = {
   q?: string; category?: Category; country?: string; level?: Level; maxMinutes?: number;
-  have?: string[]; sort?: "VERIFIED" | "POPULAR" | "NEW"; page?: number; size?: number;
+  have?: string[]; sort?: "VERIFIED" | "POPULAR" | "NEW" | "KCAL_ASC"; page?: number; size?: number; // v6 KCAL_ASC: 1인분 열량 낮은 순(모르는 것은 뒤로)
 };
 
 export function createApi(opts: ClientOptions) {
@@ -55,7 +56,7 @@ export function createApi(opts: ClientOptions) {
   const del = <T>(p: string) => req<T>("DELETE", p);
 
   const http = { get, post, put, patch, del };
-  return mergeApi(mergeApi(mergeApi({
+  return mergeApi(mergeApi(mergeApi(mergeApi({
     auth: {
       signup: (b: { email: string; password: string; displayName: string; asRole?: "CREATOR" | "BUSINESS" }) => post<AuthResponse>("/auth/signup", b),
       login: (b: { email: string; password: string }) => post<AuthResponse>("/auth/login", b),
@@ -198,7 +199,7 @@ export function createApi(opts: ClientOptions) {
       payments: (q?: { status?: PaymentIntent["status"]; page?: number }) => get<Page<PaymentIntent & { userId: number; paymentKey?: string; method?: string }>>("/master/payments", q),
       cancelPayment: (orderNo: string, reason: string) => post<PaymentIntent>(`/master/payments/${orderNo}/cancel`, { reason }),
     },
-  }, v3Endpoints(http)), v4Endpoints(http)), v5Endpoints(http));
+  }, v3Endpoints(http)), v4Endpoints(http)), v5Endpoints(http)), v6Endpoints(http));
 }
 export type Api = ReturnType<typeof createApi>;
 

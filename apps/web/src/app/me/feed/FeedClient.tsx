@@ -53,7 +53,7 @@ export function FeedClient() {
                 <>
                   <FeedGrid items={items} />
                   {items.length < total && (
-                    <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-6 min-h-12 w-full rounded-[28px] glass font-bold disabled:opacity-50">{loading ? "불러오는 중…" : "더 보기"}</button>
+                    <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-6 min-h-12 w-full rounded-[18px] glass font-bold disabled:opacity-50">{loading ? "불러오는 중…" : "더 보기"}</button>
                   )}
                 </>
               )}

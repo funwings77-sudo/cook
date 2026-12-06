@@ -20,8 +20,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   runtimeVersion: { policy: "appVersion" },
   orientation: "portrait",
   icon: "./assets/icon.png",
-  userInterfaceStyle: "automatic",
-  backgroundColor: "#fbfaf7",
+  userInterfaceStyle: "dark",
+  backgroundColor: "#1a1411",
   ios: {
     bundleIdentifier: "com.sotdam.app",
     supportsTablet: true,
@@ -55,7 +55,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     "expo-image",
     "expo-secure-store",
     "expo-font",
-    ["expo-splash-screen", { image: "./assets/splash-icon.png", imageWidth: 160, backgroundColor: "#fbfaf7", dark: { backgroundColor: "#0f1311" } }],
+    ["expo-splash-screen", { image: "./assets/splash-icon.png", imageWidth: 160, backgroundColor: "#1a1411", dark: { backgroundColor: "#1a1411" } }],
     ["expo-notifications", { color: "#1f3a2e", defaultChannel: "timers" }],
     [
       "expo-image-picker",

@@ -28,7 +28,7 @@ export function RecipeToolsPanel({ recipe }: { recipe: RecipeDetail }) {
   if (q.error || !q.data || (!q.data.tools.length && !q.data.products.length)) return null;
   const { tools, products } = q.data;
   return (
-    <section className="glass mt-6 rounded-[28px] p-4 shadow-soft" aria-labelledby="tools-title">
+    <section className="glass mt-6 rounded-[18px] p-4 shadow-soft" aria-labelledby="tools-title">
       <h2 id="tools-title" className="text-lg font-extrabold">필요한 도구</h2>
       {tools.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-2">
@@ -67,13 +67,13 @@ export function PairingsPanel({ recipe }: { recipe: RecipeDetail }) {
   const { drinks, products, flavors } = q.data;
   const adult = !!user?.adultVerified;
   return (
-    <section className="glass mt-6 rounded-[28px] p-4 shadow-soft" aria-labelledby="pair-title">
+    <section className="glass mt-6 rounded-[18px] p-4 shadow-soft" aria-labelledby="pair-title">
       <div className="flex items-end justify-between gap-2">
         <h2 id="pair-title" className="text-lg font-extrabold">어울리는 음료</h2>
         <Link href="/drinks" className="inline-flex min-h-12 items-center text-[14px] font-semibold text-muted underline">음료 모두 보기</Link>
       </div>
       {flavors.length > 0 && <FlavorChips flavors={flavors} className="mt-1" />}
-      <ul className="mt-3 divide-y divide-line rounded-[22px] glass">
+      <ul className="mt-3 divide-y divide-line rounded-[18px] glass">
         {drinks.map(({ drink, reason, score }) => (
           <li key={drink.slug}>
             <Link href={`/drinks/${encodeURIComponent(drink.slug)}`} className="flex min-h-16 items-center gap-3 px-4 py-3">
@@ -98,7 +98,7 @@ export function PairingsPanel({ recipe }: { recipe: RecipeDetail }) {
             {products.filter((p) => !p.adultOnly || adult).map((p) => (
               <li key={p.id} className="w-40 shrink-0">
                 <Link href={`/shop/${p.id}`} className="block">
-                  <span className="block aspect-square overflow-hidden rounded-[14px]"><Cover src={p.imageUrl} alt={p.title} category={p.category === "TRADITIONAL_LIQUOR" ? "FERMENTATION" : "COOKING"} /></span>
+                  <span className="block aspect-square overflow-hidden rounded-[14px]"><Cover src={p.imageUrl} alt={p.title} category={p.category === "TRADITIONAL_LIQUOR" ? "FERMENTATION" : "COOKING"} food={false} /></span>
                   <span className="mt-1 block truncate text-[14px] font-semibold">{p.title}</span>
                   <span className="block text-[13px] font-bold">{won(p.priceKrw)}</span>
                 </Link>

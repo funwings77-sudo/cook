@@ -10,8 +10,7 @@ import { country, flag, level, minutesText } from "@/lib/format";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { readSavedIds, writeSavedIds } from "@/lib/storage";
-import { HeartIcon, LockIcon, ShieldIcon, StarIcon } from "./Icons";
-import { TimePill } from "./ui";
+import { ClockIcon, HeartIcon, LockIcon, ShieldIcon, StarIcon } from "./Icons";
 import { CostText, DietBadges } from "./v3ui";
 import { SponsorBadge } from "./v4ui";
 
@@ -35,8 +34,19 @@ export function highlight(text: string, q?: string): React.ReactNode {
   return text;
 }
 
+/** 사진이 있는 레시피만(홈 대표·인기 줄 앞쪽에는 사진 없는 레시피를 쓰지 않는다, DESIGN §11.2) */
+export const hasPhoto = (r: { coverUrl?: string | null }) => !!r.coverUrl && r.coverUrl.trim().length > 0;
+
+/** 카드 한 줄 소개: 서버가 summary를 주면 그것, 없으면 나라 · 난이도 · 재료비 */
+export function oneLine(r: Card): string {
+  const s = (r as Card & { summary?: string }).summary;
+  if (s && s.trim()) return s.trim();
+  return [`${flag(r.country)} ${country(r.country)}`, level(r.level), r.costPerServingKrw ? `1인분 ${won(r.costPerServingKrw)}` : null, r.region].filter(Boolean).join(" · ");
+}
+
 /** 카드 위 원형 하트(저장). 로그인 안 했으면 로그인 화면으로. 카드 링크와 겹치지 않게 형제 요소로 둔다. */
-export function SaveHeart({ r, className = "" }: { r: Card; className?: string }) {
+/** 저장 상태 + 켜고 끄기(로그인 안 했으면 로그인 화면으로) */
+export function useSaved(r: { id: number; slug: string }) {
   const { user } = useAuth();
   const router = useRouter();
   const [saved, setSaved] = useState(false);
@@ -51,10 +61,30 @@ export function SaveHeart({ r, className = "" }: { r: Card; className?: string }
       writeSavedIds(next ? [...ids, r.id] : ids);
     } catch { setSaved(!next); }
   }
+  return { saved, toggle };
+}
+
+/** 주황 테두리 알약 "♥ 저장"(저장되면 채움) — 홈 '오늘의 추천' 카드 */
+export function SavePill({ r }: { r: Card }) {
+  const { saved, toggle } = useSaved(r);
   return (
     <button type="button" onClick={toggle} aria-pressed={saved} aria-label={saved ? `${r.title} 저장 빼기` : `${r.title} 저장하기`}
-      className={`glass flex h-12 w-12 items-center justify-center rounded-full text-fg ${className}`}>
-      <HeartIcon size={20} filled={saved} />
+      className="flex min-h-12 shrink-0 items-center">
+      <span className={`inline-flex h-9 items-center gap-1.5 rounded-full border border-sage px-3.5 text-[14px] font-bold ${saved ? "bg-sage text-on-sage" : "text-sage"}`}>
+        <HeartIcon size={15} filled={saved} /> {saved ? "저장됨" : "저장"}
+      </span>
+    </button>
+  );
+}
+
+export function SaveHeart({ r, className = "", small }: { r: Card; className?: string; small?: boolean }) {
+  const { saved, toggle } = useSaved(r);
+  return (
+    <button type="button" onClick={toggle} aria-pressed={saved} aria-label={saved ? `${r.title} 저장 빼기` : `${r.title} 저장하기`}
+      className={small ? `flex h-12 w-12 items-center justify-center ${className}` : `on-photo flex h-12 w-12 items-center justify-center rounded-full ${saved ? "text-sage" : ""} ${className}`}>
+      {small
+        ? <span className={`on-photo flex h-8 w-8 items-center justify-center rounded-full ${saved ? "text-sage" : ""}`}><HeartIcon size={16} filled={saved} /></span>
+        : <HeartIcon size={20} filled={saved} />}
     </button>
   );
 }
@@ -62,40 +92,47 @@ export function SaveHeart({ r, className = "" }: { r: Card; className?: string }
 function AccessBadge({ r }: { r: Card }) {
   if (r.access === "FREE") return null;
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-black/65 px-2.5 py-1 text-[12px] font-bold text-white">
+    <span className="on-photo inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] font-bold">
       <LockIcon size={13} /> {r.access === "PAID" && r.priceKrw ? won(r.priceKrw) : "구독"}
     </span>
   );
 }
 
+/** "★ 4.8 · ⏱ 25분" 한 줄(별 = star색) */
+export function RateTime({ rating, minutes, className = "" }: { rating?: number; minutes: number; className?: string }) {
+  return (
+    <p className={`flex items-center gap-1 text-[13px] font-semibold text-muted ${className}`}>
+      {rating !== undefined && rating > 0 && <><StarIcon size={13} filled className="text-star" /><span className="text-fg">{rating.toFixed(1)}</span><span aria-hidden>·</span></>}
+      <ClockIcon size={13} /> <span>{minutesText(minutes)}</span>
+    </p>
+  );
+}
+
 /**
- * 격자 레시피 카드(DESIGN §10.4): 유리 카드 · 왼쪽 위 이름 두 줄 · 오른쪽 위 원형 하트 ·
- * 가운데 사진 · 아래 흰 정보 판(한 줄 설명 굵게 + 시간). 잠금·협찬 배지는 사진 위 왼쪽 아래.
+ * 격자 레시피 카드(DESIGN §12.2): 면 카드(모서리 18) — 위 사진(4:3, 글자 없음) / 아래 굵은 제목 1줄 + "★ 4.8 · ⏱ 25분".
+ * 저장 하트·잠금·협찬 배지는 사진 위 작은 원/알약.
  */
 export function RecipeCardView({ r, q }: { r: Card; q?: string }) {
   const hasExtra = r.haveCount !== undefined || r.costPerServingKrw !== undefined || (r.cookPhotoCount ?? 0) > 0 || (r.diets?.length ?? 0) > 0;
   return (
-    <div className="glass relative rounded-[28px] p-2 shadow-soft">
-      <Link href={`/recipes/${r.slug}`} className="block">
-        <h3 className="line-clamp-2 min-h-[3rem] pl-2 pr-12 pt-1 text-[16px] font-bold leading-[1.5rem] tracking-[-0.01em]">{highlight(r.title, q)}</h3>
-        <div className="relative mt-2 aspect-[4/3] overflow-hidden rounded-[22px]">
-          <Cover src={r.coverUrl} alt={r.title} category={r.category} />
-          {(r.access !== "FREE" || r.sponsor) && (
-            <div className="absolute bottom-2 left-2 flex flex-col items-start gap-1">
-              <AccessBadge r={r} />
-              {r.sponsor && <SponsorBadge sponsor={r.sponsor} overlay />}
-            </div>
-          )}
+    <div className="relative h-full">
+      <Link href={`/recipes/${r.slug}`} className="card block h-full overflow-hidden">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-t-[18px]">
+          <Cover src={r.coverUrl} alt="" category={r.category} />
+          <div className="absolute left-2 top-2 flex flex-col items-start gap-1">
+            <AccessBadge r={r} />
+            {r.sponsor && <SponsorBadge sponsor={r.sponsor} overlay />}
+          </div>
         </div>
-        <div className="mt-2 rounded-[20px] bg-glass-strong px-3 py-2">
-          <p className="truncate text-[14px] font-bold">
-            <span aria-hidden>{flag(r.country)}</span> {country(r.country)} · {level(r.level)}
-            {r.verified && <span className="ml-1 inline-flex items-center align-[-2px]" aria-label="전문가 검수"><ShieldIcon size={14} /></span>}
-          </p>
-          <p className="truncate text-[12px] text-muted">{minutesText(r.minutes)}{r.region ? ` · ${r.region}` : ""}{r.rating > 0 ? ` · ★ ${r.rating.toFixed(1)}` : ""}</p>
+        <div className="px-3 pb-3 pt-2.5">
+          <h3 className="truncate text-[15px] font-bold leading-snug">
+            {highlight(r.title, q)}
+            {r.verified && <span className="ml-1 inline-flex items-center align-[-2px] text-ok-soft" aria-label="전문가 검수"><ShieldIcon size={13} /></span>}
+          </h3>
+          <RateTime rating={r.rating} minutes={r.minutes} className="mt-1" />
           {hasExtra && (
             <div className="mt-1 space-y-0.5 text-[12px]">
-              {r.haveCount !== undefined && <p className="font-semibold text-olive dark:text-ok">{r.totalIngredients}개 중 {r.haveCount}개 있어요</p>}
+              {r.haveCount !== undefined && <p className="font-semibold text-ok-soft">{r.totalIngredients}개 중 {r.haveCount}개 있어요</p>}
               {(r.costPerServingKrw !== undefined || (r.cookPhotoCount ?? 0) > 0) && (
                 <p className="flex flex-wrap items-center gap-x-2 text-muted">
                   <CostText krw={r.costPerServingKrw} />
@@ -107,38 +144,8 @@ export function RecipeCardView({ r, q }: { r: Card; q?: string }) {
           )}
         </div>
       </Link>
-      <SaveHeart r={r} className="absolute right-2 top-2" />
+      <SaveHeart r={r} small className="absolute right-0 top-0" />
     </div>
-  );
-}
-
-/**
- * 큰 레시피 카드(홈 인기): 세로 사진 카드. 왼쪽 위 sage 시간 알약, 오른쪽 위 흰 알약(별점·인증 수),
- * 아래 안쪽 흰 정보 판(이름 + 별점 작은 알약). 가로 스냅 캐러셀 안에서 쓴다.
- */
-export function RecipeHeroCard({ r, className = "" }: { r: Card; className?: string }) {
-  const count = r.cookPhotoCount ?? 0;
-  return (
-    <Link href={`/recipes/${r.slug}`} className={`relative block aspect-[4/5] shrink-0 snap-center overflow-hidden rounded-[28px] border-4 border-white/60 shadow-soft dark:border-white/10 ${className}`}>
-      <Cover src={r.coverUrl} alt={r.title} category={r.category} iconSize={64} />
-      <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
-        <TimePill minutes={r.minutes} />
-        {(r.rating > 0 || count > 0) && (
-          <span className="inline-flex min-h-9 items-center gap-1 rounded-full bg-white/95 px-3 text-[13px] font-bold text-ink">
-            {r.rating > 0 ? <><StarIcon size={14} filled className="text-saffron" /> {r.rating.toFixed(1)}</> : <>📷 {count}</>}
-          </span>
-        )}
-      </div>
-      <div className="absolute inset-x-3 bottom-3 rounded-[22px] bg-white/95 p-4 text-ink">
-        <p className="line-clamp-2 text-[17px] font-bold leading-snug">{r.title}</p>
-        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[12px] font-semibold">
-          <span className="inline-flex items-center gap-1 rounded-full border border-black/10 px-2 py-0.5"><span aria-hidden>{flag(r.country)}</span> {country(r.country)}</span>
-          <span className="rounded-full border border-black/10 px-2 py-0.5">{level(r.level)}</span>
-          {r.access !== "FREE" && <span className="inline-flex items-center gap-1 rounded-full bg-black/80 px-2 py-0.5 text-white"><LockIcon size={12} /> {r.access === "PAID" && r.priceKrw ? won(r.priceKrw) : "구독"}</span>}
-          {r.sponsor && <span className="rounded-full border border-black/10 px-2 py-0.5">{r.sponsor.label ?? "광고"} · {r.sponsor.brand} 협찬</span>}
-        </div>
-      </div>
-    </Link>
   );
 }
 
@@ -147,15 +154,14 @@ export function isAd(x: Card | AdSlot): x is AdSlot { return (x as AdSlot).kind 
 /** 피드에 섞이는 광고 카드 — 격자 카드와 같은 모양, 항상 '광고' 표기. */
 export function AdCardView({ ad, onClick }: { ad: AdSlot; onClick: (ad: AdSlot) => void }) {
   return (
-    <button type="button" onClick={() => onClick(ad)} className="glass block w-full rounded-[28px] p-2 text-left shadow-soft">
-      <span className="line-clamp-2 block min-h-[3rem] px-2 pt-1 text-[16px] font-bold leading-[1.5rem]">{ad.title}</span>
-      <span className="relative mt-2 block aspect-[4/3] overflow-hidden rounded-[22px]">
-        <Cover src={ad.imageUrl} alt={ad.title} />
-        <span className="absolute bottom-2 left-2 rounded-full bg-white/95 px-2.5 py-1 text-[12px] font-bold text-ink">{ad.label ?? "광고"}</span>
+    <button type="button" onClick={() => onClick(ad)} className="card block h-full w-full overflow-hidden text-left">
+      <span className="relative block aspect-[4/3] overflow-hidden rounded-t-[18px]">
+        <Cover src={ad.imageUrl} alt="" food={false} />
+        <span className="absolute left-2 top-2 rounded-full bg-inverse px-2.5 py-1 text-[12px] font-bold text-inverse-fg">{ad.label ?? "광고"}</span>
       </span>
-      <span className="mt-2 block rounded-[20px] bg-glass-strong px-3 py-2">
-        <span className="block truncate text-[14px] font-bold">광고</span>
-        <span className="block truncate text-[12px] text-muted">{ad.advertiser}</span>
+      <span className="block px-3 pb-3 pt-2.5">
+        <span className="block truncate text-[15px] font-bold leading-snug">{ad.title}</span>
+        <span className="mt-1 block truncate text-[13px] text-muted">광고 · {ad.advertiser}</span>
       </span>
     </button>
   );
