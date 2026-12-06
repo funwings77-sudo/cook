@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { router } from "expo-router";
-import { won } from "@sotdam/shared";
+import { won, t } from "@sotdam/shared";
 import { errorMessage } from "@/lib/api";
 import { attributionRecipeId, cartTotal, removeFromCart, restoreCartItem, setQty, useCart, type CartItem } from "@/lib/cart";
 import { runCheckout } from "@/lib/checkout";
@@ -24,7 +24,7 @@ export default function Cart() {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [undo, setUndo] = useState<CartItem | null>(null);
-  const t = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const undoTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const user = useUser();
   const coupons = useCouponPicker(
     items.map((i) => ({ productId: i.productId, qty: i.qty })),
@@ -35,8 +35,8 @@ export default function Cart() {
   const remove = (i: CartItem) => {
     removeFromCart(i.productId);
     setUndo(i);
-    clearTimeout(t.current);
-    t.current = setTimeout(() => setUndo(null), 5000);
+    clearTimeout(undoTimer.current);
+    undoTimer.current = setTimeout(() => setUndo(null), 5000);
   };
 
   const pay = async () => {
@@ -62,9 +62,9 @@ export default function Cart() {
   return (
     <Screen
       back
-      title="장바구니"
-      headline={{ soft: "담아 둔 물건을", strong: "확인해요" }}
-      footer={items.length ? <PrimaryButton label={`${won(payable)} 주문하기`} onPress={() => requireLogin("주문하려면 로그인이 필요해요.") && setConfirm(true)} /> : undefined}
+      title={t("장바구니")}
+      headline={{ soft: t("담아 둔 물건을"), strong: t("확인해요") }}
+      footer={items.length ? <PrimaryButton label={t("{amount} 주문하기", { amount: won(payable) })} onPress={() => requireLogin(t("주문하려면 로그인이 필요해요.")) && setConfirm(true)} /> : undefined}
     >
       {items.length ? (
         items.map((i) => (
@@ -78,32 +78,32 @@ export default function Cart() {
                 {i.seller} · {won(i.priceKrw)}
               </Text>
               <View style={styles.qty}>
-                <IconButton icon="remove" label="하나 빼기" onPress={() => (i.qty > 1 ? setQty(i.productId, i.qty - 1) : remove(i))} />
-                <Text variant="bodyBold" accessibilityLabel={`${i.qty}개`}>
+                <IconButton icon="remove" label={t("하나 빼기")} onPress={() => (i.qty > 1 ? setQty(i.productId, i.qty - 1) : remove(i))} />
+                <Text variant="bodyBold" accessibilityLabel={t("{n}개", { n: i.qty })}>
                   {i.qty}
                 </Text>
-                <IconButton icon="add" label="하나 더" onPress={() => setQty(i.productId, i.qty + 1)} />
+                <IconButton icon="add" label={t("하나 더")} onPress={() => setQty(i.productId, i.qty + 1)} />
               </View>
             </View>
-            <TextButton label="빼기" onPress={() => remove(i)} />
+            <TextButton label={t("빼기")} onPress={() => remove(i)} />
           </View>
         ))
       ) : (
-        <EmptyState icon="bag-outline" title="장바구니가 비었어요" body="레시피의 '이 레시피에 쓰는 물건'에서 담을 수 있어요." />
+        <EmptyState icon="bag-outline" title={t("장바구니가 비었어요")} body={t("레시피의 '이 레시피에 쓰는 물건'에서 담을 수 있어요.")} />
       )}
       {coupons.node}
       {coupons.discount ? (
         <Text variant="bodyBold">
-          쿠폰 −{won(coupons.discount)} · 결제할 금액 약 {won(payable)}
+          {t("쿠폰 −{discount} · 결제할 금액 약 {amount}", { discount: won(coupons.discount), amount: won(payable) })}
         </Text>
       ) : null}
       {undo ? (
         <View style={[styles.undo, { backgroundColor: p.surface2, borderColor: p.accent, borderWidth: 1 }]} accessibilityRole="alert">
           <Text variant="body" color={p.text} style={{ flex: 1 }} numberOfLines={1}>
-            {undo.title}을(를) 뺐어요
+            {t("{title}을(를) 뺐어요", { title: undo.title })}
           </Text>
           <TextButton
-            label="되돌리기"
+            label={t("되돌리기")}
             color={p.accent}
             onPress={() => {
               restoreCartItem(undo);
@@ -113,17 +113,17 @@ export default function Cart() {
         </View>
       ) : null}
       <Text variant="caption" color={p.muted}>
-        실물 상품은 안전한 웹 결제 창에서 결제해요. 결제가 끝나면 앱으로 돌아와요.
+        {t("실물 상품은 안전한 웹 결제 창에서 결제해요. 결제가 끝나면 앱으로 돌아와요.")}
       </Text>
       <ConfirmSheet
         visible={confirm}
-        title="이대로 주문할까요?"
+        title={t("이대로 주문할까요?")}
         amount={won(payable)}
         points={[
-          `${items.length}가지 상품, 모두 ${items.reduce((n, i) => n + i.qty, 0)}개`,
-          ...(coupons.couponIds.length ? [`쿠폰 ${coupons.couponIds.length}장 · −${won(coupons.discount)} (최종 금액은 결제 창에서 확인해요)`] : []),
-"결제 창이 열리고, 결제가 끝나면 판매자에게 주문이 전달돼요.", "주문 취소·환불은 판매자 안내를 따라요."]}
-        confirmLabel="결제하러 가기"
+          t("{kinds}가지 상품, 모두 {n}개", { kinds: items.length, n: items.reduce((n, i) => n + i.qty, 0) }),
+          ...(coupons.couponIds.length ? [t("쿠폰 {n}장 · −{discount} (최종 금액은 결제 창에서 확인해요)", { n: coupons.couponIds.length, discount: won(coupons.discount) })] : []),
+t("결제 창이 열리고, 결제가 끝나면 판매자에게 주문이 전달돼요."), t("주문 취소·환불은 판매자 안내를 따라요.")]}
+        confirmLabel={t("결제하러 가기")}
         onConfirm={pay}
         onCancel={() => setConfirm(false)}
         busy={busy}

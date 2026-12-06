@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Drink } from "@sotdam/shared";
+import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
@@ -17,11 +18,11 @@ export function DrinkRow({ d, adult }: { d: Drink; adult: boolean }) {
       <span aria-hidden className="text-3xl leading-none">{d.alcoholic ? "🍶" : "🍵"}</span>
       <span className="min-w-0 flex-1">
         <span className="block text-[17px] font-bold">{d.name}
-          {d.alcoholic && adult && d.abvRange && <span className="ml-2 text-[13px] font-semibold text-muted">도수 {d.abvRange}</span>}
-          {!d.alcoholic && <span className="ml-2 text-[13px] font-semibold text-muted">무알코올</span>}
+          {d.alcoholic && adult && d.abvRange && <span className="ml-2 text-[13px] font-semibold text-muted">{t("도수 {abv}", { abv: d.abvRange })}</span>}
+          {!d.alcoholic && <span className="ml-2 text-[13px] font-semibold text-muted">{t("무알코올")}</span>}
         </span>
         <span className="mt-0.5 block line-clamp-2 text-[14px] text-muted">{d.description}</span>
-        {d.flavors.length > 0 && <span className="mt-1 block text-[13px]">어울리는 맛: {d.flavors.map((f) => flavorLabel[f]).join(" · ")}</span>}
+        {d.flavors.length > 0 && <span className="mt-1 block text-[13px]">{t("어울리는 맛:")} {d.flavors.map((f) => flavorLabel[f]).join(" · ")}</span>}
       </span>
     </Link>
   );
@@ -37,21 +38,21 @@ export function DrinksClient() {
   const list = visible.filter((d) => kind === "ALL" || (kind === "SOFT" ? !d.alcoholic : d.alcoholic));
   return (
     <Screen>
-      <PageHead title="음료 페어링" soft="음식에 어울리는" strong="음료를 골라요" sub="음식 맛에 어울리는 음료를 골라 봐요. 직접 빚는 법도 있어요." />
+      <PageHead title={t("음료 페어링")} soft={t("음식에 어울리는")} strong={t("음료를 골라요")} sub={t("음식 맛에 어울리는 음료를 골라 봐요. 직접 빚는 법도 있어요.")} />
       {adult && (
         <div className="mt-5 flex gap-2">
-          <Chip selected={kind === "ALL"} onClick={() => setKind("ALL")}>모두</Chip>
-          <Chip selected={kind === "SOFT"} onClick={() => setKind("SOFT")}>무알코올</Chip>
-          <Chip selected={kind === "ALCOHOL"} onClick={() => setKind("ALCOHOL")}>술</Chip>
+          <Chip selected={kind === "ALL"} onClick={() => setKind("ALL")}>{t("모두")}</Chip>
+          <Chip selected={kind === "SOFT"} onClick={() => setKind("SOFT")}>{t("무알코올")}</Chip>
+          <Chip selected={kind === "ALCOHOL"} onClick={() => setKind("ALCOHOL")}>{t("술")}</Chip>
         </div>
       )}
       <div className="mt-5">
         {!ready || q.loading ? <div className="space-y-2">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-24" />)}</div>
           : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
-          : !list.length ? <EmptyState emoji="🍵" title="보여 줄 음료가 없어요" />
+          : !list.length ? <EmptyState emoji="🍵" title={t("보여 줄 음료가 없어요")} />
           : <ul className="grid gap-3">{list.map((d) => <li key={d.slug}><DrinkRow d={d} adult={adult} /></li>)}</ul>}
       </div>
-      {!adult && <p className="mt-6 text-[13px] text-muted">술은 성인 확인을 한 사람에게만 보여요. {user ? <Link href="/me#adult" className="underline">성인 확인하기</Link> : <Link href="/login?next=/drinks" className="underline">로그인하기</Link>}</p>}
+      {!adult && <p className="mt-6 text-[13px] text-muted">{t("술은 성인 확인을 한 사람에게만 보여요.")} {user ? <Link href="/me#adult" className="underline">{t("성인 확인하기")}</Link> : <Link href="/login?next=/drinks" className="underline">{t("로그인하기")}</Link>}</p>}
     </Screen>
   );
 }

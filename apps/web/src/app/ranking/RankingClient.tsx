@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Category } from "@sotdam/shared";
-import { categoryLabel } from "@sotdam/shared";
+import { categoryLabel, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAsync } from "@/lib/hooks";
 import { Chip, Screen } from "@/components/ui";
@@ -16,18 +16,18 @@ export function RankingClient() {
   const q = useAsync(() => api.recipes.ranking({ period, category: cat ?? undefined, size: 30 }), [period, cat]);
   return (
     <Screen className="max-w-3xl">
-      <PageHead title="인기 순위" soft="많이 만들고 아끼는" strong="인기 레시피" sub="많이 보고, 저장하고, 끝까지 만든 레시피예요. ▲▼는 지난번보다 오르내린 순위예요." />
-      <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="기간">
-        <Chip selected={period === "WEEK"} onClick={() => setPeriod("WEEK")}>이번 주</Chip>
-        <Chip selected={period === "MONTH"} onClick={() => setPeriod("MONTH")}>이번 달</Chip>
+      <PageHead title={t("인기 순위")} soft={t("많이 만들고 아끼는")} strong={t("인기 레시피")} sub={t("많이 보고, 저장하고, 끝까지 만든 레시피예요. ▲▼는 지난번보다 오르내린 순위예요.")} />
+      <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label={t("기간")}>
+        <Chip selected={period === "WEEK"} onClick={() => setPeriod("WEEK")}>{t("이번 주")}</Chip>
+        <Chip selected={period === "MONTH"} onClick={() => setPeriod("MONTH")}>{t("이번 달")}</Chip>
       </div>
-      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="종류">
-        <Chip selected={cat === null} onClick={() => setCat(null)}>모두</Chip>
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t("종류")}>
+        <Chip selected={cat === null} onClick={() => setCat(null)}>{t("모두")}</Chip>
         {(Object.keys(categoryLabel) as Category[]).map((c) => <Chip key={c} selected={cat === c} onClick={() => setCat(c)}>{categoryLabel[c]}</Chip>)}
       </div>
       <div className="mt-6">
         {q.loading ? <Skeleton className="h-96" /> : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
-          : !q.data?.length ? <EmptyState emoji="🏆" title="아직 순위가 없어요" body="레시피를 만든 사람이 늘면 순위가 생겨요." />
+          : !q.data?.length ? <EmptyState emoji="🏆" title={t("아직 순위가 없어요")} body={t("레시피를 만든 사람이 늘면 순위가 생겨요.")} />
           : <RankingList items={q.data} />}
       </div>
     </Screen>

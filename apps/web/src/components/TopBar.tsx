@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, FilterIcon, SearchIcon, SparkleIcon } from "./Icons";
+import { t } from "@sotdam/shared";
 
 /**
  * 원형 아이콘 버튼(DESIGN §11.4): 어두운 면 원(48px 터치), 아이콘 22px. 링크 또는 버튼.
@@ -25,10 +26,10 @@ export function IconCircle({ label, href, onClick, children, dot, pressed, class
 
 /** 지금 시각에 맞춘 인사말. 서버 렌더와 어긋나지 않게 처음엔 '안녕하세요,'로 그리고, 화면에 붙은 뒤 바꾼다. */
 export function useGreeting() {
-  const [text, setText] = useState("안녕하세요,");
+  const [text, setText] = useState(t("안녕하세요,"));
   useEffect(() => {
     const h = new Date().getHours();
-    setText(h >= 5 && h < 11 ? "좋은 아침이에요," : h >= 11 && h < 17 ? "좋은 오후예요," : h >= 17 && h < 22 ? "좋은 저녁이에요," : "편안한 밤이에요,");
+    setText(h >= 5 && h < 11 ? t("좋은 아침이에요,") : h >= 11 && h < 17 ? t("좋은 오후예요,") : h >= 17 && h < 22 ? t("좋은 저녁이에요,") : t("편안한 밤이에요,"));
   }, []);
   return text;
 }
@@ -43,8 +44,8 @@ export function Greeting({ name, href, avatarUrl, fallback }: { name?: string | 
         {avatarUrl ? <img src={avatarUrl} alt="" className="h-full w-full object-cover" /> : (name ? name.slice(0, 1) : "솥")}
       </span>
       <span className="min-w-0 leading-tight">
-        <span className="block text-[13px] text-muted">{name ? hello : "세계 레시피를 우리 집 부엌에서"}</span>
-        <span className="block truncate text-[17px] font-bold">{name ? `${name}님` : fallback}</span>
+        <span className="block text-[13px] text-muted">{name ? hello : t("세계 레시피를 우리 집 부엌에서")}</span>
+        <span className="block truncate text-[17px] font-bold">{name ? t("{name}님", { name }) : fallback}</span>
       </span>
     </Link>
   );
@@ -83,7 +84,7 @@ function canGoBackInApp(): boolean {
 export function BackCircle({ fallback = "/", photo }: { fallback?: string; photo?: boolean }) {
   const router = useRouter();
   return (
-    <IconCircle label="이전 화면" photo={photo} onClick={() => (canGoBackInApp() ? router.back() : router.push(fallback))}>
+    <IconCircle label={t("이전 화면")} photo={photo} onClick={() => (canGoBackInApp() ? router.back() : router.push(fallback))}>
       <ArrowLeft size={22} />
     </IconCircle>
   );
@@ -110,7 +111,7 @@ export function TopBar({ title, back = true, backHref, left, right, className = 
  * href를 주면 누르면 그 화면으로 가는 링크, 아니면 입력창(onSubmit). filterHref가 있으면 깔때기를 그 화면으로 잇는다.
  * recommendHref(예전 '✦ 추천')는 filterHref가 없을 때 주황 '✦' 원으로 남긴다.
  */
-export function SearchPill({ href, placeholder = "레시피나 재료를 검색하세요", onSubmit, defaultValue = "", label = "레시피 찾기", recommendHref, recommendLabel = "가진 재료로 추천 받기", filterHref, filterLabel = "거르기 — 시간·난이도·나라로 좁히기" }: {
+export function SearchPill({ href, placeholder = t("레시피나 재료를 검색하세요"), onSubmit, defaultValue = "", label = t("레시피 찾기"), recommendHref, recommendLabel = t("가진 재료로 추천 받기"), filterHref, filterLabel = t("거르기 — 시간·난이도·나라로 좁히기") }: {
   href?: string; placeholder?: string; onSubmit?: (q: string) => void; defaultValue?: string; label?: string; recommendHref?: string; recommendLabel?: string; filterHref?: string; filterLabel?: string;
 }) {
   const [text, setText] = useState(defaultValue);
@@ -145,7 +146,7 @@ export function SearchPill({ href, placeholder = "레시피나 재료를 검색�
           className="h-11 w-full bg-transparent text-[15px] outline-none placeholder:text-muted" />
       </label>
       {right ?? (
-        <button type="submit" aria-label="찾기" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-fg hover:text-sage">
+        <button type="submit" aria-label={t("찾기")} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-fg hover:text-sage">
           <ArrowRight size={20} />
         </button>
       )}

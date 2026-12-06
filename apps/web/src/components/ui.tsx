@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronRight, ClockIcon } from "./Icons";
+import { t } from "@sotdam/shared";
 export { IconCircle, TopBar, SearchPill, Greeting } from "./TopBar";
 
 /**
@@ -60,7 +61,7 @@ export function Tag({ children, className = "" }: { children: ReactNode; classNa
 
 /** 시간 배지 "⏱ 25분"(DESIGN §12): 주황 옅은 바탕 + 주황 테두리·글자. soft={false}면 사진 위 어두운 반투명. */
 export function TimePill({ minutes, className = "", soft = true }: { minutes: number; className?: string; soft?: boolean }) {
-  const text = minutes >= 60 ? `${Math.floor(minutes / 60)}시간${minutes % 60 ? ` ${minutes % 60}분` : ""}` : `${minutes}분`;
+  const text = minutes >= 60 ? (minutes % 60 ? t("{h}시간 {m}분", { h: Math.floor(minutes / 60), m: minutes % 60 }) : t("{h}시간", { h: Math.floor(minutes / 60) })) : t("{m}분", { m: minutes });
   return (
     <span className={`${soft ? "accent-soft bg-[#2a1a10]/80 backdrop-blur" : "on-photo"} inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-bold ${className}`}>
       <ClockIcon size={15} /> {text}
@@ -109,7 +110,7 @@ export function Field({ label, children, hint }: { label: string; children: Reac
 export const inputCls = "h-14 w-full rounded-[16px] border border-line bg-glass px-5 text-[16px] text-fg outline-none placeholder:text-muted focus:border-sage";
 
 /** 섹션 오른쪽 "더보기 ›"(muted) */
-export function MoreLink({ href, children = "더보기" }: { href: string; children?: ReactNode }) {
+export function MoreLink({ href, children = t("더보기") }: { href: string; children?: ReactNode }) {
   return (
     <Link href={href} className="inline-flex min-h-12 items-center gap-0.5 pl-3 text-[14px] font-semibold text-muted hover:text-fg">
       {children} <ChevronRight size={16} />

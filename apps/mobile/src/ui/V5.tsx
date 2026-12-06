@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, TextInput, View, type StyleProp, type ViewStyle 
 import { router } from "expo-router";
 import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
+import { t } from "@sotdam/shared";
 import { Text } from "./Text";
 import { fonts, glass, r5, scrimCircle, size, usePalette } from "./theme";
 
@@ -46,7 +47,7 @@ export const IconCircle = memo(function IconCircle({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={badge ? `${label} ${badge}개` : dot ? `${label}, 새 소식 있음` : label}
+      accessibilityLabel={badge ? t("{label} {n}개", { label, n: badge }) : dot ? t("{label}, 새 소식 있음", { label }) : label}
       onPress={onPress}
       hitSlop={d < size.touchMin ? (size.touchMin - d) / 2 : undefined}
       style={({ pressed }) => [styles.circle, { width: d, height: d, borderRadius: d / 2 }, bg, { opacity: pressed ? 0.7 : 1 }]}
@@ -69,10 +70,10 @@ export const goBack = () => (router.canGoBack() ? router.back() : router.replace
 /** 시간대 인사: 아침·점심·저녁·밤. */
 export function timeGreeting(d = new Date()) {
   const h = d.getHours();
-  if (h >= 5 && h < 11) return "좋은 아침이에요,";
-  if (h >= 11 && h < 17) return "좋은 오후예요,";
-  if (h >= 17 && h < 22) return "좋은 저녁이에요,";
-  return "편안한 밤이에요,";
+  if (h >= 5 && h < 11) return t("좋은 아침이에요,");
+  if (h >= 11 && h < 17) return t("좋은 오후예요,");
+  if (h >= 17 && h < 22) return t("좋은 저녁이에요,");
+  return t("편안한 밤이에요,");
 }
 
 /**
@@ -96,7 +97,7 @@ export function TopBar({
   return (
     <View style={styles.bar}>
       <View style={[styles.side, { flex: 1 }]}>
-        {back ? <IconCircle icon="chevron-back" label="이전" onPress={onBack} /> : null}
+        {back ? <IconCircle icon="chevron-back" label={t("이전")} onPress={onBack} /> : null}
         {title ? (
           <Text variant="topTitle" accessibilityRole="header" numberOfLines={1} style={styles.title}>
             {title}
@@ -161,7 +162,7 @@ export function SearchPill({
   autoFocus,
   inputLabel,
   onSuggest,
-  suggestLabel = "추천",
+  suggestLabel = t("추천"),
   onFilter,
   filterOn,
 }: {
@@ -184,7 +185,7 @@ export function SearchPill({
     <Pressable
       onPress={onFilter}
       accessibilityRole="button"
-      accessibilityLabel={filterOn ? "거르기 닫기" : "거르기"}
+      accessibilityLabel={filterOn ? t("거르기 닫기") : t("거르기")}
       accessibilityState={{ expanded: !!filterOn }}
       style={({ pressed }) => [styles.searchBtn, filterOn && { backgroundColor: p.accentSoft }, { opacity: pressed ? 0.7 : 1 }]}
     >
@@ -224,7 +225,7 @@ export function SearchPill({
           <Pressable
             onPress={onSubmit ?? onPress}
             accessibilityRole="button"
-            accessibilityLabel="찾기"
+            accessibilityLabel={t("찾기")}
             style={({ pressed }) => [styles.searchBtn, { backgroundColor: p.accent, opacity: pressed ? 0.8 : 1 }]}
           >
             <Ionicons name="arrow-forward" size={20} color={p.onAccent} />

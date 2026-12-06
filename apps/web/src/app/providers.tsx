@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { AuthProvider } from "@/lib/auth";
 import { readSettings } from "@/lib/storage";
 import { useStorageTick } from "@/lib/hooks";
+import { LocaleGate } from "@/lib/locale";
 
 function TextScale() {
   const tick = useStorageTick();
@@ -14,5 +15,5 @@ function TextScale() {
 }
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  return <AuthProvider><TextScale />{children}</AuthProvider>;
+  return <AuthProvider><TextScale /><LocaleGate>{children}</LocaleGate></AuthProvider>;
 }

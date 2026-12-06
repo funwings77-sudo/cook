@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { ClassLesson } from "@sotdam/shared";
+import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAsync } from "@/lib/hooks";
 import { dateText } from "@/lib/format";
@@ -35,33 +36,33 @@ export function Assignment({ classId, lesson, onSubmitted }: { classId: number; 
   }
 
   return (
-    <section aria-label="과제" className="mt-6 rounded-[18px] glass p-5">
-      <h2 className="font-extrabold">과제</h2>
+    <section aria-label={t("과제")} className="mt-6 rounded-[18px] glass p-5">
+      <h2 className="font-extrabold">{t("과제")}</h2>
       <p className="mt-1 whitespace-pre-line text-[16px]">{lesson.assignment}</p>
       {status && (
         <div className={`mt-3 rounded-[14px] px-4 py-3 text-[15px] ${status === "PASSED" ? "bg-olive text-white" : "bg-stone"}`}>
-          <p className="font-bold">{submissionLabel[status]}{score !== undefined ? ` · ${score}점` : ""}{latest?.gradedAt ? ` · ${dateText(latest.gradedAt)}` : ""}</p>
+          <p className="font-bold">{submissionLabel[status]}{score !== undefined ? ` · ${t("{n}점", { n: score })}` : ""}{latest?.gradedAt ? ` · ${dateText(latest.gradedAt)}` : ""}</p>
           {feedback && <p className="mt-1">{feedback}</p>}
-          {status === "PENDING" && <p className="mt-1 text-[14px] opacity-80">크리에이터가 사진을 보고 채점해요. 결과는 알림으로 알려 드려요.</p>}
+          {status === "PENDING" && <p className="mt-1 text-[14px] opacity-80">{t("크리에이터가 사진을 보고 채점해요. 결과는 알림으로 알려 드려요.")}</p>}
         </div>
       )}
       {latest?.photoUrl && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={latest.photoUrl} alt="낸 과제 사진" loading="lazy" className="mt-3 h-32 w-32 rounded-[14px] object-cover" />
+        <img src={latest.photoUrl} alt={t("낸 과제 사진")} loading="lazy" className="mt-3 h-32 w-32 rounded-[14px] object-cover" />
       )}
       {canSubmit && (
         <form onSubmit={submit} className="mt-4 space-y-3">
           <div className="flex flex-wrap items-center gap-3">
             {preview && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={preview} alt="고른 사진" className="h-20 w-20 rounded-[10px] object-cover" />
+              <img src={preview} alt={t("고른 사진")} className="h-20 w-20 rounded-[10px] object-cover" />
             )}
-            <FilePick accept="image/jpeg,image/png,image/webp,image/heic" label={file ? "사진 바꾸기" : "📷 과제 사진 고르기"} onPick={(fs) => { setFile(fs[0]); setPreview(URL.createObjectURL(fs[0])); }} />
+            <FilePick accept="image/jpeg,image/png,image/webp,image/heic" label={file ? t("사진 바꾸기") : `📷 ${t("과제 사진 고르기")}`} onPick={(fs) => { setFile(fs[0]); setPreview(URL.createObjectURL(fs[0])); }} />
           </div>
-          <label className="block"><span className="sr-only">한마디(선택)</span>
-            <input value={note} maxLength={300} onChange={(e) => setNote(e.target.value)} placeholder="한마디(선택): 어려웠던 점" className="h-12 w-full rounded-[14px] border border-line bg-stone px-4 text-[15px] outline-none focus:border-fg" /></label>
+          <label className="block"><span className="sr-only">{t("한마디(선택)")}</span>
+            <input value={note} maxLength={300} onChange={(e) => setNote(e.target.value)} placeholder={t("한마디(선택): 어려웠던 점")} className="h-12 w-full rounded-[14px] border border-line bg-stone px-4 text-[15px] outline-none focus:border-fg" /></label>
           <ActionError error={act.error} />
-          <SecondaryButton type="submit" disabled={act.busy || !file} className="w-full">{act.busy ? "내는 중…" : status === "RETRY" ? "다시 내기" : "과제 내기"}</SecondaryButton>
+          <SecondaryButton type="submit" disabled={act.busy || !file} className="w-full">{act.busy ? t("내는 중…") : status === "RETRY" ? t("다시 내기") : t("과제 내기")}</SecondaryButton>
         </form>
       )}
     </section>

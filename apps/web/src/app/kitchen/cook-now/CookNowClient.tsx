@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { Allergen, CookableQuery, CookableResult, CookingMethod, Course, Diet, PantryEntry, PantryZone } from "@sotdam/shared";
-import { BASIC_SEASONINGS, COMMON_SEASONINGS } from "@sotdam/shared";
+import { BASIC_SEASONINGS, COMMON_SEASONINGS, t, tk } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync, useDebounced } from "@/lib/hooks";
@@ -28,13 +28,13 @@ export type Item = PantryEntry & {
   checking?: boolean;
 };
 
-const QUICK = ["달걀", "두부", "양파", "대파", "김치", "감자", "돼지고기", "밥"];
+const QUICK = [tk("달걀"), tk("두부"), tk("양파"), tk("대파"), tk("김치"), tk("감자"), tk("돼지고기"), tk("밥")];
 const TIMES = [15, 30, 60];
 let seq = 0;
 const newKey = () => `i${Date.now().toString(36)}${(seq++).toString(36)}`;
 const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 const toggle = <T,>(xs: T[], x: T) => (xs.includes(x) ? xs.filter((y) => y !== x) : [...xs, x]);
-const splitList = (t: string) => t.split(/[,，、;\n\r\t]+/).map((s) => s.trim()).filter(Boolean);
+const splitList = (txt: string) => txt.split(/[,，、;\n\r\t]+/).map((s) => s.trim()).filter(Boolean);
 
 export function CookNowClient() {
   const sp = useSearchParams();
@@ -91,12 +91,12 @@ export function CookNowClient() {
     if (!loaded || !dirty.current) return;
     if (!user) { saveLocalPantry(entries); return; }
     if (loadErr) return; // 불러오지 못했으면 빈 목록으로 덮어쓰지 않는다
-    setSaveText("저장하는 중…");
-    const t = setTimeout(async () => {
-      try { await savePantryEntries(entries); setSaveText("내 냉장고에 저장했어요"); }
-      catch (e) { setSaveText(`저장하지 못했어요: ${errorMessage(e)}`); }
+    setSaveText(t("저장하는 중…"));
+    const tm = setTimeout(async () => {
+      try { await savePantryEntries(entries); setSaveText(t("내 냉장고에 저장했어요")); }
+      catch (e) { setSaveText(t("저장하지 못했어요: {msg}", { msg: errorMessage(e) })); }
     }, 800);
-    return () => clearTimeout(t);
+    return () => clearTimeout(tm);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [entriesKey, loaded, user?.id, loadErr]);
 
@@ -108,10 +108,10 @@ export function CookNowClient() {
   const addTexts = useCallback((texts: string[], zone: PantryZone) => {
     const cur = itemsRef.current;
     const uniq = texts
-      .filter((t, i) => texts.findIndex((x) => same(x, t)) === i)
-      .filter((t) => !cur.some((x) => same(x.name, t) || (x.input && same(x.input, t))));
+      .filter((tx, i) => texts.findIndex((x) => same(x, tx)) === i)
+      .filter((tx) => !cur.some((x) => same(x.name, tx) || (x.input && same(x.input, tx))));
     if (!uniq.length) return;
-    const fresh: Item[] = uniq.map((t) => ({ key: newKey(), name: t, input: t, zone, checking: true }));
+    const fresh: Item[] = uniq.map((tx) => ({ key: newKey(), name: tx, input: tx, zone, checking: true }));
     change((xs) => [...xs, ...fresh.filter((f) => !xs.some((x) => same(x.name, f.name)))]);
     api.pantry.recognize(uniq).then((rs) => {
       change((xs) => {
@@ -182,12 +182,12 @@ export function CookNowClient() {
     if (!lines.length) return;
     if (!user) {
       const n = addToShopping(lines.map((l) => ({ ...l, from })));
-      toast.show(n ? `장보기 목록에 ${n}개 담았어요` : "이미 장보기 목록에 있어요");
+      toast.show(n ? t("장보기 목록에 {n}개 담았어요", { n }) : t("이미 장보기 목록에 있어요"));
       return;
     }
     try {
       for (const l of lines) await api.shopping.add(l);
-      toast.show(`장보기 목록에 ${lines.length}개 담았어요`);
+      toast.show(t("장보기 목록에 {n}개 담았어요", { n: lines.length }));
     } catch (e) { toast.show(errorMessage(e)); }
   }
 
@@ -201,29 +201,29 @@ export function CookNowClient() {
       <header className="flex min-h-16 items-center gap-3 pt-2">
         <span aria-hidden className="accent-soft flex h-11 w-11 shrink-0 items-center justify-center rounded-full"><FridgeIcon size={22} /></span>
         <div className="min-w-0 flex-1 leading-tight">
-          <h1 className="text-[24px] font-extrabold tracking-[-0.03em]">냉장고털기</h1>
-          <p className="mt-0.5 truncate text-[13px] text-muted">우리 집 재료로 만들 수 있는 요리</p>
+          <h1 className="text-[24px] font-extrabold tracking-[-0.03em]">{t("냉장고털기")}</h1>
+          <p className="mt-0.5 truncate text-[13px] text-muted">{t("우리 집 재료로 만들 수 있는 요리")}</p>
         </div>
-        <Link href="/kitchen" className="inline-flex min-h-12 items-center px-2 text-[13px] font-semibold text-muted hover:text-fg">내 주방</Link>
+        <Link href="/kitchen" className="inline-flex min-h-12 items-center px-2 text-[13px] font-semibold text-muted hover:text-fg">{t("내 주방")}</Link>
       </header>
 
       {!ready || !loaded ? <Skeleton className="mt-6 h-56" /> : (
         <>
           {!user && (
             <p className="glass mt-4 rounded-[18px] p-4 text-[14px]">
-              로그인하지 않아도 쓸 수 있어요. 적은 재료는 이 기기에만 남아요. <Link href="/login?next=/kitchen/cook-now" className="font-bold underline">로그인</Link>하면 내 냉장고에 저장되고 재고도 같이 봐요.
+              {t("로그인하지 않아도 쓸 수 있어요. 적은 재료는 이 기기에만 남아요.")} <Link href="/login?next=/kitchen/cook-now" className="font-bold underline">{t("로그인")}</Link>{t("하면 내 냉장고에 저장되고 재고도 같이 봐요.")}
             </p>
           )}
           {loadErr != null && (
             <div role="alert" className="glass mt-4 rounded-[18px] p-4 text-[14px]">
-              <p className="font-bold">내 냉장고를 불러오지 못했어요.</p>
-              <p className="text-muted">{errorMessage(loadErr)} 지금 적는 재료로 분석은 할 수 있지만 저장은 하지 않아요.</p>
-              <button type="button" onClick={loadSaved} className="mt-2 min-h-12 rounded-full bg-sage px-5 font-bold text-on-sage">다시 불러오기</button>
+              <p className="font-bold">{t("내 냉장고를 불러오지 못했어요.")}</p>
+              <p className="text-muted">{errorMessage(loadErr)} {t("지금 적는 재료로 분석은 할 수 있지만 저장은 하지 않아요.")}</p>
+              <button type="button" onClick={loadSaved} className="mt-2 min-h-12 rounded-full bg-sage px-5 font-bold text-on-sage">{t("다시 불러오기")}</button>
             </div>
           )}
 
           {/* 두는 곳 탭 */}
-          <div role="tablist" aria-label="두는 곳" className="glass mt-3 grid grid-cols-4 gap-1 rounded-full p-1">
+          <div role="tablist" aria-label={t("두는 곳")} className="glass mt-3 grid grid-cols-4 gap-1 rounded-full p-1">
             {ZONES.map((z) => (
               <button key={z} role="tab" type="button" aria-selected={tab === z} aria-controls="zone-panel" onClick={() => setTab(z)}
                 className={`flex min-h-12 items-center justify-center gap-1 rounded-full px-1 text-[15px] font-bold transition-colors ${tab === z ? "bg-sage text-on-sage" : "text-fg"}`}>
@@ -240,9 +240,9 @@ export function CookNowClient() {
             )}
 
             <div className="mt-4">
-              <p className="mb-2 text-[14px] font-bold text-muted">{zoneEmoji[tab]} {zoneLabel[tab]}에 있는 것 {inTab.length}개 <span className="font-normal">· 누르면 양·기한을 적어요</span></p>
+              <p className="mb-2 text-[14px] font-bold text-muted">{zoneEmoji[tab]} {t("{zone}에 있는 것 {n}개", { zone: zoneLabel[tab], n: inTab.length })} <span className="font-normal">{t("· 누르면 양·기한을 적어요")}</span></p>
               {inTab.length === 0 ? (
-                <p className="text-[14px] text-muted">아직 없어요. 위에 적거나 골라 봐요.</p>
+                <p className="text-[14px] text-muted">{t("아직 없어요. 위에 적거나 골라 봐요.")}</p>
               ) : (
                 <ul className="flex flex-wrap gap-2">
                   {inTab.map((it) => <ItemChip key={it.key} it={it} onOpen={() => setEditing(it.key)} onRemove={() => remove(it.key)} onPickCandidate={(c) => update(it.key, { name: c.name, slug: c.slug, note: undefined, candidates: undefined })} />)}
@@ -255,11 +255,11 @@ export function CookNowClient() {
 
           {/* 어떤 요리(음식 종류·조리법) — 고르지 않아도 돼요 */}
           <div className="mt-4" role="group" aria-labelledby="kind-label">
-            <p id="kind-label" className="mb-2 text-[15px] font-bold">어떤 요리가 좋아요? <span className="text-[13px] font-normal text-muted">고르지 않아도 돼요</span></p>
-            <div className="no-scrollbar -mx-[18px] flex gap-2 overflow-x-auto px-[18px] pb-1" aria-label="음식 종류">
+            <p id="kind-label" className="mb-2 text-[15px] font-bold">{t("어떤 요리가 좋아요?")} <span className="text-[13px] font-normal text-muted">{t("고르지 않아도 돼요")}</span></p>
+            <div className="no-scrollbar -mx-[18px] flex gap-2 overflow-x-auto px-[18px] pb-1" aria-label={t("음식 종류")}>
               {MAIN_COURSES.map((c) => <Chip key={c} selected={course === c} onClick={() => setCourse(course === c ? null : c)}>{courseLabel[c]}</Chip>)}
             </div>
-            <div className="no-scrollbar -mx-[18px] mt-2 flex gap-2 overflow-x-auto px-[18px] pb-1" aria-label="조리법">
+            <div className="no-scrollbar -mx-[18px] mt-2 flex gap-2 overflow-x-auto px-[18px] pb-1" aria-label={t("조리법")}>
               {COOKING_METHODS.map((m) => <Chip key={m} selected={method === m} onClick={() => setMethod(method === m ? null : m)}>{cookingMethodLabel[m]}</Chip>)}
             </div>
           </div>
@@ -268,7 +268,7 @@ export function CookNowClient() {
           <div className="mt-4">
             <button type="button" onClick={() => setMoreOpen((o) => !o)} aria-expanded={moreOpen} aria-controls="cook-options"
               className={`min-h-12 rounded-full px-5 text-[15px] font-bold ${optCount ? "bg-sage text-on-sage" : "glass"}`}>
-              자세히{optCount ? ` ${optCount}` : ""} <span aria-hidden>{moreOpen ? "▴" : "▾"}</span>
+              {t("자세히")}{optCount ? ` ${optCount}` : ""} <span aria-hidden>{moreOpen ? "▴" : "▾"}</span>
             </button>
             {moreOpen && (
               <Options
@@ -280,17 +280,17 @@ export function CookNowClient() {
           </div>
 
           <div className="mt-2 flex items-center justify-between gap-2">
-            <p className="text-[13px] text-muted">재료나 고르기를 바꾸면 알아서 다시 살펴봐요.</p>
-            <button type="button" onClick={() => analyze(queryKey)} disabled={busy || (!hasItems && !query.useSaved)} className="min-h-12 shrink-0 px-2 text-[14px] font-bold text-sage disabled:opacity-40">{busy ? "살펴보는 중…" : "다시 살펴보기"}</button>
+            <p className="text-[13px] text-muted">{t("재료나 고르기를 바꾸면 알아서 다시 살펴봐요.")}</p>
+            <button type="button" onClick={() => analyze(queryKey)} disabled={busy || (!hasItems && !query.useSaved)} className="min-h-12 shrink-0 px-2 text-[14px] font-bold text-sage disabled:opacity-40">{busy ? t("살펴보는 중…") : t("다시 살펴보기")}</button>
           </div>
 
           {!hasItems && !(query.useSaved && (busy || err || (result && result.ready.length + result.almost.length + result.shopping.length > 0))) ? (
             <div className="glass mt-6 rounded-[18px] px-5 py-8 text-center">
               <div aria-hidden className="text-4xl">🧺</div>
-              <p className="mt-2 text-[17px] font-extrabold">냉장고에 뭐가 있나요?</p>
-              <p className="mt-1 text-[15px] text-muted">재료를 하나만 적어도 만들 수 있는 요리를 찾아 줘요. 자주 있는 재료부터 눌러 봐요.</p>
+              <p className="mt-2 text-[17px] font-extrabold">{t("냉장고에 뭐가 있나요?")}</p>
+              <p className="mt-1 text-[15px] text-muted">{t("재료를 하나만 적어도 만들 수 있는 요리를 찾아 줘요. 자주 있는 재료부터 눌러 봐요.")}</p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">
-                {QUICK.map((n) => <Chip key={n} onClick={() => addPicked({ name: n }, guessZone(n))}>+ {n}</Chip>)}
+                {QUICK.map((n) => <Chip key={n} onClick={() => addPicked({ name: n }, guessZone(n))}>+ {t(n)}</Chip>)}
               </div>
             </div>
           ) : (
@@ -322,27 +322,27 @@ function ItemInput({ zone, onAddTexts, onPick }: { zone: PantryZone; onAddTexts:
     if (parts.length) onAddTexts(parts, zone);
     setText("");
   }
-  const placeholder = zone === "SEASONING" ? "예: 굴소스, 들기름" : zone === "FREEZER" ? "예: 냉동 만두, 새우" : zone === "ROOM" ? "예: 감자, 양파, 라면" : "예: 달걀, 두부, 김치";
+  const placeholder = zone === "SEASONING" ? t("예: 굴소스, 들기름") : zone === "FREEZER" ? t("예: 냉동 만두, 새우") : zone === "ROOM" ? t("예: 감자, 양파, 라면") : t("예: 달걀, 두부, 김치");
   return (
     <div className="relative">
       <form onSubmit={(e) => { e.preventDefault(); submit(); }} className="flex gap-2">
         <label className="flex-1">
-          <span className="sr-only">{zoneLabel[zone]}에 넣을 재료</span>
+          <span className="sr-only">{t("{zone}에 넣을 재료", { zone: zoneLabel[zone] })}</span>
           <input value={text} onChange={(e) => setText(e.target.value)} placeholder={placeholder} enterKeyHint="done" autoComplete="off"
             onFocus={() => setFocus(true)} onBlur={() => setTimeout(() => setFocus(false), 150)}
             onPaste={(e) => {
-              const t = e.clipboardData.getData("text");
-              const parts = splitList(t);
+              const txt = e.clipboardData.getData("text");
+              const parts = splitList(txt);
               if (parts.length > 1) { e.preventDefault(); onAddTexts(parts, zone); setText(""); }
             }}
             role="combobox" aria-expanded={focus && list.length > 0} aria-controls="ing-suggest" aria-autocomplete="list"
             className={inputCls} />
         </label>
-        <button type="submit" aria-label="넣기" disabled={!text.trim()} className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-sage text-on-sage disabled:opacity-40"><PlusIcon size={22} /></button>
+        <button type="submit" aria-label={t("넣기")} disabled={!text.trim()} className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-sage text-on-sage disabled:opacity-40"><PlusIcon size={22} /></button>
       </form>
-      <p className="mt-1.5 px-1 text-[12px] text-muted">쉼표나 줄바꿈으로 여러 개를 한 번에 붙여 넣어도 돼요.</p>
+      <p className="mt-1.5 px-1 text-[12px] text-muted">{t("쉼표나 줄바꿈으로 여러 개를 한 번에 붙여 넣어도 돼요.")}</p>
       {focus && list.length > 0 && (
-        <ul id="ing-suggest" role="listbox" aria-label="재료 사전에서 찾은 것" className="absolute inset-x-0 top-[60px] z-20 overflow-hidden rounded-[18px] bg-paper shadow-soft ring-1 ring-line">
+        <ul id="ing-suggest" role="listbox" aria-label={t("재료 사전에서 찾은 것")} className="absolute inset-x-0 top-[60px] z-20 overflow-hidden rounded-[18px] bg-paper shadow-soft ring-1 ring-line">
           {list.map((ing) => (
             <li key={ing.slug} role="option" aria-selected={false}>
               <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { onPick({ slug: ing.slug, name: ing.name }, zone); setText(""); }}
@@ -352,7 +352,7 @@ function ItemInput({ zone, onAddTexts, onPick }: { zone: PantryZone; onAddTexts:
               </button>
             </li>
           ))}
-          <li><button type="button" onMouseDown={(e) => e.preventDefault()} onClick={submit} className="flex min-h-12 w-full items-center px-5 text-left text-[14px] text-muted hover:bg-glass-strong">‘{text.trim()}’ 그대로 넣기</button></li>
+          <li><button type="button" onMouseDown={(e) => e.preventDefault()} onClick={submit} className="flex min-h-12 w-full items-center px-5 text-left text-[14px] text-muted hover:bg-glass-strong">{t("‘{text}’ 그대로 넣기", { text: text.trim() })}</button></li>
         </ul>
       )}
     </div>
@@ -362,22 +362,22 @@ function ItemInput({ zone, onAddTexts, onPick }: { zone: PantryZone; onAddTexts:
 // ───────── 재료 칩 ─────────
 function ItemChip({ it, onOpen, onRemove, onPickCandidate }: { it: Item; onOpen: () => void; onRemove: () => void; onPickCandidate: (c: { slug: string; name: string }) => void }) {
   const left = daysLeft(it.bestBefore);
-  const meta = [it.qty ? `${it.qty}${it.unit ?? ""}` : "", left === null ? "" : left < 0 ? "기한 지남" : left === 0 ? "오늘까지" : `${left}일 남음`].filter(Boolean).join(" · ");
+  const meta = [it.qty ? `${it.qty}${it.unit ?? ""}` : "", left === null ? "" : left < 0 ? t("기한 지남") : left === 0 ? t("오늘까지") : t("{n}일 남음", { n: left })].filter(Boolean).join(" · ");
   return (
     <li className="max-w-full">
       <span className={`inline-flex min-h-12 max-w-full items-center rounded-full bg-glass-strong pl-1 pr-1 shadow-soft ring-1 ${left !== null && left <= 3 ? "ring-saffron" : "ring-line"}`}>
         <button type="button" onClick={onOpen} className="flex min-h-12 min-w-0 flex-col items-start justify-center rounded-full px-3 text-left">
-          <span className="truncate text-[15px] font-bold">{it.name}{it.checking && <span className="ml-1 text-[12px] font-normal text-muted">알아보는 중…</span>}</span>
+          <span className="truncate text-[15px] font-bold">{it.name}{it.checking && <span className="ml-1 text-[12px] font-normal text-muted">{t("알아보는 중…")}</span>}</span>
           {(meta || (it.input && !same(it.input, it.name))) && (
-            <span className="truncate text-[12px] text-muted">{it.input && !same(it.input, it.name) ? `‘${it.input}’로 알아봤어요` : ""}{meta && it.input && !same(it.input, it.name) ? " · " : ""}{meta}</span>
+            <span className="truncate text-[12px] text-muted">{it.input && !same(it.input, it.name) ? t("‘{input}’로 알아봤어요", { input: it.input }) : ""}{meta && it.input && !same(it.input, it.name) ? " · " : ""}{meta}</span>
           )}
         </button>
-        <button type="button" aria-label={`${it.name} 빼기`} onClick={onRemove} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-muted"><XIcon size={18} /></button>
+        <button type="button" aria-label={t("{name} 빼기", { name: it.name })} onClick={onRemove} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-muted"><XIcon size={18} /></button>
       </span>
-      {it.note === "unknown" && <p className="mt-1 px-3 text-[12px] text-muted">사전에 없어요(이름으로 맞춰 볼게요)</p>}
+      {it.note === "unknown" && <p className="mt-1 px-3 text-[12px] text-muted">{t("사전에 없어요(이름으로 맞춰 볼게요)")}</p>}
       {it.note === "ambiguous" && it.candidates?.length ? (
         <div className="mt-1 px-1">
-          <p className="px-2 text-[12px] text-muted">어느 재료인가요?</p>
+          <p className="px-2 text-[12px] text-muted">{t("어느 재료인가요?")}</p>
           <div className="mt-1 flex flex-wrap gap-1.5">
             {it.candidates.map((c) => <button key={c.slug} type="button" onClick={() => onPickCandidate(c)} className="glass min-h-12 rounded-full px-4 text-[14px] font-semibold">{c.name}</button>)}
           </div>
@@ -393,8 +393,8 @@ function SeasoningPanel({ items, assumeBasics, setAssumeBasics, onToggle }: { it
   const basics = BASIC_SEASONINGS as readonly string[];
   return (
     <div className="mt-4">
-      <Switch checked={assumeBasics} onChange={setAssumeBasics} label="기본 양념은 있다고 보기" sub={`${BASIC_SEASONINGS.join("·")}은(는) 거의 늘 있으니 없다고 치지 않아요.`} />
-      <p className="mb-2 mt-4 text-[14px] font-bold text-muted">있는 양념을 눌러 골라요</p>
+      <Switch checked={assumeBasics} onChange={setAssumeBasics} label={t("기본 양념은 있다고 보기")} sub={t("{list}은(는) 거의 늘 있으니 없다고 치지 않아요.", { list: BASIC_SEASONINGS.join("·") })} />
+      <p className="mb-2 mt-4 text-[14px] font-bold text-muted">{t("있는 양념을 눌러 골라요")}</p>
       <div className="grid grid-cols-3 gap-2">
         {COMMON_SEASONINGS.map((n) => {
           const on = has(n);
@@ -403,7 +403,7 @@ function SeasoningPanel({ items, assumeBasics, setAssumeBasics, onToggle }: { it
             <button key={n} type="button" aria-pressed={on} onClick={() => onToggle(n)}
               className={`flex min-h-12 flex-col items-center justify-center rounded-[18px] px-1 text-[14px] font-semibold ${on ? "bg-sage text-on-sage" : assumed ? "border border-dashed border-sage bg-glass-strong" : "bg-glass-strong"}`}>
               {on ? `✓ ${n}` : n}
-              {assumed && <span className="text-[11px] font-normal text-muted">있다고 봐요</span>}
+              {assumed && <span className="text-[11px] font-normal text-muted">{t("있다고 봐요")}</span>}
             </button>
           );
         })}
@@ -433,9 +433,9 @@ function Stepper({ label, value, text, onDec, onInc, decDisabled, incDisabled }:
     <div>
       <span id={id} className="mb-2 block text-[15px] font-bold">{label}</span>
       <div role="group" aria-labelledby={id} className="inline-flex items-center rounded-full bg-glass-strong ring-1 ring-line" data-value={value ?? ""}>
-        <button type="button" aria-label={`${label} 줄이기`} disabled={decDisabled} onClick={onDec} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><MinusIcon size={18} /></button>
+        <button type="button" aria-label={t("{label} 줄이기", { label })} disabled={decDisabled} onClick={onDec} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><MinusIcon size={18} /></button>
         <span aria-live="polite" className="min-w-16 text-center font-bold">{text}</span>
-        <button type="button" aria-label={`${label} 늘리기`} disabled={incDisabled} onClick={onInc} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><PlusIcon size={18} /></button>
+        <button type="button" aria-label={t("{label} 늘리기", { label })} disabled={incDisabled} onClick={onInc} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><PlusIcon size={18} /></button>
       </div>
     </div>
   );
@@ -457,51 +457,51 @@ function Options(p: {
     setWord("");
   }
   return (
-    <section id="cook-options" aria-label="자세히 고르기" className="glass anim-fade mt-3 space-y-5 rounded-[18px] p-5 shadow-soft">
+    <section id="cook-options" aria-label={t("자세히 고르기")} className="glass anim-fade mt-3 space-y-5 rounded-[18px] p-5 shadow-soft">
       <div className="flex flex-wrap gap-5">
-        <Stepper label="인원" value={p.servings} text={p.servings ? `${p.servings}명` : "상관없음"}
+        <Stepper label={t("인원")} value={p.servings} text={p.servings ? t("{n}명", { n: p.servings }) : t("상관없음")}
           decDisabled={!p.servings} onDec={() => p.setServings(p.servings && p.servings > 1 ? p.servings - 1 : null)}
           incDisabled={(p.servings ?? 0) >= 12} onInc={() => p.setServings((p.servings ?? 0) + 1)} />
-        <Stepper label="빠져도 되는 재료 수" value={p.maxMissing} text={`${p.maxMissing}개까지`}
+        <Stepper label={t("빠져도 되는 재료 수")} value={p.maxMissing} text={t("{n}개까지", { n: p.maxMissing })}
           decDisabled={p.maxMissing <= 1} onDec={() => p.setMaxMissing(Math.max(1, p.maxMissing - 1))}
           incDisabled={p.maxMissing >= 5} onInc={() => p.setMaxMissing(Math.min(5, p.maxMissing + 1))} />
       </div>
       <div>
-        <p className="mb-2 text-[15px] font-bold">최대 시간</p>
+        <p className="mb-2 text-[15px] font-bold">{t("최대 시간")}</p>
         <div className="flex flex-wrap gap-2">
-          <Chip selected={!p.maxMinutes} onClick={() => p.setMaxMinutes(null)}>상관없이</Chip>
-          {TIMES.map((t) => <Chip key={t} selected={p.maxMinutes === t} onClick={() => p.setMaxMinutes(p.maxMinutes === t ? null : t)}>{t < 60 ? `${t}분 안에` : "1시간 안에"}</Chip>)}
+          <Chip selected={!p.maxMinutes} onClick={() => p.setMaxMinutes(null)}>{t("상관없이")}</Chip>
+          {TIMES.map((m) => <Chip key={m} selected={p.maxMinutes === m} onClick={() => p.setMaxMinutes(p.maxMinutes === m ? null : m)}>{m < 60 ? t("{m}분 안에", { m }) : t("1시간 안에")}</Chip>)}
         </div>
       </div>
-      <Switch checked={p.allowSubstitutes} onChange={p.setAllowSubstitutes} label="대체 재료 허용" sub="없는 재료를 비슷한 재료로 바꿔서 맞춰 봐요(예: 생크림 → 우유+버터)." />
-      {p.loggedIn && <Switch checked={p.includeInventory} onChange={p.setIncludeInventory} label="재고 포함" sub="내 주방 ‘재고’에 적어 둔 것도 가진 재료로 봐요." />}
+      <Switch checked={p.allowSubstitutes} onChange={p.setAllowSubstitutes} label={t("대체 재료 허용")} sub={t("없는 재료를 비슷한 재료로 바꿔서 맞춰 봐요(예: 생크림 → 우유+버터).")} />
+      {p.loggedIn && <Switch checked={p.includeInventory} onChange={p.setIncludeInventory} label={t("재고 포함")} sub={t("내 주방 ‘재고’에 적어 둔 것도 가진 재료로 봐요.")} />}
       <div>
-        <p className="mb-2 text-[15px] font-bold">뺄 재료</p>
+        <p className="mb-2 text-[15px] font-bold">{t("뺄 재료")}</p>
         {p.exclude.length > 0 && (
           <div className="mb-2 flex flex-wrap gap-2">
             {p.exclude.map((w) => (
               <span key={w} className="inline-flex min-h-12 items-center gap-1 rounded-full bg-glass-strong pl-4 pr-1 text-[15px] font-semibold ring-1 ring-line">
-                {w} 빼기
-                <button type="button" aria-label={`${w} 다시 넣기`} onClick={() => p.setExclude(p.exclude.filter((x) => x !== w))} className="flex h-12 w-12 items-center justify-center"><XIcon size={16} /></button>
+                {t("{name} 빼기", { name: w })}
+                <button type="button" aria-label={t("{name} 다시 넣기", { name: w })} onClick={() => p.setExclude(p.exclude.filter((x) => x !== w))} className="flex h-12 w-12 items-center justify-center"><XIcon size={16} /></button>
               </span>
             ))}
           </div>
         )}
         <form onSubmit={addWord} className="flex gap-2">
-          <label className="flex-1"><span className="sr-only">뺄 재료</span>
-            <input value={word} onChange={(e) => setWord(e.target.value)} placeholder="예: 오이, 고수" className={`${inputCls} h-12`} /></label>
-          <SecondaryButton type="submit">넣기</SecondaryButton>
+          <label className="flex-1"><span className="sr-only">{t("뺄 재료")}</span>
+            <input value={word} onChange={(e) => setWord(e.target.value)} placeholder={t("예: 오이, 고수")} className={`${inputCls} h-12`} /></label>
+          <SecondaryButton type="submit">{t("넣기")}</SecondaryButton>
         </form>
       </div>
       <div>
-        <p className="mb-2 text-[15px] font-bold">식단</p>
+        <p className="mb-2 text-[15px] font-bold">{t("식단")}</p>
         <div className="flex flex-wrap gap-2">
           {DIETS.map((d) => <Chip key={d} selected={p.diets.includes(d)} onClick={() => p.setDiets(toggle(p.diets, d))}>{dietLabel[d]}</Chip>)}
         </div>
       </div>
       <details className="group" open={p.allergenFree.length > 0 || undefined}>
         <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-[15px] font-bold">
-          알레르기 없이{p.allergenFree.length ? ` (${p.allergenFree.length})` : ""}<span aria-hidden className="transition-transform group-open:rotate-180">⌄</span>
+          {t("알레르기 없이")}{p.allergenFree.length ? ` (${p.allergenFree.length})` : ""}<span aria-hidden className="transition-transform group-open:rotate-180">⌄</span>
         </summary>
         <div className="mt-1 flex flex-wrap gap-2">
           {ALLERGENS.map((a) => <Chip key={a} selected={p.allergenFree.includes(a)} onClick={() => p.setAllergenFree(toggle(p.allergenFree, a))}>{allergenLabel[a]}</Chip>)}
@@ -514,32 +514,32 @@ function Options(p: {
 // ───────── 재료 하나 고치기 시트 ─────────
 function ItemSheet({ it, onClose, onChange, onRemove }: { it: Item | null; onClose: () => void; onChange: (p: Partial<Item>) => void; onRemove: () => void }) {
   return (
-    <Sheet open={!!it} onClose={onClose} title={it?.name ?? "재료"}>
+    <Sheet open={!!it} onClose={onClose} title={it?.name ?? t("재료")}>
       {it && (
         <div className="space-y-5">
           <div>
-            <p className="mb-2 text-[15px] font-bold">양(선택)</p>
+            <p className="mb-2 text-[15px] font-bold">{t("양(선택)")}</p>
             <div className="flex gap-2">
-              <label className="flex-1"><span className="sr-only">양</span>
-                <input type="number" inputMode="decimal" min={0} step="any" value={it.qty ?? ""} placeholder="예: 2"
+              <label className="flex-1"><span className="sr-only">{t("양")}</span>
+                <input type="number" inputMode="decimal" min={0} step="any" value={it.qty ?? ""} placeholder={t("예: 2")}
                   onChange={(e) => onChange({ qty: e.target.value === "" ? undefined : Number(e.target.value) })} className={inputCls} /></label>
-              <label className="w-32"><span className="sr-only">단위</span>
+              <label className="w-32"><span className="sr-only">{t("단위")}</span>
                 <select value={it.unit ?? ""} onChange={(e) => onChange({ unit: (e.target.value || undefined) as Item["unit"] })} className={inputCls}>
-                  <option value="">단위</option>
+                  <option value="">{t("단위")}</option>
                   {UNITS.map((u) => <option key={u} value={u}>{u}</option>)}
                 </select></label>
             </div>
-            <p className="mt-1 text-[13px] text-muted">양을 적으면 레시피에 충분한지도 봐요.</p>
+            <p className="mt-1 text-[13px] text-muted">{t("양을 적으면 레시피에 충분한지도 봐요.")}</p>
           </div>
           <div>
             <label className="block">
-              <span className="mb-2 block text-[15px] font-bold">기한(선택)</span>
+              <span className="mb-2 block text-[15px] font-bold">{t("기한(선택)")}</span>
               <input type="date" value={it.bestBefore ?? ""} onChange={(e) => onChange({ bestBefore: e.target.value || undefined })} className={inputCls} />
             </label>
-            <p className="mt-1 text-[13px] text-muted">기한이 가까우면 이 재료를 쓰는 요리를 앞에 보여 줘요.</p>
+            <p className="mt-1 text-[13px] text-muted">{t("기한이 가까우면 이 재료를 쓰는 요리를 앞에 보여 줘요.")}</p>
           </div>
           <div>
-            <p className="mb-2 text-[15px] font-bold">두는 곳</p>
+            <p className="mb-2 text-[15px] font-bold">{t("두는 곳")}</p>
             <div className="grid grid-cols-4 gap-2">
               {ZONES.map((z) => (
                 <button key={z} type="button" aria-pressed={it.zone === z} onClick={() => onChange({ zone: z })}
@@ -548,8 +548,8 @@ function ItemSheet({ it, onClose, onChange, onRemove }: { it: Item | null; onClo
             </div>
           </div>
           <div className="flex gap-2">
-            <SecondaryButton onClick={onRemove} className="flex-1">이 재료 빼기</SecondaryButton>
-            <button type="button" onClick={onClose} className="min-h-12 flex-1 rounded-full bg-sage px-5 font-bold text-on-sage">다 했어요</button>
+            <SecondaryButton onClick={onRemove} className="flex-1">{t("이 재료 빼기")}</SecondaryButton>
+            <button type="button" onClick={onClose} className="min-h-12 flex-1 rounded-full bg-sage px-5 font-bold text-on-sage">{t("다 했어요")}</button>
           </div>
         </div>
       )}

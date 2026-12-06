@@ -1,26 +1,27 @@
 import { useEffect, useRef } from "react";
 import { AccessibilityInfo, Animated, StyleSheet, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { t, tk } from "@sotdam/shared";
 import { useOnline } from "@/lib/network";
 import { errorKind, errorMessage } from "@/lib/api";
 import { SecondaryButton } from "./Button";
 import { Text } from "./Text";
 import { glass, r5, radius, usePalette } from "./theme";
 
-export const OFFLINE_TEXT = "인터넷이 끊겼어요. 저장한 레시피는 그대로 볼 수 있어요";
+export const OFFLINE_TEXT = tk("인터넷이 끊겼어요. 저장한 레시피는 그대로 볼 수 있어요");
 
 export function OfflineBanner() {
   const online = useOnline();
   const p = usePalette();
   useEffect(() => {
-    if (!online) AccessibilityInfo.announceForAccessibility(OFFLINE_TEXT);
+    if (!online) AccessibilityInfo.announceForAccessibility(t(OFFLINE_TEXT));
   }, [online]);
   if (online) return null;
   return (
     <View style={[styles.banner, { backgroundColor: p.olive }]} accessibilityRole="alert">
       <Ionicons name="cloud-offline-outline" size={18} color={p.onOlive} />
       <Text variant="caption" color={p.onOlive} style={{ flex: 1 }}>
-        {OFFLINE_TEXT}
+        {t(OFFLINE_TEXT)}
       </Text>
     </View>
   );
@@ -44,7 +45,7 @@ export function Skeleton({ height, width, radius: r = radius.card }: { height: n
     });
     return () => loop?.stop();
   }, [v]);
-  return <Animated.View accessibilityLabel="불러오는 중" style={{ height, width: width ?? "100%", borderRadius: r, backgroundColor: p.dark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.6)", opacity: v }} />;
+  return <Animated.View accessibilityLabel={t("불러오는 중")} style={{ height, width: width ?? "100%", borderRadius: r, backgroundColor: p.dark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.6)", opacity: v }} />;
 }
 
 export function CardGridSkeleton({ count = 6 }: { count?: number }) {
@@ -67,12 +68,12 @@ export function ErrorState({ error, onRetry, compact }: { error: unknown; onRetr
     <View style={[styles.box, glass(p), compact && { paddingVertical: 18 }]}>
       <Ionicons name={offline ? "cloud-offline-outline" : "alert-circle-outline"} size={28} color={p.muted} />
       <Text variant="bodyBold" center>
-        {offline ? "연결이 잠시 안 돼요" : "불러오지 못했어요"}
+        {offline ? t("연결이 잠시 안 돼요") : t("불러오지 못했어요")}
       </Text>
       <Text variant="body" color={p.muted} center>
         {errorMessage(error)}
       </Text>
-      {onRetry ? <SecondaryButton label="다시 해 보기" icon="refresh" onPress={onRetry} /> : null}
+      {onRetry ? <SecondaryButton label={t("다시 해 보기")} icon="refresh" onPress={onRetry} /> : null}
     </View>
   );
 }

@@ -2,7 +2,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router, useFocusEffect } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { won, type Aisle, type ShoppingItem } from "@sotdam/shared";
+import { t, won, type Aisle, type ShoppingItem } from "@sotdam/shared";
 import { addCartLines } from "@/lib/cart";
 import { haptic } from "@/lib/haptics";
 import { aisleLabel, AISLES } from "@/lib/labels";
@@ -61,11 +61,11 @@ export default function Shopping() {
   const left = list.items.length - checkedCount;
 
   const add = () => {
-    const t = text.trim();
-    if (!t) return;
+    const v = text.trim();
+    if (!v) return;
     // "두부 1모"처럼 쓰면 마지막 낱말을 분량으로
-    const m = t.match(/^(.+?)\s+([0-9][^\s]*)$/);
-    addShoppingItem(m ? m[1] : t, m ? m[2] : undefined);
+    const m = v.match(/^(.+?)\s+([0-9][^\s]*)$/);
+    addShoppingItem(m ? m[1] : v, m ? m[2] : undefined);
     haptic.tap();
     setText("");
   };
@@ -79,34 +79,34 @@ export default function Shopping() {
   return (
     <Screen
       back
-      title="장보기"
-      headline={{ soft: "사야 할 재료를", strong: "하나씩 지워요" }}
-      subtitle={list.items.length ? `${left}개 남았어요 · 예상 ${won(list.estTotalKrw)} (추정)` : undefined}
+      title={t("장보기")}
+      headline={{ soft: t("사야 할 재료를"), strong: t("하나씩 지워요") }}
+      subtitle={list.items.length ? t("{left}개 남았어요 · 예상 {total} (추정)", { left, total: won(list.estTotalKrw) }) : undefined}
       footer={
         checkedCount ? (
           <View style={{ gap: 8 }}>
-            <PrimaryButton label={`산 것 ${checkedCount}개 냉장고로 옮기기`} onPress={() => setConfirmPantry(true)} />
+            <PrimaryButton label={t("산 것 {n}개 냉장고로 옮기기", { n: checkedCount })} onPress={() => setConfirmPantry(true)} />
           </View>
         ) : undefined
       }
     >
       <View style={styles.addRow}>
         <View style={{ flex: 1 }}>
-          <Field placeholder="직접 넣기 (예: 두부 1모)" value={text} onChangeText={setText} onSubmitEditing={add} returnKeyType="done" accessibilityLabel="장볼 것 직접 넣기" />
+          <Field placeholder={t("직접 넣기 (예: 두부 1모)")} value={text} onChangeText={setText} onSubmitEditing={add} returnKeyType="done" accessibilityLabel={t("장볼 것 직접 넣기")} />
         </View>
-        <IconButton icon="add" label="넣기" onPress={add} bg={p.primaryBg} fg={p.primaryText} />
+        <IconButton icon="add" label={t("넣기")} onPress={add} bg={p.primaryBg} fg={p.primaryText} />
       </View>
 
       {pending.length && (!online || !user) ? (
         <View style={[styles.info, glass(p)]}>
           <Ionicons name={user ? "cloud-offline-outline" : "phone-portrait-outline"} size={18} color={p.muted} />
           <Text variant="caption" color={p.muted} style={{ flex: 1 }}>
-            {user ? `기기에 저장했어요. 인터넷이 연결되면 바뀐 ${pending.length}개를 맞출게요.` : "기기에만 저장돼요. 로그인하면 다른 기기와 맞춰요."}
+            {user ? t("기기에 저장했어요. 인터넷이 연결되면 바뀐 {n}개를 맞출게요.", { n: pending.length }) : t("기기에만 저장돼요. 로그인하면 다른 기기와 맞춰요.")}
           </Text>
         </View>
       ) : syncedAt && user ? (
         <Text variant="caption" color={p.muted}>
-          인터넷이 없어도 이 목록은 그대로 볼 수 있어요.
+          {t("인터넷이 없어도 이 목록은 그대로 볼 수 있어요.")}
         </Text>
       ) : null}
 
@@ -136,7 +136,7 @@ export default function Shopping() {
                     </Text>
                     {i.recipes.length || i.product ? (
                       <Text variant="caption" color={p.muted} numberOfLines={1}>
-                        {[i.recipes.map((r) => r.title).join(", "), i.product ? `마켓: ${i.product.title} ${won(i.product.priceKrw)}` : ""].filter(Boolean).join(" · ")}
+                        {[i.recipes.map((r) => r.title).join(", "), i.product ? t("마켓: {title} {price}", { title: i.product.title, price: won(i.product.priceKrw) }) : ""].filter(Boolean).join(" · ")}
                       </Text>
                     ) : null}
                   </View>
@@ -148,10 +148,10 @@ export default function Shopping() {
                 </Pressable>
                 <IconButton
                   icon="trash-outline"
-                  label={`${i.name} 지우기`}
+                  label={t("{name} 지우기", { name: i.name })}
                   onPress={() => {
                     const it = removeShoppingItem(i.id);
-                    if (it) showUndo([it], `${it.name}을(를) 지웠어요`);
+                    if (it) showUndo([it], t("{name}을(를) 지웠어요", { name: it.name }));
                   }}
                 />
               </View>
@@ -159,25 +159,25 @@ export default function Shopping() {
           </View>
         ))
       ) : (
-        <EmptyState icon="cart-outline" title="장볼 것이 없어요" body="레시피에서 '장보기 목록에 넣기'를 누르거나, 식단을 장보기로 보내 보세요." action={<SecondaryButton label="이번 주 식단 보기" icon="calendar-outline" onPress={() => router.push("/meal-plan")} />} />
+        <EmptyState icon="cart-outline" title={t("장볼 것이 없어요")} body={t("레시피에서 '장보기 목록에 넣기'를 누르거나, 식단을 장보기로 보내 보세요.")} action={<SecondaryButton label={t("이번 주 식단 보기")} icon="calendar-outline" onPress={() => router.push("/meal-plan")} />} />
       )}
 
       {list.items.length ? (
         <View style={{ gap: 8 }}>
           {linked.length ? (
-            <SecondaryButton label={`연결된 상품 ${linked.length}개 장바구니에 담기`} icon="bag-add-outline" onPress={() => requireLogin("주문하려면 로그인이 필요해요.") && buyLinked()} />
+            <SecondaryButton label={t("연결된 상품 {n}개 장바구니에 담기", { n: linked.length })} icon="bag-add-outline" onPress={() => requireLogin(t("주문하려면 로그인이 필요해요.")) && buyLinked()} />
           ) : null}
           {checkedCount ? (
             <TextButton
-              label="산 것 지우기"
+              label={t("산 것 지우기")}
               onPress={() => {
                 const done = clearCheckedShopping();
-                if (done.length) showUndo(done, `${done.length}개를 지웠어요`);
+                if (done.length) showUndo(done, t("{n}개를 지웠어요", { n: done.length }));
               }}
             />
           ) : null}
           <Text variant="caption" color={p.muted}>
-            예상 금액은 시장 평균가로 계산한 추정이에요.
+            {t("예상 금액은 시장 평균가로 계산한 추정이에요.")}
           </Text>
         </View>
       ) : null}
@@ -194,7 +194,7 @@ export default function Shopping() {
             {undo.label}
           </Text>
           <TextButton
-            label="되돌리기"
+            label={t("되돌리기")}
             color={p.accent}
             onPress={() => {
               restoreShoppingItems(undo.items);
@@ -206,14 +206,14 @@ export default function Shopping() {
 
       <ConfirmSheet
         visible={confirmPantry}
-        title="산 것을 냉장고로 옮길까요?"
-        points={[`체크한 ${checkedCount}개가 '가진 재료'에 들어가요.`, "장보기 목록에서는 빠져요.", "가진 재료로 레시피를 찾을 때 바로 쓰여요."]}
-        confirmLabel="옮기기"
+        title={t("산 것을 냉장고로 옮길까요?")}
+        points={[t("체크한 {n}개가 '가진 재료'에 들어가요.", { n: checkedCount }), t("장보기 목록에서는 빠져요."), t("가진 재료로 레시피를 찾을 때 바로 쓰여요.")]}
+        confirmLabel={t("옮기기")}
         onConfirm={() => {
           const n = checkedToPantry();
           setConfirmPantry(false);
           haptic.success();
-          setMsg(`${n}개를 냉장고에 넣었어요.`);
+          setMsg(t("{n}개를 냉장고에 넣었어요.", { n }));
         }}
         onCancel={() => setConfirmPantry(false)}
       />

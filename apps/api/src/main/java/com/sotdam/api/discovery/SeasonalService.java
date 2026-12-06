@@ -57,7 +57,11 @@ public class SeasonalService {
     private final UserRepository users;
     private final GuideService guides;
 
-    public SeasonalService(IngredientService ingredients, RecipeRepository recipes, RecipeMapper mapper, UserRepository users, GuideService guides) {
+    private final com.sotdam.api.publicdata.IngredientGuides monthGuides;
+
+    public SeasonalService(IngredientService ingredients, RecipeRepository recipes, RecipeMapper mapper, UserRepository users, GuideService guides,
+                           com.sotdam.api.publicdata.IngredientGuides monthGuides) {
+        this.monthGuides = monthGuides;
         this.ingredients = ingredients;
         this.recipes = recipes;
         this.mapper = mapper;
@@ -151,8 +155,14 @@ public class SeasonalService {
         seasonal.forEach(i -> words.add(i.name()));
         terms.forEach(t -> { words.add(t.name()); words.addAll(t.foods()); });
         boolean adult = viewerId != null && users.findById(viewerId).map(User::isAdultVerified).orElse(false);
+        var foods = monthGuides.foodsOfMonth(m);
+        var ids = monthGuides.recipeIdsOfMonth(m);
+        List<RecipeDtos.RecipeCard> monthCards = ids.isEmpty() ? List.of() : recipes.findByStatus("PUBLISHED").stream()
+                .filter(r -> r.getSourceOriginalId() != null && ids.contains(r.getSourceOriginalId()) && (adult || !r.isAdultOnly()))
+                .sorted(Comparator.comparing(Recipe::getSourceOriginalId)).limit(24).map(r -> mapper.card(r, null)).toList();
         return new SeasonalFeed(m, terms, seasonal, cards, guides.related(words, viewerId, 6),
-                com.sotdam.api.brew.SeasonalDrinks.forMonth(m, adult));
+                com.sotdam.api.brew.SeasonalDrinks.forMonth(m, adult), foods, monthCards,
+                foods.isEmpty() && monthCards.isEmpty() ? null : monthGuides.source());
     }
 
     /** 홈 카드용 요약: { month, solarTerm, ingredients:[{slug,name}], recipes } */

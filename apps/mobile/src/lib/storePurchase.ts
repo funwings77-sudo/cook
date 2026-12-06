@@ -1,4 +1,4 @@
-import { ApiClientError, type StoreProducts } from "@sotdam/shared";
+import { ApiClientError, tk, type StoreProducts } from "@sotdam/shared";
 import { api } from "./api";
 import { buyProduct, getOneTimeProduct, storeChannel, storeReady } from "./purchases";
 import { useAsync } from "./useAsync";
@@ -57,5 +57,5 @@ export async function buyOneTime(kind: OneTimeKind, targetId: number, priceKrw: 
   return "pending";
 }
 
-export const PENDING_TEXT = "결제는 끝났어요. 확인이 조금 늦어지고 있어요 — 잠시 뒤 자동으로 반영돼요.";
-export const UNAVAILABLE_TEXT = "스토어 결제 준비 중이에요.";
+export const PENDING_TEXT = tk("결제는 끝났어요. 확인이 조금 늦어지고 있어요 — 잠시 뒤 자동으로 반영돼요.");
+export const UNAVAILABLE_TEXT = tk("스토어 결제 준비 중이에요.");

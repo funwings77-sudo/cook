@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { AdSlot, Short } from "@sotdam/shared";
+import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { EmptyState, ErrorState } from "@/components/states";
@@ -48,11 +49,11 @@ export function ShortsClient() {
   if (!items.length) {
     return (
       <main className="mx-auto max-w-md px-[18px] pb-32 pt-3">
-        <PageHead title="숏폼" soft="짧게 보고" strong="바로 따라 해요" />
+        <PageHead title={t("숏폼")} soft={t("짧게 보고")} strong={t("바로 따라 해요")} />
         <div className="mt-6">
-          {loading || (!error && !done) ? <div className="skeleton aspect-[9/16] w-full rounded-[18px]" aria-busy="true" aria-label="불러오는 중이에요" />
+          {loading || (!error && !done) ? <div className="skeleton aspect-[9/16] w-full rounded-[18px]" aria-busy="true" aria-label={t("불러오는 중이에요")} />
             : error ? <ErrorState error={error} onRetry={() => load()} />
-            : <EmptyState emoji="🎬" title="아직 영상이 없어요" body="요리 단계 영상과 인증 영상이 올라오면 여기서 볼 수 있어요." />}
+            : <EmptyState emoji="🎬" title={t("아직 영상이 없어요")} body={t("요리 단계 영상과 인증 영상이 올라오면 여기서 볼 수 있어요.")} />}
         </div>
       </main>
     );
@@ -61,15 +62,15 @@ export function ShortsClient() {
   return (
     <div className="relative">
     <div className="absolute left-4 top-4 z-10"><BackCircle /></div>
-    <main aria-label="숏폼" className="mx-auto h-[calc(100dvh-104px)] max-w-md snap-y snap-mandatory overflow-y-auto overscroll-contain">
-      <h1 className="sr-only">숏폼</h1>
+    <main aria-label={t("숏폼")} className="mx-auto h-[calc(100dvh-104px)] max-w-md snap-y snap-mandatory overflow-y-auto overscroll-contain">
+      <h1 className="sr-only">{t("숏폼")}</h1>
       {items.map((it, i) => (
         <section key={isAd(it) ? `ad-${it.impressionId}` : it.id} className="relative flex h-full snap-start snap-always items-center justify-center p-2">
           {isAd(it) ? <AdItem ad={it} /> : <ShortItem s={it} index={i} muted={muted} setMuted={setMuted} reduced={reduced} onVisible={onNear} />}
         </section>
       ))}
       <div className="flex h-24 snap-start items-center justify-center text-[14px] text-muted">
-        {loading ? "더 불러오는 중…" : error ? <button type="button" onClick={() => load(cursor)} className="min-h-12 font-bold underline">다시 불러오기</button> : done ? "다 봤어요" : ""}
+        {loading ? t("더 불러오는 중…") : error ? <button type="button" onClick={() => load(cursor)} className="min-h-12 font-bold underline">{t("다시 불러오기")}</button> : done ? t("다 봤어요") : ""}
       </div>
     </main>
     </div>
@@ -114,21 +115,21 @@ function ShortItem({ s: initial, index, muted, setMuted, reduced, onVisible }: {
       <video ref={ref} src={s.videoUrl} poster={s.posterUrl} loop playsInline muted={muted} preload="metadata" onClick={togglePlay}
         className="h-full w-full object-cover" aria-label={s.caption} />
       {!playing && (
-        <button type="button" onClick={togglePlay} aria-label="재생" className="absolute inset-0 m-auto flex h-16 w-16 items-center justify-center rounded-full bg-black/50 text-2xl">▶</button>
+        <button type="button" onClick={togglePlay} aria-label={t("재생")} className="absolute inset-0 m-auto flex h-16 w-16 items-center justify-center rounded-full bg-black/50 text-2xl">▶</button>
       )}
-      <button type="button" onClick={() => setMuted(!muted)} aria-label={muted ? "소리 켜기" : "소리 끄기"} aria-pressed={!muted}
+      <button type="button" onClick={() => setMuted(!muted)} aria-label={muted ? t("소리 켜기") : t("소리 끄기")} aria-pressed={!muted}
         className="absolute right-3 top-3 flex h-12 w-12 items-center justify-center rounded-full bg-black/45 text-xl">{muted ? "🔇" : "🔊"}</button>
       <div className="absolute bottom-24 right-3 flex flex-col items-center gap-1">
-        <button type="button" onClick={like} aria-pressed={s.likedByMe} aria-label={`좋아요 ${s.likes}개`} className="flex h-12 w-12 items-center justify-center rounded-full bg-black/45">
+        <button type="button" onClick={like} aria-pressed={s.likedByMe} aria-label={t("좋아요 {n}개", { n: s.likes })} className="flex h-12 w-12 items-center justify-center rounded-full bg-black/45">
           <HeartIcon size={24} filled={s.likedByMe} />
         </button>
         <span className="text-[13px] font-bold">{s.likes}</span>
       </div>
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-16">
-        <p className="text-[13px] font-semibold text-white/80">{s.kind === "COOK" ? "만든 사람 인증" : "요리 단계"} · {s.author.displayName}</p>
+        <p className="text-[13px] font-semibold text-white/80">{s.kind === "COOK" ? t("만든 사람 인증") : t("요리 단계")} · {s.author.displayName}</p>
         <p className="mt-0.5 line-clamp-2 text-[16px] font-bold">{s.caption}</p>
-        <Link href={`/recipes/${s.recipe.slug}`} className="mt-2 inline-flex min-h-12 items-center rounded-[18px] bg-white px-5 font-bold text-ink">레시피 보기 · {s.recipe.title}</Link>
-        {act.error ? <p role="alert" className="mt-1 text-[13px]">좋아요를 하지 못했어요.</p> : null}
+        <Link href={`/recipes/${s.recipe.slug}`} className="mt-2 inline-flex min-h-12 items-center rounded-[18px] bg-white px-5 font-bold text-ink">{t("레시피 보기")} · {s.recipe.title}</Link>
+        {act.error ? <p role="alert" className="mt-1 text-[13px]">{t("좋아요를 하지 못했어요.")}</p> : null}
       </div>
     </div>
   );
@@ -145,9 +146,9 @@ function AdItem({ ad }: { ad: AdSlot }) {
     <button type="button" onClick={open} className="relative h-full w-full overflow-hidden rounded-[18px] bg-stone text-left">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={ad.imageUrl} alt={ad.title} className="h-full w-full object-cover" />
-      <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[13px] font-bold text-ink">{ad.label ?? "광고"}</span>
+      <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[13px] font-bold text-ink">{ad.label ?? t("광고")}</span>
       <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-16 text-white">
-        <span className="block text-[13px] text-white/80">광고 · {ad.advertiser}</span>
+        <span className="block text-[13px] text-white/80">{t("광고")} · {ad.advertiser}</span>
         <span className="block text-[17px] font-bold">{ad.title}</span>
       </span>
     </button>

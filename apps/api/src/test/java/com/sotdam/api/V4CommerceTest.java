@@ -133,7 +133,7 @@ class V4CommerceTest {
 
         // 지역 목록·필터, 카드의 region
         JsonNode regions = ok(call("GET", "/recipes/regions?country=KR", null, null));
-        assertThat(regions.toString()).contains("경상도").doesNotContain("Lazio");
+        assertThat(regions.toString()).contains("경상도").doesNotContain("라치오");
         JsonNode byRegion = ok(call("GET", "/recipes?region=" + enc("경상도"), null, null));
         assertThat(byRegion.get("items").size()).isEqualTo(1);
         assertThat(byRegion.get("items").get(0).get("slug").asText()).isEqualTo("doenjang-stew");

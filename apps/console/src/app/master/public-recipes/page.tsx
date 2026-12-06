@@ -6,7 +6,7 @@ import { api, errorMessage, WEB_URL } from "@/lib/api";
 import { dateTimeLabel, num } from "@/lib/format";
 import { useLoad } from "@/lib/useLoad";
 
-const kindLabel: Record<PublicImportStatus["sources"][number]["kind"], string> = { PUBLIC_DATA: "공공데이터", PUBLIC_DOMAIN: "퍼블릭 도메인" };
+const kindLabel: Record<PublicImportStatus["sources"][number]["kind"], string> = { PUBLIC_DATA: "공공데이터", PUBLIC_DOMAIN: "퍼블릭 도메인", SOTDAM: "솥담 작성" };
 
 /** 건너뛴·실패 이유를 쉬운 말로. 모르는 코드는 그대로 보여 준다. */
 const reasonLabel: Record<string, string> = {

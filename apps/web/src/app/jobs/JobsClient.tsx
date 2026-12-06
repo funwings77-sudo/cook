@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Employment, Job, JobRole } from "@sotdam/shared";
+import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useDebounced } from "@/lib/hooks";
 import { dateText } from "@/lib/format";
@@ -43,26 +44,26 @@ export function JobsClient() {
 
   return (
     <Screen className="max-w-3xl">
-      <PageHead title="채용" soft="주방에서 일할" strong="자리를 찾아요" sub="주방·제과·제빵·양조 일자리를 찾아요." action={<Link href="/me/applications" className="min-h-12 shrink-0 px-2 text-[14px] font-bold leading-[48px]">내 지원 내역</Link>} />
+      <PageHead title={t("채용")} soft={t("주방에서 일할")} strong={t("자리를 찾아요")} sub={t("주방·제과·제빵·양조 일자리를 찾아요.")} action={<Link href="/me/applications" className="min-h-12 shrink-0 px-2 text-[14px] font-bold leading-[48px]">{t("내 지원 내역")}</Link>} />
       <label className="mt-5 flex h-14 items-center gap-3 rounded-[18px] bg-stone px-5">
         <SearchIcon size={20} className="text-muted" />
-        <span className="sr-only">공고 찾기</span>
-        <input value={text} onChange={(e) => setText(e.target.value)} type="search" placeholder="예: 페이스트리, 한식 조리" className="h-full flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted" />
+        <span className="sr-only">{t("공고 찾기")}</span>
+        <input value={text} onChange={(e) => setText(e.target.value)} type="search" placeholder={t("예: 페이스트리, 한식 조리")} className="h-full flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted" />
       </label>
       <div className="mt-3 flex flex-wrap gap-2">
-        <label><span className="sr-only">지역</span><input value={region} onChange={(e) => setRegion(e.target.value)} placeholder="지역 (예: 서울)" className="h-12 w-40 rounded-full bg-stone px-4 text-[15px] outline-none" /></label>
-        <select aria-label="직무" className={selectCls} value={role} onChange={(e) => setRole(e.target.value as JobRole | "")}>
-          <option value="">모든 직무</option>
+        <label><span className="sr-only">{t("지역")}</span><input value={region} onChange={(e) => setRegion(e.target.value)} placeholder={t("지역 (예: 서울)")} className="h-12 w-40 rounded-full bg-stone px-4 text-[15px] outline-none" /></label>
+        <select aria-label={t("직무")} className={selectCls} value={role} onChange={(e) => setRole(e.target.value as JobRole | "")}>
+          <option value="">{t("모든 직무")}</option>
           {JOB_ROLES.map((r) => <option key={r} value={r}>{jobRoleLabel[r]}</option>)}
         </select>
       </div>
-      <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="고용 형태">
-        <Chip selected={emp === null} onClick={() => setEmp(null)}>모두</Chip>
+      <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t("고용 형태")}>
+        <Chip selected={emp === null} onClick={() => setEmp(null)}>{t("모두")}</Chip>
         {EMPLOYMENTS.map((e) => <Chip key={e} selected={emp === e} onClick={() => setEmp(e)}>{employmentLabel[e]}</Chip>)}
       </div>
       <div className="mt-6">
-        {loading && !items.length ? <Skeleton className="h-80" /> : error && !items.length ? <ErrorState error={error} onRetry={() => setTick((t) => t + 1)} />
-          : !items.length ? <EmptyState emoji="💼" title="맞는 공고가 없어요" body="조건을 줄여 다시 찾아봐요." />
+        {loading && !items.length ? <Skeleton className="h-80" /> : error && !items.length ? <ErrorState error={error} onRetry={() => setTick((n) => n + 1)} />
+          : !items.length ? <EmptyState emoji="💼" title={t("맞는 공고가 없어요")} body={t("조건을 줄여 다시 찾아봐요.")} />
           : (
             <>
               <ul className="space-y-3">
@@ -70,18 +71,18 @@ export function JobsClient() {
                   <li key={j.id}>
                     <Link href={`/jobs/${j.id}`} className={`block rounded-[18px] border p-5 ${j.featured ? "border-fg" : "border-line"}`}>
                       <p className="flex flex-wrap items-center gap-1.5 text-[12px] font-bold">
-                        {j.featured && <span className="rounded-full bg-tile-butter px-2 leading-5">추천 공고</span>}
+                        {j.featured && <span className="rounded-full bg-tile-butter px-2 leading-5">{t("추천 공고")}</span>}
                         <span className="rounded-full bg-stone px-2 leading-5">{jobRoleLabel[j.role]}</span>
                         <span className="rounded-full bg-stone px-2 leading-5">{employmentLabel[j.employment]}</span>
-                        {j.appliedByMe && <span className="text-olive dark:text-ok">✓ 지원함</span>}
+                        {j.appliedByMe && <span className="text-olive dark:text-ok">✓ {t("지원함")}</span>}
                       </p>
                       <p className="mt-2 font-serif text-[18px] font-bold leading-snug">{j.title}</p>
-                      <p className="text-[14px] text-muted">{j.studio.name} · {j.region} · {j.salaryText}{j.closesAt ? ` · ${dateText(j.closesAt)} 마감` : ""}</p>
+                      <p className="text-[14px] text-muted">{j.studio.name} · {j.region} · {j.salaryText}{j.closesAt ? ` · ${t("{date} 마감", { date: dateText(j.closesAt) })}` : ""}</p>
                     </Link>
                   </li>
                 ))}
               </ul>
-              {items.length < total && <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[18px] glass font-bold disabled:opacity-50">{loading ? "불러오는 중…" : "더 보기"}</button>}
+              {items.length < total && <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[18px] glass font-bold disabled:opacity-50">{loading ? t("불러오는 중…") : t("더 보기")}</button>}
             </>
           )}
       </div>

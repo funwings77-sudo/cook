@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
+import { t } from "@sotdam/shared";
 import type { InventoryCategory, InventoryInput, InventoryItem, InventoryUseResult } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
@@ -35,8 +36,8 @@ export default function Inventory() {
 
   if (!user) {
     return (
-      <Screen back title="재고" headline={{ soft: "오래 두고 쓰는", strong: "재료 재고" }}>
-        <EmptyState icon="cube-outline" title="로그인하면 재고를 기록할 수 있어요" action={<SecondaryButton label="로그인" onPress={() => requireLogin("재고는 로그인하면 쓸 수 있어요.")} />} />
+      <Screen back title={t("재고")} headline={{ soft: t("오래 두고 쓰는"), strong: t("재료 재고") }}>
+        <EmptyState icon="cube-outline" title={t("로그인하면 재고를 기록할 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => requireLogin(t("재고는 로그인하면 쓸 수 있어요."))} />} />
       </Screen>
     );
   }
@@ -46,22 +47,22 @@ export default function Inventory() {
   return (
     <Screen
       back
-      title="재고"
-      headline={{ soft: "오래 두고 쓰는", strong: "재료 재고" }}
-      subtitle="누룩·몰트·밀가루처럼 오래 두고 쓰는 재료를 적어 둬요."
+      title={t("재고")}
+      headline={{ soft: t("오래 두고 쓰는"), strong: t("재료 재고") }}
+      subtitle={t("누룩·몰트·밀가루처럼 오래 두고 쓰는 재료를 적어 둬요.")}
       onRefresh={res.reload}
       refreshing={false}
-      footer={<PrimaryButton label="재료 더하기" onPress={() => setEdit("new")} />}
+      footer={<PrimaryButton label={t("재료 더하기")} onPress={() => setEdit("new")} />}
     >
       <View style={styles.wrap}>
-        <Chip label="모두" selected={!cat} onPress={() => setCat(undefined)} />
+        <Chip label={t("모두")} selected={!cat} onPress={() => setCat(undefined)} />
         {INVENTORY_CATEGORIES.map((c) => (
           <Chip key={c} label={inventoryCategoryLabel[c]} selected={cat === c} onPress={() => setCat(cat === c ? undefined : c)} />
         ))}
       </View>
       {low || soon ? (
         <Text variant="bodyBold" accessibilityLiveRegion="polite">
-          {[low ? `부족 ${low}개` : "", soon ? `곧 기한 ${soon}개` : ""].filter(Boolean).join(" · ")}
+          {[low ? t("부족 {n}개", { n: low }) : "", soon ? t("곧 기한 {n}개", { n: soon }) : ""].filter(Boolean).join(" · ")}
         </Text>
       ) : null}
       {res.loading && !res.data ? (
@@ -78,19 +79,19 @@ export default function Inventory() {
               key={i.id}
               onPress={() => setEdit(i)}
               accessibilityRole="button"
-              accessibilityLabel={`${i.name}, ${i.qty}${unitLabel[i.unit]}${i.low ? ", 부족" : ""}${i.expiringSoon ? ", 곧 기한" : ""}. 눌러서 고치기`}
+              accessibilityLabel={`${i.name}, ${i.qty}${unitLabel[i.unit]}${i.low ? `, ${t("부족")}` : ""}${i.expiringSoon ? `, ${t("곧 기한")}` : ""}. ${t("눌러서 고치기")}`}
               style={({ pressed }) => [styles.row, { borderColor: i.low || i.expiringSoon ? p.text : p.line, opacity: pressed ? 0.85 : 1 }]}
             >
               <View style={{ flex: 1, gap: 3 }}>
                 <View style={styles.pills}>
                   <Text variant="bodyBold">{i.name}</Text>
-                  {i.low ? <StatusPill label="부족" tone="dark" /> : null}
-                  {i.expiringSoon ? <StatusPill label="곧 기한" tone="dark" /> : null}
+                  {i.low ? <StatusPill label={t("부족")} tone="dark" /> : null}
+                  {i.expiringSoon ? <StatusPill label={t("곧 기한")} tone="dark" /> : null}
                 </View>
                 <Text variant="caption" color={p.muted}>
                   {inventoryCategoryLabel[i.category]}
-                  {i.bestBefore ? ` · ${dayLabel(i.bestBefore, false)}까지` : ""}
-                  {i.lowAt !== undefined ? ` · ${i.lowAt}${unitLabel[i.unit]} 아래면 알림` : ""}
+                  {i.bestBefore ? ` · ${t("{date}까지", { date: dayLabel(i.bestBefore, false) })}` : ""}
+                  {i.lowAt !== undefined ? ` · ${t("{qty}{unit} 아래면 알림", { qty: i.lowAt, unit: unitLabel[i.unit] })}` : ""}
                   {i.lot ? ` · ${i.lot}` : ""}
                 </Text>
               </View>
@@ -98,19 +99,19 @@ export default function Inventory() {
                 {i.qty}
                 <Text variant="caption">{unitLabel[i.unit]}</Text>
               </Text>
-              <IconButton icon="swap-vertical" label={`${i.name} 양 바꾸기`} onPress={() => setAdjust(i)} />
+              <IconButton icon="swap-vertical" label={t("{name} 양 바꾸기", { name: i.name })} onPress={() => setAdjust(i)} />
             </Pressable>
           ))}
         </View>
       ) : (
-        <EmptyState icon="cube-outline" title={cat ? "이 분류에 적은 재료가 없어요" : "아직 적은 재료가 없어요"} body="남은 양과 기한을 적어 두면 부족하거나 기한이 다가올 때 알려 드려요." />
+        <EmptyState icon="cube-outline" title={cat ? t("이 분류에 적은 재료가 없어요") : t("아직 적은 재료가 없어요")} body={t("남은 양과 기한을 적어 두면 부족하거나 기한이 다가올 때 알려 드려요.")} />
       )}
 
-      <Section title="레시피만큼 빼기">
+      <Section title={t("레시피만큼 빼기")}>
         <Text variant="body" color={p.muted}>
-          만든 레시피의 재료만큼 재고에서 한 번에 빼요. 빼기 전에 무엇이 빠지는지 먼저 보여 드려요.
+          {t("만든 레시피의 재료만큼 재고에서 한 번에 빼요. 빼기 전에 무엇이 빠지는지 먼저 보여 드려요.")}
         </Text>
-        <SecondaryButton label="레시피 고르기" icon="remove-circle-outline" onPress={() => setUseOpen(true)} disabled={!items.length && !res.loading} />
+        <SecondaryButton label={t("레시피 고르기")} icon="remove-circle-outline" onPress={() => setUseOpen(true)} disabled={!items.length && !res.loading} />
       </Section>
 
       <EditSheet item={edit} onClose={() => setEdit(null)} onSaved={upsert} onRemoved={(id) => setItems((l) => l.filter((x) => x.id !== id))} />
@@ -179,35 +180,35 @@ function EditSheet({ item, onClose, onSaved, onRemoved }: { item: InventoryItem 
   return (
     <Sheet visible={!!item} onClose={onClose}>
       {confirmDel && item && item !== "new" ? (
-        <ConfirmCard title={`${item.name}을(를) 지울까요?`} points={["재고 목록에서 사라져요.", "되돌릴 수 없어요."]} confirmLabel="지우기" busy={busy} onConfirm={remove} onCancel={() => setConfirmDel(false)} />
+        <ConfirmCard title={t("{name}을(를) 지울까요?", { name: item.name })} points={[t("재고 목록에서 사라져요."), t("되돌릴 수 없어요.")]} confirmLabel={t("지우기")} busy={busy} onConfirm={remove} onCancel={() => setConfirmDel(false)} />
       ) : (
         <>
-          <Text variant="h2">{item === "new" ? "재료 더하기" : "재료 고치기"}</Text>
+          <Text variant="h2">{item === "new" ? t("재료 더하기") : t("재료 고치기")}</Text>
           <ScrollView style={{ maxHeight: 460 }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 12 }}>
-            <Field label="이름" value={f.name} onChangeText={(t) => set({ name: t })} placeholder="예: 쌀누룩" maxLength={60} />
+            <Field label={t("이름")} value={f.name} onChangeText={(v) => set({ name: v })} placeholder={t("예: 쌀누룩")} maxLength={60} />
             <View style={styles.wrap}>
               {INVENTORY_CATEGORIES.map((c) => (
                 <Chip key={c} label={inventoryCategoryLabel[c]} selected={f.category === c} onPress={() => set({ category: c })} />
               ))}
             </View>
-            <NumField label="남은 양" value={f.qty} onChange={(t) => set({ qty: t })} />
+            <NumField label={t("남은 양")} value={f.qty} onChange={(v) => set({ qty: v })} />
             <View style={styles.wrap}>
               {INVENTORY_UNITS.map((u) => (
                 <Chip key={u} label={unitLabel[u]} selected={f.unit === u} onPress={() => set({ unit: u })} />
               ))}
             </View>
-            <NumField label="이만큼 아래면 알림 (안 써도 돼요)" value={f.lowAt} onChange={(t) => set({ lowAt: t })} />
-            <Field label="기한 (안 써도 돼요)" value={f.bestBefore} onChangeText={(t) => set({ bestBefore: t.replace(/[^0-9-]/g, "") })} placeholder="2027-03-01" keyboardType="numbers-and-punctuation" maxLength={10} hint={dateOk ? "기한 7일 전부터 '곧 기한'으로 보여요." : "날짜를 2027-03-01처럼 적어 주세요."} />
-            <Field label="로트·구입처 메모 (안 써도 돼요)" value={f.lot} onChangeText={(t) => set({ lot: t })} maxLength={60} />
-            <Field label="메모 (안 써도 돼요)" value={f.note} onChangeText={(t) => set({ note: t })} multiline style={{ minHeight: 80 }} maxLength={300} />
+            <NumField label={t("이만큼 아래면 알림 (안 써도 돼요)")} value={f.lowAt} onChange={(v) => set({ lowAt: v })} />
+            <Field label={t("기한 (안 써도 돼요)")} value={f.bestBefore} onChangeText={(v) => set({ bestBefore: v.replace(/[^0-9-]/g, "") })} placeholder="2027-03-01" keyboardType="numbers-and-punctuation" maxLength={10} hint={dateOk ? t("기한 7일 전부터 '곧 기한'으로 보여요.") : t("날짜를 2027-03-01처럼 적어 주세요.")} />
+            <Field label={t("로트·구입처 메모 (안 써도 돼요)")} value={f.lot} onChangeText={(v) => set({ lot: v })} maxLength={60} />
+            <Field label={t("메모 (안 써도 돼요)")} value={f.note} onChangeText={(v) => set({ note: v })} multiline style={{ minHeight: 80 }} maxLength={300} />
             {msg ? (
               <Text variant="body" accessibilityRole="alert">
                 {msg}
               </Text>
             ) : null}
-            {item && item !== "new" ? <TextButton label="이 재료 지우기" color={p.text} onPress={() => setConfirmDel(true)} /> : null}
+            {item && item !== "new" ? <TextButton label={t("이 재료 지우기")} color={p.text} onPress={() => setConfirmDel(true)} /> : null}
           </ScrollView>
-          <PrimaryButton label="저장" onPress={save} loading={busy} disabled={!ok} />
+          <PrimaryButton label={t("저장")} onPress={save} loading={busy} disabled={!ok} />
         </>
       )}
     </Sheet>
@@ -248,21 +249,19 @@ function AdjustSheet({ item, onClose, onDone }: { item: InventoryItem | null; on
     <Sheet visible={!!item} onClose={onClose}>
       {item ? (
         <>
-          <Text variant="h2">{item.name} 양 바꾸기</Text>
+          <Text variant="h2">{t("{name} 양 바꾸기", { name: item.name })}</Text>
           <Text variant="body" color={p.muted}>
-            지금 {item.qty}
-            {unitLabel[item.unit]}
+            {t("지금 {qty}{unit}", { qty: item.qty, unit: unitLabel[item.unit] })}
           </Text>
           <View style={styles.wrap}>
-            <Chip label="썼어요 (빼기)" selected={sign === -1} onPress={() => setSign(-1)} />
-            <Chip label="샀어요 (더하기)" selected={sign === 1} onPress={() => setSign(1)} />
+            <Chip label={t("썼어요 (빼기)")} selected={sign === -1} onPress={() => setSign(-1)} />
+            <Chip label={t("샀어요 (더하기)")} selected={sign === 1} onPress={() => setSign(1)} />
           </View>
-          <NumField label={`얼마나 (${unitLabel[item.unit]})`} value={amount} onChange={setAmount} />
-          <Field label="이유 (안 써도 돼요)" value={reason} onChangeText={setReason} placeholder="예: 막걸리 담금" maxLength={60} />
+          <NumField label={t("얼마나 ({unit})", { unit: unitLabel[item.unit] })} value={amount} onChange={setAmount} />
+          <Field label={t("이유 (안 써도 돼요)")} value={reason} onChangeText={setReason} placeholder={t("예: 막걸리 담금")} maxLength={60} />
           {n ? (
             <Text variant="bodyBold">
-              바꾼 뒤 {Math.max(0, Math.round((item.qty + sign * n) * 100) / 100)}
-              {unitLabel[item.unit]}
+              {t("바꾼 뒤 {qty}{unit}", { qty: Math.max(0, Math.round((item.qty + sign * n) * 100) / 100), unit: unitLabel[item.unit] })}
             </Text>
           ) : null}
           {msg ? (
@@ -270,7 +269,7 @@ function AdjustSheet({ item, onClose, onDone }: { item: InventoryItem | null; on
               {msg}
             </Text>
           ) : null}
-          <PrimaryButton label="바꾸기" onPress={send} loading={busy} disabled={!n} />
+          <PrimaryButton label={t("바꾸기")} onPress={send} loading={busy} disabled={!n} />
         </>
       ) : null}
     </Sheet>
@@ -313,18 +312,18 @@ function UseSheet({ visible, initialRecipeId, onClose, onUsed }: { visible: bool
     }
   };
   const recipes = saved.data ?? [];
-  const title = recipes.find((r) => r.id === recipeId)?.title ?? (recipeId ? "고른 레시피" : "");
+  const title = recipes.find((r) => r.id === recipeId)?.title ?? (recipeId ? t("고른 레시피") : "");
   return (
     <Sheet visible={visible} onClose={onClose}>
       {preview ? (
         <ConfirmCard
-          title="이만큼 뺄까요?"
+          title={t("이만큼 뺄까요?")}
           points={[
-            `${title} · ${servings}인분`,
-            ...(preview.used.length ? preview.used.map((u) => `${u.name} −${u.qty}${u.unit}`) : ["재고에서 뺄 재료가 없어요."]),
-            ...(preview.missing.length ? [`재고에 없는 재료: ${preview.missing.map((m) => m.name).join(", ")}`] : []),
+            `${title} · ${t("{n}인분", { n: servings })}`,
+            ...(preview.used.length ? preview.used.map((u) => `${u.name} −${u.qty}${u.unit}`) : [t("재고에서 뺄 재료가 없어요.")]),
+            ...(preview.missing.length ? [t("재고에 없는 재료: {names}", { names: preview.missing.map((m) => m.name).join(", ") })] : []),
           ]}
-          confirmLabel="재고에서 빼기"
+          confirmLabel={t("재고에서 빼기")}
           busy={busy}
           note={msg}
           onConfirm={() => run(false)}
@@ -334,22 +333,22 @@ function UseSheet({ visible, initialRecipeId, onClose, onUsed }: { visible: bool
         <>
           <ResultCard
             icon="checkmark-circle-outline"
-            title="재고에서 뺐어요"
-            summary={result.used.length ? result.used.map((u) => `${u.name} −${u.qty}${u.unit}`).join(" · ") : "뺀 재료가 없어요."}
+            title={t("재고에서 뺐어요")}
+            summary={result.used.length ? result.used.map((u) => `${u.name} −${u.qty}${u.unit}`).join(" · ") : t("뺀 재료가 없어요.")}
           >
             {result.missing.length ? (
               <Text variant="caption" color={p.muted}>
-                재고에 없던 재료: {result.missing.map((m) => `${m.name}(${m.needG}g)`).join(", ")}
+                {t("재고에 없던 재료: {names}", { names: result.missing.map((m) => `${m.name}(${m.needG}g)`).join(", ") })}
               </Text>
             ) : null}
           </ResultCard>
-          <SecondaryButton label="닫기" onPress={onClose} />
+          <SecondaryButton label={t("닫기")} onPress={onClose} />
         </>
       ) : (
         <>
-          <Text variant="h2">레시피만큼 빼기</Text>
+          <Text variant="h2">{t("레시피만큼 빼기")}</Text>
           <Text variant="caption" color={p.muted}>
-            저장한 레시피 중에서 골라요.
+            {t("저장한 레시피 중에서 골라요.")}
           </Text>
           <ScrollView style={{ maxHeight: 280 }} contentContainerStyle={{ gap: 8 }}>
             {saved.loading ? (
@@ -363,29 +362,29 @@ function UseSheet({ visible, initialRecipeId, onClose, onUsed }: { visible: bool
                 ))}
               </View>
             ) : initialRecipeId ? (
-              <Text variant="body">레시피 화면에서 고른 레시피로 빼요.</Text>
+              <Text variant="body">{t("레시피 화면에서 고른 레시피로 빼요.")}</Text>
             ) : (
               <Text variant="body" color={p.muted}>
-                저장한 레시피가 없어요. 레시피에서 책갈피를 누르면 여기서 고를 수 있어요.
+                {t("저장한 레시피가 없어요. 레시피에서 책갈피를 누르면 여기서 고를 수 있어요.")}
               </Text>
             )}
           </ScrollView>
           <View style={styles.stepper}>
             <Text variant="bodyBold" style={{ flex: 1 }}>
-              인분
+              {t("인분")}
             </Text>
-            <IconButton icon="remove" label="인분 줄이기" onPress={() => setServings((s) => Math.max(1, s - 1))} />
+            <IconButton icon="remove" label={t("인분 줄이기")} onPress={() => setServings((s) => Math.max(1, s - 1))} />
             <Text variant="bodyBold" style={{ width: 40, textAlign: "center" }}>
               {servings}
             </Text>
-            <IconButton icon="add" label="인분 늘리기" onPress={() => setServings((s) => Math.min(20, s + 1))} />
+            <IconButton icon="add" label={t("인분 늘리기")} onPress={() => setServings((s) => Math.min(20, s + 1))} />
           </View>
           {msg ? (
             <Text variant="body" accessibilityRole="alert">
               {msg}
             </Text>
           ) : null}
-          <PrimaryButton label="무엇이 빠지는지 보기" onPress={() => run(true)} loading={busy} disabled={!recipeId} />
+          <PrimaryButton label={t("무엇이 빠지는지 보기")} onPress={() => run(true)} loading={busy} disabled={!recipeId} />
         </>
       )}
     </Sheet>

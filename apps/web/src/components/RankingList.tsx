@@ -4,13 +4,14 @@ import { Cover } from "./Cover";
 import { flag, minutesText } from "@/lib/format";
 import { CostText } from "./v3ui";
 import { SponsorBadge } from "./v4ui";
+import { t } from "@sotdam/shared";
 
 /** 순위 변화: ▲ 올라감(olive) · ▼ 내려감(회색) · 새로 들어옴 */
 export function Delta({ d }: { d: number | null }) {
   if (d === null) return <span className="rounded-full bg-tile-butter px-2 text-[12px] font-bold leading-5">NEW</span>;
-  if (d > 0) return <span className="text-[13px] font-bold text-olive dark:text-ok" aria-label={`${d}계단 올라감`}>▲{d}</span>;
-  if (d < 0) return <span className="text-[13px] font-bold text-muted" aria-label={`${-d}계단 내려감`}>▼{-d}</span>;
-  return <span className="text-[13px] text-muted" aria-label="그대로">–</span>;
+  if (d > 0) return <span className="text-[13px] font-bold text-olive dark:text-ok" aria-label={t("{d}계단 올라감", { d })}>▲{d}</span>;
+  if (d < 0) return <span className="text-[13px] font-bold text-muted" aria-label={t("{d}계단 내려감", { d: -d })}>▼{-d}</span>;
+  return <span className="text-[13px] text-muted" aria-label={t("그대로")}>–</span>;
 }
 
 export function RankingList({ items, compact }: { items: RankingEntry[]; compact?: boolean }) {

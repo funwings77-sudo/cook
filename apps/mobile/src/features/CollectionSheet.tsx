@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import type { RecipeCollection } from "@sotdam/shared";
+import { t, type RecipeCollection } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { PrimaryButton, SecondaryButton } from "@/ui/Button";
@@ -80,7 +80,7 @@ export function CollectionSheet({ recipeId, visible, onClose }: { recipeId: numb
 
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Text variant="h2">레시피 박스에 넣기</Text>
+      <Text variant="h2">{t("레시피 박스에 넣기")}</Text>
       <ScrollView style={{ maxHeight: 360 }} keyboardShouldPersistTaps="handled">
         {list === null ? (
           <View style={{ gap: 8 }}>
@@ -89,7 +89,7 @@ export function CollectionSheet({ recipeId, visible, onClose }: { recipeId: numb
           </View>
         ) : list.length === 0 ? (
           <Text variant="body" color={p.muted}>
-            아직 박스가 없어요. 아래에서 하나 만들어 볼까요?
+            {t("아직 박스가 없어요. 아래에서 하나 만들어 볼까요?")}
           </Text>
         ) : (
           list.map((c) => {
@@ -101,14 +101,14 @@ export function CollectionSheet({ recipeId, visible, onClose }: { recipeId: numb
                 disabled={busy !== null}
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: on, busy: busy === c.id }}
-                accessibilityLabel={`${c.name}, 레시피 ${c.count}개`}
+                accessibilityLabel={`${c.name}, ${t("레시피 {n}개", { n: c.count })}`}
                 style={[styles.row, glass(p)]}
               >
                 <Text style={{ fontSize: 22 }}>{c.emoji ?? "📁"}</Text>
                 <View style={{ flex: 1 }}>
                   <Text variant="bodyBold">{c.name}</Text>
                   <Text variant="caption" color={p.muted}>
-                    레시피 {c.count}개
+                    {t("레시피 {n}개", { n: c.count })}
                   </Text>
                 </View>
                 <Ionicons name={on ? "checkbox" : "square-outline"} size={26} color={on ? p.olive : p.muted} />
@@ -119,11 +119,11 @@ export function CollectionSheet({ recipeId, visible, onClose }: { recipeId: numb
       </ScrollView>
       {creating ? (
         <View style={{ gap: 10 }}>
-          <Field label="새 박스 이름" placeholder="예: 주말 집밥" value={newName} onChangeText={setNewName} maxLength={30} autoFocus returnKeyType="done" onSubmitEditing={create} />
-          <PrimaryButton label="만들고 넣기" onPress={create} disabled={!newName.trim()} loading={busy === "new"} />
+          <Field label={t("새 박스 이름")} placeholder={t("예: 주말 집밥")} value={newName} onChangeText={setNewName} maxLength={30} autoFocus returnKeyType="done" onSubmitEditing={create} />
+          <PrimaryButton label={t("만들고 넣기")} onPress={create} disabled={!newName.trim()} loading={busy === "new"} />
         </View>
       ) : (
-        <SecondaryButton label="새 박스 만들기" icon="add" onPress={() => setCreating(true)} />
+        <SecondaryButton label={t("새 박스 만들기")} icon="add" onPress={() => setCreating(true)} />
       )}
       {msg ? (
         <Text variant="body" color={p.muted} accessibilityRole="alert">

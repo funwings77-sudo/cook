@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { InventoryCategory, InventoryInput, InventoryItem, InventoryUseResult } from "@sotdam/shared";
+import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
@@ -32,23 +33,23 @@ export function InventoryClient() {
 
   return (
     <Screen>
-      <PageHead title="재료 재고" back="/kitchen" soft="재료가 얼마나" strong="남았는지 적어요" sub="양조·제빵·발효 재료가 얼마나 남았는지 적어 둬요."
-        action={user ? <SecondaryButton onClick={() => setEdit("new")}>+ 재료 넣기</SecondaryButton> : undefined} />
+      <PageHead title={t("재료 재고")} back="/kitchen" soft={t("재료가 얼마나")} strong={t("남았는지 적어요")} sub={t("양조·제빵·발효 재료가 얼마나 남았는지 적어 둬요.")}
+        action={user ? <SecondaryButton onClick={() => setEdit("new")}>{t("+ 재료 넣기")}</SecondaryButton> : undefined} />
       <div className="mt-5">
         {!ready ? <Skeleton className="h-40" />
-          : !user ? <LoginPrompt what="재료 재고를 적어 둘 수 있어요" next="/kitchen/inventory" />
+          : !user ? <LoginPrompt what={t("재료 재고를 적어 둘 수 있어요")} next="/kitchen/inventory" />
           : (
-            <SplitView paneLabel="재고 요약" pane={<Pane items={items} low={low} expiring={expiring} onUsed={() => { q.reload(); toast.show("재고에서 뺐어요"); }} />}>
+            <SplitView paneLabel={t("재고 요약")} pane={<Pane items={items} low={low} expiring={expiring} onUsed={() => { q.reload(); toast.show(t("재고에서 뺐어요")); }} />}>
               <div className="flex flex-wrap gap-2">
-                <Chip selected={cat === null} onClick={() => setCat(null)}>모두</Chip>
+                <Chip selected={cat === null} onClick={() => setCat(null)}>{t("모두")}</Chip>
                 {INVENTORY_CATEGORIES.map((c) => <Chip key={c} selected={cat === c} onClick={() => setCat(c)}>{inventoryCategoryLabel[c]}</Chip>)}
               </div>
               <div className="mt-5">
                 {q.loading ? <div className="space-y-2">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-16" />)}</div>
                   : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
                   : !shown.length ? (
-                    <EmptyState emoji="🧂" title={cat ? `${inventoryCategoryLabel[cat]} 재료가 없어요` : "아직 적은 재료가 없어요"} body="누룩, 효모, 밀가루처럼 자주 쓰는 재료를 넣어 두면 부족할 때 알려 줘요."
-                      action={<div className="w-64"><PrimaryButton onClick={() => setEdit("new")}>재료 넣기</PrimaryButton></div>} />
+                    <EmptyState emoji="🧂" title={cat ? t("{category} 재료가 없어요", { category: inventoryCategoryLabel[cat] }) : t("아직 적은 재료가 없어요")} body={t("누룩, 효모, 밀가루처럼 자주 쓰는 재료를 넣어 두면 부족할 때 알려 줘요.")}
+                      action={<div className="w-64"><PrimaryButton onClick={() => setEdit("new")}>{t("재료 넣기")}</PrimaryButton></div>} />
                   ) : (
                     <div className="space-y-6">
                       {groups.map((g) => (
@@ -60,15 +61,15 @@ export function InventoryClient() {
                                 <button type="button" onClick={() => setEdit(i)} className="min-h-12 min-w-0 flex-1 text-left">
                                   <span className="flex flex-wrap items-center gap-1.5">
                                     <span className="text-[16px] font-bold">{i.name}</span>
-                                    {i.low && <StatusPill tone="dark">부족</StatusPill>}
-                                    {i.expiringSoon && <StatusPill tone="dark">곧 기한</StatusPill>}
+                                    {i.low && <StatusPill tone="dark">{t("부족")}</StatusPill>}
+                                    {i.expiringSoon && <StatusPill tone="dark">{t("곧 기한")}</StatusPill>}
                                   </span>
                                   <span className="block text-[13px] text-muted">
-                                    {[i.bestBefore && `${dateText(i.bestBefore)}까지`, i.lot && `로트 ${i.lot}`, i.lowAt !== undefined && `${i.lowAt}${unitLabel[i.unit]} 아래면 알림`].filter(Boolean).join(" · ") || "눌러서 고치기"}
+                                    {[i.bestBefore && t("{date}까지", { date: dateText(i.bestBefore) }), i.lot && t("로트 {lot}", { lot: i.lot }), i.lowAt !== undefined && t("{amount} 아래면 알림", { amount: `${i.lowAt}${unitLabel[i.unit]}` })].filter(Boolean).join(" · ") || t("눌러서 고치기")}
                                   </span>
                                 </button>
                                 <span className="shrink-0 text-[17px] font-extrabold">{qtyText(i)}</span>
-                                <button type="button" onClick={() => setAdjust(i)} aria-label={`${i.name} 수량 바꾸기`} className="min-h-12 shrink-0 rounded-full bg-stone px-3 text-[14px] font-bold">±</button>
+                                <button type="button" onClick={() => setAdjust(i)} aria-label={t("{name} 수량 바꾸기", { name: i.name })} className="min-h-12 shrink-0 rounded-full bg-stone px-3 text-[14px] font-bold">±</button>
                               </li>
                             ))}
                           </ul>
@@ -81,7 +82,7 @@ export function InventoryClient() {
           )}
       </div>
       <ItemSheet item={edit} onClose={() => setEdit(null)} onSaved={(msg) => { setEdit(null); q.reload(); toast.show(msg); }} />
-      <AdjustSheet item={adjust} onClose={() => setAdjust(null)} onSaved={() => { setAdjust(null); q.reload(); toast.show("수량을 바꿨어요"); }} />
+      <AdjustSheet item={adjust} onClose={() => setAdjust(null)} onSaved={() => { setAdjust(null); q.reload(); toast.show(t("수량을 바꿨어요")); }} />
       {toast.node}
     </Screen>
   );
@@ -91,11 +92,11 @@ function Pane({ items, low, expiring, onUsed }: { items: InventoryItem[]; low: n
   return (
     <div className="space-y-5">
       <section className="rounded-[18px] glass p-5">
-        <h2 className="font-extrabold">한눈에</h2>
+        <h2 className="font-extrabold">{t("한눈에")}</h2>
         <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
-          <div><dt className="text-[13px] text-muted">재료</dt><dd className="text-[22px] font-extrabold">{items.length}</dd></div>
-          <div><dt className="text-[13px] text-muted">부족</dt><dd className="text-[22px] font-extrabold">{low}</dd></div>
-          <div><dt className="text-[13px] text-muted">7일 안 기한</dt><dd className="text-[22px] font-extrabold">{expiring}</dd></div>
+          <div><dt className="text-[13px] text-muted">{t("재료")}</dt><dd className="text-[22px] font-extrabold">{items.length}</dd></div>
+          <div><dt className="text-[13px] text-muted">{t("부족")}</dt><dd className="text-[22px] font-extrabold">{low}</dd></div>
+          <div><dt className="text-[13px] text-muted">{t("7일 안 기한")}</dt><dd className="text-[22px] font-extrabold">{expiring}</dd></div>
         </dl>
       </section>
       <UseForRecipe onUsed={onUsed} disabled={!items.length} />
@@ -127,39 +128,39 @@ function UseForRecipe({ onUsed, disabled }: { onUsed: () => void; disabled: bool
   }
   return (
     <section className="rounded-[18px] glass p-5">
-      <h2 className="font-extrabold">레시피만큼 빼기</h2>
-      <p className="mt-1 text-[14px] text-muted">만든 레시피의 재료만큼 재고에서 한 번에 빼요. 빼기 전에 무엇이 빠지는지 먼저 보여 드려요.</p>
+      <h2 className="font-extrabold">{t("레시피만큼 빼기")}</h2>
+      <p className="mt-1 text-[14px] text-muted">{t("만든 레시피의 재료만큼 재고에서 한 번에 빼요. 빼기 전에 무엇이 빠지는지 먼저 보여 드려요.")}</p>
       {saved.loading ? <Skeleton className="mt-3 h-12" />
         : saved.error ? <div className="mt-3"><ErrorState compact error={saved.error} onRetry={saved.reload} /></div>
-        : !saved.data?.length ? <p className="mt-3 text-[14px]">저장한 레시피가 없어요. 레시피를 저장하면 여기서 고를 수 있어요.</p>
+        : !saved.data?.length ? <p className="mt-3 text-[14px]">{t("저장한 레시피가 없어요. 레시피를 저장하면 여기서 고를 수 있어요.")}</p>
         : (
           <div className="mt-3 space-y-3">
-            <label className="block"><span className="mb-1 block text-[14px] font-bold">레시피</span>
+            <label className="block"><span className="mb-1 block text-[14px] font-bold">{t("레시피")}</span>
               <select value={recipeId} onChange={(e) => setRecipeId(e.target.value ? Number(e.target.value) : "")} className={`${inputCls} h-12`}>
-                <option value="">고르기</option>
+                <option value="">{t("고르기")}</option>
                 {saved.data.map((r) => <option key={r.id} value={r.id}>{r.title}</option>)}
               </select>
             </label>
             <div className="flex items-center justify-between">
-              <span className="text-[14px] font-bold">인분</span>
+              <span className="text-[14px] font-bold">{t("인분")}</span>
               <span className="flex items-center rounded-full bg-stone">
-                <button type="button" aria-label="1인분 줄이기" disabled={servings <= 1} onClick={() => setServings((s) => s - 1)} className="h-12 w-12 text-xl disabled:opacity-30">−</button>
+                <button type="button" aria-label={t("1인분 줄이기")} disabled={servings <= 1} onClick={() => setServings((s) => s - 1)} className="h-12 w-12 text-xl disabled:opacity-30">−</button>
                 <span className="w-8 text-center font-bold" aria-live="polite">{servings}</span>
-                <button type="button" aria-label="1인분 늘리기" disabled={servings >= 20} onClick={() => setServings((s) => s + 1)} className="h-12 w-12 text-xl disabled:opacity-30">+</button>
+                <button type="button" aria-label={t("1인분 늘리기")} disabled={servings >= 20} onClick={() => setServings((s) => s + 1)} className="h-12 w-12 text-xl disabled:opacity-30">+</button>
               </span>
             </div>
-            <SecondaryButton onClick={dry} disabled={!recipeId || act.busy || disabled} className="w-full">{act.busy && !preview ? "확인하는 중…" : "무엇이 빠지는지 보기"}</SecondaryButton>
+            <SecondaryButton onClick={dry} disabled={!recipeId || act.busy || disabled} className="w-full">{act.busy && !preview ? t("확인하는 중…") : t("무엇이 빠지는지 보기")}</SecondaryButton>
           </div>
         )}
       <ActionError className="mt-2" error={act.error} />
       {result && (
-        <ResultCard className="mt-4" emoji="✅" title="재고에서 뺐어요" summary={`${result.used.length}가지를 뺐어요${result.missing.length ? `, ${result.missing.length}가지는 재고에 없었어요` : ""}.`} />
+        <ResultCard className="mt-4" emoji="✅" title={t("재고에서 뺐어요")} summary={result.missing.length ? t("{n}가지를 뺐어요, {m}가지는 재고에 없었어요.", { n: result.used.length, m: result.missing.length }) : t("{n}가지를 뺐어요.", { n: result.used.length })} />
       )}
-      <ConfirmCard open={!!preview} title={`${recipe?.title ?? "레시피"} ${servings}인분만큼 뺄까요?`} confirmLabel="재고에서 빼기" accent={false} busy={act.busy}
+      <ConfirmCard open={!!preview} title={t("{title} {n}인분만큼 뺄까요?", { title: recipe?.title ?? t("레시피"), n: servings })} confirmLabel={t("재고에서 빼기")} accent={false} busy={act.busy}
         points={preview ? [
-          ...(preview.used.length ? preview.used.map((u) => `${u.name} −${u.qty}${u.unit}`) : ["재고와 맞는 재료가 없어요."]),
-          ...(preview.missing.length ? [`재고에 없는 재료: ${preview.missing.map((m) => `${m.name} ${m.needG}g`).join(", ")}`] : []),
-          "재료 이름으로 맞춘 결과라 다를 수 있어요. 빼고 나서 ±로 고칠 수 있어요.",
+          ...(preview.used.length ? preview.used.map((u) => `${u.name} −${u.qty}${u.unit}`) : [t("재고와 맞는 재료가 없어요.")]),
+          ...(preview.missing.length ? [t("재고에 없는 재료: {list}", { list: preview.missing.map((m) => `${m.name} ${m.needG}g`).join(", ") })] : []),
+          t("재료 이름으로 맞춘 결과라 다를 수 있어요. 빼고 나서 ±로 고칠 수 있어요."),
         ] : []}
         onCancel={() => setPreview(null)} onConfirm={apply} />
     </section>
@@ -172,7 +173,7 @@ function ItemSheet({ item, onClose, onSaved }: { item: InventoryItem | "new" | n
   const open = item !== null;
   const base = item && item !== "new" ? item : null;
   return (
-    <Sheet open={open} onClose={onClose} title={base ? "재료 고치기" : "재료 넣기"}>
+    <Sheet open={open} onClose={onClose} title={base ? t("재료 고치기") : t("재료 넣기")}>
       {open && <ItemForm key={base?.id ?? "new"} base={base} onSaved={onSaved} />}
     </Sheet>
   );
@@ -192,50 +193,50 @@ function ItemForm({ base, onSaved }: { base: InventoryItem | null; onSaved: (msg
   async function save(e: React.FormEvent) {
     e.preventDefault();
     const n = Number(qty);
-    if (!f.name.trim()) { act.setError(new Error("이름을 적어 주세요.")); return; }
-    if (!Number.isFinite(n) || n < 0) { act.setError(new Error("수량은 0 이상 숫자로 적어 주세요.")); return; }
+    if (!f.name.trim()) { act.setError(new Error(t("이름을 적어 주세요."))); return; }
+    if (!Number.isFinite(n) || n < 0) { act.setError(new Error(t("수량은 0 이상 숫자로 적어 주세요."))); return; }
     const body: InventoryInput = {
       ...f, name: f.name.trim(), qty: n, lowAt: lowAt.trim() ? Number(lowAt) : undefined,
       bestBefore: f.bestBefore || undefined, lot: f.lot?.trim() || undefined, note: f.note?.trim() || undefined,
     };
     const r = await act.run(() => (base ? api.inventory.update(base.id, body) : api.inventory.create(body)));
-    if (r) onSaved(base ? "고쳤어요" : "넣었어요");
+    if (r) onSaved(base ? t("고쳤어요") : t("넣었어요"));
   }
   async function remove() {
     if (!base) return;
     const r = await act.run(async () => { await api.inventory.remove(base.id); return true; });
     setDel(false);
-    if (r) onSaved("지웠어요");
+    if (r) onSaved(t("지웠어요"));
   }
   return (
     <form onSubmit={save} className="space-y-3">
-      <Field label="이름"><input value={f.name} onChange={(e) => set("name", e.target.value)} maxLength={60} placeholder="예: 누룩, 맥주 효모, 강력분" className={inputCls} /></Field>
-      <Field label="분류">
+      <Field label={t("이름")}><input value={f.name} onChange={(e) => set("name", e.target.value)} maxLength={60} placeholder={t("예: 누룩, 맥주 효모, 강력분")} className={inputCls} /></Field>
+      <Field label={t("분류")}>
         <select value={f.category} onChange={(e) => set("category", e.target.value as InventoryCategory)} className={inputCls}>
           {INVENTORY_CATEGORIES.map((c) => <option key={c} value={c}>{inventoryCategoryLabel[c]}</option>)}
         </select>
       </Field>
       <div className="grid grid-cols-[1fr_auto] gap-2">
-        <Field label="수량"><input value={qty} onChange={(e) => setQty(e.target.value)} inputMode="decimal" className={inputCls} /></Field>
-        <Field label="단위">
+        <Field label={t("수량")}><input value={qty} onChange={(e) => setQty(e.target.value)} inputMode="decimal" className={inputCls} /></Field>
+        <Field label={t("단위")}>
           <select value={f.unit} onChange={(e) => set("unit", e.target.value as InventoryItem["unit"])} className={`${inputCls} w-24`}>
             {INVENTORY_UNITS.map((u) => <option key={u} value={u}>{unitLabel[u]}</option>)}
           </select>
         </Field>
       </div>
-      <Field label="이만큼 아래면 알림(선택)"><input value={lowAt} onChange={(e) => setLowAt(e.target.value)} inputMode="decimal" className={inputCls} /></Field>
-      <Field label="유통기한(선택)"><input type="date" value={f.bestBefore ?? ""} onChange={(e) => set("bestBefore", e.target.value)} className={inputCls} /></Field>
-      <Field label="로트·메모(선택)">
+      <Field label={t("이만큼 아래면 알림(선택)")}><input value={lowAt} onChange={(e) => setLowAt(e.target.value)} inputMode="decimal" className={inputCls} /></Field>
+      <Field label={t("유통기한(선택)")}><input type="date" value={f.bestBefore ?? ""} onChange={(e) => set("bestBefore", e.target.value)} className={inputCls} /></Field>
+      <Field label={t("로트·메모(선택)")}>
         <div className="grid grid-cols-2 gap-2">
-          <input value={f.lot ?? ""} onChange={(e) => set("lot", e.target.value)} placeholder="로트" maxLength={40} className={inputCls} />
-          <input value={f.note ?? ""} onChange={(e) => set("note", e.target.value)} placeholder="메모" maxLength={100} className={inputCls} />
+          <input value={f.lot ?? ""} onChange={(e) => set("lot", e.target.value)} placeholder={t("로트")} maxLength={40} className={inputCls} />
+          <input value={f.note ?? ""} onChange={(e) => set("note", e.target.value)} placeholder={t("메모")} maxLength={100} className={inputCls} />
         </div>
       </Field>
-      <PrimaryButton type="submit" disabled={act.busy}>{act.busy ? "저장하는 중…" : "저장"}</PrimaryButton>
-      {base && <button type="button" onClick={() => setDel(true)} className="min-h-12 w-full rounded-[18px] font-bold text-muted">이 재료 지우기</button>}
+      <PrimaryButton type="submit" disabled={act.busy}>{act.busy ? t("저장하는 중…") : t("저장")}</PrimaryButton>
+      {base && <button type="button" onClick={() => setDel(true)} className="min-h-12 w-full rounded-[18px] font-bold text-muted">{t("이 재료 지우기")}</button>}
       <ActionError error={act.error} />
-      <ConfirmCard open={del} title="이 재료를 지울까요?" confirmLabel="지우기" accent={false} busy={act.busy}
-        points={[`'${base?.name}' 기록이 없어져요.`, "되돌릴 수 없어요."]} onCancel={() => setDel(false)} onConfirm={remove} />
+      <ConfirmCard open={del} title={t("이 재료를 지울까요?")} confirmLabel={t("지우기")} accent={false} busy={act.busy}
+        points={[t("'{name}' 기록이 없어져요.", { name: base?.name }), t("되돌릴 수 없어요.")]} onCancel={() => setDel(false)} onConfirm={remove} />
     </form>
   );
 }
@@ -247,20 +248,20 @@ function AdjustSheet({ item, onClose, onSaved }: { item: InventoryItem | null; o
   async function go(sign: 1 | -1) {
     if (!item) return;
     const n = Number(amount);
-    if (!Number.isFinite(n) || n <= 0) { act.setError(new Error("바꿀 양을 숫자로 적어 주세요.")); return; }
+    if (!Number.isFinite(n) || n <= 0) { act.setError(new Error(t("바꿀 양을 숫자로 적어 주세요."))); return; }
     const r = await act.run(() => api.inventory.adjust(item.id, sign * n, reason.trim() || undefined));
     if (r) { setAmount(""); setReason(""); onSaved(); }
   }
   return (
-    <Sheet open={!!item} onClose={() => { act.clear(); onClose(); }} title={item ? `${item.name} 수량 바꾸기` : "수량 바꾸기"}>
+    <Sheet open={!!item} onClose={() => { act.clear(); onClose(); }} title={item ? t("{name} 수량 바꾸기", { name: item.name }) : t("수량 바꾸기")}>
       {item && (
         <div className="space-y-3">
-          <p className="text-[15px]">지금 <b>{qtyText(item)}</b></p>
-          <Field label={`바꿀 양(${unitLabel[item.unit]})`}><input value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="decimal" autoFocus className={inputCls} /></Field>
-          <Field label="이유(선택)"><input value={reason} onChange={(e) => setReason(e.target.value)} maxLength={60} placeholder="예: 막걸리 빚기, 새로 삼" className={inputCls} /></Field>
+          <p className="text-[15px]">{t("지금")} <b>{qtyText(item)}</b></p>
+          <Field label={t("바꿀 양({unit})", { unit: unitLabel[item.unit] })}><input value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="decimal" autoFocus className={inputCls} /></Field>
+          <Field label={t("이유(선택)")}><input value={reason} onChange={(e) => setReason(e.target.value)} maxLength={60} placeholder={t("예: 막걸리 빚기, 새로 삼")} className={inputCls} /></Field>
           <div className="grid grid-cols-2 gap-2">
-            <SecondaryButton onClick={() => go(-1)} disabled={act.busy}>− 썼어요</SecondaryButton>
-            <SecondaryButton onClick={() => go(1)} disabled={act.busy}>+ 채웠어요</SecondaryButton>
+            <SecondaryButton onClick={() => go(-1)} disabled={act.busy}>{t("− 썼어요")}</SecondaryButton>
+            <SecondaryButton onClick={() => go(1)} disabled={act.busy}>{t("+ 채웠어요")}</SecondaryButton>
           </div>
           <ActionError error={act.error} />
         </div>

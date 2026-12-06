@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { Modal, Pressable, StyleSheet, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { t, tk } from "@sotdam/shared";
 import { setPrefs } from "@/lib/prefs";
 import { Text } from "./Text";
 import { ember, floatingShadow, radius } from "./theme";
 
 const MARKS = [
-  { tab: 0, text: "여기서 오늘 만들 요리를 골라요." },
-  { tab: 1, text: "이름이나 가진 재료로 찾아요. ㄱㅊ처럼 초성도 돼요." },
-  { tab: 2, text: "우리 집 재료로 만들 수 있는 요리를 찾아요." },
-  { tab: 3, text: "한 주 식단과 장볼 목록이 여기 있어요." },
+  { tab: 0, text: tk("여기서 오늘 만들 요리를 골라요.") },
+  { tab: 1, text: tk("이름이나 가진 재료로 찾아요. ㄱㅊ처럼 초성도 돼요.") },
+  { tab: 2, text: tk("우리 집 재료로 만들 수 있는 요리를 찾아요.") },
+  { tab: 3, text: tk("한 주 식단과 장볼 목록이 여기 있어요.") },
 ];
 
 /** 처음 한 번, 탭 위에 말풍선 3개. 아무 곳이나 누르면 다음. */
@@ -28,14 +29,14 @@ export function CoachMarks() {
   const next = () => (i < MARKS.length - 1 ? setI(i + 1) : setPrefs({ coachSeen: true }));
   return (
     <Modal transparent visible animationType="fade" statusBarTranslucent onRequestClose={() => setPrefs({ coachSeen: true })}>
-      <Pressable style={styles.backdrop} onPress={next} accessibilityRole="button" accessibilityLabel={`${m.text} 눌러서 다음`}>
+      <Pressable style={styles.backdrop} onPress={next} accessibilityRole="button" accessibilityLabel={t("{text} 눌러서 다음", { text: t(m.text) })}>
         <View style={{ position: "absolute", bottom: insets.bottom + 12 + 64 + 14, left: bubbleLeft, width: bubbleW }}>
           <View style={[styles.bubble, floatingShadow]}>
             <Text variant="bodyBold" color={ember.onAccent}>
-              {m.text}
+              {t(m.text)}
             </Text>
             <Text variant="caption" color="rgba(255,255,255,0.88)">
-              {i + 1} / {MARKS.length} · 눌러서 {i < MARKS.length - 1 ? "다음" : "시작"}
+              {i + 1} / {MARKS.length} · {i < MARKS.length - 1 ? t("눌러서 다음") : t("눌러서 시작")}
             </Text>
           </View>
           <View style={[styles.tail, { left: centerX - bubbleLeft - 10 }]} />

@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import type { GuideType } from "@sotdam/shared";
+import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAsync, useDebounced } from "@/lib/hooks";
 import { GUIDE_TYPES, guideTypeLabel } from "@/lib/labels";
@@ -20,19 +21,19 @@ export function GuidesClient() {
   const q = useAsync(() => api.guides.list({ type: type ?? undefined, q: dq || undefined }), [type, dq]);
   return (
     <Screen className="max-w-3xl">
-      <PageHead title="가이드" soft="한 번 배워 두면" strong="두고두고 쓰는 기본기" sub="한 번 배워 두면 모든 요리에 쓰는 기본기예요." />
+      <PageHead title={t("가이드")} soft={t("한 번 배워 두면")} strong={t("두고두고 쓰는 기본기")} sub={t("한 번 배워 두면 모든 요리에 쓰는 기본기예요.")} />
       <label className="mt-5 flex h-14 items-center gap-3 rounded-[18px] bg-stone px-5">
         <SearchIcon size={20} className="text-muted" />
-        <span className="sr-only">가이드 찾기</span>
-        <input value={text} onChange={(e) => setText(e.target.value)} type="search" placeholder="예: 칼질, 누룩, 소금물" className="h-full flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted" />
+        <span className="sr-only">{t("가이드 찾기")}</span>
+        <input value={text} onChange={(e) => setText(e.target.value)} type="search" placeholder={t("예: 칼질, 누룩, 소금물")} className="h-full flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted" />
       </label>
-      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="가이드 종류">
-        <Chip selected={type === null} onClick={() => setType(null)}>모두</Chip>
-        {GUIDE_TYPES.map((t) => <Chip key={t} selected={type === t} onClick={() => setType(t)}>{guideTypeLabel[t]}</Chip>)}
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t("가이드 종류")}>
+        <Chip selected={type === null} onClick={() => setType(null)}>{t("모두")}</Chip>
+        {GUIDE_TYPES.map((gt) => <Chip key={gt} selected={type === gt} onClick={() => setType(gt)}>{guideTypeLabel[gt]}</Chip>)}
       </div>
       <div className="mt-6">
         {q.loading ? <Skeleton className="h-80" /> : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
-          : !q.data?.length ? <EmptyState emoji="📖" title="맞는 가이드가 없어요" body="다른 낱말로 찾아보거나 종류를 바꿔 봐요." />
+          : !q.data?.length ? <EmptyState emoji="📖" title={t("맞는 가이드가 없어요")} body={t("다른 낱말로 찾아보거나 종류를 바꿔 봐요.")} />
           : <div className="grid gap-3">{q.data.map((g) => <GuideCardView key={g.slug} g={g} />)}</div>}
       </div>
     </Screen>

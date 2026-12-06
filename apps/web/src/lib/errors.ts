@@ -1,4 +1,4 @@
-import { ApiClientError } from "@sotdam/shared";
+import { ApiClientError, t } from "@sotdam/shared";
 
 export type ErrorKind = "offline" | "unauthorized" | "adult" | "plan" | "limit" | "notfound" | "safety" | "other";
 
@@ -22,15 +22,15 @@ export function errorKind(e: unknown): ErrorKind {
 
 export function errorMessage(e: unknown): string {
   switch (errorKind(e)) {
-    case "offline": return "서버에 연결할 수 없어요. 잠시 뒤 다시 해 봐요.";
-    case "unauthorized": return "로그인이 필요해요.";
-    case "adult": return "성인 확인을 한 사람만 볼 수 있어요.";
-    case "plan": return "구독하면 볼 수 있어요.";
-    case "limit": return "이번 달에 쓸 수 있는 횟수를 다 썼어요.";
-    case "notfound": return "찾는 것이 없어요.";
-    case "safety": return (e as ApiClientError).body?.message || "안전 기준에 맞지 않아요.";
+    case "offline": return t("서버에 연결할 수 없어요. 잠시 뒤 다시 해 봐요.");
+    case "unauthorized": return t("로그인이 필요해요.");
+    case "adult": return t("성인 확인을 한 사람만 볼 수 있어요.");
+    case "plan": return t("구독하면 볼 수 있어요.");
+    case "limit": return t("이번 달에 쓸 수 있는 횟수를 다 썼어요.");
+    case "notfound": return t("찾는 것이 없어요.");
+    case "safety": return (e as ApiClientError).body?.message || t("안전 기준에 맞지 않아요.");
     default:
-      if (e instanceof ApiClientError) return e.body?.message || "문제가 생겼어요. 다시 해 봐요.";
-      return (e as Error)?.message || "문제가 생겼어요. 다시 해 봐요.";
+      if (e instanceof ApiClientError) return e.body?.message || t("문제가 생겼어요. 다시 해 봐요.");
+      return (e as Error)?.message || t("문제가 생겼어요. 다시 해 봐요.");
   }
 }

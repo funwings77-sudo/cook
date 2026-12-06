@@ -10,6 +10,7 @@ import { Screen } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { glass, radius, size, usePalette } from "@/ui/theme";
+import { t } from "@sotdam/shared";
 
 /** 내 수료 확인서. */
 export default function Certificates() {
@@ -17,7 +18,7 @@ export default function Certificates() {
   const user = useUser();
   const res = useAsync(() => api.learning.myCertificates(), [user?.id], !!user);
   return (
-    <Screen back title="수료 확인서" headline={{ soft: "끝까지 마친", strong: "클래스 기록" }} subtitle="클래스를 모두 마치면 받아요." onRefresh={res.reload} refreshing={false}>
+    <Screen back title={t("수료 확인서")} headline={{ soft: t("끝까지 마친"), strong: t("클래스 기록") }} subtitle={t("클래스를 모두 마치면 받아요.")} onRefresh={res.reload} refreshing={false}>
       {res.loading && !res.data ? (
         <Skeleton height={80} />
       ) : res.error ? (
@@ -43,7 +44,7 @@ export default function Certificates() {
           ))}
         </View>
       ) : (
-        <EmptyState icon="ribbon-outline" title="아직 받은 확인서가 없어요" body="클래스의 강의를 모두 보고 과제를 통과하면 받을 수 있어요." action={<SecondaryButton label="클래스 보기" onPress={() => router.push("/classes")} />} />
+        <EmptyState icon="ribbon-outline" title={t("아직 받은 확인서가 없어요")} body={t("클래스의 강의를 모두 보고 과제를 통과하면 받을 수 있어요.")} action={<SecondaryButton label={t("클래스 보기")} onPress={() => router.push("/classes")} />} />
       )}
     </Screen>
   );

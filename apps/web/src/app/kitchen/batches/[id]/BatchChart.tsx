@@ -2,12 +2,13 @@
 
 import { useMemo, useState } from "react";
 import type { FermentBatch } from "@sotdam/shared";
+import { t, tk } from "@sotdam/shared";
 import { dateTimeText } from "@/lib/format";
 
 type Series = "gravity" | "tempC" | "ph";
 const META: Record<Series, { label: string; unit: string; digits: number }> = {
-  gravity: { label: "비중", unit: "", digits: 3 },
-  tempC: { label: "온도", unit: "℃", digits: 1 },
+  gravity: { label: tk("비중"), unit: "", digits: 3 },
+  tempC: { label: tk("온도"), unit: "℃", digits: 1 },
   ph: { label: "pH", unit: "", digits: 1 },
 };
 const W = 600, H = 220, PL = 52, PR = 16, PT = 16, PB = 32;
@@ -25,28 +26,28 @@ export function BatchChart({ logs, preferGravity }: { logs: FermentBatch["logs"]
       .filter((p) => Number.isFinite(p.t)).sort((a, b) => a.t - b.t);
   }, [logs, series]);
 
-  if (!available.length || !series) return <p className="rounded-[18px] glass p-5 text-[15px] text-muted">온도·비중·pH를 적으면 그래프로 보여 줘요.</p>;
+  if (!available.length || !series) return <p className="rounded-[18px] glass p-5 text-[15px] text-muted">{t("온도·비중·pH를 적으면 그래프로 보여 줘요.")}</p>;
   const m = META[series];
   const vmin = Math.min(...pts.map((p) => p.v)), vmax = Math.max(...pts.map((p) => p.v));
   const pad = (vmax - vmin) * 0.1 || (series === "gravity" ? 0.005 : 1);
   const lo = vmin - pad, hi = vmax + pad;
   const t0 = pts[0]?.t ?? 0, t1 = pts[pts.length - 1]?.t ?? 1;
-  const x = (t: number) => PL + (t1 === t0 ? (W - PL - PR) / 2 : ((t - t0) / (t1 - t0)) * (W - PL - PR));
+  const x = (tm: number) => PL + (t1 === t0 ? (W - PL - PR) / 2 : ((tm - t0) / (t1 - t0)) * (W - PL - PR));
   const y = (v: number) => PT + (1 - (v - lo) / (hi - lo)) * (H - PT - PB);
   const ticks = [lo + (hi - lo) * 0.1, (lo + hi) / 2, hi - (hi - lo) * 0.1];
   const fmt = (v: number) => `${v.toFixed(m.digits)}${m.unit}`;
   const path = pts.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)},${y(p.v).toFixed(1)}`).join(" ");
   const first = pts[0], last = pts[pts.length - 1];
-  const summary = `${m.label} ${pts.length}개 기록: 처음 ${fmt(first.v)}, 마지막 ${fmt(last.v)}, 가장 낮은 값 ${fmt(vmin)}, 가장 높은 값 ${fmt(vmax)}`;
+  const summary = t("{label} {n}개 기록: 처음 {first}, 마지막 {last}, 가장 낮은 값 {min}, 가장 높은 값 {max}", { label: t(m.label), n: pts.length, first: fmt(first.v), last: fmt(last.v), min: fmt(vmin), max: fmt(vmax) });
   const h = hover !== null ? pts[hover] : null;
 
   return (
     <div>
       {available.length > 1 && (
-        <div className="mb-2 flex gap-2" role="group" aria-label="그래프 값 고르기">
+        <div className="mb-2 flex gap-2" role="group" aria-label={t("그래프 값 고르기")}>
           {available.map((k) => (
             <button key={k} type="button" aria-pressed={series === k} onClick={() => { setPick(k); setHover(null); }}
-              className={`min-h-12 rounded-full px-4 text-[14px] font-semibold ${series === k ? "bg-sage text-on-sage" : "bg-stone"}`}>{META[k].label}</button>
+              className={`min-h-12 rounded-full px-4 text-[14px] font-semibold ${series === k ? "bg-sage text-on-sage" : "bg-stone"}`}>{t(META[k].label)}</button>
           ))}
         </div>
       )}
@@ -72,14 +73,14 @@ export function BatchChart({ logs, preferGravity }: { logs: FermentBatch["logs"]
         {h && (
           <div className="pointer-events-none absolute top-2 rounded-[14px] border border-line bg-paper px-3 py-1.5 text-[13px] shadow-md"
             style={{ left: `clamp(8px, calc(${(x(h.t) / W) * 100}% - 60px), calc(100% - 140px))` }}>
-            <span className="block text-muted">{dateTimeText(h.at)}</span><b>{m.label} {fmt(h.v)}</b>
+            <span className="block text-muted">{dateTimeText(h.at)}</span><b>{t(m.label)} {fmt(h.v)}</b>
           </div>
         )}
       </div>
       <details className="mt-2">
-        <summary className="min-h-12 cursor-pointer py-3 text-[14px] font-bold">표로 보기</summary>
+        <summary className="min-h-12 cursor-pointer py-3 text-[14px] font-bold">{t("표로 보기")}</summary>
         <table className="w-full text-left text-[14px]">
-          <thead><tr className="text-muted"><th className="py-1 font-semibold">때</th><th className="py-1 font-semibold">{m.label}</th></tr></thead>
+          <thead><tr className="text-muted"><th className="py-1 font-semibold">{t("때")}</th><th className="py-1 font-semibold">{t(m.label)}</th></tr></thead>
           <tbody>{pts.map((p, i) => <tr key={i} className="border-t border-line"><td className="py-1">{dateTimeText(p.at)}</td><td className="py-1">{fmt(p.v)}</td></tr>)}</tbody>
         </table>
       </details>

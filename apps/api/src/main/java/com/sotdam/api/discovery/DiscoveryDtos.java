@@ -47,7 +47,11 @@ public final class DiscoveryDtos {
     public record SeasonalFeed(int month, List<SolarTerm> solarTerms, List<IngredientInfo> ingredients,
                                List<RecipeDtos.RecipeCard> recipes, List<GuideCard> guides,
                                // v4(S2) 이 달의 절기·명절 음료(술은 성인만)
-                               List<com.sotdam.api.brew.SeasonalDrinks.SeasonalDrink> drinks) {}
+                               List<com.sotdam.api.brew.SeasonalDrinks.SeasonalDrink> drinks,
+                               // 농진청 「농식품 이달의 식재료」: 이 달의 식재료(고르는 법 등)와 이 달 추천 레시피
+                               List<com.sotdam.api.publicdata.IngredientGuides.GuideView> monthFoods,
+                               List<RecipeDtos.RecipeCard> monthRecipes,
+                               com.sotdam.api.publicdata.IngredientGuides.Source monthSource) {}
 
     public record RankingEntry(int rank, Integer delta, RecipeDtos.RecipeCard recipe) {}
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { intlLocale, t } from "@sotdam/shared";
 
 /** 화면 꺼짐 막기(Screen Wake Lock API). 지원하지 않으면 조용히 넘어간다. */
 export function useWakeLock(active: boolean): boolean {
@@ -45,12 +46,12 @@ export type VoiceCommand = "next" | "prev" | "timer" | "stop" | "read";
 
 /** 들은 말을 명령으로 바꾼다. "다음" · "이전/다시" · "타이머" · "멈춰" · "읽어 줘" */
 export function parseCommand(transcript: string): VoiceCommand | null {
-  const t = transcript.replace(/\s/g, "");
-  if (t.includes("읽어")) return "read";
-  if (t.includes("멈춰") || t.includes("멈춤") || t.includes("그만")) return "stop";
-  if (t.includes("다음")) return "next";
-  if (t.includes("이전") || t.includes("다시") || t.includes("뒤로")) return "prev";
-  if (t.includes("타이머")) return "timer";
+  const said = transcript.replace(/\s/g, "");
+  if (said.includes("읽어")) return "read";
+  if (said.includes("멈춰") || said.includes("멈춤") || said.includes("그만")) return "stop";
+  if (said.includes("다음")) return "next";
+  if (said.includes("이전") || said.includes("다시") || said.includes("뒤로")) return "prev";
+  if (said.includes("타이머")) return "timer";
   return null;
 }
 
@@ -105,7 +106,7 @@ export function useVoiceCommands(onCommand: (c: VoiceCommand) => void) {
       }
     };
     rec.onerror = (e) => {
-      if (e.error === "not-allowed" || e.error === "service-not-allowed") { wantRef.current = false; setListening(false); setError("마이크를 쓸 수 없어요. 브라우저 설정에서 허용해 주세요."); }
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") { wantRef.current = false; setListening(false); setError(t("마이크를 쓸 수 없어요. 브라우저 설정에서 허용해 주세요.")); }
     };
     // 브라우저가 잠깐 쉬면 저절로 끝나므로, 켜 둔 동안(읽는 중이 아니면) 다시 듣는다.
     rec.onend = () => {
@@ -124,7 +125,7 @@ export function speak(text: string) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = "ko-KR"; u.rate = 0.95;
+  u.lang = /[가-힣]/.test(text) ? "ko-KR" : intlLocale(); u.rate = 0.95; // 레시피 본문(한국어)이 섞이면 한국어 목소리로
   u.onstart = () => emitSpeaking(true);
   u.onend = () => emitSpeaking(false);
   u.onerror = () => emitSpeaking(false);
@@ -145,13 +146,13 @@ export function chime() {
     const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (Ctx) {
       const ctx = new Ctx();
-      [0, 0.35, 0.7].forEach((t) => {
+      [0, 0.35, 0.7].forEach((at) => {
         const o = ctx.createOscillator(), g = ctx.createGain();
         o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
-        g.gain.setValueAtTime(0.0001, ctx.currentTime + t);
-        g.gain.exponentialRampToValueAtTime(0.3, ctx.currentTime + t + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t + 0.3);
-        o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.32);
+        g.gain.setValueAtTime(0.0001, ctx.currentTime + at);
+        g.gain.exponentialRampToValueAtTime(0.3, ctx.currentTime + at + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + at + 0.3);
+        o.start(ctx.currentTime + at); o.stop(ctx.currentTime + at + 0.32);
       });
       setTimeout(() => void ctx.close(), 1500);
     }

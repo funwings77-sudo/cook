@@ -1,12 +1,12 @@
 import type { PantryEntry, PantryZone } from "@sotdam/shared";
-import { COMMON_SEASONINGS } from "@sotdam/shared";
+import { COMMON_SEASONINGS, localized } from "@sotdam/shared";
 import { api } from "./api";
 import { readJson, writeJson } from "./storage";
 import { groupOf } from "@/app/kitchen/ingredients";
 
 /** v5 냉장고(두는 곳·양·기한) 도우미 — 화면 두 곳(내 주방, 지금 만들 수 있는 요리)이 같이 쓴다. */
 export const ZONES: PantryZone[] = ["FRIDGE", "FREEZER", "ROOM", "SEASONING"];
-export const zoneLabel: Record<PantryZone, string> = { FRIDGE: "냉장고", FREEZER: "냉동실", ROOM: "실온", SEASONING: "양념" };
+export const zoneLabel: Record<PantryZone, string> = localized({ FRIDGE: "냉장고", FREEZER: "냉동실", ROOM: "실온", SEASONING: "양념" });
 export const zoneEmoji: Record<PantryZone, string> = { FRIDGE: "🧊", FREEZER: "❄️", ROOM: "🧺", SEASONING: "🧂" };
 export const UNITS: NonNullable<PantryEntry["unit"]>[] = ["개", "g", "kg", "ml", "L", "큰술", "작은술", "컵", "줌", "모", "대", "쪽"];
 

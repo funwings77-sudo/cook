@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
-import { starterFeed, type AiFermentHelpResult, type FermentBatch } from "@sotdam/shared";
+import { starterFeed, type AiFermentHelpResult, type FermentBatch, t, tk, localized } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { batchEmoji, batchKindLabel, dateTimeLabel, dayLabel, GRAVITY_KINDS } from "@/lib/labels";
@@ -37,7 +37,7 @@ export default function BatchDetail() {
   useEffect(() => setB(res.data ?? null), [res.data]);
 
   if (!b) {
-    return <Screen back title="발효 병">{res.loading ? <Skeleton height={260} /> : <ErrorState error={res.error} onRetry={res.reload} />}</Screen>;
+    return <Screen back title={t("발효 병")}>{res.loading ? <Skeleton height={260} /> : <ErrorState error={res.error} onRetry={res.reload} />}</Screen>;
   }
   const update = (nb: FermentBatch) => {
     setB(nb);
@@ -64,20 +64,20 @@ export default function BatchDetail() {
   return (
     <Screen
       back
-      title="발효 병"
-      headline={{ soft: `${batchKindLabel[b.kind]} · ${b.day}일째${active ? "" : " · 끝냄"}`, strong: `${batchEmoji(b.kind)} ${b.name}` }}
+      title={t("발효 병")}
+      headline={{ soft: `${batchKindLabel[b.kind]} · ${t("{n}일째", { n: b.day })}${active ? "" : ` · ${t("끝냄")}`}`, strong: `${batchEmoji(b.kind)} ${b.name}` }}
       refreshing={false}
       onRefresh={res.reload}
-      footer={active ? <PrimaryButton label={starter ? "먹이 줬어요" : "오늘 기록 남기기"} onPress={() => setSheet(starter ? "feed" : "log")} /> : undefined}
+      footer={active ? <PrimaryButton label={starter ? t("먹이 줬어요") : t("오늘 기록 남기기")} onPress={() => setSheet(starter ? "feed" : "log")} /> : undefined}
     >
       {starter && active ? (
         <View style={[styles.card, glass(p)]}>
-          <Text variant="bodyBold">다음 먹이</Text>
-          <Text variant="h2">{b.nextFeedAt ? dateTimeLabel(b.nextFeedAt) : "먹이를 주면 다음 시간을 알려 드려요"}</Text>
+          <Text variant="bodyBold">{t("다음 먹이")}</Text>
+          <Text variant="h2">{b.nextFeedAt ? dateTimeLabel(b.nextFeedAt) : t("먹이를 주면 다음 시간을 알려 드려요")}</Text>
           <Text variant="caption" color={p.muted}>
-            {b.feedEveryHours ? `${b.feedEveryHours}시간마다 · ` : ""}알림으로 알려 드려요
+            {b.feedEveryHours ? `${t("{n}시간마다", { n: b.feedEveryHours })} · ` : ""}{t("알림으로 알려 드려요")}
           </Text>
-          <SecondaryButton label="온도·메모 기록" icon="create-outline" onPress={() => setSheet("log")} />
+          <SecondaryButton label={t("온도·메모 기록")} icon="create-outline" onPress={() => setSheet("log")} />
         </View>
       ) : null}
 
@@ -88,28 +88,28 @@ export default function BatchDetail() {
 
       <View style={[styles.card, glass(p)]}>
         <View style={styles.rowBetween}>
-          <Text variant="bodyBold">상태가 걱정되나요?</Text>
+          <Text variant="bodyBold">{t("상태가 걱정되나요?")}</Text>
           <Ionicons name="sparkles-outline" size={20} color={p.muted} />
         </View>
         <Text variant="caption" color={p.muted}>
-          냄새·색·거품을 말해 주면(사진도 좋아요) 괜찮은지 봐 드려요.
+          {t("냄새·색·거품을 말해 주면(사진도 좋아요) 괜찮은지 봐 드려요.")}
         </Text>
-        <SecondaryButton label="발효 상태 물어보기" icon="help-circle-outline" onPress={() => setSheet("ai")} />
+        <SecondaryButton label={t("발효 상태 물어보기")} icon="help-circle-outline" onPress={() => setSheet("ai")} />
       </View>
 
       {b.timeline.length ? (
         <View style={[styles.card, glass(p)]}>
-          <Text variant="bodyBold">일정</Text>
+          <Text variant="bodyBold">{t("일정")}</Text>
           <Checklist
-            items={b.timeline.map((t, i) => ({
-              key: `${t.at}-${i}`,
-              title: t.text,
-              sub: dayLabel(t.at),
-              state: t.done ? "done" : i === firstOpen ? "current" : "upcoming",
+            items={b.timeline.map((tl, i) => ({
+              key: `${tl.at}-${i}`,
+              title: tl.text,
+              sub: dayLabel(tl.at),
+              state: tl.done ? "done" : i === firstOpen ? "current" : "upcoming",
               right:
-                !t.done && active ? (
-                  <Pressable onPress={() => stepDone(i)} disabled={stepBusy !== null} accessibilityRole="button" accessibilityLabel={`${t.text} 끝냈어요`} style={[styles.doneBtn, glass(p)]}>
-                    <Text variant="caption">{stepBusy === i ? "…" : "끝냈어요"}</Text>
+                !tl.done && active ? (
+                  <Pressable onPress={() => stepDone(i)} disabled={stepBusy !== null} accessibilityRole="button" accessibilityLabel={t("{text} 끝냈어요", { text: tl.text })} style={[styles.doneBtn, glass(p)]}>
+                    <Text variant="caption">{stepBusy === i ? "…" : t("끝냈어요")}</Text>
                   </Pressable>
                 ) : undefined,
             }))}
@@ -118,20 +118,20 @@ export default function BatchDetail() {
       ) : null}
 
       <View style={{ gap: 8 }}>
-        <Text variant="h2">기록</Text>
+        <Text variant="h2">{t("기록")}</Text>
         {b.logs.length ? (
           [...b.logs]
             .sort((x, y) => y.at.localeCompare(x.at))
             .map((l, i) => (
               <View key={`${l.at}-${i}`} style={[styles.log, glass(p)]}>
-                {l.photoUrl ? <Image source={{ uri: l.photoUrl }} style={styles.logImg} contentFit="cover" accessibilityLabel="기록 사진" /> : null}
+                {l.photoUrl ? <Image source={{ uri: l.photoUrl }} style={styles.logImg} contentFit="cover" accessibilityLabel={t("기록 사진")} /> : null}
                 <View style={{ flex: 1, gap: 2 }}>
                   <Text variant="caption" color={p.muted}>
                     {dateTimeLabel(l.at)}
-                    {l.kind === "FEED" ? " · 먹이" : ""}
+                    {l.kind === "FEED" ? ` · ${t("먹이")}` : ""}
                   </Text>
                   <Text variant="body">
-                    {[l.tempC !== undefined ? `${l.tempC}℃` : "", l.gravity !== undefined ? `비중 ${l.gravity.toFixed(3)}` : "", l.ph !== undefined ? `pH ${l.ph}` : ""].filter(Boolean).join(" · ") || (l.kind === "FEED" ? "먹이 줬어요" : "메모")}
+                    {[l.tempC !== undefined ? `${l.tempC}℃` : "", l.gravity !== undefined ? t("비중 {v}", { v: l.gravity.toFixed(3) }) : "", l.ph !== undefined ? `pH ${l.ph}` : ""].filter(Boolean).join(" · ") || (l.kind === "FEED" ? t("먹이 줬어요") : t("메모"))}
                   </Text>
                   {l.note ? (
                     <Text variant="caption" color={p.muted}>
@@ -143,17 +143,17 @@ export default function BatchDetail() {
             ))
         ) : (
           <Text variant="body" color={p.muted}>
-            아직 기록이 없어요. 온도나 냄새를 적어 두면 흐름을 볼 수 있어요.
+            {t("아직 기록이 없어요. 온도나 냄새를 적어 두면 흐름을 볼 수 있어요.")}
           </Text>
         )}
       </View>
 
       <ShareCard b={b} />
       {active ? (
-        <TextButton label="다 됐어요 · 이 병 끝내기" onPress={() => setSheet("finish")} />
+        <TextButton label={t("다 됐어요 · 이 병 끝내기")} onPress={() => setSheet("finish")} />
       ) : b.rating ? (
         <Text variant="body" color={p.muted}>
-          끝낸 병이에요 · {"★".repeat(b.rating)}
+          {t("끝낸 병이에요")} · {"★".repeat(b.rating)}
           {b.finishNote ? ` · ${b.finishNote}` : ""}
         </Text>
       ) : null}
@@ -176,13 +176,13 @@ function StatsCard({ b, gravity }: { b: FermentBatch; gravity: boolean }) {
   const s = b.stats;
   if (!s) return null;
   const cells: [string, string][] = [];
-  if (gravity && s.abvEstimate !== undefined) cells.push(["도수(추정)", `${s.abvEstimate}%`]);
-  if (gravity && s.attenuationPct !== undefined) cells.push(["발효도", `${Math.round(s.attenuationPct)}%`]);
-  if (s.lastTempC !== undefined) cells.push(["최근 온도", `${s.lastTempC}℃`]);
-  if (gravity && b.og) cells.push(["처음 비중", b.og.toFixed(3)]);
+  if (gravity && s.abvEstimate !== undefined) cells.push([t("도수(추정)"), `${s.abvEstimate}%`]);
+  if (gravity && s.attenuationPct !== undefined) cells.push([t("발효도"), `${Math.round(s.attenuationPct)}%`]);
+  if (s.lastTempC !== undefined) cells.push([t("최근 온도"), `${s.lastTempC}℃`]);
+  if (gravity && b.og) cells.push([t("처음 비중"), b.og.toFixed(3)]);
   return (
-    <View style={[styles.card, glass(p)]} accessibilityLabel={`발효 흐름: ${s.trendText}`}>
-      <Text variant="bodyBold">지금 흐름</Text>
+    <View style={[styles.card, glass(p)]} accessibilityLabel={t("발효 흐름: {text}", { text: s.trendText })}>
+      <Text variant="bodyBold">{t("지금 흐름")}</Text>
       <Text variant="body">{s.trendText}</Text>
       {cells.length ? (
         <View style={styles.cells}>
@@ -198,7 +198,7 @@ function StatsCard({ b, gravity }: { b: FermentBatch; gravity: boolean }) {
       ) : null}
       {s.sugarBreakReached ? (
         <Text variant="caption" color={p.muted}>
-          당이 1/3쯤 분해됐어요 — 영양제를 나눠 넣는다면 마지막 넣을 때예요.
+          {t("당이 1/3쯤 분해됐어요 — 영양제를 나눠 넣는다면 마지막 넣을 때예요.")}
         </Text>
       ) : null}
       {s.tempWarning ? (
@@ -211,7 +211,7 @@ function StatsCard({ b, gravity }: { b: FermentBatch; gravity: boolean }) {
       ) : null}
       {gravity ? (
         <Text variant="caption" color={p.muted}>
-          도수·발효도는 비중으로 계산한 추정이에요.
+          {t("도수·발효도는 비중으로 계산한 추정이에요.")}
         </Text>
       ) : null}
     </View>
@@ -219,7 +219,7 @@ function StatsCard({ b, gravity }: { b: FermentBatch; gravity: boolean }) {
 }
 
 type Metric = "gravity" | "tempC" | "ph";
-const METRIC_LABEL: Record<Metric, string> = { gravity: "비중", tempC: "온도", ph: "pH" };
+const METRIC_LABEL: Record<Metric, string> = localized({ gravity: "비중", tempC: "온도", ph: "pH" });
 
 /** 간단한 막대 그래프(View로 그림). 최근 12개 기록. */
 function TrendChart({ b }: { b: FermentBatch }) {
@@ -243,14 +243,14 @@ function TrendChart({ b }: { b: FermentBatch }) {
   return (
     <View style={[styles.card, glass(p)]}>
       <View style={styles.rowBetween}>
-        <Text variant="bodyBold">그래프</Text>
+        <Text variant="bodyBold">{t("그래프")}</Text>
         <View style={{ flexDirection: "row", gap: 6 }}>
           {available.map((x) => (
             <Chip key={x} label={METRIC_LABEL[x]} selected={m === x} onPress={() => setM(x)} />
           ))}
         </View>
       </View>
-      <View style={styles.chart} accessibilityLabel={`${METRIC_LABEL[m]} 기록 ${pts.length}개, 처음 ${fmt(pts[0].v)}, 마지막 ${fmt(pts[pts.length - 1].v)}`}>
+      <View style={styles.chart} accessibilityLabel={t("{metric} 기록 {n}개, 처음 {first}, 마지막 {last}", { metric: METRIC_LABEL[m], n: pts.length, first: fmt(pts[0].v), last: fmt(pts[pts.length - 1].v) })}>
         {pts.map((x, i) => (
           <View key={`${x.at}-${i}`} style={styles.barCol}>
             <Text variant="caption" color={p.muted} style={styles.barVal} numberOfLines={1}>
@@ -277,17 +277,17 @@ function PhotoPicker({ uri, onPick, onClear }: { uri: string | null; onPick: (u:
   if (uri) {
     return (
       <View>
-        <Image source={{ uri }} style={[styles.preview, { backgroundColor: p.surface }]} contentFit="cover" accessibilityLabel="고른 사진" />
+        <Image source={{ uri }} style={[styles.preview, { backgroundColor: p.surface }]} contentFit="cover" accessibilityLabel={t("고른 사진")} />
         <View style={{ position: "absolute", top: 6, right: 6 }}>
-          <IconButton icon="close" label="사진 빼기" onPress={onClear} bg="rgba(0,0,0,0.5)" fg="#fff" />
+          <IconButton icon="close" label={t("사진 빼기")} onPress={onClear} bg="rgba(0,0,0,0.5)" fg="#fff" />
         </View>
       </View>
     );
   }
   return (
     <View style={{ flexDirection: "row", gap: 8 }}>
-      <SecondaryButton label="사진 찍기" icon="camera-outline" onPress={async () => { const m = await pickMedia({ camera: true }); if (m) onPick(m.uri); }} style={{ flex: 1 }} />
-      <SecondaryButton label="사진첩" icon="images-outline" onPress={async () => { const m = await pickMedia(); if (m) onPick(m.uri); }} style={{ flex: 1 }} />
+      <SecondaryButton label={t("사진 찍기")} icon="camera-outline" onPress={async () => { const m = await pickMedia({ camera: true }); if (m) onPick(m.uri); }} style={{ flex: 1 }} />
+      <SecondaryButton label={t("사진첩")} icon="images-outline" onPress={async () => { const m = await pickMedia(); if (m) onPick(m.uri); }} style={{ flex: 1 }} />
     </View>
   );
 }
@@ -328,18 +328,18 @@ function LogSheet({ visible, b, gravity, onClose, onDone }: { visible: boolean; 
   const empty = !temp && !grav && !ph && !note.trim() && !photo;
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Text variant="h2">오늘 기록</Text>
+      <Text variant="h2">{t("오늘 기록")}</Text>
       <ScrollView style={{ maxHeight: 440 }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 10 }}>
         <View style={styles.two}>
           <View style={{ flex: 1 }}>
-            <NumField label="온도(℃)" value={temp} onChange={setTemp} placeholder="24" />
+            <NumField label={t("온도(℃)")} value={temp} onChange={setTemp} placeholder="24" />
           </View>
           <View style={{ flex: 1 }}>
             <NumField label="pH" value={ph} onChange={setPh} placeholder="4.2" />
           </View>
         </View>
-        {gravity ? <NumField label="비중" value={grav} onChange={setGrav} placeholder="1.030" /> : null}
-        <Field label="메모" value={note} onChangeText={setNote} placeholder="예: 보글보글 소리가 나요" maxLength={300} />
+        {gravity ? <NumField label={t("비중")} value={grav} onChange={setGrav} placeholder="1.030" /> : null}
+        <Field label={t("메모")} value={note} onChangeText={setNote} placeholder={t("예: 보글보글 소리가 나요")} maxLength={300} />
         <PhotoPicker uri={photo} onPick={setPhoto} onClear={() => setPhoto(null)} />
         {msg ? (
           <Text variant="body" color={p.muted} accessibilityRole="alert">
@@ -347,7 +347,7 @@ function LogSheet({ visible, b, gravity, onClose, onDone }: { visible: boolean; 
           </Text>
         ) : null}
       </ScrollView>
-      <PrimaryButton label="기록하기" onPress={save} disabled={empty} loading={busy} />
+      <PrimaryButton label={t("기록하기")} onPress={save} disabled={empty} loading={busy} />
     </Sheet>
   );
 }
@@ -376,29 +376,29 @@ function FeedSheet({ visible, b, onClose, onDone }: { visible: boolean; b: Ferme
   const RATIOS: [number, number, number][] = [[1, 1, 1], [1, 2, 2], [1, 5, 5]];
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Text variant="h2">스타터 먹이</Text>
-      <NumField label="남길 스타터(g)" value={keep} onChange={setKeep} decimal={false} />
+      <Text variant="h2">{t("스타터 먹이")}</Text>
+      <NumField label={t("남길 스타터(g)")} value={keep} onChange={setKeep} decimal={false} />
       <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
         {RATIOS.map((r) => (
           <Chip key={r.join(":")} label={r.join(" : ")} selected={ratio.join() === r.join()} onPress={() => setRatio(r)} />
         ))}
       </View>
-      <ResultCard title={`가루 ${plan.flourG}g · 물 ${plan.waterG}g`} summary={`스타터 ${plan.starterG}g에 넣어요 (스타터:가루:물 = ${ratio.join(":")})`} />
-      <Field label="메모 (안 써도 돼요)" value={note} onChangeText={setNote} maxLength={200} />
+      <ResultCard title={t("가루 {flour}g · 물 {water}g", { flour: plan.flourG, water: plan.waterG })} summary={t("스타터 {starter}g에 넣어요 (스타터:가루:물 = {ratio})", { starter: plan.starterG, ratio: ratio.join(":") })} />
+      <Field label={t("메모 (안 써도 돼요)")} value={note} onChangeText={setNote} maxLength={200} />
       {msg ? (
         <Text variant="body" color={p.muted} accessibilityRole="alert">
           {msg}
         </Text>
       ) : null}
-      <PrimaryButton label="먹이 줬어요" onPress={save} loading={busy} />
+      <PrimaryButton label={t("먹이 줬어요")} onPress={save} loading={busy} />
     </Sheet>
   );
 }
 
 const SEVERITY: Record<AiFermentHelpResult["severity"], { title: string; icon: keyof typeof Ionicons.glyphMap }> = {
-  OK: { title: "괜찮아 보여요", icon: "checkmark-circle-outline" },
-  WATCH: { title: "지켜봐요", icon: "eye-outline" },
-  DISCARD: { title: "버리는 게 안전해요", icon: "warning-outline" },
+  OK: { title: tk("괜찮아 보여요"), icon: "checkmark-circle-outline" },
+  WATCH: { title: tk("지켜봐요"), icon: "eye-outline" },
+  DISCARD: { title: tk("버리는 게 안전해요"), icon: "warning-outline" },
 };
 
 function AiSheet({ visible, b, onClose }: { visible: boolean; b: FermentBatch; onClose: () => void }) {
@@ -435,7 +435,7 @@ function AiSheet({ visible, b, onClose }: { visible: boolean; b: FermentBatch; o
   const QUICK = ["시큼한 냄새가 나요", "표면에 하얀 막이 생겼어요", "거품이 멈췄어요", "색이 이상해요"];
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Text variant="h2">발효 상태 물어보기</Text>
+      <Text variant="h2">{t("발효 상태 물어보기")}</Text>
       <ScrollView style={{ maxHeight: 480 }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 10 }}>
         {res ? (
           <SeverityCard res={res} />
@@ -443,10 +443,10 @@ function AiSheet({ visible, b, onClose }: { visible: boolean; b: FermentBatch; o
           <>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
               {QUICK.map((q) => (
-                <Chip key={q} label={q} selected={symptom === q} onPress={() => setSymptom(q)} />
+                <Chip key={q} label={t(q)} selected={symptom === q} onPress={() => setSymptom(q)} />
               ))}
             </View>
-            <Field label="어떤가요?" value={symptom} onChangeText={setSymptom} placeholder="냄새·색·거품·맛을 적어요" multiline maxLength={500} style={{ minHeight: 90 }} />
+            <Field label={t("어떤가요?")} value={symptom} onChangeText={setSymptom} placeholder={t("냄새·색·거품·맛을 적어요")} multiline maxLength={500} style={{ minHeight: 90 }} />
             <PhotoPicker uri={photo} onPick={setPhoto} onClear={() => setPhoto(null)} />
           </>
         )}
@@ -456,7 +456,7 @@ function AiSheet({ visible, b, onClose }: { visible: boolean; b: FermentBatch; o
           </Text>
         ) : null}
       </ScrollView>
-      {res ? <PrimaryButton label="닫기" accent={false} onPress={onClose} /> : <PrimaryButton label="물어보기" onPress={ask} disabled={symptom.trim().length < 2} loading={busy} />}
+      {res ? <PrimaryButton label={t("닫기")} accent={false} onPress={onClose} /> : <PrimaryButton label={t("물어보기")} onPress={ask} disabled={symptom.trim().length < 2} loading={busy} />}
     </Sheet>
   );
 }
@@ -473,17 +473,17 @@ function SeverityCard({ res }: { res: AiFermentHelpResult }) {
           <View style={styles.dangerDot} />
           <View style={{ flex: 1, gap: 4 }}>
             <Text variant="bodyBold" color={p.dark ? color.cookWarn : color.tomato}>
-              {s.title}
+              {t(s.title)}
             </Text>
-            <Text variant="body">곰팡이가 의심되면 맛보지 말고 통째로 버려요. 병은 깨끗이 씻고 소독해요.</Text>
+            <Text variant="body">{t("곰팡이가 의심되면 맛보지 말고 통째로 버려요. 병은 깨끗이 씻고 소독해요.")}</Text>
           </View>
         </View>
       ) : null}
-      <ResultCard icon={s.icon} title={danger ? "왜 그런가요" : s.title} summary={res.answer}>
+      <ResultCard icon={s.icon} title={danger ? t("왜 그런가요") : t(s.title)} summary={res.answer}>
         {res.checks.length ? (
           <View style={{ gap: 4 }}>
             <Text variant="caption" color={p.muted}>
-              확인해 볼 것
+              {t("확인해 볼 것")}
             </Text>
             {res.checks.map((c) => (
               <Text key={c} variant="body">
@@ -497,7 +497,7 @@ function SeverityCard({ res }: { res: AiFermentHelpResult }) {
         {res.disclaimer}
       </Text>
       <Text variant="caption" color={p.muted}>
-        {res.engine === "AI" ? "AI 답변" : "기본 규칙 답변"} · 오늘 {res.remaining}번 더 물어볼 수 있어요
+        {res.engine === "AI" ? t("AI 답변") : t("기본 규칙 답변")} · {t("오늘 {n}번 더 물어볼 수 있어요", { n: res.remaining })}
       </Text>
     </View>
   );
@@ -524,26 +524,26 @@ function FinishSheet({ visible, b, onClose, onDone }: { visible: boolean; b: Fer
   };
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Text variant="h2">이 병을 끝낼까요?</Text>
+      <Text variant="h2">{t("이 병을 끝낼까요?")}</Text>
       <Text variant="body" color={p.muted}>
-        남은 알림이 꺼지고, 기록은 그대로 남아요. 끝낸 병은 다시 시작할 수 없어요.
+        {t("남은 알림이 꺼지고, 기록은 그대로 남아요. 끝낸 병은 다시 시작할 수 없어요.")}
       </Text>
-      <View style={styles.stars} accessibilityRole="radiogroup" accessibilityLabel="얼마나 잘 됐나요">
+      <View style={styles.stars} accessibilityRole="radiogroup" accessibilityLabel={t("얼마나 잘 됐나요")}>
         {[1, 2, 3, 4, 5].map((n) => (
-          <Pressable key={n} onPress={() => setRating(n)} accessibilityRole="radio" accessibilityState={{ checked: rating === n }} accessibilityLabel={`별 ${n}개`} style={styles.star}>
+          <Pressable key={n} onPress={() => setRating(n)} accessibilityRole="radio" accessibilityState={{ checked: rating === n }} accessibilityLabel={t("별 {n}개", { n })} style={styles.star}>
             <Ionicons name={rating && n <= rating ? "star" : "star-outline"} size={32} color={rating && n <= rating ? ember.star : p.muted} />
           </Pressable>
         ))}
       </View>
-      <Field label="한 줄 메모 (안 써도 돼요)" value={note} onChangeText={setNote} maxLength={300} />
+      <Field label={t("한 줄 메모 (안 써도 돼요)")} value={note} onChangeText={setNote} maxLength={300} />
       {msg ? (
         <Text variant="body" color={p.muted} accessibilityRole="alert">
           {msg}
         </Text>
       ) : null}
-      <PrimaryButton label="끝내기" onPress={finish} loading={busy} />
+      <PrimaryButton label={t("끝내기")} onPress={finish} loading={busy} />
       <View style={{ alignItems: "center" }}>
-        <TextButton label="취소" onPress={onClose} />
+        <TextButton label={t("취소")} onPress={onClose} />
       </View>
     </Sheet>
   );

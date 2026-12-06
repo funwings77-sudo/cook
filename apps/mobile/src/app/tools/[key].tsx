@@ -4,7 +4,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import {
   abvFromGravity, bakersFormula, brinePercent, bulkFermentHours, changeHydration, HOUSEHOLD_ML, hydrationEasy, hydrometerCorrection,
   multiStageBrew, nutrientSchedule, potentialAbv, saltForBrine, scaleFormula, starterFeed, sugarBreak, sugarDropRatio, sugarForAbv, toGrams,
-  waterTempForDDT,
+  t, waterTempForDDT,
 } from "@sotdam/shared";
 import { TOOLS, type ToolKey } from "@/features/tools";
 import { DoughPreset, MashPh, Priming, StyleTable, Sulfite, Water } from "@/features/ToolsV4";
@@ -23,19 +23,19 @@ import { glass, radius, usePalette } from "@/ui/theme";
 export default function Tool() {
   const { key } = useLocalSearchParams<{ key: ToolKey }>();
   const adult = useIsAdult();
-  const t = TOOLS.find((x) => x.key === key);
-  if (!t) return <Screen back title="도구"><EmptyState title="없는 도구예요" /></Screen>;
-  if (t.adult && !adult) {
+  const tool = TOOLS.find((x) => x.key === key);
+  if (!tool) return <Screen back title={t("도구")}><EmptyState title={t("없는 도구예요")} /></Screen>;
+  if (tool.adult && !adult) {
     return (
-      <Screen back title="도구" headline={{ soft: "계산 도구", strong: t.title }}>
-        <EmptyState icon="wine-outline" title="성인만 쓸 수 있는 계산기예요" action={<SecondaryButton label="성인 확인하기" onPress={() => router.push("/adult-verify")} />} />
+      <Screen back title={t("도구")} headline={{ soft: t("계산 도구"), strong: t(tool.title) }}>
+        <EmptyState icon="wine-outline" title={t("성인만 쓸 수 있는 계산기예요")} action={<SecondaryButton label={t("성인 확인하기")} onPress={() => router.push("/adult-verify")} />} />
       </Screen>
     );
   }
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <Screen back title="도구" headline={{ soft: "계산 도구", strong: t.title }} subtitle={t.sub}>
-        <Calc k={t.key} />
+      <Screen back title={t("도구")} headline={{ soft: t("계산 도구"), strong: t(tool.title) }} subtitle={t(tool.sub)}>
+        <Calc k={tool.key} />
       </Screen>
     </KeyboardAvoidingView>
   );
@@ -97,7 +97,7 @@ function Est() {
   const p = usePalette();
   return (
     <Text variant="caption" color={p.muted}>
-      계산값은 추정이에요. 실제 상태를 보고 판단해 주세요.
+      {t("계산값은 추정이에요. 실제 상태를 보고 판단해 주세요.")}
     </Text>
   );
 }
@@ -113,7 +113,7 @@ const safe = <T,>(f: () => T): T | Error => {
   try {
     return f();
   } catch (e) {
-    return e instanceof Error ? e : new Error("계산할 수 없어요");
+    return e instanceof Error ? e : new Error(t("계산할 수 없어요"));
   }
 };
 
@@ -130,15 +130,15 @@ function Items({ rows, setRows }: { rows: Row[]; setRows: (r: Row[]) => void }) 
       {rows.map((r, i) => (
         <View key={i} style={styles.itemRow}>
           <View style={{ flex: 1.4 }}>
-            <Field value={r.name} onChangeText={(t) => setRows(rows.map((x, k) => (k === i ? { ...x, name: t } : x)))} placeholder="재료" accessibilityLabel={`${i + 1}번째 재료`} />
+            <Field value={r.name} onChangeText={(v) => setRows(rows.map((x, k) => (k === i ? { ...x, name: v } : x)))} placeholder={t("재료")} accessibilityLabel={t("{n}번째 재료", { n: i + 1 })} />
           </View>
           <View style={{ flex: 1 }}>
-            <Field value={r.grams} onChangeText={(t) => setRows(rows.map((x, k) => (k === i ? { ...x, grams: t.replace(/[^0-9.]/g, "") } : x)))} placeholder="g" keyboardType="decimal-pad" accessibilityLabel={`${i + 1}번째 재료 그램`} />
+            <Field value={r.grams} onChangeText={(v) => setRows(rows.map((x, k) => (k === i ? { ...x, grams: v.replace(/[^0-9.]/g, "") } : x)))} placeholder="g" keyboardType="decimal-pad" accessibilityLabel={t("{n}번째 재료 그램", { n: i + 1 })} />
           </View>
-          <IconButton icon="close" label={`${i + 1}번째 재료 빼기`} onPress={() => setRows(rows.filter((_, k) => k !== i))} />
+          <IconButton icon="close" label={t("{n}번째 재료 빼기", { n: i + 1 })} onPress={() => setRows(rows.filter((_, k) => k !== i))} />
         </View>
       ))}
-      <SecondaryButton label="재료 더하기" icon="add" onPress={() => setRows([...rows, { name: "", grams: "" }])} />
+      <SecondaryButton label={t("재료 더하기")} icon="add" onPress={() => setRows([...rows, { name: "", grams: "" }])} />
     </View>
   );
 }
@@ -172,9 +172,9 @@ function Bakers() {
     <>
       <Items rows={rows} setRows={setRows} />
       {f ? (
-        <ItemsResult title={`수화율 ${f.hydrationPct}%`} summary={`밀가루 ${f.flourG}g = 100% · 반죽 ${f.totalG}g · ${hydrationEasy(f.hydrationPct)}`} items={f.lines} />
+        <ItemsResult title={t("수화율 {pct}%", { pct: f.hydrationPct })} summary={`${t("밀가루 {flour}g = 100% · 반죽 {total}g", { flour: f.flourG, total: f.totalG })} · ${hydrationEasy(f.hydrationPct)}`} items={f.lines} />
       ) : (
-        <Err text="밀가루(강력분·중력분·통밀 등)를 한 줄 이상 넣어 주세요." />
+        <Err text={t("밀가루(강력분·중력분·통밀 등)를 한 줄 이상 넣어 주세요.")} />
       )}
       <Est />
     </>
@@ -190,11 +190,11 @@ function Scale() {
     <>
       <Items rows={rows} setRows={setRows} />
       <View style={styles.wrap}>
-        <Chip label="반죽 총량으로" selected={by === "dough"} onPress={() => setBy("dough")} />
-        <Chip label="밀가루 양으로" selected={by === "flour"} onPress={() => setBy("flour")} />
+        <Chip label={t("반죽 총량으로")} selected={by === "dough"} onPress={() => setBy("dough")} />
+        <Chip label={t("밀가루 양으로")} selected={by === "flour"} onPress={() => setBy("flour")} />
       </View>
-      <NumField label={by === "dough" ? "원하는 반죽 총량(g)" : "원하는 밀가루 양(g)"} value={target} onChange={setTarget} />
-      {out && items.length ? <ItemsResult title="바꾼 양" items={out} /> : null}
+      <NumField label={by === "dough" ? t("원하는 반죽 총량(g)") : t("원하는 밀가루 양(g)")} value={target} onChange={setTarget} />
+      {out && items.length ? <ItemsResult title={t("바꾼 양")} items={out} /> : null}
     </>
   );
 }
@@ -208,8 +208,8 @@ function Hydration() {
   return (
     <>
       <Items rows={rows} setRows={setRows} />
-      <NumField label="새 수화율(%)" value={pct} onChange={setPct} hint={before ? `지금 수화율 ${before.hydrationPct}%` : undefined} />
-      {f2 ? <ItemsResult title={`수화율 ${f2.hydrationPct}%`} summary={hydrationEasy(f2.hydrationPct)} items={after} /> : <Err text="밀가루와 물을 넣어 주세요." />}
+      <NumField label={t("새 수화율(%)")} value={pct} onChange={setPct} hint={before ? t("지금 수화율 {pct}%", { pct: before.hydrationPct }) : undefined} />
+      {f2 ? <ItemsResult title={t("수화율 {pct}%", { pct: f2.hydrationPct })} summary={hydrationEasy(f2.hydrationPct)} items={after} /> : <Err text={t("밀가루와 물을 넣어 주세요.")} />}
     </>
   );
 }
@@ -222,21 +222,21 @@ function Ddt() {
   const v = num(ddt) !== undefined && num(room) !== undefined && num(flour) !== undefined ? waterTempForDDT(num(ddt)!, num(room)!, num(flour)!, mixer ? 11 : 2, num(pre)) : null;
   return (
     <>
-      <NumField label="원하는 반죽 온도(℃)" value={ddt} onChange={setDdt} />
+      <NumField label={t("원하는 반죽 온도(℃)")} value={ddt} onChange={setDdt} />
       <Two>
         <Col>
-          <NumField label="실내 온도(℃)" value={room} onChange={setRoom} />
+          <NumField label={t("실내 온도(℃)")} value={room} onChange={setRoom} />
         </Col>
         <Col>
-          <NumField label="밀가루 온도(℃)" value={flour} onChange={setFlour} />
+          <NumField label={t("밀가루 온도(℃)")} value={flour} onChange={setFlour} />
         </Col>
       </Two>
-      <NumField label="스타터 온도(℃, 안 써도 돼요)" value={pre} onChange={setPre} />
+      <NumField label={t("스타터 온도(℃, 안 써도 돼요)")} value={pre} onChange={setPre} />
       <View style={styles.wrap}>
-        <Chip label="손반죽" selected={!mixer} onPress={() => setMixer(false)} />
-        <Chip label="반죽기" selected={mixer} onPress={() => setMixer(true)} />
+        <Chip label={t("손반죽")} selected={!mixer} onPress={() => setMixer(false)} />
+        <Chip label={t("반죽기")} selected={mixer} onPress={() => setMixer(true)} />
       </View>
-      {v !== null ? <ResultCard title={`물 온도 ${v}℃`} summary={v < 2 ? "얼음물을 섞어 맞춰요." : v > 45 ? "너무 뜨거워요. 반죽 온도를 낮춰 볼까요?" : "이 온도의 물을 넣으면 원하는 반죽 온도에 가까워요."} /> : null}
+      {v !== null ? <ResultCard title={t("물 온도 {v}℃", { v })} summary={v < 2 ? t("얼음물을 섞어 맞춰요.") : v > 45 ? t("너무 뜨거워요. 반죽 온도를 낮춰 볼까요?") : t("이 온도의 물을 넣으면 원하는 반죽 온도에 가까워요.")} /> : null}
       <Est />
     </>
   );
@@ -249,13 +249,13 @@ function Bulk() {
     <>
       <Two>
         <Col>
-          <NumField label="반죽 온도(℃)" value={temp} onChange={setTemp} />
+          <NumField label={t("반죽 온도(℃)")} value={temp} onChange={setTemp} />
         </Col>
         <Col>
-          <NumField label="스타터 비율(%)" value={starter} onChange={setStarter} />
+          <NumField label={t("스타터 비율(%)")} value={starter} onChange={setStarter} />
         </Col>
       </Two>
-      {r ? <ResultCard title={`약 ${r.hours}시간`} summary={`${r.low}~${r.high}시간 사이. 부피가 50~75% 늘고 표면에 기포가 보이면 끝이에요.`} /> : null}
+      {r ? <ResultCard title={t("약 {h}시간", { h: r.hours })} summary={t("{low}~{high}시간 사이. 부피가 50~75% 늘고 표면에 기포가 보이면 끝이에요.", { low: r.low, high: r.high })} /> : null}
       <Est />
     </>
   );
@@ -266,13 +266,13 @@ function Starter() {
   const r = starterFeed(num(keep) ?? 0, ratio);
   return (
     <>
-      <NumField label="남길 스타터(g)" value={keep} onChange={setKeep} />
+      <NumField label={t("남길 스타터(g)")} value={keep} onChange={setKeep} />
       <View style={styles.wrap}>
         {([[1, 1, 1], [1, 2, 2], [1, 5, 5]] as [number, number, number][]).map((x) => (
           <Chip key={x.join()} label={x.join(" : ")} selected={ratio.join() === x.join()} onPress={() => setRatio(x)} />
         ))}
       </View>
-      <ResultCard title={`가루 ${r.flourG}g · 물 ${r.waterG}g`} summary={`스타터 ${r.starterG}g에 섞어요. 비율이 클수록 천천히 올라와요.`} />
+      <ResultCard title={t("가루 {flour}g · 물 {water}g", { flour: r.flourG, water: r.waterG })} summary={t("스타터 {g}g에 섞어요. 비율이 클수록 천천히 올라와요.", { g: r.starterG })} />
     </>
   );
 }
@@ -287,15 +287,15 @@ function Brine() {
     <>
       <Two>
         <Col>
-          <NumField label="소금(g)" value={salt} onChange={setSalt} />
+          <NumField label={t("소금(g)")} value={salt} onChange={setSalt} />
         </Col>
         <Col>
-          <NumField label="물(g)" value={water} onChange={setWater} />
+          <NumField label={t("물(g)")} value={water} onChange={setWater} />
         </Col>
       </Two>
-      {s !== undefined && w ? <ResultCard title={`농도 ${brinePercent(s, w)}%`} summary="배추 절임은 보통 10~15%, 물김치는 2~3%예요." /> : null}
-      <NumField label="원하는 농도(%)" value={pct} onChange={setPct} />
-      {w && num(pct) !== undefined && num(pct)! < 100 ? <ResultCard title={`소금 ${saltForBrine(w, num(pct)!)}g`} summary={`물 ${w}g에 넣으면 ${pct}%예요.`} /> : null}
+      {s !== undefined && w ? <ResultCard title={t("농도 {pct}%", { pct: brinePercent(s, w) })} summary={t("배추 절임은 보통 10~15%, 물김치는 2~3%예요.")} /> : null}
+      <NumField label={t("원하는 농도(%)")} value={pct} onChange={setPct} />
+      {w && num(pct) !== undefined && num(pct)! < 100 ? <ResultCard title={t("소금 {g}g", { g: saltForBrine(w, num(pct)!) })} summary={t("물 {w}g에 넣으면 {pct}%예요.", { w, pct })} /> : null}
     </>
   );
 }
@@ -307,24 +307,24 @@ function Units() {
   const g = num(amount) !== undefined ? toGrams(num(amount)!, unit, undefined, num(density) ?? 1) : null;
   return (
     <>
-      <NumField label="양" value={amount} onChange={setAmount} />
+      <NumField label={t("양")} value={amount} onChange={setAmount} />
       <View style={styles.wrap}>
         {UNITS.map((u) => (
-          <Chip key={u} label={u} selected={unit === u} onPress={() => setUnit(u)} />
+          <Chip key={u} label={t(u)} selected={unit === u} onPress={() => setUnit(u)} />
         ))}
       </View>
       <View style={styles.wrap}>
         {[
-          ["물·우유", "1"],
-          ["밀가루", "0.55"],
-          ["설탕", "0.85"],
-          ["기름", "0.92"],
-          ["꿀", "1.4"],
+          [t("물·우유"), "1"],
+          [t("밀가루"), "0.55"],
+          [t("설탕"), "0.85"],
+          [t("기름"), "0.92"],
+          [t("꿀"), "1.4"],
         ].map(([l, d]) => (
           <Chip key={l} label={l} selected={density === d} onPress={() => setDensity(d)} />
         ))}
       </View>
-      {g !== null ? <ResultCard title={`약 ${g}g`} summary={`한국 기준 1컵 200ml · 큰술 15ml · 작은술 5ml (${HOUSEHOLD_ML[unit]}ml × 밀도 ${density})`} /> : null}
+      {g !== null ? <ResultCard title={t("약 {g}g", { g })} summary={t("한국 기준 1컵 200ml · 큰술 15ml · 작은술 5ml ({ml}ml × 밀도 {density})", { ml: HOUSEHOLD_ML[unit], density })} /> : null}
       <Est />
     </>
   );
@@ -339,16 +339,16 @@ function Abv() {
     <>
       <Two>
         <Col>
-          <NumField label="처음 비중(OG)" value={og} onChange={setOg} />
+          <NumField label={t("처음 비중(OG)")} value={og} onChange={setOg} />
         </Col>
         <Col>
-          <NumField label="지금 비중(FG)" value={fg} onChange={setFg} />
+          <NumField label={t("지금 비중(FG)")} value={fg} onChange={setFg} />
         </Col>
       </Two>
       {r instanceof Error ? (
         <Err text={r.message} />
       ) : r !== null ? (
-        <ResultCard title={`약 ${r}%`} summary={`단맛이 ${Math.round(sugarDropRatio(num(og)!, num(fg)!) * 100)}%쯤 줄었어요.`} />
+        <ResultCard title={t("약 {r}%", { r })} summary={t("단맛이 {pct}%쯤 줄었어요.", { pct: Math.round(sugarDropRatio(num(og)!, num(fg)!) * 100) })} />
       ) : null}
       <Est />
     </>
@@ -361,16 +361,16 @@ function Hydrometer() {
   const r = num(sg) && num(c) !== undefined ? hydrometerCorrection(num(sg)!, num(c)!, num(cal) ?? 20) : null;
   return (
     <>
-      <NumField label="잰 비중" value={sg} onChange={setSg} />
+      <NumField label={t("잰 비중")} value={sg} onChange={setSg} />
       <Two>
         <Col>
-          <NumField label="술 온도(℃)" value={c} onChange={setC} />
+          <NumField label={t("술 온도(℃)")} value={c} onChange={setC} />
         </Col>
         <Col>
-          <NumField label="비중계 기준(℃)" value={cal} onChange={setCal} />
+          <NumField label={t("비중계 기준(℃)")} value={cal} onChange={setCal} />
         </Col>
       </Two>
-      {r ? <ResultCard title={`바로잡은 비중 ${r.toFixed(4)}`} summary="비중계는 기준 온도에서 정확해요. 온도가 다르면 이 값으로 기록해요." /> : null}
+      {r ? <ResultCard title={t("바로잡은 비중 {v}", { v: r.toFixed(4) })} summary={t("비중계는 기준 온도에서 정확해요. 온도가 다르면 이 값으로 기록해요.")} /> : null}
     </>
   );
 }
@@ -384,22 +384,22 @@ function Sugar() {
     <>
       <Two>
         <Col>
-          <NumField label="넣는 당(g)" value={sugar} onChange={setSugar} />
+          <NumField label={t("넣는 당(g)")} value={sugar} onChange={setSugar} />
         </Col>
         <Col>
-          <NumField label="전체 양(L)" value={vol} onChange={setVol} />
+          <NumField label={t("전체 양(L)")} value={vol} onChange={setVol} />
         </Col>
       </Two>
-      {v && num(sugar) !== undefined ? <ResultCard title={`잠재 도수 약 ${potentialAbv(num(sugar)!, v)}%`} summary="당이 모두 발효됐을 때의 도수예요." /> : null}
+      {v && num(sugar) !== undefined ? <ResultCard title={t("잠재 도수 약 {abv}%", { abv: potentialAbv(num(sugar)!, v) })} summary={t("당이 모두 발효됐을 때의 도수예요.")} /> : null}
       <Two>
         <Col>
-          <NumField label="목표 도수(%)" value={target} onChange={setTarget} />
+          <NumField label={t("목표 도수(%)")} value={target} onChange={setTarget} />
         </Col>
         <Col>
-          <NumField label="재료에 든 당(g)" value={exist} onChange={setExist} />
+          <NumField label={t("재료에 든 당(g)")} value={exist} onChange={setExist} />
         </Col>
       </Two>
-      {v && num(target) !== undefined ? <ResultCard title={`당 ${sugarForAbv(num(target)!, v, num(exist) ?? 0)}g 더 넣어요`} summary={`${vol}L로 ${target}%를 만들 때`} /> : null}
+      {v && num(target) !== undefined ? <ResultCard title={t("당 {g}g 더 넣어요", { g: sugarForAbv(num(target)!, v, num(exist) ?? 0) })} summary={t("{vol}L로 {target}%를 만들 때", { vol, target })} /> : null}
       <Est />
     </>
   );
@@ -413,14 +413,14 @@ function Break() {
     <>
       <Two>
         <Col>
-          <NumField label="처음 비중" value={og} onChange={setOg} />
+          <NumField label={t("처음 비중")} value={og} onChange={setOg} />
         </Col>
         <Col>
-          <NumField label="지금 비중" value={cur} onChange={setCur} />
+          <NumField label={t("지금 비중")} value={cur} onChange={setCur} />
         </Col>
       </Two>
-      <NumField label="기대 최종 비중" value={fg} onChange={setFg} />
-      {r ? <ResultCard title={r.reached ? "1/3 지점을 지났어요" : "아직이에요"} summary={`1/3 지점은 비중 ${r.breakAt}예요.${r.reached ? " 영양제를 나눠 넣었다면 이제 그만 넣어요." : ""}`} /> : null}
+      <NumField label={t("기대 최종 비중")} value={fg} onChange={setFg} />
+      {r ? <ResultCard title={r.reached ? t("1/3 지점을 지났어요") : t("아직이에요")} summary={`${t("1/3 지점은 비중 {v}예요.", { v: r.breakAt })}${r.reached ? ` ${t("영양제를 나눠 넣었다면 이제 그만 넣어요.")}` : ""}`} /> : null}
     </>
   );
 }
@@ -433,25 +433,25 @@ function Nutrient() {
     <>
       <Two>
         <Col>
-          <NumField label="처음 비중" value={og} onChange={setOg} />
+          <NumField label={t("처음 비중")} value={og} onChange={setOg} />
         </Col>
         <Col>
-          <NumField label="양(L)" value={vol} onChange={setVol} />
+          <NumField label={t("양(L)")} value={vol} onChange={setVol} />
         </Col>
       </Two>
       <View style={styles.wrap}>
         {(
           [
-            ["LOW", "적게"],
-            ["MEDIUM", "보통"],
-            ["HIGH", "많이"],
+            ["LOW", t("적게")],
+            ["MEDIUM", t("보통")],
+            ["HIGH", t("많이")],
           ] as const
         ).map(([k, l]) => (
-          <Chip key={k} label={`효모 요구 ${l}`} selected={need === k} onPress={() => setNeed(k)} />
+          <Chip key={k} label={t("효모 요구 {level}", { level: l })} selected={need === k} onPress={() => setNeed(k)} />
         ))}
       </View>
       {r ? (
-        <ResultCard title={`모두 ${r.totalG}g, 4번 나눠요`} summary="제품 설명서의 최대 용량을 넘지 않게 해요.">
+        <ResultCard title={t("모두 {g}g, 4번 나눠요", { g: r.totalG })} summary={t("제품 설명서의 최대 용량을 넘지 않게 해요.")}>
           <Checklist items={r.additions.map((a, i) => ({ key: String(i), title: `${a.grams}g`, sub: a.at, state: "upcoming" as const }))} />
         </ResultCard>
       ) : null}
@@ -470,30 +470,30 @@ function Makgeolli() {
     <>
       <View style={[styles.notice, glass(p)]}>
         <Text variant="caption" color={p.muted}>
-          집에서 마실 술만 다뤄요. 증류는 다루지 않고, 팔려면 주류 제조면허가 필요해요.
+          {t("집에서 마실 술만 다뤄요. 증류는 다루지 않고, 팔려면 주류 제조면허가 필요해요.")}
         </Text>
       </View>
-      <NumField label="쌀 전체(g)" value={rice} onChange={setRice} />
+      <NumField label={t("쌀 전체(g)")} value={rice} onChange={setRice} />
       <View style={styles.wrap}>
-        <Chip label="단양주" selected={stages === 1} onPress={() => setStages(1)} />
-        <Chip label="이양주" selected={stages === 2} onPress={() => setStages(2)} />
-        <Chip label="삼양주" selected={stages === 3} onPress={() => setStages(3)} />
+        <Chip label={t("단양주")} selected={stages === 1} onPress={() => setStages(1)} />
+        <Chip label={t("이양주")} selected={stages === 2} onPress={() => setStages(2)} />
+        <Chip label={t("삼양주")} selected={stages === 3} onPress={() => setStages(3)} />
       </View>
       <Two>
         <Col>
-          <NumField label="누룩(쌀의 %)" value={nuruk} onChange={setNuruk} />
+          <NumField label={t("누룩(쌀의 %)")} value={nuruk} onChange={setNuruk} />
         </Col>
         <Col>
-          <NumField label="물(쌀의 %)" value={water} onChange={setWater} />
+          <NumField label={t("물(쌀의 %)")} value={water} onChange={setWater} />
         </Col>
       </Two>
       {r ? (
-        <ResultCard title={`물 모두 ${r.totalWaterG}g · ${r.strainDay}일째 거르기`}>
+        <ResultCard title={t("물 모두 {g}g · {day}일째 거르기", { g: r.totalWaterG, day: r.strainDay })}>
           <Checklist
             items={r.steps.map((s, i) => ({
               key: String(i),
-              title: `${s.name}: 쌀 ${s.riceG}g · 물 ${s.waterG}g${s.nurukG ? ` · 누룩 ${s.nurukG}g` : ""}`,
-              sub: s.day === 0 ? "첫날" : `${s.day}일째`,
+              title: `${s.name}: ${t("쌀 {rice}g · 물 {water}g", { rice: s.riceG, water: s.waterG })}${s.nurukG ? ` · ${t("누룩 {g}g", { g: s.nurukG })}` : ""}`,
+              sub: s.day === 0 ? t("첫날") : t("{day}일째", { day: s.day }),
               state: "upcoming" as const,
             }))}
           />

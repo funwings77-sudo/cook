@@ -93,7 +93,7 @@ public class CommerceSeeder implements ApplicationRunner {
 
     private void regionsAndTools() {
         Map<String, String> regions = Map.of("doenjang-stew", "경상도", "white-kimchi", "평안도", "home-makgeolli", "경기도",
-                "egg-yolk-carbonara", "Lazio", "soft-butter-omelette", "Normandie", "pan-seared-duck-breast", "Gascogne");
+                "egg-yolk-carbonara", "라치오", "soft-butter-omelette", "노르망디", "pan-seared-duck-breast", "가스코뉴");
         regions.forEach((slug, region) -> recipe(slug).ifPresent(r -> r.setRegion(region)));
         Map<String, List<String>> tools = Map.of(
                 "kimchi-fried-rice", List.of("프라이팬", "뒤집개"),

@@ -12,3 +12,4 @@ export * from "./tokens";
 export * from "./calc";
 export * from "./styles";
 export * from "./dishArt";
+export * from "./i18n";

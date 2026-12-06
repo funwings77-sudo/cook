@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { TesterCampaign } from "@sotdam/shared";
+import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
@@ -26,8 +27,8 @@ export function TesterCampaignCard({ c }: { c: TesterCampaign }) {
         {c.myApplication && <StatusPill tone="ok">{testerAppStatusLabel[c.myApplication.status]}</StatusPill>}
       </div>
       <h3 className="mt-1 line-clamp-2 font-serif text-[17px] font-bold leading-snug">{c.title}</h3>
-      <p className="text-[13px] text-muted">{c.brand.displayName} · {c.slots}명 모집 · 지원 {c.applicants}명</p>
-      <p className="text-[13px] text-muted">{dateText(c.applyBy)}까지 지원</p>
+      <p className="text-[13px] text-muted">{c.brand.displayName} · {t("{n}명 모집 · 지원 {applicants}명", { n: c.slots, applicants: c.applicants })}</p>
+      <p className="text-[13px] text-muted">{t("{date}까지 지원", { date: dateText(c.applyBy) })}</p>
     </Link>
   );
 }
@@ -38,24 +39,24 @@ export function TestersClient() {
   const q = useAsync(() => api.testers.list({ page }), [page, user?.id], ready);
   return (
     <Screen>
-      <PageHead title="체험단" soft="먼저 써 보고" strong="솔직하게 리뷰해요" sub="브랜드 상품을 무료로 먼저 써 보고 솔직한 리뷰를 남겨요." action={user ? <SecondaryButton href="/me/testers">내 체험단</SecondaryButton> : undefined} />
+      <PageHead title={t("체험단")} soft={t("먼저 써 보고")} strong={t("솔직하게 리뷰해요")} sub={t("브랜드 상품을 무료로 먼저 써 보고 솔직한 리뷰를 남겨요.")} action={user ? <SecondaryButton href="/me/testers">{t("내 체험단")}</SecondaryButton> : undefined} />
       <div className="mt-6">
         {!ready || q.loading ? <div className="grid grid-cols-2 gap-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-64" />)}</div>
           : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
-          : !q.data?.items.length ? <EmptyState emoji="📦" title="지금 모집하는 체험단이 없어요" body="새 모집이 열리면 여기에 보여요." />
+          : !q.data?.items.length ? <EmptyState emoji="📦" title={t("지금 모집하는 체험단이 없어요")} body={t("새 모집이 열리면 여기에 보여요.")} />
           : (
             <>
               <ul className="grid grid-cols-2 gap-3">{q.data.items.map((c) => <li key={c.id}><TesterCampaignCard c={c} /></li>)}</ul>
               {(page > 0 || (page + 1) * q.data.size < q.data.total) && (
                 <div className="mt-5 flex justify-center gap-2">
-                  <SecondaryButton disabled={page === 0} onClick={() => setPage((p) => p - 1)}>이전</SecondaryButton>
-                  <SecondaryButton disabled={(page + 1) * q.data.size >= q.data.total} onClick={() => setPage((p) => p + 1)}>다음</SecondaryButton>
+                  <SecondaryButton disabled={page === 0} onClick={() => setPage((p) => p - 1)}>{t("이전")}</SecondaryButton>
+                  <SecondaryButton disabled={(page + 1) * q.data.size >= q.data.total} onClick={() => setPage((p) => p + 1)}>{t("다음")}</SecondaryButton>
                 </div>
               )}
             </>
           )}
       </div>
-      <p className="mt-8 text-[13px] text-muted">체험단은 브랜드가 상품을 무료로 주는 광고 활동이에요. 체험단 리뷰에는 &lsquo;체험단&rsquo; 표시가 붙어요.</p>
+      <p className="mt-8 text-[13px] text-muted">{t("체험단은 브랜드가 상품을 무료로 주는 광고 활동이에요. 체험단 리뷰에는 ‘체험단’ 표시가 붙어요.")}</p>
     </Screen>
   );
 }

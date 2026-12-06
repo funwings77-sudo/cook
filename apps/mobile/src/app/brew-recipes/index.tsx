@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
-import { FERMENT_STYLES, type BatchKind, type BrewRecipe } from "@sotdam/shared";
+import { FERMENT_STYLES, type BatchKind, type BrewRecipe, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { BATCH_KINDS, batchEmoji, batchKindLabel } from "@/lib/labels";
 import { useIsAdult, useUser } from "@/lib/session";
@@ -28,8 +28,8 @@ export default function BrewRecipes() {
   const [page, setPage] = useState(0);
   const [items, setItems] = useState<BrewRecipe[]>([]);
   useEffect(() => {
-    const t = setTimeout(() => setQ(text.trim()), 300);
-    return () => clearTimeout(t);
+    const tm = setTimeout(() => setQ(text.trim()), 300);
+    return () => clearTimeout(tm);
   }, [text]);
   useEffect(() => setPage(0), [q, kind, sort]);
   const res = useAsync(
@@ -42,17 +42,17 @@ export default function BrewRecipes() {
   );
   const shown = items.filter((r) => adult || !ALCOHOL_BATCH_KINDS.includes(r.kind));
   return (
-    <Screen back title="양조 레시피" headline={{ soft: "다른 사람의 기록으로", strong: "나도 담가 봐요" }} subtitle="공유된 기록을 내 병으로 복사해 시작해요." onRefresh={() => (page === 0 ? res.reload() : setPage(0))} refreshing={false}>
-      <Field placeholder="찾기 (예: 삼양주, 사과)" value={text} onChangeText={setText} returnKeyType="search" accessibilityLabel="양조 레시피 찾기" />
+    <Screen back title={t("양조 레시피")} headline={{ soft: t("다른 사람의 기록으로"), strong: t("나도 담가 봐요") }} subtitle={t("공유된 기록을 내 병으로 복사해 시작해요.")} onRefresh={() => (page === 0 ? res.reload() : setPage(0))} refreshing={false}>
+      <Field placeholder={t("찾기 (예: 삼양주, 사과)")} value={text} onChangeText={setText} returnKeyType="search" accessibilityLabel={t("양조 레시피 찾기")} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.hscroll}>
-        <Chip label="모두" selected={!kind} onPress={() => setKind(undefined)} />
+        <Chip label={t("모두")} selected={!kind} onPress={() => setKind(undefined)} />
         {kinds.map((k) => (
           <Chip key={k} label={batchKindLabel[k]} selected={kind === k} onPress={() => setKind(kind === k ? undefined : k)} />
         ))}
       </ScrollView>
       <View style={styles.wrap}>
-        <Chip label="인기순" selected={sort === "POPULAR"} onPress={() => setSort("POPULAR")} />
-        <Chip label="새로 올라온 순" selected={sort === "NEW"} onPress={() => setSort("NEW")} />
+        <Chip label={t("인기순")} selected={sort === "POPULAR"} onPress={() => setSort("POPULAR")} />
+        <Chip label={t("새로 올라온 순")} selected={sort === "NEW"} onPress={() => setSort("NEW")} />
       </View>
       {res.loading && !items.length ? (
         <View style={{ gap: 10 }}>
@@ -68,7 +68,7 @@ export default function BrewRecipes() {
               key={r.id}
               onPress={() => router.push({ pathname: "/brew-recipes/[id]", params: { id: String(r.id) } })}
               accessibilityRole="button"
-              accessibilityLabel={`${r.name}, ${batchKindLabel[r.kind]}, 좋아요 ${r.likes}, 복사 ${r.clones}`}
+              accessibilityLabel={t("{name}, {kind}, 좋아요 {likes}, 복사 {clones}", { name: r.name, kind: batchKindLabel[r.kind], likes: r.likes, clones: r.clones })}
               style={({ pressed }) => [styles.row, glass(p), { opacity: pressed ? 0.85 : 1 }]}
             >
               <Text style={{ fontSize: 30 }}>{batchEmoji(r.kind)}</Text>
@@ -82,19 +82,19 @@ export default function BrewRecipes() {
                 <Text variant="caption" color={p.muted}>
                   {batchKindLabel[r.kind]}
                   {r.style ? ` · ${FERMENT_STYLES.find((s) => s.code === r.style)?.name ?? r.style}` : ""}
-                  {r.abv ? ` · 약 ${r.abv}%` : ""} · {r.author.displayName} · ♥ {r.likes} · 복사 {r.clones}
+                  {r.abv ? ` · ${t("약 {abv}%", { abv: r.abv })}` : ""} · {r.author.displayName} · ♥ {r.likes} · {t("복사 {n}", { n: r.clones })}
                 </Text>
               </View>
             </Pressable>
           ))}
-          {res.data && items.length < res.data.total ? <SecondaryButton label="더 보기" onPress={() => setPage((n) => n + 1)} /> : null}
+          {res.data && items.length < res.data.total ? <SecondaryButton label={t("더 보기")} onPress={() => setPage((n) => n + 1)} /> : null}
         </View>
       ) : (
-        <EmptyState icon="library-outline" title="맞는 레시피가 없어요" body="발효 병 화면의 '레시피로 공유'로 내 기록을 처음 올려 보세요." />
+        <EmptyState icon="library-outline" title={t("맞는 레시피가 없어요")} body={t("발효 병 화면의 '레시피로 공유'로 내 기록을 처음 올려 보세요.")} />
       )}
       {!adult ? (
         <Text variant="caption" color={p.muted}>
-          술 레시피는 성인 확인을 한 사람에게만 보여요.
+          {t("술 레시피는 성인 확인을 한 사람에게만 보여요.")}
         </Text>
       ) : null}
     </Screen>

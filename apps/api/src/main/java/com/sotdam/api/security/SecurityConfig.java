@@ -59,7 +59,7 @@ public class SecurityConfig {
                 // S1 커머스·마케팅: 라이브·판촉 쿠폰·체험단·상품 리뷰·바코드·매거진·레시피 도구·지역(로그인 선택)
                 .requestMatchers(HttpMethod.GET, "/api/v1/lives", "/api/v1/lives/*", "/api/v1/promotions", "/api/v1/tester-campaigns",
                         "/api/v1/tester-campaigns/*", "/api/v1/products/*", "/api/v1/products/*/reviews", "/api/v1/products/barcode/*", "/api/v1/magazine",
-                        "/api/v1/magazine/*", "/api/v1/recipes/*/tools", "/api/v1/recipes/regions").permitAll()
+                        "/api/v1/magazine/*", "/api/v1/recipes/*/tools", "/api/v1/recipes/regions", "/api/v1/recipes/themes", "/api/v1/recipes/*/guides").permitAll()
                 // 데이터 API: JWT 대신 X-Api-Key(PartnerApiKeyFilter가 확인)
                 .requestMatchers("/partner/v1/**").permitAll()
                 .requestMatchers("/api/v1/studio/**").hasAnyRole("CREATOR", "BUSINESS")

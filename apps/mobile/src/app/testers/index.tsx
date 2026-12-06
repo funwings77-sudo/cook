@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
-import type { TesterCampaign } from "@sotdam/shared";
+import { t, type TesterCampaign } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { dayLabel } from "@/lib/labels";
 import { useIsAdult, useUser } from "@/lib/session";
@@ -35,9 +35,9 @@ export default function Testers() {
   return (
     <Screen
       back
-      title="체험단"
-      headline={{ soft: "먼저 써 보고", strong: "솔직하게 리뷰해요" }}
-      right={user ? <IconCircle icon="gift-outline" label="내 체험단" onPress={() => router.push("/testers/mine")} /> : undefined}
+      title={t("체험단")}
+      headline={{ soft: t("먼저 써 보고"), strong: t("솔직하게 리뷰해요") }}
+      right={user ? <IconCircle icon="gift-outline" label={t("내 체험단")} onPress={() => router.push("/testers/mine")} /> : undefined}
       onRefresh={() => (page === 0 ? res.reload() : setPage(0))}
       refreshing={false}
     >
@@ -55,7 +55,7 @@ export default function Testers() {
               key={c.id}
               onPress={() => router.push({ pathname: "/testers/[id]", params: { id: String(c.id) } })}
               accessibilityRole="button"
-              accessibilityLabel={`${c.title}, ${c.brand.displayName}, ${testerCampaignStatusLabel[c.status]}, ${c.slots}명 모집`}
+              accessibilityLabel={`${c.title}, ${c.brand.displayName}, ${testerCampaignStatusLabel[c.status]}, ${t("{n}명 모집", { n: c.slots })}`}
               style={({ pressed }) => [styles.row, glass(p), { opacity: pressed ? 0.85 : 1 }]}
             >
               <Cover uri={c.product.imageUrl} style={styles.img} rounded={12} />
@@ -68,21 +68,21 @@ export default function Testers() {
                   {c.title}
                 </Text>
                 <Text variant="caption" color={p.muted} numberOfLines={1}>
-                  {c.brand.displayName} · {c.slots}명 모집 · 지원 {c.applicants}명
+                  {c.brand.displayName} · {t("{n}명 모집", { n: c.slots })} · {t("지원 {n}명", { n: c.applicants })}
                 </Text>
                 <Text variant="caption" color={p.muted}>
-                  {dayLabel(c.applyBy, false)}까지 지원
+                  {t("{date}까지 지원", { date: dayLabel(c.applyBy, false) })}
                 </Text>
               </View>
             </Pressable>
           ))}
-          {res.data && items.length < res.data.total ? <SecondaryButton label="더 보기" onPress={() => setPage((n) => n + 1)} /> : null}
+          {res.data && items.length < res.data.total ? <SecondaryButton label={t("더 보기")} onPress={() => setPage((n) => n + 1)} /> : null}
         </View>
       ) : (
-        <EmptyState icon="gift-outline" title="모집 중인 체험단이 없어요" body="새 체험단이 열리면 여기에 보여요." />
+        <EmptyState icon="gift-outline" title={t("모집 중인 체험단이 없어요")} body={t("새 체험단이 열리면 여기에 보여요.")} />
       )}
       <Text variant="caption" color={p.muted}>
-        체험단 리뷰에는 '체험단' 표시가 붙어요(무료로 받은 상품이라는 뜻).
+        {t("체험단 리뷰에는 '체험단' 표시가 붙어요(무료로 받은 상품이라는 뜻).")}
       </Text>
     </Screen>
   );

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { ShoppingItem, ShoppingList } from "@sotdam/shared";
-import { won } from "@sotdam/shared";
+import { won, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
@@ -24,8 +24,8 @@ export function ShoppingClient() {
   if (!user) {
     return (
       <Screen className="max-w-3xl">
-        <PageHead title="장보기" soft="레시피 재료를" strong="한 번에 장 봐요" sub="레시피에서 담은 재료를 매대별로 모아 보여 줘요." />
-        <div className="mt-6"><LoginPrompt what="레시피 재료를 장보기 목록에 모을 수 있어요" next="/shopping" /></div>
+        <PageHead title={t("장보기")} soft={t("레시피 재료를")} strong={t("한 번에 장 봐요")} sub={t("레시피에서 담은 재료를 매대별로 모아 보여 줘요.")} />
+        <div className="mt-6"><LoginPrompt what={t("레시피 재료를 장보기 목록에 모을 수 있어요")} next="/shopping" /></div>
       </Screen>
     );
   }
@@ -41,7 +41,7 @@ function Signed() {
   const [undo, setUndo] = useState<{ name: string; amount?: string } | null>(null);
   const [confirmPantry, setConfirmPantry] = useState(false);
   useEffect(() => { if (q.data) setList(q.data); }, [q.data]);
-  useEffect(() => { if (!undo) return; const t = setTimeout(() => setUndo(null), 5000); return () => clearTimeout(t); }, [undo]);
+  useEffect(() => { if (!undo) return; const tm = setTimeout(() => setUndo(null), 5000); return () => clearTimeout(tm); }, [undo]);
 
   const items = list?.items ?? [];
   const checked = items.filter((i) => i.checked);
@@ -69,15 +69,15 @@ function Signed() {
 
   return (
     <Screen>
-      <PageHead title="장보기" soft="레시피 재료를" strong="한 번에 장 봐요" sub="같은 재료는 합쳐 두었어요. 산 것은 눌러서 체크해요." />
+      <PageHead title={t("장보기")} soft={t("레시피 재료를")} strong={t("한 번에 장 봐요")} sub={t("같은 재료는 합쳐 두었어요. 산 것은 눌러서 체크해요.")} />
       <div className="mt-5">
-        <SplitView paneLabel="합계와 마켓" pane={<Pane list={list} onChange={setList} />}>
+        <SplitView paneLabel={t("합계와 마켓")} pane={<Pane list={list} onChange={setList} />}>
           <AddForm onAdd={(b) => apply(() => api.shopping.add(b))} busy={act.busy} />
           <ActionError className="mt-3" error={act.error} />
           {q.loading && !list ? <Skeleton className="mt-4 h-72" /> : q.error && !list ? <div className="mt-4"><ErrorState error={q.error} onRetry={q.reload} /></div>
             : !items.length ? (
-              <div className="mt-4"><EmptyState emoji="🛒" title="장보기 목록이 비어 있어요" body="레시피에서 ‘장보기에 담기’를 누르면 필요한 재료가 매대별로 모여요."
-                action={<SecondaryButton href="/search">레시피 찾기</SecondaryButton>} /></div>
+              <div className="mt-4"><EmptyState emoji="🛒" title={t("장보기 목록이 비어 있어요")} body={t("레시피에서 ‘장보기에 담기’를 누르면 필요한 재료가 매대별로 모여요.")}
+                action={<SecondaryButton href="/search">{t("레시피 찾기")}</SecondaryButton>} /></div>
             ) : (
               <>
                 <div className="mt-5 space-y-5">
@@ -93,23 +93,23 @@ function Signed() {
                 </div>
                 {checked.length > 0 && (
                   <div className="mt-5 grid gap-2">
-                    <SecondaryButton onClick={() => setConfirmPantry(true)}>🧊 산 것 {checked.length}개 냉장고로 옮기기</SecondaryButton>
-                    <SecondaryButton onClick={async () => { const r = await apply(() => api.shopping.clearChecked()); if (r) toast.show(`산 것 ${checked.length}개를 지웠어요`); }}>산 것 지우기</SecondaryButton>
+                    <SecondaryButton onClick={() => setConfirmPantry(true)}>{t("🧊 산 것 {n}개 냉장고로 옮기기", { n: checked.length })}</SecondaryButton>
+                    <SecondaryButton onClick={async () => { const r = await apply(() => api.shopping.clearChecked()); if (r) toast.show(t("산 것 {n}개를 지웠어요", { n: checked.length })); }}>{t("산 것 지우기")}</SecondaryButton>
                   </div>
                 )}
               </>
             )}
         </SplitView>
       </div>
-      <ConfirmCard open={confirmPantry} title="냉장고로 옮길까요?" confirmLabel="옮기기" accent={false} busy={act.busy}
-        points={[`체크한 ${checked.length}개(${checked.slice(0, 4).map((i) => i.name).join(", ")}${checked.length > 4 ? " 등" : ""})를 ‘가진 재료’에 넣어요.`, "장보기 목록에서는 지워요.", "가진 재료로 레시피를 찾을 때 바로 쓰여요."]}
+      <ConfirmCard open={confirmPantry} title={t("냉장고로 옮길까요?")} confirmLabel={t("옮기기")} accent={false} busy={act.busy}
+        points={[t("체크한 {n}개({items})를 ‘가진 재료’에 넣어요.", { n: checked.length, items: checked.slice(0, 4).map((i) => i.name).join(", ") + (checked.length > 4 ? " " + t("등") : "") }), t("장보기 목록에서는 지워요."), t("가진 재료로 레시피를 찾을 때 바로 쓰여요.")]}
         onCancel={() => setConfirmPantry(false)}
-        onConfirm={async () => { const r = await apply(() => api.shopping.checkedToPantry()); setConfirmPantry(false); if (r) toast.show("냉장고(가진 재료)로 옮겼어요"); }} />
+        onConfirm={async () => { const r = await apply(() => api.shopping.checkedToPantry()); setConfirmPantry(false); if (r) toast.show(t("냉장고(가진 재료)로 옮겼어요")); }} />
       {undo && (
         <div className="in-col fixed bottom-[100px] z-40 px-4">
           <div role="status" className="anim-fade flex items-center justify-between gap-3 rounded-full bg-inverse py-1 pl-5 pr-3 text-inverse-fg shadow-soft">
-            <span className="text-[15px]">{undo.name}을(를) 지웠어요</span>
-            <button type="button" onClick={restore} className="min-h-12 px-2 font-bold underline">되돌리기</button>
+            <span className="text-[15px]">{t("{name}을(를) 지웠어요", { name: undo.name })}</span>
+            <button type="button" onClick={restore} className="min-h-12 px-2 font-bold underline">{t("되돌리기")}</button>
           </div>
         </div>
       )}
@@ -130,9 +130,9 @@ function AddForm({ onAdd, busy }: { onAdd: (b: { name: string; amount?: string }
   }
   return (
     <form onSubmit={submit} className="flex gap-2">
-      <label className="flex-1"><span className="sr-only">사야 할 것</span><input className={inputCls} value={name} maxLength={40} onChange={(e) => setName(e.target.value)} placeholder="사야 할 것 (예: 두부)" /></label>
-      <label className="w-24"><span className="sr-only">양</span><input className={inputCls} value={amount} maxLength={20} onChange={(e) => setAmount(e.target.value)} placeholder="양" /></label>
-      <SecondaryButton type="submit" disabled={busy || !name.trim()} className="h-14">넣기</SecondaryButton>
+      <label className="flex-1"><span className="sr-only">{t("사야 할 것")}</span><input className={inputCls} value={name} maxLength={40} onChange={(e) => setName(e.target.value)} placeholder={t("사야 할 것 (예: 두부)")} /></label>
+      <label className="w-24"><span className="sr-only">{t("양")}</span><input className={inputCls} value={amount} maxLength={20} onChange={(e) => setAmount(e.target.value)} placeholder={t("양")} /></label>
+      <SecondaryButton type="submit" disabled={busy || !name.trim()} className="h-14">{t("넣기")}</SecondaryButton>
     </form>
   );
 }
@@ -145,29 +145,29 @@ function Row({ it, onToggle, onRemove, onSave }: { it: ShoppingItem; onToggle: (
     return (
       <li className="py-2">
         <form className="flex flex-wrap gap-2 px-2" onSubmit={async (e) => { e.preventDefault(); const r = await onSave({ name: name.trim() || it.name, amount: amount.trim() }); if (r) setEdit(false); }}>
-          <label className="min-w-32 flex-1"><span className="sr-only">이름</span><input className={`${inputCls} h-12`} value={name} onChange={(e) => setName(e.target.value)} /></label>
-          <label className="w-24"><span className="sr-only">양</span><input className={`${inputCls} h-12`} value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="양" /></label>
-          <button type="submit" className="h-12 rounded-full bg-sage px-4 font-bold text-on-sage">저장</button>
-          <button type="button" onClick={() => setEdit(false)} className="h-12 px-3 font-bold text-muted">취소</button>
+          <label className="min-w-32 flex-1"><span className="sr-only">{t("이름")}</span><input className={`${inputCls} h-12`} value={name} onChange={(e) => setName(e.target.value)} /></label>
+          <label className="w-24"><span className="sr-only">{t("양")}</span><input className={`${inputCls} h-12`} value={amount} onChange={(e) => setAmount(e.target.value)} placeholder={t("양")} /></label>
+          <button type="submit" className="h-12 rounded-full bg-sage px-4 font-bold text-on-sage">{t("저장")}</button>
+          <button type="button" onClick={() => setEdit(false)} className="h-12 px-3 font-bold text-muted">{t("취소")}</button>
         </form>
       </li>
     );
   }
   return (
     <li className="flex items-center gap-1 py-1">
-      <button type="button" aria-pressed={it.checked} aria-label={`${it.name} ${it.checked ? "안 산 것으로" : "샀어요"}`} onClick={onToggle} className="flex h-12 w-12 shrink-0 items-center justify-center">
+      <button type="button" aria-pressed={it.checked} aria-label={it.checked ? t("{name} 안 산 것으로", { name: it.name }) : t("{name} 샀어요", { name: it.name })} onClick={onToggle} className="flex h-12 w-12 shrink-0 items-center justify-center">
         <span className={`flex h-6 w-6 items-center justify-center rounded-full ${it.checked ? "bg-olive text-white" : "border-2 border-white/30"}`}>{it.checked && <CheckIcon size={14} strokeWidth={3} />}</span>
       </button>
-      <button type="button" onClick={() => setEdit(true)} className={`min-h-12 min-w-0 flex-1 py-1 text-left ${it.checked ? "text-muted line-through" : ""}`} aria-label={`${it.name} 고치기`}>
+      <button type="button" onClick={() => setEdit(true)} className={`min-h-12 min-w-0 flex-1 py-1 text-left ${it.checked ? "text-muted line-through" : ""}`} aria-label={t("{name} 고치기", { name: it.name })}>
         <span className="block text-[16px]">{it.name}{it.amount && <span className="ml-1.5 text-[14px] text-muted">{it.amount}</span>}{it.grams ? <span className="ml-1 text-[13px] text-muted">({it.grams}g)</span> : null}</span>
         {(it.recipes.length > 0 || it.product) && (
           <span className="block truncate text-[12px] text-muted">
-            {it.recipes.map((r) => r.title).join(" · ")}{it.product ? `${it.recipes.length ? " · " : ""}마켓: ${it.product.title} ${won(it.product.priceKrw)}` : ""}
+            {it.recipes.map((r) => r.title).join(" · ")}{it.product ? (it.recipes.length ? " · " : "") + t("마켓: {title} {price}", { title: it.product.title, price: won(it.product.priceKrw) }) : ""}
           </span>
         )}
       </button>
       {it.estPriceKrw !== undefined && <span className="shrink-0 text-[13px] text-muted">{won(it.estPriceKrw)}</span>}
-      <button type="button" aria-label={`${it.name} 지우기`} onClick={onRemove} className="flex h-12 w-12 shrink-0 items-center justify-center text-muted"><XIcon size={18} /></button>
+      <button type="button" aria-label={t("{name} 지우기", { name: it.name })} onClick={onRemove} className="flex h-12 w-12 shrink-0 items-center justify-center text-muted"><XIcon size={18} /></button>
     </li>
   );
 }
@@ -187,9 +187,9 @@ function Pane({ list, onChange }: { list: ShoppingList | null; onChange: (l: Sho
     setMsg(null);
     const res = await act.run(() => api.shopping.cartItems());
     if (!res) return;
-    if (!res.length) { setMsg("마켓 상품이 연결된 재료가 없어요."); return; }
+    if (!res.length) { setMsg(t("마켓 상품이 연결된 재료가 없어요.")); return; }
     const byId = new Map(items.filter((i) => i.product).map((i) => [i.product!.id, i.product!]));
-    setLines(res.map((r) => ({ ...r, title: byId.get(r.productId)?.title ?? `상품 ${r.productId}`, priceKrw: byId.get(r.productId)?.priceKrw ?? 0 })));
+    setLines(res.map((r) => ({ ...r, title: byId.get(r.productId)?.title ?? t("상품 {id}", { id: r.productId }), priceKrw: byId.get(r.productId)?.priceKrw ?? 0 })));
     setConfirm(true);
   }
   function toCart() {
@@ -208,34 +208,34 @@ function Pane({ list, onChange }: { list: ShoppingList | null; onChange: (l: Sho
   return (
     <div className="space-y-4">
       <section className="rounded-[18px] glass p-5">
-        <p className="text-[14px] text-muted">남은 재료 {left}개</p>
+        <p className="text-[14px] text-muted">{t("남은 재료 {n}개", { n: left })}</p>
         <p className="mt-1 flex items-center gap-2 text-[24px] font-extrabold">{won(list?.estTotalKrw ?? 0)} <EstimateTag /></p>
-        <p className="text-[13px] text-muted">시장 평균가로 셈한 예상 금액이에요.</p>
+        <p className="text-[13px] text-muted">{t("시장 평균가로 셈한 예상 금액이에요.")}</p>
       </section>
       <section className="rounded-[18px] glass p-5">
-        <h2 className="font-extrabold">마켓에서 사기</h2>
-        <p className="mt-1 text-[14px] text-muted">마켓 상품이 연결된 재료를 장바구니에 한 번에 담아요.</p>
-        <div className="mt-3"><PrimaryButton onClick={loadCart} disabled={act.busy || !items.length}>{act.busy ? "확인하는 중…" : "마켓에서 사기"}</PrimaryButton></div>
+        <h2 className="font-extrabold">{t("마켓에서 사기")}</h2>
+        <p className="mt-1 text-[14px] text-muted">{t("마켓 상품이 연결된 재료를 장바구니에 한 번에 담아요.")}</p>
+        <div className="mt-3"><PrimaryButton onClick={loadCart} disabled={act.busy || !items.length}>{act.busy ? t("확인하는 중…") : t("마켓에서 사기")}</PrimaryButton></div>
         {msg && <p role="status" className="mt-2 text-[14px]">{msg}</p>}
         <ActionError className="mt-2" error={act.error} />
         {checkout.error && <p role="alert" className="mt-2 font-semibold">{checkout.error}</p>}
       </section>
-      <ConfirmCard open={confirm} title="이 상품으로 주문할까요?" confirmLabel={`${won(pay)} 주문하기`} busy={checkout.busy}
+      <ConfirmCard open={confirm} title={t("이 상품으로 주문할까요?")} confirmLabel={t("{price} 주문하기", { price: won(pay) })} busy={checkout.busy}
         points={[
           ...(lines ?? []).slice(0, 5).map((l) => `${l.title} × ${l.qty} · ${won(l.priceKrw * l.qty)}`),
-          ...((lines?.length ?? 0) > 5 ? [`그 밖에 ${(lines?.length ?? 0) - 5}개`] : []),
+          ...((lines?.length ?? 0) > 5 ? [t("그 밖에 {n}개", { n: (lines?.length ?? 0) - 5 })] : []),
           ...(coupons.node ? [coupons.node] : []),
-          ...(coupons.discount ? [`쿠폰 할인 −${won(coupons.discount)} (최종 금액은 결제 페이지에서 확인해요)`] : []),
-          "결제 페이지에서 한 번 더 확인해요. 배송비는 판매자 안내를 따라요.",
+          ...(coupons.discount ? [t("쿠폰 할인 −{price} (최종 금액은 결제 페이지에서 확인해요)", { price: won(coupons.discount) })] : []),
+          t("결제 페이지에서 한 번 더 확인해요. 배송비는 판매자 안내를 따라요."),
         ]}
         onCancel={() => setConfirm(false)}
         onConfirm={async () => {
           if (!lines) return;
           await checkout.start({ kind: "ORDER", items: lines.map((l) => ({ productId: l.productId, qty: l.qty })), couponIds: coupons.couponIds.length ? coupons.couponIds : undefined }, {
-            loggedIn: !!user, onDone: () => { setConfirm(false); coupons.reset(); setMsg("주문했어요. 산 재료는 체크해 두세요."); void api.shopping.get().then(onChange, () => undefined); },
+            loggedIn: !!user, onDone: () => { setConfirm(false); coupons.reset(); setMsg(t("주문했어요. 산 재료는 체크해 두세요.")); void api.shopping.get().then(onChange, () => undefined); },
           });
         }} />
-      {lines && <p className="text-[14px]"><button type="button" onClick={() => { toCart(); setMsg("장바구니에 담았어요."); }} className="min-h-12 font-semibold underline">대신 장바구니에 담기</button> · <Link href="/shop" className="font-semibold underline">장바구니 보기</Link></p>}
+      {lines && <p className="text-[14px]"><button type="button" onClick={() => { toCart(); setMsg(t("장바구니에 담았어요.")); }} className="min-h-12 font-semibold underline">{t("대신 장바구니에 담기")}</button> · <Link href="/shop" className="font-semibold underline">{t("장바구니 보기")}</Link></p>}
     </div>
   );
 }

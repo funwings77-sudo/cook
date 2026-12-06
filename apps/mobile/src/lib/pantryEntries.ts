@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { COMMON_SEASONINGS, type Allergen, type CookingMethod, type Course, type Diet, type PantryEntry, type PantryZone } from "@sotdam/shared";
+import { localized, tk } from "@sotdam/shared";
 import { api } from "./api";
 import { pantryStore } from "./offline";
 import { sessionStore } from "./session";
@@ -36,12 +37,12 @@ export const DEFAULT_COOKNOW_OPTIONS: CookNowOptions = {
 export const cookNowOptionsStore = createPersistedStore<CookNowOptions>("sotdam.cooknow.options.v5", DEFAULT_COOKNOW_OPTIONS);
 
 export const ZONES: { key: PantryZone; label: string; icon: "snow-outline" | "cube-outline" | "home-outline" | "flask-outline" }[] = [
-  { key: "FRIDGE", label: "냉장고", icon: "cube-outline" },
-  { key: "FREEZER", label: "냉동실", icon: "snow-outline" },
-  { key: "ROOM", label: "실온", icon: "home-outline" },
-  { key: "SEASONING", label: "양념", icon: "flask-outline" },
+  { key: "FRIDGE", label: tk("냉장고"), icon: "cube-outline" },
+  { key: "FREEZER", label: tk("냉동실"), icon: "snow-outline" },
+  { key: "ROOM", label: tk("실온"), icon: "home-outline" },
+  { key: "SEASONING", label: tk("양념"), icon: "flask-outline" },
 ];
-export const zoneLabel: Record<PantryZone, string> = { FRIDGE: "냉장고", FREEZER: "냉동실", ROOM: "실온", SEASONING: "양념" };
+export const zoneLabel: Record<PantryZone, string> = localized({ FRIDGE: "냉장고", FREEZER: "냉동실", ROOM: "실온", SEASONING: "양념" });
 
 const SEASONING_SET = new Set<string>(COMMON_SEASONINGS);
 const norm = (s: string) => s.replace(/\s/g, "").toLowerCase();

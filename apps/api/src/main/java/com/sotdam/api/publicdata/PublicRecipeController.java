@@ -58,10 +58,18 @@ public class PublicRecipeController {
     @Transactional(readOnly = true)
     public ResponseEntity<List<RecipeCredit>> credits() {
         List<RecipeCredit> out = new ArrayList<>();
-        for (Object[] row : em.createQuery("select r.sourceKind, r.sourceName, r.sourceLicense, r.sourceUrl, r.sourceAttribution, count(r) from Recipe r "
+        // 레시피마다 원문 주소·제공자 문구가 다른 출처(일본 향토요리·김치 등)도 한 줄로: 출처 이름으로 묶고, 주소·문구는 출처 대표값을 쓴다
+        Map<String, PublicRecipeFile.SourceMeta> meta = new HashMap<>();
+        var last = runs.findFirstByOrderByIdDesc().orElse(null); // 마지막 가져오기 때 저장한 머리말(큰 파일을 다시 읽지 않게)
+        PublicRecipeFile header = last != null && last.getSummaryJson() != null ? Json.read(last.getSummaryJson(), PublicRecipeFile.class) : null;
+        if (header != null && header.sources() != null) for (var m : header.sources()) meta.put(m.name(), m);
+        for (Object[] row : em.createQuery("select r.sourceKind, r.sourceName, r.sourceLicense, min(r.sourceUrl), min(r.sourceAttribution), count(r) from Recipe r "
                 + "where r.sourceKind is not null and r.status = 'PUBLISHED' "
-                + "group by r.sourceKind, r.sourceName, r.sourceLicense, r.sourceUrl, r.sourceAttribution", Object[].class).getResultList())
-            out.add(new RecipeCredit((String) row[0], (String) row[1], (String) row[2], (String) row[3], (String) row[4], ((Number) row[5]).longValue()));
+                + "group by r.sourceKind, r.sourceName, r.sourceLicense", Object[].class).getResultList()) {
+            var m = meta.get((String) row[1]);
+            out.add(new RecipeCredit((String) row[0], (String) row[1], (String) row[2], m != null && m.url() != null ? m.url() : (String) row[3],
+                    m != null && m.attribution() != null ? m.attribution() : (String) row[4], ((Number) row[5]).longValue()));
+        }
         out.sort(Comparator.comparingLong(RecipeCredit::count).reversed().thenComparing(RecipeCredit::name));
         return ResponseEntity.ok().cacheControl(CacheControl.maxAge(Duration.ofMinutes(10)).cachePublic()).body(out);
     }

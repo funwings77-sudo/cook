@@ -191,7 +191,10 @@ public class PublicRecipeImporter {
         boolean fresh = r == null;
         if (fresh) {
             r = new Recipe();
-            r.setSlug("pub-" + it.originalId().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9-]+", "-"));
+            String base = it.originalId().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9-]+", "-");
+            // 한글 같은 글자가 빠져 같은 주소가 되지 않게(기존 주소는 그대로): 그런 글자가 있으면 짧은 해시를 붙인다
+            if (!it.originalId().matches("[!-~]+")) base = base.replaceAll("-+$", "") + "-" + sha256(it.originalId().getBytes(StandardCharsets.UTF_8)).substring(0, 8);
+            r.setSlug("pub-" + base);
             r.setCreatorId(creatorId);
             r.setStatus("PUBLISHED");
             r.setPublishedAt(Instant.now());
@@ -200,6 +203,11 @@ public class PublicRecipeImporter {
         PublicRecipeFile.Source src = it.source();
         r.setTitle(cut(it.title().trim(), 160));
         r.setCountry(it.country() != null && it.country().matches("[A-Z]{2}") ? it.country() : "ZZ");
+        // 나라 안 지역: 원본에 없어서 이름에 지역이 분명할 때만 붙인다(사람이 정한 지역은 그대로 둔다)
+        if (it.region() != null && !it.region().isBlank()) r.setRegion(cut(it.region().trim(), 60));
+        else if (r.getRegion() == null || r.getRegion().isBlank()) r.setRegion(RegionGuess.guess(r.getCountry(), r.getTitle()));
+        r.setThemes(com.sotdam.api.recipe.RecipeThemes.encode(it.themes() == null ? List.of()
+                : it.themes().stream().filter(com.sotdam.api.recipe.RecipeThemes.CODES::contains).toList()));
         r.setCategory(CATEGORIES.contains(it.category()) ? it.category() : "COOKING");
         r.setDifficulty(LEVELS.contains(it.level()) ? it.level() : "MEDIUM");
         r.setTotalMinutes(it.minutes() == null || it.minutes() <= 0 ? 30 : it.minutes());

@@ -1,4 +1,4 @@
-import { parseAmount, scaleGrams, toGrams, type Ingredient } from "@sotdam/shared";
+import { parseAmount, scaleGrams, t, toGrams, type Ingredient } from "@sotdam/shared";
 
 const FRACTIONS: [number, string][] = [[0.25, "1/4"], [0.33, "1/3"], [0.5, "1/2"], [0.67, "2/3"], [0.75, "3/4"]];
 
@@ -6,10 +6,10 @@ const FRACTIONS: [number, string][] = [[0.25, "1/4"], [0.33, "1/3"], [0.5, "1/2"
 export function niceNumber(n: number): string {
   const whole = Math.floor(n + 1e-6);
   const frac = n - whole;
-  if (frac < 0.12) return String(whole || (n > 0 ? "조금" : 0));
+  if (frac < 0.12) return String(whole || (n > 0 ? t("조금") : 0));
   if (frac > 0.88) return String(whole + 1);
   const f = FRACTIONS.reduce((a, b) => (Math.abs(b[0] - frac) < Math.abs(a[0] - frac) ? b : a));
-  return whole ? `${whole}과 ${f[1]}` : f[1];
+  return whole ? t("{whole}과 {frac}", { whole, frac: f[1] }) : f[1];
 }
 
 /** 인분이 바뀌면 가정 계량도 같은 비율로("2개" ×1.5 → "3개"). 못 읽는 표기는 "×1.5"를 붙인다. */
@@ -26,7 +26,7 @@ export function gramsOf(i: Ingredient, from: number, to: number): string | null 
   const p = parseAmount(i.household);
   if (!p) return null;
   const g = toGrams(p.amount, p.unit);
-  return g === null ? null : `약 ${scaleGrams(g, from, to)}g`;
+  return g === null ? null : t("약 {g}g", { g: scaleGrams(g, from, to) });
 }
 
 export function amountText(i: Ingredient, mode: "HOUSEHOLD" | "METRIC", from: number, to: number): string {

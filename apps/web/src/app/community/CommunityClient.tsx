@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Board, RecipeCard, Thread } from "@sotdam/shared";
+import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync, useDebounced } from "@/lib/hooks";
@@ -66,61 +67,61 @@ export function CommunityClient() {
 
   return (
     <Screen className="max-w-3xl">
-      <PageHead title="커뮤니티" soft="막히면 묻고," strong="아는 건 나눠요" sub="막히는 곳을 물어보고, 아는 걸 나눠요."
-        action={<button type="button" onClick={openAsk} className="min-h-12 shrink-0 rounded-[18px] bg-sage px-5 font-bold text-on-sage">질문하기</button>} />
+      <PageHead title={t("커뮤니티")} soft={t("막히면 묻고,")} strong={t("아는 건 나눠요")} sub={t("막히는 곳을 물어보고, 아는 걸 나눠요.")}
+        action={<button type="button" onClick={openAsk} className="min-h-12 shrink-0 rounded-[18px] bg-sage px-5 font-bold text-on-sage">{t("질문하기")}</button>} />
       <label className="mt-5 flex h-14 items-center gap-3 rounded-[18px] bg-stone px-5">
         <SearchIcon size={20} className="text-muted" />
-        <span className="sr-only">질문 찾기</span>
-        <input value={text} onChange={(e) => setText(e.target.value)} type="search" placeholder="예: 반죽이 안 부풀어요" className="h-full flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted" />
+        <span className="sr-only">{t("질문 찾기")}</span>
+        <input value={text} onChange={(e) => setText(e.target.value)} type="search" placeholder={t("예: 반죽이 안 부풀어요")} className="h-full flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted" />
       </label>
-      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="게시판">
-        <Chip selected={board === null} onClick={() => setBoard(null)}>전체</Chip>
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t("게시판")}>
+        <Chip selected={board === null} onClick={() => setBoard(null)}>{t("전체")}</Chip>
         {BOARDS.map((b) => <Chip key={b} selected={board === b} onClick={() => setBoard(b)}>{boardLabel[b]}</Chip>)}
       </div>
       <div className="mt-2 flex flex-wrap gap-2">
-        <Chip selected={expert} onClick={() => setExpert((v) => !v)}>전문가 상담만</Chip>
-        {user && <Chip selected={mine} onClick={() => setMine((v) => !v)}>내 글</Chip>}
+        <Chip selected={expert} onClick={() => setExpert((v) => !v)}>{t("전문가 상담만")}</Chip>
+        {user && <Chip selected={mine} onClick={() => setMine((v) => !v)}>{t("내 글")}</Chip>}
       </div>
 
       <div className="mt-6">
-        {loading && !items.length ? <Skeleton className="h-80" /> : error && !items.length ? <ErrorState error={error} onRetry={() => setTick((t) => t + 1)} />
-          : !items.length ? <EmptyState emoji="💬" title={mine ? "아직 쓴 글이 없어요" : "맞는 질문이 없어요"} body="궁금한 걸 처음으로 물어봐요." />
+        {loading && !items.length ? <Skeleton className="h-80" /> : error && !items.length ? <ErrorState error={error} onRetry={() => setTick((n) => n + 1)} />
+          : !items.length ? <EmptyState emoji="💬" title={mine ? t("아직 쓴 글이 없어요") : t("맞는 질문이 없어요")} body={t("궁금한 걸 처음으로 물어봐요.")} />
           : (
             <>
               <ul className="divide-y divide-line rounded-[18px] glass">
-                {items.map((t) => <ThreadRow key={t.id} t={t} />)}
+                {items.map((th) => <ThreadRow key={th.id} t={th} />)}
               </ul>
               {items.length < total && (
-                <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[18px] glass font-bold disabled:opacity-50">{loading ? "불러오는 중…" : "더 보기"}</button>
+                <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[18px] glass font-bold disabled:opacity-50">{loading ? t("불러오는 중…") : t("더 보기")}</button>
               )}
             </>
           )}
       </div>
       <AskSheet open={askOpen} onClose={() => setAskOpen(false)} initialRecipeId={askRecipeId} defaultBoard={board ?? "COOKING"}
-        onDone={(t) => { setAskOpen(false); router.push(`/community/${t.id}`); }} />
+        onDone={(th) => { setAskOpen(false); router.push(`/community/${th.id}`); }} />
     </Screen>
   );
 }
 
-function ThreadRow({ t }: { t: Thread }) {
+function ThreadRow({ t: th }: { t: Thread }) {
   return (
     <li>
-      <Link href={`/community/${t.id}`} className="flex gap-3 px-4 py-4">
+      <Link href={`/community/${th.id}`} className="flex gap-3 px-4 py-4">
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-1.5 text-[12px] font-bold">
-            <span className="rounded-full bg-stone px-2 leading-5">{boardLabel[t.board]}</span>
-            {t.expertRequested && <span className="rounded-full bg-olive px-2 leading-5 text-white">전문가 상담</span>}
-            {t.acceptedAnswerId && <span className="text-olive dark:text-ok">✓ 채택됨</span>}
+            <span className="rounded-full bg-stone px-2 leading-5">{boardLabel[th.board]}</span>
+            {th.expertRequested && <span className="rounded-full bg-olive px-2 leading-5 text-white">{t("전문가 상담")}</span>}
+            {th.acceptedAnswerId && <span className="text-olive dark:text-ok">✓ {t("채택됨")}</span>}
           </span>
-          <span className="mt-1 block font-bold leading-snug">{t.title}</span>
-          <span className="line-clamp-1 block text-[14px] text-muted">{t.body}</span>
+          <span className="mt-1 block font-bold leading-snug">{th.title}</span>
+          <span className="line-clamp-1 block text-[14px] text-muted">{th.body}</span>
           <span className="mt-1 flex flex-wrap items-center gap-2 text-[13px] text-muted">
-            <UserName u={t.author} /> · {dateText(t.createdAt)} · 답변 {t.answerCount}{t.recipe ? ` · ${t.recipe.title}` : ""}
+            <UserName u={th.author} /> · {dateText(th.createdAt)} · {t("답변 {n}", { n: th.answerCount })}{th.recipe ? ` · ${th.recipe.title}` : ""}
           </span>
         </span>
-        {t.photoUrls[0] && (
+        {th.photoUrls[0] && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={t.photoUrls[0]} alt="" loading="lazy" className="h-16 w-16 shrink-0 rounded-[14px] object-cover" />
+          <img src={th.photoUrls[0]} alt="" loading="lazy" className="h-16 w-16 shrink-0 rounded-[14px] object-cover" />
         )}
       </Link>
     </li>
@@ -143,61 +144,61 @@ function AskSheet({ open, onClose, onDone, initialRecipeId, defaultBoard }: { op
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    const t = await act.run(async () => {
+    const th = await act.run(async () => {
       const ids: string[] = [];
       for (const f of files) ids.push((await uploadFile(f, "COMMUNITY")).id);
       return api.community.ask({ board, title: title.trim(), body: body.trim(), recipeId: recipe?.id, photoUploadIds: ids.length ? ids : undefined, expertRequested: expert || undefined });
     });
-    if (t) { setTitle(""); setBody(""); setFiles([]); setExpert(false); onDone(t); }
+    if (th) { setTitle(""); setBody(""); setFiles([]); setExpert(false); onDone(th); }
   }
 
   return (
-    <Sheet open={open} onClose={onClose} title="질문하기">
+    <Sheet open={open} onClose={onClose} title={t("질문하기")}>
       <form onSubmit={submit} className="space-y-4">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="게시판">
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t("게시판")}>
           {BOARDS.map((b) => <Chip key={b} selected={board === b} onClick={() => setBoard(b)}>{boardLabel[b]}</Chip>)}
         </div>
-        <label className="block"><span className="mb-1 block text-[15px] font-bold">제목</span>
-          <input className={inputCls} required maxLength={80} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="한 줄로 궁금한 점" /></label>
-        <label className="block"><span className="mb-1 block text-[15px] font-bold">내용</span>
-          <textarea required rows={5} maxLength={3000} value={body} onChange={(e) => setBody(e.target.value)} placeholder="무엇을 했고, 어떻게 됐는지 적으면 답이 빨라요"
+        <label className="block"><span className="mb-1 block text-[15px] font-bold">{t("제목")}</span>
+          <input className={inputCls} required maxLength={80} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("한 줄로 궁금한 점")} /></label>
+        <label className="block"><span className="mb-1 block text-[15px] font-bold">{t("내용")}</span>
+          <textarea required rows={5} maxLength={3000} value={body} onChange={(e) => setBody(e.target.value)} placeholder={t("무엇을 했고, 어떻게 됐는지 적으면 답이 빨라요")}
             className="w-full rounded-[14px] border border-line bg-stone p-4 text-[16px] outline-none focus:border-fg" /></label>
         <div>
-          <p className="mb-1 text-[15px] font-bold">관련 레시피(선택)</p>
+          <p className="mb-1 text-[15px] font-bold">{t("관련 레시피(선택)")}</p>
           {recipe ? (
             <p className="flex items-center gap-2 text-[15px]"><span className="rounded-full bg-stone px-3 py-1 font-semibold">{recipe.title}</span>
-              <button type="button" onClick={() => setRecipe(null)} aria-label="레시피 빼기" className="flex h-12 w-12 items-center justify-center"><XIcon size={16} /></button></p>
+              <button type="button" onClick={() => setRecipe(null)} aria-label={t("레시피 빼기")} className="flex h-12 w-12 items-center justify-center"><XIcon size={16} /></button></p>
           ) : (
             <>
-              <input className={inputCls} type="search" value={rq} onChange={(e) => setRq(e.target.value)} placeholder="레시피 이름" aria-label="관련 레시피 찾기" />
+              <input className={inputCls} type="search" value={rq} onChange={(e) => setRq(e.target.value)} placeholder={t("레시피 이름")} aria-label={t("관련 레시피 찾기")} />
               {drq && found.data && (
                 <ul className="mt-1 divide-y divide-line rounded-[14px] glass">
                   {found.data.items.map((r) => <li key={r.id}><button type="button" onClick={() => { setRecipe(r); setRq(""); }} className="min-h-12 w-full px-3 text-left text-[15px]">{r.title}</button></li>)}
-                  {!found.data.items.length && <li className="px-3 py-2 text-[14px] text-muted">맞는 레시피가 없어요</li>}
+                  {!found.data.items.length && <li className="px-3 py-2 text-[14px] text-muted">{t("맞는 레시피가 없어요")}</li>}
                 </ul>
               )}
             </>
           )}
         </div>
         <div>
-          <p className="mb-1 text-[15px] font-bold">사진(4장까지)</p>
+          <p className="mb-1 text-[15px] font-bold">{t("사진(4장까지)")}</p>
           <div className="flex flex-wrap items-center gap-2">
             {files.map((f, i) => (
               <span key={i} className="relative h-16 w-16 overflow-hidden rounded-[10px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={URL.createObjectURL(f)} alt={`사진 ${i + 1}`} className="h-full w-full object-cover" />
-                <button type="button" onClick={() => setFiles(files.filter((_, n) => n !== i))} aria-label={`사진 ${i + 1} 빼기`} className="absolute inset-0 flex items-start justify-end bg-black/0 p-0.5"><span className="rounded-full bg-black/60 p-1 text-white"><XIcon size={12} /></span></button>
+                <img src={URL.createObjectURL(f)} alt={t("사진 {n}", { n: i + 1 })} className="h-full w-full object-cover" />
+                <button type="button" onClick={() => setFiles(files.filter((_, n) => n !== i))} aria-label={t("사진 {n} 빼기", { n: i + 1 })} className="absolute inset-0 flex items-start justify-end bg-black/0 p-0.5"><span className="rounded-full bg-black/60 p-1 text-white"><XIcon size={12} /></span></button>
               </span>
             ))}
-            {files.length < 4 && <FilePick multiple accept="image/jpeg,image/png,image/webp,image/heic" label="📷 사진" onPick={(fs) => setFiles([...files, ...fs].slice(0, 4))} />}
+            {files.length < 4 && <FilePick multiple accept="image/jpeg,image/png,image/webp,image/heic" label={`📷 ${t("사진")}`} onPick={(fs) => setFiles([...files, ...fs].slice(0, 4))} />}
           </div>
         </div>
         <label className="flex min-h-12 items-start justify-between gap-3 rounded-[14px] glass p-3">
-          <span><span className="block font-bold">전문가에게 묻기</span><span className="block text-[13px] text-muted">구독 회원은 검수 크리에이터가 48시간 안에 답해요.</span></span>
+          <span><span className="block font-bold">{t("전문가에게 묻기")}</span><span className="block text-[13px] text-muted">{t("구독 회원은 검수 크리에이터가 48시간 안에 답해요.")}</span></span>
           <input type="checkbox" checked={expert} onChange={(e) => setExpert(e.target.checked)} className="mt-1 h-6 w-6" />
         </label>
-        <ActionError error={act.error} planReason="전문가에게 묻기는 구독 회원만 쓸 수 있어요. 글은 그대로 남아 있으니, 끄고 일반 질문으로 올릴 수도 있어요." />
-        <PrimaryButton type="submit" disabled={act.busy || !title.trim() || !body.trim()}>{act.busy ? "올리는 중…" : "질문 올리기"}</PrimaryButton>
+        <ActionError error={act.error} planReason={t("전문가에게 묻기는 구독 회원만 쓸 수 있어요. 글은 그대로 남아 있으니, 끄고 일반 질문으로 올릴 수도 있어요.")} />
+        <PrimaryButton type="submit" disabled={act.busy || !title.trim() || !body.trim()}>{act.busy ? t("올리는 중…") : t("질문 올리기")}</PrimaryButton>
       </form>
     </Sheet>
   );

@@ -5,6 +5,7 @@ import { Providers } from "./providers";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { SITE_URL } from "@/lib/config";
+import { t } from "@sotdam/shared";
 
 const sans = Noto_Sans_KR({ subsets: ["latin"], weight: ["400", "500", "700", "800"], variable: "--font-noto-sans", display: "swap" });
 const serif = Noto_Serif_KR({ subsets: ["latin"], weight: ["700"], variable: "--font-noto-serif", display: "swap" });
@@ -32,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           {/* 화면 폭과 상관없이 가운데 폭 440px 기둥 하나(DESIGN §10.1, §11 유지) */}
           <div className="app-col">
-            <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-paper focus:p-3">본문으로 건너뛰기</a>
+            <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-paper focus:p-3">{t("본문으로 건너뛰기")}</a>
             <div id="main">{children}</div>
             <Footer />
             <Nav />

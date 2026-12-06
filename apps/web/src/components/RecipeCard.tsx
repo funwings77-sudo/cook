@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { AdSlot, RecipeCard as Card } from "@sotdam/shared";
-import { won } from "@sotdam/shared";
+import { won, t } from "@sotdam/shared";
 import { Cover } from "./Cover";
 import { country, flag, level, minutesText } from "@/lib/format";
 import { api } from "@/lib/api";
@@ -41,7 +41,7 @@ export const hasPhoto = (r: { coverUrl?: string | null }) => !!r.coverUrl && r.c
 export function oneLine(r: Card): string {
   const s = (r as Card & { summary?: string }).summary;
   if (s && s.trim()) return s.trim();
-  return [`${flag(r.country)} ${country(r.country)}`, level(r.level), r.costPerServingKrw ? `1인분 ${won(r.costPerServingKrw)}` : null, r.region].filter(Boolean).join(" · ");
+  return [`${flag(r.country)} ${country(r.country)}`, level(r.level), r.costPerServingKrw ? t("1인분 {price}", { price: won(r.costPerServingKrw) }) : null, r.region].filter(Boolean).join(" · ");
 }
 
 /** 카드 위 원형 하트(저장). 로그인 안 했으면 로그인 화면으로. 카드 링크와 겹치지 않게 형제 요소로 둔다. */
@@ -68,10 +68,10 @@ export function useSaved(r: { id: number; slug: string }) {
 export function SavePill({ r }: { r: Card }) {
   const { saved, toggle } = useSaved(r);
   return (
-    <button type="button" onClick={toggle} aria-pressed={saved} aria-label={saved ? `${r.title} 저장 빼기` : `${r.title} 저장하기`}
+    <button type="button" onClick={toggle} aria-pressed={saved} aria-label={saved ? t("{title} 저장 빼기", { title: r.title }) : t("{title} 저장하기", { title: r.title })}
       className="flex min-h-12 shrink-0 items-center">
       <span className={`inline-flex h-9 items-center gap-1.5 rounded-full border border-sage px-3.5 text-[14px] font-bold ${saved ? "bg-sage text-on-sage" : "text-sage"}`}>
-        <HeartIcon size={15} filled={saved} /> {saved ? "저장됨" : "저장"}
+        <HeartIcon size={15} filled={saved} /> {saved ? t("저장됨") : t("저장")}
       </span>
     </button>
   );
@@ -80,7 +80,7 @@ export function SavePill({ r }: { r: Card }) {
 export function SaveHeart({ r, className = "", small }: { r: Card; className?: string; small?: boolean }) {
   const { saved, toggle } = useSaved(r);
   return (
-    <button type="button" onClick={toggle} aria-pressed={saved} aria-label={saved ? `${r.title} 저장 빼기` : `${r.title} 저장하기`}
+    <button type="button" onClick={toggle} aria-pressed={saved} aria-label={saved ? t("{title} 저장 빼기", { title: r.title }) : t("{title} 저장하기", { title: r.title })}
       className={small ? `flex h-12 w-12 items-center justify-center ${className}` : `on-photo flex h-12 w-12 items-center justify-center rounded-full ${saved ? "text-sage" : ""} ${className}`}>
       {small
         ? <span className={`on-photo flex h-8 w-8 items-center justify-center rounded-full ${saved ? "text-sage" : ""}`}><HeartIcon size={16} filled={saved} /></span>
@@ -93,7 +93,7 @@ function AccessBadge({ r }: { r: Card }) {
   if (r.access === "FREE") return null;
   return (
     <span className="on-photo inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] font-bold">
-      <LockIcon size={13} /> {r.access === "PAID" && r.priceKrw ? won(r.priceKrw) : "구독"}
+      <LockIcon size={13} /> {r.access === "PAID" && r.priceKrw ? won(r.priceKrw) : t("구독")}
     </span>
   );
 }
@@ -127,16 +127,16 @@ export function RecipeCardView({ r, q }: { r: Card; q?: string }) {
         <div className="px-3 pb-3 pt-2.5">
           <h3 className="truncate text-[15px] font-bold leading-snug">
             {highlight(r.title, q)}
-            {r.verified && <span className="ml-1 inline-flex items-center align-[-2px] text-ok-soft" aria-label="전문가 검수"><ShieldIcon size={13} /></span>}
+            {r.verified && <span className="ml-1 inline-flex items-center align-[-2px] text-ok-soft" aria-label={t("전문가 검수")}><ShieldIcon size={13} /></span>}
           </h3>
           <RateTime rating={r.rating} minutes={r.minutes} className="mt-1" />
           {hasExtra && (
             <div className="mt-1 space-y-0.5 text-[12px]">
-              {r.haveCount !== undefined && <p className="font-semibold text-ok-soft">{r.totalIngredients}개 중 {r.haveCount}개 있어요</p>}
+              {r.haveCount !== undefined && <p className="font-semibold text-ok-soft">{t("{total}개 중 {have}개 있어요", { total: r.totalIngredients, have: r.haveCount })}</p>}
               {(r.costPerServingKrw !== undefined || (r.cookPhotoCount ?? 0) > 0) && (
                 <p className="flex flex-wrap items-center gap-x-2 text-muted">
                   <CostText krw={r.costPerServingKrw} />
-                  {(r.cookPhotoCount ?? 0) > 0 && <span>인증 {r.cookPhotoCount}</span>}
+                  {(r.cookPhotoCount ?? 0) > 0 && <span>{t("인증 {n}", { n: r.cookPhotoCount })}</span>}
                 </p>
               )}
               <DietBadges diets={r.diets} max={2} />
@@ -157,11 +157,11 @@ export function AdCardView({ ad, onClick }: { ad: AdSlot; onClick: (ad: AdSlot) 
     <button type="button" onClick={() => onClick(ad)} className="card block h-full w-full overflow-hidden text-left">
       <span className="relative block aspect-[4/3] overflow-hidden rounded-t-[18px]">
         <Cover src={ad.imageUrl} alt="" food={false} />
-        <span className="absolute left-2 top-2 rounded-full bg-inverse px-2.5 py-1 text-[12px] font-bold text-inverse-fg">{ad.label ?? "광고"}</span>
+        <span className="absolute left-2 top-2 rounded-full bg-inverse px-2.5 py-1 text-[12px] font-bold text-inverse-fg">{ad.label ?? t("광고")}</span>
       </span>
       <span className="block px-3 pb-3 pt-2.5">
         <span className="block truncate text-[15px] font-bold leading-snug">{ad.title}</span>
-        <span className="mt-1 block truncate text-[13px] text-muted">광고 · {ad.advertiser}</span>
+        <span className="mt-1 block truncate text-[13px] text-muted">{t("광고")} · {ad.advertiser}</span>
       </span>
     </button>
   );

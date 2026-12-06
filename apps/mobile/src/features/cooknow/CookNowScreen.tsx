@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { COMMON_SEASONINGS, type CookableQuery, type CookableResult, type IngredientInfo, type PantryEntry, type PantryRecognize, type PantryZone } from "@sotdam/shared";
+import { COMMON_SEASONINGS, t, tk, type CookableQuery, type CookableResult, type IngredientInfo, type PantryEntry, type PantryRecognize, type PantryZone } from "@sotdam/shared";
 import { api, errorKind } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { useOnline } from "@/lib/network";
@@ -31,7 +31,7 @@ import { GlassCard, IconCircle } from "@/ui/V5";
 import { CookNowResults } from "@/features/cooknow/Results";
 import { dueLabel, ItemSheet, OptionsSheet, SwitchRow } from "@/features/cooknow/Sheets";
 
-const QUICK = ["달걀", "두부", "양파", "대파", "김치", "감자", "돼지고기", "밥"];
+const QUICK = [tk("달걀"), tk("두부"), tk("양파"), tk("대파"), tk("김치"), tk("감자"), tk("돼지고기"), tk("밥")];
 const SURE = 0.7;
 
 type Recog = { found: string[]; ambiguous: PantryRecognize[]; unknown: string[] };
@@ -67,7 +67,7 @@ export function CookNowScreen({ back }: { back?: boolean }) {
       return;
     }
     let alive = true;
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       api.ingredients
         .search(q, 6)
         .then((l) => alive && setSuggest(l.slice(0, 6)))
@@ -75,7 +75,7 @@ export function CookNowScreen({ back }: { back?: boolean }) {
     }, 250);
     return () => {
       alive = false;
-      clearTimeout(t);
+      clearTimeout(timer);
     };
   }, [text]);
 
@@ -196,8 +196,8 @@ export function CookNowScreen({ back }: { back?: boolean }) {
 
   useEffect(() => {
     if (!ready) return;
-    const t = setTimeout(() => void analyze(), 600);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => void analyze(), 600);
+    return () => clearTimeout(timer);
   }, [analyze, ready]);
 
   const zoneItems = entries.filter((e) => e.zone === zone);
@@ -214,12 +214,12 @@ export function CookNowScreen({ back }: { back?: boolean }) {
     <Screen
       back={back}
       tabs={!back}
-      headline={{ strong: "냉장고털기" }}
-      subtitle="우리 집 재료로 만들 수 있는 요리"
-      right={<IconCircle icon="options-outline" label={optCount ? `자세히, ${optCount}개 고름` : "자세히"} badge={optCount || undefined} onPress={() => setOptsOpen(true)} />}
+      headline={{ strong: t("냉장고털기") }}
+      subtitle={t("우리 집 재료로 만들 수 있는 요리")}
+      right={<IconCircle icon="options-outline" label={optCount ? t("자세히, {n}개 고름", { n: optCount }) : t("자세히")} badge={optCount || undefined} onPress={() => setOptsOpen(true)} />}
     >
       <Text variant="caption" color={p.muted}>
-        {user ? "재료는 내 냉장고에 저장돼요. 비워 두면 저장된 냉장고와 재고로 찾아요." : "로그인하지 않아도 돼요. 재료는 이 기기에만 저장돼요."}
+        {user ? t("재료는 내 냉장고에 저장돼요. 비워 두면 저장된 냉장고와 재고로 찾아요.") : t("로그인하지 않아도 돼요. 재료는 이 기기에만 저장돼요.")}
       </Text>
       {/* 두는 곳 */}
       <View style={[styles.segment, glass(p)]} accessibilityRole="tablist">
@@ -231,11 +231,11 @@ export function CookNowScreen({ back }: { back?: boolean }) {
               onPress={() => setZone(z.key)}
               accessibilityRole="tab"
               accessibilityState={{ selected: on }}
-              accessibilityLabel={`${z.label}, ${counts[z.key]}개`}
+              accessibilityLabel={`${t(z.label)}, ${t("{n}개", { n: counts[z.key] })}`}
               style={[styles.seg, on && { backgroundColor: p.accent }]}
             >
               <Text variant="caption" color={on ? p.onAccent : p.muted} style={{ fontFamily: fonts.bold }} numberOfLines={1}>
-                {z.label}
+                {t(z.label)}
                 {counts[z.key] ? ` ${counts[z.key]}` : ""}
               </Text>
             </Pressable>
@@ -262,15 +262,15 @@ export function CookNowScreen({ back }: { back?: boolean }) {
             value={text}
             onChangeText={setText}
             onSubmitEditing={submit}
-            placeholder={zone === "SEASONING" ? "양념 이름 (예: 굴소스)" : "재료 이름 (여러 개는 쉼표로)"}
+            placeholder={zone === "SEASONING" ? t("양념 이름 (예: 굴소스)") : t("재료 이름 (여러 개는 쉼표로)")}
             placeholderTextColor={p.muted}
             returnKeyType="done"
             submitBehavior="submit"
             multiline
-            accessibilityLabel={`${ZONES.find((z) => z.key === zone)?.label}에 재료 더하기. 여러 개는 쉼표나 줄바꿈으로 나눠요`}
+            accessibilityLabel={t("{zone}에 재료 더하기. 여러 개는 쉼표나 줄바꿈으로 나눠요", { zone: t(ZONES.find((z) => z.key === zone)?.label ?? "") })}
             style={[styles.inputText, { color: p.text }]}
           />
-          <Pressable onPress={submit} accessibilityRole="button" accessibilityLabel="더하기" style={[styles.addBtn, { backgroundColor: p.accent }]}>
+          <Pressable onPress={submit} accessibilityRole="button" accessibilityLabel={t("더하기")} style={[styles.addBtn, { backgroundColor: p.accent }]}>
             <Ionicons name="add" size={22} color={p.onAccent} />
           </Pressable>
         </View>
@@ -297,8 +297,8 @@ export function CookNowScreen({ back }: { back?: boolean }) {
       {zone === "SEASONING" ? (
         <GlassCard small>
           <SwitchRow
-            label="기본 양념은 있다고 보기"
-            sub="소금·후추·물·설탕·식용유·간장"
+            label={t("기본 양념은 있다고 보기")}
+            sub={t("소금·후추·물·설탕·식용유·간장")}
             value={opts.assumeBasics}
             onChange={(v) => setOpts({ ...opts, assumeBasics: v })}
           />
@@ -325,13 +325,13 @@ export function CookNowScreen({ back }: { back?: boolean }) {
       {/* 비었을 때 */}
       {ready && entries.length === 0 && !user ? (
         <GlassCard>
-          <Text variant="bodyBold">가진 재료를 눌러 보세요</Text>
+          <Text variant="bodyBold">{t("가진 재료를 눌러 보세요")}</Text>
           <Text variant="body" color={p.muted}>
-            두세 가지만 넣어도 만들 수 있는 요리를 찾아 드려요.
+            {t("두세 가지만 넣어도 만들 수 있는 요리를 찾아 드려요.")}
           </Text>
           <View style={styles.wrap}>
             {QUICK.map((n) => (
-              <Chip key={n} label={n} onPress={() => addOne(n, undefined, guessZone(n, n === "밥" || n === "감자" || n === "양파" ? "ROOM" : "FRIDGE"))} />
+              <Chip key={n} label={t(n)} onPress={() => addOne(n, undefined, guessZone(n, n === "밥" || n === "감자" || n === "양파" ? "ROOM" : "FRIDGE"))} />
             ))}
           </View>
         </GlassCard>
@@ -339,16 +339,16 @@ export function CookNowScreen({ back }: { back?: boolean }) {
 
       {entries.length ? (
         <View style={{ gap: 8 }}>
-          <Text variant="bodyBold">음식 종류 (골라도 되고 안 골라도 돼요)</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow} accessibilityLabel="음식 종류">
-            <Chip label="전체" selected={!opts.course} onPress={() => setOpts({ ...opts, course: undefined })} />
+          <Text variant="bodyBold">{t("음식 종류 (골라도 되고 안 골라도 돼요)")}</Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow} accessibilityLabel={t("음식 종류")}>
+            <Chip label={t("전체")} selected={!opts.course} onPress={() => setOpts({ ...opts, course: undefined })} />
             {MAIN_COURSES.map((c) => (
               <Chip key={c} label={courseLabel[c]} selected={opts.course === c} onPress={() => setOpts({ ...opts, course: opts.course === c ? undefined : c })} />
             ))}
           </ScrollView>
-          <Text variant="bodyBold">조리법</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow} accessibilityLabel="조리법">
-            <Chip label="전체" selected={!opts.cookingMethod} onPress={() => setOpts({ ...opts, cookingMethod: undefined })} />
+          <Text variant="bodyBold">{t("조리법")}</Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow} accessibilityLabel={t("조리법")}>
+            <Chip label={t("전체")} selected={!opts.cookingMethod} onPress={() => setOpts({ ...opts, cookingMethod: undefined })} />
             {COOKING_METHODS.map((m) => (
               <Chip
                 key={m}
@@ -360,17 +360,17 @@ export function CookNowScreen({ back }: { back?: boolean }) {
           </ScrollView>
           {opts.cookingMethod ? (
             <Text variant="caption" color={p.muted}>
-              조리법은 공개 레시피에만 적혀 있어서, 고르면 크리에이터 레시피는 대부분 빠져요.
+              {t("조리법은 공개 레시피에만 적혀 있어서, 고르면 크리에이터 레시피는 대부분 빠져요.")}
             </Text>
           ) : null}
         </View>
       ) : null}
       {entries.length || user ? (
-        <SecondaryButton label={loading ? "살펴보는 중…" : "다시 분석하기"} icon="refresh" onPress={() => void analyze()} disabled={!online || loading} />
+        <SecondaryButton label={loading ? t("살펴보는 중…") : t("다시 분석하기")} icon="refresh" onPress={() => void analyze()} disabled={!online || loading} />
       ) : null}
       {!online && (entries.length || user) ? (
         <Text variant="caption" color={p.muted}>
-          인터넷에 연결되면 분석할 수 있어요. 재료는 그대로 저장돼요.
+          {t("인터넷에 연결되면 분석할 수 있어요. 재료는 그대로 저장돼요.")}
         </Text>
       ) : null}
 
@@ -378,11 +378,11 @@ export function CookNowScreen({ back }: { back?: boolean }) {
       {entries.length === 0 && !user ? null : error != null && !loading ? (
         limit ? (
           <GlassCard>
-            <Text variant="bodyBold">잠깐 쉬었다가 다시 해 주세요</Text>
+            <Text variant="bodyBold">{t("잠깐 쉬었다가 다시 해 주세요")}</Text>
             <Text variant="body" color={p.muted}>
-              분석은 1분에 30번까지 할 수 있어요. 조금 뒤에 다시 눌러 주세요.
+              {t("분석은 1분에 30번까지 할 수 있어요. 조금 뒤에 다시 눌러 주세요.")}
             </Text>
-            <SecondaryButton label="다시 해 보기" icon="refresh" onPress={() => void analyze()} />
+            <SecondaryButton label={t("다시 해 보기")} icon="refresh" onPress={() => void analyze()} />
           </GlassCard>
         ) : (
           <ErrorState error={error} onRetry={() => void analyze()} />
@@ -397,7 +397,7 @@ export function CookNowScreen({ back }: { back?: boolean }) {
         <View style={{ opacity: loading ? 0.6 : 1 }}>
           {result.unrecognized.length ? (
             <Text variant="caption" color={p.muted} style={{ marginBottom: 8 }}>
-              {result.unrecognized.join(", ")}: 사전에 없어요(이름으로 맞춰 볼게요)
+              {t("{names}: 사전에 없어요(이름으로 맞춰 볼게요)", { names: result.unrecognized.join(", ") })}
             </Text>
           ) : null}
           <CookNowResults data={result} adult={adult} maxMissing={opts.maxMissing} />
@@ -423,7 +423,7 @@ function ItemChip({ e, onPress, onRemove }: { e: PantryEntry; onPress: () => voi
   const detail = [e.qty != null ? `${e.qty}${e.unit ?? ""}` : "", due ?? ""].filter(Boolean).join(" · ");
   return (
     <View style={[styles.item, glass(p), soon && { borderColor: p.accent }]}>
-      <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${e.name}${detail ? `, ${detail}` : ""}. 눌러서 양·기한 고치기`} style={styles.itemMain}>
+      <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${e.name}${detail ? `, ${detail}` : ""}. ${t("눌러서 양·기한 고치기")}`} style={styles.itemMain}>
         <Text variant="bodyBold">{e.name}</Text>
         {detail ? (
           <Text variant="caption" color={soon ? p.accent : p.muted}>
@@ -431,7 +431,7 @@ function ItemChip({ e, onPress, onRemove }: { e: PantryEntry; onPress: () => voi
           </Text>
         ) : null}
       </Pressable>
-      <Pressable onPress={onRemove} accessibilityRole="button" accessibilityLabel={`${e.name} 빼기`} style={styles.itemX}>
+      <Pressable onPress={onRemove} accessibilityRole="button" accessibilityLabel={t("{name} 빼기", { name: e.name })} style={styles.itemX}>
         <Ionicons name="close" size={18} color={p.muted} />
       </Pressable>
     </View>
@@ -444,9 +444,9 @@ function RecogCard({ recog, onPick, onClose }: { recog: Recog; onPick: (r: Pantr
     <GlassCard small>
       <View style={{ flexDirection: "row", alignItems: "center" }}>
         <Text variant="bodyBold" style={{ flex: 1 }}>
-          이렇게 알아봤어요
+          {t("이렇게 알아봤어요")}
         </Text>
-        <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="닫기" style={styles.itemX}>
+        <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={t("닫기")} style={styles.itemX}>
           <Ionicons name="close" size={18} color={p.muted} />
         </Pressable>
       </View>
@@ -458,19 +458,19 @@ function RecogCard({ recog, onPick, onClose }: { recog: Recog; onPick: (r: Pantr
       {recog.ambiguous.map((r) => (
         <View key={r.input} style={{ gap: 6 }}>
           <Text variant="caption" color={p.muted}>
-            ‘{r.input}’은 어떤 재료인가요?
+            {t("‘{input}’은 어떤 재료인가요?", { input: r.input })}
           </Text>
           <View style={styles.wrap}>
             {r.candidates.map((c) => (
               <Chip key={c.slug} label={c.name} onPress={() => onPick(r, c)} />
             ))}
-            <Chip label="적은 그대로" onPress={() => onPick(r)} />
+            <Chip label={t("적은 그대로")} onPress={() => onPick(r)} />
           </View>
         </View>
       ))}
       {recog.unknown.length ? (
         <Text variant="caption" color={p.muted}>
-          {recog.unknown.join(", ")}: 사전에 없어요(이름으로 맞춰 볼게요)
+          {t("{names}: 사전에 없어요(이름으로 맞춰 볼게요)", { names: recog.unknown.join(", ") })}
         </Text>
       ) : null}
     </GlassCard>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { categoryLabel, type Category } from "@sotdam/shared";
+import { categoryLabel, t, type Category } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useIsAdult } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
@@ -17,17 +17,17 @@ export default function Ranking() {
   const res = useAsync(() => api.recipes.ranking({ period, category, size: 30 }), [period, category]);
   const items = (res.data ?? []).filter((e) => adult || !e.recipe.adultOnly);
   return (
-    <Screen back title="랭킹" headline={{ soft: "많이 저장하고 끝까지 만든", strong: "인기 레시피" }} onRefresh={res.reload} refreshing={false}>
+    <Screen back title={t("랭킹")} headline={{ soft: t("많이 저장하고 끝까지 만든"), strong: t("인기 레시피") }} onRefresh={res.reload} refreshing={false}>
       <View style={{ flexDirection: "row", gap: 8 }}>
         <View style={{ flex: 1 }}>
-          <Chip label="이번 주" selected={period === "WEEK"} onPress={() => setPeriod("WEEK")} />
+          <Chip label={t("이번 주")} selected={period === "WEEK"} onPress={() => setPeriod("WEEK")} />
         </View>
         <View style={{ flex: 1 }}>
-          <Chip label="이번 달" selected={period === "MONTH"} onPress={() => setPeriod("MONTH")} />
+          <Chip label={t("이번 달")} selected={period === "MONTH"} onPress={() => setPeriod("MONTH")} />
         </View>
       </View>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-        <Chip label="전체" selected={!category} onPress={() => setCategory(undefined)} />
+        <Chip label={t("전체")} selected={!category} onPress={() => setCategory(undefined)} />
         {(Object.keys(categoryLabel) as Category[]).map((c) => (
           <Chip key={c} label={categoryLabel[c]} selected={category === c} onPress={() => setCategory(c)} />
         ))}
@@ -47,7 +47,7 @@ export default function Ranking() {
           ))}
         </View>
       ) : (
-        <EmptyState icon="trophy-outline" title="아직 순위가 없어요" body="조금 뒤에 다시 와 주세요." />
+        <EmptyState icon="trophy-outline" title={t("아직 순위가 없어요")} body={t("조금 뒤에 다시 와 주세요.")} />
       )}
     </Screen>
   );

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { ApiClientError, type Allergen, type Diet, type PublicUser } from "@sotdam/shared";
+import { ApiClientError, type Allergen, type Diet, type PublicUser, t } from "@sotdam/shared";
 import { won } from "@sotdam/shared";
 import { errorKind, errorMessage } from "@/lib/errors";
 import { allergenLabel, badgeLabel, dietLabel } from "@/lib/labels";
@@ -13,13 +13,13 @@ import { Headline } from "./ui";
 
 /** "추정" 표시(DESIGN: 추정치는 항상 표시). */
 export function EstimateTag({ className = "" }: { className?: string }) {
-  return <span className={`inline-flex items-center rounded-full glass px-2 text-[12px] font-bold leading-5 text-muted ${className}`}>추정</span>;
+  return <span className={`inline-flex items-center rounded-full glass px-2 text-[12px] font-bold leading-5 text-muted ${className}`}>{t("추정")}</span>;
 }
 
 /** 1인분 재료비(추정) */
 export function CostText({ krw, className = "" }: { krw?: number; className?: string }) {
   if (krw === undefined || krw === null) return null;
-  return <span className={`inline-flex items-center gap-1 ${className}`}>1인분 {won(krw)} <EstimateTag /></span>;
+  return <span className={`inline-flex items-center gap-1 ${className}`}>{t("1인분 {price}", { price: won(krw) })} <EstimateTag /></span>;
 }
 
 export function DietBadges({ diets, allergens, max = 3, className = "" }: { diets?: Diet[]; allergens?: Allergen[]; max?: number; className?: string }) {
@@ -31,7 +31,7 @@ export function DietBadges({ diets, allergens, max = 3, className = "" }: { diet
       {d.map((x) => <span key={x} className="rounded-full bg-tile-sage px-2 text-[12px] font-bold leading-5">{dietLabel[x]}</span>)}
       {a.length > 0 && (
         <span className="rounded-full glass px-2 text-[12px] font-semibold leading-5 text-muted" title={a.map((x) => allergenLabel[x]).join(", ")}>
-          알레르기 {a.length > 2 ? `${a.slice(0, 2).map((x) => allergenLabel[x]).join("·")} 외 ${a.length - 2}` : a.map((x) => allergenLabel[x]).join("·")}
+          {t("알레르기")} {a.length > 2 ? t("{list} 외 {n}", { list: a.slice(0, 2).map((x) => allergenLabel[x]).join("·"), n: a.length - 2 }) : a.map((x) => allergenLabel[x]).join("·")}
         </span>
       )}
     </span>
@@ -52,9 +52,9 @@ export function SafetyNotice({ title, children, className = "" }: { title: strin
 export function UpgradeCard({ reason, className = "" }: { reason?: string; className?: string }) {
   return (
     <div className={`glass anim-fade rounded-[18px] p-5 ${className}`}>
-      <p className="font-serif text-[18px] font-bold">구독하면 쓸 수 있어요</p>
-      <p className="mt-1 text-[15px] text-muted">{reason ?? "이 기능은 구독 회원에게 열려 있어요."}</p>
-      <Link href="/pricing" className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-sage px-5 font-bold text-on-sage">요금제 보기 <ArrowRight size={18} /></Link>
+      <p className="font-serif text-[18px] font-bold">{t("구독하면 쓸 수 있어요")}</p>
+      <p className="mt-1 text-[15px] text-muted">{reason ?? t("이 기능은 구독 회원에게 열려 있어요.")}</p>
+      <Link href="/pricing" className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-sage px-5 font-bold text-on-sage">{t("요금제 보기")} <ArrowRight size={18} /></Link>
     </div>
   );
 }
@@ -71,14 +71,14 @@ export function ActionError({ error, planReason, limitText, className = "" }: { 
   if (k === "unauthorized") {
     return (
       <p role="alert" className={`text-[15px] font-semibold ${className}`}>
-        로그인이 필요해요. <Link href={`/login?next=${encodeURIComponent(pathname ?? "/")}`} className="underline">로그인하기</Link>
+        {t("로그인이 필요해요.")} <Link href={`/login?next=${encodeURIComponent(pathname ?? "/")}`} className="underline">{t("로그인하기")}</Link>
       </p>
     );
   }
   if (k === "limit") {
     return (
       <p role="alert" className={`text-[15px] font-semibold ${className}`}>
-        {limitText ?? (error instanceof ApiClientError && error.body?.message) ?? "쓸 수 있는 횟수를 다 썼어요."} <Link href="/pricing" className="underline">요금제 보기</Link>
+        {limitText ?? (error instanceof ApiClientError && error.body?.message) ?? t("쓸 수 있는 횟수를 다 썼어요.")} <Link href="/pricing" className="underline">{t("요금제 보기")}</Link>
       </p>
     );
   }
@@ -111,7 +111,7 @@ export function useAction() {
 /** 짧은 알림(3초). */
 export function useToast(ms = 3000) {
   const [toast, setToast] = useState<string | null>(null);
-  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), ms); return () => clearTimeout(t); }, [toast, ms]);
+  useEffect(() => { if (!toast) return; const tm = setTimeout(() => setToast(null), ms); return () => clearTimeout(tm); }, [toast, ms]);
   const node = toast ? (
     <div className="in-col pointer-events-none fixed bottom-[100px] z-50 flex justify-center px-4"><div role="status" className="anim-fade pointer-events-auto w-fit rounded-full bg-inverse px-5 py-3 text-[15px] font-semibold text-inverse-fg shadow-soft">{toast}</div></div>
   ) : null;
@@ -135,11 +135,11 @@ export function UserName({ u, className = "" }: { u: PublicUser; className?: str
 }
 
 /** 별점 입력(48px 터치) */
-export function StarInput({ value, onChange, label = "별점" }: { value: number; onChange: (n: number) => void; label?: string }) {
+export function StarInput({ value, onChange, label = t("별점") }: { value: number; onChange: (n: number) => void; label?: string }) {
   return (
     <div role="radiogroup" aria-label={label} className="flex">
       {[1, 2, 3, 4, 5].map((n) => (
-        <button key={n} type="button" role="radio" aria-checked={value === n} aria-label={`${n}점`} onClick={() => onChange(value === n ? 0 : n)}
+        <button key={n} type="button" role="radio" aria-checked={value === n} aria-label={t("{n}점", { n })} onClick={() => onChange(value === n ? 0 : n)}
           className={`flex h-12 w-12 items-center justify-center text-[26px] ${n <= value ? "text-star" : "text-white/25"}`}>★</button>
       ))}
     </div>
@@ -158,7 +158,7 @@ export function FilePick({ accept, label, onPick, disabled, multiple }: { accept
 }
 
 /** 접히는 '자세히 보기' */
-export function Details({ summary = "자세히 보기", children, className = "" }: { summary?: ReactNode; children: ReactNode; className?: string }) {
+export function Details({ summary = t("자세히 보기"), children, className = "" }: { summary?: ReactNode; children: ReactNode; className?: string }) {
   return (
     <details className={`glass group rounded-[18px] ${className}`}>
       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-5 text-[15px] font-bold">

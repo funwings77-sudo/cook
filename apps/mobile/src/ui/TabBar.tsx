@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import type { BottomTabBarProps } from "expo-router/js-tabs";
+import { t, tk } from "@sotdam/shared";
 import { haptic } from "@/lib/haptics";
 import { useUnread } from "@/lib/inbox";
 import { Text } from "./Text";
@@ -10,11 +11,11 @@ import { floatingShadow, fonts, r5, size, usePalette } from "./theme";
 
 /** 탭 막대에 보이는 5칸. '내 주방'(kitchen)은 탭 경로로 남겨 두되 막대에는 없다(나·홈에서 연다). */
 export const TABS: { name: string; label: string; icon: keyof typeof Ionicons.glyphMap; iconOn: keyof typeof Ionicons.glyphMap }[] = [
-  { name: "index", label: "홈", icon: "home-outline", iconOn: "home" },
-  { name: "search", label: "찾기", icon: "search-outline", iconOn: "search" },
-  { name: "fridge", label: "냉장고털기", icon: "snow-outline", iconOn: "snow" },
-  { name: "plan", label: "식단", icon: "calendar-outline", iconOn: "calendar" },
-  { name: "me", label: "나", icon: "person-outline", iconOn: "person" },
+  { name: "index", label: tk("홈"), icon: "home-outline", iconOn: "home" },
+  { name: "search", label: tk("찾기"), icon: "search-outline", iconOn: "search" },
+  { name: "fridge", label: tk("냉장고털기"), icon: "snow-outline", iconOn: "snow" },
+  { name: "plan", label: tk("식단"), icon: "calendar-outline", iconOn: "calendar" },
+  { name: "me", label: tk("나"), icon: "person-outline", iconOn: "person" },
 ];
 
 /**
@@ -29,7 +30,7 @@ export const FloatingTabBar = memo(function FloatingTabBar({ state, emitter, nav
     <View pointerEvents="box-none" style={[styles.wrap, { bottom: insets.bottom + 12 }]}>
       <View style={[styles.bar, floatingShadow, { backgroundColor: p.surface, borderColor: p.line }]} accessibilityRole="tablist">
         {state.routes.map((route, i) => {
-          const tab = TABS.find((t) => t.name === route.name);
+          const tab = TABS.find((x) => x.name === route.name);
           if (!tab) return null;
           const focused = state.index === i;
           const onPress = () => {
@@ -47,7 +48,7 @@ export const FloatingTabBar = memo(function FloatingTabBar({ state, emitter, nav
               onPress={onPress}
               accessibilityRole="tab"
               accessibilityState={{ selected: focused }}
-              accessibilityLabel={badge ? `${tab.label}, 새 알림 ${unread}개` : tab.label}
+              accessibilityLabel={badge ? t("{label}, 새 알림 {n}개", { label: t(tab.label), n: unread }) : t(tab.label)}
               style={({ pressed }) => [styles.item, { opacity: pressed ? 0.7 : 1 }]}
             >
               <View>
@@ -55,7 +56,7 @@ export const FloatingTabBar = memo(function FloatingTabBar({ state, emitter, nav
                 {badge ? <View style={[styles.badge, { backgroundColor: p.accent, borderColor: p.surface }]} /> : null}
               </View>
               <Text variant="caption" color={fg} maxFontSizeMultiplier={1.2} numberOfLines={1} adjustsFontSizeToFit style={[styles.label, focused && { fontFamily: fonts.bold }]}>
-                {tab.label}
+                {t(tab.label)}
               </Text>
             </Pressable>
           );

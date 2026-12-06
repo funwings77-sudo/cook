@@ -3,19 +3,20 @@
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { CheckoutKind, CheckoutRequest, PaymentIntent } from "@sotdam/shared";
+import { localized, t } from "@sotdam/shared";
 import { api } from "./api";
 import { errorMessage } from "./errors";
 import { readJson, writeJson } from "./storage";
 
 /** 결제 종류 이름(사람이 읽는 말). */
-export const kindLabel: Record<CheckoutKind, string> = {
+export const kindLabel: Record<CheckoutKind, string> = localized({
   SUBSCRIPTION: "구독", RECIPE: "레시피", CLASS: "클래스", TIP: "응원", ORDER: "상품 주문", BOOKING: "체험 예약", PARTNER_PRO: "파트너 프로",
   JOB_POST: "채용 공고", HIRING_PLAN: "채용 이용권", TEAM_SEATS: "팀 이용권", API_PLAN: "데이터 API",
   LIVE: "라이브 강좌", SPONSORSHIP: "브랜드 협찬비",
-};
-export const statusLabel: Record<PaymentIntent["status"], string> = {
+});
+export const statusLabel: Record<PaymentIntent["status"], string> = localized({
   READY: "결제 전", DONE: "결제 완료", FAILED: "결제 실패", CANCELED: "결제 취소", EXPIRED: "시간 지남",
-};
+});
 
 // ───────── 결제를 시작한 화면 기억 ─────────
 // PaymentIntent에는 '무엇을 샀는지'(레시피 slug 등)가 없어서, 결과 화면의 '보러 가기' 링크를 위해
@@ -36,15 +37,15 @@ export function readReturn(orderNo: string): string | null {
 export function boughtLink(intent: Pick<PaymentIntent, "orderNo" | "kind">): { href: string; label: string } {
   const back = readReturn(intent.orderNo);
   switch (intent.kind) {
-    case "SUBSCRIPTION": return { href: "/me", label: "내 구독 보기" };
-    case "RECIPE": return { href: back ?? "/me/payments", label: "레시피 보러 가기" };
-    case "CLASS": return { href: back ?? "/classes", label: "클래스 보러 가기" };
-    case "TIP": return { href: back ?? "/", label: "레시피로 돌아가기" };
-    case "ORDER": return { href: "/me/payments#orders", label: "주문 내역 보기" };
-    case "BOOKING": return { href: "/me/payments#bookings", label: "예약 내역 보기" };
-    case "LIVE": return { href: back ?? "/me/lives", label: "라이브 보러 가기" };
-    case "JOB_POST": case "HIRING_PLAN": case "TEAM_SEATS": case "API_PLAN": return { href: "/me/payments", label: "결제 내역 보기" };
-    default: return { href: "/me/payments", label: "결제 내역 보기" };
+    case "SUBSCRIPTION": return { href: "/me", label: t("내 구독 보기") };
+    case "RECIPE": return { href: back ?? "/me/payments", label: t("레시피 보러 가기") };
+    case "CLASS": return { href: back ?? "/classes", label: t("클래스 보러 가기") };
+    case "TIP": return { href: back ?? "/", label: t("레시피로 돌아가기") };
+    case "ORDER": return { href: "/me/payments#orders", label: t("주문 내역 보기") };
+    case "BOOKING": return { href: "/me/payments#bookings", label: t("예약 내역 보기") };
+    case "LIVE": return { href: back ?? "/me/lives", label: t("라이브 보러 가기") };
+    case "JOB_POST": case "HIRING_PLAN": case "TEAM_SEATS": case "API_PLAN": return { href: "/me/payments", label: t("결제 내역 보기") };
+    default: return { href: "/me/payments", label: t("결제 내역 보기") };
   }
 }
 
@@ -87,7 +88,7 @@ export function useCheckout() {
       const intent = await api.payments.checkout({ ...req, returnTo: "web" });
       rememberReturn(intent.orderNo, here);
       if (intent.status === "DONE") { opts?.onDone?.(intent); return intent; }
-      if (intent.status !== "READY") { setError(intent.failReason || "결제를 시작하지 못했어요. 다시 해 봐요."); return intent; }
+      if (intent.status !== "READY") { setError(intent.failReason || t("결제를 시작하지 못했어요. 다시 해 봐요.")); return intent; }
       const path = checkoutPath(intent);
       if (path.startsWith("/")) router.push(path); else window.location.href = path;
       return intent;

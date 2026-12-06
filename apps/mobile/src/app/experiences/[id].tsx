@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { won } from "@sotdam/shared";
+import { intlLocale, t, won } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { runCheckout } from "@/lib/checkout";
 import { minutesLabel } from "@/lib/recipes";
@@ -48,11 +48,11 @@ export default function ExperienceDetail() {
 
   if (!e) {
     return (
-      <Screen back title="체험">
+      <Screen back title={t("체험")}>
         {res.loading ? (
           <Skeleton height={240} />
         ) : errorKind(res.error) === "adult" ? (
-          <EmptyState icon="wine-outline" title="성인만 예약할 수 있는 체험이에요" body="'나'에서 성인 확인을 하면 볼 수 있어요." />
+          <EmptyState icon="wine-outline" title={t("성인만 예약할 수 있는 체험이에요")} body={t("'나'에서 성인 확인을 하면 볼 수 있어요.")} />
         ) : (
           <ErrorState error={res.error} onRetry={res.reload} />
         )}
@@ -61,8 +61,8 @@ export default function ExperienceDetail() {
   }
   if (e.adultOnly && !adult) {
     return (
-      <Screen back title="체험">
-        <EmptyState icon="wine-outline" title="성인만 예약할 수 있는 체험이에요" body="'나'에서 성인 확인을 하면 볼 수 있어요." />
+      <Screen back title={t("체험")}>
+        <EmptyState icon="wine-outline" title={t("성인만 예약할 수 있는 체험이에요")} body={t("'나'에서 성인 확인을 하면 볼 수 있어요.")} />
       </Screen>
     );
   }
@@ -71,8 +71,8 @@ export default function ExperienceDetail() {
   return (
     <Screen
       back
-      title="체험"
-      footer={<PrimaryButton label={slot ? `${won(e.priceKrw * people)} 예약하기` : "날짜를 골라요"} onPress={() => requireLogin("예약하려면 로그인이 필요해요.") && setConfirm(true)} disabled={!slot} />}
+      title={t("체험")}
+      footer={<PrimaryButton label={slot ? t("{amount} 예약하기", { amount: won(e.priceKrw * people) }) : t("날짜를 골라요")} onPress={() => requireLogin(t("예약하려면 로그인이 필요해요.")) && setConfirm(true)} disabled={!slot} />}
     >
       <Cover uri={e.coverUrl} style={{ width: "100%", aspectRatio: 1.5 }} rounded={radius.card} />
       <Headline soft={e.host.displayName} strong={e.title} />
@@ -81,7 +81,7 @@ export default function ExperienceDetail() {
       </Text>
       <Text variant="body">{e.summary}</Text>
 
-      <Text variant="h2">날짜</Text>
+      <Text variant="h2">{t("날짜")}</Text>
       {open.length ? (
         <View style={{ gap: 8 }}>
           {open.slice(0, 8).map((s) => {
@@ -101,38 +101,38 @@ export default function ExperienceDetail() {
                   {fmt(s.startsAt)}
                 </Text>
                 <Text variant="caption" color={on ? p.primaryText : p.muted}>
-                  {s.remaining}자리 남음
+                  {t("{n}자리 남음", { n: s.remaining })}
                 </Text>
               </Pressable>
             );
           })}
         </View>
       ) : (
-        <EmptyState icon="calendar-outline" title="남은 자리가 없어요" body="다음 일정이 열리면 다시 와 주세요." />
+        <EmptyState icon="calendar-outline" title={t("남은 자리가 없어요")} body={t("다음 일정이 열리면 다시 와 주세요.")} />
       )}
 
       {slot ? (
         <View style={styles.people}>
           <Text variant="h2" style={{ flex: 1 }}>
-            인원
+            {t("인원")}
           </Text>
-          <IconButton icon="remove" label="인원 줄이기" onPress={() => setPeople((n) => Math.max(1, n - 1))} />
-          <Text variant="h2" accessibilityLabel={`${people}명`}>
+          <IconButton icon="remove" label={t("인원 줄이기")} onPress={() => setPeople((n) => Math.max(1, n - 1))} />
+          <Text variant="h2" accessibilityLabel={t("{n}명", { n: people })}>
             {people}
           </Text>
-          <IconButton icon="add" label="인원 늘리기" onPress={() => setPeople((n) => Math.min(slot.remaining, n + 1))} />
+          <IconButton icon="add" label={t("인원 늘리기")} onPress={() => setPeople((n) => Math.min(slot.remaining, n + 1))} />
         </View>
       ) : null}
       <ConfirmSheet
         visible={confirm && !!slot}
-        title="이 일정으로 예약할까요?"
+        title={t("이 일정으로 예약할까요?")}
         amount={won(e.priceKrw * people)}
         points={[
-          slot ? `${fmt(slot.startsAt)} · ${people}명` : "",
-          "결제 창이 열리고, 결제가 끝나면 예약이 확정돼요.",
-          "취소·환불은 체험 장소의 규정을 따라요.",
+          slot ? `${fmt(slot.startsAt)} · ${t("{n}명", { n: people })}` : "",
+          t("결제 창이 열리고, 결제가 끝나면 예약이 확정돼요."),
+          t("취소·환불은 체험 장소의 규정을 따라요."),
         ]}
-        confirmLabel="결제하러 가기"
+        confirmLabel={t("결제하러 가기")}
         onConfirm={book}
         onCancel={() => setConfirm(false)}
         busy={busy}
@@ -142,7 +142,7 @@ export default function ExperienceDetail() {
   );
 }
 
-const fmt = (iso: string) => new Date(iso).toLocaleString("ko-KR", { month: "long", day: "numeric", weekday: "short", hour: "numeric", minute: "2-digit" });
+const fmt = (iso: string) => new Date(iso).toLocaleString(intlLocale(), { month: "long", day: "numeric", weekday: "short", hour: "numeric", minute: "2-digit" });
 
 const styles = StyleSheet.create({
   slot: { minHeight: size.buttonH, borderRadius: radius.small, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 8 },

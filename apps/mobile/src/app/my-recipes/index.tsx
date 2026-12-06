@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router, useFocusEffect } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+import { t } from "@sotdam/shared";
 import type { RecipeCard } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { minutesLabel } from "@/lib/recipes";
@@ -38,13 +39,13 @@ export default function MyRecipes() {
   return (
     <Screen
       back
-      title="내 레시피"
-      headline={{ soft: "가져온 레시피를", strong: "나만 보게 모아요" }}
-      subtitle="링크·글·사진에서 가져온 레시피는 나만 볼 수 있어요."
-      footer={user ? <PrimaryButton label="레시피 가져오기" onPress={() => router.push("/my-recipes/import")} /> : undefined}
+      title={t("내 레시피")}
+      headline={{ soft: t("가져온 레시피를"), strong: t("나만 보게 모아요") }}
+      subtitle={t("링크·글·사진에서 가져온 레시피는 나만 볼 수 있어요.")}
+      footer={user ? <PrimaryButton label={t("레시피 가져오기")} onPress={() => router.push("/my-recipes/import")} /> : undefined}
     >
       {!user ? (
-        <EmptyState icon="document-text-outline" title="로그인하면 쓸 수 있어요" action={<SecondaryButton label="로그인" onPress={() => requireLogin("내 레시피는 로그인하면 쓸 수 있어요.")} />} />
+        <EmptyState icon="document-text-outline" title={t("로그인하면 쓸 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => requireLogin(t("내 레시피는 로그인하면 쓸 수 있어요."))} />} />
       ) : list.loading && !list.data ? (
         <Skeleton height={160} />
       ) : list.error && !list.data ? (
@@ -55,7 +56,7 @@ export default function MyRecipes() {
             <Pressable
               onPress={() => router.push({ pathname: "/recipe/[id]", params: { id: String(r.id) } })}
               accessibilityRole="button"
-              accessibilityLabel={`${r.title}, 나만 보기`}
+              accessibilityLabel={`${r.title}, ${t("나만 보기")}`}
               style={styles.main}
             >
               <Cover uri={r.coverUrl} category={r.category} style={styles.img} rounded={12} />
@@ -64,20 +65,20 @@ export default function MyRecipes() {
                   {r.title}
                 </Text>
                 <Text variant="caption" color={p.muted}>
-                  <Ionicons name="lock-closed-outline" size={12} /> 나만 보기 · {minutesLabel(r.minutes)} · 재료 {r.totalIngredients}개
+                  <Ionicons name="lock-closed-outline" size={12} /> {t("나만 보기")} · {minutesLabel(r.minutes)} · {t("재료 {n}개", { n: r.totalIngredients })}
                 </Text>
               </View>
             </Pressable>
-            <IconButton icon="create-outline" label={`${r.title} 고치기`} onPress={() => router.push({ pathname: "/my-recipes/edit", params: { id: String(r.id) } })} />
-            <IconButton icon="trash-outline" label={`${r.title} 지우기`} onPress={() => setDel(r)} />
+            <IconButton icon="create-outline" label={t("{title} 고치기", { title: r.title })} onPress={() => router.push({ pathname: "/my-recipes/edit", params: { id: String(r.id) } })} />
+            <IconButton icon="trash-outline" label={t("{title} 지우기", { title: r.title })} onPress={() => setDel(r)} />
           </View>
         ))
       ) : (
         <EmptyState
           icon="document-text-outline"
-          title="아직 내 레시피가 없어요"
-          body="블로그 링크, 메모한 글, 요리책 사진에서 재료와 순서를 뽑아 드려요."
-          action={<SecondaryButton label="직접 쓰기" icon="create-outline" onPress={() => router.push("/my-recipes/edit")} />}
+          title={t("아직 내 레시피가 없어요")}
+          body={t("블로그 링크, 메모한 글, 요리책 사진에서 재료와 순서를 뽑아 드려요.")}
+          action={<SecondaryButton label={t("직접 쓰기")} icon="create-outline" onPress={() => router.push("/my-recipes/edit")} />}
         />
       )}
       {msg ? (
@@ -87,9 +88,9 @@ export default function MyRecipes() {
       ) : null}
       <ConfirmSheet
         visible={!!del}
-        title="이 레시피를 지울까요?"
-        points={[`"${del?.title ?? ""}"이(가) 내 레시피에서 사라져요.`, "지우면 되돌릴 수 없어요."]}
-        confirmLabel="지우기"
+        title={t("이 레시피를 지울까요?")}
+        points={[t("\"{title}\"이(가) 내 레시피에서 사라져요.", { title: del?.title ?? "" }), t("지우면 되돌릴 수 없어요.")]}
+        confirmLabel={t("지우기")}
         onConfirm={remove}
         onCancel={() => setDel(null)}
       />

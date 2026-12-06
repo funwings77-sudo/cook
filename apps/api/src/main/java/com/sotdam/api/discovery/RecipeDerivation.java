@@ -98,6 +98,8 @@ public class RecipeDerivation {
         // v4(S2) 페어링용 맛 태그 — 영양까지 정해진 뒤에 계산
         r.setFlavors(com.sotdam.api.brew.Flavors.encode(com.sotdam.api.brew.Flavors.derive(r,
                 slug -> ingredients.find(slug).map(DiscoveryDtos.IngredientInfo::group).orElse(null))));
+        // 테마(출처가 붙인 것 + 제목·분류·지역 규칙)
+        r.setThemes(com.sotdam.api.recipe.RecipeThemes.encode(com.sotdam.api.recipe.RecipeThemes.derive(r, null)));
     }
 
     static int roundTo10(double v) { return (int) (Math.round(v / 10.0) * 10); }

@@ -57,7 +57,9 @@ export function v4Endpoints({ get, post, put, del }: Http) {
     // ─────────── A6 도구·지역 / B1 페어링 ───────────
     recipes: {
       tools: (id: number) => get<RecipeTools>(`/recipes/${id}/tools`),
+      guides: (id: number) => get<import("./v4").RecipeGuides>(`/recipes/${id}/guides`),
       regions: (country?: string) => get<RegionCount[]>("/recipes/regions", { country }),
+      themes: (country?: string) => get<import("./types").ThemeCount[]>("/recipes/themes", { country }),
       pairings: (id: number) => get<RecipePairings>(`/recipes/${id}/pairings`),
     },
     drinks: {

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { won, type BillingPeriod, type Plan, type PlanCode } from "@sotdam/shared";
+import { localized, t, won, type BillingPeriod, type Plan, type PlanCode } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { buyPackage, findPackage, getCurrentOffering, restore, storeReady } from "@/lib/purchases";
@@ -16,7 +16,7 @@ import { ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { glass, radius, usePalette } from "@/ui/theme";
 
-const REASON: Record<string, string> = {
+const REASON: Record<string, string> = localized({
   ai: "오늘 쓸 수 있는 무료 AI 도우미를 다 썼어요. 구독하면 하루 30번까지 써요.",
   recipe: "구독하면 잠긴 레시피를 모두 볼 수 있어요.",
   batch: "무료로는 발효 기록을 3개까지 쓸 수 있어요.",
@@ -27,7 +27,7 @@ const REASON: Record<string, string> = {
   class: "마스터 구독이면 포함된 클래스를 모두 볼 수 있어요.",
   magazine: "구독하면 매거진을 끝까지 읽을 수 있어요.",
   live: "마스터 패스 라이브는 마스터 구독이면 무료로 볼 수 있어요.",
-};
+});
 
 const savingPct = (pl: Plan) => (pl.monthlyKrw > 0 ? Math.round((1 - pl.yearlyKrw / (pl.monthlyKrw * 12)) * 100) : 0);
 
@@ -55,7 +55,7 @@ export default function Paywall() {
 
   const buy = async () => {
     if (!pkg) return;
-    if (!requireLogin("구독을 계정에 연결하려면 로그인이 필요해요.")) return;
+    if (!requireLogin(t("구독을 계정에 연결하려면 로그인이 필요해요."))) return;
     setBusy(true);
     setMsg(null);
     try {
@@ -77,12 +77,12 @@ export default function Paywall() {
   };
 
   const onRestore = async () => {
-    if (!requireLogin("구매를 복원하려면 로그인이 필요해요.")) return;
+    if (!requireLogin(t("구매를 복원하려면 로그인이 필요해요."))) return;
     setMsg(null);
     try {
       const ok = await restore();
       await refreshUser().catch(() => undefined);
-      setMsg(ok ? "구매를 복원했어요." : "복원할 구매가 없어요.");
+      setMsg(ok ? t("구매를 복원했어요.") : t("복원할 구매가 없어요."));
     } catch (e) {
       setMsg(errorMessage(e));
     }
@@ -91,21 +91,21 @@ export default function Paywall() {
   return (
     <Screen
       back
-      title="솥담 구독"
-      headline={{ soft: "광고 없이,", strong: "모든 레시피를 끝까지" }}
+      title={t("솥담 구독")}
+      headline={{ soft: t("광고 없이,"), strong: t("모든 레시피를 끝까지") }}
       subtitle={(reason && REASON[reason]) || undefined}
       footer={
         storeReady() ? (
           <PrimaryButton
-            label={plan?.trialDays ? `${plan.trialDays}일 무료로 시작` : "구독 시작"}
+            label={plan?.trialDays ? t("{n}일 무료로 시작", { n: plan.trialDays }) : t("구독 시작")}
             large
-            onPress={() => requireLogin("구독을 계정에 연결하려면 로그인이 필요해요.") && setConfirm(true)}
+            onPress={() => requireLogin(t("구독을 계정에 연결하려면 로그인이 필요해요.")) && setConfirm(true)}
             disabled={!ready || !plan || user?.plan === code}
           />
         ) : (
           <View style={[styles.notReady, glass(p)]}>
             <Text variant="bodyBold" center>
-              스토어 결제 준비 중이에요
+              {t("스토어 결제 준비 중이에요")}
             </Text>
           </View>
         )
@@ -113,10 +113,10 @@ export default function Paywall() {
     >
       <View style={styles.row}>
         <View style={{ flex: 1 }}>
-          <Chip label="매달" selected={period === "MONTHLY"} onPress={() => setPeriod("MONTHLY")} />
+          <Chip label={t("매달")} selected={period === "MONTHLY"} onPress={() => setPeriod("MONTHLY")} />
         </View>
         <View style={{ flex: 1 }}>
-          <Chip label={maxSaving > 0 ? `1년 (최대 ${maxSaving}% 아껴요)` : "1년"} selected={period === "YEARLY"} onPress={() => setPeriod("YEARLY")} />
+          <Chip label={maxSaving > 0 ? t("1년 (최대 {n}% 아껴요)", { n: maxSaving }) : t("1년")} selected={period === "YEARLY"} onPress={() => setPeriod("YEARLY")} />
         </View>
       </View>
 
@@ -149,12 +149,12 @@ export default function Paywall() {
                   <Text variant="bodyBold">
                     {price}
                     <Text variant="caption" color={p.muted}>
-                      {period === "MONTHLY" ? " / 달" : " / 년"}
+                      {period === "MONTHLY" ? ` / ${t("달")}` : ` / ${t("년")}`}
                     </Text>
                   </Text>
                   {period === "YEARLY" && savingPct(pl) > 0 ? (
                     <Text variant="caption" color={p.muted}>
-                      한 달 {won(Math.round(pl.yearlyKrw / 12))} · {savingPct(pl)}% 아껴요
+                      {t("한 달 {amount} · {n}% 아껴요", { amount: won(Math.round(pl.yearlyKrw / 12)), n: savingPct(pl) })}
                     </Text>
                   ) : null}
                 </View>
@@ -169,7 +169,7 @@ export default function Paywall() {
               ))}
               {pl.seats > 1 ? (
                 <Text variant="caption" color={p.muted}>
-                  최대 {pl.seats}명이 함께 써요
+                  {t("최대 {n}명이 함께 써요", { n: pl.seats })}
                 </Text>
               ) : null}
             </Pressable>
@@ -179,7 +179,7 @@ export default function Paywall() {
 
       {storeReady() && offering.data !== undefined && !pkg && !offering.loading ? (
         <Text variant="body" color={p.muted}>
-          이 플랜은 스토어에 아직 올라가지 않았어요. 스토어 결제 준비 중이에요.
+          {t("이 플랜은 스토어에 아직 올라가지 않았어요. 스토어 결제 준비 중이에요.")}
         </Text>
       ) : null}
       {msg ? (
@@ -189,20 +189,20 @@ export default function Paywall() {
       ) : null}
 
       <Text variant="caption" color={p.muted}>
-        결제는 {"App Store·Google Play"} 계정으로 돼요. 기간이 끝나기 24시간 전까지 해지하지 않으면 자동으로 갱신돼요. 해지와 변경은 스토어의 구독 관리에서 할 수 있어요.
+        {t("결제는 App Store·Google Play 계정으로 돼요. 기간이 끝나기 24시간 전까지 해지하지 않으면 자동으로 갱신돼요. 해지와 변경은 스토어의 구독 관리에서 할 수 있어요.")}
       </Text>
-      {storeReady() ? <TextButton label="구매 복원하기" onPress={onRestore} /> : null}
+      {storeReady() ? <TextButton label={t("구매 복원하기")} onPress={onRestore} /> : null}
       {plan ? (
         <ConfirmSheet
           visible={confirm}
-          title={`${plan.name} 구독을 시작할까요?`}
-          amount={`${pkg?.product.priceString ?? won(period === "MONTHLY" ? plan.monthlyKrw : plan.yearlyKrw)} / ${period === "MONTHLY" ? "달" : "년"}`}
+          title={t("{name} 구독을 시작할까요?", { name: plan.name })}
+          amount={`${pkg?.product.priceString ?? won(period === "MONTHLY" ? plan.monthlyKrw : plan.yearlyKrw)} / ${period === "MONTHLY" ? t("달") : t("년")}`}
           points={[
-            plan.trialDays ? `처음 ${plan.trialDays}일은 무료예요. 그 뒤부터 결제돼요.` : "지금 바로 결제돼요.",
-            `${period === "MONTHLY" ? "매달" : "매년"} 자동으로 갱신돼요. 끝나기 24시간 전까지 스토어에서 해지할 수 있어요.`,
-            "App Store·Google Play 계정으로 결제돼요.",
+            plan.trialDays ? t("처음 {n}일은 무료예요. 그 뒤부터 결제돼요.", { n: plan.trialDays }) : t("지금 바로 결제돼요."),
+            t("{period} 자동으로 갱신돼요. 끝나기 24시간 전까지 스토어에서 해지할 수 있어요.", { period: period === "MONTHLY" ? t("매달") : t("매년") }),
+            t("App Store·Google Play 계정으로 결제돼요."),
           ]}
-          confirmLabel="구독하기"
+          confirmLabel={t("구독하기")}
           onConfirm={buy}
           onCancel={() => setConfirm(false)}
           busy={busy}

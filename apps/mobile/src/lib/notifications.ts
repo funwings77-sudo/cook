@@ -1,6 +1,7 @@
 import { AppState, Platform } from "react-native";
 import * as Notifications from "expo-notifications";
 import type { FermentBatch } from "@sotdam/shared";
+import { t } from "@sotdam/shared";
 import { keys, readJson, writeJson } from "./storage";
 
 /**
@@ -30,12 +31,12 @@ let channelsReady = false;
 async function ensureChannels() {
   if (channelsReady || Platform.OS !== "android") return;
   await Notifications.setNotificationChannelAsync("timers", {
-    name: "요리 타이머",
+    name: t("요리 타이머"),
     importance: Notifications.AndroidImportance.HIGH,
     vibrationPattern: [0, 250, 150, 250],
   });
   await Notifications.setNotificationChannelAsync("ferment", {
-    name: "발효 할 일",
+    name: t("발효 할 일"),
     importance: Notifications.AndroidImportance.DEFAULT,
   });
   channelsReady = true;
@@ -59,7 +60,7 @@ export async function scheduleTimer(label: string, seconds: number, recipeTitle:
   if (!(await ensureNotificationPermission())) return null;
   try {
     return await Notifications.scheduleNotificationAsync({
-      content: { title: `${label} 끝났어요`, body: `${recipeTitle} — 앱으로 돌아와 다음 단계를 해요.`, data: { kind: "timer" }, sound: true },
+      content: { title: t("{label} 끝났어요", { label }), body: t("{recipeTitle} — 앱으로 돌아와 다음 단계를 해요.", { recipeTitle }), data: { kind: "timer" }, sound: true },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: Math.max(1, Math.round(seconds)), channelId: "timers" },
     });
   } catch {
@@ -83,13 +84,13 @@ export async function syncBatchNotifications(batches: FermentBatch[], askPermiss
     for (const id of map[String(b.id)] ?? []) await Notifications.cancelScheduledNotificationAsync(id).catch(() => undefined);
     if (b.status !== "ACTIVE") continue;
     const ids: string[] = [];
-    for (const t of b.timeline) {
-      const at = new Date(t.at).getTime();
-      if (t.done || !(at > now)) continue;
+    for (const item of b.timeline) {
+      const at = new Date(item.at).getTime();
+      if (item.done || !(at > now)) continue;
       try {
         ids.push(
           await Notifications.scheduleNotificationAsync({
-            content: { title: `${b.name} — 오늘 할 일`, body: t.text, data: { kind: "batch", batchId: b.id } },
+            content: { title: t("{name} — 오늘 할 일", { name: b.name }), body: item.text, data: { kind: "batch", batchId: b.id } },
             trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(at), channelId: "ferment" },
           }),
         );
@@ -102,7 +103,7 @@ export async function syncBatchNotifications(batches: FermentBatch[], askPermiss
       try {
         ids.push(
           await Notifications.scheduleNotificationAsync({
-            content: { title: `${b.name} — 먹이 줄 시간이에요`, body: "스타터에 가루와 물을 줘요.", data: { kind: "batch", batchId: b.id } },
+            content: { title: t("{name} — 먹이 줄 시간이에요", { name: b.name }), body: t("스타터에 가루와 물을 줘요."), data: { kind: "batch", batchId: b.id } },
             trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(b.nextFeedAt), channelId: "ferment" },
           }),
         );

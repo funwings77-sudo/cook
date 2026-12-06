@@ -4,7 +4,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Switch, TextInput, View } fro
 import { FlashList } from "@shopify/flash-list";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { countryName, won, type RecipeCard, type Allergen, type Course, type Diet, type RecipeQuery, type RecipeQueryV3 } from "@sotdam/shared";
+import { countryName, won, type RecipeCard, type Allergen, type Course, type Diet, type RecipeQuery, type RecipeQueryV3, type RecipeTheme, t, localized, themeLabel, themeEmoji } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { usePantry } from "@/lib/offline";
 import { ALLERGENS, allergenLabel, COOKING_METHODS, cookingMethodLabel, COURSES, courseLabel, DIETS, dietLabel } from "@/lib/labels";
@@ -25,11 +25,11 @@ import { Text } from "@/ui/Text";
 import { fonts, glass, r5, size, skyBg, space, usePalette } from "@/ui/theme";
 import { Headline, TopBar } from "@/ui/V5";
 
-type Mode = "have" | "country" | "time" | null;
+type Mode = "have" | "country" | "time" | "theme" | null;
 const TIMES = [15, 30, 60];
 /** 자세한 조건: v3 거르기 + 정렬(v6 열량 낮은 순) */
 type Filters = RecipeQueryV3 & { sort?: RecipeQuery["sort"] };
-const sourceLabel = { PUBLIC: "공개 레시피", CREATOR: "크리에이터" } as const;
+const sourceLabel = localized({ PUBLIC: "공개 레시피", CREATOR: "크리에이터" } as const);
 
 export default function Search() {
   const p = usePalette();
@@ -37,7 +37,7 @@ export default function Search() {
   const paid = useIsPaid();
   const adult = useIsAdult();
   const pantry = usePantry();
-  const params = useLocalSearchParams<{ q?: string; mode?: string; focus?: string; country?: string; region?: string }>();
+  const params = useLocalSearchParams<{ q?: string; mode?: string; focus?: string; country?: string; region?: string; theme?: string }>();
   const [text, setText] = useState("");
   const inputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
   // 홈 입력창에서 넘어오면 그 말로 바로 찾는다
@@ -46,16 +46,18 @@ export default function Search() {
       setText(params.q);
       setQ(params.q.trim());
     }
-    if (params.mode === "have" || params.mode === "country" || params.mode === "time") setMode(params.mode);
+    if (params.mode === "have" || params.mode === "country" || params.mode === "time" || params.mode === "theme") setMode(params.mode);
     if (params.focus) setTimeout(() => inputRef.current?.focus(), 250);
     // 레시피 화면의 지역 칩에서 넘어오면 그 나라·지역으로
     if (params.country) setCountry(params.country);
     if (params.region) setFilters((f) => ({ ...f, region: params.region }));
-  }, [params.q, params.mode, params.focus, params.country, params.region]);
+    if (params.theme) setTheme(params.theme as RecipeTheme);
+  }, [params.q, params.mode, params.focus, params.country, params.region, params.theme]);
   const [q, setQ] = useState("");
   const [mode, setMode] = useState<Mode>(null);
   const [country, setCountry] = useState<string>();
   const [maxMinutes, setMaxMinutes] = useState<number>();
+  const [theme, setTheme] = useState<RecipeTheme>();
   // 자세한 조건(빼고 싶은 재료 · 식단 · 알레르기 · 1인분 재료비 · 코스 · 인원)
   const [filters, setFilters] = useState<Filters>({});
   const [filterOpen, setFilterOpen] = useState(false);
@@ -66,6 +68,8 @@ export default function Search() {
     (filters.cookingMethod ? 1 : 0) + (filters.maxKcal ? 1 : 0) + (filters.source ? 1 : 0) + (filters.sort === "KCAL_ASC" ? 1 : 0);
   // 나라를 고르면 그 나라의 향토 지역(레시피 수와 함께)
   const regions = useAsync(() => api.recipes.regions(country), [country], mode === "country" && !!country);
+  // 테마별(향토요리·정밀 레시피…) 레시피 수
+  const themes = useAsync(() => api.recipes.themes(), [], mode === "theme");
 
   // 입력이 멈추면 검색(초성 검색은 API가 처리)
   useEffect(() => {
@@ -78,8 +82,9 @@ export default function Search() {
     if (mode === "have") return pantry.length ? { ...base, have: pantry } : null;
     if (mode === "country") return country ? { ...base, country } : q ? base : null;
     if (mode === "time") return maxMinutes ? { ...base, maxMinutes } : q ? base : null;
+    if (mode === "theme") return theme ? { ...base, theme } : q ? base : null;
     return q || filterCount ? base : null;
-  }, [q, mode, pantry, country, maxMinutes, filters, filterCount]);
+  }, [q, mode, pantry, country, maxMinutes, theme, filters, filterCount]);
 
   const res = useAsync(
     async () => {
@@ -140,27 +145,27 @@ export default function Search() {
 
   const header = (
     <View style={{ gap: space.blockLg, paddingBottom: 16, paddingHorizontal: 6 }}>
-      <TopBar title="찾기" />
-      <Headline strong="무엇을 찾아볼까요?" />
+      <TopBar title={t("찾기")} />
+      <Headline strong={t("무엇을 찾아볼까요?")} />
       <View style={[styles.search, glass(p)]}>
         <Ionicons name="search" size={20} color={p.muted} />
         <TextInput
           ref={inputRef}
           value={text}
           onChangeText={setText}
-          placeholder="요리 이름, 재료, 초성(ㄱㅊㅂㅇㅂ)"
+          placeholder={t("요리 이름, 재료, 초성(ㄱㅊㅂㅇㅂ)")}
           placeholderTextColor={p.muted}
           returnKeyType="search"
           onSubmitEditing={() => setQ(text.trim())}
           style={[styles.input, { color: p.text }]}
-          accessibilityLabel="레시피 검색"
+          accessibilityLabel={t("레시피 검색")}
           clearButtonMode="while-editing"
           selectionColor={p.accent}
         />
         <Pressable
           onPress={() => setQ(text.trim())}
           accessibilityRole="button"
-          accessibilityLabel="찾기"
+          accessibilityLabel={t("찾기")}
           style={({ pressed }) => [styles.searchBtn, { backgroundColor: p.accent, opacity: pressed ? 0.8 : 1 }]}
         >
           <Ionicons name="arrow-forward" size={20} color={p.onAccent} />
@@ -169,67 +174,67 @@ export default function Search() {
       <Pressable
         onPress={() => router.push("/ai")}
         accessibilityRole="button"
-        accessibilityLabel="AI에게 물어보기. 가진 재료·보관법·대체 재료를 물어봐요"
+        accessibilityLabel={t("AI에게 물어보기. 가진 재료·보관법·대체 재료를 물어봐요")}
         style={({ pressed }) => [styles.aiCard, glass(p), { opacity: pressed ? 0.85 : 1 }]}
       >
         <View style={[styles.aiIcon, { backgroundColor: p.accentSoft, borderColor: p.accent }]}>
           <Text style={{ color: p.accent, fontSize: 18, lineHeight: 22 }}>✦</Text>
         </View>
         <View style={{ flex: 1 }}>
-          <Text variant="bodyBold">AI에게 물어보기</Text>
+          <Text variant="bodyBold">{t("AI에게 물어보기")}</Text>
           <Text variant="caption" color={p.muted} numberOfLines={1}>
-            가진 재료·보관법·대체 재료를 물어봐요
+            {t("가진 재료·보관법·대체 재료를 물어봐요")}
           </Text>
         </View>
         <Ionicons name="chevron-forward" size={18} color={p.muted} />
       </Pressable>
       <View style={styles.tiles}>
-        <BigTile icon="snow-outline" label="가진 재료로" on={false} onPress={() => router.navigate("/fridge")} />
-        <BigTile icon="earth-outline" label="나라로" on={mode === "country"} onPress={() => setMode(mode === "country" ? null : "country")} />
-        <BigTile icon="time-outline" label="시간으로" on={mode === "time"} onPress={() => setMode(mode === "time" ? null : "time")} />
+        <BigTile icon="snow-outline" label={t("가진 재료로")} on={false} onPress={() => router.navigate("/fridge")} />
+        <BigTile icon="earth-outline" label={t("나라로")} on={mode === "country"} onPress={() => setMode(mode === "country" ? null : "country")} />
+        <BigTile icon="time-outline" label={t("시간으로")} on={mode === "time"} onPress={() => setMode(mode === "time" ? null : "time")} />
+        <BigTile icon="pricetags-outline" label={t("테마로")} on={mode === "theme"} onPress={() => setMode(mode === "theme" ? null : "theme")} />
       </View>
       <View style={styles.filterRow}>
         <Pressable
           onPress={() => setFilterOpen(true)}
           accessibilityRole="button"
-          accessibilityLabel={filterCount ? `자세한 조건, ${filterCount}개 고름` : "자세한 조건"}
+          accessibilityLabel={filterCount ? t("자세한 조건, {n}개 고름", { n: filterCount }) : t("자세한 조건")}
           style={[styles.filterBtn, glass(p), filterCount ? { borderColor: p.text } : null]}
         >
           <Ionicons name="options-outline" size={18} color={p.text} />
-          <Text variant="bodyBold">자세한 조건{filterCount ? ` ${filterCount}` : ""}</Text>
+          <Text variant="bodyBold">{t("자세한 조건")}{filterCount ? ` ${filterCount}` : ""}</Text>
         </Pressable>
-        {filterCount ? <TextButton label="조건 지우기" onPress={() => setFilters({})} /> : null}
+        {filterCount ? <TextButton label={t("조건 지우기")} onPress={() => setFilters({})} /> : null}
       </View>
       {filterCount ? (
         <Text variant="caption" color={p.muted}>
           {[
-            filters.exclude?.length ? `${filters.exclude.join("·")} 빼고` : "",
+            filters.exclude?.length ? t("{items} 빼고", { items: filters.exclude.join("·") }) : "",
             ...(filters.diets ?? []).map((d) => dietLabel[d]),
-            filters.allergenFree?.length ? `${filters.allergenFree.map((a) => allergenLabel[a]).join("·")} 없이` : "",
-            filters.maxCostKrw ? `1인분 ${won(filters.maxCostKrw)} 이하` : "",
+            filters.allergenFree?.length ? t("{items} 없이", { items: filters.allergenFree.map((a) => allergenLabel[a]).join("·") }) : "",
+            filters.maxCostKrw ? t("1인분 {amount} 이하", { amount: won(filters.maxCostKrw) }) : "",
             filters.course ? courseLabel[filters.course] : "",
             filters.cookingMethod ? cookingMethodLabel[filters.cookingMethod] : "",
-            filters.maxKcal ? `1인분 ${filters.maxKcal}kcal 이하` : "",
-            filters.source ? `${sourceLabel[filters.source]}만` : "",
-            filters.sort === "KCAL_ASC" ? "열량 낮은 순" : "",
-            filters.servings ? `${filters.servings}인분 기준` : "",
-            filters.region ? `${filters.region} 향토` : "",
-            filters.sponsored === false ? "협찬 레시피 빼고" : "",
+            filters.maxKcal ? t("1인분 {n}kcal 이하", { n: filters.maxKcal }) : "",
+            filters.source ? t("{source}만", { source: sourceLabel[filters.source] }) : "",
+            filters.sort === "KCAL_ASC" ? t("열량 낮은 순") : "",
+            filters.servings ? t("{n}인분 기준", { n: filters.servings }) : "",
+            filters.region ? t("{region} 향토", { region: filters.region }) : "",
+            filters.sponsored === false ? t("협찬 레시피 빼고") : "",
           ]
             .filter(Boolean)
             .join(" · ")}
         </Text>
       ) : null}
       {mode === "have" && pantry.length === 0 ? (
-        <EmptyState icon="basket-outline" title="가진 재료가 아직 없어요" body="'내 주방'에서 가진 재료를 눌러 두면 그걸로 찾아 줘요." />
+        <EmptyState icon="basket-outline" title={t("가진 재료가 아직 없어요")} body={t("'내 주방'에서 가진 재료를 눌러 두면 그걸로 찾아 줘요.")} />
       ) : null}
       {mode === "have" ? (
-        <SecondaryButton label="지금 만들 수 있는 요리 자세히 보기" icon="basket-outline" onPress={() => router.navigate("/fridge")} />
+        <SecondaryButton label={t("지금 만들 수 있는 요리 자세히 보기")} icon="basket-outline" onPress={() => router.navigate("/fridge")} />
       ) : null}
       {mode === "have" && pantry.length > 0 ? (
         <Text variant="body" color={p.muted}>
-          {pantry.slice(0, 6).join(", ")}
-          {pantry.length > 6 ? ` 외 ${pantry.length - 6}개` : ""}로 찾아요
+          {pantry.length > 6 ? t("{items} 외 {n}개로 찾아요", { items: pantry.slice(0, 6).join(", "), n: pantry.length - 6 }) : t("{items}로 찾아요", { items: pantry.slice(0, 6).join(", ") })}
         </Text>
       ) : null}
       {mode === "country" ? (
@@ -241,7 +246,7 @@ export default function Search() {
       ) : null}
       {mode === "country" && country && regions.data?.length ? (
         <View style={{ gap: 8 }}>
-          <Text variant="bodyBold">지역으로 좁히기</Text>
+          <Text variant="bodyBold">{t("지역으로 좁히기")}</Text>
           <View style={styles.wrap}>
             {regions.data.map((r) => (
               <Chip
@@ -254,10 +259,17 @@ export default function Search() {
           </View>
         </View>
       ) : null}
+      {mode === "theme" && themes.data?.length ? (
+        <View style={styles.wrap}>
+          {themes.data.map((x) => (
+            <Chip key={x.theme} emoji={themeEmoji[x.theme]} label={`${themeLabel[x.theme]} ${x.count}`} selected={theme === x.theme} onPress={() => setTheme(theme === x.theme ? undefined : x.theme)} />
+          ))}
+        </View>
+      ) : null}
       {mode === "time" ? (
         <View style={styles.wrap}>
-          {TIMES.map((t) => (
-            <Chip key={t} label={t === 60 ? "1시간 안" : `${t}분 안`} selected={maxMinutes === t} onPress={() => setMaxMinutes(maxMinutes === t ? undefined : t)} />
+          {TIMES.map((m) => (
+            <Chip key={m} label={m === 60 ? t("1시간 안") : t("{n}분 안", { n: m })} selected={maxMinutes === m} onPress={() => setMaxMinutes(maxMinutes === m ? undefined : m)} />
           ))}
         </View>
       ) : null}
@@ -265,13 +277,13 @@ export default function Search() {
       {query && res.error ? <ErrorState error={res.error} onRetry={res.reload} /> : null}
       {query && !res.loading && !res.error && realCount === 0 ? (
         <View style={{ gap: 12 }}>
-          <EmptyState icon="search-outline" title="딱 맞는 레시피가 없어요" body="대신 비슷한 레시피 3개를 골라 봤어요." />
+          <EmptyState icon="search-outline" title={t("딱 맞는 레시피가 없어요")} body={t("대신 비슷한 레시피 3개를 골라 봤어요.")} />
           {similar.data ? <CardGrid items={visibleCards(similar.data, adult, true).slice(0, 3)} /> : similar.loading ? <CardGridSkeleton count={2} /> : null}
         </View>
       ) : null}
       {!query ? (
         <Text variant="body" color={p.muted}>
-          이름을 쓰거나, 위 세 가지 중 하나로 찾아보세요.
+          {t("이름을 쓰거나, 위 세 가지 중 하나로 찾아보세요.")}
         </Text>
       ) : null}
     </View>
@@ -297,7 +309,7 @@ export default function Search() {
             <View style={{ alignItems: "center", paddingVertical: 20, gap: 6 }}>
               {moreBusy ? <ActivityIndicator color={p.primaryText} /> : null}
               <Text variant="caption" color={p.muted}>
-                {res.data.total}개 중 {loaded}개{canMore ? " · 내리면 더 보여요" : ""}
+                {t("{total}개 중 {n}개", { total: res.data.total, n: loaded })}{canMore ? ` · ${t("내리면 더 보여요")}` : ""}
               </Text>
             </View>
           ) : null
@@ -331,10 +343,10 @@ function FilterSheet({ visible, value, avoid, onClose, onApply }: { visible: boo
   };
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Text variant="h2">자세한 조건</Text>
+      <Text variant="h2">{t("자세한 조건")}</Text>
       <ScrollView style={{ maxHeight: 480 }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 14 }}>
-        <Text variant="bodyBold">빼고 싶은 재료</Text>
-        <Field placeholder="예: 오이" value={ex} onChangeText={setEx} onSubmitEditing={() => addEx(ex)} returnKeyType="done" accessibilityLabel="빼고 싶은 재료" />
+        <Text variant="bodyBold">{t("빼고 싶은 재료")}</Text>
+        <Field placeholder={t("예: 오이")} value={ex} onChangeText={setEx} onSubmitEditing={() => addEx(ex)} returnKeyType="done" accessibilityLabel={t("빼고 싶은 재료")} />
         <View style={styles.wrap}>
           {(f.exclude ?? []).map((n) => (
             <Chip key={n} label={`${n} ✕`} selected onPress={() => setF({ ...f, exclude: toggle(f.exclude, n) })} />
@@ -345,84 +357,82 @@ function FilterSheet({ visible, value, avoid, onClose, onApply }: { visible: boo
               <Chip key={n} label={`+ ${n}`} onPress={() => addEx(n)} />
             ))}
         </View>
-        <Text variant="bodyBold">식단</Text>
+        <Text variant="bodyBold">{t("식단")}</Text>
         <View style={styles.wrap}>
           {DIETS.map((d) => (
             <Chip key={d} label={dietLabel[d as Diet]} check selected={!!f.diets?.includes(d)} onPress={() => setF({ ...f, diets: toggle(f.diets, d) })} />
           ))}
         </View>
-        <Text variant="bodyBold">알레르기 재료 없이</Text>
+        <Text variant="bodyBold">{t("알레르기 재료 없이")}</Text>
         <View style={styles.wrap}>
           {ALLERGENS.map((a) => (
             <Chip key={a} label={allergenLabel[a as Allergen]} check selected={!!f.allergenFree?.includes(a)} onPress={() => setF({ ...f, allergenFree: toggle(f.allergenFree, a) })} />
           ))}
         </View>
         <Text variant="caption" color={p.muted}>
-          알레르기 표시는 레시피 재료로 추정한 거예요. 실제 제품의 원재료 표시를 꼭 확인해 주세요.
+          {t("알레르기 표시는 레시피 재료로 추정한 거예요. 실제 제품의 원재료 표시를 꼭 확인해 주세요.")}
         </Text>
-        <Text variant="bodyBold">1인분 재료비 (추정)</Text>
+        <Text variant="bodyBold">{t("1인분 재료비 (추정)")}</Text>
         <View style={styles.wrap}>
           {COSTS.map((c) => (
-            <Chip key={c} label={`${won(c)} 이하`} selected={f.maxCostKrw === c} onPress={() => setF({ ...f, maxCostKrw: f.maxCostKrw === c ? undefined : c })} />
+            <Chip key={c} label={t("{amount} 이하", { amount: won(c) })} selected={f.maxCostKrw === c} onPress={() => setF({ ...f, maxCostKrw: f.maxCostKrw === c ? undefined : c })} />
           ))}
         </View>
-        <Text variant="bodyBold">음식 종류</Text>
+        <Text variant="bodyBold">{t("음식 종류")}</Text>
         <View style={styles.wrap}>
           {COURSES.map((c) => (
             <Chip key={c} label={courseLabel[c as Course]} selected={f.course === c} onPress={() => setF({ ...f, course: f.course === c ? undefined : c })} />
           ))}
         </View>
-        <Text variant="bodyBold">조리법</Text>
+        <Text variant="bodyBold">{t("조리법")}</Text>
         <View style={styles.wrap}>
           {COOKING_METHODS.map((m) => (
             <Chip key={m} label={cookingMethodLabel[m]} selected={f.cookingMethod === m} onPress={() => setF({ ...f, cookingMethod: f.cookingMethod === m ? undefined : m })} />
           ))}
         </View>
         <Text variant="caption" color={p.muted}>
-          조리법은 공개 레시피에만 적혀 있어요. 고르면 크리에이터 레시피는 대부분 빠져요.
+          {t("조리법은 공개 레시피에만 적혀 있어요. 고르면 크리에이터 레시피는 대부분 빠져요.")}
         </Text>
-        <Text variant="bodyBold">1인분 열량</Text>
+        <Text variant="bodyBold">{t("1인분 열량")}</Text>
         <View style={styles.wrap}>
           {KCALS.map((k) => (
-            <Chip key={k} label={`${k}kcal 이하`} selected={f.maxKcal === k} onPress={() => setF({ ...f, maxKcal: f.maxKcal === k ? undefined : k })} />
+            <Chip key={k} label={t("{n}kcal 이하", { n: k })} selected={f.maxKcal === k} onPress={() => setF({ ...f, maxKcal: f.maxKcal === k ? undefined : k })} />
           ))}
         </View>
         <Text variant="caption" color={p.muted}>
-          공식 열량이 있으면 그걸로, 없으면 재료로 추정한 열량으로 걸러요. 열량을 모르는 레시피는 빠져요.
+          {t("공식 열량이 있으면 그걸로, 없으면 재료로 추정한 열량으로 걸러요. 열량을 모르는 레시피는 빠져요.")}
         </Text>
-        <Text variant="bodyBold">출처</Text>
+        <Text variant="bodyBold">{t("출처")}</Text>
         <View style={styles.wrap}>
-          <Chip label="전체" selected={!f.source} onPress={() => setF({ ...f, source: undefined })} />
+          <Chip label={t("전체")} selected={!f.source} onPress={() => setF({ ...f, source: undefined })} />
           {(["PUBLIC", "CREATOR"] as const).map((s) => (
             <Chip key={s} label={sourceLabel[s]} selected={f.source === s} onPress={() => setF({ ...f, source: s })} />
           ))}
         </View>
-        <Text variant="bodyBold">순서</Text>
+        <Text variant="bodyBold">{t("순서")}</Text>
         <View style={styles.wrap}>
-          <Chip label="기본 순서" selected={f.sort !== "KCAL_ASC"} onPress={() => setF({ ...f, sort: undefined })} />
-          <Chip label="열량 낮은 순" selected={f.sort === "KCAL_ASC"} onPress={() => setF({ ...f, sort: "KCAL_ASC" })} />
+          <Chip label={t("기본 순서")} selected={f.sort !== "KCAL_ASC"} onPress={() => setF({ ...f, sort: undefined })} />
+          <Chip label={t("열량 낮은 순")} selected={f.sort === "KCAL_ASC"} onPress={() => setF({ ...f, sort: "KCAL_ASC" })} />
         </View>
-        <Text variant="bodyBold">몇 명이 먹나요</Text>
+        <Text variant="bodyBold">{t("몇 명이 먹나요")}</Text>
         <View style={styles.wrap}>
           {SERVINGS.map((n) => (
-            <Chip key={n} label={`${n}명`} selected={f.servings === n} onPress={() => setF({ ...f, servings: f.servings === n ? undefined : n })} />
+            <Chip key={n} label={t("{n}명", { n })} selected={f.servings === n} onPress={() => setF({ ...f, servings: f.servings === n ? undefined : n })} />
           ))}
         </View>
         <View style={styles.switchRow}>
           <View style={{ flex: 1 }}>
-            <Text variant="bodyBold">협찬 레시피 빼기</Text>
-            <Text variant="caption" color={p.muted}>
-              '광고 · 브랜드 협찬' 표시가 붙은 레시피를 결과에서 빼요.
-            </Text>
+            <Text variant="bodyBold">{t("협찬 레시피 빼기")}</Text>
+            <Text variant="caption" color={p.muted}>{t("'광고 · 브랜드 협찬' 표시가 붙은 레시피를 결과에서 빼요.")}</Text>
           </View>
           <Switch
             value={f.sponsored === false}
             onValueChange={(v) => setF({ ...f, sponsored: v ? false : undefined })}
-            accessibilityLabel="협찬 레시피 빼기"
+            accessibilityLabel={t("협찬 레시피 빼기")}
           />
         </View>
       </ScrollView>
-      <PrimaryButton label="이 조건으로 찾기" onPress={() => onApply(f)} />
+      <PrimaryButton label={t("이 조건으로 찾기")} onPress={() => onApply(f)} />
     </Sheet>
   );
 }

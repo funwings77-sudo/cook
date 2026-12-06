@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { won, type PaymentIntent } from "@sotdam/shared";
+import { won, type PaymentIntent, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { clearCart } from "@/lib/cart";
 import { haptic } from "@/lib/haptics";
@@ -23,11 +23,11 @@ export default function CheckoutResult() {
   // 결제창에서 막 돌아온 직후엔 서버 승인이 조금 늦을 수 있어 몇 번 더 확인
   useEffect(() => {
     if (intent?.status !== "READY" || polls.current >= 4) return;
-    const t = setTimeout(() => {
+    const tm = setTimeout(() => {
       polls.current++;
       res.reload();
     }, 2000);
-    return () => clearTimeout(t);
+    return () => clearTimeout(tm);
   }, [intent, res]);
 
   useEffect(() => {
@@ -37,29 +37,29 @@ export default function CheckoutResult() {
     }
   }, [intent?.status, intent?.kind]);
 
-  const what = intent?.kind === "BOOKING" ? "예약" : "주문";
+  const booking = intent?.kind === "BOOKING";
   const steps = (i: PaymentIntent): CheckItem[] => {
     const done = i.status === "DONE";
     const failed = i.status === "FAILED" || i.status === "CANCELED" || i.status === "EXPIRED";
     return [
-      { key: "confirm", title: `${what} 확인`, sub: i.orderName, state: "done" },
-      { key: "pay", title: "결제", sub: failed ? (i.failReason ?? "결제가 끝나지 않았어요") : won(i.amountKrw), state: done ? "done" : "current" },
-      { key: "done", title: "완료", sub: done ? `${what} 번호 ${i.resultId ?? i.orderNo}` : undefined, state: done ? "done" : "upcoming" },
+      { key: "confirm", title: booking ? t("예약 확인") : t("주문 확인"), sub: i.orderName, state: "done" },
+      { key: "pay", title: t("결제"), sub: failed ? (i.failReason ?? t("결제가 끝나지 않았어요")) : won(i.amountKrw), state: done ? "done" : "current" },
+      { key: "done", title: t("완료"), sub: done ? (booking ? t("예약 번호 {no}", { no: i.resultId ?? i.orderNo }) : t("주문 번호 {no}", { no: i.resultId ?? i.orderNo })) : undefined, state: done ? "done" : "upcoming" },
     ];
   };
 
   return (
     <Screen
       back
-      title="결제 결과"
+      title={t("결제 결과")}
       headline={
         !intent
           ? undefined
           : intent.status === "DONE"
-            ? { soft: "결제가", strong: "끝났어요" }
+            ? { soft: t("결제가"), strong: t("끝났어요") }
             : intent.status === "READY"
-              ? { soft: "결제를", strong: "확인하고 있어요" }
-              : { soft: "결제가", strong: "끝나지 않았어요" }
+              ? { soft: t("결제를"), strong: t("확인하고 있어요") }
+              : { soft: t("결제가"), strong: t("끝나지 않았어요") }
       }
     >
       {!intent ? (
@@ -77,12 +77,12 @@ export default function CheckoutResult() {
           {intent.status === "DONE" ? (
             <ResultCard
               icon="checkmark-circle-outline"
-              title={intent.kind === "BOOKING" ? "예약했어요" : "주문했어요"}
+              title={intent.kind === "BOOKING" ? t("예약했어요") : t("주문했어요")}
               summary={`${intent.orderName} · ${won(intent.amountKrw)}`}
               actions={
                 <>
                   <SecondaryButton
-                    label={intent.kind === "BOOKING" ? "예약 내역" : "주문 내역"}
+                    label={intent.kind === "BOOKING" ? t("예약 내역") : t("주문 내역")}
                     onPress={() => router.replace({ pathname: "/orders", params: { tab: intent.kind === "BOOKING" ? "bookings" : "orders" } })}
                   />
                 </>
@@ -91,15 +91,15 @@ export default function CheckoutResult() {
           ) : intent.status === "READY" ? (
             <ResultCard
               icon="time-outline"
-              title="결제를 확인하고 있어요"
-              summary="결제창을 닫았다면 아직 결제가 안 된 거예요. 끝냈다면 잠시만 기다려 주세요."
-              actions={<SecondaryButton label="다시 확인" icon="refresh" onPress={res.reload} />}
+              title={t("결제를 확인하고 있어요")}
+              summary={t("결제창을 닫았다면 아직 결제가 안 된 거예요. 끝냈다면 잠시만 기다려 주세요.")}
+              actions={<SecondaryButton label={t("다시 확인")} icon="refresh" onPress={res.reload} />}
             />
           ) : (
-            <ResultCard icon="close-circle-outline" title="결제가 되지 않았어요" summary={intent.failReason ?? "돈은 빠져나가지 않았어요. 다시 해 볼 수 있어요."} />
+            <ResultCard icon="close-circle-outline" title={t("결제가 되지 않았어요")} summary={intent.failReason ?? t("돈은 빠져나가지 않았어요. 다시 해 볼 수 있어요.")} />
           )}
           <View>
-            <PrimaryButton label="홈으로" onPress={() => router.dismissTo("/")} />
+            <PrimaryButton label={t("홈으로")} onPress={() => router.dismissTo("/")} />
           </View>
         </FadeIn>
       )}

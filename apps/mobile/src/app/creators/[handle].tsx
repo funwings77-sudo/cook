@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
-import { levelLabel, won } from "@sotdam/shared";
+import { intlLocale, levelLabel, t, won } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { visibleCards } from "@/lib/recipes";
@@ -36,11 +36,11 @@ export default function CreatorPage() {
   }, [res.data]);
 
   const c = res.data;
-  if (!c) return <Screen back title="크리에이터">{res.loading ? <Skeleton height={220} /> : <ErrorState error={res.error} onRetry={res.reload} />}</Screen>;
+  if (!c) return <Screen back title={t("크리에이터")}>{res.loading ? <Skeleton height={220} /> : <ErrorState error={res.error} onRetry={res.reload} />}</Screen>;
   const me = user?.id === c.creator.id;
 
   const toggle = async () => {
-    if (!requireLogin("팔로우하려면 로그인이 필요해요.")) return;
+    if (!requireLogin(t("팔로우하려면 로그인이 필요해요."))) return;
     setBusy(true);
     setMsg(null);
     const next = !following;
@@ -60,36 +60,36 @@ export default function CreatorPage() {
   };
 
   return (
-    <Screen back title="크리에이터" headline={{ soft: `@${c.creator.handle}`, strong: c.creator.displayName }} onRefresh={res.reload} refreshing={false}>
+    <Screen back title={t("크리에이터")} headline={{ soft: `@${c.creator.handle}`, strong: c.creator.displayName }} onRefresh={res.reload} refreshing={false}>
       <View style={styles.head}>
         <View style={[styles.avatar, { backgroundColor: p.surface }]}>
           {c.creator.avatarUrl ? <Image source={{ uri: c.creator.avatarUrl }} style={StyleSheet.absoluteFill} contentFit="cover" /> : <Text variant="title">{c.creator.displayName.slice(0, 1)}</Text>}
         </View>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text variant="bodyBold">{c.creator.kind === "SYSTEM" ? "솥담 공개 레시피" : c.creator.verified ? "인증 크리에이터" : "크리에이터"}</Text>
+          <Text variant="bodyBold">{c.creator.kind === "SYSTEM" ? t("솥담 공개 레시피") : c.creator.verified ? t("인증 크리에이터") : t("크리에이터")}</Text>
           {c.creator.kind === "SYSTEM" ? (
             <Text variant="caption" color={p.muted}>
-              공공데이터·퍼블릭 도메인 레시피를 모아 둔 곳이에요
+              {t("공공데이터·퍼블릭 도메인 레시피를 모아 둔 곳이에요")}
             </Text>
           ) : null}
           {c.creator.kind === "BUSINESS" ? (
             <Text variant="caption" color={p.muted}>
-              사업자
+              {t("사업자")}
             </Text>
           ) : null}
         </View>
       </View>
       {c.bio ? <Text variant="body">{c.bio}</Text> : null}
       <View style={[styles.stats, glass(p)]}>
-        <Stat label="팔로워" value={followers} />
-        <Stat label="레시피" value={c.recipeCount} />
-        <Stat label="답변한 상담" value={c.guidesAnswered} />
+        <Stat label={t("팔로워")} value={followers} />
+        <Stat label={t("레시피")} value={c.recipeCount} />
+        <Stat label={t("답변한 상담")} value={c.guidesAnswered} />
       </View>
       {!me && c.creator.kind !== "SYSTEM" ? (
         following ? (
-          <SecondaryButton label="팔로우 중" icon="checkmark" onPress={toggle} disabled={busy} />
+          <SecondaryButton label={t("팔로우 중")} icon="checkmark" onPress={toggle} disabled={busy} />
         ) : (
-          <PrimaryButton label="팔로우" onPress={toggle} loading={busy} />
+          <PrimaryButton label={t("팔로우")} onPress={toggle} loading={busy} />
         )
       ) : null}
       {msg ? (
@@ -98,11 +98,11 @@ export default function CreatorPage() {
         </Text>
       ) : null}
 
-      <Section title="레시피">
-        {c.recipes.length ? <CardGrid items={visibleCards(c.recipes, adult, true)} /> : <EmptyState title="아직 레시피가 없어요" />}
+      <Section title={t("레시피")}>
+        {c.recipes.length ? <CardGrid items={visibleCards(c.recipes, adult, true)} /> : <EmptyState title={t("아직 레시피가 없어요")} />}
       </Section>
       {c.classes.length ? (
-        <Section title="클래스">
+        <Section title={t("클래스")}>
           {c.classes.map((k) => (
             <Pressable
               key={k.id}
@@ -116,7 +116,7 @@ export default function CreatorPage() {
                   {k.title}
                 </Text>
                 <Text variant="caption" color={p.muted}>
-                  {k.lessons}강 · {levelLabel[k.level]} · {k.includedInMaster ? "마스터 포함" : won(k.priceKrw)}
+                  {t("{n}강", { n: k.lessons })} · {levelLabel[k.level]} · {k.includedInMaster ? t("마스터 포함") : won(k.priceKrw)}
                 </Text>
               </View>
               <Ionicons name="chevron-forward" size={20} color={p.muted} />
@@ -132,7 +132,7 @@ function Stat({ label, value }: { label: string; value: number }) {
   const p = usePalette();
   return (
     <View style={{ flex: 1, alignItems: "center" }}>
-      <Text variant="h2">{value.toLocaleString("ko-KR")}</Text>
+      <Text variant="h2">{value.toLocaleString(intlLocale())}</Text>
       <Text variant="caption" color={p.muted}>
         {label}
       </Text>

@@ -1,10 +1,10 @@
-import { createApi, ApiClientError } from "@sotdam/shared";
+import { createApi, ApiClientError, t } from "@sotdam/shared";
 import { API_URL } from "./config";
 
 /** 메모리에 올린 토큰(SecureStore에서 앱 시작 시 한 번 읽는다). */
 let token: string | null = null;
-export const setApiToken = (t: string | null) => {
-  token = t;
+export const setApiToken = (v: string | null) => {
+  token = v;
 };
 
 /** 요청이 오래 걸리면 끊는다(백엔드가 꺼져 있을 때 무한 로딩 방지). */
@@ -38,21 +38,21 @@ export function errorKind(e: unknown): ErrorKind {
 export function errorMessage(e: unknown): string {
   switch (errorKind(e)) {
     case "offline":
-      return "서버에 닿지 못했어요. 인터넷을 확인하고 다시 해 볼까요?";
+      return t("서버에 닿지 못했어요. 인터넷을 확인하고 다시 해 볼까요?");
     case "auth":
-      return "다시 로그인해 주세요.";
+      return t("다시 로그인해 주세요.");
     case "adult":
-      return "성인 확인이 필요해요.";
+      return t("성인 확인이 필요해요.");
     case "plan":
-      return "구독하면 볼 수 있어요.";
+      return t("구독하면 볼 수 있어요.");
     case "limit":
-      return e instanceof ApiClientError && e.body?.message ? e.body.message : "쓸 수 있는 횟수를 다 썼어요.";
+      return e instanceof ApiClientError && e.body?.message ? e.body.message : t("쓸 수 있는 횟수를 다 썼어요.");
     case "aiUnavailable":
-      return "AI 도우미가 지금 쉬고 있어요. 링크나 글로 가져오기는 그대로 돼요.";
+      return t("AI 도우미가 지금 쉬고 있어요. 링크나 글로 가져오기는 그대로 돼요.");
     case "notFound":
-      return "찾을 수 없어요. 지워졌을 수도 있어요.";
+      return t("찾을 수 없어요. 지워졌을 수도 있어요.");
     default:
-      return e instanceof ApiClientError && e.body?.message ? e.body.message : "잠시 문제가 생겼어요. 조금 뒤에 다시 해 주세요.";
+      return e instanceof ApiClientError && e.body?.message ? e.body.message : t("잠시 문제가 생겼어요. 조금 뒤에 다시 해 주세요.");
   }
 }
 

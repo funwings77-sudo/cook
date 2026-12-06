@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
+import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { applicationStatusLabel, dayLabel } from "@/lib/labels";
 import { useUser } from "@/lib/session";
@@ -16,7 +17,7 @@ export default function MyApplications() {
   const user = useUser();
   const res = useAsync(() => api.jobs.myApplications(), [user?.id], !!user);
   return (
-    <Screen back title="내 지원" headline={{ soft: "지원한 공고를", strong: "한눈에 봐요" }} onRefresh={res.reload} refreshing={false}>
+    <Screen back title={t("내 지원")} headline={{ soft: t("지원한 공고를"), strong: t("한눈에 봐요") }} onRefresh={res.reload} refreshing={false}>
       {res.loading && !res.data ? (
         <Skeleton height={96} />
       ) : res.error ? (
@@ -37,14 +38,14 @@ export default function MyApplications() {
               <Text variant="body">{applicationStatusLabel[a.status]}</Text>
               {a.certificates.length ? (
                 <Text variant="caption" color={p.muted}>
-                  수료 확인서 {a.certificates.length}장 함께 보냄
+                  {t("수료 확인서 {n}장 함께 보냄", { n: a.certificates.length })}
                 </Text>
               ) : null}
             </Pressable>
           ))}
         </View>
       ) : (
-        <EmptyState icon="briefcase-outline" title="아직 지원한 공고가 없어요" action={<SecondaryButton label="공고 보기" onPress={() => router.replace("/jobs")} />} />
+        <EmptyState icon="briefcase-outline" title={t("아직 지원한 공고가 없어요")} action={<SecondaryButton label={t("공고 보기")} onPress={() => router.replace("/jobs")} />} />
       )}
     </Screen>
   );

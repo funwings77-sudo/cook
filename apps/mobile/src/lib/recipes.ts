@@ -1,4 +1,5 @@
 import type { AdSlot, RecipeCard } from "@sotdam/shared";
+import { t } from "@sotdam/shared";
 
 export type FeedItem = RecipeCard | AdSlot;
 export const isAd = (x: FeedItem): x is AdSlot => (x as AdSlot).kind === "AD";
@@ -29,7 +30,7 @@ export function withAd(cards: RecipeCard[], ad: AdSlot | null | undefined, paid:
 }
 
 export function minutesLabel(m: number) {
-  if (m >= 60 * 24) return `${Math.round(m / (60 * 24))}일`;
-  if (m >= 60) return m % 60 ? `${Math.floor(m / 60)}시간 ${m % 60}분` : `${m / 60}시간`;
-  return `${m}분`;
+  if (m >= 60 * 24) return t("{n}일", { n: Math.round(m / (60 * 24)) });
+  if (m >= 60) return m % 60 ? t("{h}시간 {m}분", { h: Math.floor(m / 60), m: m % 60 }) : t("{h}시간", { h: m / 60 });
+  return t("{m}분", { m });
 }

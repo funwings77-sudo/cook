@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import type { IngredientInfo, RecipeDetail, Substitute } from "@sotdam/shared";
+import { t, tk, type IngredientInfo, type RecipeDetail, type Substitute } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { cookedStore } from "@/lib/offline";
@@ -24,10 +24,10 @@ import { WriteReviewSheet } from "@/features/recipe/RecipeExtras";
 
 type Topic = "storage" | "leftover" | "reheat" | "substitute";
 const QUESTIONS: { key: Topic; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
-  { key: "storage", label: "남은 음식 보관법", icon: "snow-outline" },
-  { key: "leftover", label: "남은 재료로 만들 요리", icon: "basket-outline" },
-  { key: "reheat", label: "다시 데우는 법", icon: "flame-outline" },
-  { key: "substitute", label: "대체 재료", icon: "swap-horizontal-outline" },
+  { key: "storage", label: tk("남은 음식 보관법"), icon: "snow-outline" },
+  { key: "leftover", label: tk("남은 재료로 만들 요리"), icon: "basket-outline" },
+  { key: "reheat", label: tk("다시 데우는 법"), icon: "flame-outline" },
+  { key: "substitute", label: tk("대체 재료"), icon: "swap-horizontal-outline" },
 ];
 
 type Answer =
@@ -36,24 +36,24 @@ type Answer =
   | { kind: "pick"; title: string };
 
 export const BASIC_STORAGE = [
-  "완성한 음식은 김이 빠지면 2시간 안에 뚜껑 있는 그릇에 담아 냉장고에 넣어요.",
-  "냉장은 2~3일 안에 먹고, 더 오래 두려면 한 번 먹을 만큼 나눠 얼려요(한 달 안).",
-  "국·찌개는 건더기와 국물을 나눠 담으면 덜 불어요.",
+  tk("완성한 음식은 김이 빠지면 2시간 안에 뚜껑 있는 그릇에 담아 냉장고에 넣어요."),
+  tk("냉장은 2~3일 안에 먹고, 더 오래 두려면 한 번 먹을 만큼 나눠 얼려요(한 달 안)."),
+  tk("국·찌개는 건더기와 국물을 나눠 담으면 덜 불어요."),
 ];
 export const REHEAT: Record<string, string[]> = {
   COOKING: [
-    "국·찌개·조림: 냄비에 담아 한 번 팔팔 끓어오를 때까지 데워요.",
-    "볶음·밥: 팬에 물 1큰술을 두르고 중간 불에서 뒤적이며 데워요.",
-    "전자레인지: 뚜껑을 살짝 덮고 1분씩 끊어 데우며 가운데까지 뜨거운지 확인해요.",
+    tk("국·찌개·조림: 냄비에 담아 한 번 팔팔 끓어오를 때까지 데워요."),
+    tk("볶음·밥: 팬에 물 1큰술을 두르고 중간 불에서 뒤적이며 데워요."),
+    tk("전자레인지: 뚜껑을 살짝 덮고 1분씩 끊어 데우며 가운데까지 뜨거운지 확인해요."),
   ],
   BAKING: [
-    "빵: 오븐·에어프라이어 160℃에서 3~5분 데우면 겉이 다시 바삭해져요.",
-    "전자레인지는 10~15초만: 오래 돌리면 딱딱해져요.",
-    "크림이 든 과자는 데우지 말고 냉장 상태로 먹어요.",
+    tk("빵: 오븐·에어프라이어 160℃에서 3~5분 데우면 겉이 다시 바삭해져요."),
+    tk("전자레인지는 10~15초만: 오래 돌리면 딱딱해져요."),
+    tk("크림이 든 과자는 데우지 말고 냉장 상태로 먹어요."),
   ],
   FERMENTATION: [
-    "김치·장아찌 같은 발효 음식은 데우지 않고 차게 먹어요.",
-    "김치찌개처럼 끓인 음식은 냄비에서 한 번 끓어오를 때까지 데워요.",
+    tk("김치·장아찌 같은 발효 음식은 데우지 않고 차게 먹어요."),
+    tk("김치찌개처럼 끓인 음식은 냄비에서 한 번 끓어오를 때까지 데워요."),
   ],
 };
 
@@ -73,7 +73,7 @@ export function AiHelperSheet({ visible, onClose, recipe, initial }: { visible: 
     setWasVisible(visible);
     if (visible) {
       setQ("");
-      setAnswer(initial === "substitute" && recipe ? { kind: "pick", title: "어떤 재료가 없나요?" } : null);
+      setAnswer(initial === "substitute" && recipe ? { kind: "pick", title: t("어떤 재료가 없나요?") } : null);
     }
   }
 
@@ -102,15 +102,15 @@ export function AiHelperSheet({ visible, onClose, recipe, initial }: { visible: 
         ? [{ name }]
         : (recipe?.ingredients ?? []).filter((i) => i.ingredientSlug).slice(0, 3).map((i) => ({ name: i.name, slug: i.ingredientSlug }));
       const infos = await Promise.all(
-        targets.map((t) => (t.slug ? api.ingredients.get(t.slug).catch(() => null) : lookup(t.name))),
+        targets.map((tg) => (tg.slug ? api.ingredients.get(tg.slug).catch(() => null) : lookup(tg.name))),
       );
       const lines = infos.flatMap((info) => (info && info.storage.length ? [`${info.name}: ${info.storage[0]}`] : []));
       const src = infos.find((x) => x?.source)?.source;
       setAnswer({
         kind: "text",
-        title: name ? `${name} 보관법` : "남은 음식 보관법",
-        lines: name && !lines.length ? [`재료 사전에 '${name}' 보관법이 아직 없어요.`, ...BASIC_STORAGE] : [...BASIC_STORAGE, ...lines],
-        source: lines.length ? `재료 사전${src ? ` · ${src}` : ""}` : undefined,
+        title: name ? t("{name} 보관법", { name }) : t("남은 음식 보관법"),
+        lines: name && !lines.length ? [t("재료 사전에 '{name}' 보관법이 아직 없어요.", { name }), ...BASIC_STORAGE.map((x) => t(x))] : [...BASIC_STORAGE.map((x) => t(x)), ...lines],
+        source: lines.length ? `${t("재료 사전")}${src ? ` · ${src}` : ""}` : undefined,
       });
     } finally {
       setBusy(false);
@@ -122,13 +122,13 @@ export function AiHelperSheet({ visible, onClose, recipe, initial }: { visible: 
     try {
       if (recipe) {
         const res = await api.ai.substitute(recipe.id, name);
-        setAnswer({ kind: "subs", title: `${name} 대신 쓸 재료`, options: res.options, engine: res.engine });
+        setAnswer({ kind: "subs", title: t("{name} 대신 쓸 재료", { name }), options: res.options, engine: res.engine });
       } else {
         const info = await lookup(name);
         setAnswer(
           info
-            ? { kind: "subs", title: `${info.name} 대신 쓸 재료`, options: info.substitutes }
-            : { kind: "text", title: "대체 재료", lines: [`재료 사전에서 '${name}'을(를) 찾지 못했어요. 다른 이름으로 써 볼까요?`] },
+            ? { kind: "subs", title: t("{name} 대신 쓸 재료", { name: info.name }), options: info.substitutes }
+            : { kind: "text", title: t("대체 재료"), lines: [t("재료 사전에서 '{name}'을(를) 찾지 못했어요. 다른 이름으로 써 볼까요?", { name })] },
         );
       }
     } catch (e) {
@@ -137,23 +137,23 @@ export function AiHelperSheet({ visible, onClose, recipe, initial }: { visible: 
       const info = await lookup(name);
       setAnswer(
         info
-          ? { kind: "subs", title: `${info.name} 대신 쓸 재료`, options: info.substitutes }
-          : { kind: "text", title: "대체 재료", lines: [errorMessage(e)] },
+          ? { kind: "subs", title: t("{name} 대신 쓸 재료", { name: info.name }), options: info.substitutes }
+          : { kind: "text", title: t("대체 재료"), lines: [errorMessage(e)] },
       );
     } finally {
       setBusy(false);
     }
   };
 
-  const pick = (t: Topic) => {
+  const pick = (topic: Topic) => {
     haptic.tap();
-    if (t === "leftover") return go(() => router.navigate("/fridge"));
-    if (t === "storage") return storage();
-    if (t === "reheat") {
-      return setAnswer({ kind: "text", title: "다시 데우는 법", lines: REHEAT[recipe?.category ?? "COOKING"] });
+    if (topic === "leftover") return go(() => router.navigate("/fridge"));
+    if (topic === "storage") return storage();
+    if (topic === "reheat") {
+      return setAnswer({ kind: "text", title: t("다시 데우는 법"), lines: REHEAT[recipe?.category ?? "COOKING"].map((x) => t(x)) });
     }
-    if (recipe) return setAnswer({ kind: "pick", title: "어떤 재료가 없나요?" });
-    setAnswer({ kind: "text", title: "대체 재료", lines: ["아래 칸에 없는 재료 이름을 써 주세요. 예: 버터 대체"] });
+    if (recipe) return setAnswer({ kind: "pick", title: t("어떤 재료가 없나요?") });
+    setAnswer({ kind: "text", title: t("대체 재료"), lines: [t("아래 칸에 없는 재료 이름을 써 주세요. 예: 버터 대체")] });
   };
 
   /** 자유 질문: 낱말로 주제를 고르고, 남은 말은 재료 이름으로 본다. */
@@ -163,7 +163,7 @@ export function AiHelperSheet({ visible, onClose, recipe, initial }: { visible: 
     haptic.tap();
     const name = text.replace(/(보관법?|보관|대체\s*재료|대체|대신|뭘로|다시|데우는\s*법|데우기|데우|어떻게|해요|하나요|\?|은|는|을|를)/g, " ").trim().split(/\s+/)[0];
     if (/남은\s*재료|뭐\s*만들|뭘\s*만들|만들\s*수\s*있는/.test(text)) return go(() => router.navigate("/fridge"));
-    if (/데우/.test(text)) return setAnswer({ kind: "text", title: "다시 데우는 법", lines: REHEAT[recipe?.category ?? "COOKING"] });
+    if (/데우/.test(text)) return setAnswer({ kind: "text", title: t("다시 데우는 법"), lines: REHEAT[recipe?.category ?? "COOKING"].map((x) => t(x)) });
     if (/보관/.test(text)) return storage(name || undefined);
     if (/대체|대신|없으면|없어/.test(text) && name) return substitute(name);
     // 재료 이름만 쓴 경우: 사전에서 보관법·대체 재료를 함께
@@ -174,19 +174,19 @@ export function AiHelperSheet({ visible, onClose, recipe, initial }: { visible: 
       setAnswer({
         kind: "text",
         title: info.name,
-        lines: [...info.storage.slice(0, 2).map((s) => `보관: ${s}`), ...info.substitutes.slice(0, 3).map((s) => `대신: ${s.name}${s.ratio ? ` (${s.ratio})` : ""}`)],
-        source: info.source ? `재료 사전 · ${info.source}` : "재료 사전",
-        more: { label: "재료 자세히 보기", onPress: () => go(() => router.push({ pathname: "/ingredients/[slug]", params: { slug: info.slug } })) },
+        lines: [...info.storage.slice(0, 2).map((s) => t("보관: {text}", { text: s })), ...info.substitutes.slice(0, 3).map((s) => `${t("대신: {name}", { name: s.name })}${s.ratio ? ` (${s.ratio})` : ""}`)],
+        source: info.source ? `${t("재료 사전")} · ${info.source}` : t("재료 사전"),
+        more: { label: t("재료 자세히 보기"), onPress: () => go(() => router.push({ pathname: "/ingredients/[slug]", params: { slug: info.slug } })) },
       });
     } else {
       setAnswer({
         kind: "text",
-        title: "아직 답을 찾지 못했어요",
-        lines: ["보관법·데우는 법·대체 재료·남은 재료로 만들 요리는 바로 답할 수 있어요.", "다른 질문은 커뮤니티에 물어보면 먼저 만들어 본 사람이 답해 줘요."],
+        title: t("아직 답을 찾지 못했어요"),
+        lines: [t("보관법·데우는 법·대체 재료·남은 재료로 만들 요리는 바로 답할 수 있어요."), t("다른 질문은 커뮤니티에 물어보면 먼저 만들어 본 사람이 답해 줘요.")],
         more: {
-          label: "커뮤니티에 물어보기",
+          label: t("커뮤니티에 물어보기"),
           onPress: () =>
-            requireLogin("질문은 로그인한 뒤에 할 수 있어요.") &&
+            requireLogin(t("질문은 로그인한 뒤에 할 수 있어요.")) &&
             go(() => router.push(recipe ? { pathname: "/community/ask", params: { recipeId: String(recipe.id) } } : "/community/ask")),
         },
       });
@@ -200,31 +200,31 @@ export function AiHelperSheet({ visible, onClose, recipe, initial }: { visible: 
       <Sheet visible={visible && !review} onClose={onClose}>
         <View style={styles.head}>
           <Text variant="title" accessibilityRole="header" style={{ flex: 1 }}>
-            다음 할 일
+            {t("다음 할 일")}
           </Text>
-          <IconCircle icon="close" label="닫기" onPress={onClose} />
+          <IconCircle icon="close" label={t("닫기")} onPress={onClose} />
         </View>
         <ScrollView style={{ maxHeight: 560 }} contentContainerStyle={{ gap: 12, paddingBottom: 4 }} keyboardShouldPersistTaps="handled">
           {photoRecipeId ? (
             <View style={[styles.card, glass(p)]}>
               <View style={{ flex: 1, gap: 4 }}>
-                <Text variant="h2">완성 사진 남기기</Text>
+                <Text variant="h2">{t("완성 사진 남기기")}</Text>
                 <Text variant="caption" color={p.muted} numberOfLines={2}>
-                  {photoTitle ? `${photoTitle} — ` : ""}다른 사람에게 큰 도움이 돼요.
+                  {photoTitle ? `${photoTitle} — ` : ""}{t("다른 사람에게 큰 도움이 돼요.")}
                 </Text>
                 <Pressable
                   onPress={() => {
-                    if (!requireLogin("사진을 남기려면 로그인이 필요해요.")) return;
+                    if (!requireLogin(t("사진을 남기려면 로그인이 필요해요."))) return;
                     if (recipe) setReview(true);
                     else go(() => router.push({ pathname: "/recipe/[id]", params: { id: String(photoRecipeId), review: "1" } }));
                   }}
                   accessibilityRole="button"
-                  accessibilityLabel="완성 사진 올리기"
+                  accessibilityLabel={t("완성 사진 올리기")}
                   style={({ pressed }) => [styles.accentBtn, { backgroundColor: p.accent, opacity: pressed ? 0.85 : 1 }]}
                 >
                   <Ionicons name="camera" size={18} color={p.onAccent} />
                   <Text variant="bodyBold" color={p.onAccent}>
-                    사진 올리기
+                    {t("사진 올리기")}
                   </Text>
                 </Pressable>
               </View>
@@ -243,19 +243,19 @@ export function AiHelperSheet({ visible, onClose, recipe, initial }: { visible: 
           ) : null}
 
           <View style={[styles.card, glass(p), { flexDirection: "column", alignItems: "stretch" }]}>
-            <Text variant="h2">무엇이든 물어보기</Text>
+            <Text variant="h2">{t("무엇이든 물어보기")}</Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }} keyboardShouldPersistTaps="handled">
               {QUESTIONS.map((x) => (
                 <Pressable
                   key={x.key}
                   onPress={() => pick(x.key)}
                   accessibilityRole="button"
-                  accessibilityLabel={x.label}
+                  accessibilityLabel={t(x.label)}
                   style={({ pressed }) => [styles.qChip, { backgroundColor: p.surface2, opacity: pressed ? 0.75 : 1 }]}
                 >
                   <Ionicons name={x.icon} size={16} color={p.accent} />
                   <Text variant="bodyBold" style={{ fontSize: 15 }}>
-                    {x.label}
+                    {t(x.label)}
                   </Text>
                 </Pressable>
               ))}
@@ -267,11 +267,11 @@ export function AiHelperSheet({ visible, onClose, recipe, initial }: { visible: 
               <TextInput
                 value={q}
                 onChangeText={setQ}
-                placeholder="예: 두부 보관법, 버터 대신 뭘 써요?"
+                placeholder={t("예: 두부 보관법, 버터 대신 뭘 써요?")}
                 placeholderTextColor={p.muted}
                 onSubmitEditing={ask}
                 returnKeyType="send"
-                accessibilityLabel="AI 도우미에게 물어보기"
+                accessibilityLabel={t("AI 도우미에게 물어보기")}
                 selectionColor={p.accent}
                 style={[styles.inputText, { color: p.text }]}
               />
@@ -279,7 +279,7 @@ export function AiHelperSheet({ visible, onClose, recipe, initial }: { visible: 
                 onPress={ask}
                 disabled={!q.trim() || busy}
                 accessibilityRole="button"
-                accessibilityLabel="보내기"
+                accessibilityLabel={t("보내기")}
                 accessibilityState={{ disabled: !q.trim() || busy }}
                 style={({ pressed }) => [styles.send, { backgroundColor: p.accent, opacity: !q.trim() ? 0.5 : pressed ? 0.8 : 1 }]}
               >
@@ -287,7 +287,7 @@ export function AiHelperSheet({ visible, onClose, recipe, initial }: { visible: 
               </Pressable>
             </View>
             <Text variant="caption" color={p.muted}>
-              재료 사전과 레시피 정보로 먼저 답해요. 건강·알레르기는 꼭 표시 사항을 확인해요.
+              {t("재료 사전과 레시피 정보로 먼저 답해요. 건강·알레르기는 꼭 표시 사항을 확인해요.")}
             </Text>
           </View>
         </ScrollView>
@@ -314,7 +314,7 @@ function AnswerView({ a, recipe, onSub }: { a: Answer; recipe?: RecipeDetail; on
           ))}
           {a.source ? (
             <Text variant="caption" color={p.muted}>
-              출처: {a.source}
+              {t("출처: {source}", { source: a.source })}
             </Text>
           ) : null}
           {a.more ? (
@@ -347,7 +347,7 @@ function AnswerView({ a, recipe, onSub }: { a: Answer; recipe?: RecipeDetail; on
           ))
         ) : (
           <Text variant="body" color={p.muted}>
-            마땅한 대체 재료를 찾지 못했어요.
+            {t("마땅한 대체 재료를 찾지 못했어요.")}
           </Text>
         )
       ) : (
@@ -357,7 +357,7 @@ function AnswerView({ a, recipe, onSub }: { a: Answer; recipe?: RecipeDetail; on
               key={`${i.name}-${idx}`}
               onPress={() => onSub(i.name)}
               accessibilityRole="button"
-              accessibilityLabel={`${i.name} 대체 재료 보기`}
+              accessibilityLabel={t("{name} 대체 재료 보기", { name: i.name })}
               style={({ pressed }) => [styles.qChip, { backgroundColor: p.surface, opacity: pressed ? 0.75 : 1 }]}
             >
               <Text variant="bodyBold" style={{ fontSize: 15 }}>
@@ -369,7 +369,7 @@ function AnswerView({ a, recipe, onSub }: { a: Answer; recipe?: RecipeDetail; on
       )}
       {a.kind === "subs" && a.engine === "AI" ? (
         <Text variant="caption" color={p.muted}>
-          AI가 고른 답이에요. 맛과 양은 조금씩 달라질 수 있어요.
+          {t("AI가 고른 답이에요. 맛과 양은 조금씩 달라질 수 있어요.")}
         </Text>
       ) : null}
     </View>

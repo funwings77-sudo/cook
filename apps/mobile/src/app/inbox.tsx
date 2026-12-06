@@ -4,6 +4,7 @@ import { FlashList } from "@shopify/flash-list";
 import { useFocusEffect } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
+import { intlLocale, t } from "@sotdam/shared";
 import type { AppNotification } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { refreshUnread, setUnread } from "@/lib/inbox";
@@ -83,7 +84,7 @@ export default function Inbox() {
       setItems((l) => l.map((x) => (x.id === n.id ? { ...x, read: true } : x)));
       api.notifications.read([n.id]).then(() => refreshUnread(true)).catch(() => undefined);
     }
-    if (!openNotification(n.type, n.link)) setNote(n.link || isV4Notification(n.type) ? "이 알림은 웹이나 콘솔에서 열 수 있어요." : null);
+    if (!openNotification(n.type, n.link)) setNote(n.link || isV4Notification(n.type) ? t("이 알림은 웹이나 콘솔에서 열 수 있어요.") : null);
   };
   const readAll = () => {
     setItems((l) => l.map((x) => ({ ...x, read: true })));
@@ -93,7 +94,7 @@ export default function Inbox() {
 
   const renderItem = useCallback(
     ({ item }: { item: AppNotification }) => (
-      <Pressable onPress={() => open(item)} accessibilityRole="button" accessibilityLabel={`${item.read ? "" : "안 읽음, "}${item.title}, ${item.body}`} style={[styles.row, glass(p), !item.read && { backgroundColor: p.glassStrong }]}>
+      <Pressable onPress={() => open(item)} accessibilityRole="button" accessibilityLabel={`${item.read ? "" : `${t("안 읽음")}, `}${item.title}, ${item.body}`} style={[styles.row, glass(p), !item.read && { backgroundColor: p.glassStrong }]}>
         <Ionicons name={ICON[item.type] ?? "notifications-outline"} size={22} color={p.text} />
         <View style={{ flex: 1, gap: 2 }}>
           {isV4Notification(item.type) ? (
@@ -106,7 +107,7 @@ export default function Inbox() {
             {item.body}
           </Text>
           <Text variant="caption" color={p.muted}>
-            {new Date(item.createdAt).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" })}
+            {new Date(item.createdAt).toLocaleString(intlLocale(), { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" })}
           </Text>
         </View>
         {!item.read ? <View style={[styles.unread, { backgroundColor: p.sage }]} /> : null}
@@ -130,19 +131,19 @@ export default function Inbox() {
           <View style={{ gap: 8, paddingBottom: 16 }}>
             <TopBar
               back
-              title="알림"
-              right={items.some((n) => !n.read) ? <IconCircle icon="checkmark-done-outline" label="모두 읽음" onPress={readAll} /> : undefined}
+              title={t("알림")}
+              right={items.some((n) => !n.read) ? <IconCircle icon="checkmark-done-outline" label={t("모두 읽음")} onPress={readAll} /> : undefined}
             />
-            <Headline soft="놓친 소식을" strong="모아 뒀어요" />
+            <Headline soft={t("놓친 소식을")} strong={t("모아 뒀어요")} />
             {note ? (
               <Text variant="body" color={p.muted}>
                 {note}
               </Text>
             ) : null}
-            {!user ? <EmptyState icon="notifications-outline" title="로그인하면 알림을 받아요" /> : null}
+            {!user ? <EmptyState icon="notifications-outline" title={t("로그인하면 알림을 받아요")} /> : null}
             {user && loading && !items.length ? <Skeleton height={72} /> : null}
             {error ? <ErrorState error={error} onRetry={() => load(0)} /> : null}
-            {user && !loading && !error && !items.length ? <EmptyState icon="notifications-outline" title="새 알림이 없어요" body="주문·예약·구독 소식을 여기서 알려 드려요." /> : null}
+            {user && !loading && !error && !items.length ? <EmptyState icon="notifications-outline" title={t("새 알림이 없어요")} body={t("주문·예약·구독 소식을 여기서 알려 드려요.")} /> : null}
           </View>
         }
       />

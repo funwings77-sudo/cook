@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Ingredient, RecipeCollection, RecipeDetail } from "@sotdam/shared";
-import { parseAmount, scaleGrams, toGrams } from "@sotdam/shared";
+import { parseAmount, scaleGrams, toGrams, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
@@ -50,20 +50,20 @@ export function RecipeBadges({ r }: { r: RecipeDetail }) {
   return (
     <div className="mt-3 space-y-2 text-[14px]">
       <div className="flex flex-wrap items-center gap-2">
-        {r.ownerOnly && <span className="rounded-full bg-inverse px-3 py-0.5 text-[13px] font-bold text-inverse-fg">나만 보기</span>}
+        {r.ownerOnly && <span className="rounded-full bg-inverse px-3 py-0.5 text-[13px] font-bold text-inverse-fg">{t("나만 보기")}</span>}
         {r.course && <span className="rounded-full bg-stone px-3 py-0.5 text-[13px] font-semibold">{courseLabel[r.course]}</span>}
         {r.cookingMethod && r.cookingMethod !== "OTHER" && <span className="rounded-full bg-stone px-3 py-0.5 text-[13px] font-semibold">{cookingMethodLabel[r.cookingMethod]}</span>}
         {r.officialKcal
-          ? <span className="inline-flex items-center gap-1 rounded-full bg-ok-soft px-3 py-0.5 text-[13px] font-bold text-[#141414]" title="식품의약품안전처가 밝힌 1인분 열량이에요">공식 열량 {Math.round(r.officialKcal)} kcal <span className="font-semibold opacity-70">· 식약처</span></span>
-          : estKcal ? <span className="inline-flex items-center gap-1 text-muted">1인분 약 {estKcal} kcal <EstimateTag /></span> : null}
+          ? <span className="inline-flex items-center gap-1 rounded-full bg-ok-soft px-3 py-0.5 text-[13px] font-bold text-[#141414]" title={t("식품의약품안전처가 밝힌 1인분 열량이에요")}>{t("공식 열량 {n} kcal", { n: Math.round(r.officialKcal) })} <span className="font-semibold opacity-70">· {t("식약처")}</span></span>
+          : estKcal ? <span className="inline-flex items-center gap-1 text-muted">{t("1인분 약 {n} kcal", { n: estKcal })} <EstimateTag /></span> : null}
         <DietBadges diets={r.diets} max={6} />
         {r.costPerServingKrw !== undefined && <CostText krw={r.costPerServingKrw} className="text-muted" />}
       </div>
       {r.allergens && r.allergens.length > 0 && (
-        <p className="text-muted"><b className="text-fg">알레르기</b> · {r.allergens.map((a) => allergenLabel[a]).join(", ")} 이(가) 들어 있어요</p>
+        <p className="text-muted"><b className="text-fg">{t("알레르기")}</b> · {t("{list} 이(가) 들어 있어요", { list: r.allergens.map((a) => allergenLabel[a]).join(", ") })}</p>
       )}
       {r.ownerOnly && r.sourceUrl && (
-        <p><a href={r.sourceUrl} target="_blank" rel="noreferrer noopener" className="font-semibold underline">원문 보기 ↗</a> <span className="text-muted">· 가져온 레시피는 나만 볼 수 있어요</span></p>
+        <p><a href={r.sourceUrl} target="_blank" rel="noreferrer noopener" className="font-semibold underline">{t("원문 보기")} ↗</a> <span className="text-muted">· {t("가져온 레시피는 나만 볼 수 있어요")}</span></p>
       )}
     </div>
   );
@@ -74,15 +74,15 @@ export function NutritionCard({ r }: { r: RecipeDetail }) {
   const n = r.perServing ?? r.nutrition;
   if (!n) return null;
   const official = r.officialKcal ? Math.round(r.officialKcal) : null;
-  const items: [string, string][] = [[official ? "열량(공식)" : "열량", `${official ?? Math.round(n.kcal)}kcal`], ["탄수화물", `${fmt(n.carbs)}g`], ["단백질", `${fmt(n.protein)}g`], ["지방", `${fmt(n.fat)}g`], ["나트륨", `${Math.round(n.sodiumMg)}mg`]];
+  const items: [string, string][] = [[official ? t("열량(공식)") : t("열량"), `${official ?? Math.round(n.kcal)}kcal`], [t("탄수화물"), `${fmt(n.carbs)}g`], [t("단백질"), `${fmt(n.protein)}g`], [t("지방"), `${fmt(n.fat)}g`], [t("나트륨"), `${Math.round(n.sodiumMg)}mg`]];
   return (
     <section aria-labelledby="nut-title" className="mt-6 rounded-[18px] glass p-4">
-      <h2 id="nut-title" className="flex items-center gap-2 text-[16px] font-extrabold">1인분 영양 {(r.nutritionAuto || !r.perServing) && <EstimateTag />}</h2>
+      <h2 id="nut-title" className="flex items-center gap-2 text-[16px] font-extrabold">{t("1인분 영양")} {(r.nutritionAuto || !r.perServing) && <EstimateTag />}</h2>
       <dl className="mt-2 grid grid-cols-5 gap-1 text-center">
         {items.map(([k, v]) => <div key={k}><dt className="text-[12px] text-muted">{k}</dt><dd className="text-[15px] font-extrabold">{v}</dd></div>)}
       </dl>
       <p className="mt-2 text-[12px] text-muted">
-        {official ? "열량은 식약처 공식 값이고, 나머지는 추정이에요. " : ""}{r.nutritionAuto ? "재료 무게로 자동 계산했어요. " : ""}실제와 다를 수 있어요.{r.nutrition?.source ? ` 출처: ${r.nutrition.source}` : ""}
+        {official ? `${t("열량은 식약처 공식 값이고, 나머지는 추정이에요.")} ` : ""}{r.nutritionAuto ? `${t("재료 무게로 자동 계산했어요.")} ` : ""}{t("실제와 다를 수 있어요.")}{r.nutrition?.source ? ` ${t("출처: {source}", { source: r.nutrition.source })}` : ""}
       </p>
     </section>
   );
@@ -92,9 +92,9 @@ export function NutritionCard({ r }: { r: RecipeDetail }) {
 export function SubstituteSheet({ recipeId, ingredient, onClose }: { recipeId: number; ingredient: string | null; onClose: () => void }) {
   const q = useAsync(() => api.ai.substitute(recipeId, ingredient!), [recipeId, ingredient], !!ingredient);
   return (
-    <Sheet open={!!ingredient} onClose={onClose} title={`${ingredient ?? ""} 대신`}>
+    <Sheet open={!!ingredient} onClose={onClose} title={t("{name} 대신", { name: ingredient ?? "" })}>
       {q.loading ? <Skeleton className="h-40" /> : q.error ? <ErrorState compact error={q.error} onRetry={q.reload} />
-        : !q.data?.options.length ? <p className="text-[15px] text-muted">알맞은 대체 재료를 찾지 못했어요.</p> : (
+        : !q.data?.options.length ? <p className="text-[15px] text-muted">{t("알맞은 대체 재료를 찾지 못했어요.")}</p> : (
           <>
             <ul className="divide-y divide-line rounded-[18px] glass">
               {q.data.options.map((o, i) => (
@@ -105,7 +105,7 @@ export function SubstituteSheet({ recipeId, ingredient, onClose }: { recipeId: n
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-[13px] text-muted">{q.data.engine === "AI" ? "AI가 제안했어요" : "규칙으로 찾았어요"} · 맛과 식감이 조금 달라질 수 있어요.</p>
+            <p className="mt-3 text-[13px] text-muted">{q.data.engine === "AI" ? t("AI가 제안했어요") : t("규칙으로 찾았어요")} · {t("맛과 식감이 조금 달라질 수 있어요.")}</p>
           </>
         )}
     </Sheet>
@@ -113,7 +113,7 @@ export function SubstituteSheet({ recipeId, ingredient, onClose }: { recipeId: n
 }
 
 // ───────── 레시피 박스에 담기 ─────────
-export function CollectionsSheet({ open, onClose, recipeId, onToast }: { open: boolean; onClose: () => void; recipeId: number; onToast: (t: string) => void }) {
+export function CollectionsSheet({ open, onClose, recipeId, onToast }: { open: boolean; onClose: () => void; recipeId: number; onToast: (msg: string) => void }) {
   const boxes = useAsync(() => api.collections.list(), [recipeId, open], open);
   const containing = useAsync(() => api.collections.containing(recipeId), [recipeId, open], open);
   const [list, setList] = useState<RecipeCollection[] | null>(null);
@@ -130,7 +130,7 @@ export function CollectionsSheet({ open, onClose, recipeId, onToast }: { open: b
     const res = await act.run(() => (has ? api.collections.removeRecipe(b.id, recipeId) : api.collections.add(b.id, recipeId)));
     if (!res) { setInIds((x) => (has ? [...x, b.id] : x.filter((y) => y !== b.id))); return; }
     setList((xs) => (xs ?? []).map((x) => (x.id === res.id ? res : x)));
-    onToast(has ? `‘${b.name}’에서 뺐어요` : `‘${b.name}’에 담았어요`);
+    onToast(has ? t("‘{name}’에서 뺐어요", { name: b.name }) : t("‘{name}’에 담았어요", { name: b.name }));
   }
   async function create(e: React.FormEvent) {
     e.preventDefault();
@@ -141,15 +141,15 @@ export function CollectionsSheet({ open, onClose, recipeId, onToast }: { open: b
     setName(""); setEmoji("");
     setList((xs) => [...(xs ?? []), box]);
     const added = await act.run(() => api.collections.add(box.id, recipeId));
-    if (added) { setInIds((x) => [...x, box.id]); setList((xs) => (xs ?? []).map((x) => (x.id === added.id ? added : x))); onToast(`‘${box.name}’을(를) 만들고 담았어요`); }
+    if (added) { setInIds((x) => [...x, box.id]); setList((xs) => (xs ?? []).map((x) => (x.id === added.id ? added : x))); onToast(t("‘{name}’을(를) 만들고 담았어요", { name: box.name })); }
   }
 
   return (
-    <Sheet open={open} onClose={onClose} title="레시피 박스에 담기">
+    <Sheet open={open} onClose={onClose} title={t("레시피 박스에 담기")}>
       {(boxes.loading || containing.loading) && !list ? <Skeleton className="h-40" />
         : boxes.error && !list ? <ErrorState compact error={boxes.error} onRetry={boxes.reload} /> : (
           <>
-            {!list?.length ? <p className="text-[15px] text-muted">아직 박스가 없어요. 아래에서 하나 만들어 봐요.</p> : (
+            {!list?.length ? <p className="text-[15px] text-muted">{t("아직 박스가 없어요. 아래에서 하나 만들어 봐요.")}</p> : (
               <ul className="divide-y divide-line rounded-[18px] glass">
                 {list.map((b) => {
                   const on = inIds.includes(b.id);
@@ -157,7 +157,7 @@ export function CollectionsSheet({ open, onClose, recipeId, onToast }: { open: b
                     <li key={b.id}>
                       <button type="button" onClick={() => toggle(b)} aria-pressed={on} disabled={act.busy} className="flex min-h-14 w-full items-center gap-3 px-4 text-left disabled:opacity-60">
                         <span aria-hidden className="w-7 text-center text-xl">{b.emoji || "📦"}</span>
-                        <span className="flex-1"><span className="block font-bold">{b.name}</span><span className="block text-[13px] text-muted">{b.count}개</span></span>
+                        <span className="flex-1"><span className="block font-bold">{b.name}</span><span className="block text-[13px] text-muted">{t("{n}개", { n: b.count })}</span></span>
                         <span className={`flex h-7 w-7 items-center justify-center rounded-full ${on ? "bg-olive text-white" : "border-2 border-white/30"}`}>{on && <CheckIcon size={15} strokeWidth={3} />}</span>
                       </button>
                     </li>
@@ -166,12 +166,12 @@ export function CollectionsSheet({ open, onClose, recipeId, onToast }: { open: b
               </ul>
             )}
             <form onSubmit={create} className="mt-4 flex gap-2">
-              <label className="w-16"><span className="sr-only">이모지</span><input className={`${inputCls} px-2 text-center`} value={emoji} maxLength={2} onChange={(e) => setEmoji(e.target.value)} placeholder="📦" /></label>
-              <label className="flex-1"><span className="sr-only">새 박스 이름</span><input className={inputCls} value={name} maxLength={30} onChange={(e) => setName(e.target.value)} placeholder="새 박스 이름 (예: 주말 브런치)" /></label>
-              <SecondaryButton type="submit" disabled={act.busy || !name.trim()} className="h-14">만들기</SecondaryButton>
+              <label className="w-16"><span className="sr-only">{t("이모지")}</span><input className={`${inputCls} px-2 text-center`} value={emoji} maxLength={2} onChange={(e) => setEmoji(e.target.value)} placeholder="📦" /></label>
+              <label className="flex-1"><span className="sr-only">{t("새 박스 이름")}</span><input className={inputCls} value={name} maxLength={30} onChange={(e) => setName(e.target.value)} placeholder={t("새 박스 이름 (예: 주말 브런치)")} /></label>
+              <SecondaryButton type="submit" disabled={act.busy || !name.trim()} className="h-14">{t("만들기")}</SecondaryButton>
             </form>
-            <ActionError className="mt-3" error={act.error} planReason="무료로는 레시피 박스를 3개까지 만들 수 있어요. 구독하면 마음껏 만들 수 있어요." />
-            <Link href="/me/collections" className="mt-3 inline-flex min-h-12 items-center text-[15px] font-semibold underline">내 레시피 박스 모두 보기</Link>
+            <ActionError className="mt-3" error={act.error} planReason={t("무료로는 레시피 박스를 3개까지 만들 수 있어요. 구독하면 마음껏 만들 수 있어요.")} />
+            <Link href="/me/collections" className="mt-3 inline-flex min-h-12 items-center text-[15px] font-semibold underline">{t("내 레시피 박스 모두 보기")}</Link>
           </>
         )}
     </Sheet>
@@ -191,24 +191,24 @@ export function NoteEditor({ recipeId }: { recipeId: number }) {
   async function save() {
     setStatus(null);
     const n = await act.run(() => api.notes.save(recipeId, text));
-    if (n) { setAt(n.updatedAt); setStatus("저장했어요"); }
+    if (n) { setAt(n.updatedAt); setStatus(t("저장했어요")); }
   }
   return (
     <details className="group mt-8 rounded-[18px] glass" open={!!q.data?.text || undefined}>
       <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between px-5 font-bold">
-        내 메모 <span className="text-[13px] font-normal text-muted">나만 볼 수 있어요</span>
+        {t("내 메모")} <span className="text-[13px] font-normal text-muted">{t("나만 볼 수 있어요")}</span>
       </summary>
       <div className="px-5 pb-5">
         {q.loading ? <Skeleton className="h-24" /> : (
           <>
-            <label className="block"><span className="sr-only">메모</span>
+            <label className="block"><span className="sr-only">{t("메모")}</span>
               <textarea value={text} onChange={(e) => { setText(e.target.value); setStatus(null); }} maxLength={2000} rows={4}
-                placeholder="예: 설탕은 반만 넣어도 충분했어요. 다음엔 불을 조금 약하게."
+                placeholder={t("예: 설탕은 반만 넣어도 충분했어요. 다음엔 불을 조금 약하게.")}
                 className="w-full rounded-[14px] border border-line bg-stone p-4 text-[16px] outline-none focus:border-fg" />
             </label>
             <div className="mt-2 flex items-center justify-between gap-3">
-              <span role="status" className="text-[13px] text-muted">{status ?? (at ? `${dateTimeText(at)}에 저장` : "")}</span>
-              <SecondaryButton onClick={save} disabled={act.busy}>{act.busy ? "저장하는 중…" : "메모 저장"}</SecondaryButton>
+              <span role="status" className="text-[13px] text-muted">{status ?? (at ? t("{date}에 저장", { date: dateTimeText(at) }) : "")}</span>
+              <SecondaryButton onClick={save} disabled={act.busy}>{act.busy ? t("저장하는 중…") : t("메모 저장")}</SecondaryButton>
             </div>
             <ActionError className="mt-2" error={act.error} />
           </>

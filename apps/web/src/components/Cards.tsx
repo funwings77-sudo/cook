@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { Sheet } from "./Sheet";
 import { PrimaryButton } from "./ui";
+import { t } from "@sotdam/shared";
 
 /** 결과 카드(DESIGN §9): 제목 · 한 줄 요약 · 행동 버튼. 보조 면이라 색 대신 1px 선. */
 export function ResultCard({ emoji, title, summary, children, actions, className = "" }: {
@@ -33,14 +34,14 @@ export function ConfirmCard({ open, title, points, confirmLabel, busy, error, on
 }) {
   return (
     <Sheet open={open} onClose={onCancel} title={title}>
-      <p className="text-[15px] font-bold">이렇게 돼요</p>
+      <p className="text-[15px] font-bold">{t("이렇게 돼요")}</p>
       <ul className="glass mt-2 space-y-2 rounded-[18px] p-4 text-[15px]">
         {points.map((p, i) => <li key={i} className="flex gap-2"><span aria-hidden className="text-muted">·</span><span className="flex-1">{p}</span></li>)}
       </ul>
       {error && <p role="alert" className="mt-3 font-semibold">{error}</p>}
       <div className="mt-5 space-y-2">
-        <PrimaryButton onClick={onConfirm} disabled={busy} accent={accent}>{busy ? "처리하는 중…" : confirmLabel}</PrimaryButton>
-        <button type="button" onClick={onCancel} className="min-h-12 w-full rounded-full font-bold text-muted">취소</button>
+        <PrimaryButton onClick={onConfirm} disabled={busy} accent={accent}>{busy ? t("처리하는 중…") : confirmLabel}</PrimaryButton>
+        <button type="button" onClick={onCancel} className="min-h-12 w-full rounded-full font-bold text-muted">{t("취소")}</button>
       </div>
     </Sheet>
   );

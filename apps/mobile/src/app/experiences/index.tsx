@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { FlashList } from "@shopify/flash-list";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { won, type Experience } from "@sotdam/shared";
+import { t, won, type Experience } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { minutesLabel } from "@/lib/recipes";
 import { useIsAdult } from "@/lib/session";
@@ -36,7 +36,7 @@ export default function Experiences() {
           <Text variant="caption" color={p.muted}>
             {item.region} · {minutesLabel(item.minutes)}
           </Text>
-          <Text variant="caption">1명 {won(item.priceKrw)}</Text>
+          <Text variant="caption">{t("1명 {amount}", { amount: won(item.priceKrw) })}</Text>
         </View>
       </Pressable>
     ),
@@ -54,10 +54,10 @@ export default function Experiences() {
         contentContainerStyle={{ paddingHorizontal: space.screenX, paddingBottom: insets.bottom + 24 }}
         ListHeaderComponent={
           <View style={{ gap: 12, paddingBottom: 16 }}>
-            <ScreenHeader back title="체험" headline={{ soft: "스튜디오와 양조장에서", strong: "직접 해 봐요" }} />
+            <ScreenHeader back title={t("체험")} headline={{ soft: t("스튜디오와 양조장에서"), strong: t("직접 해 봐요") }} />
             {list.loading ? <Skeleton height={100} /> : null}
             {list.error ? <ErrorState error={list.error} onRetry={list.reload} /> : null}
-            {list.data && !items.length ? <EmptyState icon="ticket-outline" title="지금 예약할 수 있는 체험이 없어요" /> : null}
+            {list.data && !items.length ? <EmptyState icon="ticket-outline" title={t("지금 예약할 수 있는 체험이 없어요")} /> : null}
           </View>
         }
       />

@@ -6,7 +6,7 @@ import * as Speech from "expo-speech";
 import { StatusBar } from "expo-status-bar";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { color, safetyLabel, type RecipeDetail, type SafetyTag } from "@sotdam/shared";
+import { color, safetyLabel, t, type RecipeDetail, type SafetyTag } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { track } from "@/lib/events";
 import { haptic } from "@/lib/haptics";
@@ -49,12 +49,12 @@ export default function CookScreen() {
         <StatusBar style="light" />
         <ExitButton onPress={() => router.back()} />
         <Text variant="title" color={color.cookText}>
-          이 레시피는 잠겨 있어요
+          {t("이 레시피는 잠겨 있어요")}
         </Text>
         <Text variant="body" color={color.cookMuted}>
-          레시피 화면에서 잠금을 풀면 요리 모드로 끝까지 따라 할 수 있어요.
+          {t("레시피 화면에서 잠금을 풀면 요리 모드로 끝까지 따라 할 수 있어요.")}
         </Text>
-        <PrimaryButton label="레시피로 돌아가기" tone="light" onPress={() => router.back()} />
+        <PrimaryButton label={t("레시피로 돌아가기")} tone="light" onPress={() => router.back()} />
       </View>
     );
   }
@@ -63,7 +63,7 @@ export default function CookScreen() {
 
 function ExitButton({ onPress }: { onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel="요리 그만하기" style={styles.exit} hitSlop={6}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={t("요리 그만하기")} style={styles.exit} hitSlop={6}>
       <Ionicons name="close" size={26} color={color.cookText} />
     </Pressable>
   );
@@ -104,13 +104,13 @@ function CookMode({ r }: { r: RecipeDetail }) {
   useEffect(() => () => void Speech.stop(), []);
 
   const confirmExit = useCallback(() => {
-    Alert.alert("요리를 그만할까요?", "지금 단계까지 저장해 둘게요. 홈에서 '이어서 하기'로 돌아와요.", [
-      { text: "계속 요리", style: "cancel" },
+    Alert.alert(t("요리를 그만할까요?"), t("지금 단계까지 저장해 둘게요. 홈에서 '이어서 하기'로 돌아와요."), [
+      { text: t("계속 요리"), style: "cancel" },
       {
-        text: "그만하기",
+        text: t("그만하기"),
         style: "destructive",
         onPress: () => {
-          timersRef.current.forEach((t) => cancelNotification(t.notifId));
+          timersRef.current.forEach((tm) => cancelNotification(tm.notifId));
           router.back();
         },
       },
@@ -148,25 +148,25 @@ function CookMode({ r }: { r: RecipeDetail }) {
     track(r.id, "COOK_COMPLETE", { step: total });
     clearProgress(r.id);
     addCooked({ recipeId: r.id, title: r.title, at: new Date().toISOString() });
-    timersRef.current.forEach((t) => cancelNotification(t.notifId));
+    timersRef.current.forEach((tm) => cancelNotification(tm.notifId));
     setTimers([]);
     setFinished(true);
   };
 
   const startTimer = async () => {
     if (!s?.timerSeconds) return;
-    const label = s.timerLabel || `${s.order}단계 타이머`;
+    const label = s.timerLabel || t("{n}단계 타이머", { n: s.order });
     const key = `${s.order}-${Date.now()}`;
     const endsAt = Date.now() + s.timerSeconds * 1000;
     haptic.tap();
     setTimers((l) => [...l, { key, label, endsAt, notifId: null }]);
     const notifId = await scheduleTimer(label, s.timerSeconds, r.title);
-    setTimers((l) => l.map((t) => (t.key === key ? { ...t, notifId } : t)));
+    setTimers((l) => l.map((tm) => (tm.key === key ? { ...tm, notifId } : tm)));
   };
   const removeTimer = useCallback((key: string) => {
     setTimers((l) => {
-      const t = l.find((x) => x.key === key);
-      cancelNotification(t?.notifId);
+      const tm = l.find((x) => x.key === key);
+      cancelNotification(tm?.notifId);
       return l.filter((x) => x.key !== key);
     });
   }, []);
@@ -183,13 +183,13 @@ function CookMode({ r }: { r: RecipeDetail }) {
   const { listening } = useVoiceCommands(voiceOn, speaking, onVoice);
   const toggleVoice = async () => {
     if (voiceOn) return setVoiceOn(false);
-    if (!(await requestVoicePermission())) return setVoiceMsg("마이크 권한이 있어야 말로 넘길 수 있어요.");
+    if (!(await requestVoicePermission())) return setVoiceMsg(t("마이크 권한이 있어야 말로 넘길 수 있어요."));
     setVoiceMsg(null);
     setVoiceOn(true);
   };
 
-  const needsGuard = guardian && !!s && s.safety.some((t) => GUARDED.includes(t)) && !confirmed[step];
-  const safety = useMemo(() => (s ? s.safety.map((t) => safetyLabel[t]) : []), [s]);
+  const needsGuard = guardian && !!s && s.safety.some((tm) => GUARDED.includes(tm)) && !confirmed[step];
+  const safety = useMemo(() => (s ? s.safety.map((tm) => safetyLabel[tm]) : []), [s]);
 
   // 읽을 말: 단계 번호 · 주의 · 할 일 · 준비할 것 · 타이머 · 마지막 단계
   const stepSpeech = () => {
@@ -206,8 +206,8 @@ function CookMode({ r }: { r: RecipeDetail }) {
   const autoRead = usePrefs((p) => !!p.autoRead);
   useEffect(() => {
     if (!autoRead || finished || !s || needsGuard) return;
-    const t = setTimeout(() => speak(stepSpeech()), 350);
-    return () => clearTimeout(t);
+    const tm = setTimeout(() => speak(stepSpeech()), 350);
+    return () => clearTimeout(tm);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoRead, step, needsGuard, finished]);
   const toggleAutoRead = () => {
@@ -231,7 +231,7 @@ function CookMode({ r }: { r: RecipeDetail }) {
       {/* 진행 조각 */}
       <View style={styles.topRow}>
         <ExitButton onPress={confirmExit} />
-        <View style={styles.segments} accessibilityLabel={`${total}단계 중 ${step + 1}단계`}>
+        <View style={styles.segments} accessibilityLabel={t("{total}단계 중 {n}단계", { total, n: step + 1 })}>
           {r.steps.map((_, i) => (
             <View key={i} style={[styles.segment, { backgroundColor: i <= step ? color.saffron : color.cookLine }]} />
           ))}
@@ -243,7 +243,7 @@ function CookMode({ r }: { r: RecipeDetail }) {
           onPress={toggleAutoRead}
           accessibilityRole="switch"
           accessibilityState={{ checked: autoRead }}
-          accessibilityLabel="단계 자동으로 읽기"
+          accessibilityLabel={t("단계 자동으로 읽기")}
           style={[styles.exit, autoRead && { backgroundColor: color.cookCard, borderRadius: 24 }]}
         >
           <Ionicons name={autoRead ? "volume-high" : "volume-mute-outline"} size={24} color={autoRead ? color.cookText : color.cookMuted} />
@@ -253,7 +253,7 @@ function CookMode({ r }: { r: RecipeDetail }) {
             onPress={toggleVoice}
             accessibilityRole="switch"
             accessibilityState={{ checked: voiceOn }}
-            accessibilityLabel="음성 명령"
+            accessibilityLabel={t("음성 명령")}
             style={[styles.exit, voiceOn && { backgroundColor: color.cookCard, borderRadius: 24 }]}
           >
             <Ionicons name={voiceOn ? "mic" : "mic-off-outline"} size={24} color={voiceOn ? color.cookText : color.cookMuted} />
@@ -262,14 +262,14 @@ function CookMode({ r }: { r: RecipeDetail }) {
       </View>
       {voiceOn || voiceMsg ? (
         <Text variant="caption" color={color.cookMuted} style={styles.voiceHint} accessibilityLiveRegion="polite">
-          {voiceMsg ?? (speaking ? "읽는 동안은 잠시 안 들어요" : listening ? "듣고 있어요 — \"다음\", \"이전\", \"타이머\", \"읽어 줘\"" : "마이크를 준비하고 있어요")}
+          {voiceMsg ?? (speaking ? t("읽는 동안은 잠시 안 들어요") : listening ? t("듣고 있어요 — \"다음\", \"이전\", \"타이머\", \"읽어 줘\"") : t("마이크를 준비하고 있어요"))}
         </Text>
       ) : null}
 
       {timers.length ? (
         <View style={styles.timers}>
-          {timers.map((t) => (
-            <TimerChip key={t.key} t={t} onRemove={removeTimer} />
+          {timers.map((tm) => (
+            <TimerChip key={tm.key} t={tm} onRemove={removeTimer} />
           ))}
         </View>
       ) : null}
@@ -279,9 +279,9 @@ function CookMode({ r }: { r: RecipeDetail }) {
           <View style={styles.safety} accessibilityRole="alert">
             <View style={styles.dot} />
             <View style={{ flex: 1, gap: 2 }}>
-              {safety.map((t) => (
-                <Text key={t} variant="bodyBold" color={color.cookWarn}>
-                  {t}
+              {safety.map((tm) => (
+                <Text key={tm} variant="bodyBold" color={color.cookWarn}>
+                  {tm}
                 </Text>
               ))}
             </View>
@@ -291,12 +291,12 @@ function CookMode({ r }: { r: RecipeDetail }) {
         {needsGuard ? (
           <View style={styles.guard}>
             <Text variant="cookStep" color={color.cookText}>
-              어른이 옆에 있나요?
+              {t("어른이 옆에 있나요?")}
             </Text>
             <Text variant="body" color={color.cookMuted}>
-              이 단계는 {s.safety.includes("FIRE") ? "불" : s.safety.includes("KNIFE") ? "칼" : "뜨거운 것"}을 써요. 어른과 함께 해요.
+              {t("이 단계는 {what}을 써요. 어른과 함께 해요.", { what: s.safety.includes("FIRE") ? t("불") : s.safety.includes("KNIFE") ? t("칼") : t("뜨거운 것") })}
             </Text>
-            <PrimaryButton label="네, 옆에 있어요" tone="light" accent={false} onPress={() => setConfirmed((c) => ({ ...c, [step]: true }))} />
+            <PrimaryButton label={t("네, 옆에 있어요")} tone="light" accent={false} onPress={() => setConfirmed((c) => ({ ...c, [step]: true }))} />
           </View>
         ) : (
           <>
@@ -305,7 +305,7 @@ function CookMode({ r }: { r: RecipeDetail }) {
               <Cover uri={s.imageUrl || r.coverUrl} category={r.category} dish={r} emojiSize={44} style={StyleSheet.absoluteFill} />
               {!s.imageUrl ? (
                 <View style={styles.visualTag}>
-                  <Text variant="caption" color="#fff">{r.coverUrl ? "완성 모습" : "완성 그림"}</Text>
+                  <Text variant="caption" color="#fff">{r.coverUrl ? t("완성 모습") : t("완성 그림")}</Text>
                 </View>
               ) : null}
             </View>
@@ -318,7 +318,7 @@ function CookMode({ r }: { r: RecipeDetail }) {
             {s.needs.length ? (
               <View style={styles.needs}>
                 <Text variant="caption" color={color.cookMuted}>
-                  이 단계에 필요한 것
+                  {t("이 단계에 필요한 것")}
                 </Text>
                 <Text variant="bodyBold" color={color.cookText}>
                   {s.needs.join(" · ")}
@@ -328,10 +328,10 @@ function CookMode({ r }: { r: RecipeDetail }) {
 
             <View style={styles.tools}>
               {s.timerSeconds ? (
-                <SecondaryButton label={`${s.timerLabel || "타이머"} ${formatDur(s.timerSeconds)}`} icon="timer-outline" onPress={startTimer} style={styles.tool} fg={color.cookText} />
+                <SecondaryButton label={`${s.timerLabel || t("타이머")} ${formatDur(s.timerSeconds)}`} icon="timer-outline" onPress={startTimer} style={styles.tool} fg={color.cookText} />
               ) : null}
               <SecondaryButton
-                label={speaking ? "그만 읽기" : "읽어 주기"}
+                label={speaking ? t("그만 읽기") : t("읽어 주기")}
                 icon={speaking ? "stop-circle-outline" : "volume-high-outline"}
                 onPress={() => (speaking ? stopSpeaking() : speak(stepSpeech()))}
                 style={styles.tool} fg={color.cookText}
@@ -342,10 +342,10 @@ function CookMode({ r }: { r: RecipeDetail }) {
       </ScrollView>
 
       {/* 전체 단계 서랍 손잡이 */}
-      <Pressable onPress={() => setDrawer(true)} accessibilityRole="button" accessibilityLabel="전체 단계 보기" style={styles.handle}>
+      <Pressable onPress={() => setDrawer(true)} accessibilityRole="button" accessibilityLabel={t("전체 단계 보기")} style={styles.handle}>
         <View style={styles.handleBar} />
         <Text variant="caption" color={color.cookMuted}>
-          전체 단계 보기 · {step + 1}/{total}
+          {t("전체 단계 보기")} · {step + 1}/{total}
         </Text>
       </Pressable>
 
@@ -355,17 +355,17 @@ function CookMode({ r }: { r: RecipeDetail }) {
           onPress={() => step > 0 && go(step - 1)}
           disabled={step === 0}
           accessibilityRole="button"
-          accessibilityLabel="이전 단계"
+          accessibilityLabel={t("이전 단계")}
           style={({ pressed }) => [styles.prev, { opacity: step === 0 ? 0.35 : pressed ? 0.7 : 1 }]}
         >
           <Ionicons name="arrow-back" size={22} color={color.cookText} />
           <Text variant="button" color={color.cookText}>
-            이전
+            {t("이전")}
           </Text>
         </Pressable>
         <View style={{ flex: 2 }}>
           <PrimaryButton
-            label={step === total - 1 ? "다 했어요" : "다음"}
+            label={step === total - 1 ? t("다 했어요") : t("다음")}
             large
             tone="light"
             disabled={needsGuard}
@@ -375,7 +375,7 @@ function CookMode({ r }: { r: RecipeDetail }) {
       </View>
       <Sheet visible={drawer} onClose={() => setDrawer(false)} dark>
         <Text variant="h2" color={color.cookText}>
-          전체 단계
+          {t("전체 단계")}
         </Text>
         <ScrollView style={{ maxHeight: 460 }}>
           <Checklist
@@ -383,7 +383,7 @@ function CookMode({ r }: { r: RecipeDetail }) {
             items={r.steps.map((st, i) => ({
               key: String(st.order),
               title: st.text,
-              sub: st.timerSeconds ? `${st.timerLabel || "타이머"} ${formatDur(st.timerSeconds)}` : undefined,
+              sub: st.timerSeconds ? `${st.timerLabel || t("타이머")} ${formatDur(st.timerSeconds)}` : undefined,
               state: i < step ? "done" : i === step ? "current" : "upcoming",
             }))}
             onPress={(i) => {
@@ -398,9 +398,9 @@ function CookMode({ r }: { r: RecipeDetail }) {
 }
 
 function formatDur(sec: number) {
-  if (sec >= 3600) return `${Math.floor(sec / 3600)}시간${sec % 3600 ? ` ${Math.round((sec % 3600) / 60)}분` : ""}`;
-  if (sec >= 60) return `${Math.floor(sec / 60)}분${sec % 60 ? ` ${sec % 60}초` : ""}`;
-  return `${sec}초`;
+  if (sec >= 3600) return `${t("{n}시간", { n: Math.floor(sec / 3600) })}${sec % 3600 ? ` ${t("{n}분", { n: Math.round((sec % 3600) / 60) })}` : ""}`;
+  if (sec >= 60) return `${t("{n}분", { n: Math.floor(sec / 60) })}${sec % 60 ? ` ${t("{n}초", { n: sec % 60 })}` : ""}`;
+  return t("{n}초", { n: sec });
 }
 
 const styles = StyleSheet.create({

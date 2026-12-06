@@ -5,6 +5,7 @@ import { Image } from "expo-image";
 import { useVideoPlayer, VideoView } from "expo-video";
 import { Ionicons } from "@expo/vector-icons";
 import type { AiSubstituteResult, PublicCook, RecipeDetail, ReportTarget } from "@sotdam/shared";
+import { t } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { badgeLabel, dayLabel } from "@/lib/labels";
 import { haptic } from "@/lib/haptics";
@@ -27,19 +28,19 @@ export function NutritionCard({ r }: { r: RecipeDetail }) {
   if (!n) return null;
   const est = r.nutritionAuto || !r.nutrition;
   const cells: [string, string][] = [
-    ["열량", `${Math.round(n.kcal)}kcal`],
-    ["탄수화물", `${Math.round(n.carbs)}g`],
-    ["단백질", `${Math.round(n.protein)}g`],
-    ["지방", `${Math.round(n.fat)}g`],
-    ["나트륨", `${Math.round(n.sodiumMg)}mg`],
+    [t("열량"), `${Math.round(n.kcal)}kcal`],
+    [t("탄수화물"), `${Math.round(n.carbs)}g`],
+    [t("단백질"), `${Math.round(n.protein)}g`],
+    [t("지방"), `${Math.round(n.fat)}g`],
+    [t("나트륨"), `${Math.round(n.sodiumMg)}mg`],
   ];
   return (
-    <View style={[styles.card, glass(p)]} accessibilityLabel={`1인분 영양${est ? " 추정" : ""}, ${cells.map((c) => c.join(" ")).join(", ")}`}>
+    <View style={[styles.card, glass(p)]} accessibilityLabel={`${est ? t("1인분 영양 추정") : t("1인분 영양")}, ${cells.map((c) => c.join(" ")).join(", ")}`}>
       <View style={styles.rowBetween}>
-        <Text variant="bodyBold">1인분 영양</Text>
+        <Text variant="bodyBold">{t("1인분 영양")}</Text>
         {est ? (
           <Text variant="caption" color={p.muted}>
-            추정
+            {t("추정")}
           </Text>
         ) : null}
       </View>
@@ -54,7 +55,7 @@ export function NutritionCard({ r }: { r: RecipeDetail }) {
         ))}
       </View>
       <Text variant="caption" color={p.muted}>
-        {est ? "재료 그램으로 계산한 근사값이에요(USDA·식약처 기준)." : r.nutrition?.source}
+        {est ? t("재료 그램으로 계산한 근사값이에요(USDA·식약처 기준).") : r.nutrition?.source}
       </Text>
     </View>
   );
@@ -79,7 +80,7 @@ export function NoteCard({ recipeId }: { recipeId: number }) {
       note.reload();
       setText(null);
       haptic.tap();
-      setMsg("저장했어요");
+      setMsg(t("저장했어요"));
     } catch (e) {
       setMsg(errorMessage(e));
     } finally {
@@ -90,11 +91,11 @@ export function NoteCard({ recipeId }: { recipeId: number }) {
     <View style={[styles.card, glass(p)]}>
       <View style={styles.rowBetween}>
         <Text variant="bodyBold">
-          <Ionicons name="lock-closed-outline" size={14} /> 나만 보는 메모
+          <Ionicons name="lock-closed-outline" size={14} /> {t("나만 보는 메모")}
         </Text>
-        {dirty ? <TextButton label={busy ? "저장 중…" : "저장"} onPress={save} /> : null}
+        {dirty ? <TextButton label={busy ? t("저장 중…") : t("저장")} onPress={save} /> : null}
       </View>
-      <Field placeholder="예: 소금은 반만 넣었더니 딱 좋았어요" value={value} onChangeText={setText} multiline maxLength={2000} />
+      <Field placeholder={t("예: 소금은 반만 넣었더니 딱 좋았어요")} value={value} onChangeText={setText} multiline maxLength={2000} />
       {msg ? (
         <Text variant="caption" color={p.muted} accessibilityLiveRegion="polite">
           {msg}
@@ -155,19 +156,19 @@ export function IngredientSheet({ recipeId, ingredient, onClose }: { recipeId: n
               ))
             ) : (
               <Text variant="body" color={p.muted}>
-                마땅한 대체 재료를 찾지 못했어요.
+                {t("마땅한 대체 재료를 찾지 못했어요.")}
               </Text>
             )
           ) : busy ? (
             <Skeleton height={80} />
           ) : (
             <Text variant="body" color={p.muted}>
-              이 재료가 없나요? 대신 쓸 수 있는 재료를 찾아 드려요.
+              {t("이 재료가 없나요? 대신 쓸 수 있는 재료를 찾아 드려요.")}
             </Text>
           )}
           {res ? (
             <Text variant="caption" color={p.muted}>
-              {res.engine === "AI" ? "AI가 고른 제안이에요. 맛과 식감은 조금 달라질 수 있어요." : "재료 사전 기준 제안이에요."}
+              {res.engine === "AI" ? t("AI가 고른 제안이에요. 맛과 식감은 조금 달라질 수 있어요.") : t("재료 사전 기준 제안이에요.")}
             </Text>
           ) : null}
           {err ? (
@@ -177,10 +178,10 @@ export function IngredientSheet({ recipeId, ingredient, onClose }: { recipeId: n
           ) : null}
         </View>
       </ScrollView>
-      {!res ? <PrimaryButton label="대체 재료 찾기" onPress={ask} loading={busy} /> : null}
+      {!res ? <PrimaryButton label={t("대체 재료 찾기")} onPress={ask} loading={busy} /> : null}
       {ingredient?.slug ? (
         <SecondaryButton
-          label="손질·보관·가격 보기"
+          label={t("손질·보관·가격 보기")}
           icon="book-outline"
           onPress={() => {
             onClose();
@@ -205,7 +206,7 @@ export function CookReviews({ r, onReport }: { r: RecipeDetail; onReport: (t: { 
   }, [list.data]);
 
   const like = async (c: PublicCook) => {
-    if (!requireLogin("좋아요는 로그인하면 누를 수 있어요.")) return;
+    if (!requireLogin(t("좋아요는 로그인하면 누를 수 있어요."))) return;
     haptic.tap();
     const on = !c.likedByMe;
     setItems((l) => l?.map((x) => (x.id === c.id ? { ...x, likedByMe: on, likes: x.likes + (on ? 1 : -1) } : x)) ?? l);
@@ -220,8 +221,8 @@ export function CookReviews({ r, onReport }: { r: RecipeDetail; onReport: (t: { 
   return (
     <View style={{ gap: 12, marginTop: 8 }}>
       <View style={styles.rowBetween}>
-        <Text variant="h2">만들어 본 사람들{list.data ? ` ${list.data.total}` : ""}</Text>
-        <TextButton label="후기 쓰기" onPress={() => requireLogin("후기를 남기려면 로그인이 필요해요.") && setWrite(true)} />
+        <Text variant="h2">{t("만들어 본 사람들")}{list.data ? ` ${list.data.total}` : ""}</Text>
+        <TextButton label={t("후기 쓰기")} onPress={() => requireLogin(t("후기를 남기려면 로그인이 필요해요.")) && setWrite(true)} />
       </View>
       {list.loading && !items ? (
         <Skeleton height={120} />
@@ -236,7 +237,7 @@ export function CookReviews({ r, onReport }: { r: RecipeDetail; onReport: (t: { 
                   onPress={() => (c.videoUrl ? setVideo(c.videoUrl) : undefined)}
                   disabled={!c.videoUrl}
                   accessibilityRole={c.videoUrl ? "button" : "image"}
-                  accessibilityLabel={c.videoUrl ? "후기 영상 보기" : `${c.user.displayName}님의 요리 사진`}
+                  accessibilityLabel={c.videoUrl ? t("후기 영상 보기") : t("{name}님의 요리 사진", { name: c.user.displayName })}
                   style={[styles.reviewMedia, { backgroundColor: p.surface }]}
                 >
                   {c.photoUrl ? <Image source={{ uri: c.photoUrl }} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}
@@ -262,7 +263,7 @@ export function CookReviews({ r, onReport }: { r: RecipeDetail; onReport: (t: { 
               {c.creatorReply ? (
                 <View style={[styles.reply, { backgroundColor: p.surface }]}>
                   <Text variant="caption" color={p.muted}>
-                    크리에이터 답글
+                    {t("크리에이터 답글")}
                   </Text>
                   <Text variant="caption" numberOfLines={3}>
                     {c.creatorReply.text}
@@ -273,11 +274,11 @@ export function CookReviews({ r, onReport }: { r: RecipeDetail; onReport: (t: { 
                 <Text variant="caption" color={p.muted} style={{ flex: 1 }}>
                   {dayLabel(c.createdAt, false)}
                 </Text>
-                <Pressable onPress={() => like(c)} accessibilityRole="button" accessibilityState={{ selected: c.likedByMe }} accessibilityLabel={`좋아요 ${c.likes}개`} style={styles.small}>
+                <Pressable onPress={() => like(c)} accessibilityRole="button" accessibilityState={{ selected: c.likedByMe }} accessibilityLabel={t("좋아요 {n}개", { n: c.likes })} style={styles.small}>
                   <Ionicons name={c.likedByMe ? "heart" : "heart-outline"} size={20} color={p.text} />
                   <Text variant="caption">{c.likes}</Text>
                 </Pressable>
-                <Pressable onPress={() => onReport({ type: "COOK", id: c.id })} accessibilityRole="button" accessibilityLabel="이 후기 신고" style={styles.small}>
+                <Pressable onPress={() => onReport({ type: "COOK", id: c.id })} accessibilityRole="button" accessibilityLabel={t("이 후기 신고")} style={styles.small}>
                   <Ionicons name="flag-outline" size={18} color={p.muted} />
                 </Pressable>
               </View>
@@ -285,7 +286,7 @@ export function CookReviews({ r, onReport }: { r: RecipeDetail; onReport: (t: { 
           ))}
         </ScrollView>
       ) : (
-        <EmptyState icon="camera-outline" title="아직 후기가 없어요" body="처음으로 만들어 보고 사진을 남겨 주세요." />
+        <EmptyState icon="camera-outline" title={t("아직 후기가 없어요")} body={t("처음으로 만들어 보고 사진을 남겨 주세요.")} />
       )}
       <WriteReviewSheet
         recipeId={r.id}
@@ -305,7 +306,7 @@ function VideoSheet({ url, onClose }: { url: string | null; onClose: () => void 
   return (
     <Sheet visible={!!url} onClose={onClose}>
       {url ? <InlineVideo url={url} /> : null}
-      <SecondaryButton label="닫기" onPress={onClose} />
+      <SecondaryButton label={t("닫기")} onPress={onClose} />
     </Sheet>
   );
 }
@@ -322,7 +323,7 @@ function InlineVideo({ url }: { url: string }) {
     });
     return () => sub.remove();
   }, [player]);
-  if (failed) return <EmptyState icon="videocam-off-outline" title="영상을 불러오지 못했어요" body="잠시 뒤에 다시 볼 수 있어요." />;
+  if (failed) return <EmptyState icon="videocam-off-outline" title={t("영상을 불러오지 못했어요")} body={t("잠시 뒤에 다시 볼 수 있어요.")} />;
   return <VideoView player={player} style={{ width: "100%", aspectRatio: 9 / 12, borderRadius: radius.small, backgroundColor: "#000" }} nativeControls contentFit="contain" />;
 }
 
@@ -347,7 +348,7 @@ export function WriteReviewSheet({ recipeId, visible, onClose, onDone }: { recip
   const pick = async (camera: boolean) => {
     const m = await pickMedia({ camera, video: true });
     if (!m) return;
-    if (m.kind === "video" && m.bytes && m.bytes > VIDEO_MAX_BYTES) return setMsg("영상은 100MB까지 올릴 수 있어요. 더 짧게 찍어 주세요.");
+    if (m.kind === "video" && m.bytes && m.bytes > VIDEO_MAX_BYTES) return setMsg(t("영상은 100MB까지 올릴 수 있어요. 더 짧게 찍어 주세요."));
     setMsg(null);
     setMedia(m);
   };
@@ -372,44 +373,44 @@ export function WriteReviewSheet({ recipeId, visible, onClose, onDone }: { recip
 
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Text variant="h2">만들어 본 후기</Text>
+      <Text variant="h2">{t("만들어 본 후기")}</Text>
       <ScrollView style={{ maxHeight: 460 }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 12 }}>
-        <View style={styles.stars} accessibilityRole="radiogroup" accessibilityLabel="별점">
+        <View style={styles.stars} accessibilityRole="radiogroup" accessibilityLabel={t("별점")}>
           {[1, 2, 3, 4, 5].map((n) => (
-            <Pressable key={n} onPress={() => setRating(n)} accessibilityRole="radio" accessibilityState={{ checked: rating === n }} accessibilityLabel={`별 ${n}개`} style={styles.star}>
+            <Pressable key={n} onPress={() => setRating(n)} accessibilityRole="radio" accessibilityState={{ checked: rating === n }} accessibilityLabel={t("별 {n}개", { n })} style={styles.star}>
               <Ionicons name={rating && n <= rating ? "star" : "star-outline"} size={32} color={rating && n <= rating ? ember.star : p.muted} />
             </Pressable>
           ))}
         </View>
-        <Field placeholder="한 줄 후기 (300자까지)" value={comment} onChangeText={setComment} maxLength={300} multiline />
+        <Field placeholder={t("한 줄 후기 (300자까지)")} value={comment} onChangeText={setComment} maxLength={300} multiline />
         {media ? (
           <View style={[styles.preview, { backgroundColor: p.surface }]}>
             {media.kind === "image" ? (
-              <Image source={{ uri: media.uri }} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityLabel="고른 사진" />
+              <Image source={{ uri: media.uri }} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityLabel={t("고른 사진")} />
             ) : (
               <View style={{ alignItems: "center", gap: 6 }}>
                 <Ionicons name="videocam" size={32} color={p.text} />
-                <Text variant="caption">영상을 골랐어요{media.durationMs ? ` · ${Math.round(media.durationMs / 1000)}초` : ""}</Text>
+                <Text variant="caption">{t("영상을 골랐어요")}{media.durationMs ? t(" · {n}초", { n: Math.round(media.durationMs / 1000) }) : ""}</Text>
               </View>
             )}
             <View style={styles.removeMedia}>
-              <IconButton icon="close" label="사진·영상 빼기" onPress={() => setMedia(null)} bg="rgba(0,0,0,0.5)" fg="#fff" />
+              <IconButton icon="close" label={t("사진·영상 빼기")} onPress={() => setMedia(null)} bg="rgba(0,0,0,0.5)" fg="#fff" />
             </View>
           </View>
         ) : (
           <View style={{ flexDirection: "row", gap: 8 }}>
-            <SecondaryButton label="찍기" icon="camera-outline" onPress={() => pick(true)} style={{ flex: 1 }} />
-            <SecondaryButton label="사진·영상 고르기" icon="images-outline" onPress={() => pick(false)} style={{ flex: 1 }} />
+            <SecondaryButton label={t("찍기")} icon="camera-outline" onPress={() => pick(true)} style={{ flex: 1 }} />
+            <SecondaryButton label={t("사진·영상 고르기")} icon="images-outline" onPress={() => pick(false)} style={{ flex: 1 }} />
           </View>
         )}
         <View style={styles.rowBetween}>
           <View style={{ flex: 1, paddingRight: 12 }}>
-            <Text variant="bodyBold">모두에게 보여 주기</Text>
+            <Text variant="bodyBold">{t("모두에게 보여 주기")}</Text>
             <Text variant="caption" color={p.muted}>
-              끄면 내 요리 기록에만 남아요.
+              {t("끄면 내 요리 기록에만 남아요.")}
             </Text>
           </View>
-          <Switch value={isPublic} onValueChange={setPublic} accessibilityLabel="후기 공개" />
+          <Switch value={isPublic} onValueChange={setPublic} accessibilityLabel={t("후기 공개")} />
         </View>
         {msg ? (
           <Text variant="body" color={p.muted} accessibilityRole="alert">
@@ -417,12 +418,12 @@ export function WriteReviewSheet({ recipeId, visible, onClose, onDone }: { recip
           </Text>
         ) : null}
       </ScrollView>
-      <PrimaryButton label={busy ? "올리는 중" : "후기 남기기"} onPress={submit} loading={busy} disabled={!rating && !comment.trim() && !media} />
+      <PrimaryButton label={busy ? t("올리는 중") : t("후기 남기기")} onPress={submit} loading={busy} disabled={!rating && !comment.trim() && !media} />
       {busy && media?.kind === "video" ? (
         <View style={{ flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center" }}>
           <ActivityIndicator />
           <Text variant="caption" color={p.muted}>
-            영상은 조금 오래 걸려요
+            {t("영상은 조금 오래 걸려요")}
           </Text>
         </View>
       ) : null}

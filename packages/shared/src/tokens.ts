@@ -1,3 +1,4 @@
+import { localized, localizedCountryNames } from "./i18n";
 /**
  * 디자인 토큰 — 「세계 레시피 앱 UI/UX 설계」 기준 + 2026 트렌드 보정.
  * 색은 뜻이 정해져 있다: 같은 뜻에는 같은 색만.
@@ -81,19 +82,24 @@ export const type = {
 
 export const motion = { sheetMs: 280, celebrateMs: 900, easing: "cubic-bezier(.2,.8,.2,1)" } as const;
 
-export const levelLabel = { EASY: "쉬움", MEDIUM: "보통", CHALLENGE: "도전" } as const;
-export const categoryLabel = { COOKING: "요리", BAKING: "빵과 과자", FERMENTATION: "발효와 담그기" } as const;
-export const safetyLabel = {
+export const levelLabel = localized({ EASY: "쉬움", MEDIUM: "보통", CHALLENGE: "도전" } as const);
+export const themeLabel = localized({
+  LOCAL: "향토요리", FESTIVE: "명절·행사 음식", ONE_BOWL: "한 그릇 요리", KIMCHI: "김치", PRESERVE: "저장·발효 음식",
+  PRECISION: "정밀 계량 레시피", SCHOOL: "급식 메뉴", HEALTHY: "저염·건강",
+} as const);
+export const themeEmoji: Record<string, string> = { LOCAL: "🏞️", FESTIVE: "🎎", ONE_BOWL: "🍚", KIMCHI: "🥬", PRESERVE: "🫙", PRECISION: "⚖️", SCHOOL: "🏫", HEALTHY: "🥗" };
+export const categoryLabel = localized({ COOKING: "요리", BAKING: "빵과 과자", FERMENTATION: "발효와 담그기" } as const);
+export const safetyLabel = localized({
   KNIFE: "칼을 써요. 손을 조심해요.",
   FIRE: "불을 써요. 처음이면 어른과 함께 해요.",
   HOT: "뜨거워요. 장갑을 껴요.",
   RAW_MEAT: "날고기를 만진 손은 꼭 씻어요.",
   ALCOHOL: "술이 들어가요. 성인만 이용할 수 있어요.",
-} as const;
+} as const);
 
-export const countryName: Record<string, string> = {
+export const countryName: Record<string, string> = localizedCountryNames({
   KR: "한국", JP: "일본", CN: "중국", FR: "프랑스", IT: "이탈리아", DE: "독일", US: "미국",
   GB: "영국", BR: "브라질", IN: "인도", MX: "멕시코", TH: "태국", VN: "베트남", ES: "스페인", GE: "조지아",
-};
+});
 
 export const won = (n: number) => `₩${Math.round(n).toLocaleString("ko-KR")}`;

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+import { t } from "@sotdam/shared";
 import type { GuideType } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { GUIDE_TYPES, guideTypeLabel } from "@/lib/labels";
@@ -25,21 +26,21 @@ export default function Guides() {
   const [text, setText] = useState("");
   const [q, setQ] = useState("");
   useEffect(() => {
-    const t = setTimeout(() => setQ(text.trim()), 300);
-    return () => clearTimeout(t);
+    const tm = setTimeout(() => setQ(text.trim()), 300);
+    return () => clearTimeout(tm);
   }, [text]);
   const res = useAsync(() => api.guides.list({ type, q: q || undefined }), [type, q, user?.id, adult]);
-  const types = GUIDE_TYPES.filter((t) => adult || t !== "FOLK_DRINK");
+  const types = GUIDE_TYPES.filter((gt) => adult || gt !== "FOLK_DRINK");
   return (
-    <Screen back title="가이드" headline={{ soft: "기법·손질·발효", strong: "기초부터 쉽게" }}>
-      <Field placeholder="찾기 (예: 누룩, 칼질)" value={text} onChangeText={setText} returnKeyType="search" accessibilityLabel="가이드 찾기" />
+    <Screen back title={t("가이드")} headline={{ soft: t("기법·손질·발효"), strong: t("기초부터 쉽게") }}>
+      <Field placeholder={t("찾기 (예: 누룩, 칼질)")} value={text} onChangeText={setText} returnKeyType="search" accessibilityLabel={t("가이드 찾기")} />
       <View style={styles.wrap}>
-        <Chip label="전체" selected={!type} onPress={() => setType(undefined)} />
-        {types.map((t) => (
-          <Chip key={t} label={guideTypeLabel[t]} selected={type === t} onPress={() => setType(type === t ? undefined : t)} />
+        <Chip label={t("전체")} selected={!type} onPress={() => setType(undefined)} />
+        {types.map((gt) => (
+          <Chip key={gt} label={guideTypeLabel[gt]} selected={type === gt} onPress={() => setType(type === gt ? undefined : gt)} />
         ))}
       </View>
-      {!adult ? <TextButton label="민속주 이야기는 성인 확인 뒤에 보여요" onPress={() => router.push(user ? "/adult-verify" : { pathname: "/login", params: { reason: "성인 확인은 로그인한 뒤에 할 수 있어요." } })} /> : null}
+      {!adult ? <TextButton label={t("민속주 이야기는 성인 확인 뒤에 보여요")} onPress={() => router.push(user ? "/adult-verify" : { pathname: "/login", params: { reason: t("성인 확인은 로그인한 뒤에 할 수 있어요.") } })} /> : null}
       {res.loading && !res.data ? (
         <View style={{ gap: 10 }}>
           <Skeleton height={88} />
@@ -56,14 +57,14 @@ export default function Guides() {
                 key={g.slug}
                 onPress={() => router.push({ pathname: "/guides/[slug]", params: { slug: g.slug } })}
                 accessibilityRole="button"
-                accessibilityLabel={`${guideTypeLabel[g.type]}, ${g.title}, ${g.minutes}분`}
+                accessibilityLabel={`${guideTypeLabel[g.type]}, ${g.title}, ${t("{n}분", { n: g.minutes })}`}
                 style={({ pressed }) => [styles.card, glass(p), { opacity: pressed ? 0.8 : 1 }]}
               >
                 {g.coverUrl ? <Cover uri={g.coverUrl} style={styles.img} rounded={14} /> : null}
                 <View style={{ flex: 1, gap: 2 }}>
                   <Text variant="caption" color={p.muted}>
                     {guideTypeLabel[g.type]}
-                    {g.region ? ` · ${g.region}` : ""} · {g.minutes}분
+                    {g.region ? ` · ${g.region}` : ""} · {t("{n}분", { n: g.minutes })}
                   </Text>
                   <Text variant="bodyBold">{g.title}</Text>
                   <Text variant="caption" color={p.muted} numberOfLines={2}>
@@ -75,7 +76,7 @@ export default function Guides() {
             ))}
         </View>
       ) : (
-        <EmptyState icon="book-outline" title="찾는 가이드가 없어요" body="다른 낱말로 찾아볼까요?" />
+        <EmptyState icon="book-outline" title={t("찾는 가이드가 없어요")} body={t("다른 낱말로 찾아볼까요?")} />
       )}
     </Screen>
   );

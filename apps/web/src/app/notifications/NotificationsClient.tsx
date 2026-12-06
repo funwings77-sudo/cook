@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { AppNotification, NotificationType } from "@sotdam/shared";
+import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { errorMessage } from "@/lib/errors";
@@ -73,21 +74,21 @@ export function NotificationsClient() {
       await api.notifications.read([]);
       setItems((xs) => xs.map((x) => ({ ...x, read: true })));
       notifyUnreadChanged();
-      setMsg("모두 읽었어요");
+      setMsg(t("모두 읽었어요"));
     } catch (e) { setMsg(errorMessage(e)); }
   }
 
   const unread = items.filter((x) => !x.read).length;
   return (
     <Screen>
-      <TopBar title="알림" right={user && unread > 0 ? <button type="button" onClick={readAll} className="glass min-h-12 rounded-full px-4 text-[14px] font-bold">모두 읽음</button> : undefined} />
-      <Headline className="mt-2" soft={unread > 0 ? `안 읽은 소식 ${unread}개` : "새 소식을"} strong={unread > 0 ? "확인해 봐요" : "모아 뒀어요"} />
+      <TopBar title={t("알림")} right={user && unread > 0 ? <button type="button" onClick={readAll} className="glass min-h-12 rounded-full px-4 text-[14px] font-bold">{t("모두 읽음")}</button> : undefined} />
+      <Headline className="mt-2" soft={unread > 0 ? t("안 읽은 소식 {n}개", { n: unread }) : t("새 소식을")} strong={unread > 0 ? t("확인해 봐요") : t("모아 뒀어요")} />
       {msg && <p role="status" className="mt-2 text-[14px] text-muted">{msg}</p>}
       <div className="mt-6">
-        {!ready ? <Skeleton className="h-64" /> : !user ? <LoginPrompt what="주문·발효 일정·답변·채점 소식을 알림으로 받아요" next="/notifications" />
+        {!ready ? <Skeleton className="h-64" /> : !user ? <LoginPrompt what={t("주문·발효 일정·답변·채점 소식을 알림으로 받아요")} next="/notifications" />
           : loading && !items.length ? <Skeleton className="h-64" />
           : error && !items.length ? <ErrorState error={error} onRetry={() => setPage(0)} />
-          : !items.length ? <EmptyState emoji="🔔" title="새 알림이 없어요" body="주문·예약, 발효 일정과 스타터 먹이, 커뮤니티 답변, 과제 채점, 팀 초대 소식이 오면 여기에 보여요." />
+          : !items.length ? <EmptyState emoji="🔔" title={t("새 알림이 없어요")} body={t("주문·예약, 발효 일정과 스타터 먹이, 커뮤니티 답변, 과제 채점, 팀 초대 소식이 오면 여기에 보여요.")} />
           : (
             <>
               <ul className="glass divide-y divide-line rounded-[18px] shadow-soft">
@@ -100,14 +101,14 @@ export function NotificationsClient() {
                         <span className="block text-[15px] text-muted">{n.body}</span>
                         <span className="block text-[13px] text-muted">{dateTimeText(n.createdAt)}</span>
                       </span>
-                      {!n.read && <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-sage" aria-label="안 읽음" />}
+                      {!n.read && <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-sage" aria-label={t("안 읽음")} />}
                     </button>
                   </li>
                 ))}
               </ul>
               {items.length < total && (
                 <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="glass mt-4 min-h-12 w-full rounded-full font-bold disabled:opacity-50">
-                  {loading ? "불러오는 중…" : "더 보기"}
+                  {loading ? t("불러오는 중…") : t("더 보기")}
                 </button>
               )}
             </>

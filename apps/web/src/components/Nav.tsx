@@ -6,37 +6,38 @@ import { CalendarIcon, FridgeIcon, HomeIcon, SearchIcon, UserIcon } from "./Icon
 import { useTrackNavigation } from "./TopBar";
 import { useAuth } from "@/lib/auth";
 import { useUnreadCount } from "@/lib/notifications";
+import { t, tk } from "@sotdam/shared";
 
 const tabs = [
-  { href: "/", label: "홈", Icon: HomeIcon },
-  { href: "/search", label: "찾기", Icon: SearchIcon },
-  { href: "/kitchen/cook-now", label: "냉장고털기", Icon: FridgeIcon },
-  { href: "/plan", label: "식단", Icon: CalendarIcon },
-  { href: "/me", label: "나", Icon: UserIcon },
+  { href: "/", label: tk("홈"), Icon: HomeIcon },
+  { href: "/search", label: tk("찾기"), Icon: SearchIcon },
+  { href: "/kitchen/cook-now", label: tk("냉장고털기"), Icon: FridgeIcon },
+  { href: "/plan", label: tk("식단"), Icon: CalendarIcon },
+  { href: "/me", label: tk("나"), Icon: UserIcon },
 ] as const;
 /** 자주 쓰는 것 — 홈 '바로 가기' 줄과 '나' 화면 목록에서 연다 */
 const daily = [
-  { href: "/shopping", label: "장보기", emoji: "🛒" },
-  { href: "/kitchen", label: "내 주방", emoji: "🍲" },
-  { href: "/ai", label: "솥담 AI", emoji: "✦" },
-  { href: "/community", label: "커뮤니티", emoji: "💬" },
-  { href: "/shorts", label: "숏폼", emoji: "🎬" },
+  { href: "/shopping", label: tk("장보기"), emoji: "🛒" },
+  { href: "/kitchen", label: tk("내 주방"), emoji: "🍲" },
+  { href: "/ai", label: tk("솥담 AI"), emoji: "✦" },
+  { href: "/community", label: tk("커뮤니티"), emoji: "💬" },
+  { href: "/shorts", label: tk("숏폼"), emoji: "🎬" },
 ] as const;
 /** 그 밖의 메뉴 */
 const more = [
-  { href: "/tools", label: "도구", emoji: "🧮" },
-  { href: "/guides", label: "가이드", emoji: "📖" },
-  { href: "/ranking", label: "인기 순위", emoji: "🏆" },
-  { href: "/seasonal", label: "제철", emoji: "🌿" },
-  { href: "/classes", label: "클래스", emoji: "🎓" },
-  { href: "/lives", label: "라이브", emoji: "📺" },
-  { href: "/magazine", label: "매거진", emoji: "📰" },
-  { href: "/testers", label: "체험단", emoji: "📦" },
-  { href: "/drinks", label: "음료 페어링", emoji: "🍵" },
-  { href: "/brew-recipes", label: "양조 레시피", emoji: "📚" },
-  { href: "/experiences", label: "체험", emoji: "🍶" },
-  { href: "/shop", label: "마켓", emoji: "🧺" },
-  { href: "/jobs", label: "채용", emoji: "💼" },
+  { href: "/tools", label: tk("도구"), emoji: "🧮" },
+  { href: "/guides", label: tk("가이드"), emoji: "📖" },
+  { href: "/ranking", label: tk("인기 순위"), emoji: "🏆" },
+  { href: "/seasonal", label: tk("제철"), emoji: "🌿" },
+  { href: "/classes", label: tk("클래스"), emoji: "🎓" },
+  { href: "/lives", label: tk("라이브"), emoji: "📺" },
+  { href: "/magazine", label: tk("매거진"), emoji: "📰" },
+  { href: "/testers", label: tk("체험단"), emoji: "📦" },
+  { href: "/drinks", label: tk("음료 페어링"), emoji: "🍵" },
+  { href: "/brew-recipes", label: tk("양조 레시피"), emoji: "📚" },
+  { href: "/experiences", label: tk("체험"), emoji: "🍶" },
+  { href: "/shop", label: tk("마켓"), emoji: "🧺" },
+  { href: "/jobs", label: tk("채용"), emoji: "💼" },
 ] as const;
 export const moreLinks = [...daily, ...more];
 
@@ -60,17 +61,17 @@ export function Nav() {
   if (isFocusMode(path) || /^\/recipes\/[^/]+\/?$/.test(path) || path === "/ai") return null;
 
   return (
-    <nav aria-label="주요 메뉴" className="in-col pointer-events-none fixed bottom-3 z-40 px-4" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+    <nav aria-label={t("주요 메뉴")} className="in-col pointer-events-none fixed bottom-3 z-40 px-4" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
       <div className="shadow-tab pointer-events-auto grid h-16 grid-cols-5 items-center rounded-full border border-line bg-glass px-1.5">
         {tabs.map(({ href, label, Icon }) => {
           const on = active(path, href) || (href === "/kitchen/cook-now" && path === "/fridge");
           const badge = href === "/me" && unread > 0;
-          const aria = badge ? `${label}, 안 읽은 알림 ${unread > 99 ? "99개 넘게" : `${unread}개`}` : undefined;
+          const aria = badge ? (unread > 99 ? t("{label}, 안 읽은 알림 99개 넘게", { label: t(label) }) : t("{label}, 안 읽은 알림 {n}개", { label: t(label), n: unread })) : undefined;
           return (
             <Link key={href} href={href} aria-current={on ? "page" : undefined} aria-label={aria}
               className={`relative flex h-14 flex-col items-center justify-center gap-0.5 rounded-full transition-colors duration-200 ${on ? "text-sage" : "text-muted hover:text-fg"}`}>
               <Icon size={22} strokeWidth={on ? 2.4 : 2} />
-              <span className={`whitespace-nowrap text-[11px] leading-none tracking-[-0.02em] ${on ? "font-bold" : "font-medium"}`}>{label}</span>
+              <span className={`whitespace-nowrap text-[11px] leading-none tracking-[-0.02em] ${on ? "font-bold" : "font-medium"}`}>{t(label)}</span>
               {badge && <span aria-hidden className="absolute right-[26%] top-2 h-2.5 w-2.5 rounded-full bg-sage ring-2 ring-[var(--glass)]" />}
             </Link>
           );

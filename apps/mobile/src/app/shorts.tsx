@@ -6,7 +6,7 @@ import { StatusBar } from "expo-status-bar";
 import { useVideoPlayer, VideoView } from "expo-video";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import type { AdSlot, Short } from "@sotdam/shared";
+import { t, type AdSlot, type Short } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { requireLogin, useIsAdult, useUser } from "@/lib/session";
@@ -78,7 +78,7 @@ export default function Shorts() {
   }).current;
 
   const like = useCallback(async (s: Short) => {
-    if (!requireLogin("좋아요는 로그인하면 누를 수 있어요.")) return;
+    if (!requireLogin(t("좋아요는 로그인하면 누를 수 있어요."))) return;
     haptic.tap();
     const on = !s.likedByMe;
     const patch = (liked: boolean, delta: number) => setItems((l) => l.map((x) => (!isAdItem(x) && x.id === s.id ? { ...x, likedByMe: liked, likes: x.likes + delta } : x)));
@@ -134,17 +134,17 @@ export default function Shorts() {
             <ErrorState error={error} onRetry={() => load(true)} />
           ) : (
             <Text variant="h2" color={color.cookText} center>
-              아직 숏폼이 없어요
+              {t("아직 숏폼이 없어요")}
             </Text>
           )}
         </View>
       )}
       <View style={[styles.topBar, { top: insets.top + 8 }]} pointerEvents="box-none">
-        <RoundBtn icon="chevron-back" label="이전" onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} />
+        <RoundBtn icon="chevron-back" label={t("이전")} onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} />
         <Text variant="bodyBold" color="#fff">
-          숏폼
+          {t("숏폼")}
         </Text>
-        <RoundBtn icon={muted ? "volume-mute" : "volume-high"} label={muted ? "소리 켜기" : "소리 끄기"} onPress={() => setMuted((m) => !m)} />
+        <RoundBtn icon={muted ? "volume-mute" : "volume-high"} label={muted ? t("소리 켜기") : t("소리 끄기")} onPress={() => setMuted((m) => !m)} />
       </View>
     </View>
   );
@@ -172,10 +172,10 @@ const ShortPage = memo(function ShortPage({ s, active, near, muted, onLike }: { 
         <View style={styles.failed}>
           <Ionicons name="videocam-off-outline" size={28} color="#fff" />
           <Text variant="bodyBold" color="#fff" center>
-            영상을 불러오지 못했어요
+            {t("영상을 불러오지 못했어요")}
           </Text>
           <Text variant="caption" color="#ddd" center>
-            레시피에서 사진과 단계로 볼 수 있어요
+            {t("레시피에서 사진과 단계로 볼 수 있어요")}
           </Text>
         </View>
       ) : null}
@@ -183,7 +183,7 @@ const ShortPage = memo(function ShortPage({ s, active, near, muted, onLike }: { 
       <View style={[styles.bottom, { paddingBottom: insets.bottom + 16 }]}>
         <View style={{ flex: 1, gap: 6 }}>
           <Text variant="caption" color="#e8e8e2">
-            {s.kind === "COOK" ? `${s.author.displayName}님의 조리 인증` : s.author.displayName}
+            {s.kind === "COOK" ? t("{name}님의 조리 인증", { name: s.author.displayName }) : s.author.displayName}
           </Text>
           <Text variant="h2" color="#fff" numberOfLines={3} accessibilityRole="header">
             {s.caption}
@@ -191,10 +191,10 @@ const ShortPage = memo(function ShortPage({ s, active, near, muted, onLike }: { 
           <Text variant="caption" color="#e8e8e2" numberOfLines={1}>
             {s.recipe.title}
           </Text>
-          <PrimaryButton label="레시피 열기" tone="light" onPress={() => router.push({ pathname: "/recipe/[id]", params: { id: String(s.recipe.id) } })} style={{ marginTop: 6 }} />
+          <PrimaryButton label={t("레시피 열기")} tone="light" onPress={() => router.push({ pathname: "/recipe/[id]", params: { id: String(s.recipe.id) } })} style={{ marginTop: 6 }} />
         </View>
         <View style={styles.side}>
-          <Pressable onPress={() => onLike(s)} accessibilityRole="button" accessibilityState={{ selected: s.likedByMe }} accessibilityLabel={`좋아요 ${s.likes}개`} style={styles.sideBtn}>
+          <Pressable onPress={() => onLike(s)} accessibilityRole="button" accessibilityState={{ selected: s.likedByMe }} accessibilityLabel={t("좋아요 {n}개", { n: s.likes })} style={styles.sideBtn}>
             <Ionicons name={s.likedByMe ? "heart" : "heart-outline"} size={30} color="#fff" />
             <Text variant="caption" color="#fff">
               {s.likes}
@@ -230,7 +230,7 @@ function ShortVideo({ url, active, muted, onError }: { url: string; active: bool
       // 해제된 플레이어
     }
   }, [player, active]);
-  return <VideoView player={player} style={StyleSheet.absoluteFill} contentFit="cover" nativeControls={false} accessibilityLabel="조리 영상" />;
+  return <VideoView player={player} style={StyleSheet.absoluteFill} contentFit="cover" nativeControls={false} accessibilityLabel={t("조리 영상")} />;
 }
 
 function AdPage({ ad }: { ad: AdSlot }) {
@@ -241,22 +241,22 @@ function AdPage({ ad }: { ad: AdSlot }) {
   };
   return (
     <View style={styles.page}>
-      <Image source={{ uri: ad.imageUrl }} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityLabel={`광고 이미지, ${ad.advertiser}`} />
+      <Image source={{ uri: ad.imageUrl }} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityLabel={t("광고 이미지, {advertiser}", { advertiser: ad.advertiser })} />
       <View style={styles.shade} pointerEvents="none" />
       <View style={[styles.adLabel, { top: insets.top + 64 }]}>
         <Text variant="caption" color={color.ink}>
-          {ad.label ?? "광고"}
+          {ad.label ?? t("광고")}
         </Text>
       </View>
       <View style={[styles.bottom, { paddingBottom: insets.bottom + 16 }]}>
         <View style={{ flex: 1, gap: 6 }}>
           <Text variant="caption" color="#e8e8e2">
-            광고 · {ad.advertiser}
+            {t("광고")} · {ad.advertiser}
           </Text>
           <Text variant="h2" color="#fff" numberOfLines={3}>
             {ad.title}
           </Text>
-          {ad.landingRecipeId ? <PrimaryButton label="자세히 보기" tone="light" accent={false} onPress={open} style={{ marginTop: 6 }} /> : null}
+          {ad.landingRecipeId ? <PrimaryButton label={t("자세히 보기")} tone="light" accent={false} onPress={open} style={{ marginTop: 6 }} /> : null}
         </View>
       </View>
     </View>

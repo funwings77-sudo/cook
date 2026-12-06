@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { countryName, levelLabel, won, type AiPantryRecipeResult } from "@sotdam/shared";
+import { countryName, levelLabel, won, type AiPantryRecipeResult, t, tk, intlLocale } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { setPendingImport } from "@/lib/draft";
 import { haptic } from "@/lib/haptics";
@@ -29,16 +29,16 @@ import { Text } from "@/ui/Text";
 import { glass, radius, size, usePalette } from "@/ui/theme";
 
 const TILES = [
-  { key: "shopping", label: "장보기", icon: "cart-outline", href: "/shopping" },
-  { key: "meal", label: "식단", icon: "calendar-outline", href: "/meal-plan" },
-  { key: "batch", label: "발효", icon: "flask-outline", href: "/batch/new" },
-  { key: "tools", label: "도구", icon: "calculator-outline", href: "/tools" },
+  { key: "shopping", label: tk("장보기"), icon: "cart-outline", href: "/shopping" },
+  { key: "meal", label: tk("식단"), icon: "calendar-outline", href: "/meal-plan" },
+  { key: "batch", label: tk("발효"), icon: "flask-outline", href: "/batch/new" },
+  { key: "tools", label: tk("도구"), icon: "calculator-outline", href: "/tools" },
 ] as const;
 
 const KITCHEN_ROWS = [
-  { key: "inventory", label: "재고", sub: "누룩·몰트·밀가루 남은 양과 기한", icon: "cube-outline", href: "/inventory", login: true },
-  { key: "brew", label: "양조 레시피", sub: "공유된 기록을 내 병으로 복사", icon: "library-outline", href: "/brew-recipes", login: false },
-  { key: "barcode", label: "바코드", sub: "포장 숫자로 상품 찾기 · 냉장고에 넣기", icon: "barcode-outline", href: "/barcode", login: false },
+  { key: "inventory", label: tk("재고"), sub: tk("누룩·몰트·밀가루 남은 양과 기한"), icon: "cube-outline", href: "/inventory", login: true },
+  { key: "brew", label: tk("양조 레시피"), sub: tk("공유된 기록을 내 병으로 복사"), icon: "library-outline", href: "/brew-recipes", login: false },
+  { key: "barcode", label: tk("바코드"), sub: tk("포장 숫자로 상품 찾기 · 냉장고에 넣기"), icon: "barcode-outline", href: "/barcode", login: false },
 ] as const;
 
 /** 내 주방: 바로가기(장보기·식단·발효·도구) · 가진 재료 → AI 레시피 · 저장한 레시피 · 발효 중인 병 · 만든 기록. */
@@ -83,7 +83,7 @@ export default function Kitchen() {
   const [aiErr, setAiErr] = useState<string | null>(null);
   const [maxMin, setMaxMin] = useState<number | undefined>();
   const suggest = async () => {
-    if (!requireLogin("가진 재료로 추천을 받으려면 로그인이 필요해요.")) return;
+    if (!requireLogin(t("가진 재료로 추천을 받으려면 로그인이 필요해요."))) return;
     setAiBusy(true);
     setAiErr(null);
     try {
@@ -93,7 +93,7 @@ export default function Kitchen() {
     } catch (e) {
       const k = errorKind(e);
       if (k === "limit" || k === "plan") router.push({ pathname: "/paywall", params: { reason: "ai" } });
-      else if (k === "aiUnavailable") setAiErr("AI 도우미가 잠시 쉬고 있어요. 조금 뒤에 다시 해 주세요.");
+      else if (k === "aiUnavailable") setAiErr(t("AI 도우미가 잠시 쉬고 있어요. 조금 뒤에 다시 해 주세요."));
       else setAiErr(errorMessage(e));
     } finally {
       setAiBusy(false);
@@ -138,19 +138,19 @@ export default function Kitchen() {
   const cooks = useAsync(() => api.cooks.list(), [user?.id, online], !!user && online);
 
   return (
-    <Screen tabs back topTitle="내 주방" headline={{ soft: "오늘 냉장고에", strong: "뭐가 있나요?" }}>
+    <Screen tabs back topTitle={t("내 주방")} headline={{ soft: t("오늘 냉장고에"), strong: t("뭐가 있나요?") }}>
       <View style={styles.tiles}>
-        {TILES.map((t) => (
+        {TILES.map((tile) => (
           <Pressable
-            key={t.key}
-            onPress={() => (t.key === "meal" || t.key === "batch") && !requireLogin("로그인하면 쓸 수 있어요.") ? undefined : router.push(t.href)}
+            key={tile.key}
+            onPress={() => (tile.key === "meal" || tile.key === "batch") && !requireLogin(t("로그인하면 쓸 수 있어요.")) ? undefined : router.push(tile.href)}
             accessibilityRole="button"
-            accessibilityLabel={t.key === "shopping" && toBuy.length ? `${t.label}, 살 것 ${toBuy.length}개` : t.label}
+            accessibilityLabel={tile.key === "shopping" && toBuy.length ? t("{label}, 살 것 {n}개", { label: t(tile.label), n: toBuy.length }) : t(tile.label)}
             style={({ pressed }) => [styles.tile, glass(p), { opacity: pressed ? 0.8 : 1 }]}
           >
-            <Ionicons name={t.icon} size={26} color={p.text} />
-            <Text variant="bodyBold">{t.label}</Text>
-            {t.key === "shopping" && toBuy.length ? (
+            <Ionicons name={tile.icon} size={26} color={p.text} />
+            <Text variant="bodyBold">{t(tile.label)}</Text>
+            {tile.key === "shopping" && toBuy.length ? (
               <View style={[styles.badge, { backgroundColor: p.olive }]}>
                 <Text variant="caption" color={p.onOlive}>
                   {toBuy.length}
@@ -165,16 +165,16 @@ export default function Kitchen() {
           <View key={row.key}>
             {i > 0 ? <View style={[styles.divider, { backgroundColor: p.divider }]} /> : null}
             <Pressable
-              onPress={() => (row.login && !requireLogin("로그인하면 쓸 수 있어요.") ? undefined : router.push(row.href))}
+              onPress={() => (row.login && !requireLogin(t("로그인하면 쓸 수 있어요.")) ? undefined : router.push(row.href))}
               accessibilityRole="button"
-              accessibilityLabel={`${row.label}, ${row.sub}`}
+              accessibilityLabel={`${t(row.label)}, ${t(row.sub)}`}
               style={({ pressed }) => [styles.navRow, { opacity: pressed ? 0.7 : 1 }]}
             >
               <Ionicons name={row.icon} size={22} color={p.text} />
               <View style={{ flex: 1 }}>
-                <Text variant="body">{row.label}</Text>
+                <Text variant="body">{t(row.label)}</Text>
                 <Text variant="caption" color={p.muted}>
-                  {row.sub}
+                  {t(row.sub)}
                 </Text>
               </View>
               <Ionicons name="chevron-forward" size={20} color={p.muted} />
@@ -186,28 +186,28 @@ export default function Kitchen() {
         <Pressable onPress={() => router.push("/shopping")} accessibilityRole="button" style={[styles.shopSum, { backgroundColor: p.surface }]}>
           <Ionicons name="cart-outline" size={20} color={p.text} />
           <Text variant="body" style={{ flex: 1 }} numberOfLines={1}>
-            살 것 {toBuy.length}개 · {toBuy.slice(0, 3).map((i) => i.name).join(", ")}
+            {t("살 것 {n}개", { n: toBuy.length })} · {toBuy.slice(0, 3).map((i) => i.name).join(", ")}
             {toBuy.length > 3 ? " …" : ""}
           </Text>
           {shopping.list.estTotalKrw ? (
             <Text variant="caption" color={p.muted}>
-              {won(shopping.list.estTotalKrw)} 추정
+              {t("{amount} 추정", { amount: won(shopping.list.estTotalKrw) })}
             </Text>
           ) : null}
         </Pressable>
       ) : null}
 
-      <Section title="가진 재료" action={<Text variant="caption" color={p.muted}>{pantry.length}개 골랐어요</Text>}>
+      <Section title={t("가진 재료")} action={<Text variant="caption" color={p.muted}>{t("{n}개 골랐어요", { n: pantry.length })}</Text>}>
         <Pressable
           onPress={() => router.navigate("/fridge")}
           accessibilityRole="button"
-          accessibilityLabel={`지금 만들 수 있는 요리 보기. ${ZONES.map((z) => `${z.label} ${zoneCounts[z.key] ?? 0}개`).join(", ")}`}
+          accessibilityLabel={`${t("지금 만들 수 있는 요리 보기.")} ${ZONES.map((z) => t("{label} {n}개", { label: t(z.label), n: zoneCounts[z.key] ?? 0 })).join(", ")}`}
           style={({ pressed }) => [styles.cookNow, glass(p), { opacity: pressed ? 0.85 : 1 }]}
         >
           <View style={{ flex: 1, gap: 4 }}>
-            <Text variant="bodyBold">지금 만들 수 있는 요리</Text>
+            <Text variant="bodyBold">{t("지금 만들 수 있는 요리")}</Text>
             <Text variant="caption" color={p.muted} numberOfLines={1}>
-              {ZONES.map((z) => `${z.label} ${zoneCounts[z.key] ?? 0}`).join(" · ")}
+              {ZONES.map((z) => `${t(z.label)} ${zoneCounts[z.key] ?? 0}`).join(" · ")}
             </Text>
           </View>
           <View style={[styles.cookNowArrow, { backgroundColor: p.sage }]}>
@@ -223,12 +223,12 @@ export default function Kitchen() {
                 onPress={() => togglePantry(it.name)}
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: on }}
-                accessibilityLabel={it.name}
+                accessibilityLabel={t(it.name)}
                 style={[styles.pantry, on ? { backgroundColor: p.olive, borderColor: p.olive, borderWidth: 1 } : glass(p)]}
               >
                 <Text style={{ fontSize: 26 }}>{it.emoji}</Text>
                 <Text variant="caption" color={on ? p.onOlive : p.text} numberOfLines={1}>
-                  {it.name}
+                  {t(it.name)}
                 </Text>
                 {on ? <Ionicons name="checkmark-circle" size={16} color={p.onOlive} style={styles.check} /> : null}
               </Pressable>
@@ -238,7 +238,7 @@ export default function Kitchen() {
         {custom.length ? (
           <View style={styles.wrapRow}>
             {custom.map((n) => (
-              <Pressable key={n} onPress={() => togglePantry(n)} accessibilityRole="button" accessibilityLabel={`${n} 빼기`} style={[styles.customChip, { backgroundColor: p.olive }]}>
+              <Pressable key={n} onPress={() => togglePantry(n)} accessibilityRole="button" accessibilityLabel={t("{name} 빼기", { name: n })} style={[styles.customChip, { backgroundColor: p.olive }]}>
                 <Text variant="caption" color={p.onOlive}>
                   {n}
                 </Text>
@@ -247,7 +247,7 @@ export default function Kitchen() {
             ))}
           </View>
         ) : null}
-        <Field placeholder="다른 재료 더하기 (예: 애호박)" value={extra} onChangeText={setExtra} onSubmitEditing={addExtra} returnKeyType="done" accessibilityLabel="다른 재료 더하기" />
+        <Field placeholder={t("다른 재료 더하기 (예: 애호박)")} value={extra} onChangeText={setExtra} onSubmitEditing={addExtra} returnKeyType="done" accessibilityLabel={t("다른 재료 더하기")} />
         <View style={styles.wrapRow}>
           {[undefined, 15, 30].map((m) => (
             <Pressable
@@ -257,14 +257,14 @@ export default function Kitchen() {
               accessibilityState={{ selected: maxMin === m }}
               style={[styles.timeChip, { borderColor: maxMin === m ? p.text : p.line }]}
             >
-              <Text variant="caption">{m ? `${m}분 안에` : "시간 상관없이"}</Text>
+              <Text variant="caption">{m ? t("{n}분 안에", { n: m }) : t("시간 상관없이")}</Text>
             </Pressable>
           ))}
         </View>
-        <PrimaryButton label="이걸로 만들 수 있는 것 보여 줘" onPress={suggest} loading={aiBusy} disabled={pantry.length === 0 || !online} />
+        <PrimaryButton label={t("이걸로 만들 수 있는 것 보여 줘")} onPress={suggest} loading={aiBusy} disabled={pantry.length === 0 || !online} />
         {!online ? (
           <Text variant="caption" color={p.muted}>
-            인터넷에 연결되면 추천을 받을 수 있어요.
+            {t("인터넷에 연결되면 추천을 받을 수 있어요.")}
           </Text>
         ) : null}
         {aiErr ? (
@@ -281,23 +281,23 @@ export default function Kitchen() {
         {ai ? <AiResult ai={ai} adult={adult} /> : null}
       </Section>
 
-      <Section title="저장한 레시피" action={user ? <TextButton label="레시피 박스" onPress={() => router.push("/collections")} /> : undefined}>
+      <Section title={t("저장한 레시피")} action={user ? <TextButton label={t("레시피 박스")} onPress={() => router.push("/collections")} /> : undefined}>
         {saved.length ? (
           <CardGrid items={saved} />
         ) : serverSaved.loading ? (
           <Skeleton height={120} />
         ) : (
-          <EmptyState icon="bookmark-outline" title="저장한 레시피가 없어요" body="레시피에서 책갈피를 누르면 인터넷이 없어도 볼 수 있어요." />
+          <EmptyState icon="bookmark-outline" title={t("저장한 레시피가 없어요")} body={t("레시피에서 책갈피를 누르면 인터넷이 없어도 볼 수 있어요.")} />
         )}
       </Section>
 
-      <Section title="발효 중인 병" action={user ? <TextButton label="새 병 시작" onPress={() => router.push("/batch/new")} /> : undefined}>
+      <Section title={t("발효 중인 병")} action={user ? <TextButton label={t("새 병 시작")} onPress={() => router.push("/batch/new")} /> : undefined}>
         {!user ? (
           <EmptyState
             icon="flask-outline"
-            title="발효 기록은 로그인하면 써요"
-            body="며칠째인지, 다음에 뭘 할지 알림으로 알려 드려요."
-            action={<SecondaryButton label="로그인" onPress={() => requireLogin("발효 기록을 쓰려면 로그인이 필요해요.")} />}
+            title={t("발효 기록은 로그인하면 써요")}
+            body={t("며칠째인지, 다음에 뭘 할지 알림으로 알려 드려요.")}
+            action={<SecondaryButton label={t("로그인")} onPress={() => requireLogin(t("발효 기록을 쓰려면 로그인이 필요해요."))} />}
           />
         ) : batches.loading && !batches.data ? (
           <Skeleton height={80} />
@@ -309,16 +309,16 @@ export default function Kitchen() {
               key={b.id}
               onPress={() => router.push({ pathname: "/batch/[id]", params: { id: String(b.id) } })}
               accessibilityRole="button"
-              accessibilityLabel={`${b.name}, ${b.day}일째${b.nextAction ? `, 다음 할 일 ${b.nextAction.text}` : ""}`}
+              accessibilityLabel={`${b.name}, ${t("{n}일째", { n: b.day })}${b.nextAction ? t(", 다음 할 일 {text}", { text: b.nextAction.text }) : ""}`}
               style={({ pressed }) => [styles.jar, glass(p), { opacity: pressed ? 0.8 : 1 }]}
             >
               <Text style={{ fontSize: 30 }}>{batchEmoji(b.kind)}</Text>
               <View style={{ flex: 1, gap: 2 }}>
                 <Text variant="bodyBold">{b.name}</Text>
-                <Text variant="body">{b.day}일째</Text>
+                <Text variant="body">{t("{n}일째", { n: b.day })}</Text>
                 {b.nextAction ? (
                   <Text variant="caption" color={p.muted}>
-                    다음: {dayLabel(b.nextAction.at)} · {b.nextAction.text}
+                    {t("다음: {date} · {text}", { date: dayLabel(b.nextAction.at), text: b.nextAction.text })}
                   </Text>
                 ) : null}
               </View>
@@ -326,12 +326,12 @@ export default function Kitchen() {
             </Pressable>
           ))
         ) : (
-          <EmptyState icon="flask-outline" title="발효 중인 병이 없어요" body="김치·장·스타터를 담그면 여기서 날짜를 세 줘요." />
+          <EmptyState icon="flask-outline" title={t("발효 중인 병이 없어요")} body={t("김치·장·스타터를 담그면 여기서 날짜를 세 줘요.")} />
         )}
       </Section>
 
       {cooks.data && cooks.data.length ? (
-        <Section title="만든 요리 기록">
+        <Section title={t("만든 요리 기록")}>
           {cooks.data.slice(0, 6).map((c) => (
             <Pressable
               key={c.id}
@@ -344,14 +344,14 @@ export default function Kitchen() {
                 {c.recipe.title}
               </Text>
               <Text variant="caption" color={p.muted}>
-                {new Date(c.cookedAt).toLocaleDateString("ko-KR", { month: "numeric", day: "numeric" })}
+                {new Date(c.cookedAt).toLocaleDateString(intlLocale(), { month: "numeric", day: "numeric" })}
                 {c.rating ? ` · ★${c.rating}` : ""}
               </Text>
             </Pressable>
           ))}
         </Section>
       ) : cooked.length ? (
-        <Section title="만든 요리 기록">
+        <Section title={t("만든 요리 기록")}>
           {cooked.slice(0, 5).map((c, i) => (
             <View key={`${c.recipeId}-${c.at}-${i}`} style={styles.cookedRow}>
               <Ionicons name="checkmark-done" size={20} color={p.success} />
@@ -359,7 +359,7 @@ export default function Kitchen() {
                 {c.title}
               </Text>
               <Text variant="caption" color={p.muted}>
-                {new Date(c.at).toLocaleDateString("ko-KR", { month: "numeric", day: "numeric" })}
+                {new Date(c.at).toLocaleDateString(intlLocale(), { month: "numeric", day: "numeric" })}
                 {c.rating ? ` · ★${c.rating}` : ""}
               </Text>
             </View>
@@ -378,17 +378,17 @@ function AiResult({ ai, adult }: { ai: AiPantryRecipeResult; adult: boolean }) {
   return (
     <FadeIn style={{ gap: 10 }}>
       <Text variant="caption" color={p.muted}>
-        {ai.engine === "AI" ? "AI가 골랐어요" : "재료가 맞는 순서로 골랐어요"} · 이번 달 남은 추천 {ai.remaining}번
+        {ai.engine === "AI" ? t("AI가 골랐어요") : t("재료가 맞는 순서로 골랐어요")} · {t("이번 달 남은 추천 {n}번", { n: ai.remaining })}
       </Text>
       {matches.map((r) => (
         <ResultCard
           key={r.id}
           title={r.title}
-          summary={`${countryName[r.country] ?? r.country} · ${minutesLabel(r.minutes)} · ${levelLabel[r.level]}${r.haveCount !== undefined ? ` · 재료 ${r.totalIngredients}개 중 ${r.haveCount}개 있어요` : ""}`}
+          summary={`${countryName[r.country] ?? r.country} · ${minutesLabel(r.minutes)} · ${levelLabel[r.level]}${r.haveCount !== undefined ? ` · ${t("재료 {total}개 중 {have}개 있어요", { total: r.totalIngredients, have: r.haveCount })}` : ""}`}
           actions={
             <>
-              <SecondaryButton label="레시피 보기" icon="book-outline" onPress={() => router.push({ pathname: "/recipe/[id]", params: { id: String(r.id) } })} />
-              {r.access === "FREE" ? <SecondaryButton label="바로 요리" icon="flame-outline" onPress={() => router.push({ pathname: "/cook/[id]", params: { id: String(r.id) } })} /> : null}
+              <SecondaryButton label={t("레시피 보기")} icon="book-outline" onPress={() => router.push({ pathname: "/recipe/[id]", params: { id: String(r.id) } })} />
+              {r.access === "FREE" ? <SecondaryButton label={t("바로 요리")} icon="flame-outline" onPress={() => router.push({ pathname: "/cook/[id]", params: { id: String(r.id) } })} /> : null}
             </>
           }
         >
@@ -398,22 +398,22 @@ function AiResult({ ai, adult }: { ai: AiPantryRecipeResult; adult: boolean }) {
       {idea ? (
         <ResultCard
           icon="sparkles-outline"
-          title={`새 아이디어 · ${idea.title}`}
-          summary={[idea.summary, idea.minutes ? minutesLabel(idea.minutes) : "", `${idea.steps.length}단계`].filter(Boolean).join(" · ")}
+          title={t("새 아이디어 · {title}", { title: idea.title })}
+          summary={[idea.summary, idea.minutes ? minutesLabel(idea.minutes) : "", t("{n}단계", { n: idea.steps.length })].filter(Boolean).join(" · ")}
           actions={
             <>
               <SecondaryButton
-                label="내 레시피로 저장"
+                label={t("내 레시피로 저장")}
                 icon="create-outline"
                 onPress={() => {
                   const { missing: _m, ...draft } = idea;
-                  setPendingImport({ draft, source: "TEXT", engine: ai.engine === "AI" ? "AI" : "RULES", warnings: ["AI가 만든 아이디어예요. 양과 시간을 확인해 주세요."] });
+                  setPendingImport({ draft, source: "TEXT", engine: ai.engine === "AI" ? "AI" : "RULES", warnings: [t("AI가 만든 아이디어예요. 양과 시간을 확인해 주세요.")] });
                   router.push("/my-recipes/edit");
                 }}
               />
               {idea.missing.length ? (
                 <SecondaryButton
-                  label={listed ? "장보기에 넣었어요" : "없는 재료 장보기에"}
+                  label={listed ? t("장보기에 넣었어요") : t("없는 재료 장보기에")}
                   icon={listed ? "checkmark" : "cart-outline"}
                   onPress={() => {
                     if (listed) return router.push("/shopping");
@@ -428,12 +428,12 @@ function AiResult({ ai, adult }: { ai: AiPantryRecipeResult; adult: boolean }) {
         >
           {idea.missing.length ? (
             <Text variant="caption" color={p.muted}>
-              더 있으면 좋은 재료: {idea.missing.join(", ")}
+              {t("더 있으면 좋은 재료: {items}", { items: idea.missing.join(", ") })}
             </Text>
           ) : null}
         </ResultCard>
       ) : null}
-      {!matches.length && !idea ? <ResultCard icon="search-outline" title="딱 맞는 요리를 못 찾았어요" summary="재료를 몇 개 더 골라 볼까요?" /> : null}
+      {!matches.length && !idea ? <ResultCard icon="search-outline" title={t("딱 맞는 요리를 못 찾았어요")} summary={t("재료를 몇 개 더 골라 볼까요?")} /> : null}
     </FadeIn>
   );
 }

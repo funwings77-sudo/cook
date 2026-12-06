@@ -6,6 +6,7 @@ import Purchases, {
   type PurchasesStoreProduct,
 } from "react-native-purchases";
 import type { BillingPeriod, PlanCode } from "@sotdam/shared";
+import { t } from "@sotdam/shared";
 import { RC_KEY } from "./config";
 
 /**
@@ -93,11 +94,11 @@ export async function buyProduct(product: PurchasesStoreProduct): Promise<OneTim
     if (!transactionId) {
       // 일부 플랫폼은 transaction이 비어 올 수 있어 CustomerInfo의 가장 최근 거래로 보완
       const txs = res.customerInfo.nonSubscriptionTransactions
-        .filter((t) => t.productIdentifier === product.identifier)
+        .filter((tx) => tx.productIdentifier === product.identifier)
         .sort((a, b) => b.purchaseDate.localeCompare(a.purchaseDate));
       transactionId = txs[0]?.transactionIdentifier;
     }
-    if (!transactionId) throw new Error("스토어 거래 번호를 받지 못했어요");
+    if (!transactionId) throw new Error(t("스토어 거래 번호를 받지 못했어요"));
     return { status: "ok", productId: product.identifier, transactionId };
   } catch (e) {
     if (isCancel(e)) return { status: "cancelled" };

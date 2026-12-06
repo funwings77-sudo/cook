@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { errorKind } from "@/lib/errors";
@@ -44,11 +45,11 @@ export function LessonPlayer({ classId, lessonId }: { classId: number; lessonId:
 
   return (
     <Screen>
-      <TopBar title="강의" backHref={`/classes/${classId}`} />
+      <TopBar title={t("강의")} backHref={`/classes/${classId}`} />
       <div className="mt-2">
-        <SplitView paneLabel="강의 목록" pane={
+        <SplitView paneLabel={t("강의 목록")} pane={
           <section>
-            <h2 className="mb-3 text-lg font-extrabold">강의 목록</h2>
+            <h2 className="mb-3 text-lg font-extrabold">{t("강의 목록")}</h2>
             {lessons.loading ? <Skeleton className="h-64" /> : <LessonList classId={classId} lessons={list} currentId={lessonId} onLocked={() => setPaywall(true)} />}
           </section>
         }>
@@ -58,33 +59,33 @@ export function LessonPlayer({ classId, lessonId }: { classId: number; lessonId:
           ) : playErr === "plan" || playErr === "unauthorized" ? (
             <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-[18px] glass p-6 text-center">
               <LockIcon size={32} />
-              <p className="text-[17px] font-extrabold">{playErr === "unauthorized" ? "로그인하면 볼 수 있어요" : "이 강의는 잠겨 있어요"}</p>
+              <p className="text-[17px] font-extrabold">{playErr === "unauthorized" ? t("로그인하면 볼 수 있어요") : t("이 강의는 잠겨 있어요")}</p>
               {playErr === "unauthorized"
-                ? <SecondaryButton href={`/login?next=${encodeURIComponent(`/classes/${classId}/lessons/${lessonId}`)}`}>로그인하기</SecondaryButton>
-                : <SecondaryButton onClick={() => setPaywall(true)}>여는 방법 보기</SecondaryButton>}
+                ? <SecondaryButton href={`/login?next=${encodeURIComponent(`/classes/${classId}/lessons/${lessonId}`)}`}>{t("로그인하기")}</SecondaryButton>
+                : <SecondaryButton onClick={() => setPaywall(true)}>{t("여는 방법 보기")}</SecondaryButton>}
             </div>
           ) : playErr === "notfound" ? (
-            <EmptyState emoji="🎬" title="아직 영상이 없어요" body="크리에이터가 영상을 올리면 볼 수 있어요." />
+            <EmptyState emoji="🎬" title={t("아직 영상이 없어요")} body={t("크리에이터가 영상을 올리면 볼 수 있어요.")} />
           ) : <ErrorState error={play.error} onRetry={play.reload} />}
 
-          <h1 className="mt-5 font-serif text-[24px] font-bold leading-snug">{lesson ? `${lesson.order}강. ${lesson.title}` : "강의"}</h1>
-          {lesson && <p className="text-[15px] text-muted">{minutesText(lesson.minutes)}{lesson.preview ? " · 미리 보기" : ""}</p>}
+          <h1 className="mt-5 font-serif text-[24px] font-bold leading-snug">{lesson ? t("{n}강. {title}", { n: lesson.order, title: lesson.title }) : t("강의")}</h1>
+          {lesson && <p className="text-[15px] text-muted">{minutesText(lesson.minutes)}{lesson.preview ? ` · ${t("미리 보기")}` : ""}</p>}
           {lesson && canLearn && (
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <button type="button" onClick={() => markComplete(!lesson.completed)} disabled={done.busy} aria-pressed={!!lesson.completed}
                 className={`min-h-12 rounded-[18px] px-5 font-bold disabled:opacity-50 ${lesson.completed ? "bg-olive text-white" : "border border-line"}`}>
-                {lesson.completed ? "✓ 다 봤어요" : "다 봤어요"}
+                {lesson.completed ? `✓ ${t("다 봤어요")}` : t("다 봤어요")}
               </button>
-              {lesson.completed && <span className="text-[13px] text-muted">다시 누르면 ‘안 봤어요’로 돌려요. 영상을 끝까지 보면 저절로 체크돼요.</span>}
-              {done.error ? <p role="alert" className="w-full text-[14px] font-semibold">진도를 저장하지 못했어요. 다시 해 봐요.</p> : null}
+              {lesson.completed && <span className="text-[13px] text-muted">{t("다시 누르면 ‘안 봤어요’로 돌려요. 영상을 끝까지 보면 저절로 체크돼요.")}</span>}
+              {done.error ? <p role="alert" className="w-full text-[14px] font-semibold">{t("진도를 저장하지 못했어요. 다시 해 봐요.")}</p> : null}
             </div>
           )}
           {lesson?.assignment && canLearn && <Assignment classId={classId} lesson={lesson} onSubmitted={lessons.reload} />}
           <div className="mt-5 grid grid-cols-2 gap-3">
-            {prev ? <SecondaryButton href={`/classes/${classId}/lessons/${prev.id}`}>이전 강의</SecondaryButton> : <span />}
+            {prev ? <SecondaryButton href={`/classes/${classId}/lessons/${prev.id}`}>{t("이전 강의")}</SecondaryButton> : <span />}
             {next && (next.locked
-              ? <SecondaryButton onClick={() => setPaywall(true)}>다음 강의 (잠김)</SecondaryButton>
-              : <SecondaryButton href={`/classes/${classId}/lessons/${next.id}`}>다음 강의</SecondaryButton>)}
+              ? <SecondaryButton onClick={() => setPaywall(true)}>{t("다음 강의 (잠김)")}</SecondaryButton>
+              : <SecondaryButton href={`/classes/${classId}/lessons/${next.id}`}>{t("다음 강의")}</SecondaryButton>)}
           </div>
         </SplitView>
       </div>
@@ -129,8 +130,8 @@ function Video({ classId, url, kind, report, onExpired, onEnded }: { classId: nu
         onPause={() => flush()}
         onEnded={() => { flush(); onEnded?.(); }}
         onError={() => { if (!retried.current) { retried.current = true; onExpired(); } }} />
-      {kind === "HLS" && <p className="mt-2 text-[13px] text-muted">영상이 안 나오면 Safari나 앱에서 열어 봐요.</p>}
-      {kind === "EXTERNAL" && <p className="mt-2 text-[14px]"><a href={url} target="_blank" rel="noreferrer" className="underline">영상이 안 나오면 새 창에서 열기</a></p>}
+      {kind === "HLS" && <p className="mt-2 text-[13px] text-muted">{t("영상이 안 나오면 Safari나 앱에서 열어 봐요.")}</p>}
+      {kind === "EXTERNAL" && <p className="mt-2 text-[14px]"><a href={url} target="_blank" rel="noreferrer" className="underline">{t("영상이 안 나오면 새 창에서 열기")}</a></p>}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { Linking, Pressable, StyleSheet, View } from "react-native";
 import { Image } from "expo-image";
+import { intlLocale, localized, t } from "@sotdam/shared";
 import type { ImageCredit, RecipeCredit } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAsync } from "@/lib/useAsync";
@@ -8,8 +9,8 @@ import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { glass, usePalette } from "@/ui/theme";
 
-const recipeKindLabel: Record<RecipeCredit["kind"], string> = { PUBLIC_DATA: "공공데이터", PUBLIC_DOMAIN: "퍼블릭 도메인" };
-const kindLabel: Record<ImageCredit["kind"], string> = { RECIPE: "레시피", CLASS: "클래스", GUIDE: "가이드", PRODUCT: "마켓 상품" };
+const recipeKindLabel: Record<RecipeCredit["kind"], string> = localized({ PUBLIC_DATA: "공공데이터", PUBLIC_DOMAIN: "퍼블릭 도메인", SOTDAM: "솥담 작성" });
+const kindLabel: Record<ImageCredit["kind"], string> = localized({ RECIPE: "레시피", CLASS: "클래스", GUIDE: "가이드", PRODUCT: "마켓 상품" });
 
 const open = (url: string | null) => {
   if (url) Linking.openURL(url).catch(() => undefined);
@@ -25,19 +26,19 @@ export default function Credits() {
     recipes.reload();
   };
   return (
-    <Screen back title="사진·레시피 출처" headline={{ soft: "빌려 온 사진과 레시피의", strong: "출처를 밝혀요" }} onRefresh={reload} refreshing={false}>
+    <Screen back title={t("사진·레시피 출처")} headline={{ soft: t("빌려 온 사진과 레시피의"), strong: t("출처를 밝혀요") }} onRefresh={reload} refreshing={false}>
       <Text variant="h2" accessibilityRole="header">
-        레시피 출처
+        {t("레시피 출처")}
       </Text>
       <Text variant="caption" color={p.muted}>
-        누구나 쓸 수 있게 공개된 레시피를 '솥담 공개 레시피'로 옮겼어요. 영어 레시피는 솥담이 쉬운 말로 번역했어요.
+        {t("누구나 쓸 수 있게 공개된 레시피를 '솥담 공개 레시피'로 옮겼어요. 영어 레시피는 솥담이 쉬운 말로 번역했어요.")}
       </Text>
       {recipes.loading && !recipes.data ? (
         <View style={{ gap: 12 }}>{[0, 1].map((i) => <Skeleton key={i} height={96} />)}</View>
       ) : recipes.error ? (
         <ErrorState error={recipes.error} onRetry={recipes.reload} />
       ) : !recipes.data?.length ? (
-        <EmptyState icon="book-outline" title="표시할 레시피 출처가 없어요" />
+        <EmptyState icon="book-outline" title={t("표시할 레시피 출처가 없어요")} />
       ) : (
         <View style={{ gap: 10 }}>
           {recipes.data.map((c) => (
@@ -47,10 +48,10 @@ export default function Credits() {
                   {recipeKindLabel[c.kind]}
                 </Text>
                 <Text variant="caption" color={p.muted}>
-                  레시피 {c.count.toLocaleString("ko-KR")}개
+                  {t("레시피 {n}개", { n: c.count.toLocaleString(intlLocale()) })}
                 </Text>
               </View>
-              <Pressable onPress={() => open(c.url)} disabled={!c.url} accessibilityRole="link" accessibilityLabel={`${c.name} 원본 열기`} hitSlop={8} style={styles.linkLg}>
+              <Pressable onPress={() => open(c.url)} disabled={!c.url} accessibilityRole="link" accessibilityLabel={t("{name} 원본 열기", { name: c.name })} hitSlop={8} style={styles.linkLg}>
                 <Text variant="bodyBold" numberOfLines={2} style={{ textDecorationLine: "underline" }}>
                   {c.name}
                 </Text>
@@ -65,15 +66,15 @@ export default function Credits() {
       )}
 
       <Text variant="h2" accessibilityRole="header" style={{ marginTop: 12 }}>
-        사진 출처
+        {t("사진 출처")}
       </Text>
-      <Text variant="caption" color={p.muted}>Wikimedia Commons에 자유 라이선스로 공개된 사진이에요. 눌러서 원본과 라이선스를 볼 수 있어요.</Text>
+      <Text variant="caption" color={p.muted}>{t("Wikimedia Commons에 자유 라이선스로 공개된 사진이에요. 눌러서 원본과 라이선스를 볼 수 있어요.")}</Text>
       {list.loading && !list.data ? (
         <View style={{ gap: 12 }}>{[0, 1, 2, 3].map((i) => <Skeleton key={i} height={72} />)}</View>
       ) : list.error ? (
         <ErrorState error={list.error} onRetry={list.reload} />
       ) : !list.data?.length ? (
-        <EmptyState icon="images-outline" title="표시할 사진 출처가 없어요" />
+        <EmptyState icon="images-outline" title={t("표시할 사진 출처가 없어요")} />
       ) : (
         <View>
           {list.data.map((c) => (
@@ -86,7 +87,7 @@ export default function Credits() {
                 </Pressable>
                 <Pressable onPress={() => open(c.licenseUrl)} disabled={!c.licenseUrl} accessibilityRole="link" hitSlop={8} style={styles.link}>
                   <Text variant="caption" color={p.muted}>
-                    작가 {c.author} · {c.license}{c.note ? ` · ${c.note}` : ""}
+                    {t("작가 {author}", { author: c.author })} · {c.license}{c.note ? ` · ${c.note}` : ""}
                   </Text>
                 </Pressable>
               </View>

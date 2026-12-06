@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ImageCredit, RecipeCredit } from "@sotdam/shared";
+import { t, localized, intlLocale } from "@sotdam/shared";
 import { Screen, SectionTitle } from "@/components/ui";
 import { PageHead } from "@/components/v3ui";
 import { EmptyState } from "@/components/states";
@@ -7,9 +8,9 @@ import { serverApi } from "@/lib/api";
 
 export const metadata: Metadata = { title: "사진·레시피 출처", description: "솥담에 쓴 사진의 작가와 라이선스, 공개 레시피의 출처예요." };
 
-const kindLabel: Record<ImageCredit["kind"], string> = { RECIPE: "레시피", CLASS: "클래스", GUIDE: "가이드", PRODUCT: "마켓 상품" };
+const kindLabel: Record<ImageCredit["kind"], string> = localized({ RECIPE: "레시피", CLASS: "클래스", GUIDE: "가이드", PRODUCT: "마켓 상품" });
 
-const recipeKindLabel: Record<RecipeCredit["kind"], string> = { PUBLIC_DATA: "공공데이터", PUBLIC_DOMAIN: "퍼블릭 도메인" };
+const recipeKindLabel: Record<RecipeCredit["kind"], string> = localized({ PUBLIC_DATA: "공공데이터", PUBLIC_DOMAIN: "퍼블릭 도메인", SOTDAM: "솥담 작성" });
 
 async function load(): Promise<ImageCredit[] | null> {
   try {
@@ -32,13 +33,13 @@ export default async function CreditsPage() {
   const [items, recipes] = await Promise.all([load(), loadRecipes()]);
   return (
     <Screen className="max-w-3xl">
-      <PageHead title="사진·레시피 출처" soft="솥담에 쓴 사진과 레시피의" strong="출처" sub="공개 레시피는 공공데이터와 퍼블릭 도메인 레시피를 솥담이 정리하고 번역한 거예요. 사진과 레시피마다 출처와 라이선스를 밝혀요." />
+      <PageHead title={t("사진·레시피 출처")} soft={t("솥담에 쓴 사진과 레시피의")} strong={t("출처")} sub={t("공개 레시피는 공공데이터와 퍼블릭 도메인 레시피를 솥담이 정리하고 번역한 거예요. 사진과 레시피마다 출처와 라이선스를 밝혀요.")} />
 
-      <SectionTitle>레시피 출처</SectionTitle>
+      <SectionTitle>{t("레시피 출처")}</SectionTitle>
       {recipes === null ? (
-        <EmptyState emoji="📖" title="레시피 출처를 불러오지 못했어요" body="잠시 후 다시 열어 주세요." />
+        <EmptyState emoji="📖" title={t("레시피 출처를 불러오지 못했어요")} body={t("잠시 후 다시 열어 주세요.")} />
       ) : recipes.length === 0 ? (
-        <EmptyState emoji="📖" title="아직 공개 레시피가 없어요" />
+        <EmptyState emoji="📖" title={t("아직 공개 레시피가 없어요")} />
       ) : (
         <ul className="space-y-3">
           {recipes.map((c) => (
@@ -48,22 +49,22 @@ export default async function CreditsPage() {
                   <p className="text-[12px] font-bold text-muted">{recipeKindLabel[c.kind]}</p>
                   <p className="text-[16px] font-bold leading-snug text-fg">{c.name}</p>
                 </div>
-                <span className="shrink-0 rounded-full bg-inverse px-3 py-1 text-[13px] font-bold text-inverse-fg">레시피 {c.count.toLocaleString("ko-KR")}개</span>
+                <span className="shrink-0 rounded-full bg-inverse px-3 py-1 text-[13px] font-bold text-inverse-fg">{t("레시피 {n}개", { n: c.count.toLocaleString(intlLocale()) })}</span>
               </div>
-              <p className="mt-2 text-muted">라이선스 · {c.license}</p>
+              <p className="mt-2 text-muted">{t("라이선스")} · {c.license}</p>
               {c.attribution && <p className="mt-1">{c.attribution}</p>}
-              <a href={c.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-12 items-center break-all font-semibold underline">원본 보기 ↗</a>
+              <a href={c.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-12 items-center break-all font-semibold underline">{t("원본 보기")} ↗</a>
             </li>
           ))}
         </ul>
       )}
 
-      <SectionTitle>사진 출처</SectionTitle>
-      <p className="text-[14px] text-muted">작가와 라이선스, 원본 링크를 밝혀요. 공개 레시피 사진은 위 레시피 출처의 사진이에요.</p>
+      <SectionTitle>{t("사진 출처")}</SectionTitle>
+      <p className="text-[14px] text-muted">{t("작가와 라이선스, 원본 링크를 밝혀요. 공개 레시피 사진은 위 레시피 출처의 사진이에요.")}</p>
       {items === null ? (
-        <div className="mt-4"><EmptyState emoji="🖼️" title="사진 출처를 불러오지 못했어요" body="잠시 후 다시 열어 주세요." /></div>
+        <div className="mt-4"><EmptyState emoji="🖼️" title={t("사진 출처를 불러오지 못했어요")} body={t("잠시 후 다시 열어 주세요.")} /></div>
       ) : items.length === 0 ? (
-        <div className="mt-4"><EmptyState emoji="🖼️" title="표시할 사진 출처가 없어요" /></div>
+        <div className="mt-4"><EmptyState emoji="🖼️" title={t("표시할 사진 출처가 없어요")} /></div>
       ) : (
         <ul className="mt-3 divide-y divide-line">
           {items.map((c) => (
@@ -76,7 +77,7 @@ export default async function CreditsPage() {
                   <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">{c.title}</a>
                 </p>
                 <p className="text-muted">
-                  작가 {c.author} ·{" "}
+                  {t("작가 {author}", { author: c.author })} ·{" "}
                   {c.licenseUrl ? <a href={c.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">{c.license}</a> : c.license}
                   {c.note ? ` · ${c.note}` : ""}
                 </p>

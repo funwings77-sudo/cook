@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
-import type { TastingInput, TastingKind, TastingNote } from "@sotdam/shared";
+import { t, type TastingInput, type TastingKind, type TastingNote } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { dayLabel } from "@/lib/labels";
@@ -45,39 +45,39 @@ export default function Tastings() {
 
   if (!user) {
     return (
-      <Screen back title="시음 기록" headline={{ soft: "맛을 숫자로 남기면", strong: "내 입맛이 보여요" }}>
-        <EmptyState icon="wine-outline" title="로그인하면 시음 기록을 남길 수 있어요" action={<SecondaryButton label="로그인" onPress={() => requireLogin("시음 기록은 로그인하면 쓸 수 있어요.")} />} />
+      <Screen back title={t("시음 기록")} headline={{ soft: t("맛을 숫자로 남기면"), strong: t("내 입맛이 보여요") }}>
+        <EmptyState icon="wine-outline" title={t("로그인하면 시음 기록을 남길 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => requireLogin(t("시음 기록은 로그인하면 쓸 수 있어요."))} />} />
       </Screen>
     );
   }
-  const shown = items.filter((t) => adult || !ALCOHOL_TASTING_KINDS.includes(t.kind));
+  const shown = items.filter((tn) => adult || !ALCOHOL_TASTING_KINDS.includes(tn.kind));
   const s = stats.data;
   return (
-    <Screen back title="시음 기록" headline={{ soft: "맛을 숫자로 남기면", strong: "내 입맛이 보여요" }} subtitle="기록은 나만 볼 수 있어요." onRefresh={reloadAll} refreshing={false} footer={<PrimaryButton label="새 기록" onPress={() => setEdit("new")} />}>
+    <Screen back title={t("시음 기록")} headline={{ soft: t("맛을 숫자로 남기면"), strong: t("내 입맛이 보여요") }} subtitle={t("기록은 나만 볼 수 있어요.")} onRefresh={reloadAll} refreshing={false} footer={<PrimaryButton label={t("새 기록")} onPress={() => setEdit("new")} />}>
       {s && s.total > 0 ? (
         <View style={[styles.card, glass(p)]}>
-          <Text variant="bodyBold">모두 {s.total}개</Text>
+          <Text variant="bodyBold">{t("모두 {n}개", { n: s.total })}</Text>
           <Text variant="caption" color={p.muted}>
-            평균 · {SCORE_KEYS.map((k) => `${tastingScoreLabel[k]} ${s.avgScores[k].toFixed(1)}`).join(" · ")}
+            {t("평균")} · {SCORE_KEYS.map((k) => `${tastingScoreLabel[k]} ${s.avgScores[k].toFixed(1)}`).join(" · ")}
           </Text>
           <View style={styles.wrap}>
             {s.byKind
               .filter((b) => adult || !ALCOHOL_TASTING_KINDS.includes(b.kind))
               .map((b) => (
                 <Text key={b.kind} variant="caption">
-                  {tastingKindLabel[b.kind]} {b.count}개 · ★{b.avgRating.toFixed(1)}
+                  {tastingKindLabel[b.kind]} {t("{n}개", { n: b.count })} · ★{b.avgRating.toFixed(1)}
                 </Text>
               ))}
           </View>
           {s.topRated.length ? (
             <Text variant="caption" color={p.muted}>
-              가장 좋았던 것: {s.topRated.filter((t) => adult || !ALCOHOL_TASTING_KINDS.includes(t.kind)).slice(0, 3).map((t) => t.name).join(", ")}
+              {t("가장 좋았던 것: {names}", { names: s.topRated.filter((tn) => adult || !ALCOHOL_TASTING_KINDS.includes(tn.kind)).slice(0, 3).map((tn) => tn.name).join(", ") })}
             </Text>
           ) : null}
         </View>
       ) : null}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.hscroll}>
-        <Chip label="모두" selected={!kind} onPress={() => setKind(undefined)} />
+        <Chip label={t("모두")} selected={!kind} onPress={() => setKind(undefined)} />
         {kinds.map((k) => (
           <Chip key={k} label={tastingKindLabel[k]} selected={kind === k} onPress={() => setKind(kind === k ? undefined : k)} />
         ))}
@@ -88,44 +88,44 @@ export default function Tastings() {
         <ErrorState error={res.error} onRetry={res.reload} />
       ) : shown.length ? (
         <View style={{ gap: 10 }}>
-          {shown.map((t) => (
+          {shown.map((tn) => (
             <Pressable
-              key={t.id}
-              onPress={() => setEdit(t)}
+              key={tn.id}
+              onPress={() => setEdit(tn)}
               accessibilityRole="button"
-              accessibilityLabel={`${t.name}, ${tastingKindLabel[t.kind]}, 별점 ${t.rating}점. 눌러서 고치기`}
+              accessibilityLabel={t("{name}, {kind}, 별점 {rating}점. 눌러서 고치기", { name: tn.name, kind: tastingKindLabel[tn.kind], rating: tn.rating })}
               style={({ pressed }) => [styles.row, glass(p), { opacity: pressed ? 0.85 : 1 }]}
             >
-              {t.photoUrl ? <Cover uri={t.photoUrl} style={styles.img} rounded={12} /> : null}
+              {tn.photoUrl ? <Cover uri={tn.photoUrl} style={styles.img} rounded={12} /> : null}
               <View style={{ flex: 1, gap: 2 }}>
                 <Text variant="bodyBold" numberOfLines={1}>
-                  {t.name}
+                  {tn.name}
                 </Text>
                 <Text variant="caption" color={p.muted} numberOfLines={1}>
-                  {tastingKindLabel[t.kind]}
-                  {t.maker ? ` · ${t.maker}` : ""}
-                  {t.abv !== undefined ? ` · ${t.abv}%` : ""} · {dayLabel(t.tastedAt, false)}
+                  {tastingKindLabel[tn.kind]}
+                  {tn.maker ? ` · ${tn.maker}` : ""}
+                  {tn.abv !== undefined ? ` · ${tn.abv}%` : ""} · {dayLabel(tn.tastedAt, false)}
                 </Text>
-                <Text variant="caption">{"★".repeat(t.rating)}{"☆".repeat(5 - t.rating)}</Text>
+                <Text variant="caption">{"★".repeat(tn.rating)}{"☆".repeat(5 - tn.rating)}</Text>
                 <Text variant="caption" color={p.muted}>
-                  {SCORE_KEYS.map((k) => `${tastingScoreLabel[k]} ${t.scores[k]}`).join(" · ")}
+                  {SCORE_KEYS.map((k) => `${tastingScoreLabel[k]} ${tn.scores[k]}`).join(" · ")}
                 </Text>
               </View>
             </Pressable>
           ))}
-          {res.data && items.length < res.data.total ? <SecondaryButton label="더 보기" onPress={() => setPage((n) => n + 1)} /> : null}
+          {res.data && items.length < res.data.total ? <SecondaryButton label={t("더 보기")} onPress={() => setPage((n) => n + 1)} /> : null}
         </View>
       ) : (
-        <EmptyState icon="wine-outline" title="아직 기록이 없어요" body="막걸리·김치·빵처럼 발효한 것을 맛보고 점수를 남겨 보세요." />
+        <EmptyState icon="wine-outline" title={t("아직 기록이 없어요")} body={t("막걸리·김치·빵처럼 발효한 것을 맛보고 점수를 남겨 보세요.")} />
       )}
       {!adult ? (
         <Text variant="caption" color={p.muted}>
-          술 종류는 성인 확인을 한 사람만 기록할 수 있어요.
+          {t("술 종류는 성인 확인을 한 사람만 기록할 수 있어요.")}
         </Text>
       ) : null}
-      <Section title="이렇게 써요">
+      <Section title={t("이렇게 써요")}>
         <Text variant="caption" color={p.muted}>
-          단맛·신맛·무게감·탄산·향을 0~5로 매겨요. 마신 것과 만든 곳은 내가 적는 글이에요.
+          {t("단맛·신맛·무게감·탄산·향을 0~5로 매겨요. 마신 것과 만든 곳은 내가 적는 글이에요.")}
         </Text>
       </Section>
       <FormSheet note={edit} kinds={kinds} onClose={() => setEdit(null)} onSaved={reloadAll} />
@@ -197,34 +197,34 @@ function FormSheet({ note, kinds, onClose, onSaved }: { note: TastingNote | "new
   return (
     <Sheet visible={!!note} onClose={onClose}>
       {confirmDel ? (
-        <ConfirmCard title="이 기록을 지울까요?" points={["사진과 점수도 함께 지워져요.", "되돌릴 수 없어요."]} confirmLabel="지우기" busy={busy} onConfirm={remove} onCancel={() => setConfirmDel(false)} />
+        <ConfirmCard title={t("이 기록을 지울까요?")} points={[t("사진과 점수도 함께 지워져요."), t("되돌릴 수 없어요.")]} confirmLabel={t("지우기")} busy={busy} onConfirm={remove} onCancel={() => setConfirmDel(false)} />
       ) : (
         <>
-          <Text variant="h2">{note === "new" ? "새 시음 기록" : "기록 고치기"}</Text>
+          <Text variant="h2">{note === "new" ? t("새 시음 기록") : t("기록 고치기")}</Text>
           <ScrollView style={{ maxHeight: 480 }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 12 }}>
-            <Field label="무엇을 맛봤나요?" value={f.name} onChangeText={(t) => set({ name: t })} placeholder="예: 우리 집 삼양주" maxLength={60} />
+            <Field label={t("무엇을 맛봤나요?")} value={f.name} onChangeText={(v) => set({ name: v })} placeholder={t("예: 우리 집 삼양주")} maxLength={60} />
             <View style={styles.wrap}>
               {kinds.map((k) => (
                 <Chip key={k} label={tastingKindLabel[k]} selected={f.kind === k} onPress={() => set({ kind: k })} />
               ))}
             </View>
-            <Field label="만든 곳 (안 써도 돼요)" value={f.maker} onChangeText={(t) => set({ maker: t })} placeholder="직접 빚었으면 비워 둬요" maxLength={60} />
-            {alcohol ? <NumField label="도수 % (안 써도 돼요)" value={f.abv} onChange={(t) => set({ abv: t })} /> : null}
-            <RatingPicker value={f.rating} onChange={(n) => set({ rating: n })} label="전체 별점" />
+            <Field label={t("만든 곳 (안 써도 돼요)")} value={f.maker} onChangeText={(v) => set({ maker: v })} placeholder={t("직접 빚었으면 비워 둬요")} maxLength={60} />
+            {alcohol ? <NumField label={t("도수 % (안 써도 돼요)")} value={f.abv} onChange={(v) => set({ abv: v })} /> : null}
+            <RatingPicker value={f.rating} onChange={(n) => set({ rating: n })} label={t("전체 별점")} />
             {SCORE_KEYS.map((k) => (
               <ScoreStepper key={k} label={tastingScoreLabel[k]} value={f.scores[k]} onChange={(n) => set({ scores: { ...f.scores, [k]: n } })} />
             ))}
-            <Field label="맛본 날" value={f.tastedAt} onChangeText={(t) => set({ tastedAt: t.replace(/[^0-9-]/g, "") })} keyboardType="numbers-and-punctuation" maxLength={10} hint={dateOk ? undefined : "날짜를 2026-12-06처럼 적어 주세요."} />
-            <Field label="메모 (안 써도 돼요)" value={f.notes} onChangeText={(t) => set({ notes: t })} multiline maxLength={1000} style={{ minHeight: 90 }} />
-            <PhotoField uri={photo} onChange={setPhoto} label={note && note !== "new" && note.photoUrl ? "사진 바꾸기 (안 넣으면 그대로)" : "사진 (안 넣어도 돼요, 나만 봐요)"} />
+            <Field label={t("맛본 날")} value={f.tastedAt} onChangeText={(v) => set({ tastedAt: v.replace(/[^0-9-]/g, "") })} keyboardType="numbers-and-punctuation" maxLength={10} hint={dateOk ? undefined : t("날짜를 2026-12-06처럼 적어 주세요.")} />
+            <Field label={t("메모 (안 써도 돼요)")} value={f.notes} onChangeText={(v) => set({ notes: v })} multiline maxLength={1000} style={{ minHeight: 90 }} />
+            <PhotoField uri={photo} onChange={setPhoto} label={note && note !== "new" && note.photoUrl ? t("사진 바꾸기 (안 넣으면 그대로)") : t("사진 (안 넣어도 돼요, 나만 봐요)")} />
             {msg ? (
               <Text variant="body" accessibilityRole="alert">
                 {msg}
               </Text>
             ) : null}
-            {note && note !== "new" ? <TextButton label="이 기록 지우기" color={p.text} onPress={() => setConfirmDel(true)} /> : null}
+            {note && note !== "new" ? <TextButton label={t("이 기록 지우기")} color={p.text} onPress={() => setConfirmDel(true)} /> : null}
           </ScrollView>
-          <PrimaryButton label="저장" onPress={save} loading={busy} disabled={!f.name.trim() || !dateOk} />
+          <PrimaryButton label={t("저장")} onPress={save} loading={busy} disabled={!f.name.trim() || !dateOk} />
         </>
       )}
     </Sheet>

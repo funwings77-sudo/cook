@@ -76,6 +76,8 @@ public class Recipe {
     private String flavors = "";
     // v4(S1): 향토 지역 · 레시피 도구 · 브랜드 협찬 표시(표시광고 — 협찬 레시피 제출 때 붙고 지우지 않음)
     private String region;
+    // 테마 |LOCAL|PRECISION|FESTIVE|ONE_BOWL|PRESERVE|KIMCHI|SCHOOL|HEALTHY| — RecipeThemes 가 저장 직전에 채운다
+    private String themes = "";
     private String tools = "";            // |무쇠팬|냄비|
     private Long sponsorBriefId;
     private String sponsorBrand;
@@ -122,6 +124,7 @@ public class Recipe {
     public List<String> allergenList() { return codes(allergens); }
     public List<String> dietList() { return codes(diets); }
     public List<String> flavorList() { return codes(flavors); }
+    public List<String> themeList() { return codes(themes); }
     private static List<String> codes(String s) {
         return s == null ? List.of() : java.util.Arrays.stream(s.split("[|]")).filter(x -> !x.isBlank()).toList();
     }

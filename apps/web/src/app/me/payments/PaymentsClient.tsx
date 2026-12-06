@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { PaymentIntent } from "@sotdam/shared";
-import { won } from "@sotdam/shared";
+import { won, t, tk } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
@@ -14,7 +14,7 @@ import { EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/stat
 import { PageHead } from "@/components/v3ui";
 
 type Tab = "payments" | "orders" | "bookings";
-const tabs: { key: Tab; label: string }[] = [{ key: "payments", label: "결제" }, { key: "orders", label: "주문" }, { key: "bookings", label: "예약" }];
+const tabs: { key: Tab; label: string }[] = [{ key: "payments", label: tk("결제") }, { key: "orders", label: tk("주문") }, { key: "bookings", label: tk("예약") }];
 
 export function PaymentsClient() {
   const { user, ready } = useAuth();
@@ -26,14 +26,14 @@ export function PaymentsClient() {
 
   return (
     <Screen className="max-w-2xl">
-      <PageHead title="결제 내역" back="/me" soft="결제·주문·예약을" strong="한곳에서 봐요" />
-      {!ready ? <Skeleton className="mt-6 h-64" /> : !user ? <div className="mt-6"><LoginPrompt what="결제·주문·예약 내역을 볼 수 있어요" next="/me/payments" /></div> : (
+      <PageHead title={t("결제 내역")} back="/me" soft={t("결제·주문·예약을")} strong={t("한곳에서 봐요")} />
+      {!ready ? <Skeleton className="mt-6 h-64" /> : !user ? <div className="mt-6"><LoginPrompt what={t("결제·주문·예약 내역을 볼 수 있어요")} next="/me/payments" /></div> : (
         <>
-          <div role="tablist" aria-label="내역 종류" className="mt-5 inline-flex rounded-[18px] glass p-1">
-            {tabs.map((t) => (
-              <button key={t.key} type="button" role="tab" aria-selected={tab === t.key}
-                onClick={() => { setTab(t.key); history.replaceState(null, "", `#${t.key}`); }}
-                className={`min-h-12 rounded-[24px] px-5 font-bold ${tab === t.key ? "bg-sage text-on-sage" : ""}`}>{t.label}</button>
+          <div role="tablist" aria-label={t("내역 종류")} className="mt-5 inline-flex rounded-[18px] glass p-1">
+            {tabs.map((tb) => (
+              <button key={tb.key} type="button" role="tab" aria-selected={tab === tb.key}
+                onClick={() => { setTab(tb.key); history.replaceState(null, "", `#${tb.key}`); }}
+                className={`min-h-12 rounded-[24px] px-5 font-bold ${tab === tb.key ? "bg-sage text-on-sage" : ""}`}>{t(tb.label)}</button>
             ))}
           </div>
           <div className="mt-6 anim-fade" key={tab}>
@@ -70,17 +70,17 @@ function Payments() {
   if (q.loading) return <Skeleton className="h-48" />;
   if (q.error) return <ErrorState error={q.error} onRetry={q.reload} />;
   const list = (q.data ?? []).slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-  if (!list.length) return <EmptyState emoji="🧾" title="아직 결제한 것이 없어요" />;
+  if (!list.length) return <EmptyState emoji="🧾" title={t("아직 결제한 것이 없어요")} />;
   const open = (p: PaymentIntent) => (p.status === "READY" && new Date(p.expiresAt).getTime() > Date.now() ? checkoutPath(p) : undefined);
   return (
     <>
       <List>
         {list.map((p) => (
           <Row key={p.orderNo} title={p.orderName} sub={`${kindLabel[p.kind]} · ${dateTimeText(p.createdAt)}`} amount={p.amountKrw}
-            status={p.status === "READY" && open(p) ? "결제 이어 하기" : statusLabel[p.status]} href={open(p)} />
+            status={p.status === "READY" && open(p) ? t("결제 이어 하기") : statusLabel[p.status]} href={open(p)} />
         ))}
       </List>
-      <p className="mt-3 text-[13px] text-muted">금액은 부가세 포함이에요. 취소·환불은 고객센터로 알려 주세요.</p>
+      <p className="mt-3 text-[13px] text-muted">{t("금액은 부가세 포함이에요. 취소·환불은 고객센터로 알려 주세요.")}</p>
     </>
   );
 }
@@ -89,10 +89,10 @@ function Orders() {
   const q = useAsync(() => api.commerce.myOrders(), []);
   if (q.loading) return <Skeleton className="h-48" />;
   if (q.error) return <ErrorState error={q.error} onRetry={q.reload} />;
-  if (!q.data?.length) return <EmptyState emoji="📦" title="아직 주문한 상품이 없어요" action={<Link href="/shop" className="inline-flex min-h-12 items-center rounded-[18px] bg-sage px-6 font-bold text-on-sage">장보러 가기</Link>} />;
+  if (!q.data?.length) return <EmptyState emoji="📦" title={t("아직 주문한 상품이 없어요")} action={<Link href="/shop" className="inline-flex min-h-12 items-center rounded-[18px] bg-sage px-6 font-bold text-on-sage">{t("장보러 가기")}</Link>} />;
   return (
     <List>
-      {q.data.map((o) => <Row key={o.id} title={o.items} sub={`${o.seller} · ${dateText(o.createdAt)}`} amount={o.amountKrw} status={o.status === "PAID" ? "결제 완료" : "취소됨"} />)}
+      {q.data.map((o) => <Row key={o.id} title={o.items} sub={`${o.seller} · ${dateText(o.createdAt)}`} amount={o.amountKrw} status={o.status === "PAID" ? t("결제 완료") : t("취소됨")} />)}
     </List>
   );
 }
@@ -101,10 +101,10 @@ function Bookings() {
   const q = useAsync(() => api.commerce.myBookings(), []);
   if (q.loading) return <Skeleton className="h-48" />;
   if (q.error) return <ErrorState error={q.error} onRetry={q.reload} />;
-  if (!q.data?.length) return <EmptyState emoji="🗓️" title="아직 예약한 체험이 없어요" action={<Link href="/experiences" className="inline-flex min-h-12 items-center rounded-[18px] bg-sage px-6 font-bold text-on-sage">체험 보러 가기</Link>} />;
+  if (!q.data?.length) return <EmptyState emoji="🗓️" title={t("아직 예약한 체험이 없어요")} action={<Link href="/experiences" className="inline-flex min-h-12 items-center rounded-[18px] bg-sage px-6 font-bold text-on-sage">{t("체험 보러 가기")}</Link>} />;
   return (
     <List>
-      {q.data.map((b) => <Row key={b.id} title={b.experience} sub={`${dateTimeText(b.startsAt)} · ${b.people}명`} amount={b.amountKrw} status={b.status === "CONFIRMED" ? "예약 확정" : "취소됨"} href={`/experiences/${b.experienceId}`} />)}
+      {q.data.map((b) => <Row key={b.id} title={b.experience} sub={`${dateTimeText(b.startsAt)} · ${t("{n}명", { n: b.people })}`} amount={b.amountKrw} status={b.status === "CONFIRMED" ? t("예약 확정") : t("취소됨")} href={`/experiences/${b.experienceId}`} />)}
     </List>
   );
 }

@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { ScrollView, StyleSheet, Switch, View } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { won, type Allergen, type Diet, type MealPlan, type MealSlot, type MealSuggestRequest } from "@sotdam/shared";
+import { t, tk, won, type Allergen, type Diet, type MealPlan, type MealSlot, type MealSuggestRequest } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { ALLERGENS, allergenLabel, DIETS, dietLabel, MEAL_SLOTS, mealSlotLabel } from "@/lib/labels";
 import { IconButton, PrimaryButton, TextButton } from "@/ui/Button";
@@ -13,9 +13,9 @@ import { glass, radius, size, usePalette } from "@/ui/theme";
 
 /** 식단 제안 시트: 차림·인원·끼니·예산·시간·식단·알레르기 → /me/meal-plan/suggest(FREE 1일, 구독 7일). */
 const STYLES: { v: NonNullable<MealSuggestRequest["style"]>; label: string }[] = [
-  { v: "KOREAN_SET", label: "밥·국·반찬" },
-  { v: "ONE_DISH", label: "한 그릇" },
-  { v: "MIXED", label: "섞어서" },
+  { v: "KOREAN_SET", label: tk("밥·국·반찬") },
+  { v: "ONE_DISH", label: tk("한 그릇") },
+  { v: "MIXED", label: tk("섞어서") },
 ];
 const BUDGETS = [3000, 5000, 8000];
 const TIMES = [15, 30, 60];
@@ -54,55 +54,55 @@ export function SuggestSheet({ visible, week, paid, onClose, onDone }: { visible
 
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Text variant="h2">식단 제안</Text>
+      <Text variant="h2">{t("식단 제안")}</Text>
       <ScrollView style={{ maxHeight: 480 }} contentContainerStyle={{ gap: 14 }}>
-        <Group title="차림">
+        <Group title={t("차림")}>
           {STYLES.map((s) => (
-            <Chip key={s.v} label={s.label} selected={style === s.v} onPress={() => setStyle(s.v)} />
+            <Chip key={s.v} label={t(s.label)} selected={style === s.v} onPress={() => setStyle(s.v)} />
           ))}
         </Group>
         <View style={styles.rowBetween}>
-          <Text variant="bodyBold">인원</Text>
+          <Text variant="bodyBold">{t("인원")}</Text>
           <View style={styles.stepper}>
-            <IconButton icon="remove" label="한 명 줄이기" onPress={() => setPeople((n) => Math.max(1, n - 1))} />
-            <Text variant="h2" accessibilityLabel={`${people}명`}>
-              {people}명
+            <IconButton icon="remove" label={t("한 명 줄이기")} onPress={() => setPeople((n) => Math.max(1, n - 1))} />
+            <Text variant="h2" accessibilityLabel={t("{n}명", { n: people })}>
+              {t("{n}명", { n: people })}
             </Text>
-            <IconButton icon="add" label="한 명 늘리기" onPress={() => setPeople((n) => Math.min(12, n + 1))} />
+            <IconButton icon="add" label={t("한 명 늘리기")} onPress={() => setPeople((n) => Math.min(12, n + 1))} />
           </View>
         </View>
-        <Group title="끼니">
+        <Group title={t("끼니")}>
           {MEAL_SLOTS.map((s) => (
             <Chip key={s} label={mealSlotLabel[s]} selected={slots.includes(s)} onPress={() => setSlots((l) => (l.includes(s) && l.length === 1 ? l : toggle(l, s)))} check />
           ))}
         </Group>
-        <Group title="한 끼 예산">
+        <Group title={t("한 끼 예산")}>
           {BUDGETS.map((b) => (
-            <Chip key={b} label={`${won(b)} 안`} selected={budget === b} onPress={() => setBudget(budget === b ? undefined : b)} />
+            <Chip key={b} label={t("{price} 안", { price: won(b) })} selected={budget === b} onPress={() => setBudget(budget === b ? undefined : b)} />
           ))}
         </Group>
-        <Group title="시간">
-          {TIMES.map((t) => (
-            <Chip key={t} label={t === 60 ? "1시간 안" : `${t}분 안`} selected={maxMinutes === t} onPress={() => setMaxMinutes(maxMinutes === t ? undefined : t)} />
+        <Group title={t("시간")}>
+          {TIMES.map((tm) => (
+            <Chip key={tm} label={tm === 60 ? t("1시간 안") : t("{n}분 안", { n: tm })} selected={maxMinutes === tm} onPress={() => setMaxMinutes(maxMinutes === tm ? undefined : tm)} />
           ))}
         </Group>
-        <Group title="식단">
+        <Group title={t("식단")}>
           {DIETS.map((d) => (
             <Chip key={d} label={dietLabel[d]} selected={diets.includes(d)} onPress={() => setDiets((l) => toggle(l, d))} />
           ))}
         </Group>
-        <Group title="알레르기 없이">
+        <Group title={t("알레르기 없이")}>
           {ALLERGENS.map((a) => (
             <Chip key={a} label={allergenLabel[a]} selected={allergens.includes(a)} onPress={() => setAllergens((l) => toggle(l, a))} />
           ))}
         </Group>
-        <SwitchRow label="냉장고 재료 먼저 쓰기" value={usePantry} onChange={setUsePantry} />
-        <SwitchRow label="이미 있는 끼니도 바꾸기" value={replace} onChange={setReplace} />
+        <SwitchRow label={t("냉장고 재료 먼저 쓰기")} value={usePantry} onChange={setUsePantry} />
+        <SwitchRow label={t("이미 있는 끼니도 바꾸기")} value={replace} onChange={setReplace} />
         {!paid ? (
           <View style={[styles.note, glass(p)]}>
             <Ionicons name="information-circle-outline" size={18} color={p.muted} />
             <Text variant="caption" color={p.muted} style={{ flex: 1 }}>
-              무료로는 하루치를 채워요. 일주일을 한 번에 채우려면 구독해요.
+              {t("무료로는 하루치를 채워요. 일주일을 한 번에 채우려면 구독해요.")}
             </Text>
           </View>
         ) : null}
@@ -112,10 +112,10 @@ export function SuggestSheet({ visible, week, paid, onClose, onDone }: { visible
           </Text>
         ) : null}
       </ScrollView>
-      <PrimaryButton label={paid ? "일주일 채우기" : "하루치 채우기"} onPress={go} loading={busy} />
+      <PrimaryButton label={paid ? t("일주일 채우기") : t("하루치 채우기")} onPress={go} loading={busy} />
       {!paid ? (
         <TextButton
-          label="일주일 채우기(구독)"
+          label={t("일주일 채우기(구독)")}
           onPress={() => {
             onClose();
             router.push({ pathname: "/paywall", params: { reason: "mealplan" } });

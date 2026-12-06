@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router, useFocusEffect } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+import { t } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { useUser } from "@/lib/session";
@@ -49,9 +50,9 @@ export default function Collections() {
   };
 
   return (
-    <Screen back title="레시피 박스" headline={{ soft: "저장한 레시피를", strong: "주제별로 묶어요" }} footer={user ? <PrimaryButton label="새 박스 만들기" onPress={() => setOpen(true)} /> : undefined}>
+    <Screen back title={t("레시피 박스")} headline={{ soft: t("저장한 레시피를"), strong: t("주제별로 묶어요") }} footer={user ? <PrimaryButton label={t("새 박스 만들기")} onPress={() => setOpen(true)} /> : undefined}>
       {!user ? (
-        <EmptyState icon="folder-open-outline" title="로그인하면 박스를 만들 수 있어요" action={<SecondaryButton label="로그인" onPress={() => router.push({ pathname: "/login", params: { reason: "레시피 박스는 로그인하면 쓸 수 있어요." } })} />} />
+        <EmptyState icon="folder-open-outline" title={t("로그인하면 박스를 만들 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => router.push({ pathname: "/login", params: { reason: t("레시피 박스는 로그인하면 쓸 수 있어요.") } })} />} />
       ) : list.loading && !list.data ? (
         <Skeleton height={140} />
       ) : list.error && !list.data ? (
@@ -63,7 +64,7 @@ export default function Collections() {
               key={c.id}
               onPress={() => router.push({ pathname: "/collections/[id]", params: { id: String(c.id) } })}
               accessibilityRole="button"
-              accessibilityLabel={`${c.name}, 레시피 ${c.count}개`}
+              accessibilityLabel={t("{name}, 레시피 {n}개", { name: c.name, n: c.count })}
               style={({ pressed }) => [styles.box, glass(p), { opacity: pressed ? 0.8 : 1 }]}
             >
               <View style={styles.covers}>
@@ -80,36 +81,36 @@ export default function Collections() {
                 {c.name}
               </Text>
               <Text variant="caption" color={p.muted}>
-                레시피 {c.count}개
+                {t("레시피 {n}개", { n: c.count })}
               </Text>
             </Pressable>
           ))}
         </View>
       ) : (
-        <EmptyState icon="folder-open-outline" title="아직 박스가 없어요" body="레시피 화면 위쪽의 폴더 단추로도 넣을 수 있어요." />
+        <EmptyState icon="folder-open-outline" title={t("아직 박스가 없어요")} body={t("레시피 화면 위쪽의 폴더 단추로도 넣을 수 있어요.")} />
       )}
       {user?.plan === "FREE" ? (
         <Text variant="caption" color={p.muted}>
-          무료로는 박스를 3개까지 만들 수 있어요.
+          {t("무료로는 박스를 3개까지 만들 수 있어요.")}
         </Text>
       ) : null}
 
       <Sheet visible={open} onClose={() => setOpen(false)}>
-        <Text variant="h2">새 레시피 박스</Text>
+        <Text variant="h2">{t("새 레시피 박스")}</Text>
         <View style={styles.emojis}>
           {EMOJIS.map((e) => (
-            <Pressable key={e} onPress={() => setEmoji(e)} accessibilityRole="radio" accessibilityState={{ checked: emoji === e }} accessibilityLabel={`그림 ${e}`} style={[styles.emoji, { borderColor: emoji === e ? p.text : p.line }]}>
+            <Pressable key={e} onPress={() => setEmoji(e)} accessibilityRole="radio" accessibilityState={{ checked: emoji === e }} accessibilityLabel={t("그림 {e}", { e })} style={[styles.emoji, { borderColor: emoji === e ? p.text : p.line }]}>
               <Text style={{ fontSize: 22 }}>{e}</Text>
             </Pressable>
           ))}
         </View>
-        <Field label="이름" placeholder="예: 주말 집밥" value={name} onChangeText={setName} maxLength={30} returnKeyType="done" onSubmitEditing={() => name.trim() && create()} />
+        <Field label={t("이름")} placeholder={t("예: 주말 집밥")} value={name} onChangeText={setName} maxLength={30} returnKeyType="done" onSubmitEditing={() => name.trim() && create()} />
         {msg ? (
           <Text variant="body" color={p.muted} accessibilityRole="alert">
             {msg}
           </Text>
         ) : null}
-        <PrimaryButton label="만들기" onPress={create} disabled={!name.trim()} loading={busy} />
+        <PrimaryButton label={t("만들기")} onPress={create} disabled={!name.trim()} loading={busy} />
       </Sheet>
     </Screen>
   );

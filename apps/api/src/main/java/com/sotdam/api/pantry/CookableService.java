@@ -514,6 +514,6 @@ public class CookableService {
                 r.getTotalMinutes(), r.getCoverUrl(), r.getAccessType(), r.getPriceKrw(), r.isVerified(), r.isAdultOnly(), r.rating(),
                 c, have, r.getIngredients().size(), r.getStatus(), r.getCostPerServingKrw(), r.allergenList(), r.dietList(), r.getCourse(), total,
                 r.getRegion(), RecipeDtos.SponsorLabel.of(r), r.flavorList(),
-                RecipeDtos.RecipeSource.of(r), r.getOfficialKcal(), r.getCookingMethod());
+                RecipeDtos.RecipeSource.of(r), r.getOfficialKcal(), r.getCookingMethod(), r.themeList());
     }
 }

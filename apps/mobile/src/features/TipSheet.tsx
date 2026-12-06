@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { View } from "react-native";
-import { won, type RecipeDetail } from "@sotdam/shared";
+import { t, won, type RecipeDetail } from "@sotdam/shared";
 import { errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { storeReady } from "@/lib/purchases";
@@ -39,10 +39,10 @@ export function TipSheet({ recipe, visible, onClose }: { recipe: RecipeDetail; v
     try {
       const out = await buyOneTime("TIP", recipe.id, chosen);
       if (out === "cancelled") return setConfirm(false);
-      if (out === "unavailable") return setMsg(UNAVAILABLE_TEXT);
+      if (out === "unavailable") return setMsg(t(UNAVAILABLE_TEXT));
       haptic.success();
       setConfirm(false);
-      setMsg(out === "pending" ? PENDING_TEXT : `${recipe.creator.displayName}님께 응원을 보냈어요. 고마워요!`);
+      setMsg(out === "pending" ? PENDING_TEXT : t("{name}님께 응원을 보냈어요. 고마워요!", { name: recipe.creator.displayName }));
     } catch (e) {
       setMsg(errorMessage(e));
     } finally {
@@ -54,10 +54,10 @@ export function TipSheet({ recipe, visible, onClose }: { recipe: RecipeDetail; v
     <Sheet visible={visible} onClose={onClose}>
       {confirm && chosen ? (
         <ConfirmCard
-          title={`${recipe.creator.displayName}님께 응원 보내기`}
+          title={t("{name}님께 응원 보내기", { name: recipe.creator.displayName })}
           amount={won(chosen)}
-          points={["App Store·Google Play 계정으로 결제돼요.", "응원은 크리에이터에게 전해지고, 되돌릴 수 없어요."]}
-          confirmLabel="보내기"
+          points={[t("App Store·Google Play 계정으로 결제돼요."), t("응원은 크리에이터에게 전해지고, 되돌릴 수 없어요.")]}
+          confirmLabel={t("보내기")}
           onConfirm={send}
           onCancel={() => setConfirm(false)}
           busy={busy}
@@ -65,9 +65,9 @@ export function TipSheet({ recipe, visible, onClose }: { recipe: RecipeDetail; v
         />
       ) : (
         <>
-          <Text variant="h2">{recipe.creator.displayName}님 응원하기</Text>
+          <Text variant="h2">{t("{name}님 응원하기", { name: recipe.creator.displayName })}</Text>
           <Text variant="body" color={p.muted}>
-            레시피가 좋았다면 작은 마음을 보내 주세요.
+            {t("레시피가 좋았다면 작은 마음을 보내 주세요.")}
           </Text>
           {tiers.loading ? (
             <Skeleton height={48} />
@@ -81,9 +81,9 @@ export function TipSheet({ recipe, visible, onClose }: { recipe: RecipeDetail; v
             </View>
           ) : null}
           {storeReady() && amounts.length ? (
-            <PrimaryButton label={`${won(chosen!)} 보내기`} onPress={() => requireLogin("응원하려면 로그인이 필요해요.") && setConfirm(true)} />
+            <PrimaryButton label={t("{price} 보내기", { price: won(chosen!) })} onPress={() => requireLogin(t("응원하려면 로그인이 필요해요.")) && setConfirm(true)} />
           ) : (
-            <Text variant="bodyBold">스토어 결제 준비 중이에요</Text>
+            <Text variant="bodyBold">{t("스토어 결제 준비 중이에요")}</Text>
           )}
           {msg ? (
             <Text variant="body" color={p.muted} accessibilityRole="alert">

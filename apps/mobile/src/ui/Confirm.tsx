@@ -1,5 +1,6 @@
 import { StyleSheet, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { t } from "@sotdam/shared";
 import { PrimaryButton, TextButton } from "./Button";
 import { Sheet } from "./Sheet";
 import { Text } from "./Text";
@@ -25,11 +26,11 @@ export function ConfirmCard({ title, points, amount, confirmLabel, onConfirm, on
       <View style={[styles.card, glass(p, true)]}>
         <Text variant="h2">{title}</Text>
         {amount ? <Text variant="title">{amount}</Text> : null}
-        {points.map((t) => (
-          <View key={t} style={styles.point}>
+        {points.map((pt) => (
+          <View key={pt} style={styles.point}>
             <Ionicons name="information-circle-outline" size={18} color={p.muted} style={{ marginTop: 3 }} />
             <Text variant="body" color={p.muted} style={{ flex: 1 }}>
-              {t}
+              {pt}
             </Text>
           </View>
         ))}
@@ -41,7 +42,7 @@ export function ConfirmCard({ title, points, amount, confirmLabel, onConfirm, on
       ) : null}
       <PrimaryButton label={confirmLabel} onPress={onConfirm} loading={busy} />
       <View style={{ alignItems: "center" }}>
-        <TextButton label="취소" onPress={onCancel} />
+        <TextButton label={t("취소")} onPress={onCancel} />
       </View>
     </View>
   );

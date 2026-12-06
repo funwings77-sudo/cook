@@ -10,6 +10,7 @@ import { CONSOLE_URL } from "@/lib/config";
 import { Field, PrimaryButton, Screen, inputCls } from "@/components/ui";
 import { safeNext } from "../login/LoginForm";
 import { PageHead } from "@/components/v3ui";
+import { t } from "@sotdam/shared";
 
 export function SignupForm() {
   const router = useRouter();
@@ -23,7 +24,7 @@ export function SignupForm() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (password.length < 8) { setErr("비밀번호는 8글자 이상으로 해요."); return; }
+    if (password.length < 8) { setErr(t("비밀번호는 8글자 이상으로 해요.")); return; }
     setBusy(true); setErr(null);
     try {
       signIn(await api.auth.signup({ email: email.trim(), password, displayName: displayName.trim() }));
@@ -34,23 +35,23 @@ export function SignupForm() {
 
   return (
     <Screen className="max-w-md">
-      <PageHead title="가입하기" soft="무료로" strong="솥담에 가입해요" sub="가입은 무료예요. 저장, 내 주방, 발효 기록을 쓸 수 있어요." />
+      <PageHead title={t("가입하기")} soft={t("무료로")} strong={t("솥담에 가입해요")} sub={t("가입은 무료예요. 저장, 내 주방, 발효 기록을 쓸 수 있어요.")} />
       <form onSubmit={submit} className="mt-6 space-y-4">
-        <Field label="이름(별명)"><input className={inputCls} autoComplete="nickname" required maxLength={20} value={displayName} onChange={(e) => setName(e.target.value)} /></Field>
-        <Field label="이메일"><input className={inputCls} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
-        <Field label="비밀번호" hint="8글자 이상"><input className={inputCls} type="password" autoComplete="new-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
+        <Field label={t("이름(별명)")}><input className={inputCls} autoComplete="nickname" required maxLength={20} value={displayName} onChange={(e) => setName(e.target.value)} /></Field>
+        <Field label={t("이메일")}><input className={inputCls} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
+        <Field label={t("비밀번호")} hint={t("8글자 이상")}><input className={inputCls} type="password" autoComplete="new-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
         {err && <p role="alert" className="text-[15px] font-semibold">{err}</p>}
-        <PrimaryButton type="submit" disabled={busy}>{busy ? "만드는 중…" : "가입하기"}</PrimaryButton>
+        <PrimaryButton type="submit" disabled={busy}>{busy ? t("만드는 중…") : t("가입하기")}</PrimaryButton>
       </form>
 
       <div className="mt-8 rounded-[18px] bg-stone p-5">
-        <p className="font-bold">레시피를 올리거나 가게를 운영해요?</p>
-        <p className="mt-1 text-[15px] text-muted">크리에이터 스튜디오에서 레시피·클래스·상품을 올리고 정산을 받을 수 있어요.</p>
-        <a href={`${CONSOLE_URL}/signup`} className="mt-3 inline-flex min-h-12 items-center rounded-[18px] bg-paper px-5 font-bold">크리에이터·사업자로 시작 →</a>
+        <p className="font-bold">{t("레시피를 올리거나 가게를 운영해요?")}</p>
+        <p className="mt-1 text-[15px] text-muted">{t("크리에이터 스튜디오에서 레시피·클래스·상품을 올리고 정산을 받을 수 있어요.")}</p>
+        <a href={`${CONSOLE_URL}/signup`} className="mt-3 inline-flex min-h-12 items-center rounded-[18px] bg-paper px-5 font-bold">{t("크리에이터·사업자로 시작 →")}</a>
       </div>
 
       <p className="mt-6 text-center text-[15px] text-muted">
-        이미 가입했어요? <Link href="/login" className="font-bold text-fg underline">로그인</Link>
+        {t("이미 가입했어요?")} <Link href="/login" className="font-bold text-fg underline">{t("로그인")}</Link>
       </p>
     </Screen>
   );

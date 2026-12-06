@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { router } from "expo-router";
-import type { TesterApplication } from "@sotdam/shared";
+import { t, type TesterApplication } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { dayLabel } from "@/lib/labels";
@@ -30,9 +30,9 @@ export default function MyTesters() {
   const [review, setReview] = useState<TesterApplication | null>(null);
   const replace = (a: TesterApplication) => setList(items.map((x) => (x.id === a.id ? a : x)));
   return (
-    <Screen back title="내 체험단" headline={{ soft: "지원한 체험단을", strong: "한눈에 봐요" }} onRefresh={() => (setList(null), res.reload())} refreshing={false}>
+    <Screen back title={t("내 체험단")} headline={{ soft: t("지원한 체험단을"), strong: t("한눈에 봐요") }} onRefresh={() => (setList(null), res.reload())} refreshing={false}>
       {!user ? (
-        <EmptyState icon="gift-outline" title="로그인하면 체험단에 지원할 수 있어요" action={<SecondaryButton label="로그인" onPress={() => requireLogin("체험단은 로그인하면 쓸 수 있어요.")} />} />
+        <EmptyState icon="gift-outline" title={t("로그인하면 체험단에 지원할 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => requireLogin(t("체험단은 로그인하면 쓸 수 있어요."))} />} />
       ) : res.loading && !res.data ? (
         <Skeleton height={110} />
       ) : res.error ? (
@@ -49,7 +49,7 @@ export default function MyTesters() {
                     {a.campaign.title}
                   </Text>
                   <Text variant="caption" color={p.muted}>
-                    {a.campaign.brand.displayName} · 리뷰 기한 {dayLabel(a.campaign.reviewBy, false)}
+                    {a.campaign.brand.displayName} · {t("리뷰 기한 {date}", { date: dayLabel(a.campaign.reviewBy, false) })}
                   </Text>
                 </View>
               </View>
@@ -57,23 +57,23 @@ export default function MyTesters() {
                 <>
                   {a.shipping ? (
                     <Text variant="caption" color={p.muted}>
-                      배송지: {a.shipping.name} · {a.shipping.address}
+                      {t("배송지: {name} · {address}", { name: a.shipping.name, address: a.shipping.address })}
                     </Text>
                   ) : (
-                    <Text variant="body">선정됐어요! 상품을 받을 배송지를 적어 주세요.</Text>
+                    <Text variant="body">{t("선정됐어요! 상품을 받을 배송지를 적어 주세요.")}</Text>
                   )}
                   <View style={styles.actions}>
-                    <SecondaryButton label={a.shipping ? "배송지 고치기" : "배송지 적기"} icon="home-outline" onPress={() => setShip(a)} style={{ flex: 1 }} />
-                    <SecondaryButton label="리뷰 쓰기" icon="create-outline" onPress={() => setReview(a)} style={{ flex: 1 }} />
+                    <SecondaryButton label={a.shipping ? t("배송지 고치기") : t("배송지 적기")} icon="home-outline" onPress={() => setShip(a)} style={{ flex: 1 }} />
+                    <SecondaryButton label={t("리뷰 쓰기")} icon="create-outline" onPress={() => setReview(a)} style={{ flex: 1 }} />
                   </View>
                 </>
               ) : null}
-              <SecondaryButton label="체험단 보기" onPress={() => router.push({ pathname: "/testers/[id]", params: { id: String(a.campaign.id) } })} />
+              <SecondaryButton label={t("체험단 보기")} onPress={() => router.push({ pathname: "/testers/[id]", params: { id: String(a.campaign.id) } })} />
             </View>
           ))}
         </View>
       ) : (
-        <EmptyState icon="gift-outline" title="지원한 체험단이 없어요" action={<SecondaryButton label="체험단 둘러보기" onPress={() => router.push("/testers")} />} />
+        <EmptyState icon="gift-outline" title={t("지원한 체험단이 없어요")} action={<SecondaryButton label={t("체험단 둘러보기")} onPress={() => router.push("/testers")} />} />
       )}
       <ShippingSheet a={ship} onClose={() => setShip(null)} onDone={replace} />
       <ReviewSheet a={review} onClose={() => setReview(null)} onDone={() => (setList(null), res.reload())} />
@@ -112,19 +112,19 @@ function ShippingSheet({ a, onClose, onDone }: { a: TesterApplication | null; on
   };
   return (
     <Sheet visible={!!a} onClose={onClose}>
-      <Text variant="h2">배송지</Text>
+      <Text variant="h2">{t("배송지")}</Text>
       <Text variant="body" color={p.muted}>
-        브랜드만 보고 캠페인 종료 30일 뒤 지워져요.
+        {t("브랜드만 보고 캠페인 종료 30일 뒤 지워져요.")}
       </Text>
-      <Field label="받는 분" value={name} onChangeText={setName} autoComplete="name" />
-      <Field label="연락처" value={phone} onChangeText={setPhone} keyboardType="phone-pad" autoComplete="tel" />
-      <Field label="주소" value={address} onChangeText={setAddress} multiline style={{ minHeight: 80 }} autoComplete="street-address" />
+      <Field label={t("받는 분")} value={name} onChangeText={setName} autoComplete="name" />
+      <Field label={t("연락처")} value={phone} onChangeText={setPhone} keyboardType="phone-pad" autoComplete="tel" />
+      <Field label={t("주소")} value={address} onChangeText={setAddress} multiline style={{ minHeight: 80 }} autoComplete="street-address" />
       {msg ? (
         <Text variant="body" accessibilityRole="alert">
           {msg}
         </Text>
       ) : null}
-      <PrimaryButton label="저장" onPress={send} loading={busy} disabled={!name.trim() || phone.replace(/\D/g, "").length < 9 || address.trim().length < 5} />
+      <PrimaryButton label={t("저장")} onPress={send} loading={busy} disabled={!name.trim() || phone.replace(/\D/g, "").length < 9 || address.trim().length < 5} />
     </Sheet>
   );
 }
@@ -156,19 +156,19 @@ function ReviewSheet({ a, onClose, onDone }: { a: TesterApplication | null; onCl
   };
   return (
     <Sheet visible={!!a} onClose={onClose}>
-      <Text variant="h2">체험 리뷰</Text>
+      <Text variant="h2">{t("체험 리뷰")}</Text>
       <Text variant="caption" color={p.muted}>
-        상품 화면에 '체험단' 표시와 함께 올라가요. 써 본 그대로 적어 주세요.
+        {t("상품 화면에 '체험단' 표시와 함께 올라가요. 써 본 그대로 적어 주세요.")}
       </Text>
       <RatingPicker value={rating} onChange={setRating} />
-      <Field label="써 보니 어땠나요?" value={text} onChangeText={setText} multiline maxLength={1000} />
+      <Field label={t("써 보니 어땠나요?")} value={text} onChangeText={setText} multiline maxLength={1000} />
       <PhotoField uri={photo} onChange={setPhoto} />
       {msg ? (
         <Text variant="body" accessibilityRole="alert">
           {msg}
         </Text>
       ) : null}
-      <PrimaryButton label="리뷰 올리기" onPress={send} loading={busy} disabled={text.trim().length < 10} />
+      <PrimaryButton label={t("리뷰 올리기")} onPress={send} loading={busy} disabled={text.trim().length < 10} />
     </Sheet>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { FERMENT_STYLES, type BrewRecipe } from "@sotdam/shared";
+import { FERMENT_STYLES, type BrewRecipe, t } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { batchEmoji, batchKindLabel } from "@/lib/labels";
@@ -33,22 +33,22 @@ export default function BrewRecipeDetail() {
 
   if (!r) {
     return (
-      <Screen back title="양조 레시피">
-        {res.loading ? <Skeleton height={260} /> : errorKind(res.error) === "notFound" ? <EmptyState icon="library-outline" title="레시피를 찾을 수 없어요" body="올린 사람이 내렸을 수 있어요." /> : <ErrorState error={res.error} onRetry={res.reload} />}
+      <Screen back title={t("양조 레시피")}>
+        {res.loading ? <Skeleton height={260} /> : errorKind(res.error) === "notFound" ? <EmptyState icon="library-outline" title={t("레시피를 찾을 수 없어요")} body={t("올린 사람이 내렸을 수 있어요.")} /> : <ErrorState error={res.error} onRetry={res.reload} />}
       </Screen>
     );
   }
   const alcohol = ALCOHOL_BATCH_KINDS.includes(r.kind);
   if (alcohol && !adult) {
     return (
-      <Screen back title="양조 레시피">
-        <EmptyState icon="wine-outline" title="술 레시피는 성인 확인 뒤에 볼 수 있어요" action={<SecondaryButton label="성인 확인하기" onPress={() => requireLogin("성인 확인은 로그인한 뒤에 할 수 있어요.") && router.push("/adult-verify")} />} />
+      <Screen back title={t("양조 레시피")}>
+        <EmptyState icon="wine-outline" title={t("술 레시피는 성인 확인 뒤에 볼 수 있어요")} action={<SecondaryButton label={t("성인 확인하기")} onPress={() => requireLogin(t("성인 확인은 로그인한 뒤에 할 수 있어요.")) && router.push("/adult-verify")} />} />
       </Screen>
     );
   }
   const style = r.style ? FERMENT_STYLES.find((s) => s.code === r.style) : undefined;
   const toggleLike = async () => {
-    if (!requireLogin("좋아요는 로그인하면 누를 수 있어요.")) return;
+    if (!requireLogin(t("좋아요는 로그인하면 누를 수 있어요."))) return;
     const liked = r.likedByMe;
     setR({ ...r, likedByMe: !liked, likes: r.likes + (liked ? -1 : 1) });
     haptic.tap();
@@ -68,7 +68,7 @@ export default function BrewRecipeDetail() {
       setConfirm(false);
       router.replace({ pathname: "/batch/[id]", params: { id: String(b.id) } });
     } catch (e) {
-      setMsg(errorKind(e) === "plan" ? "무료로는 발효 병을 3개까지 쓸 수 있어요. 끝낸 병을 정리하거나 구독해 주세요." : errorMessage(e));
+      setMsg(errorKind(e) === "plan" ? t("무료로는 발효 병을 3개까지 쓸 수 있어요. 끝낸 병을 정리하거나 구독해 주세요.") : errorMessage(e));
       setConfirm(false);
     } finally {
       setBusy(false);
@@ -77,24 +77,24 @@ export default function BrewRecipeDetail() {
   return (
     <Screen
       back
-      title="양조 레시피"
+      title={t("양조 레시피")}
       headline={{ soft: `${batchKindLabel[r.kind]} · ${r.author.displayName}`, strong: `${batchEmoji(r.kind)} ${r.name}` }}
-      footer={<PrimaryButton label="내 새 병으로 복사" onPress={() => requireLogin("복사하려면 로그인이 필요해요.") && setConfirm(true)} />}
+      footer={<PrimaryButton label={t("내 새 병으로 복사")} onPress={() => requireLogin(t("복사하려면 로그인이 필요해요.")) && setConfirm(true)} />}
     >
       <Text variant="body">{r.summary}</Text>
       <View style={[styles.card, glass(p)]}>
-        {style ? <Text variant="bodyBold">스타일 · {style.name}</Text> : null}
+        {style ? <Text variant="bodyBold">{t("스타일 · {name}", { name: style.name })}</Text> : null}
         <Text variant="body">
-          {[r.volumeL ? `${r.volumeL}L` : "", r.og ? `처음 비중 ${r.og.toFixed(3)}` : "", r.fg ? `마지막 비중 ${r.fg.toFixed(3)}` : "", r.abv ? `약 ${r.abv}%` : ""].filter(Boolean).join(" · ") || "수치 기록 없음"}
+          {[r.volumeL ? `${r.volumeL}L` : "", r.og ? t("처음 비중 {v}", { v: r.og.toFixed(3) }) : "", r.fg ? t("마지막 비중 {v}", { v: r.fg.toFixed(3) }) : "", r.abv ? t("약 {abv}%", { abv: r.abv }) : ""].filter(Boolean).join(" · ") || t("수치 기록 없음")}
         </Text>
         {r.abv ? (
           <Text variant="caption" color={p.muted}>
-            도수는 비중으로 셈한 추정이에요.
+            {t("도수는 비중으로 셈한 추정이에요.")}
           </Text>
         ) : null}
-        <SecondaryButton label={`${r.likedByMe ? "♥" : "♡"} 좋아요 ${r.likes}`} onPress={toggleLike} />
+        <SecondaryButton label={`${r.likedByMe ? "♥" : "♡"} ${t("좋아요 {n}", { n: r.likes })}`} onPress={toggleLike} />
         <Text variant="caption" color={p.muted}>
-          {r.clones}명이 복사했어요
+          {t("{n}명이 복사했어요", { n: r.clones })}
         </Text>
       </View>
       {msg ? (
@@ -102,7 +102,7 @@ export default function BrewRecipeDetail() {
           {msg}
         </Text>
       ) : null}
-      <Section title="재료">
+      <Section title={t("재료")}>
         {r.ingredients.length ? (
           r.ingredients.map((i, k) => (
             <View key={k} style={styles.kv}>
@@ -114,30 +114,30 @@ export default function BrewRecipeDetail() {
           ))
         ) : (
           <Text variant="body" color={p.muted}>
-            적힌 재료가 없어요.
+            {t("적힌 재료가 없어요.")}
           </Text>
         )}
       </Section>
       {r.timeline.length ? (
-        <Section title="일정">
-          <Checklist items={r.timeline.map((t, k) => ({ key: String(k), title: t.text, sub: t.afterDays === 0 ? "첫날" : `${t.afterDays}일째`, state: "upcoming" as const }))} />
+        <Section title={t("일정")}>
+          <Checklist items={r.timeline.map((tl, k) => ({ key: String(k), title: tl.text, sub: tl.afterDays === 0 ? t("첫날") : t("{n}일째", { n: tl.afterDays }), state: "upcoming" as const }))} />
         </Section>
       ) : null}
       {alcohol ? (
         <Text variant="caption" color={p.muted}>
-          집에서 빚은 술은 판매할 수 없어요(주류 제조면허 필요). 증류는 다루지 않아요.
+          {t("집에서 빚은 술은 판매할 수 없어요(주류 제조면허 필요). 증류는 다루지 않아요.")}
         </Text>
       ) : null}
       <ConfirmSheet
         visible={confirm}
-        title="내 새 병으로 복사할까요?"
-        points={["재료와 일정이 오늘 시작하는 새 병으로 들어가요.", "내 기록은 나만 봐요. 올린 사람에게는 복사 수만 알려져요."]}
-        confirmLabel="복사해서 시작"
+        title={t("내 새 병으로 복사할까요?")}
+        points={[t("재료와 일정이 오늘 시작하는 새 병으로 들어가요."), t("내 기록은 나만 봐요. 올린 사람에게는 복사 수만 알려져요.")]}
+        confirmLabel={t("복사해서 시작")}
         busy={busy}
         onConfirm={clone}
         onCancel={() => setConfirm(false)}
       />
-      {confirm ? null : <Field label="새 병 이름 (안 써도 돼요)" value={name} onChangeText={setName} placeholder={r.name} maxLength={60} />}
+      {confirm ? null : <Field label={t("새 병 이름 (안 써도 돼요)")} value={name} onChangeText={setName} placeholder={r.name} maxLength={60} />}
     </Screen>
   );
 }

@@ -10,7 +10,7 @@ import * as SystemUI from "expo-system-ui";
 import { useFonts } from "expo-font";
 import { NotoSansKR_400Regular, NotoSansKR_500Medium, NotoSansKR_700Bold, NotoSansKR_800ExtraBold } from "@expo-google-fonts/noto-sans-kr";
 import { NotoSerifKR_700Bold } from "@expo-google-fonts/noto-serif-kr";
-import { color, ember } from "@sotdam/shared";
+import { color, ember, onLocaleChange, pickLocale, setLocale, type AppLocale } from "@sotdam/shared";
 import { prefsStore } from "@/lib/prefs";
 import { hydrateOffline } from "@/lib/offline";
 import { hydrateSession, isLoggedIn } from "@/lib/session";
@@ -53,7 +53,19 @@ export default function RootLayout() {
 
   useEffect(() => {
     initPurchases();
-    Promise.all([prefsStore.hydrate(), hydrateOffline().then(hydrateShopping), hydrateCart(), hydrateSession()])
+    Promise.all([
+      // 화면 언어: 고른 언어(없으면 기기 언어)의 번역을 먼저 불러 둔다
+      prefsStore.hydrate().then(() => {
+        const saved = prefsStore.get().locale;
+        let device: string | undefined;
+        try { device = Intl.DateTimeFormat().resolvedOptions().locale; } catch { device = undefined; }
+        const want = saved ?? pickLocale([device]);
+        return want === "ko" ? undefined : setLocale(want);
+      }),
+      hydrateOffline().then(hydrateShopping),
+      hydrateCart(),
+      hydrateSession(),
+    ])
       .catch(() => undefined)
       .finally(() => setReady(true));
   }, []);
@@ -86,12 +98,15 @@ export default function RootLayout() {
 function App({ bg }: { bg: string }) {
   // 장보기 대기열: 온라인이 되면 서버로
   useShoppingSync();
+  // 언어를 바꾸면 화면 전체를 새로 그린다(t()는 그릴 때 읽는 그냥 함수)
+  const [loc, setLoc] = useState<AppLocale | null>(null);
+  useEffect(() => onLocaleChange(setLoc), []);
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <StatusBar style="light" />
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: bg } }}>
+        <Stack key={loc ?? "init"} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: bg } }}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: "fade" }} />
           <Stack.Screen name="recipe/[id]" />

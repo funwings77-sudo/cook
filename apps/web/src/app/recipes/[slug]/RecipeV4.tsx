@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import type { FlavorTag, RecipeDetail } from "@sotdam/shared";
-import { won } from "@sotdam/shared";
+import type { FlavorTag, IngredientGuide, RecipeDetail, RecipeGuides } from "@sotdam/shared";
+import { won, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
@@ -14,8 +14,8 @@ import { Skeleton } from "@/components/states";
 export function FlavorChips({ flavors, className = "" }: { flavors?: FlavorTag[]; className?: string }) {
   if (!flavors?.length) return null;
   return (
-    <p className={`flex flex-wrap items-center gap-1.5 text-[13px] ${className}`} aria-label="맛">
-      <span className="font-semibold text-muted">맛</span>
+    <p className={`flex flex-wrap items-center gap-1.5 text-[13px] ${className}`} aria-label={t("맛")}>
+      <span className="font-semibold text-muted">{t("맛")}</span>
       {flavors.map((f) => <span key={f} className="rounded-full glass px-2 font-semibold leading-5">{flavorLabel[f]}</span>)}
     </p>
   );
@@ -29,15 +29,15 @@ export function RecipeToolsPanel({ recipe }: { recipe: RecipeDetail }) {
   const { tools, products } = q.data;
   return (
     <section className="glass mt-6 rounded-[18px] p-4 shadow-soft" aria-labelledby="tools-title">
-      <h2 id="tools-title" className="text-lg font-extrabold">필요한 도구</h2>
+      <h2 id="tools-title" className="text-lg font-extrabold">{t("필요한 도구")}</h2>
       {tools.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-2">
-          {tools.map((t) => <li key={t} className="rounded-full bg-stone px-3 py-1.5 text-[15px] font-semibold">{t}</li>)}
+          {tools.map((tool) => <li key={tool} className="rounded-full bg-stone px-3 py-1.5 text-[15px] font-semibold">{tool}</li>)}
         </ul>
       )}
       {products.length > 0 && (
         <>
-          <p className="mt-4 text-[14px] font-bold text-muted">마켓에서 파는 도구</p>
+          <p className="mt-4 text-[14px] font-bold text-muted">{t("마켓에서 파는 도구")}</p>
           <ul className="mt-2 grid gap-2">
             {products.map((p) => (
               <li key={p.id}>
@@ -58,6 +58,55 @@ export function RecipeToolsPanel({ recipe }: { recipe: RecipeDetail }) {
   );
 }
 
+/** 재료 고르는 법: 이 레시피 재료의 고르는 법·손질과 보관·먹는 법(농진청 자료, 펼쳐 보기) */
+export function IngredientGuidesPanel({ recipe }: { recipe: RecipeDetail }) {
+  const q = useAsync(() => api.recipes.guides(recipe.id), [recipe.id]);
+  if (q.loading || q.error || !q.data || !q.data.guides.length) return null;
+  return (
+    <section className="glass mt-6 rounded-[18px] p-4 shadow-soft" aria-labelledby="guide-title">
+      <h2 id="guide-title" className="text-lg font-extrabold">{t("재료 고르는 법")}</h2>
+      <GuideList guides={q.data.guides} source={q.data.source} />
+    </section>
+  );
+}
+
+/** 식재료 안내 목록(눌러 펼치기) + 출처 — 레시피 화면·제철 화면이 같이 쓴다 */
+export function GuideList({ guides, source }: { guides: IngredientGuide[]; source: RecipeGuides["source"] | undefined }) {
+  const parts = (g: IngredientGuide) => ([[t("고르는 법"), g.choose], [t("손질·보관"), g.prep], [t("먹는 법"), g.eat]] as const).filter(([, xs]) => xs.length > 0);
+  return (
+    <>
+      <ul className="mt-3 grid gap-2">
+        {guides.map((g) => (
+          <li key={g.name}>
+            <details className="group rounded-[14px] glass">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 font-bold">
+                <span className="min-w-0">
+                  <span className="block truncate">{g.ingredient}</span>
+                  {g.months.length > 0 && <span className="block text-[13px] font-semibold text-muted">{t("제철 {months}", { months: g.months.map((m) => t("{m}월", { m })).join(", ") })}</span>}
+                </span>
+                <span aria-hidden className="shrink-0 text-muted transition-transform group-open:rotate-180">▾</span>
+              </summary>
+              <div className="space-y-3 border-t border-line px-4 pb-4 pt-3 text-[15px] leading-relaxed" lang="ko">
+                {parts(g).map(([label, xs]) => (
+                  <div key={label}>
+                    <h3 className="text-[13px] font-bold text-muted">{label}</h3>
+                    <ul className="mt-1 list-disc space-y-1 pl-5">{xs.map((x, i) => <li key={i}>{x}</li>)}</ul>
+                  </div>
+                ))}
+              </div>
+            </details>
+          </li>
+        ))}
+      </ul>
+      {source && (
+        <p className="mt-3 text-[12px] leading-snug text-muted">
+          {t("출처")} · {source.attribution} · <a href={source.url} target="_blank" rel="noopener noreferrer" className="underline">{t("출처 보기")}</a>
+        </p>
+      )}
+    </>
+  );
+}
+
 /** 어울리는 음료(미성년·비로그인은 서버가 무알코올만 내려 줌) */
 export function PairingsPanel({ recipe }: { recipe: RecipeDetail }) {
   const { user, ready } = useAuth();
@@ -69,8 +118,8 @@ export function PairingsPanel({ recipe }: { recipe: RecipeDetail }) {
   return (
     <section className="glass mt-6 rounded-[18px] p-4 shadow-soft" aria-labelledby="pair-title">
       <div className="flex items-end justify-between gap-2">
-        <h2 id="pair-title" className="text-lg font-extrabold">어울리는 음료</h2>
-        <Link href="/drinks" className="inline-flex min-h-12 items-center text-[14px] font-semibold text-muted underline">음료 모두 보기</Link>
+        <h2 id="pair-title" className="text-lg font-extrabold">{t("어울리는 음료")}</h2>
+        <Link href="/drinks" className="inline-flex min-h-12 items-center text-[14px] font-semibold text-muted underline">{t("음료 모두 보기")}</Link>
       </div>
       {flavors.length > 0 && <FlavorChips flavors={flavors} className="mt-1" />}
       <ul className="mt-3 divide-y divide-line rounded-[18px] glass">
@@ -80,20 +129,20 @@ export function PairingsPanel({ recipe }: { recipe: RecipeDetail }) {
               <span aria-hidden className="text-2xl">{drink.alcoholic ? "🍶" : "🍵"}</span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[16px] font-bold">{drink.name}
-                  {drink.alcoholic && adult && drink.abvRange && <span className="ml-2 text-[13px] font-semibold text-muted">도수 {drink.abvRange}</span>}
-                  {!drink.alcoholic && <span className="ml-2 text-[13px] font-semibold text-muted">무알코올</span>}
+                  {drink.alcoholic && adult && drink.abvRange && <span className="ml-2 text-[13px] font-semibold text-muted">{t("도수 {abv}", { abv: drink.abvRange })}</span>}
+                  {!drink.alcoholic && <span className="ml-2 text-[13px] font-semibold text-muted">{t("무알코올")}</span>}
                 </span>
                 <span className="block text-[14px] text-muted">{reason}</span>
               </span>
-              <span className="shrink-0 text-right text-[13px] text-muted"><span className="block text-[15px] font-extrabold text-fg">{score}</span>어울림</span>
+              <span className="shrink-0 text-right text-[13px] text-muted"><span className="block text-[15px] font-extrabold text-fg">{score}</span>{t("어울림")}</span>
             </Link>
           </li>
         ))}
       </ul>
-      {!adult && <p className="mt-2 text-[13px] text-muted">술은 성인 확인을 한 사람에게만 보여요.</p>}
+      {!adult && <p className="mt-2 text-[13px] text-muted">{t("술은 성인 확인을 한 사람에게만 보여요.")}</p>}
       {products.length > 0 && (
         <div className="mt-3">
-          <p className="text-[14px] font-bold text-muted">마켓에서 찾기</p>
+          <p className="text-[14px] font-bold text-muted">{t("마켓에서 찾기")}</p>
           <ul className="mt-2 flex gap-2 overflow-x-auto pb-1">
             {products.filter((p) => !p.adultOnly || adult).map((p) => (
               <li key={p.id} className="w-40 shrink-0">

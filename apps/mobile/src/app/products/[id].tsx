@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { won, type Product, type ProductReview } from "@sotdam/shared";
+import { intlLocale, t, won, type Product, type ProductReview } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { uploadImage } from "@/lib/upload";
 import { addToCart, useCartCount } from "@/lib/cart";
@@ -39,15 +39,15 @@ export default function ProductScreen() {
 
   if (!x) {
     return (
-      <Screen back title="상품">
-        {res.loading ? <Skeleton height={300} /> : errorKind(res.error) === "notFound" ? <EmptyState icon="bag-outline" title="상품을 찾을 수 없어요" body="판매가 끝났을 수 있어요." /> : <ErrorState error={res.error} onRetry={res.reload} />}
+      <Screen back title={t("상품")}>
+        {res.loading ? <Skeleton height={300} /> : errorKind(res.error) === "notFound" ? <EmptyState icon="bag-outline" title={t("상품을 찾을 수 없어요")} body={t("판매가 끝났을 수 있어요.")} /> : <ErrorState error={res.error} onRetry={res.reload} />}
       </Screen>
     );
   }
   if (x.adultOnly && !adult) {
     return (
-      <Screen back title="상품">
-        <EmptyState icon="wine-outline" title="성인 확인 뒤에 볼 수 있어요" action={<SecondaryButton label="성인 확인하기" onPress={() => requireLogin("성인 확인은 로그인한 뒤에 할 수 있어요.") && router.push("/adult-verify")} />} />
+      <Screen back title={t("상품")}>
+        <EmptyState icon="wine-outline" title={t("성인 확인 뒤에 볼 수 있어요")} action={<SecondaryButton label={t("성인 확인하기")} onPress={() => requireLogin(t("성인 확인은 로그인한 뒤에 할 수 있어요.")) && router.push("/adult-verify")} />} />
       </Screen>
     );
   }
@@ -55,14 +55,14 @@ export default function ProductScreen() {
   return (
     <Screen
       back
-      title="상품"
+      title={t("상품")}
       headline={{ soft: x.seller.displayName, strong: x.title }}
       subtitle={won(x.priceKrw)}
-      right={cartCount ? <IconCircle icon="cart-outline" label="장바구니" badge={cartCount} onPress={() => router.push("/cart")} /> : undefined}
+      right={cartCount ? <IconCircle icon="cart-outline" label={t("장바구니")} badge={cartCount} onPress={() => router.push("/cart")} /> : undefined}
       footer={
         x.stock > 0 ? (
           <PrimaryButton
-            label={added ? "담았어요 · 장바구니 보기" : "장바구니에 담기"}
+            label={added ? t("담았어요 · 장바구니 보기") : t("장바구니에 담기")}
             onPress={() => {
               if (added) return router.push("/cart");
               addToCart(x);
@@ -71,7 +71,7 @@ export default function ProductScreen() {
             }}
           />
         ) : (
-          <SecondaryButton label="품절이에요" onPress={() => undefined} disabled />
+          <SecondaryButton label={t("품절이에요")} onPress={() => undefined} disabled />
         )
       }
     >
@@ -80,24 +80,24 @@ export default function ProductScreen() {
       <CouponChips productId={x.id} />
       {x.netGrams || x.ingredientsText || x.allergens?.length ? (
         <View style={[styles.card, glass(p)]}>
-          {x.netGrams ? <Text variant="body">내용량 {x.netGrams}g{x.unitPricePer100gKrw ? ` · 100g당 ${won(x.unitPricePer100gKrw)}` : ""}</Text> : null}
+          {x.netGrams ? <Text variant="body">{t("내용량 {n}g", { n: x.netGrams })}{x.unitPricePer100gKrw ? ` · ${t("100g당 {amount}", { amount: won(x.unitPricePer100gKrw) })}` : ""}</Text> : null}
           {x.ingredientsText ? (
             <Text variant="caption" color={p.muted}>
-              원재료: {x.ingredientsText}
+              {t("원재료: {text}", { text: x.ingredientsText })}
             </Text>
           ) : null}
           {x.allergens?.length ? (
             <Text variant="caption" color={p.muted}>
-              알레르기: {x.allergens.map((a) => allergenLabel[a]).join(", ")}
+              {t("알레르기: {list}", { list: x.allergens.map((a) => allergenLabel[a]).join(", ") })}
             </Text>
           ) : null}
           <Text variant="caption" color={p.muted}>
-            판매자가 적은 정보예요. 실제 포장의 표시를 꼭 확인해 주세요.
+            {t("판매자가 적은 정보예요. 실제 포장의 표시를 꼭 확인해 주세요.")}
           </Text>
         </View>
       ) : null}
 
-      <Section title="리뷰" action={<TextButton label="리뷰 쓰기" onPress={() => requireLogin("리뷰를 쓰려면 로그인이 필요해요.") && setWrite(true)} />}>
+      <Section title={t("리뷰")} action={<TextButton label={t("리뷰 쓰기")} onPress={() => requireLogin(t("리뷰를 쓰려면 로그인이 필요해요.")) && setWrite(true)} />}>
         {reviews.loading && !reviews.data ? (
           <Skeleton height={80} />
         ) : reviews.error ? (
@@ -109,10 +109,10 @@ export default function ProductScreen() {
             ))}
           </View>
         ) : (
-          <EmptyState icon="star-outline" title="아직 리뷰가 없어요" body="이 상품을 샀다면 첫 리뷰를 남겨 주세요." />
+          <EmptyState icon="star-outline" title={t("아직 리뷰가 없어요")} body={t("이 상품을 샀다면 첫 리뷰를 남겨 주세요.")} />
         )}
         <Text variant="caption" color={p.muted}>
-          '체험단' 표시는 상품을 무료로 받고 쓴 리뷰예요. 리뷰는 산 사람만 1번 쓸 수 있어요.
+          {t("'체험단' 표시는 상품을 무료로 받고 쓴 리뷰예요. 리뷰는 산 사람만 1번 쓸 수 있어요.")}
         </Text>
       </Section>
       {user ? <ReviewSheet visible={write} productId={x.id} onClose={() => setWrite(false)} onDone={(r) => setExtra((l) => [r, ...l])} /> : null}
@@ -133,7 +133,7 @@ function ReviewRow({ r }: { r: ProductReview }) {
         </Text>
         {r.tester ? <TesterBadge /> : null}
         <Text variant="caption" color={p.muted} style={{ marginLeft: "auto" }}>
-          {r.user.displayName} · {new Date(r.createdAt).toLocaleDateString("ko-KR")}
+          {r.user.displayName} · {new Date(r.createdAt).toLocaleDateString(intlLocale())}
         </Text>
       </View>
       {r.photoUrl ? <Cover uri={r.photoUrl} style={{ width: "100%", aspectRatio: 1.6 }} rounded={radius.small} /> : null}
@@ -168,19 +168,19 @@ function ReviewSheet({ visible, productId, onClose, onDone }: { visible: boolean
   };
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Text variant="h2">구매 리뷰 쓰기</Text>
+      <Text variant="h2">{t("구매 리뷰 쓰기")}</Text>
       <Text variant="caption" color={p.muted}>
-        이 상품을 산 사람만 1번 쓸 수 있어요.
+        {t("이 상품을 산 사람만 1번 쓸 수 있어요.")}
       </Text>
       <RatingPicker value={rating} onChange={setRating} />
-      <Field label="어땠나요?" value={text} onChangeText={setText} multiline maxLength={1000} placeholder="맛, 양, 쓰기 편했는지 적어 주세요" />
-      <PhotoField uri={photo} onChange={setPhoto} label="사진 (안 넣어도 돼요, 리뷰와 함께 공개돼요)" />
+      <Field label={t("어땠나요?")} value={text} onChangeText={setText} multiline maxLength={1000} placeholder={t("맛, 양, 쓰기 편했는지 적어 주세요")} />
+      <PhotoField uri={photo} onChange={setPhoto} label={t("사진 (안 넣어도 돼요, 리뷰와 함께 공개돼요)")} />
       {msg ? (
         <Text variant="body" accessibilityRole="alert">
           {msg}
         </Text>
       ) : null}
-      <PrimaryButton label="리뷰 올리기" onPress={send} loading={busy} disabled={text.trim().length < 5} />
+      <PrimaryButton label={t("리뷰 올리기")} onPress={send} loading={busy} disabled={text.trim().length < 5} />
     </Sheet>
   );
 }

@@ -5,7 +5,7 @@ import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { color, countryName, type RecipeDetail } from "@sotdam/shared";
+import { color, countryName, t, type RecipeDetail } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { track } from "@/lib/events";
 import { haptic } from "@/lib/haptics";
@@ -51,7 +51,7 @@ export function Completion({ r }: { r: RecipeDetail }) {
         ]).start();
       }
     });
-    AccessibilityInfo.announceForAccessibility("완성했어요!");
+    AccessibilityInfo.announceForAccessibility(t("완성했어요!"));
   }, [scale, fade]);
 
   const next = useAsync(() => api.recipes.similar(r.id, 2), [r.id]);
@@ -73,7 +73,7 @@ export function Completion({ r }: { r: RecipeDetail }) {
       setPhoto({ localUri: uri, uploadId: up.id, state: "done" });
     } catch (e) {
       setPhoto((p) => (p ? { ...p, state: "failed" } : p));
-      setNote(`사진을 올리지 못했어요. 기기에는 남겨 둘게요. (${errorMessage(e)})`);
+      setNote(t("사진을 올리지 못했어요. 기기에는 남겨 둘게요. ({error})", { error: errorMessage(e) }));
     }
   };
 
@@ -102,41 +102,41 @@ export function Completion({ r }: { r: RecipeDetail }) {
       <Animated.View style={{ alignItems: "center", gap: 8, opacity: fade, transform: [{ scale }] }}>
         <Text style={{ fontSize: 64 }}>🎉</Text>
         <Text variant="serif" color={color.cookText} center accessibilityRole="header">
-          완성했어요!
+          {t("완성했어요!")}
         </Text>
         <Text variant="body" color={color.cookMuted} center>
-          {r.title}을(를) 끝까지 만들었어요.
+          {t("{title}을(를) 끝까지 만들었어요.", { title: r.title })}
         </Text>
       </Animated.View>
 
       <View style={styles.box}>
         {photo ? (
           <View>
-            <Image source={{ uri: photo.localUri }} style={styles.photo} contentFit="cover" accessibilityLabel="내가 만든 요리 사진" />
+            <Image source={{ uri: photo.localUri }} style={styles.photo} contentFit="cover" accessibilityLabel={t("내가 만든 요리 사진")} />
             {photo.state === "uploading" ? (
               <View style={styles.photoBadge}>
                 <ActivityIndicator color={color.cookText} />
                 <Text variant="caption" color={color.cookText}>
-                  올리는 중
+                  {t("올리는 중")}
                 </Text>
               </View>
             ) : photo.state === "done" ? (
               <View style={styles.photoBadge}>
                 <Ionicons name="checkmark-circle" size={16} color={color.ok} />
                 <Text variant="caption" color={color.cookText}>
-                  기록에 담겼어요
+                  {t("기록에 담겼어요")}
                 </Text>
               </View>
             ) : null}
           </View>
         ) : (
           <Text variant="bodyBold" color={color.cookText}>
-            사진을 남길까요? (안 해도 돼요)
+            {t("사진을 남길까요? (안 해도 돼요)")}
           </Text>
         )}
         <View style={{ flexDirection: "row", gap: 8 }}>
-          <SecondaryButton label="사진 찍기" icon="camera-outline" onPress={() => pick(true)} style={styles.btn} fg={color.cookText} />
-          <SecondaryButton label="사진첩" icon="images-outline" onPress={() => pick(false)} style={styles.btn} fg={color.cookText} />
+          <SecondaryButton label={t("사진 찍기")} icon="camera-outline" onPress={() => pick(true)} style={styles.btn} fg={color.cookText} />
+          <SecondaryButton label={t("사진첩")} icon="images-outline" onPress={() => pick(false)} style={styles.btn} fg={color.cookText} />
         </View>
         {note ? (
           <Text variant="caption" color={color.cookMuted}>
@@ -145,18 +145,18 @@ export function Completion({ r }: { r: RecipeDetail }) {
         ) : null}
         {!isLoggedIn() ? (
           <Text variant="caption" color={color.cookMuted}>
-            로그인하면 사진과 별점이 계정의 요리 기록에 남아요.
+            {t("로그인하면 사진과 별점이 계정의 요리 기록에 남아요.")}
           </Text>
         ) : null}
       </View>
 
       <View style={styles.box}>
         <Text variant="bodyBold" color={color.cookText}>
-          {rating ? "별점 고마워요!" : "어땠나요? 한 번만 눌러요"}
+          {rating ? t("별점 고마워요!") : t("어땠나요? 한 번만 눌러요")}
         </Text>
         <View style={styles.stars} accessibilityRole="radiogroup">
           {[1, 2, 3, 4, 5].map((n) => (
-            <Pressable key={n} onPress={() => rate(n)} accessibilityRole="radio" accessibilityLabel={`별 ${n}개`} accessibilityState={{ checked: rating === n }} style={styles.star}>
+            <Pressable key={n} onPress={() => rate(n)} accessibilityRole="radio" accessibilityLabel={t("별 {n}개", { n })} accessibilityState={{ checked: rating === n }} style={styles.star}>
               <Ionicons name={rating && n <= rating ? "star" : "star-outline"} size={34} color={rating && n <= rating ? color.saffron : color.cookMuted} />
             </Pressable>
           ))}
@@ -166,7 +166,7 @@ export function Completion({ r }: { r: RecipeDetail }) {
       {next.data && next.data.length ? (
         <View style={{ gap: 12 }}>
           <Text variant="h2" color={color.cookText}>
-            다음엔 이걸 만들어 볼까요?
+            {t("다음엔 이걸 만들어 볼까요?")}
           </Text>
           {visibleCards(next.data, adult, true)
             .slice(0, 2)
@@ -192,8 +192,8 @@ export function Completion({ r }: { r: RecipeDetail }) {
         </View>
       ) : null}
 
-      <SecondaryButton label="✦ 다음 할 일 · 남은 음식 보관법 묻기" fg={color.cookText} onPress={() => setHelper(true)} />
-      <PrimaryButton label="홈으로" tone="light" accent={false} loading={leaving || photo?.state === "uploading"} onPress={() => leave("/")} />
+      <SecondaryButton label={t("✦ 다음 할 일 · 남은 음식 보관법 묻기")} fg={color.cookText} onPress={() => setHelper(true)} />
+      <PrimaryButton label={t("홈으로")} tone="light" accent={false} loading={leaving || photo?.state === "uploading"} onPress={() => leave("/")} />
       <AiHelperSheet recipe={r} visible={helper} onClose={() => setHelper(false)} />
     </ScrollView>
   );

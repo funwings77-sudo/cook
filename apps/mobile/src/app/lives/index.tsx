@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { router } from "expo-router";
+import { t } from "@sotdam/shared";
 import type { LiveSession } from "@sotdam/shared";
 import { LiveRow } from "@/features/LiveRow";
 import { api } from "@/lib/api";
@@ -32,15 +33,15 @@ export default function Lives() {
   return (
     <Screen
       back
-      title="라이브"
-      headline={{ soft: "크리에이터와 같은 시간에", strong: "함께 만들어요" }}
+      title={t("라이브")}
+      headline={{ soft: t("크리에이터와 같은 시간에"), strong: t("함께 만들어요") }}
       onRefresh={() => (page === 0 ? res.reload() : setPage(0))}
       refreshing={false}
-      right={user ? <IconCircle icon="tv-outline" label="내 라이브" onPress={() => router.push("/lives/mine")} /> : undefined}
+      right={user ? <IconCircle icon="tv-outline" label={t("내 라이브")} onPress={() => router.push("/lives/mine")} /> : undefined}
     >
       <View style={styles.wrap}>
-        <Chip label="다가오는 라이브" selected={tab === "UPCOMING"} onPress={() => setTab("UPCOMING")} />
-        <Chip label="다시 보기" selected={tab === "ENDED"} onPress={() => setTab("ENDED")} />
+        <Chip label={t("다가오는 라이브")} selected={tab === "UPCOMING"} onPress={() => setTab("UPCOMING")} />
+        <Chip label={t("다시 보기")} selected={tab === "ENDED"} onPress={() => setTab("ENDED")} />
       </View>
       {res.loading && !items.length ? (
         <View style={{ gap: 10 }}>
@@ -54,13 +55,13 @@ export default function Lives() {
           {items.map((l) => (
             <LiveRow key={l.id} l={l} />
           ))}
-          {res.data && items.length < res.data.total ? <SecondaryButton label="더 보기" onPress={() => setPage((n) => n + 1)} /> : null}
+          {res.data && items.length < res.data.total ? <SecondaryButton label={t("더 보기")} onPress={() => setPage((n) => n + 1)} /> : null}
         </View>
       ) : (
         <EmptyState
           icon="tv-outline"
-          title={tab === "UPCOMING" ? "예정된 라이브가 없어요" : "다시 볼 라이브가 없어요"}
-          body={tab === "UPCOMING" ? "새 라이브가 열리면 여기에 보여요." : "끝난 라이브에 다시 보기가 연결되면 여기에 보여요."}
+          title={tab === "UPCOMING" ? t("예정된 라이브가 없어요") : t("다시 볼 라이브가 없어요")}
+          body={tab === "UPCOMING" ? t("새 라이브가 열리면 여기에 보여요.") : t("끝난 라이브에 다시 보기가 연결되면 여기에 보여요.")}
         />
       )}
     </Screen>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { router } from "expo-router";
+import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useIsAdult, useUser } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
@@ -22,12 +23,12 @@ export default function Drinks() {
   const [only, setOnly] = useState<"ALL" | "SOFT" | "ALCOHOL">("ALL");
   const list = (res.data ?? []).filter((d) => (adult || !d.alcoholic) && (only === "ALL" || (only === "SOFT" ? !d.alcoholic : d.alcoholic)));
   return (
-    <Screen back title="음료" headline={{ soft: "음식 맛에 맞춰", strong: "곁들일 음료" }} onRefresh={res.reload} refreshing={false}>
+    <Screen back title={t("음료")} headline={{ soft: t("음식 맛에 맞춰"), strong: t("곁들일 음료") }} onRefresh={res.reload} refreshing={false}>
       {adult ? (
         <View style={styles.wrap}>
-          <Chip label="모두" selected={only === "ALL"} onPress={() => setOnly("ALL")} />
-          <Chip label="무알코올" selected={only === "SOFT"} onPress={() => setOnly("SOFT")} />
-          <Chip label="술" selected={only === "ALCOHOL"} onPress={() => setOnly("ALCOHOL")} />
+          <Chip label={t("모두")} selected={only === "ALL"} onPress={() => setOnly("ALL")} />
+          <Chip label={t("무알코올")} selected={only === "SOFT"} onPress={() => setOnly("SOFT")} />
+          <Chip label={t("술")} selected={only === "ALCOHOL"} onPress={() => setOnly("ALCOHOL")} />
         </View>
       ) : null}
       {res.loading && !res.data ? (
@@ -44,20 +45,20 @@ export default function Drinks() {
               key={d.slug}
               icon={d.alcoholic ? "wine-outline" : "cafe-outline"}
               label={d.name}
-              sub={[d.alcoholic ? `술${d.abvRange ? ` · ${d.abvRange}` : ""}` : "무알코올", d.flavors.slice(0, 3).map((f) => flavorLabel[f]).join("·") + "에 잘 맞아요"].join(" · ")}
+              sub={[d.alcoholic ? `${t("술")}${d.abvRange ? ` · ${d.abvRange}` : ""}` : t("무알코올"), t("{flavors}에 잘 맞아요", { flavors: d.flavors.slice(0, 3).map((f) => flavorLabel[f]).join("·") })].join(" · ")}
               onPress={() => router.push({ pathname: "/drinks/[slug]", params: { slug: d.slug } })}
             />
           ))}
         </View>
       ) : (
-        <EmptyState icon="cafe-outline" title="보여 드릴 음료가 없어요" />
+        <EmptyState icon="cafe-outline" title={t("보여 드릴 음료가 없어요")} />
       )}
       {!adult ? (
         <>
           <Text variant="caption" color={p.muted}>
-            술은 성인 확인을 한 사람에게만 보여요.
+            {t("술은 성인 확인을 한 사람에게만 보여요.")}
           </Text>
-          {user ? <TextButton label="성인 확인하기" onPress={() => router.push("/adult-verify")} /> : null}
+          {user ? <TextButton label={t("성인 확인하기")} onPress={() => router.push("/adult-verify")} /> : null}
         </>
       ) : null}
     </Screen>

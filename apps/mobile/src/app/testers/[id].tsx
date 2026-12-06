@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { won } from "@sotdam/shared";
+import { t, won } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { dayLabel } from "@/lib/labels";
@@ -32,15 +32,15 @@ export default function TesterDetail() {
   const c = res.data;
   if (!c) {
     return (
-      <Screen back title="체험단">
-        {res.loading ? <Skeleton height={260} /> : errorKind(res.error) === "notFound" ? <EmptyState icon="gift-outline" title="체험단을 찾을 수 없어요" /> : <ErrorState error={res.error} onRetry={res.reload} />}
+      <Screen back title={t("체험단")}>
+        {res.loading ? <Skeleton height={260} /> : errorKind(res.error) === "notFound" ? <EmptyState icon="gift-outline" title={t("체험단을 찾을 수 없어요")} /> : <ErrorState error={res.error} onRetry={res.reload} />}
       </Screen>
     );
   }
   if (c.product.adultOnly && !adult) {
     return (
-      <Screen back title="체험단">
-        <EmptyState icon="wine-outline" title="성인 확인 뒤에 볼 수 있어요" action={<SecondaryButton label="성인 확인하기" onPress={() => requireLogin("성인 확인은 로그인한 뒤에 할 수 있어요.") && router.push("/adult-verify")} />} />
+      <Screen back title={t("체험단")}>
+        <EmptyState icon="wine-outline" title={t("성인 확인 뒤에 볼 수 있어요")} action={<SecondaryButton label={t("성인 확인하기")} onPress={() => requireLogin(t("성인 확인은 로그인한 뒤에 할 수 있어요.")) && router.push("/adult-verify")} />} />
       </Screen>
     );
   }
@@ -49,15 +49,15 @@ export default function TesterDetail() {
   return (
     <Screen
       back
-      title="체험단"
-      headline={{ soft: `${c.brand.displayName} · ${c.slots}명 모집`, strong: c.title }}
+      title={t("체험단")}
+      headline={{ soft: `${c.brand.displayName} · ${t("{n}명 모집", { n: c.slots })}`, strong: c.title }}
       footer={
         applied ? (
-          <SecondaryButton label="내 체험단 보기" icon="checkmark" onPress={() => router.push("/testers/mine")} />
+          <SecondaryButton label={t("내 체험단 보기")} icon="checkmark" onPress={() => router.push("/testers/mine")} />
         ) : recruiting ? (
-          <PrimaryButton label="지원하기" onPress={() => requireLogin("지원하려면 로그인이 필요해요.") && setOpen(true)} />
+          <PrimaryButton label={t("지원하기")} onPress={() => requireLogin(t("지원하려면 로그인이 필요해요.")) && setOpen(true)} />
         ) : (
-          <SecondaryButton label="모집이 끝났어요" onPress={() => undefined} disabled />
+          <SecondaryButton label={t("모집이 끝났어요")} onPress={() => undefined} disabled />
         )
       }
     >
@@ -75,7 +75,7 @@ export default function TesterDetail() {
             {c.product.seller.displayName} · {won(c.product.priceKrw)}
           </Text>
           <TextButton
-            label="상품 보기"
+            label={t("상품 보기")}
             onPress={() => {
               rememberProduct(c.product);
               router.push({ pathname: "/products/[id]", params: { id: String(c.product.id) } });
@@ -86,20 +86,20 @@ export default function TesterDetail() {
       <Text variant="body">{c.description}</Text>
       <View style={{ gap: 4 }}>
         <Text variant="caption" color={p.muted}>
-          · 지원 마감 {dayLabel(c.applyBy)} · 지원 {c.applicants}명
+          · {t("지원 마감 {date}", { date: dayLabel(c.applyBy) })} · {t("지원 {n}명", { n: c.applicants })}
         </Text>
         <Text variant="caption" color={p.muted}>
-          · 리뷰 기한 {dayLabel(c.reviewBy)}
+          · {t("리뷰 기한 {date}", { date: dayLabel(c.reviewBy) })}
         </Text>
         <Text variant="caption" color={p.muted}>
-          · 선정되면 배송지를 적어요. 배송지는 이 브랜드만 보고, 캠페인이 끝나고 30일 뒤 지워져요.
+          · {t("선정되면 배송지를 적어요. 배송지는 이 브랜드만 보고, 캠페인이 끝나고 30일 뒤 지워져요.")}
         </Text>
         <Text variant="caption" color={p.muted}>
-          · 리뷰에는 '체험단' 표시가 붙어요.
+          · {t("리뷰에는 '체험단' 표시가 붙어요.")}
         </Text>
       </View>
       {c.questions.length ? (
-        <Section title="지원할 때 답할 질문">
+        <Section title={t("지원할 때 답할 질문")}>
           {c.questions.map((q, i) => (
             <Text key={i} variant="body">
               {i + 1}. {q}
@@ -107,7 +107,7 @@ export default function TesterDetail() {
           ))}
         </Section>
       ) : null}
-      {done ? <ResultCard icon="checkmark-circle-outline" title="지원했어요" summary="선정 결과는 알림으로 알려 드려요." /> : null}
+      {done ? <ResultCard icon="checkmark-circle-outline" title={t("지원했어요")} summary={t("선정 결과는 알림으로 알려 드려요.")} /> : null}
       <ApplySheet campaignId={c.id} title={c.title} questions={c.questions} visible={open} onClose={() => setOpen(false)} onDone={() => setDone(true)} />
     </Screen>
   );
@@ -138,23 +138,23 @@ function ApplySheet({ campaignId, title, questions, visible, onClose, onDone }: 
     <Sheet visible={visible} onClose={onClose}>
       {confirm ? (
         <ConfirmCard
-          title="이대로 지원할까요?"
-          points={[`체험단: ${title}`, "내 이름과 답이 브랜드에 전달돼요.", "보낸 뒤에는 고칠 수 없어요."]}
-          confirmLabel="지원하기"
+          title={t("이대로 지원할까요?")}
+          points={[t("체험단: {title}", { title }), t("내 이름과 답이 브랜드에 전달돼요."), t("보낸 뒤에는 고칠 수 없어요.")]}
+          confirmLabel={t("지원하기")}
           busy={busy}
           onConfirm={send}
           onCancel={() => setConfirm(false)}
         />
       ) : (
         <>
-          <Text variant="h2">지원하기</Text>
+          <Text variant="h2">{t("지원하기")}</Text>
           <ScrollView style={{ maxHeight: 420 }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 12 }}>
             {questions.length ? (
               questions.map((q, i) => (
-                <Field key={i} label={q} value={answers[i] ?? ""} onChangeText={(t) => setAnswers((l) => l.map((x, k) => (k === i ? t : x)))} multiline maxLength={500} />
+                <Field key={i} label={q} value={answers[i] ?? ""} onChangeText={(v) => setAnswers((l) => l.map((x, k) => (k === i ? v : x)))} multiline maxLength={500} />
               ))
             ) : (
-              <Text variant="body">따로 답할 질문이 없어요. 바로 지원할 수 있어요.</Text>
+              <Text variant="body">{t("따로 답할 질문이 없어요. 바로 지원할 수 있어요.")}</Text>
             )}
             {msg ? (
               <Text variant="body" accessibilityRole="alert">
@@ -162,7 +162,7 @@ function ApplySheet({ campaignId, title, questions, visible, onClose, onDone }: 
               </Text>
             ) : null}
           </ScrollView>
-          <PrimaryButton label="다음" onPress={() => setConfirm(true)} disabled={!ok} />
+          <PrimaryButton label={t("다음")} onPress={() => setConfirm(true)} disabled={!ok} />
         </>
       )}
     </Sheet>

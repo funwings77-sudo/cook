@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { won, type Product } from "@sotdam/shared";
+import { t, won, type Product } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { addToCart } from "@/lib/cart";
 import { haptic } from "@/lib/haptics";
@@ -29,7 +29,7 @@ export default function IngredientGuide() {
   const [listed, setListed] = useState(false);
   const i = info.data;
   if (!i) {
-    return <Screen back title="재료">{info.loading ? <Skeleton height={260} /> : <ErrorState error={info.error} onRetry={info.reload} />}</Screen>;
+    return <Screen back title={t("재료")}>{info.loading ? <Skeleton height={260} /> : <ErrorState error={info.error} onRetry={info.reload} />}</Screen>;
   }
   const products = (cmp.data?.products ?? [])
     .filter((x) => x.stock > 0 && (!x.adultOnly || adult))
@@ -41,22 +41,22 @@ export default function IngredientGuide() {
     .slice(0, 6);
   const n = i.per100g;
   return (
-    <Screen back title="재료" headline={{ soft: ingredientGroupLabel[i.group], strong: i.name }}>
+    <Screen back title={t("재료")} headline={{ soft: ingredientGroupLabel[i.group], strong: i.name }}>
       <View style={styles.wrap}>
         {i.diets.map((d) => (
           <Pill key={d} label={dietLabel[d]} strong />
         ))}
         {i.allergens.map((a) => (
-          <Pill key={a} label={`알레르기 · ${allergenLabel[a]}`} />
+          <Pill key={a} label={`${t("알레르기")} · ${allergenLabel[a]}`} />
         ))}
       </View>
       {i.seasonMonths.length ? (
         <Text variant="body">
-          제철 {i.seasonMonths.join("·")}월{i.pricePer100gKrw ? ` · 100g에 ${won(i.pricePer100gKrw)} 쯤(추정)` : ""}
+          {t("제철 {months}월", { months: i.seasonMonths.join("·") })}{i.pricePer100gKrw ? ` · ${t("100g에 {amount} 쯤(추정)", { amount: won(i.pricePer100gKrw) })}` : ""}
         </Text>
       ) : null}
       <SecondaryButton
-        label={listed ? "장보기에 넣었어요" : "장보기에 넣기"}
+        label={listed ? t("장보기에 넣었어요") : t("장보기에 넣기")}
         icon={listed ? "checkmark" : "cart-outline"}
         onPress={() => {
           if (listed) return router.push("/shopping");
@@ -67,21 +67,21 @@ export default function IngredientGuide() {
       />
 
       {i.prep.length ? (
-        <Section title="손질">
-          <Checklist items={i.prep.map((t, k) => ({ key: String(k), title: t, state: "upcoming" as const, sub: `${k + 1}단계` }))} />
+        <Section title={t("손질")}>
+          <Checklist items={i.prep.map((line, k) => ({ key: String(k), title: line, state: "upcoming" as const, sub: t("{n}단계", { n: k + 1 }) }))} />
         </Section>
       ) : null}
       {i.storage.length ? (
-        <Section title="보관">
-          {i.storage.map((t) => (
-            <Text key={t} variant="body">
-              · {t}
+        <Section title={t("보관")}>
+          {i.storage.map((line) => (
+            <Text key={line} variant="body">
+              · {line}
             </Text>
           ))}
         </Section>
       ) : null}
       {i.substitutes.length ? (
-        <Section title="대신 쓸 수 있어요">
+        <Section title={t("대신 쓸 수 있어요")}>
           {i.substitutes.map((s) => (
             <View key={s.name} style={[styles.card, glass(p)]}>
               <View style={styles.rowBetween}>
@@ -95,21 +95,21 @@ export default function IngredientGuide() {
                   {s.note}
                 </Text>
               ) : null}
-              {s.slug ? <TextButton label="이 재료 보기" onPress={() => router.push({ pathname: "/ingredients/[slug]", params: { slug: s.slug! } })} /> : null}
+              {s.slug ? <TextButton label={t("이 재료 보기")} onPress={() => router.push({ pathname: "/ingredients/[slug]", params: { slug: s.slug! } })} /> : null}
             </View>
           ))}
         </Section>
       ) : null}
       {n ? (
-        <Section title="영양 (100g, 추정)">
+        <Section title={t("영양 (100g, 추정)")}>
           <View style={[styles.nutri, glass(p)]}>
             {(
               [
-                ["열량", `${Math.round(n.kcal)}kcal`],
-                ["탄수화물", `${n.carbs}g`],
-                ["단백질", `${n.protein}g`],
-                ["지방", `${n.fat}g`],
-                ["나트륨", `${Math.round(n.sodiumMg)}mg`],
+                [t("열량"), `${Math.round(n.kcal)}kcal`],
+                [t("탄수화물"), `${n.carbs}g`],
+                [t("단백질"), `${n.protein}g`],
+                [t("지방"), `${n.fat}g`],
+                [t("나트륨"), `${Math.round(n.sodiumMg)}mg`],
               ] as const
             ).map(([k, v]) => (
               <View key={k} style={{ flex: 1, alignItems: "center" }}>
@@ -123,7 +123,7 @@ export default function IngredientGuide() {
         </Section>
       ) : null}
 
-      <Section title="마켓 가격 비교">
+      <Section title={t("마켓 가격 비교")}>
         {cmp.loading && !cmp.data ? (
           <Skeleton height={80} />
         ) : products.length ? (
@@ -143,13 +143,13 @@ export default function IngredientGuide() {
                     </Text>
                     {x.unitPricePer100gKrw ? (
                       <Text variant="caption" color={x.unitPricePer100gKrw === cheapest ? p.text : p.muted}>
-                        100g에 {won(x.unitPricePer100gKrw)}
-                        {x.unitPricePer100gKrw === cheapest && products.length > 1 ? " · 가장 싸요" : ""}
+                        {t("100g에 {amount}", { amount: won(x.unitPricePer100gKrw) })}
+                        {x.unitPricePer100gKrw === cheapest && products.length > 1 ? ` · ${t("가장 싸요")}` : ""}
                       </Text>
                     ) : null}
                   </View>
                   <SecondaryButton
-                    label={did ? "담았어요" : "담기"}
+                    label={did ? t("담았어요") : t("담기")}
                     icon={did ? "checkmark" : "bag-add-outline"}
                     onPress={() => {
                       addToCart(x);
@@ -160,22 +160,22 @@ export default function IngredientGuide() {
                 </View>
               );
             })}
-            {added.length ? <TextButton label="장바구니 보기" onPress={() => router.push("/cart")} /> : null}
+            {added.length ? <TextButton label={t("장바구니 보기")} onPress={() => router.push("/cart")} /> : null}
           </View>
         ) : (
           <Text variant="body" color={p.muted}>
-            이 재료를 파는 마켓 상품이 아직 없어요.
+            {t("이 재료를 파는 마켓 상품이 아직 없어요.")}
           </Text>
         )}
       </Section>
 
       {aliases.length ? (
         <Text variant="caption" color={p.muted}>
-          다른 나라 이름: {aliases.map(([k, v]) => `${langLabel[k] ?? k} ${v[0]}`).join(" · ")}
+          {t("다른 나라 이름:")} {aliases.map(([k, v]) => `${langLabel[k] ?? k} ${v[0]}`).join(" · ")}
         </Text>
       ) : null}
       <Text variant="caption" color={p.muted}>
-        출처: {i.source}
+        {t("출처: {source}", { source: i.source })}
       </Text>
     </Screen>
   );

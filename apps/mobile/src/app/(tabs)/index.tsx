@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { categoryLabel, countryName, levelLabel, type Category, type Level, type RecipeCard } from "@sotdam/shared";
+import { categoryLabel, countryName, levelLabel, type Category, type Level, type RecipeCard, t, tk } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useOnline } from "@/lib/network";
 import { savedCards, useLatestProgress, useSavedMap } from "@/lib/offline";
@@ -28,12 +28,12 @@ const TOP_COUNTRIES = ["KR", "JP", "IT", "FR", "TH", "MX"];
 type Preset = { key: string; label: string; q: { category?: Category; country?: string; maxMinutes?: number; sort?: "VERIFIED" | "POPULAR" | "NEW" | "KCAL_ASC" } };
 /** 분류 칩(우리 분류): 전체 · 나라 · 시간 · 가벼운 · 빵 · 발효 */
 const PRESETS: Preset[] = [
-  { key: "all", label: "전체", q: {} },
-  { key: "kr", label: "한식", q: { country: "KR" } },
-  { key: "it", label: "양식", q: { country: "IT" } },
-  { key: "jp", label: "일식", q: { country: "JP" } },
-  { key: "quick", label: "간단 요리", q: { maxMinutes: 15 } },
-  { key: "light", label: "가벼운 한 끼", q: { sort: "KCAL_ASC" } },
+  { key: "all", label: tk("전체"), q: {} },
+  { key: "kr", label: tk("한식"), q: { country: "KR" } },
+  { key: "it", label: tk("양식"), q: { country: "IT" } },
+  { key: "jp", label: tk("일식"), q: { country: "JP" } },
+  { key: "quick", label: tk("간단 요리"), q: { maxMinutes: 15 } },
+  { key: "light", label: tk("가벼운 한 끼"), q: { sort: "KCAL_ASC" } },
   { key: "BAKING", label: categoryLabel.BAKING, q: { category: "BAKING" } },
   { key: "FERMENTATION", label: categoryLabel.FERMENTATION, q: { category: "FERMENTATION" } },
 ];
@@ -109,7 +109,7 @@ export default function Home() {
     return src.slice(0, 4);
   }, [rank, recommended, today]);
 
-  const sub = user ? `${user.displayName}님을 위한 오늘의 한 끼` : "오늘 추천하는 한 끼";
+  const sub = user ? t("{name}님을 위한 오늘의 한 끼", { name: user.displayName }) : t("오늘 추천하는 한 끼");
 
   return (
     <Screen
@@ -118,27 +118,27 @@ export default function Home() {
       onRefresh={() => (filtered ? list.reload() : feed.reload())}
       topBar={
         <View style={styles.head}>
-          <Pressable onPress={() => router.navigate("/me")} accessibilityRole="button" accessibilityLabel={user ? `${user.displayName}님, 내 정보` : "내 정보"} style={styles.avatarHit}>
+          <Pressable onPress={() => router.navigate("/me")} accessibilityRole="button" accessibilityLabel={user ? t("{name}님, 내 정보", { name: user.displayName }) : t("내 정보")} style={styles.avatarHit}>
             <View style={[styles.avatar, glass(p, true)]}>
               {user ? (
                 <Text variant="bodyBold" color={p.accent}>
-                  {Array.from(user.displayName.trim())[0] ?? "나"}
+                  {Array.from(user.displayName.trim())[0] ?? t("나")}
                 </Text>
               ) : (
                 <Ionicons name="person" size={20} color={p.muted} />
               )}
             </View>
           </Pressable>
-          <View style={{ flex: 1 }} accessible accessibilityRole="header" accessibilityLabel={`오늘의 레시피. ${sub}`}>
+          <View style={{ flex: 1 }} accessible accessibilityRole="header" accessibilityLabel={`${t("오늘의 레시피.")} ${sub}`}>
             <Text variant="title" numberOfLines={1} style={{ fontSize: 24, lineHeight: 30 }}>
-              오늘의 레시피
+              {t("오늘의 레시피")}
             </Text>
             <Text variant="caption" color={p.muted} numberOfLines={1}>
               {sub}
             </Text>
           </View>
-          <IconCircle icon="sparkles-outline" label="솥담 AI에게 물어보기" onPress={() => router.push("/ai")} color={p.accent} />
-          <IconCircle icon="notifications-outline" label="알림" dot={!!unread} onPress={() => router.push("/inbox")} />
+          <IconCircle icon="sparkles-outline" label={t("솥담 AI에게 물어보기")} onPress={() => router.push("/ai")} color={p.accent} />
+          <IconCircle icon="notifications-outline" label={t("알림")} dot={!!unread} onPress={() => router.push("/inbox")} />
         </View>
       }
     >
@@ -152,8 +152,8 @@ export default function Home() {
       ) : null}
 
       <SearchPill
-        placeholder="레시피나 재료를 검색하세요"
-        inputLabel="찾기. 요리 이름이나 재료로 찾아요"
+        placeholder={t("레시피나 재료를 검색하세요")}
+        inputLabel={t("찾기. 요리 이름이나 재료로 찾아요")}
         onPress={() => router.navigate({ pathname: "/search", params: { focus: "1" } })}
         onFilter={() => setFilterOpen((v) => !v)}
         filterOn={filterOpen || !!country || !!level}
@@ -163,16 +163,16 @@ export default function Home() {
       {filterOpen ? (
         <View style={[styles.filter, glass(p)]}>
           <Text variant="caption" color={p.muted} style={{ fontFamily: fonts.bold }}>
-            나라
+            {t("나라")}
           </Text>
           <View style={styles.wrap}>
             {(moreCountries ? Object.keys(countryName) : TOP_COUNTRIES).map((c) => (
               <Chip key={c} label={countryName[c]} selected={country === c} onPress={() => setCountry(country === c ? undefined : c)} />
             ))}
-            {!moreCountries ? <Chip label="더 보기" onPress={() => setMoreCountries(true)} /> : null}
+            {!moreCountries ? <Chip label={t("더 보기")} onPress={() => setMoreCountries(true)} /> : null}
           </View>
           <Text variant="caption" color={p.muted} style={{ fontFamily: fonts.bold, marginTop: 4 }}>
-            난이도
+            {t("난이도")}
           </Text>
           <View style={styles.wrap}>
             {(Object.keys(levelLabel) as Level[]).map((l) => (
@@ -181,7 +181,7 @@ export default function Home() {
           </View>
           {country || level ? (
             <TextButton
-              label="거르기 지우기"
+              label={t("거르기 지우기")}
               onPress={() => {
                 setCountry(undefined);
                 setLevel(undefined);
@@ -194,7 +194,7 @@ export default function Home() {
       {/* 분류 칩: 선택 = orange 채움, 나머지 = 테두리 */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.chipRow}>
         {PRESETS.map((x) => (
-          <Chip key={x.key} label={x.label} selected={preset === x.key} onPress={() => setPreset(preset === x.key && x.key !== "all" ? "all" : x.key)} />
+          <Chip key={x.key} label={t(x.label)} selected={preset === x.key} onPress={() => setPreset(preset === x.key && x.key !== "all" ? "all" : x.key)} />
         ))}
       </ScrollView>
 
@@ -203,16 +203,16 @@ export default function Home() {
         <Pressable
           onPress={() => router.navigate("/fridge")}
           accessibilityRole="button"
-          accessibilityLabel="냉장고털기, 우리 집 재료로 만들 수 있는 요리 보기"
+          accessibilityLabel={t("냉장고털기, 우리 집 재료로 만들 수 있는 요리 보기")}
           style={({ pressed }) => [styles.batch, glass(p), { opacity: pressed ? 0.85 : 1 }]}
         >
           <View style={[styles.fridgeIcon, { backgroundColor: p.accentSoft, borderColor: p.accent }]}>
             <Ionicons name="snow-outline" size={20} color={p.accent} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text variant="bodyBold">냉장고털기</Text>
+            <Text variant="bodyBold">{t("냉장고털기")}</Text>
             <Text variant="caption" color={p.muted} numberOfLines={1}>
-              우리 집 재료로 만들 수 있는 요리
+              {t("우리 집 재료로 만들 수 있는 요리")}
             </Text>
           </View>
           <Ionicons name="chevron-forward" size={18} color={p.muted} />
@@ -222,7 +222,7 @@ export default function Home() {
       {/* 인기 레시피 2열 */}
       {!filtered && popular.length ? (
         <View style={{ gap: 12 }}>
-          <SectionHead title="인기 레시피" action="더보기" onAction={() => router.push("/ranking")} />
+          <SectionHead title={t("인기 레시피")} action={t("더보기")} onAction={() => router.push("/ranking")} />
           <CardGrid items={popular} />
         </View>
       ) : null}
@@ -231,13 +231,13 @@ export default function Home() {
         <Pressable
           onPress={() => router.push({ pathname: "/cook/[id]", params: { id: String(cont.id), resume: "1" } })}
           accessibilityRole="button"
-          accessibilityLabel={`이어서 하기, ${cont.title}, ${cont.total}단계 중 ${cont.done + 1}단계`}
+          accessibilityLabel={t("이어서 하기, {title}, {total}단계 중 {n}단계", { title: cont.title, total: cont.total, n: cont.done + 1 })}
           style={[styles.continue, glass(p)]}
         >
           <Cover uri={cont.cover} style={styles.continueImg} rounded={14} />
           <View style={{ flex: 1, gap: 2 }}>
             <Text variant="caption" color={p.muted}>
-              이어서 하기 · {cont.total}단계 중 {cont.done + 1}단계
+              {t("이어서 하기 · {total}단계 중 {n}단계", { total: cont.total, n: cont.done + 1 })}
             </Text>
             <Text variant="bodyBold" numberOfLines={1}>
               {cont.title}
@@ -257,11 +257,11 @@ export default function Home() {
           <Text style={{ fontSize: 22 }}>🫙</Text>
           <View style={{ flex: 1 }}>
             <Text variant="bodyBold" numberOfLines={1}>
-              {batch.name} · {batch.day}일째
+              {batch.name} · {t("{n}일째", { n: batch.day })}
             </Text>
             {batch.nextAction ? (
               <Text variant="caption" color={p.muted} numberOfLines={1}>
-                다음: {batch.nextAction.text}
+                {t("다음: {text}", { text: batch.nextAction.text })}
               </Text>
             ) : null}
           </View>
@@ -270,14 +270,14 @@ export default function Home() {
       ) : null}
 
       <View style={{ gap: 12 }}>
-        <SectionHead title={filtered ? "고른 조건의 레시피" : "더 많은 추천"} />
+        <SectionHead title={filtered ? t("고른 조건의 레시피") : t("더 많은 추천")} />
         {current.loading && !cards ? (
           <CardGridSkeleton />
         ) : current.error && !cards ? (
           offlineSaved.length ? (
             <View style={{ gap: 12 }}>
               <Text variant="body" color={p.muted}>
-                저장한 레시피는 지금도 볼 수 있어요.
+                {t("저장한 레시피는 지금도 볼 수 있어요.")}
               </Text>
               <CardGrid items={offlineSaved} />
             </View>
@@ -289,13 +289,13 @@ export default function Home() {
             <CardGrid items={cards} />
           </FadeIn>
         ) : (
-          <EmptyState title="아직 레시피가 없어요" body="다른 분류나 나라를 골라 볼까요?" />
+          <EmptyState title={t("아직 레시피가 없어요")} body={t("다른 분류나 나라를 골라 볼까요?")} />
         )}
       </View>
 
       {!filtered && (seasonCards.length || term) ? (
         <View style={{ gap: 12 }}>
-          <SectionHead title={`${month}월 제철`} action="더보기" onAction={() => router.push("/seasonal")} />
+          <SectionHead title={t("{month}월 제철", { month })} action={t("더보기")} onAction={() => router.push("/seasonal")} />
           {term ? (
             <Text variant="body" color={p.muted}>
               {term.name} · {term.description}
@@ -314,7 +314,7 @@ export default function Home() {
 
       {!filtered && rank.length ? (
         <View style={{ gap: 12 }}>
-          <SectionHead title="이번 주 인기 순위" action="더보기" onAction={() => router.push("/ranking")} />
+          <SectionHead title={t("이번 주 인기 순위")} action={t("더보기")} onAction={() => router.push("/ranking")} />
           <GlassCard small>
             {rank.slice(0, 5).map((e) => (
               <RankRow key={e.recipe.id} e={e} />
@@ -325,27 +325,27 @@ export default function Home() {
 
       {!filtered && follow.length ? (
         <View style={{ gap: 12 }}>
-          <SectionHead title="팔로우한 크리에이터" action="더보기" onAction={() => router.push("/following")} />
+          <SectionHead title={t("팔로우한 크리에이터")} action={t("더보기")} onAction={() => router.push("/following")} />
           <CardGrid items={follow} />
         </View>
       ) : null}
 
       <View style={{ gap: 12 }}>
-        <SectionHead title="바로 가기" />
+        <SectionHead title={t("바로 가기")} />
         <View style={styles.wrap}>
-          <LinkChip icon="sparkles-outline" label="솥담 AI" onPress={() => router.push("/ai")} />
-          <LinkChip icon="snow-outline" label="냉장고털기" onPress={() => router.navigate("/fridge")} />
-          <LinkChip icon="restaurant-outline" label="내 주방" onPress={() => router.navigate("/kitchen")} />
-          <LinkChip icon="cart-outline" label="장보기" onPress={() => router.push("/shopping")} />
-          <LinkChip icon="calendar-outline" label="식단" onPress={() => router.navigate("/plan")} />
-          <LinkChip icon="film-outline" label="숏폼" onPress={() => router.push("/shorts")} />
-          <LinkChip icon="book-outline" label="가이드" onPress={() => router.push("/guides")} />
-          <LinkChip icon="calculator-outline" label="도구" onPress={() => router.push("/tools")} />
-          <LinkChip icon="chatbubbles-outline" label="커뮤니티" onPress={() => router.push("/community")} />
-          <LinkChip icon="radio-outline" label="라이브" onPress={() => router.push("/lives")} />
-          <LinkChip icon="newspaper-outline" label="매거진" onPress={() => router.push("/magazine")} />
-          <LinkChip icon="play-circle-outline" label="클래스" onPress={() => router.push("/classes")} />
-          <LinkChip icon="ticket-outline" label="체험 예약" onPress={() => router.push("/experiences")} />
+          <LinkChip icon="sparkles-outline" label={t("솥담 AI")} onPress={() => router.push("/ai")} />
+          <LinkChip icon="snow-outline" label={t("냉장고털기")} onPress={() => router.navigate("/fridge")} />
+          <LinkChip icon="restaurant-outline" label={t("내 주방")} onPress={() => router.navigate("/kitchen")} />
+          <LinkChip icon="cart-outline" label={t("장보기")} onPress={() => router.push("/shopping")} />
+          <LinkChip icon="calendar-outline" label={t("식단")} onPress={() => router.navigate("/plan")} />
+          <LinkChip icon="film-outline" label={t("숏폼")} onPress={() => router.push("/shorts")} />
+          <LinkChip icon="book-outline" label={t("가이드")} onPress={() => router.push("/guides")} />
+          <LinkChip icon="calculator-outline" label={t("도구")} onPress={() => router.push("/tools")} />
+          <LinkChip icon="chatbubbles-outline" label={t("커뮤니티")} onPress={() => router.push("/community")} />
+          <LinkChip icon="radio-outline" label={t("라이브")} onPress={() => router.push("/lives")} />
+          <LinkChip icon="newspaper-outline" label={t("매거진")} onPress={() => router.push("/magazine")} />
+          <LinkChip icon="play-circle-outline" label={t("클래스")} onPress={() => router.push("/classes")} />
+          <LinkChip icon="ticket-outline" label={t("체험 예약")} onPress={() => router.push("/experiences")} />
         </View>
       </View>
     </Screen>

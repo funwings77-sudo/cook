@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
+import { t } from "@sotdam/shared";
 import { errorMessage } from "@/lib/api";
 import { login, signup } from "@/lib/session";
 import { PrimaryButton, TextButton } from "@/ui/Button";
@@ -39,18 +40,18 @@ export default function Login() {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <Screen
         back
-        title={mode === "login" ? "로그인" : "가입하기"}
-        headline={mode === "login" ? { soft: "다시 만나서", strong: "반가워요" } : { soft: "솥담과 함께", strong: "요리를 시작해요" }}
-        subtitle={reason ?? "저장하고 기록하려면 로그인이 필요해요."}
-        footer={<PrimaryButton label={mode === "login" ? "로그인" : "가입하고 시작"} onPress={submit} disabled={!valid} loading={busy} />}
+        title={mode === "login" ? t("로그인") : t("가입하기")}
+        headline={mode === "login" ? { soft: t("다시 만나서"), strong: t("반가워요") } : { soft: t("솥담과 함께"), strong: t("요리를 시작해요") }}
+        subtitle={reason ?? t("저장하고 기록하려면 로그인이 필요해요.")}
+        footer={<PrimaryButton label={mode === "login" ? t("로그인") : t("가입하고 시작")} onPress={submit} disabled={!valid} loading={busy} />}
       >
         <View style={{ gap: 12 }}>
           {mode === "signup" ? (
-            <TextInput style={input} placeholder="이름(별명)" placeholderTextColor={p.muted} value={name} onChangeText={setName} accessibilityLabel="이름" />
+            <TextInput style={input} placeholder={t("이름(별명)")} placeholderTextColor={p.muted} value={name} onChangeText={setName} accessibilityLabel={t("이름")} />
           ) : null}
           <TextInput
             style={input}
-            placeholder="이메일"
+            placeholder={t("이메일")}
             placeholderTextColor={p.muted}
             autoCapitalize="none"
             autoComplete="email"
@@ -58,25 +59,25 @@ export default function Login() {
             textContentType="emailAddress"
             value={email}
             onChangeText={setEmail}
-            accessibilityLabel="이메일"
+            accessibilityLabel={t("이메일")}
           />
           <TextInput
             style={input}
-            placeholder="비밀번호(8자 이상)"
+            placeholder={t("비밀번호(8자 이상)")}
             placeholderTextColor={p.muted}
             secureTextEntry
             autoComplete={mode === "login" ? "current-password" : "new-password"}
             textContentType={mode === "login" ? "password" : "newPassword"}
             value={password}
             onChangeText={setPassword}
-            accessibilityLabel="비밀번호"
+            accessibilityLabel={t("비밀번호")}
           />
           {err ? (
             <Text variant="body" color={p.muted} accessibilityRole="alert">
               {err}
             </Text>
           ) : null}
-          <TextButton label={mode === "login" ? "처음이에요 — 가입하기" : "이미 계정이 있어요 — 로그인"} onPress={() => setMode(mode === "login" ? "signup" : "login")} />
+          <TextButton label={mode === "login" ? t("처음이에요 — 가입하기") : t("이미 계정이 있어요 — 로그인")} onPress={() => setMode(mode === "login" ? "signup" : "login")} />
         </View>
       </Screen>
     </KeyboardAvoidingView>

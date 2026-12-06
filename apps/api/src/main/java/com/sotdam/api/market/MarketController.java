@@ -110,6 +110,25 @@ public class MarketController {
         return out;
     }
 
+    public record ThemeCount(String theme, long count) {}
+
+    /** 테마별 레시피 수(나라를 주면 그 나라 안에서) — 찾기 화면 테마 칩 */
+    @GetMapping("/recipes/themes")
+    @Transactional(readOnly = true)
+    public List<ThemeCount> themes(@RequestParam(required = false) String country) {
+        boolean adult = adult();
+        Map<String, long[]> counts = new LinkedHashMap<>();
+        for (String c : com.sotdam.api.recipe.RecipeThemes.CODES) counts.put(c, new long[1]);
+        for (Recipe r : recipes.findByStatus("PUBLISHED")) {
+            if (!adult && r.isAdultOnly()) continue;
+            if (country != null && !country.isBlank() && !country.equalsIgnoreCase(r.getCountry())) continue;
+            for (String t : r.themeList()) { long[] c = counts.get(t); if (c != null) c[0]++; }
+        }
+        List<ThemeCount> out = new ArrayList<>();
+        counts.forEach((k, v) -> { if (v[0] > 0) out.add(new ThemeCount(k, v[0])); });
+        return out;
+    }
+
     public record RegionBody(String region) {}
 
     @PutMapping("/studio/recipes/{recipeId}/region")

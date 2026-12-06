@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import type { MyCoupon, Promotion, SponsorLabel } from "@sotdam/shared";
-import { won } from "@sotdam/shared";
+import { won, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
@@ -12,7 +12,7 @@ import { dateText } from "@/lib/format";
 
 /** '광고' 표기(표시광고법). 판촉 쿠폰·협찬 레시피·광고 자리에서 빼지 않는다. */
 export function AdLabel({ className = "" }: { className?: string }) {
-  return <span className={`inline-flex items-center rounded-full border border-line bg-paper px-2 text-[12px] font-bold leading-5 text-fg ${className}`}>광고</span>;
+  return <span className={`inline-flex items-center rounded-full border border-line bg-paper px-2 text-[12px] font-bold leading-5 text-fg ${className}`}>{t("광고")}</span>;
 }
 
 /** 협찬 레시피 표시: "광고 · {브랜드} 협찬" */
@@ -20,14 +20,14 @@ export function SponsorBadge({ sponsor, className = "", overlay }: { sponsor?: S
   if (!sponsor) return null;
   return (
     <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-bold ${overlay ? "on-photo" : "border border-line text-fg"} ${className}`}>
-      {sponsor.label ?? "광고"} · {sponsor.brand} 협찬
+      {sponsor.label ?? t("광고")} · {t("{brand} 협찬", { brand: sponsor.brand })}
     </span>
   );
 }
 
 /** 체험단 표시(무상 제공 고지) */
 export function TesterBadge({ className = "" }: { className?: string }) {
-  return <span className={`inline-flex items-center rounded-full bg-tile-butter px-2 text-[12px] font-bold leading-5 text-fg ${className}`}>체험단</span>;
+  return <span className={`inline-flex items-center rounded-full bg-tile-butter px-2 text-[12px] font-bold leading-5 text-fg ${className}`}>{t("체험단")}</span>;
 }
 
 /** 별점 표시(읽기 전용) */
@@ -38,7 +38,7 @@ export function Stars({ value, count, className = "" }: { value?: number; count?
       <span aria-hidden className="text-star">★</span>
       <span className="font-semibold text-fg">{(value ?? 0).toFixed(1)}</span>
       {count !== undefined && <span>({count})</span>}
-      <span className="sr-only">별점 {(value ?? 0).toFixed(1)}점, 리뷰 {count ?? 0}개</span>
+      <span className="sr-only">{t("별점 {score}점, 리뷰 {count}개", { score: (value ?? 0).toFixed(1), count: count ?? 0 })}</span>
     </span>
   );
 }
@@ -49,7 +49,7 @@ export function ScoreSlider({ label, value, onChange, max = 5 }: { label: string
     <label className="block">
       <span className="flex items-center justify-between text-[15px] font-bold"><span>{label}</span><span aria-hidden className="text-muted">{value} / {max}</span></span>
       <input type="range" min={0} max={max} step={1} value={value} onChange={(e) => onChange(Number(e.target.value))}
-        aria-valuetext={`${value}점`} className="h-12 w-full accent-olive" />
+        aria-valuetext={t("{n}점", { n: value })} className="h-12 w-full accent-olive" />
     </label>
   );
 }
@@ -57,16 +57,16 @@ export function ScoreSlider({ label, value, onChange, max = 5 }: { label: string
 /** 남은 시간 "2일 3시간 남음" / "12:30 남음". 1초마다 갱신. */
 export function useNow(intervalMs = 1000) {
   const [now, setNow] = useState(() => Date.now());
-  useEffect(() => { const t = setInterval(() => setNow(Date.now()), intervalMs); return () => clearInterval(t); }, [intervalMs]);
+  useEffect(() => { const tm = setInterval(() => setNow(Date.now()), intervalMs); return () => clearInterval(tm); }, [intervalMs]);
   return now;
 }
 export function remainText(ms: number): string {
-  if (ms <= 0) return "곧 시작";
+  if (ms <= 0) return t("곧 시작");
   const s = Math.floor(ms / 1000);
   const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
-  if (d > 0) return `${d}일 ${h}시간 남음`;
-  if (h > 0) return `${h}시간 ${m}분 남음`;
-  return `${m}:${String(r).padStart(2, "0")} 남음`;
+  if (d > 0) return t("{d}일 {h}시간 남음", { d, h });
+  if (h > 0) return t("{h}시간 {m}분 남음", { h, m });
+  return t("{time} 남음", { time: `${m}:${String(r).padStart(2, "0")}` });
 }
 export function Countdown({ to, className = "" }: { to: string; className?: string }) {
   const now = useNow(1000);
@@ -84,7 +84,7 @@ export function StatusPill({ children, tone = "plain" }: { children: ReactNode; 
  * 판촉 쿠폰 칩: 레시피 재료(recipeId)나 상품(productId)에 걸린 쿠폰을 보여 주고 '받기'.
  * 항상 '광고' 표기. 쿠폰이 없거나 못 불러오면 조용히 숨긴다(본문을 가리지 않게).
  */
-export function CouponChips({ recipeId, productId, className = "", title = "받을 수 있는 쿠폰" }: { recipeId?: number; productId?: number; className?: string; title?: string }) {
+export function CouponChips({ recipeId, productId, className = "", title = t("받을 수 있는 쿠폰") }: { recipeId?: number; productId?: number; className?: string; title?: string }) {
   const { user, ready } = useAuth();
   const q = useAsync(() => api.promotions.list({ recipeId, productId }), [recipeId, productId, user?.id], ready);
   const [claimed, setClaimed] = useState<Record<number, boolean>>({});
@@ -99,10 +99,10 @@ export function CouponChips({ recipeId, productId, className = "", title = "받�
     try {
       await api.promotions.claim(p.id);
       setClaimed((c) => ({ ...c, [p.id]: true }));
-      setMsg("쿠폰을 받았어요. 주문할 때 고를 수 있어요.");
+      setMsg(t("쿠폰을 받았어요. 주문할 때 고를 수 있어요."));
     } catch (e) {
       const code = (e as { body?: { code?: string } })?.body?.code;
-      setMsg(code === "SOLD_OUT" ? "쿠폰이 다 나갔어요." : errorKind(e) === "unauthorized" ? "로그인이 필요해요." : errorMessage(e));
+      setMsg(code === "SOLD_OUT" ? t("쿠폰이 다 나갔어요.") : errorKind(e) === "unauthorized" ? t("로그인이 필요해요.") : errorMessage(e));
     } finally { setBusy(null); }
   }
 
@@ -117,18 +117,18 @@ export function CouponChips({ recipeId, productId, className = "", title = "받�
               <span className="min-w-0 flex-1">
                 <span className="block text-[15px] font-semibold leading-snug">{p.title}</span>
                 <span className="block text-[13px] text-muted">
-                  {p.brand.displayName} · {won(p.discountKrw)} 할인{p.minQty > 1 ? ` · ${p.minQty}개 이상` : ""} · {dateText(p.endsAt)}까지{p.remaining <= 20 ? ` · ${p.remaining}장 남음` : ""}
+                  {p.brand.displayName} · {t("{price} 할인", { price: won(p.discountKrw) })}{p.minQty > 1 ? ` · ${t("{n}개 이상", { n: p.minQty })}` : ""} · {t("{date}까지", { date: dateText(p.endsAt) })}{p.remaining <= 20 ? ` · ${t("{n}장 남음", { n: p.remaining })}` : ""}
                 </span>
               </span>
               <button type="button" onClick={() => claim(p)} disabled={got || busy === p.id || p.remaining <= 0}
                 className={`min-h-12 shrink-0 rounded-full px-4 text-[14px] font-bold disabled:opacity-60 ${got ? "bg-stone text-muted" : "bg-sage text-on-sage"}`}>
-                {got ? "받았어요" : p.remaining <= 0 ? "다 나갔어요" : busy === p.id ? "받는 중…" : "받기"}
+                {got ? t("받았어요") : p.remaining <= 0 ? t("다 나갔어요") : busy === p.id ? t("받는 중…") : t("받기")}
               </button>
             </li>
           );
         })}
       </ul>
-      {msg && <p role="status" className="mt-2 text-[14px] font-semibold">{msg} {msg.startsWith("쿠폰을 받") && <Link href="/me/coupons" className="underline">내 쿠폰</Link>}</p>}
+      {msg && <p role="status" className="mt-2 text-[14px] font-semibold">{msg} {msg === t("쿠폰을 받았어요. 주문할 때 고를 수 있어요.") && <Link href="/me/coupons" className="underline">{t("내 쿠폰")}</Link>}</p>}
     </section>
   );
 }
@@ -160,7 +160,7 @@ export function useCouponPicker(lines: { productId: number; qty: number }[], ena
   }
   const node = !enabled || q.loading || q.error || !usable.length ? null : (
     <fieldset className="mt-3 rounded-[14px] glass p-3">
-      <legend className="flex items-center gap-2 px-1 text-[14px] font-bold">쓸 수 있는 쿠폰 <AdLabel /></legend>
+      <legend className="flex items-center gap-2 px-1 text-[14px] font-bold">{t("쓸 수 있는 쿠폰")} <AdLabel /></legend>
       <ul className="space-y-1">
         {usable.map((c) => (
           <li key={c.id}>
@@ -168,7 +168,7 @@ export function useCouponPicker(lines: { productId: number; qty: number }[], ena
               <input type="checkbox" checked={valid.includes(c.id)} onChange={() => toggle(c)} className="h-5 w-5 accent-olive" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[14px] font-semibold">{c.promotion.title}</span>
-                <span className="block text-[12px] text-muted">{c.promotion.product.title} · {dateText(c.expiresAt)}까지</span>
+                <span className="block text-[12px] text-muted">{c.promotion.product.title} · {t("{date}까지", { date: dateText(c.expiresAt) })}</span>
               </span>
               <span className="text-[14px] font-bold">−{won(c.promotion.discountKrw)}</span>
             </label>

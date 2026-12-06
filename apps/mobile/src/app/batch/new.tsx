@@ -13,13 +13,14 @@ import { Field, NumField, num } from "@/ui/Field";
 import { Screen } from "@/ui/Screen";
 import { Text } from "@/ui/Text";
 import { glass, radius, usePalette } from "@/ui/theme";
+import { t, tk } from "@sotdam/shared";
 
 const IDEAS: Partial<Record<BatchKind, string[]>> = {
-  KIMCHI: ["배추김치", "깍두기", "백김치"],
-  JANG: ["된장", "고추장"],
-  SOURDOUGH_STARTER: ["호밀 스타터", "통밀 르방"],
-  MAKGEOLLI: ["단양주 막걸리", "이양주"],
-  KOMBUCHA: ["홍차 콤부차"],
+  KIMCHI: [tk("배추김치"), tk("깍두기"), tk("백김치")],
+  JANG: [tk("된장"), tk("고추장")],
+  SOURDOUGH_STARTER: [tk("호밀 스타터"), tk("통밀 르방")],
+  MAKGEOLLI: [tk("단양주 막걸리"), tk("이양주")],
+  KOMBUCHA: [tk("홍차 콤부차")],
 };
 const FEEDS = [12, 24, 48];
 
@@ -64,7 +65,7 @@ export default function NewBatch() {
         router.replace({ pathname: "/paywall", params: { reason: "batch" } });
         return;
       }
-      setErr(k === "adult" ? "술 기록은 성인 확인 뒤에 할 수 있어요." : errorMessage(e));
+      setErr(k === "adult" ? t("술 기록은 성인 확인 뒤에 할 수 있어요.") : errorMessage(e));
     } finally {
       setBusy(false);
     }
@@ -72,75 +73,75 @@ export default function NewBatch() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <Screen back title="새 병" headline={{ soft: "오늘부터", strong: "새 병을 담가요" }} subtitle="무엇을 담갔나요? 날짜를 세고 할 일을 알려 드려요." footer={<PrimaryButton label="오늘부터 시작" onPress={create} disabled={!name.trim()} loading={busy} />}>
-        <Text variant="bodyBold">종류</Text>
+      <Screen back title={t("새 병")} headline={{ soft: t("오늘부터"), strong: t("새 병을 담가요") }} subtitle={t("무엇을 담갔나요? 날짜를 세고 할 일을 알려 드려요.")} footer={<PrimaryButton label={t("오늘부터 시작")} onPress={create} disabled={!name.trim()} loading={busy} />}>
+        <Text variant="bodyBold">{t("종류")}</Text>
         <View style={styles.wrap}>
           {kinds.map((k) => (
             <Chip key={k} label={batchKindLabel[k]} emoji={batchEmoji(k)} selected={kind === k} onPress={() => setKind(k)} />
           ))}
         </View>
         {!adult ? (
-          <TextButton label="막걸리·과실주 같은 술은 성인 확인 뒤에 기록할 수 있어요" onPress={() => router.push("/adult-verify")} />
+          <TextButton label={t("막걸리·과실주 같은 술은 성인 확인 뒤에 기록할 수 있어요")} onPress={() => router.push("/adult-verify")} />
         ) : null}
 
-        <Field label="이름" placeholder="예: 배추김치" value={name} onChangeText={setName} maxLength={40} />
+        <Field label={t("이름")} placeholder={t("예: 배추김치")} value={name} onChangeText={setName} maxLength={40} />
         {IDEAS[kind] ? (
           <View style={styles.wrap}>
             {IDEAS[kind]!.map((i) => (
-              <Chip key={i} label={i} selected={name === i} onPress={() => setName(i)} />
+              <Chip key={i} label={t(i)} selected={name === t(i)} onPress={() => setName(t(i))} />
             ))}
           </View>
         ) : null}
 
         {starter ? (
           <View style={{ gap: 8 }}>
-            <Text variant="bodyBold">먹이 주기</Text>
+            <Text variant="bodyBold">{t("먹이 주기")}</Text>
             <View style={styles.wrap}>
               {FEEDS.map((h) => (
-                <Chip key={h} label={h === 24 ? "하루에 한 번" : h === 12 ? "12시간마다" : "이틀에 한 번"} selected={feed === h} onPress={() => setFeed(h)} />
+                <Chip key={h} label={h === 24 ? t("하루에 한 번") : h === 12 ? t("12시간마다") : t("이틀에 한 번")} selected={feed === h} onPress={() => setFeed(h)} />
               ))}
             </View>
             <Text variant="caption" color={p.muted}>
-              먹이 줄 시간이 되면 알림으로 알려 드려요.
+              {t("먹이 줄 시간이 되면 알림으로 알려 드려요.")}
             </Text>
           </View>
         ) : null}
 
         {gravity ? (
           <View style={{ gap: 8 }}>
-            <Text variant="bodyBold">비중계가 있다면 (안 써도 돼요)</Text>
+            <Text variant="bodyBold">{t("비중계가 있다면 (안 써도 돼요)")}</Text>
             <View style={styles.two}>
               <View style={{ flex: 1 }}>
-                <NumField label="처음 비중(OG)" value={og} onChange={setOg} placeholder="예: 1.080" />
+                <NumField label={t("처음 비중(OG)")} value={og} onChange={setOg} placeholder={t("예: 1.080")} />
               </View>
               <View style={{ flex: 1 }}>
-                <NumField label="목표 비중(FG)" value={fg} onChange={setFg} placeholder="예: 1.000" />
+                <NumField label={t("목표 비중(FG)")} value={fg} onChange={setFg} placeholder={t("예: 1.000")} />
               </View>
             </View>
             <Text variant="caption" color={p.muted}>
-              비중을 적으면 도수와 발효 흐름을 추정해 드려요.
+              {t("비중을 적으면 도수와 발효 흐름을 추정해 드려요.")}
             </Text>
           </View>
         ) : null}
 
-        <TextButton label={more ? "내 일정 닫기" : "내 일정 직접 쓰기 (자세히)"} onPress={() => setMore(!more)} />
+        <TextButton label={more ? t("내 일정 닫기") : t("내 일정 직접 쓰기 (자세히)")} onPress={() => setMore(!more)} />
         {more ? (
           <View style={[styles.box, glass(p)]}>
             <Text variant="caption" color={p.muted}>
-              비워 두면 종류에 맞는 기본 일정을 써요.
+              {t("비워 두면 종류에 맞는 기본 일정을 써요.")}
             </Text>
             {steps.map((s, i) => (
               <View key={i} style={styles.stepRow}>
                 <View style={{ width: 90 }}>
-                  <NumField label="며칠 뒤" value={s.afterDays} onChange={(v) => setSteps((l) => l.map((x, k) => (k === i ? { ...x, afterDays: v } : x)))} decimal={false} />
+                  <NumField label={t("며칠 뒤")} value={s.afterDays} onChange={(v) => setSteps((l) => l.map((x, k) => (k === i ? { ...x, afterDays: v } : x)))} decimal={false} />
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Field label="할 일" value={s.text} onChangeText={(t) => setSteps((l) => l.map((x, k) => (k === i ? { ...x, text: t } : x)))} placeholder="예: 맛보고 냉장고로" />
+                  <Field label={t("할 일")} value={s.text} onChangeText={(v) => setSteps((l) => l.map((x, k) => (k === i ? { ...x, text: v } : x)))} placeholder={t("예: 맛보고 냉장고로")} />
                 </View>
-                <IconButton icon="close" label={`${i + 1}번째 일정 빼기`} onPress={() => setSteps((l) => l.filter((_, k) => k !== i))} />
+                <IconButton icon="close" label={t("{n}번째 일정 빼기", { n: i + 1 })} onPress={() => setSteps((l) => l.filter((_, k) => k !== i))} />
               </View>
             ))}
-            <SecondaryButton label="일정 더하기" icon="add" onPress={() => setSteps((l) => [...l, { afterDays: String((l.length + 1) * 2), text: "" }])} />
+            <SecondaryButton label={t("일정 더하기")} icon="add" onPress={() => setSteps((l) => [...l, { afterDays: String((l.length + 1) * 2), text: "" }])} />
           </View>
         ) : null}
 

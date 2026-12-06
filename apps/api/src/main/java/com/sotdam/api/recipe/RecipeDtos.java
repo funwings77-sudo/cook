@@ -36,7 +36,9 @@ public final class RecipeDtos {
                              // v4(S2) 페어링용 맛 태그(재료로 자동 판정)
                              List<String> flavors,
                              // v6 공개 레시피 출처 · 공식 1인분 열량(식약처) · 조리법
-                             RecipeSource source, Integer officialKcal, String cookingMethod) {}
+                             RecipeSource source, Integer officialKcal, String cookingMethod,
+                             // 테마(향토요리·정밀 레시피…)
+                             List<String> themes) {}
 
     /** v6: 레시피 출처(공개 데이터·퍼블릭 도메인). 크리에이터 레시피는 null. translated = 영어 원문을 솥담이 번역한 레시피 */
     public record RecipeSource(String kind, String name, String license, String url, String attribution, Boolean translated) {
@@ -75,7 +77,9 @@ public final class RecipeDtos {
                                List<String> flavors,
                                // v6
                                RecipeSource source, Integer officialKcal, String cookingMethod, Original original, List<String> tips,
-                               Boolean minutesEstimated) {}
+                               Boolean minutesEstimated,
+                               // 테마
+                               List<String> themes) {}
 
     /** 스튜디오 작성·수정 요청 */
     public record RecipeInput(String title, String summary, String country, String category, String level, Integer minutes,

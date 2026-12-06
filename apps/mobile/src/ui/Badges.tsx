@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { StyleSheet, View } from "react-native";
-import { won, type RecipeCard } from "@sotdam/shared";
+import { t, won, type RecipeCard } from "@sotdam/shared";
 import { allergenLabel, dietLabel } from "@/lib/labels";
 import { Text } from "./Text";
 import { glass, r5, usePalette } from "./theme";
@@ -20,12 +20,12 @@ export function Pill({ label, strong }: { label: string; strong?: boolean }) {
 /** 카드용: 1인분 재료비(추정) · 식단 1개 · 알레르기 요약. */
 export const RecipeBadges = memo(function RecipeBadges({ r, compact }: { r: RecipeCard & { costTotalKrw?: number }; compact?: boolean }) {
   const out: { k: string; label: string; strong?: boolean }[] = [];
-  if (r.costTotalKrw) out.push({ k: "total", label: `재료비 ${won(r.costTotalKrw)} 추정` });
-  else if (r.costPerServingKrw) out.push({ k: "cost", label: `1인분 ${won(r.costPerServingKrw)} 추정` });
+  if (r.costTotalKrw) out.push({ k: "total", label: t("재료비 {price} 추정", { price: won(r.costTotalKrw) }) });
+  else if (r.costPerServingKrw) out.push({ k: "cost", label: t("1인분 {price} 추정", { price: won(r.costPerServingKrw) }) });
   if (r.diets?.length) out.push({ k: "diet", label: dietLabel[r.diets[0]], strong: true });
   if (r.allergens?.length && !compact) {
     const first = allergenLabel[r.allergens[0]];
-    out.push({ k: "al", label: `알레르기 ${first}${r.allergens.length > 1 ? ` 외 ${r.allergens.length - 1}` : ""}` });
+    out.push({ k: "al", label: r.allergens.length > 1 ? t("알레르기 {first} 외 {n}", { first, n: r.allergens.length - 1 }) : t("알레르기 {first}", { first }) });
   }
   if (!out.length) return null;
   return (

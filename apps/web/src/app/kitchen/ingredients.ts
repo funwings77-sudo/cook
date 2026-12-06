@@ -1,11 +1,13 @@
+import { tk } from "@sotdam/shared";
+
 /** 가진 재료 그림 격자용 기본 재료 24개. */
 export const PANTRY_ITEMS: { name: string; emoji: string }[] = [
-  { name: "달걀", emoji: "🥚" }, { name: "쌀", emoji: "🍚" }, { name: "양파", emoji: "🧅" }, { name: "마늘", emoji: "🧄" },
-  { name: "대파", emoji: "🌱" }, { name: "감자", emoji: "🥔" }, { name: "당근", emoji: "🥕" }, { name: "토마토", emoji: "🍅" },
-  { name: "버섯", emoji: "🍄" }, { name: "배추", emoji: "🥬" }, { name: "오이", emoji: "🥒" }, { name: "고추", emoji: "🌶️" },
-  { name: "돼지고기", emoji: "🥓" }, { name: "소고기", emoji: "🥩" }, { name: "닭고기", emoji: "🍗" }, { name: "새우", emoji: "🦐" },
-  { name: "우유", emoji: "🥛" }, { name: "버터", emoji: "🧈" }, { name: "치즈", emoji: "🧀" }, { name: "밀가루", emoji: "🌾" },
-  { name: "설탕", emoji: "🍬" }, { name: "간장", emoji: "🫙" }, { name: "레몬", emoji: "🍋" }, { name: "국수", emoji: "🍜" },
+  { name: tk("달걀"), emoji: "🥚" }, { name: tk("쌀"), emoji: "🍚" }, { name: tk("양파"), emoji: "🧅" }, { name: tk("마늘"), emoji: "🧄" },
+  { name: tk("대파"), emoji: "🌱" }, { name: tk("감자"), emoji: "🥔" }, { name: tk("당근"), emoji: "🥕" }, { name: tk("토마토"), emoji: "🍅" },
+  { name: tk("버섯"), emoji: "🍄" }, { name: tk("배추"), emoji: "🥬" }, { name: tk("오이"), emoji: "🥒" }, { name: tk("고추"), emoji: "🌶️" },
+  { name: tk("돼지고기"), emoji: "🥓" }, { name: tk("소고기"), emoji: "🥩" }, { name: tk("닭고기"), emoji: "🍗" }, { name: tk("새우"), emoji: "🦐" },
+  { name: tk("우유"), emoji: "🥛" }, { name: tk("버터"), emoji: "🧈" }, { name: tk("치즈"), emoji: "🧀" }, { name: tk("밀가루"), emoji: "🌾" },
+  { name: tk("설탕"), emoji: "🍬" }, { name: tk("간장"), emoji: "🫙" }, { name: tk("레몬"), emoji: "🍋" }, { name: tk("국수"), emoji: "🍜" },
 ];
 
 const GROUPS: { name: string; words: string[] }[] = [

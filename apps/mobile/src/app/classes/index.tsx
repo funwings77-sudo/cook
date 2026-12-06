@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { FlashList } from "@shopify/flash-list";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { levelLabel, won, type ClassCourse } from "@sotdam/shared";
+import { levelLabel, t, won, type ClassCourse } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { minutesLabel } from "@/lib/recipes";
 import { useAsync } from "@/lib/useAsync";
@@ -31,9 +31,9 @@ export default function Classes() {
             {item.title}
           </Text>
           <Text variant="caption" color={p.muted}>
-            {item.creator.displayName} · {item.lessons}강 · {minutesLabel(item.minutes)} · {levelLabel[item.level]}
+            {item.creator.displayName} · {t("{n}강", { n: item.lessons })} · {minutesLabel(item.minutes)} · {levelLabel[item.level]}
           </Text>
-          <Text variant="caption">{item.includedInMaster ? "마스터 구독에 포함" : won(item.priceKrw)}</Text>
+          <Text variant="caption">{item.includedInMaster ? t("마스터 구독에 포함") : won(item.priceKrw)}</Text>
         </View>
       </Pressable>
     ),
@@ -51,10 +51,10 @@ export default function Classes() {
         contentContainerStyle={{ paddingHorizontal: space.screenX, paddingBottom: insets.bottom + 24 }}
         ListHeaderComponent={
           <View style={{ gap: 12, paddingBottom: 16 }}>
-            <ScreenHeader back title="클래스" headline={{ soft: "셰프와 장인에게", strong: "차근차근 배워요" }} />
+            <ScreenHeader back title={t("클래스")} headline={{ soft: t("셰프와 장인에게"), strong: t("차근차근 배워요") }} />
             {list.loading ? <Skeleton height={100} /> : null}
             {list.error ? <ErrorState error={list.error} onRetry={list.reload} /> : null}
-            {list.data && !list.data.length ? <EmptyState title="아직 열린 클래스가 없어요" /> : null}
+            {list.data && !list.data.length ? <EmptyState title={t("아직 열린 클래스가 없어요")} /> : null}
           </View>
         }
       />

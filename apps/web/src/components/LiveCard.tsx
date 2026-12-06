@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { LiveSession } from "@sotdam/shared";
-import { won } from "@sotdam/shared";
+import { won, t } from "@sotdam/shared";
 import { dateTimeText, level, minutesText } from "@/lib/format";
 import { liveAccessLabel, liveStatusLabel } from "@/lib/labels";
 import { Cover } from "./Cover";
@@ -10,8 +10,8 @@ import { Countdown, StatusPill } from "./v4ui";
 
 /** 라이브 가격 표시: 0원이면 무료, 마스터 포함이면 함께 적는다. */
 export function livePriceText(l: LiveSession): string {
-  if (l.priceKrw <= 0) return "무료";
-  return `${won(l.priceKrw)}${l.includedInMaster ? " · 마스터 패스 무료" : ""}`;
+  if (l.priceKrw <= 0) return t("무료");
+  return `${won(l.priceKrw)}${l.includedInMaster ? ` · ${t("마스터 패스 무료")}` : ""}`;
 }
 
 /** 입장 버튼이 열리는 때: 시작 10분 전부터 끝날 때까지 */
@@ -28,12 +28,12 @@ export function LiveCard({ l }: { l: LiveSession }) {
     <Link href={`/lives/${l.id}`} className="glass group flex gap-4 rounded-[18px] p-3 shadow-soft">
       <div className="relative aspect-[4/3] w-32 shrink-0 overflow-hidden rounded-[14px]">
         <Cover src={l.coverUrl} alt={l.title} iconSize={28} />
-        {l.status === "LIVE" && <span className="absolute left-2 top-2 rounded-full bg-inverse px-2 text-[12px] font-bold leading-5 text-inverse-fg">● 방송 중</span>}
+        {l.status === "LIVE" && <span className="absolute left-2 top-2 rounded-full bg-inverse px-2 text-[12px] font-bold leading-5 text-inverse-fg">● {t("방송 중")}</span>}
       </div>
       <div className="min-w-0 flex-1 py-1">
         <div className="flex flex-wrap gap-1.5">
           {l.status !== "SCHEDULED" && l.status !== "LIVE" && <StatusPill>{liveStatusLabel[l.status]}</StatusPill>}
-          {l.rsvpByMe && <StatusPill tone="ok">신청함</StatusPill>}
+          {l.rsvpByMe && <StatusPill tone="ok">{t("신청함")}</StatusPill>}
           {l.access !== "LOCKED" && l.priceKrw > 0 && <StatusPill>{liveAccessLabel[l.access]}</StatusPill>}
         </div>
         <h3 className="mt-1 line-clamp-2 font-serif text-[17px] font-bold leading-snug">{l.title}</h3>

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, TextInput, View, useWindowDimensions } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { won, type MealEntry, type MealPlan, type MealSlot, type RecipeCard } from "@sotdam/shared";
+import { t, tk, won, type MealEntry, type MealPlan, type MealSlot, type RecipeCard } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { MEAL_SLOTS, mealSlotLabel } from "@/lib/labels";
@@ -38,12 +38,13 @@ const addDays = (s: string, n: number) => {
   d.setDate(d.getDate() + n);
   return ymd(d);
 };
-const WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"];
-const NTH = ["첫째", "둘째", "셋째", "넷째", "다섯째"];
+const WEEKDAYS = [tk("월"), tk("화"), tk("수"), tk("목"), tk("금"), tk("토"), tk("일")];
+const NTH = [tk("첫째"), tk("둘째"), tk("셋째"), tk("넷째"), tk("다섯째")];
 /** "12월 첫째 주": 그 주 목요일이 속한 달 기준. */
 function weekLabel(monday: string) {
   const thu = parse(addDays(monday, 3));
-  return `${thu.getMonth() + 1}월 ${NTH[Math.floor((thu.getDate() - 1) / 7)] ?? ""} 주`;
+  const nth = NTH[Math.floor((thu.getDate() - 1) / 7)];
+  return t("{m}월 {nth} 주", { m: thu.getMonth() + 1, nth: nth ? t(nth) : "" });
 }
 /** 지금 시각의 끼니(오늘 줄 강조용). */
 function slotNow(d = new Date()): MealSlot {
@@ -92,14 +93,14 @@ export function WeeklyPlan({ back }: { back?: boolean }) {
   const topBar = (
     <TopBar
       back={back}
-      right={<IconCircle icon="calendar-outline" label={isThisWeek ? "이번 주" : "이번 주로 돌아가기"} onPress={() => setWeek(thisWeek)} />}
+      right={<IconCircle icon="calendar-outline" label={isThisWeek ? t("이번 주") : t("이번 주로 돌아가기")} onPress={() => setWeek(thisWeek)} />}
     />
   );
 
   if (!user) {
     return (
-      <Screen tabs={!back} topBar={topBar} headline={{ strong: "주간 식단" }} subtitle="한 주 끼니를 한눈에 짜요">
-        <EmptyState icon="calendar-outline" title="로그인하면 식단을 짤 수 있어요" action={<SecondaryButton label="로그인" onPress={() => requireLogin("식단은 로그인하면 쓸 수 있어요.")} />} />
+      <Screen tabs={!back} topBar={topBar} headline={{ strong: t("주간 식단") }} subtitle={t("한 주 끼니를 한눈에 짜요")}>
+        <EmptyState icon="calendar-outline" title={t("로그인하면 식단을 짤 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => requireLogin(t("식단은 로그인하면 쓸 수 있어요."))} />} />
         <ShoppingCard />
       </Screen>
     );
@@ -133,7 +134,7 @@ export function WeeklyPlan({ back }: { back?: boolean }) {
       const list = await api.mealPlan.toShopping(week);
       if (shoppingV3.get().pending.length === 0) shoppingV3.set((s) => ({ ...s, list, syncedAt: new Date().toISOString(), ownerId: user.id }));
       haptic.success();
-      setMsg("이 주 재료를 장보기 리스트에 넣었어요.");
+      setMsg(t("이 주 재료를 장보기 리스트에 넣었어요."));
     } catch (e) {
       setMsg(errorMessage(e));
     } finally {
@@ -149,15 +150,15 @@ export function WeeklyPlan({ back }: { back?: boolean }) {
       <View style={styles.titleRow}>
         <View style={{ flex: 1 }}>
           <Text variant="display" accessibilityRole="header">
-            주간 식단
+            {t("주간 식단")}
           </Text>
           <Text variant="body" color={p.muted}>
             {weekLabel(week)}
-            {isThisWeek ? " · 이번 주" : ""}
+            {isThisWeek ? t(" · 이번 주") : ""}
           </Text>
         </View>
-        <IconCircle icon="chevron-back" label="지난주" onPress={() => setWeek(addDays(week, -7))} />
-        <IconCircle icon="chevron-forward" label="다음 주" onPress={() => setWeek(addDays(week, 7))} />
+        <IconCircle icon="chevron-back" label={t("지난주")} onPress={() => setWeek(addDays(week, -7))} />
+        <IconCircle icon="chevron-forward" label={t("다음 주")} onPress={() => setWeek(addDays(week, 7))} />
       </View>
 
       {res.loading && !plan ? (
@@ -172,9 +173,9 @@ export function WeeklyPlan({ back }: { back?: boolean }) {
               {days.map((d, i) => {
                 const isToday = d === today;
                 return (
-                  <View key={d} style={[styles.dayHead, { width: col }]} accessible accessibilityLabel={`${WEEKDAYS[i]}요일 ${parse(d).getDate()}일${isToday ? ", 오늘" : ""}`}>
+                  <View key={d} style={[styles.dayHead, { width: col }]} accessible accessibilityLabel={`${t("{wd}요일 {d}일", { wd: t(WEEKDAYS[i]), d: parse(d).getDate() })}${isToday ? t(", 오늘") : ""}`}>
                     <Text variant="caption" color={isToday ? p.accent : p.muted} style={isToday ? { fontFamily: fonts.bold } : undefined}>
-                      {WEEKDAYS[i]}
+                      {t(WEEKDAYS[i])}
                     </Text>
                     <Text variant="bodyBold" color={isToday ? p.text : p.muted} style={{ fontSize: 15 }}>
                       {parse(d).getDate()}
@@ -192,13 +193,13 @@ export function WeeklyPlan({ back }: { back?: boolean }) {
                 <View key={slot} style={[styles.slotCard, glass(p), current && { borderColor: p.accent, borderWidth: 1.5 }]}>
                   <Text variant="caption" color={current ? p.accent : p.muted} style={styles.slotLabel}>
                     {mealSlotLabel[slot]}
-                    {current ? " · 지금" : ""}
+                    {current ? t(" · 지금") : ""}
                   </Text>
                   <View style={styles.slotRow}>
                     {days.map((d, i) => {
                       const meals = mealsOf(d, slot);
                       const m = meals[0];
-                      const label = `${WEEKDAYS[i]}요일 ${mealSlotLabel[slot]}`;
+                      const label = t("{wd}요일 {slot}", { wd: t(WEEKDAYS[i]), slot: mealSlotLabel[slot] });
                       return (
                         <Pressable
                           key={d}
@@ -207,7 +208,7 @@ export function WeeklyPlan({ back }: { back?: boolean }) {
                             setCell({ date: d, slot, meals });
                           }}
                           accessibilityRole="button"
-                          accessibilityLabel={m ? `${label}, ${meals.map((x) => x.recipe.title).join(", ")}` : `${label}, 비어 있음. 눌러서 넣기`}
+                          accessibilityLabel={m ? `${label}, ${meals.map((x) => x.recipe.title).join(", ")}` : t("{label}, 비어 있음. 눌러서 넣기", { label })}
                           style={({ pressed }) => [styles.cell, { width: col, opacity: pressed ? 0.7 : 1 }]}
                         >
                           {m ? (
@@ -242,19 +243,19 @@ export function WeeklyPlan({ back }: { back?: boolean }) {
 
       {plan && hasMeals ? (
         <View style={[styles.totals, glass(p)]}>
-          <Total label="재료비(추정)" value={won(plan.totals.costKrw)} />
-          <Total label="하루 평균" value={plan.totals.kcalPerDayAvg ? `${Math.round(plan.totals.kcalPerDayAvg)}kcal` : "-"} />
-          <Total label="레시피" value={`${plan.totals.recipes}개`} />
+          <Total label={t("재료비(추정)")} value={won(plan.totals.costKrw)} />
+          <Total label={t("하루 평균")} value={plan.totals.kcalPerDayAvg ? `${Math.round(plan.totals.kcalPerDayAvg)}kcal` : "-"} />
+          <Total label={t("레시피")} value={t("{n}개", { n: plan.totals.recipes })} />
         </View>
       ) : null}
 
       <View style={styles.actions}>
         <View style={{ flex: 1 }}>
-          <SecondaryButton label="식단 제안 받기" icon="sparkles-outline" onPress={() => setSuggestOpen(true)} />
+          <SecondaryButton label={t("식단 제안 받기")} icon="sparkles-outline" onPress={() => setSuggestOpen(true)} />
         </View>
         {hasMeals ? (
           <View style={{ flex: 1 }}>
-            <SecondaryButton label={busy ? "넣는 중…" : "재료 장보기로"} icon="cart-outline" onPress={toShopping} disabled={busy} />
+            <SecondaryButton label={busy ? t("넣는 중…") : t("재료 장보기로")} icon="cart-outline" onPress={toShopping} disabled={busy} />
           </View>
         ) : null}
       </View>
@@ -267,9 +268,9 @@ export function WeeklyPlan({ back }: { back?: boolean }) {
       {undo ? (
         <View style={[styles.undo, glass(p)]} accessibilityRole="alert">
           <Text variant="body" style={{ flex: 1 }} numberOfLines={1}>
-            {undo.recipe.title}을(를) 뺐어요
+            {t("{title}을(를) 뺐어요", { title: undo.recipe.title })}
           </Text>
-          <TextButton label="되돌리기" color={p.accent} onPress={restore} />
+          <TextButton label={t("되돌리기")} color={p.accent} onPress={restore} />
         </View>
       ) : null}
 
@@ -284,7 +285,7 @@ export function WeeklyPlan({ back }: { back?: boolean }) {
           setPlan(pl);
           setSuggestOpen(false);
           haptic.success();
-          setMsg(pl.limits.suggestDays < requested ? "무료로는 하루치만 채워요. 일주일을 채우려면 구독이 필요해요." : null);
+          setMsg(pl.limits.suggestDays < requested ? t("무료로는 하루치만 채워요. 일주일을 채우려면 구독이 필요해요.") : null);
         }}
       />
       <CellSheet
@@ -369,9 +370,9 @@ function CellSheet({ cell, onClose, onRemove, onAdded }: { cell: Cell | null; on
     <Sheet visible={open} onClose={onClose}>
       <View style={styles.sheetHead}>
         <Text variant="h2" accessibilityRole="header" style={{ flex: 1 }}>
-          {d && cell ? `${d.getMonth() + 1}월 ${d.getDate()}일 ${WEEKDAYS[(d.getDay() + 6) % 7]}요일 ${mealSlotLabel[cell.slot]}` : ""}
+          {d && cell ? t("{m}월 {d}일 {wd}요일 {slot}", { m: d.getMonth() + 1, d: d.getDate(), wd: t(WEEKDAYS[(d.getDay() + 6) % 7]), slot: mealSlotLabel[cell.slot] }) : ""}
         </Text>
-        <IconCircle icon="close" label="닫기" onPress={onClose} />
+        <IconCircle icon="close" label={t("닫기")} onPress={onClose} />
       </View>
       <ScrollView style={{ maxHeight: 520 }} contentContainerStyle={{ gap: 10 }} keyboardShouldPersistTaps="handled">
         {cell?.meals.map((m) => (
@@ -382,7 +383,7 @@ function CellSheet({ cell, onClose, onRemove, onAdded }: { cell: Cell | null; on
                 router.push({ pathname: "/recipe/[id]", params: { id: String(m.recipe.id) } });
               }}
               accessibilityRole="button"
-              accessibilityLabel={`${m.recipe.title} 열기, ${m.servings}인분`}
+              accessibilityLabel={t("{title} 열기, {n}인분", { title: m.recipe.title, n: m.servings })}
               style={styles.pickMain}
             >
               <Cover uri={m.recipe.coverUrl} category={m.recipe.category} rounded={22} style={styles.pickImg} />
@@ -391,15 +392,15 @@ function CellSheet({ cell, onClose, onRemove, onAdded }: { cell: Cell | null; on
                   {m.recipe.title}
                 </Text>
                 <Text variant="caption" color={p.muted}>
-                  {m.servings}인분 · {minutesLabel(m.recipe.minutes)}
+                  {t("{n}인분", { n: m.servings })} · {minutesLabel(m.recipe.minutes)}
                 </Text>
               </View>
             </Pressable>
-            <IconCircle icon="trash-outline" label={`${m.recipe.title} 빼기`} onPress={() => onRemove(m)} />
+            <IconCircle icon="trash-outline" label={t("{title} 빼기", { title: m.recipe.title })} onPress={() => onRemove(m)} />
           </View>
         ))}
 
-        <SectionHead title="요리 넣기" />
+        <SectionHead title={t("요리 넣기")} />
         <View style={[styles.search, glass(p)]}>
           <Ionicons name="search" size={18} color={p.muted} />
           <TextInput
@@ -407,16 +408,16 @@ function CellSheet({ cell, onClose, onRemove, onAdded }: { cell: Cell | null; on
             onChangeText={setQ}
             onSubmitEditing={() => setQuery(q.trim())}
             returnKeyType="search"
-            placeholder="레시피 이름으로 찾기"
+            placeholder={t("레시피 이름으로 찾기")}
             placeholderTextColor={p.muted}
-            accessibilityLabel="넣을 레시피 찾기"
+            accessibilityLabel={t("넣을 레시피 찾기")}
             selectionColor={p.accent}
             style={[styles.searchInput, { color: p.text }]}
           />
         </View>
         {!query && mine.length ? (
           <Text variant="caption" color={p.muted}>
-            저장한 레시피와 인기 레시피예요
+            {t("저장한 레시피와 인기 레시피예요")}
           </Text>
         ) : null}
         {found.loading && !list.length ? (
@@ -430,7 +431,7 @@ function CellSheet({ cell, onClose, onRemove, onAdded }: { cell: Cell | null; on
               onPress={() => add(r)}
               disabled={busyId !== null}
               accessibilityRole="button"
-              accessibilityLabel={`${r.title} 넣기`}
+              accessibilityLabel={t("{title} 넣기", { title: r.title })}
               style={({ pressed }) => [styles.pickRow, glass(p), { opacity: pressed || busyId === r.id ? 0.7 : 1 }]}
             >
               <Cover uri={r.coverUrl} category={r.category} rounded={22} style={styles.pickImg} />
@@ -440,19 +441,19 @@ function CellSheet({ cell, onClose, onRemove, onAdded }: { cell: Cell | null; on
                 </Text>
                 <Text variant="caption" color={p.muted}>
                   {minutesLabel(r.minutes)}
-                  {r.sponsor ? ` · 광고 · ${r.sponsor.brand}` : ""}
+                  {r.sponsor ? t(" · 광고 · {brand}", { brand: r.sponsor.brand }) : ""}
                 </Text>
               </View>
               <View style={[styles.addPill, { borderColor: p.accent }]}>
                 <Text variant="caption" color={p.accent} style={{ fontFamily: fonts.bold }}>
-                  {busyId === r.id ? "넣는 중" : "+ 넣기"}
+                  {busyId === r.id ? t("넣는 중") : t("+ 넣기")}
                 </Text>
               </View>
             </Pressable>
           ))
         ) : (
           <Text variant="body" color={p.muted}>
-            찾는 레시피가 없어요. 다른 이름으로 찾아볼까요?
+            {t("찾는 레시피가 없어요. 다른 이름으로 찾아볼까요?")}
           </Text>
         )}
         {msg ? (
@@ -478,10 +479,10 @@ export function ShoppingCard() {
       <View style={styles.shopHead}>
         <View style={{ flex: 1, gap: 2 }}>
           <Text variant="h2" accessibilityRole="header">
-            장보기 리스트
+            {t("장보기 리스트")}
           </Text>
           <Text variant="caption" color={p.muted}>
-            {items.length ? `${items.length}개 중 ${done}개 샀어요` : "아직 장볼 것이 없어요"}
+            {items.length ? t("{total}개 중 {done}개 샀어요", { total: items.length, done }) : t("아직 장볼 것이 없어요")}
           </Text>
         </View>
         {items.length ? <ProgressRing pct={pct} /> : null}
@@ -496,7 +497,7 @@ export function ShoppingCard() {
             }}
             accessibilityRole="checkbox"
             accessibilityState={{ checked: i.checked }}
-            accessibilityLabel={`${i.name}${i.amount ? ` ${i.amount}` : ""}${i.recipes.length ? `, 요리 ${i.recipes.length}개에 써요` : ""}`}
+            accessibilityLabel={`${i.name}${i.amount ? ` ${i.amount}` : ""}${i.recipes.length ? t(", 요리 {n}개에 써요", { n: i.recipes.length }) : ""}`}
             style={({ pressed }) => [styles.shopRow, idx < shown.length - 1 && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: p.line }, { opacity: pressed ? 0.7 : 1 }]}
           >
             <CheckBox checked={i.checked} />
@@ -519,12 +520,12 @@ export function ShoppingCard() {
         ))
       ) : (
         <Text variant="body" color={p.muted}>
-          레시피에서 '장보기'를 누르거나, 식단 재료를 장보기로 보내 보세요.
+          {t("레시피에서 '장보기'를 누르거나, 식단 재료를 장보기로 보내 보세요.")}
         </Text>
       )}
-      <Pressable onPress={() => router.push("/shopping")} accessibilityRole="button" accessibilityLabel="장보기 리스트 전체 보기" style={styles.shopMore}>
+      <Pressable onPress={() => router.push("/shopping")} accessibilityRole="button" accessibilityLabel={t("장보기 리스트 전체 보기")} style={styles.shopMore}>
         <Text variant="bodyBold" color={p.accent} style={{ fontSize: 15 }}>
-          {items.length > shown.length ? `${items.length - shown.length}개 더 · 전체 보기` : "전체 보기"}
+          {items.length > shown.length ? t("{n}개 더 · 전체 보기", { n: items.length - shown.length }) : t("전체 보기")}
         </Text>
         <Ionicons name="chevron-forward" size={16} color={p.accent} />
       </Pressable>

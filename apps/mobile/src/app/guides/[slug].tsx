@@ -3,6 +3,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
 import * as WebBrowser from "expo-web-browser";
 import { Ionicons } from "@expo/vector-icons";
+import { t } from "@sotdam/shared";
 import { api, errorKind } from "@/lib/api";
 import { guideTypeLabel } from "@/lib/labels";
 import { visibleCards } from "@/lib/recipes";
@@ -27,15 +28,15 @@ export default function GuideDetail() {
   if (!g) {
     const k = res.error ? errorKind(res.error) : null;
     return (
-      <Screen back title="가이드">
+      <Screen back title={t("가이드")}>
         {res.loading ? (
           <Skeleton height={260} />
         ) : k === "adult" || k === "auth" ? (
           <EmptyState
             icon="wine-outline"
-            title="성인만 볼 수 있는 이야기예요"
-            body="민속주 이야기는 성인 확인을 마친 계정에서만 보여요."
-            action={<SecondaryButton label="성인 확인하기" onPress={() => requireLogin("성인 확인은 로그인한 뒤에 할 수 있어요.") && router.push("/adult-verify")} />}
+            title={t("성인만 볼 수 있는 이야기예요")}
+            body={t("민속주 이야기는 성인 확인을 마친 계정에서만 보여요.")}
+            action={<SecondaryButton label={t("성인 확인하기")} onPress={() => requireLogin(t("성인 확인은 로그인한 뒤에 할 수 있어요.")) && router.push("/adult-verify")} />}
           />
         ) : (
           <ErrorState error={res.error} onRetry={res.reload} />
@@ -45,16 +46,16 @@ export default function GuideDetail() {
   }
   const folk = g.type === "FOLK_DRINK";
   return (
-    <Screen back title="가이드" headline={{ soft: `${guideTypeLabel[g.type]}${g.region ? ` · ${g.region}` : ""} · ${g.minutes}분`, strong: g.title }}>
+    <Screen back title={t("가이드")} headline={{ soft: `${guideTypeLabel[g.type]}${g.region ? ` · ${g.region}` : ""} · ${t("{n}분", { n: g.minutes })}`, strong: g.title }}>
       {g.coverUrl ? <Cover uri={g.coverUrl} style={{ width: "100%", aspectRatio: 1.6 }} rounded={radius.card} /> : null}
       <Text variant="body" color={p.muted}>
         {g.summary}
       </Text>
       {folk ? (
         <View style={[styles.notice, glass(p)]}>
-          <Text variant="bodyBold">읽기 전에</Text>
+          <Text variant="bodyBold">{t("읽기 전에")}</Text>
           <Text variant="body" color={p.muted}>
-            발효주·담금주 이야기만 다뤄요. 집에서 증류하는 방법은 다루지 않아요. 직접 빚은 술을 팔려면 주류 제조면허가 필요해요.
+            {t("발효주·담금주 이야기만 다뤄요. 집에서 증류하는 방법은 다루지 않아요. 직접 빚은 술을 팔려면 주류 제조면허가 필요해요.")}
           </Text>
         </View>
       ) : null}
@@ -73,17 +74,17 @@ export default function GuideDetail() {
               </Text>
             </View>
           ) : null}
-          {s.videoUrl ? <SecondaryButton label="영상으로 보기" icon="play-circle-outline" onPress={() => WebBrowser.openBrowserAsync(s.videoUrl!).catch(() => undefined)} /> : null}
+          {s.videoUrl ? <SecondaryButton label={t("영상으로 보기")} icon="play-circle-outline" onPress={() => WebBrowser.openBrowserAsync(s.videoUrl!).catch(() => undefined)} /> : null}
         </View>
       ))}
       {g.relatedRecipes.length ? (
-        <Section title="이 가이드로 만들 수 있어요">
+        <Section title={t("이 가이드로 만들 수 있어요")}>
           <CardGrid items={visibleCards(g.relatedRecipes, adult, true).slice(0, 4)} />
         </Section>
       ) : null}
       {g.sources.length ? (
         <Text variant="caption" color={p.muted}>
-          참고: {g.sources.join(" · ")}
+          {t("참고: {sources}", { sources: g.sources.join(" · ") })}
         </Text>
       ) : null}
     </Screen>

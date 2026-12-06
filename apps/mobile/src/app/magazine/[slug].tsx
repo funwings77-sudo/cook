@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+import { t } from "@sotdam/shared";
 import { api, errorKind } from "@/lib/api";
 import { visibleCards } from "@/lib/recipes";
 import { useIsAdult, useUser } from "@/lib/session";
@@ -23,8 +24,8 @@ export default function Issue() {
   const m = res.data;
   if (!m) {
     return (
-      <Screen back title="매거진">
-        {res.loading ? <Skeleton height={300} /> : errorKind(res.error) === "notFound" ? <EmptyState icon="newspaper-outline" title="이 호를 찾을 수 없어요" /> : <ErrorState error={res.error} onRetry={res.reload} />}
+      <Screen back title={t("매거진")}>
+        {res.loading ? <Skeleton height={300} /> : errorKind(res.error) === "notFound" ? <EmptyState icon="newspaper-outline" title={t("이 호를 찾을 수 없어요")} /> : <ErrorState error={res.error} onRetry={res.reload} />}
       </Screen>
     );
   }
@@ -32,7 +33,7 @@ export default function Issue() {
   const sections = m.sections.map((s, i) => ({ ...s, lockedHere: m.locked && i > 0 }));
   const goPaywall = () => router.push({ pathname: "/paywall", params: { reason: "magazine" } });
   return (
-    <Screen back title="매거진" headline={{ soft: m.month, strong: m.title }} footer={m.locked ? <PrimaryButton label="구독하고 끝까지 읽기" onPress={goPaywall} /> : undefined}>
+    <Screen back title={t("매거진")} headline={{ soft: m.month, strong: m.title }} footer={m.locked ? <PrimaryButton label={t("구독하고 끝까지 읽기")} onPress={goPaywall} /> : undefined}>
       <Cover uri={m.coverUrl} style={styles.cover} rounded={radius.card} />
       <Text variant="body">{m.intro}</Text>
       {sections.map((s, i) =>
@@ -41,14 +42,14 @@ export default function Issue() {
             key={i}
             onPress={goPaywall}
             accessibilityRole="button"
-            accessibilityLabel={`${s.heading}, 잠김. 구독하면 읽을 수 있어요`}
+            accessibilityLabel={`${s.heading}, ${t("잠김. 구독하면 읽을 수 있어요")}`}
             style={[styles.locked, glass(p)]}
           >
             <Ionicons name="lock-closed" size={20} color={p.text} />
             <View style={{ flex: 1 }}>
               <Text variant="bodyBold">{s.heading}</Text>
               <Text variant="caption" color={p.muted}>
-                구독하면 읽을 수 있어요
+                {t("구독하면 읽을 수 있어요")}
               </Text>
             </View>
             <Ionicons name="chevron-forward" size={20} color={p.muted} />
@@ -60,7 +61,7 @@ export default function Issue() {
             {s.guideSlugs.length ? (
               <View style={styles.wrap}>
                 {s.guideSlugs.map((g) => (
-                  <SecondaryButton key={g} label="함께 읽기" icon="book-outline" onPress={() => router.push({ pathname: "/guides/[slug]", params: { slug: g } })} />
+                  <SecondaryButton key={g} label={t("함께 읽기")} icon="book-outline" onPress={() => router.push({ pathname: "/guides/[slug]", params: { slug: g } })} />
                 ))}
               </View>
             ) : null}

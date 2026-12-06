@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+import { t } from "@sotdam/shared";
 import type { Employment, Job, JobRole } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { EMPLOYMENTS, employmentLabel, JOB_ROLES, jobRoleLabel } from "@/lib/labels";
@@ -27,8 +28,8 @@ export default function Jobs() {
   const [page, setPage] = useState(0);
   const [items, setItems] = useState<Job[]>([]);
   useEffect(() => {
-    const t = setTimeout(() => setQ(text.trim()), 300);
-    return () => clearTimeout(t);
+    const tm = setTimeout(() => setQ(text.trim()), 300);
+    return () => clearTimeout(tm);
   }, [text]);
   useEffect(() => setPage(0), [q, role, emp]);
   const res = useAsync(
@@ -40,8 +41,8 @@ export default function Jobs() {
     [q, role, emp, page],
   );
   return (
-    <Screen back title="채용" headline={{ soft: "부엌에서", strong: "일할 곳을 찾아요" }} right={user ? <IconCircle icon="document-text-outline" label="내 지원" onPress={() => router.push("/jobs/applications")} /> : undefined}>
-      <Field placeholder="찾기 (예: 제빵, 성수)" value={text} onChangeText={setText} returnKeyType="search" accessibilityLabel="공고 찾기" />
+    <Screen back title={t("채용")} headline={{ soft: t("부엌에서"), strong: t("일할 곳을 찾아요") }} right={user ? <IconCircle icon="document-text-outline" label={t("내 지원")} onPress={() => router.push("/jobs/applications")} /> : undefined}>
+      <Field placeholder={t("찾기 (예: 제빵, 성수)")} value={text} onChangeText={setText} returnKeyType="search" accessibilityLabel={t("공고 찾기")} />
       <View style={styles.wrap}>
         {JOB_ROLES.map((r) => (
           <Chip key={r} label={jobRoleLabel[r]} selected={role === r} onPress={() => setRole(role === r ? undefined : r)} />
@@ -64,13 +65,13 @@ export default function Jobs() {
           {items.map((j) => (
             <JobRow key={j.id} j={j} />
           ))}
-          {res.data && items.length < res.data.total ? <SecondaryButton label="더 보기" onPress={() => setPage((n) => n + 1)} /> : null}
+          {res.data && items.length < res.data.total ? <SecondaryButton label={t("더 보기")} onPress={() => setPage((n) => n + 1)} /> : null}
         </View>
       ) : (
-        <EmptyState icon="briefcase-outline" title="맞는 공고가 없어요" body="조건을 줄여 볼까요?" />
+        <EmptyState icon="briefcase-outline" title={t("맞는 공고가 없어요")} body={t("조건을 줄여 볼까요?")} />
       )}
       <Text variant="caption" color={p.muted}>
-        공고 내용은 회사가 쓴 거예요. 지원하기 전에 조건을 꼭 확인해 주세요.
+        {t("공고 내용은 회사가 쓴 거예요. 지원하기 전에 조건을 꼭 확인해 주세요.")}
       </Text>
     </Screen>
   );
@@ -82,13 +83,13 @@ function JobRow({ j }: { j: Job }) {
     <Pressable
       onPress={() => router.push({ pathname: "/jobs/[id]", params: { id: String(j.id) } })}
       accessibilityRole="button"
-      accessibilityLabel={`${j.studio.name}, ${j.title}, ${j.region}${j.appliedByMe ? ", 지원함" : ""}`}
+      accessibilityLabel={`${j.studio.name}, ${j.title}, ${j.region}${j.appliedByMe ? `, ${t("지원함")}` : ""}`}
       style={({ pressed }) => [styles.row, glass(p), { opacity: pressed ? 0.8 : 1 }]}
     >
       <View style={{ flex: 1, gap: 2 }}>
         <Text variant="caption" color={p.muted}>
           {j.studio.name}
-          {j.featured ? " · 추천 공고" : ""}
+          {j.featured ? ` · ${t("추천 공고")}` : ""}
         </Text>
         <Text variant="bodyBold" numberOfLines={2}>
           {j.title}
@@ -96,7 +97,7 @@ function JobRow({ j }: { j: Job }) {
         <Text variant="caption" color={p.muted}>
           {jobRoleLabel[j.role]} · {employmentLabel[j.employment]} · {j.region} · {j.salaryText}
         </Text>
-        {j.appliedByMe ? <Text variant="caption">지원했어요</Text> : null}
+        {j.appliedByMe ? <Text variant="caption">{t("지원했어요")}</Text> : null}
       </View>
       <Ionicons name="chevron-forward" size={20} color={p.muted} />
     </Pressable>

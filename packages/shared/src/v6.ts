@@ -8,7 +8,7 @@ export type CookingMethod = "BOIL" | "STIR_FRY" | "STEAM" | "GRILL" | "FRY" | "O
 
 /** 레시피 출처. 공개 레시피에만 있다(크리에이터 레시피는 없음). */
 export interface RecipeSource {
-  kind: "PUBLIC_DATA" | "PUBLIC_DOMAIN"; // 공공데이터 · 퍼블릭 도메인
+  kind: "PUBLIC_DATA" | "PUBLIC_DOMAIN" | "SOTDAM"; // 공공데이터 · 퍼블릭 도메인 · 솥담 작성(공공 자료의 팁·사실을 바탕으로 솥담이 쓴 레시피)
   name: string; // 예: "식품의약품안전처 조리식품의 레시피 DB", "based.cooking"
   license: string;
   url: string;

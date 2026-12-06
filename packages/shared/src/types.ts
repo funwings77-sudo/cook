@@ -99,7 +99,11 @@ export interface RecipeCard {
   source?: import("./v6").RecipeSource; // 공개 레시피 출처(크리에이터 레시피는 없음)
   officialKcal?: number; // 식약처 공식 1인분 열량('공식' 표시). 그 밖의 영양은 추정
   cookingMethod?: import("./v6").CookingMethod;
+  themes?: RecipeTheme[]; // 테마(향토요리·정밀 레시피·명절 음식…)
 }
+/** 레시피 테마 — 나라·지역과 따로 성격으로 묶어 보기 */
+export type RecipeTheme = "LOCAL" | "FESTIVE" | "ONE_BOWL" | "KIMCHI" | "PRESERVE" | "PRECISION" | "SCHOOL" | "HEALTHY";
+export interface ThemeCount { theme: RecipeTheme; count: number }
 export interface RecipeDetail extends RecipeCard {
   summary: string;
   servings: number;

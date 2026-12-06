@@ -1,7 +1,7 @@
 import { memo, type ReactNode } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { color } from "@sotdam/shared";
+import { color, t } from "@sotdam/shared";
 import { Text } from "./Text";
 import { usePalette } from "./theme";
 
@@ -22,7 +22,7 @@ export const Checklist = memo(function Checklist({ items, dark, onPress }: { ite
     <View accessibilityRole="list">
       {items.map((it, i) => {
         const last = i === items.length - 1;
-        const label = `${it.title}${it.state === "done" ? ", 끝남" : it.state === "current" ? ", 지금" : ""}`;
+        const label = `${it.title}${it.state === "done" ? t(", 끝남") : it.state === "current" ? t(", 지금") : ""}`;
         const body = (
           <View style={styles.row}>
             <View style={styles.rail}>

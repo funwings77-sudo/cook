@@ -1,6 +1,7 @@
 import { type ReactNode } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { t } from "@sotdam/shared";
 import { Text } from "./Text";
 import { fonts, glass, r5, size, space, usePalette } from "./theme";
 
@@ -122,7 +123,7 @@ export function ProgressRing({ pct, size: d = 56 }: { pct: number; size?: number
   const v = Math.max(0, Math.min(100, Math.round(pct)));
   const on = (from: number) => (v > from ? p.accent : p.surface2);
   return (
-    <View style={{ width: d, height: d, alignItems: "center", justifyContent: "center" }} accessible accessibilityLabel={`${v}% 샀어요`}>
+    <View style={{ width: d, height: d, alignItems: "center", justifyContent: "center" }} accessible accessibilityLabel={t("{v}% 샀어요", { v })}>
       <View
         style={{
           position: "absolute",

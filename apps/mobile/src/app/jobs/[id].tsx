@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
+import { t } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { dayLabel, employmentLabel, jobRoleLabel } from "@/lib/labels";
@@ -26,34 +27,34 @@ export default function JobDetail() {
   const [open, setOpen] = useState(false);
   const [done, setDone] = useState(false);
   const j = res.data;
-  if (!j) return <Screen back title="공고">{res.loading ? <Skeleton height={240} /> : <ErrorState error={res.error} onRetry={res.reload} />}</Screen>;
+  if (!j) return <Screen back title={t("공고")}>{res.loading ? <Skeleton height={240} /> : <ErrorState error={res.error} onRetry={res.reload} />}</Screen>;
   const applied = done || !!j.appliedByMe;
   const closed = j.status !== "OPEN";
   return (
     <Screen
       back
-      title="공고"
+      title={t("공고")}
       headline={{ soft: `${j.studio.name} · ${j.region}`, strong: j.title }}
       footer={
         applied ? (
-          <SecondaryButton label="내 지원 보기" icon="checkmark" onPress={() => router.push("/jobs/applications")} />
+          <SecondaryButton label={t("내 지원 보기")} icon="checkmark" onPress={() => router.push("/jobs/applications")} />
         ) : closed ? (
-          <SecondaryButton label="마감된 공고예요" onPress={() => undefined} disabled />
+          <SecondaryButton label={t("마감된 공고예요")} onPress={() => undefined} disabled />
         ) : (
-          <PrimaryButton label="지원하기" onPress={() => requireLogin("지원하려면 로그인이 필요해요.") && setOpen(true)} />
+          <PrimaryButton label={t("지원하기")} onPress={() => requireLogin(t("지원하려면 로그인이 필요해요.")) && setOpen(true)} />
         )
       }
     >
       <View style={[styles.card, glass(p)]}>
-        <Row k="하는 일" v={jobRoleLabel[j.role]} />
-        <Row k="고용 형태" v={employmentLabel[j.employment]} />
-        <Row k="급여" v={j.salaryText} />
-        <Row k="지역" v={j.region} />
-        {j.closesAt ? <Row k="마감" v={dayLabel(j.closesAt)} /> : null}
+        <Row k={t("하는 일")} v={jobRoleLabel[j.role]} />
+        <Row k={t("고용 형태")} v={employmentLabel[j.employment]} />
+        <Row k={t("급여")} v={j.salaryText} />
+        <Row k={t("지역")} v={j.region} />
+        {j.closesAt ? <Row k={t("마감")} v={dayLabel(j.closesAt)} /> : null}
       </View>
       <Text variant="body">{j.description}</Text>
       {j.requirements.length ? (
-        <Section title="이런 분을 찾아요">
+        <Section title={t("이런 분을 찾아요")}>
           {j.requirements.map((r) => (
             <Text key={r} variant="body">
               · {r}
@@ -62,7 +63,7 @@ export default function JobDetail() {
         </Section>
       ) : null}
       {j.benefits.length ? (
-        <Section title="함께하면">
+        <Section title={t("함께하면")}>
           {j.benefits.map((r) => (
             <Text key={r} variant="body">
               · {r}
@@ -70,7 +71,7 @@ export default function JobDetail() {
           ))}
         </Section>
       ) : null}
-      {applied ? <ResultCard icon="checkmark-circle-outline" title="지원했어요" summary="회사가 검토하면 알림으로 알려 드려요." /> : null}
+      {applied ? <ResultCard icon="checkmark-circle-outline" title={t("지원했어요")} summary={t("회사가 검토하면 알림으로 알려 드려요.")} /> : null}
       <ApplySheet jobId={j.id} title={j.title} visible={open} onClose={() => setOpen(false)} onDone={() => setDone(true)} />
     </Screen>
   );
@@ -118,20 +119,20 @@ function ApplySheet({ jobId, title, visible, onClose, onDone }: { jobId: number;
     <Sheet visible={visible} onClose={onClose}>
       {confirm ? (
         <ConfirmCard
-          title="이대로 지원할까요?"
-          points={[`공고: ${title}`, codes.length ? `수료 확인서 ${codes.length}장을 함께 보내요` : "수료 확인서 없이 보내요", "보낸 뒤에는 고칠 수 없어요. 내 이름과 이메일이 회사에 전달돼요."]}
-          confirmLabel="지원하기"
+          title={t("이대로 지원할까요?")}
+          points={[t("공고: {title}", { title }), codes.length ? t("수료 확인서 {n}장을 함께 보내요", { n: codes.length }) : t("수료 확인서 없이 보내요"), t("보낸 뒤에는 고칠 수 없어요. 내 이름과 이메일이 회사에 전달돼요.")]}
+          confirmLabel={t("지원하기")}
           busy={busy}
           onConfirm={send}
           onCancel={() => setConfirm(false)}
         />
       ) : (
         <>
-          <Text variant="h2">지원하기</Text>
+          <Text variant="h2">{t("지원하기")}</Text>
           <ScrollView style={{ maxHeight: 440 }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 12 }}>
-            <Field label="한마디" value={message} onChangeText={setMessage} placeholder="경험과 일할 수 있는 시간을 적어 주세요" multiline maxLength={1000} style={{ minHeight: 120 }} />
-            <Field label="포트폴리오 링크 (안 써도 돼요)" value={url} onChangeText={setUrl} autoCapitalize="none" keyboardType="url" placeholder="https://" />
-            <Text variant="bodyBold">수료 확인서 함께 보내기</Text>
+            <Field label={t("한마디")} value={message} onChangeText={setMessage} placeholder={t("경험과 일할 수 있는 시간을 적어 주세요")} multiline maxLength={1000} style={{ minHeight: 120 }} />
+            <Field label={t("포트폴리오 링크 (안 써도 돼요)")} value={url} onChangeText={setUrl} autoCapitalize="none" keyboardType="url" placeholder="https://" />
+            <Text variant="bodyBold">{t("수료 확인서 함께 보내기")}</Text>
             {certs.data?.length ? (
               <View style={styles.wrap}>
                 {certs.data.map((c) => (
@@ -140,7 +141,7 @@ function ApplySheet({ jobId, title, visible, onClose, onDone }: { jobId: number;
               </View>
             ) : (
               <Text variant="caption" color={p.muted}>
-                {certs.loading ? "불러오는 중…" : "아직 받은 수료 확인서가 없어요."}
+                {certs.loading ? t("불러오는 중…") : t("아직 받은 수료 확인서가 없어요.")}
               </Text>
             )}
             {msg ? (
@@ -149,7 +150,7 @@ function ApplySheet({ jobId, title, visible, onClose, onDone }: { jobId: number;
               </Text>
             ) : null}
           </ScrollView>
-          <PrimaryButton label="다음" onPress={() => setConfirm(true)} disabled={message.trim().length < 5} />
+          <PrimaryButton label={t("다음")} onPress={() => setConfirm(true)} disabled={message.trim().length < 5} />
         </>
       )}
     </Sheet>

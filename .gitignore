@@ -21,3 +21,5 @@ deploy/gcp/deploy.env
 
 # Vercel CLI 연결 정보
 .vercel
+
+__pycache__/

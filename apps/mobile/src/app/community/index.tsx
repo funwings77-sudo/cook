@@ -4,6 +4,7 @@ import { router, useFocusEffect } from "expo-router";
 import { FlashList } from "@shopify/flash-list";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
+import { t } from "@sotdam/shared";
 import type { Board, Thread } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { BOARDS, boardLabel, dateTimeLabel } from "@/lib/labels";
@@ -32,8 +33,8 @@ export default function Community() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<unknown>();
   useEffect(() => {
-    const t = setTimeout(() => setQ(text.trim()), 300);
-    return () => clearTimeout(t);
+    const tm = setTimeout(() => setQ(text.trim()), 300);
+    return () => clearTimeout(tm);
   }, [text]);
 
   const load = useCallback(
@@ -60,34 +61,34 @@ export default function Community() {
   );
 
   const renderItem = useCallback(
-    ({ item: t }: { item: Thread }) => (
+    ({ item: th }: { item: Thread }) => (
       <Pressable
-        onPress={() => router.push({ pathname: "/community/[id]", params: { id: String(t.id) } })}
+        onPress={() => router.push({ pathname: "/community/[id]", params: { id: String(th.id) } })}
         accessibilityRole="button"
-        accessibilityLabel={`${boardLabel[t.board]} 게시판, ${t.title}, 답변 ${t.answerCount}개${t.acceptedAnswerId ? ", 채택됨" : ""}`}
+        accessibilityLabel={`${t("{board} 게시판, {title}, 답변 {n}개", { board: boardLabel[th.board], title: th.title, n: th.answerCount })}${th.acceptedAnswerId ? `, ${t("채택됨")}` : ""}`}
         style={({ pressed }) => [styles.row, glass(p), { opacity: pressed ? 0.8 : 1 }]}
       >
         <View style={styles.meta}>
           <Text variant="caption" color={p.muted}>
-            {boardLabel[t.board]}
-            {t.expertRequested ? " · 전문가 상담" : ""}
+            {boardLabel[th.board]}
+            {th.expertRequested ? ` · ${t("전문가 상담")}` : ""}
           </Text>
-          {t.acceptedAnswerId ? (
+          {th.acceptedAnswerId ? (
             <View style={styles.flag}>
               <Ionicons name="checkmark-circle" size={14} color={p.success} />
-              <Text variant="caption">채택</Text>
+              <Text variant="caption">{t("채택")}</Text>
             </View>
           ) : null}
         </View>
         <Text variant="bodyBold" numberOfLines={2}>
-          {t.title}
+          {th.title}
         </Text>
         <Text variant="caption" color={p.muted} numberOfLines={2}>
-          {t.body}
+          {th.body}
         </Text>
         <Text variant="caption" color={p.muted}>
-          {t.author.displayName} · {dateTimeLabel(t.createdAt)} · 답변 {t.answerCount}
-          {t.photoUrls.length ? ` · 사진 ${t.photoUrls.length}` : ""}
+          {th.author.displayName} · {dateTimeLabel(th.createdAt)} · {t("답변 {n}", { n: th.answerCount })}
+          {th.photoUrls.length ? ` · ${t("사진 {n}", { n: th.photoUrls.length })}` : ""}
         </Text>
       </Pressable>
     ),
@@ -96,17 +97,17 @@ export default function Community() {
 
   const header = (
     <View style={{ gap: 12, paddingBottom: 12 }}>
-      <ScreenHeader back title="커뮤니티" headline={{ soft: "요리·제빵·발효를", strong: "서로 묻고 답해요" }} subtitle="구독 회원은 전문가에게 물을 수 있어요." />
-      <Field placeholder="질문 찾기" value={text} onChangeText={setText} returnKeyType="search" accessibilityLabel="질문 찾기" />
+      <ScreenHeader back title={t("커뮤니티")} headline={{ soft: t("요리·제빵·발효를"), strong: t("서로 묻고 답해요") }} subtitle={t("구독 회원은 전문가에게 물을 수 있어요.")} />
+      <Field placeholder={t("질문 찾기")} value={text} onChangeText={setText} returnKeyType="search" accessibilityLabel={t("질문 찾기")} />
       <View style={styles.wrap}>
-        <Chip label="전체" selected={!board} onPress={() => setBoard(undefined)} />
+        <Chip label={t("전체")} selected={!board} onPress={() => setBoard(undefined)} />
         {BOARDS.map((b) => (
           <Chip key={b} label={boardLabel[b]} selected={board === b} onPress={() => setBoard(board === b ? undefined : b)} />
         ))}
       </View>
       <View style={styles.wrap}>
-        <Chip label="전문가 상담" selected={expert} onPress={() => setExpert(!expert)} check />
-        {user ? <Chip label="내 질문" selected={mine} onPress={() => setMine(!mine)} check /> : null}
+        <Chip label={t("전문가 상담")} selected={expert} onPress={() => setExpert(!expert)} check />
+        {user ? <Chip label={t("내 질문")} selected={mine} onPress={() => setMine(!mine)} check /> : null}
       </View>
       {loading && !items.length ? (
         <View style={{ gap: 10 }}>
@@ -116,7 +117,7 @@ export default function Community() {
       ) : error && !items.length ? (
         <ErrorState error={error} onRetry={() => load(0)} />
       ) : !items.length ? (
-        <EmptyState icon="chatbubbles-outline" title="아직 질문이 없어요" body="처음으로 물어볼까요?" />
+        <EmptyState icon="chatbubbles-outline" title={t("아직 질문이 없어요")} body={t("처음으로 물어볼까요?")} />
       ) : null}
     </View>
   );
@@ -127,7 +128,7 @@ export default function Community() {
       <FlashList
         data={items}
         renderItem={renderItem}
-        keyExtractor={(t) => String(t.id)}
+        keyExtractor={(th) => String(th.id)}
         ListHeaderComponent={header}
         ItemSeparatorComponent={() => <View style={{ height: 10 }} />}
         contentContainerStyle={{ paddingHorizontal: space.screenX, paddingBottom: 120 + insets.bottom }}
@@ -137,7 +138,7 @@ export default function Community() {
         keyboardDismissMode="on-drag"
       />
       <View style={[styles.footer, { paddingBottom: insets.bottom + 12, backgroundColor: p.bgBottom }]}>
-        <PrimaryButton label="질문하기" onPress={() => requireLogin("질문하려면 로그인이 필요해요.") && router.push("/community/ask")} />
+        <PrimaryButton label={t("질문하기")} onPress={() => requireLogin(t("질문하려면 로그인이 필요해요.")) && router.push("/community/ask")} />
       </View>
     </View>
   );

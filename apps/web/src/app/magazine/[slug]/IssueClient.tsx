@@ -13,6 +13,7 @@ import { PaywallSheet } from "@/components/PaywallSheet";
 import { Cover } from "@/components/Cover";
 import { LockIcon } from "@/components/Icons";
 import { TopBar } from "@/components/TopBar";
+import { t } from "@sotdam/shared";
 
 export function IssueClient({ slug }: { slug: string }) {
   const { user, ready } = useAuth();
@@ -21,9 +22,9 @@ export function IssueClient({ slug }: { slug: string }) {
   const m = q.data;
   return (
     <Screen>
-      <TopBar title="매거진" backHref="/magazine" />
+      <TopBar title={t("매거진")} backHref="/magazine" />
       {!ready || q.loading ? <Skeleton className="mt-4 h-96" />
-        : q.error ? <div className="mt-4">{errorKind(q.error) === "notfound" ? <EmptyState emoji="📰" title="이 호를 찾을 수 없어요" /> : <ErrorState error={q.error} onRetry={q.reload} />}</div>
+        : q.error ? <div className="mt-4">{errorKind(q.error) === "notfound" ? <EmptyState emoji="📰" title={t("이 호를 찾을 수 없어요")} /> : <ErrorState error={q.error} onRetry={q.reload} />}</div>
         : m ? (
           <article className="mx-auto mt-2 max-w-2xl">
             <div className="aspect-[16/9] overflow-hidden rounded-[18px]"><Cover src={m.coverUrl} alt={m.title} iconSize={56} /></div>
@@ -37,7 +38,7 @@ export function IssueClient({ slug }: { slug: string }) {
                 {s.recipes.length > 0 && <div className="mt-5"><FeedGrid items={s.recipes} /></div>}
                 {s.guideSlugs.length > 0 && (
                   <ul className="mt-4 flex flex-wrap gap-2">
-                    {s.guideSlugs.map((g) => <li key={g}><Link href={`/guides/${encodeURIComponent(g)}`} className="inline-flex min-h-12 items-center rounded-full glass px-4 text-[15px] font-semibold">📖 가이드 읽기</Link></li>)}
+                    {s.guideSlugs.map((g) => <li key={g}><Link href={`/guides/${encodeURIComponent(g)}`} className="inline-flex min-h-12 items-center rounded-full glass px-4 text-[15px] font-semibold">📖 {t("가이드 읽기")}</Link></li>)}
                   </ul>
                 )}
               </section>
@@ -46,16 +47,16 @@ export function IssueClient({ slug }: { slug: string }) {
               <button type="button" onClick={() => setPaywall(true)} className="mt-10 flex w-full items-center gap-4 rounded-[18px] glass p-5 text-left">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-stone"><LockIcon /></span>
                 <span className="flex-1">
-                  <span className="block font-bold">나머지 이야기는 구독하면 볼 수 있어요</span>
-                  <span className="block text-[14px] text-muted">첫 이야기는 무료예요.</span>
+                  <span className="block font-bold">{t("나머지 이야기는 구독하면 볼 수 있어요")}</span>
+                  <span className="block text-[14px] text-muted">{t("첫 이야기는 무료예요.")}</span>
                 </span>
               </button>
             )}
           </article>
         ) : null}
-      <PaywallSheet open={paywall} onClose={() => setPaywall(false)} title="매거진 전체는 구독 혜택이에요"
-        reason="구독하면 매달 나오는 매거진의 모든 이야기를 볼 수 있어요."
-        perks={["매거진 모든 호 전체 보기", "모든 구독 레시피의 전체 단계", "광고 없이 보기"]} />
+      <PaywallSheet open={paywall} onClose={() => setPaywall(false)} title={t("매거진 전체는 구독 혜택이에요")}
+        reason={t("구독하면 매달 나오는 매거진의 모든 이야기를 볼 수 있어요.")}
+        perks={[t("매거진 모든 호 전체 보기"), t("모든 구독 레시피의 전체 단계"), t("광고 없이 보기")]} />
     </Screen>
   );
 }

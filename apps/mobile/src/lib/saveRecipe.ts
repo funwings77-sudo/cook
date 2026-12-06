@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import type { RecipeCard, RecipeDetail } from "@sotdam/shared";
+import { t } from "@sotdam/shared";
 import { api } from "./api";
 import { haptic } from "./haptics";
 import { saveOffline, unsaveOffline, useIsSaved } from "./offline";
@@ -13,7 +14,7 @@ export function useToggleSave(r: RecipeCard | RecipeDetail) {
   const saved = useIsSaved(r.id);
   const [busy, setBusy] = useState(false);
   const toggle = useCallback(async () => {
-    if (!requireLogin("레시피를 저장하려면 로그인이 필요해요.")) return;
+    if (!requireLogin(t("레시피를 저장하려면 로그인이 필요해요."))) return;
     if (busy) return;
     haptic.tap();
     if (saved) {

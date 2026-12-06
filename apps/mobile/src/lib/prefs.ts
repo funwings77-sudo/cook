@@ -1,3 +1,4 @@
+import type { AppLocale } from "@sotdam/shared";
 import { keys } from "./storage";
 import { createPersistedStore, useStore } from "./store";
 
@@ -10,6 +11,7 @@ export type Prefs = {
   textScale: TextScale;
   guardian: boolean; // 보호자 모드: 위험 단계에서 "어른이 옆에 있나요?"
   autoRead?: boolean; // 요리 모드: 단계가 바뀌면 소리 내어 읽기
+  locale?: AppLocale; // 화면 언어(없으면 기기 언어에서 고른다)
 };
 
 export const prefsStore = createPersistedStore<Prefs>(keys.prefs, {

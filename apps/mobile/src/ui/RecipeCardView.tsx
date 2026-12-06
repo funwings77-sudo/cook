@@ -2,7 +2,7 @@ import { memo, useCallback } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { countryName, levelLabel, won, type AdSlot, type RecipeCard } from "@sotdam/shared";
+import { countryName, levelLabel, t, won, type AdSlot, type RecipeCard } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { minutesLabel } from "@/lib/recipes";
 import { useToggleSave } from "@/lib/saveRecipe";
@@ -34,7 +34,7 @@ export const RecipeCardView = memo(function RecipeCardView({ r }: { r: RecipeCar
       <Pressable
         onPress={open}
         accessibilityRole="button"
-        accessibilityLabel={`${r.sponsor ? `광고, ${r.sponsor.brand} 협찬, ` : ""}${r.title}, ${meta}${rating ? `, 별점 ${rating}` : ""}${r.access !== "FREE" ? ", 잠김" : ""}`}
+        accessibilityLabel={`${r.sponsor ? t("광고, {brand} 협찬, ", { brand: r.sponsor.brand }) : ""}${r.title}, ${meta}${rating ? t(", 별점 {rating}", { rating }) : ""}${r.access !== "FREE" ? t(", 잠김") : ""}`}
         style={({ pressed }) => [styles.press, { opacity: pressed ? 0.85 : 1 }]}
       >
         <View>
@@ -43,7 +43,7 @@ export const RecipeCardView = memo(function RecipeCardView({ r }: { r: RecipeCar
             <View style={[styles.lock, { backgroundColor: scrimCircle }]}>
               <Ionicons name="lock-closed" size={12} color="#ffffff" />
               <Text variant="caption" color="#ffffff" style={{ fontFamily: fonts.bold }}>
-                {r.access === "PAID" && r.priceKrw ? won(r.priceKrw) : "구독"}
+                {r.access === "PAID" && r.priceKrw ? won(r.priceKrw) : t("구독")}
               </Text>
             </View>
           ) : null}
@@ -67,13 +67,13 @@ export const RecipeCardView = memo(function RecipeCardView({ r }: { r: RecipeCar
           </Text>
           {r.haveCount !== undefined ? (
             <Text variant="caption" color={p.success} style={{ fontFamily: fonts.bold }} numberOfLines={1}>
-              {r.totalIngredients}개 중 {r.haveCount}개 있어요
+              {t("{total}개 중 {have}개 있어요", { total: r.totalIngredients, have: r.haveCount })}
             </Text>
           ) : null}
         </View>
       </Pressable>
       <View style={styles.heart}>
-        <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? `${r.title} 저장 취소` : `${r.title} 저장`} onPress={toggle} size={34} tone="scrim" color={saved ? p.accent : "#ffffff"} />
+        <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? t("{title} 저장 취소", { title: r.title }) : t("{title} 저장", { title: r.title })} onPress={toggle} size={34} tone="scrim" color={saved ? p.accent : "#ffffff"} />
       </View>
     </View>
   );
@@ -96,7 +96,7 @@ export const RecipeHeroCard = memo(function RecipeHeroCard({ r, width }: { r: Re
       <Pressable
         onPress={open}
         accessibilityRole="button"
-        accessibilityLabel={`${r.sponsor ? `광고, ${r.sponsor.brand} 협찬, ` : ""}${r.title}, ${minutesLabel(r.minutes)}${rating ? `, 별점 ${rating}` : ""}${r.access !== "FREE" ? ", 잠김" : ""}`}
+        accessibilityLabel={`${r.sponsor ? t("광고, {brand} 협찬, ", { brand: r.sponsor.brand }) : ""}${r.title}, ${minutesLabel(r.minutes)}${rating ? t(", 별점 {rating}", { rating }) : ""}${r.access !== "FREE" ? t(", 잠김") : ""}`}
         style={({ pressed }) => [StyleSheet.absoluteFill, { opacity: pressed ? 0.92 : 1 }]}
       >
         <Cover uri={r.coverUrl} category={r.category} dish={r} style={StyleSheet.absoluteFill} placeholderColor={dominant(r)} />
@@ -112,7 +112,7 @@ export const RecipeHeroCard = memo(function RecipeHeroCard({ r, width }: { r: Re
               <View style={[styles.lockInline, { backgroundColor: scrimCircle }]}>
                 <Ionicons name="lock-closed" size={12} color="#ffffff" />
                 <Text variant="caption" color="#ffffff">
-                  {r.access === "PAID" && r.priceKrw ? won(r.priceKrw) : "구독"}
+                  {r.access === "PAID" && r.priceKrw ? won(r.priceKrw) : t("구독")}
                 </Text>
               </View>
             ) : null}
@@ -133,7 +133,7 @@ export const RecipeHeroCard = memo(function RecipeHeroCard({ r, width }: { r: Re
         </View>
       </Pressable>
       <View style={styles.heroHeart}>
-        <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? `${r.title} 저장 취소` : `${r.title} 저장`} onPress={toggle} tone="scrim" color={saved ? p.accent : "#ffffff"} />
+        <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? t("{title} 저장 취소", { title: r.title }) : t("{title} 저장", { title: r.title })} onPress={toggle} tone="scrim" color={saved ? p.accent : "#ffffff"} />
       </View>
     </View>
   );
@@ -153,19 +153,19 @@ export const TodayCard = memo(function TodayCard({ r }: { r: RecipeCard }) {
       <Pressable
         onPress={open}
         accessibilityRole="button"
-        accessibilityLabel={`오늘의 추천, ${r.sponsor ? `광고, ${r.sponsor.brand} 협찬, ` : ""}${r.title}, ${minutesLabel(r.minutes)}${rating ? `, 별점 ${rating}` : ""}${r.access !== "FREE" ? ", 잠김" : ""}`}
+        accessibilityLabel={`${t("오늘의 추천, ")}${r.sponsor ? t("광고, {brand} 협찬, ", { brand: r.sponsor.brand }) : ""}${r.title}, ${minutesLabel(r.minutes)}${rating ? t(", 별점 {rating}", { rating }) : ""}${r.access !== "FREE" ? t(", 잠김") : ""}`}
         style={({ pressed }) => ({ opacity: pressed ? 0.9 : 1 })}
       >
         <View>
           <Cover uri={r.coverUrl} category={r.category} dish={r} style={styles.todayImg} placeholderColor={dominant(r)} />
           <View style={styles.todayBadges} pointerEvents="none">
-            <SoftBadge label="추천" icon="sparkles" onPhoto />
+            <SoftBadge label={t("추천")} icon="sparkles" onPhoto />
             {r.sponsor ? <SponsorBadge sponsor={r.sponsor} overlay /> : null}
             {r.access !== "FREE" ? (
               <View style={[styles.lockInline, { backgroundColor: scrimCircle }]}>
                 <Ionicons name="lock-closed" size={12} color="#ffffff" />
                 <Text variant="caption" color="#ffffff">
-                  {r.access === "PAID" && r.priceKrw ? won(r.priceKrw) : "구독"}
+                  {r.access === "PAID" && r.priceKrw ? won(r.priceKrw) : t("구독")}
                 </Text>
               </View>
             ) : null}
@@ -190,13 +190,13 @@ export const TodayCard = memo(function TodayCard({ r }: { r: RecipeCard }) {
           onPress={toggle}
           accessibilityRole="button"
           accessibilityState={{ selected: saved }}
-          accessibilityLabel={saved ? `${r.title} 저장 취소` : `${r.title} 저장`}
+          accessibilityLabel={saved ? t("{title} 저장 취소", { title: r.title }) : t("{title} 저장", { title: r.title })}
           hitSlop={{ top: 4, bottom: 4 }}
           style={({ pressed }) => [styles.savePill, { borderColor: p.accent, backgroundColor: saved ? p.accent : "transparent", opacity: pressed ? 0.8 : 1 }]}
         >
           <Ionicons name={saved ? "heart" : "heart-outline"} size={16} color={saved ? p.onAccent : p.accent} />
           <Text variant="bodyBold" color={saved ? p.onAccent : p.accent} style={{ fontSize: 15 }}>
-            {saved ? "저장됨" : "저장"}
+            {saved ? t("저장됨") : t("저장")}
           </Text>
         </Pressable>
       </View>
@@ -213,12 +213,12 @@ export const AdCardView = memo(function AdCardView({ ad }: { ad: AdSlot }) {
   }, [ad]);
   return (
     <View style={[styles.card, glass(p)]}>
-      <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`광고, ${ad.advertiser}, ${ad.title}`} style={styles.press}>
+      <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={t("광고, {advertiser}, {title}", { advertiser: ad.advertiser, title: ad.title })} style={styles.press}>
         <View>
           <Cover uri={ad.imageUrl} style={styles.cover} />
           <View style={styles.adLabel}>
             <Text variant="caption" color="#111413" style={{ fontFamily: fonts.bold }}>
-              {ad.label ?? "광고"}
+              {ad.label ?? t("광고")}
             </Text>
           </View>
         </View>
@@ -227,7 +227,7 @@ export const AdCardView = memo(function AdCardView({ ad }: { ad: AdSlot }) {
             {ad.title}
           </Text>
           <Text variant="caption" color={p.muted} numberOfLines={1}>
-            광고 · {ad.advertiser}
+            {t("광고 · {advertiser}", { advertiser: ad.advertiser })}
           </Text>
         </View>
       </Pressable>

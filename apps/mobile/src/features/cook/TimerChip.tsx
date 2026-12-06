@@ -2,7 +2,7 @@ import { memo, useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import * as Speech from "expo-speech";
-import { color } from "@sotdam/shared";
+import { color, intlLocale, t } from "@sotdam/shared";
 import { haptic } from "@/lib/haptics";
 import { Text } from "@/ui/Text";
 
@@ -20,10 +20,10 @@ const fmt = (ms: number) => {
  * 이름 붙은 타이머 하나. 남은 시간은 끝나는 시각(타임스탬프)에서 계산하고,
  * 1초마다 이 칩만 다시 그린다(요리 화면 전체는 다시 그리지 않음).
  */
-export const TimerChip = memo(function TimerChip({ t, onRemove }: { t: RunningTimer; onRemove: (key: string) => void }) {
+export const TimerChip = memo(function TimerChip({ t: timer, onRemove }: { t: RunningTimer; onRemove: (key: string) => void }) {
   const [now, setNow] = useState(() => Date.now());
   const fired = useRef(false);
-  const left = t.endsAt - now;
+  const left = timer.endsAt - now;
   const done = left <= 0;
 
   useEffect(() => {
@@ -36,24 +36,24 @@ export const TimerChip = memo(function TimerChip({ t, onRemove }: { t: RunningTi
     if (done && !fired.current) {
       fired.current = true;
       haptic.success();
-      Speech.speak(`${t.label} 끝났어요`, { language: "ko-KR" });
+      Speech.speak(t("{label} 끝났어요", { label: timer.label }), { language: intlLocale() });
     }
-  }, [done, t.label]);
+  }, [done, timer.label]);
 
   return (
     <View
       style={[styles.chip, { backgroundColor: done ? color.saffron : color.cookCard }]}
       accessibilityLiveRegion={done ? "assertive" : "none"}
-      accessibilityLabel={done ? `${t.label} 끝났어요` : `${t.label} ${fmt(left)} 남음`}
+      accessibilityLabel={done ? t("{label} 끝났어요", { label: timer.label }) : t("{label} {time} 남음", { label: timer.label, time: fmt(left) })}
     >
       <Ionicons name={done ? "alarm" : "timer-outline"} size={18} color={done ? color.ink : color.saffron} />
       <Text variant="bodyBold" color={done ? color.ink : color.cookText} numberOfLines={1} style={{ flexShrink: 1 }}>
-        {t.label}
+        {timer.label}
       </Text>
       <Text variant="bodyBold" color={done ? color.ink : color.saffron} style={{ fontVariant: ["tabular-nums"] }}>
-        {done ? "끝!" : fmt(left)}
+        {done ? t("끝!") : fmt(left)}
       </Text>
-      <Pressable onPress={() => onRemove(t.key)} accessibilityRole="button" accessibilityLabel={`${t.label} 타이머 끄기`} hitSlop={10} style={styles.x}>
+      <Pressable onPress={() => onRemove(timer.key)} accessibilityRole="button" accessibilityLabel={t("{label} 타이머 끄기", { label: timer.label })} hitSlop={10} style={styles.x}>
         <Ionicons name="close" size={18} color={done ? color.ink : color.cookMuted} />
       </Pressable>
     </View>

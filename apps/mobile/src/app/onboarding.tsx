@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { router } from "expo-router";
+import { t } from "@sotdam/shared";
 import { AVOID_ITEMS } from "@/lib/ingredients";
 import { setPrefs, type Prefs } from "@/lib/prefs";
 import { PrimaryButton, TextButton } from "@/ui/Button";
@@ -25,16 +26,16 @@ export default function Onboarding() {
   return (
     <Screen
       topTitle={`${step + 1} / 2`}
-      headline={step === 0 ? { soft: "먼저 알려 주세요,", strong: "못 먹는 재료가 있나요?" } : { soft: "하나만 더요,", strong: "재료 양은 어떻게 볼까요?" }}
-      subtitle={step === 0 ? "고르면 그 재료가 든 레시피는 알려 드려요. 없으면 건너뛰어요." : "나중에 '나'에서 바꿀 수 있어요."}
+      headline={step === 0 ? { soft: t("먼저 알려 주세요,"), strong: t("못 먹는 재료가 있나요?") } : { soft: t("하나만 더요,"), strong: t("재료 양은 어떻게 볼까요?") }}
+      subtitle={step === 0 ? t("고르면 그 재료가 든 레시피는 알려 드려요. 없으면 건너뛰어요.") : t("나중에 '나'에서 바꿀 수 있어요.")}
       footer={
         step === 0 ? (
           <View style={styles.footerRow}>
-            <TextButton label="건너뛰기" onPress={() => setStep(1)} />
-            <PrimaryButton label="다음" onPress={() => setStep(1)} style={{ flex: 1 }} />
+            <TextButton label={t("건너뛰기")} onPress={() => setStep(1)} />
+            <PrimaryButton label={t("다음")} onPress={() => setStep(1)} style={{ flex: 1 }} />
           </View>
         ) : (
-          <PrimaryButton label="시작하기" large onPress={finish} />
+          <PrimaryButton label={t("시작하기")} large onPress={finish} />
         )
       }
     >
@@ -44,15 +45,15 @@ export default function Onboarding() {
       {step === 0 ? (
         <View style={styles.wrap}>
           {AVOID_ITEMS.map((it) => (
-            <Chip key={it.name} label={it.name} emoji={it.emoji} selected={avoid.includes(it.name)} onPress={() => toggle(it.name)} check />
+            <Chip key={it.name} label={t(it.name)} emoji={it.emoji} selected={avoid.includes(it.name)} onPress={() => toggle(it.name)} check />
           ))}
         </View>
       ) : (
         <View style={{ gap: 12 }}>
           {(
             [
-              { v: "HOUSEHOLD", t: "컵 · 숟가락", d: "집에 있는 컵과 숟가락으로 재요" },
-              { v: "METRIC", t: "그램", d: "저울로 정확하게 재요" },
+              { v: "HOUSEHOLD", t: t("컵 · 숟가락"), d: t("집에 있는 컵과 숟가락으로 재요") },
+              { v: "METRIC", t: t("그램"), d: t("저울로 정확하게 재요") },
             ] as const
           ).map((o) => {
             const on = unit === o.v;
@@ -67,7 +68,7 @@ export default function Onboarding() {
           })}
           <View style={[styles.note, glass(p)]}>
             <Text variant="body" color={p.muted}>
-              가입하지 않아도 바로 쓸 수 있어요. 레시피를 저장하거나 기록할 때만 로그인을 물어봐요.
+              {t("가입하지 않아도 바로 쓸 수 있어요. 레시피를 저장하거나 기록할 때만 로그인을 물어봐요.")}
             </Text>
           </View>
         </View>

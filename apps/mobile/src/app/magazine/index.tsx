@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
+import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAsync } from "@/lib/useAsync";
 import { Cover } from "@/ui/Cover";
@@ -13,7 +14,7 @@ export default function Magazine() {
   const p = usePalette();
   const res = useAsync(() => api.magazine.list(), []);
   return (
-    <Screen back title="매거진" headline={{ soft: "달마다 보내는", strong: "제철 이야기" }} subtitle="제철 이야기와 레시피를 한 호에 묶었어요." onRefresh={res.reload} refreshing={false}>
+    <Screen back title={t("매거진")} headline={{ soft: t("달마다 보내는"), strong: t("제철 이야기") }} subtitle={t("제철 이야기와 레시피를 한 호에 묶었어요.")} onRefresh={res.reload} refreshing={false}>
       {res.loading && !res.data ? (
         <View style={{ gap: 12 }}>
           <Skeleton height={200} />
@@ -43,7 +44,7 @@ export default function Magazine() {
           ))}
         </View>
       ) : (
-        <EmptyState icon="newspaper-outline" title="아직 나온 호가 없어요" body="새 호가 나오면 알림으로 알려 드려요." />
+        <EmptyState icon="newspaper-outline" title={t("아직 나온 호가 없어요")} body={t("새 호가 나오면 알림으로 알려 드려요.")} />
       )}
     </Screen>
   );

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Allergen, Diet, MealEntry, MealPlan, MealSlot, MealSuggestRequest, RecipeCard, ShoppingItem, ShoppingList } from "@sotdam/shared";
-import { won } from "@sotdam/shared";
+import { won, t, tk } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync, useDebounced } from "@/lib/hooks";
@@ -22,8 +22,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const ymd = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 function mondayOf(d: Date) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); const wd = (x.getDay() + 6) % 7; x.setDate(x.getDate() - wd); return x; }
 function addDays(s: string, n: number) { const [y, m, d] = s.split("-").map(Number); const x = new Date(y, m - 1, d); x.setDate(x.getDate() + n); return ymd(x); }
-const WD = ["월", "화", "수", "목", "금", "토", "일"];
-function dayLabel(s: string) { const [y, m, d] = s.split("-").map(Number); const x = new Date(y, m - 1, d); return `${m}/${d} ${WD[(x.getDay() + 6) % 7]}`; }
+const WD = [tk("월"), tk("화"), tk("수"), tk("목"), tk("금"), tk("토"), tk("일")];
+function dayLabel(s: string) { const [y, m, d] = s.split("-").map(Number); const x = new Date(y, m - 1, d); return `${m}/${d} ${t(WD[(x.getDay() + 6) % 7])}`; }
 
 export function PlanClient() {
   const { user, ready } = useAuth();
@@ -31,8 +31,8 @@ export function PlanClient() {
   if (!user) {
     return (
       <Screen>
-        <PageHead title="주간 식단" soft="한 주 밥상을" strong="미리 짜 둬요" sub="한 주 밥상을 미리 짜고 장보기까지 한 번에 해요." />
-        <div className="mt-6"><LoginPrompt what="한 주 식단을 짜고 장보기로 보낼 수 있어요" next="/plan" /></div>
+        <PageHead title={t("주간 식단")} soft={t("한 주 밥상을")} strong={t("미리 짜 둬요")} sub={t("한 주 밥상을 미리 짜고 장보기까지 한 번에 해요.")} />
+        <div className="mt-6"><LoginPrompt what={t("한 주 식단을 짜고 장보기로 보낼 수 있어요")} next="/plan" /></div>
       </Screen>
     );
   }
@@ -43,8 +43,8 @@ export function PlanClient() {
 function weekLabel(monday: string) {
   const th = addDays(monday, 3);
   const [, m, d] = th.split("-").map(Number);
-  const nth = ["첫째", "둘째", "셋째", "넷째", "다섯째"][Math.ceil(d / 7) - 1];
-  return `${m}월 ${nth} 주`;
+  const nth = [t("첫째"), t("둘째"), t("셋째"), t("넷째"), t("다섯째")][Math.ceil(d / 7) - 1];
+  return t("{m}월 {nth} 주", { m, nth });
 }
 /** 지금 시각의 끼니 */
 function currentSlot(): MealSlot {
@@ -81,7 +81,7 @@ function Signed() {
   }
   async function toShopping() {
     const res = await act.run(() => api.mealPlan.toShopping(week));
-    if (res) { setList(res); toast.show(`장보기로 보냈어요 · ${res.items.filter((i) => !i.checked).length}개`); }
+    if (res) { setList(res); toast.show(t("장보기로 보냈어요 · {n}개", { n: res.items.filter((i) => !i.checked).length })); }
   }
   async function toggleItem(it: ShoppingItem) {
     if (!list) return;
@@ -97,26 +97,26 @@ function Signed() {
   return (
     <Screen>
       <TopBar back backHref="/" right={
-        <IconCircle label="이번 주로" onClick={() => setWeek(ymd(mondayOf(new Date())))}><CalendarIcon size={21} /></IconCircle>
+        <IconCircle label={t("이번 주로")} onClick={() => setWeek(ymd(mondayOf(new Date())))}><CalendarIcon size={21} /></IconCircle>
       } />
-      <h1 className="text-[28px] font-extrabold tracking-[-0.03em]">주간 식단</h1>
+      <h1 className="text-[28px] font-extrabold tracking-[-0.03em]">{t("주간 식단")}</h1>
       <div className="mt-0.5 flex items-center gap-1">
-        <button type="button" onClick={() => setWeek(addDays(week, -7))} aria-label="지난주" className="-ml-3 flex h-12 w-12 items-center justify-center text-muted hover:text-fg"><ChevronLeft size={20} /></button>
+        <button type="button" onClick={() => setWeek(addDays(week, -7))} aria-label={t("지난주")} className="-ml-3 flex h-12 w-12 items-center justify-center text-muted hover:text-fg"><ChevronLeft size={20} /></button>
         <p className="text-[15px] font-semibold text-muted" aria-live="polite">{weekLabel(week)} <span className="text-[13px] text-faint">· {dayLabel(week)} ~ {dayLabel(addDays(week, 6))}</span></p>
-        <button type="button" onClick={() => setWeek(addDays(week, 7))} aria-label="다음 주" className="flex h-12 w-12 items-center justify-center text-muted hover:text-fg"><ChevronRight size={20} /></button>
+        <button type="button" onClick={() => setWeek(addDays(week, 7))} aria-label={t("다음 주")} className="flex h-12 w-12 items-center justify-center text-muted hover:text-fg"><ChevronRight size={20} /></button>
       </div>
       <ActionError className="mt-2" error={act.error} />
 
       {suggested && plan && (
-        <ResultCard className="mt-3" emoji="🗓️" title="식단을 짰어요" summary={`${plan.totals.recipes}개 레시피 · 재료비 ${won(plan.totals.costKrw)} (추정)`}
-          actions={<div className="grid grid-cols-2 gap-2"><SecondaryButton onClick={toShopping} disabled={act.busy}>장보기로 보내기</SecondaryButton><SecondaryButton onClick={() => setSuggested(false)}>닫기</SecondaryButton></div>} />
+        <ResultCard className="mt-3" emoji="🗓️" title={t("식단을 짰어요")} summary={t("{n}개 레시피 · 재료비 {price} (추정)", { n: plan.totals.recipes, price: won(plan.totals.costKrw) })}
+          actions={<div className="grid grid-cols-2 gap-2"><SecondaryButton onClick={toShopping} disabled={act.busy}>{t("장보기로 보내기")}</SecondaryButton><SecondaryButton onClick={() => setSuggested(false)}>{t("닫기")}</SecondaryButton></div>} />
       )}
 
       {/* 요일 머리(오늘 아래 주황 점) */}
       <div className="mt-3 grid grid-cols-7 px-2 text-center" aria-hidden>
         {days.map((d, i) => (
           <div key={d.date} className="flex flex-col items-center">
-            <span className={`text-[13px] font-bold ${d.date === today ? "text-sage" : "text-muted"}`}>{WD[i]}</span>
+            <span className={`text-[13px] font-bold ${d.date === today ? "text-sage" : "text-muted"}`}>{t(WD[i])}</span>
             <span className="text-[11px] text-faint">{Number(d.date.slice(8))}</span>
             <span className={`mt-0.5 h-1.5 w-1.5 rounded-full ${d.date === today ? "bg-sage" : "bg-transparent"}`} />
           </div>
@@ -129,7 +129,7 @@ function Signed() {
             const now = thisWeek && nowSlot === slot;
             return (
               <section key={slot} aria-label={mealSlotLabel[slot]} className={`card px-2 pb-2 pt-2 ${now ? "!border-sage" : ""}`}>
-                <h2 className={`px-1.5 text-[13px] font-bold ${now ? "text-sage" : "text-muted"}`}>{mealSlotLabel[slot]}{now && <span className="ml-1 text-[11px]">· 지금</span>}</h2>
+                <h2 className={`px-1.5 text-[13px] font-bold ${now ? "text-sage" : "text-muted"}`}>{mealSlotLabel[slot]}{now && <span className="ml-1 text-[11px]">· {t("지금")}</span>}</h2>
                 <div className="mt-1 grid grid-cols-7">
                   {days.map((d, i) => {
                     const meals = d.meals.filter((m) => m.slot === slot);
@@ -145,7 +145,7 @@ function Signed() {
                         <span className="line-clamp-1 w-full text-center text-[10px] font-semibold leading-tight">{first.recipe.title}</span>
                       </button>
                     ) : (
-                      <button key={d.date} type="button" onClick={() => setAdding({ date: d.date, slot })} aria-label={`${label}에 넣기`}
+                      <button key={d.date} type="button" onClick={() => setAdding({ date: d.date, slot })} aria-label={t("{label}에 넣기", { label })}
                         className="group flex min-h-[68px] flex-col items-center gap-1 px-0.5 pt-0.5">
                         <span aria-hidden className={`flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-dashed text-faint group-hover:border-sage group-hover:text-sage ${i === days.findIndex((x) => x.date === today) ? "border-sage/60" : "border-[#5b4e46]"}`}><PlusIcon size={16} /></span>
                       </button>
@@ -157,24 +157,24 @@ function Signed() {
           })}
         </div>
       )}
-      {plan && !plan.totals.recipes && <p className="mt-3 text-center text-[14px] text-muted">아직 비어 있어요. 빈 칸 ‘+’를 누르거나 ‘식단 제안 받기’로 한 번에 채워 봐요.</p>}
+      {plan && !plan.totals.recipes && <p className="mt-3 text-center text-[14px] text-muted">{t("아직 비어 있어요. 빈 칸 ‘+’를 누르거나 ‘식단 제안 받기’로 한 번에 채워 봐요.")}</p>}
 
       {/* 합계와 제안 */}
       <section className="card mt-4 p-4" aria-labelledby="plan-total">
-        <h2 id="plan-total" className="text-[16px] font-extrabold">이번 주 합계</h2>
+        <h2 id="plan-total" className="text-[16px] font-extrabold">{t("이번 주 합계")}</h2>
         {plan ? (
           <dl className="mt-2 grid grid-cols-[1fr_auto] gap-y-1 text-[14px]">
-            <dt className="text-muted">레시피</dt><dd className="font-bold">{plan.totals.recipes}개</dd>
-            <dt className="flex items-center gap-1 text-muted">재료비 <EstimateTag /></dt><dd className="font-bold">{won(plan.totals.costKrw)}</dd>
-            {plan.totals.kcalPerDayAvg !== undefined && <><dt className="flex items-center gap-1 text-muted">하루 평균 열량 <EstimateTag /></dt><dd className="font-bold">{Math.round(plan.totals.kcalPerDayAvg)}kcal</dd></>}
+            <dt className="text-muted">{t("레시피")}</dt><dd className="font-bold">{t("{n}개", { n: plan.totals.recipes })}</dd>
+            <dt className="flex items-center gap-1 text-muted">{t("재료비")} <EstimateTag /></dt><dd className="font-bold">{won(plan.totals.costKrw)}</dd>
+            {plan.totals.kcalPerDayAvg !== undefined && <><dt className="flex items-center gap-1 text-muted">{t("하루 평균 열량")} <EstimateTag /></dt><dd className="font-bold">{Math.round(plan.totals.kcalPerDayAvg)}kcal</dd></>}
           </dl>
         ) : <Skeleton className="mt-2 h-16" />}
         <div className="mt-3 grid grid-cols-2 gap-2">
-          <PrimaryButton onClick={() => setSuggestOpen(true)} className="!h-12 !text-[15px]">식단 제안 받기</PrimaryButton>
-          <SecondaryButton onClick={toShopping} disabled={act.busy || !plan?.totals.recipes} className="!rounded-[16px]">🛒 장보기로 보내기</SecondaryButton>
+          <PrimaryButton onClick={() => setSuggestOpen(true)} className="!h-12 !text-[15px]">{t("식단 제안 받기")}</PrimaryButton>
+          <SecondaryButton onClick={toShopping} disabled={act.busy || !plan?.totals.recipes} className="!rounded-[16px]">🛒 {t("장보기로 보내기")}</SecondaryButton>
         </div>
         {plan && plan.limits.suggestDays <= 1 && (
-          <p className="mt-3 text-[13px] text-muted">무료로는 하루치만 제안해요. <Link href="/pricing" className="font-semibold underline">구독하면 7일치</Link>를 한 번에 짜 줘요.</p>
+          <p className="mt-3 text-[13px] text-muted">{t("무료로는 하루치만 제안해요.")} <Link href="/pricing" className="font-semibold underline">{t("구독하면 7일치")}</Link>{t("를 한 번에 짜 줘요.")}</p>
         )}
       </section>
 
@@ -182,8 +182,8 @@ function Signed() {
       <section className="card mt-4 p-4" aria-labelledby="plan-shop">
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <h2 id="plan-shop" className="text-[18px] font-extrabold">장보기 리스트</h2>
-            <p className="text-[13px] text-muted">{items.length ? `${items.length}개 중 ${doneN}개 샀어요` : "식단을 장보기로 보내면 여기에 모여요"}</p>
+            <h2 id="plan-shop" className="text-[18px] font-extrabold">{t("장보기 리스트")}</h2>
+            <p className="text-[13px] text-muted">{items.length ? t("{total}개 중 {done}개 샀어요", { total: items.length, done: doneN }) : t("식단을 장보기로 보내면 여기에 모여요")}</p>
           </div>
           <ProgressRing pct={pct} />
         </div>
@@ -196,18 +196,18 @@ function Signed() {
                     <CheckBox checked={it.checked} />
                     <span className={`min-w-0 flex-1 truncate text-[15px] font-semibold ${it.checked ? "text-faint line-through" : ""}`}>{it.name}</span>
                     {it.amount && <span className={`text-[13px] ${it.checked ? "text-faint" : "text-muted"}`}>{it.amount}</span>}
-                    {it.recipes.length > 0 && <span className="surface2 min-w-6 rounded-full px-1.5 text-center text-[11px] font-bold leading-5 text-muted" aria-label={`요리 ${it.recipes.length}개에 써요`}>{it.recipes.length}</span>}
+                    {it.recipes.length > 0 && <span className="surface2 min-w-6 rounded-full px-1.5 text-center text-[11px] font-bold leading-5 text-muted" aria-label={t("요리 {n}개에 써요", { n: it.recipes.length })}>{it.recipes.length}</span>}
                   </button>
                 </li>
               ))}
             </ul>
           )}
-        <Link href="/shopping" className="mt-1 inline-flex min-h-12 items-center gap-0.5 text-[14px] font-bold text-sage">{items.length > 8 ? `전체 ${items.length}개 보기` : "장보기 화면으로"} <ChevronRight size={16} /></Link>
+        <Link href="/shopping" className="mt-1 inline-flex min-h-12 items-center gap-0.5 text-[14px] font-bold text-sage">{items.length > 8 ? t("전체 {n}개 보기", { n: items.length }) : t("장보기 화면으로")} <ChevronRight size={16} /></Link>
       </section>
 
       <CellSheet target={cell} meals={cellMeals} busy={act.busy} onClose={() => setCell(null)} onRemove={remove}
         onAdd={() => { const c = cell; setCell(null); setAdding(c); }} />
-      <AddSheet target={adding} onClose={() => setAdding(null)} onAdded={(p) => { setPlan(p); setAdding(null); toast.show("식단에 넣었어요"); }} />
+      <AddSheet target={adding} onClose={() => setAdding(null)} onAdded={(p) => { setPlan(p); setAdding(null); toast.show(t("식단에 넣었어요")); }} />
       <SuggestSheet open={suggestOpen} week={week} limit={plan?.limits.suggestDays ?? 7} onClose={() => setSuggestOpen(false)}
         onDone={(p) => { setPlan(p); setSuggestOpen(false); setSuggested(true); }} />
       {toast.node}
@@ -219,7 +219,7 @@ function Signed() {
 function ProgressRing({ pct }: { pct: number }) {
   const r = 22, c = 2 * Math.PI * r;
   return (
-    <span className="relative flex h-14 w-14 shrink-0 items-center justify-center" role="img" aria-label={`${pct}% 샀어요`}>
+    <span className="relative flex h-14 w-14 shrink-0 items-center justify-center" role="img" aria-label={t("{pct}% 샀어요", { pct })}>
       <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden className="-rotate-90">
         <circle cx="28" cy="28" r={r} fill="none" stroke="var(--glass-strong)" strokeWidth="5" />
         <circle cx="28" cy="28" r={r} fill="none" stroke="var(--sage)" strokeWidth="5" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - pct / 100)} className="transition-[stroke-dashoffset] duration-500" />
@@ -240,13 +240,13 @@ function CellSheet({ target, meals, busy, onClose, onRemove, onAdd }: {
           <li key={m.id} className="flex items-center gap-2 p-2">
             <Link href={`/recipes/${m.recipe.slug}`} className="flex min-h-12 min-w-0 flex-1 items-center gap-3">
               <span className="h-12 w-12 shrink-0 overflow-hidden rounded-full"><Cover src={m.recipe.coverUrl} alt="" category={m.recipe.category} iconSize={16} /></span>
-              <span className="min-w-0"><span className="block truncate text-[15px] font-bold">{m.recipe.title}</span><span className="text-[13px] text-muted">{m.servings}인분 · {minutesText(m.recipe.minutes)}</span></span>
+              <span className="min-w-0"><span className="block truncate text-[15px] font-bold">{m.recipe.title}</span><span className="text-[13px] text-muted">{t("{n}인분", { n: m.servings })} · {minutesText(m.recipe.minutes)}</span></span>
             </Link>
-            <button type="button" onClick={() => onRemove(m)} disabled={busy} aria-label={`${m.recipe.title} 빼기`} className="flex h-12 w-12 shrink-0 items-center justify-center text-muted disabled:opacity-40"><XIcon size={18} /></button>
+            <button type="button" onClick={() => onRemove(m)} disabled={busy} aria-label={t("{name} 빼기", { name: m.recipe.title })} className="flex h-12 w-12 shrink-0 items-center justify-center text-muted disabled:opacity-40"><XIcon size={18} /></button>
           </li>
         ))}
       </ul>
-      <div className="mt-4"><SecondaryButton onClick={onAdd} className="w-full !rounded-[16px]"><PlusIcon size={18} /> 이 끼니에 더 넣기</SecondaryButton></div>
+      <div className="mt-4"><SecondaryButton onClick={onAdd} className="w-full !rounded-[16px]"><PlusIcon size={18} /> {t("이 끼니에 더 넣기")}</SecondaryButton></div>
     </Sheet>
   );
 }
@@ -256,9 +256,9 @@ function Stepper({ label, value, set, min = 1, max = 12, unit = "" }: { label: s
     <div>
       <span className="mb-1 block text-[15px] font-bold">{label}</span>
       <div className="inline-flex items-center rounded-full bg-stone">
-        <button type="button" aria-label={`${label} 줄이기`} disabled={value <= min} onClick={() => set(value - 1)} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><MinusIcon size={18} /></button>
+        <button type="button" aria-label={t("{label} 줄이기", { label })} disabled={value <= min} onClick={() => set(value - 1)} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><MinusIcon size={18} /></button>
         <span className="min-w-12 text-center font-bold" aria-live="polite">{value}{unit}</span>
-        <button type="button" aria-label={`${label} 늘리기`} disabled={value >= max} onClick={() => set(value + 1)} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><PlusIcon size={18} /></button>
+        <button type="button" aria-label={t("{label} 늘리기", { label })} disabled={value >= max} onClick={() => set(value + 1)} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><PlusIcon size={18} /></button>
       </div>
     </div>
   );
@@ -276,21 +276,21 @@ function AddSheet({ target, onClose, onAdded }: { target: { date: string; slot: 
     if (p) { setText(""); onAdded(p); }
   }
   return (
-    <Sheet open={!!target} onClose={onClose} title={target ? `${dayLabel(target.date)} ${mealSlotLabel[target.slot]}` : "넣기"}>
-      <label className="block"><span className="sr-only">레시피 찾기</span>
-        <input className={inputCls} value={text} onChange={(e) => setText(e.target.value)} type="search" placeholder="레시피 이름 (비우면 인기 레시피)" /></label>
-      <div className="mt-3"><Stepper label="인분" value={servings} set={setServings} /></div>
+    <Sheet open={!!target} onClose={onClose} title={target ? `${dayLabel(target.date)} ${mealSlotLabel[target.slot]}` : t("넣기")}>
+      <label className="block"><span className="sr-only">{t("레시피 찾기")}</span>
+        <input className={inputCls} value={text} onChange={(e) => setText(e.target.value)} type="search" placeholder={t("레시피 이름 (비우면 인기 레시피)")} /></label>
+      <div className="mt-3"><Stepper label={t("인분")} value={servings} set={setServings} /></div>
       <ActionError className="mt-2" error={act.error} />
       <div className="mt-3">
         {q.loading ? <Skeleton className="h-48" /> : q.error ? <ErrorState compact error={q.error} onRetry={q.reload} />
-          : !q.data?.items.length ? <p className="text-[15px] text-muted">맞는 레시피가 없어요.</p> : (
+          : !q.data?.items.length ? <p className="text-[15px] text-muted">{t("맞는 레시피가 없어요.")}</p> : (
             <ul className="divide-y divide-line rounded-[18px] glass">
               {q.data.items.map((r) => (
                 <li key={r.id}>
                   <button type="button" onClick={() => add(r)} disabled={act.busy} className="flex min-h-14 w-full items-center gap-3 px-3 py-2 text-left disabled:opacity-50">
                     <span className="h-11 w-11 shrink-0 overflow-hidden rounded-[10px]"><Cover src={r.coverUrl} alt="" category={r.category} iconSize={16} /></span>
                     <span className="min-w-0 flex-1 truncate font-semibold">{r.title}</span>
-                    <span className="text-[14px] font-bold">넣기</span>
+                    <span className="text-[14px] font-bold">{t("넣기")}</span>
                   </button>
                 </li>
               ))}
@@ -302,9 +302,9 @@ function AddSheet({ target, onClose, onAdded }: { target: { date: string; slot: 
 }
 
 const STYLES: { v: NonNullable<MealSuggestRequest["style"]>; label: string; sub: string }[] = [
-  { v: "KOREAN_SET", label: "밥·국·반찬", sub: "한식 밥상 조합" },
-  { v: "ONE_DISH", label: "한 그릇", sub: "덮밥·면·볶음밥" },
-  { v: "MIXED", label: "섞어서", sub: "골고루" },
+  { v: "KOREAN_SET", label: tk("밥·국·반찬"), sub: tk("한식 밥상 조합") },
+  { v: "ONE_DISH", label: tk("한 그릇"), sub: tk("덮밥·면·볶음밥") },
+  { v: "MIXED", label: tk("섞어서"), sub: tk("골고루") },
 ];
 const toggle = <T,>(xs: T[], x: T) => (xs.includes(x) ? xs.filter((y) => y !== x) : [...xs, x]);
 
@@ -332,54 +332,54 @@ function SuggestSheet({ open, week, limit, onClose, onDone }: { open: boolean; w
   }
 
   return (
-    <Sheet open={open} onClose={onClose} title="식단 제안 받기">
+    <Sheet open={open} onClose={onClose} title={t("식단 제안 받기")}>
       <div className="space-y-5">
         <div>
-          <p className="mb-2 text-[15px] font-bold">어떤 밥상이요?</p>
+          <p className="mb-2 text-[15px] font-bold">{t("어떤 밥상이요?")}</p>
           <div className="grid grid-cols-3 gap-2">
             {STYLES.map((s) => (
               <button key={s.v} type="button" aria-pressed={style === s.v} onClick={() => setStyle(s.v)}
                 className={`min-h-16 rounded-full p-2 text-center ${style === s.v ? "bg-sage text-on-sage" : "bg-stone"}`}>
-                <span className="block font-bold">{s.label}</span><span className="block text-[12px] opacity-75">{s.sub}</span>
+                <span className="block font-bold">{t(s.label)}</span><span className="block text-[12px] opacity-75">{t(s.sub)}</span>
               </button>
             ))}
           </div>
         </div>
         <div className="flex flex-wrap gap-5">
-          <Stepper label="며칠" value={days} set={setDays} max={Math.max(1, Math.min(7, limit))} unit="일" />
-          <Stepper label="몇 명" value={people} set={setPeople} unit="명" />
+          <Stepper label={t("며칠")} value={days} set={setDays} max={Math.max(1, Math.min(7, limit))} unit={t("일")} />
+          <Stepper label={t("몇 명")} value={people} set={setPeople} unit={t("명")} />
         </div>
-        {limit <= 1 && <p className="-mt-3 text-[13px] text-muted">무료로는 하루치만 제안해요. <Link href="/pricing" className="font-semibold underline">구독하면 7일치</Link></p>}
+        {limit <= 1 && <p className="-mt-3 text-[13px] text-muted">{t("무료로는 하루치만 제안해요.")} <Link href="/pricing" className="font-semibold underline">{t("구독하면 7일치")}</Link></p>}
         <div>
-          <p className="mb-2 text-[15px] font-bold">끼니</p>
+          <p className="mb-2 text-[15px] font-bold">{t("끼니")}</p>
           <div className="flex flex-wrap gap-2">{MEAL_SLOTS.map((s) => <Chip key={s} selected={slots.includes(s)} onClick={() => setSlots(toggle(slots, s))}>{mealSlotLabel[s]}</Chip>)}</div>
         </div>
         <div>
-          <p className="mb-2 text-[15px] font-bold">조리 시간</p>
-          <div className="flex flex-wrap gap-2">{[null, 20, 30, 60].map((m) => <Chip key={String(m)} selected={maxMinutes === m} onClick={() => setMaxMinutes(m)}>{m ? `${m}분 안에` : "상관없음"}</Chip>)}</div>
+          <p className="mb-2 text-[15px] font-bold">{t("조리 시간")}</p>
+          <div className="flex flex-wrap gap-2">{[null, 20, 30, 60].map((m) => <Chip key={String(m)} selected={maxMinutes === m} onClick={() => setMaxMinutes(m)}>{m ? t("{n}분 안에", { n: m }) : t("상관없음")}</Chip>)}</div>
         </div>
         <div>
-          <p className="mb-2 flex items-center gap-2 text-[15px] font-bold">한 끼 재료비 <EstimateTag /></p>
-          <div className="flex flex-wrap gap-2">{[null, 5000, 10000, 15000].map((b) => <Chip key={String(b)} selected={budget === b} onClick={() => setBudget(b)}>{b ? `${won(b)} 이하` : "상관없음"}</Chip>)}</div>
+          <p className="mb-2 flex items-center gap-2 text-[15px] font-bold">{t("한 끼 재료비")} <EstimateTag /></p>
+          <div className="flex flex-wrap gap-2">{[null, 5000, 10000, 15000].map((b) => <Chip key={String(b)} selected={budget === b} onClick={() => setBudget(b)}>{b ? t("{price} 이하", { price: won(b) }) : t("상관없음")}</Chip>)}</div>
         </div>
         <div>
-          <p className="mb-2 text-[15px] font-bold">식단</p>
+          <p className="mb-2 text-[15px] font-bold">{t("식단")}</p>
           <div className="flex flex-wrap gap-2">{DIETS.map((d) => <Chip key={d} selected={diets.includes(d)} onClick={() => setDiets(toggle(diets, d))}>{dietLabel[d]}</Chip>)}</div>
         </div>
         <details className="group">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-[15px] font-bold">알레르기 없이{allergens.length ? ` (${allergens.length})` : ""}<span aria-hidden className="transition-transform group-open:rotate-180">⌄</span></summary>
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-[15px] font-bold">{t("알레르기 없이")}{allergens.length ? ` (${allergens.length})` : ""}<span aria-hidden className="transition-transform group-open:rotate-180">⌄</span></summary>
           <div className="flex flex-wrap gap-2">{ALLERGENS.map((a) => <Chip key={a} selected={allergens.includes(a)} onClick={() => setAllergens(toggle(allergens, a))}>{allergenLabel[a]}</Chip>)}</div>
         </details>
         <label className="flex min-h-12 items-center justify-between gap-3">
-          <span><span className="block font-bold">가진 재료 먼저 쓰기</span><span className="block text-[13px] text-muted">냉장고에 있는 재료로 만들 수 있는 걸 앞에 둬요.</span></span>
+          <span><span className="block font-bold">{t("가진 재료 먼저 쓰기")}</span><span className="block text-[13px] text-muted">{t("냉장고에 있는 재료로 만들 수 있는 걸 앞에 둬요.")}</span></span>
           <input type="checkbox" checked={usePantry} onChange={(e) => setUsePantry(e.target.checked)} className="h-6 w-6" />
         </label>
         <label className="flex min-h-12 items-center justify-between gap-3">
-          <span><span className="block font-bold">이미 넣은 칸도 바꾸기</span><span className="block text-[13px] text-muted">끄면 빈칸만 채워요.</span></span>
+          <span><span className="block font-bold">{t("이미 넣은 칸도 바꾸기")}</span><span className="block text-[13px] text-muted">{t("끄면 빈칸만 채워요.")}</span></span>
           <input type="checkbox" checked={replace} onChange={(e) => setReplace(e.target.checked)} className="h-6 w-6" />
         </label>
-        <ActionError error={act.error} planReason="무료로는 하루치 식단만 제안해요. 구독하면 7일치를 한 번에 짜 줘요." />
-        <PrimaryButton onClick={submit} disabled={act.busy}>{act.busy ? "짜는 중…" : `${days}일 식단 짜기`}</PrimaryButton>
+        <ActionError error={act.error} planReason={t("무료로는 하루치 식단만 제안해요. 구독하면 7일치를 한 번에 짜 줘요.")} />
+        <PrimaryButton onClick={submit} disabled={act.busy}>{act.busy ? t("짜는 중…") : t("{n}일 식단 짜기", { n: days })}</PrimaryButton>
       </div>
     </Sheet>
   );

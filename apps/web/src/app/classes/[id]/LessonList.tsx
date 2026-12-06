@@ -2,17 +2,18 @@
 
 import Link from "next/link";
 import type { ClassLesson } from "@sotdam/shared";
+import { localized, t } from "@sotdam/shared";
 import { minutesText } from "@/lib/format";
 import { LockIcon } from "@/components/Icons";
 
-export const submissionLabel = { PENDING: "채점 중", PASSED: "통과", RETRY: "다시 해 봐요" } as const;
+export const submissionLabel = localized({ PENDING: "채점 중", PASSED: "통과", RETRY: "다시 해 봐요" } as const);
 
 /** 강의 목록(넓은 화면에서는 오른쪽 패널). 잠긴 강의는 onLocked로 넘긴다. */
 export function LessonList({ classId, lessons, currentId, onLocked }: {
   classId: number; lessons: ClassLesson[]; currentId?: number; onLocked: (l: ClassLesson) => void;
 }) {
   const sorted = lessons.slice().sort((a, b) => a.order - b.order);
-  if (!sorted.length) return <p className="rounded-[18px] glass p-5 text-[15px] text-muted">아직 올라온 강의가 없어요.</p>;
+  if (!sorted.length) return <p className="rounded-[18px] glass p-5 text-[15px] text-muted">{t("아직 올라온 강의가 없어요.")}</p>;
   return (
     <ol className="divide-y divide-line rounded-[18px] glass">
       {sorted.map((l) => {
@@ -20,12 +21,12 @@ export function LessonList({ classId, lessons, currentId, onLocked }: {
         const inner = (
           <>
             <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[14px] font-extrabold ${l.completed ? "bg-olive text-white" : current ? "bg-sage text-on-sage" : "bg-stone"}`}
-              aria-label={l.completed ? `${l.order}강, 다 봤어요` : undefined}>{l.completed ? "✓" : l.order}</span>
+              aria-label={l.completed ? t("{n}강, 다 봤어요", { n: l.order }) : undefined}>{l.completed ? "✓" : l.order}</span>
             <span className="flex-1">
               <span className={`block text-[15px] leading-snug ${current ? "font-extrabold" : "font-semibold"}`}>{l.title}</span>
               <span className="block text-[13px] text-muted">
-                {minutesText(l.minutes)}{l.preview ? " · 미리 보기" : ""}{!l.hasVideo ? " · 영상 준비 중" : ""}
-                {l.assignment ? ` · 과제 ${l.submission ? submissionLabel[l.submission.status] : "제출 전"}` : ""}
+                {minutesText(l.minutes)}{l.preview ? ` · ${t("미리 보기")}` : ""}{!l.hasVideo ? ` · ${t("영상 준비 중")}` : ""}
+                {l.assignment ? ` · ${t("과제 {status}", { status: l.submission ? submissionLabel[l.submission.status] : t("제출 전") })}` : ""}
               </span>
             </span>
             {l.locked ? <LockIcon size={18} className="text-muted" /> : <span aria-hidden className="text-[18px]">▶</span>}
@@ -35,7 +36,7 @@ export function LessonList({ classId, lessons, currentId, onLocked }: {
         return (
           <li key={l.id} aria-current={current ? "true" : undefined}>
             {l.locked
-              ? <button type="button" onClick={() => onLocked(l)} className={cls} aria-label={`${l.title} (잠겨 있어요)`}>{inner}</button>
+              ? <button type="button" onClick={() => onLocked(l)} className={cls} aria-label={t("{title} (잠겨 있어요)", { title: l.title })}>{inner}</button>
               : <Link href={`/classes/${classId}/lessons/${l.id}`} className={cls}>{inner}</Link>}
           </li>
         );

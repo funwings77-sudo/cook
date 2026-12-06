@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { router } from "expo-router";
-import { won } from "@sotdam/shared";
+import { t, won } from "@sotdam/shared";
 import { errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { requireLogin } from "@/lib/session";
@@ -25,7 +25,7 @@ export function UnlockSheet({ target, visible, onClose, onUnlocked }: { target: 
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const showBuyOne = target.canBuyOne && isTier(tiers.data, target.priceKrw);
-  const what = target.kind === "RECIPE" ? "레시피" : "클래스";
+  const isRecipe = target.kind === "RECIPE";
 
   useEffect(() => {
     if (visible) {
@@ -40,9 +40,9 @@ export function UnlockSheet({ target, visible, onClose, onUnlocked }: { target: 
     try {
       const out = await buyOneTime(target.kind, target.id, target.priceKrw!);
       if (out === "cancelled") return setStep("choose");
-      if (out === "unavailable") return setMsg(UNAVAILABLE_TEXT);
+      if (out === "unavailable") return setMsg(t(UNAVAILABLE_TEXT));
       haptic.success();
-      if (out === "pending") return setMsg(PENDING_TEXT);
+      if (out === "pending") return setMsg(t(PENDING_TEXT));
       onUnlocked();
       onClose();
     } catch (e) {
@@ -56,14 +56,14 @@ export function UnlockSheet({ target, visible, onClose, onUnlocked }: { target: 
     <Sheet visible={visible} onClose={onClose}>
       {step === "confirm" ? (
         <ConfirmCard
-          title={`이 ${what}만 사요`}
+          title={isRecipe ? t("이 레시피만 사요") : t("이 클래스만 사요")}
           amount={won(target.priceKrw ?? 0)}
           points={[
-            `"${target.title}"을(를) 계속 볼 수 있어요.`,
-            "App Store·Google Play 계정으로 결제돼요.",
-            "결제가 끝나면 바로 열려요. 환불은 스토어 규정을 따라요.",
+            t("\"{title}\"을(를) 계속 볼 수 있어요.", { title: target.title }),
+            t("App Store·Google Play 계정으로 결제돼요."),
+            t("결제가 끝나면 바로 열려요. 환불은 스토어 규정을 따라요."),
           ]}
-          confirmLabel="결제하기"
+          confirmLabel={t("결제하기")}
           onConfirm={buy}
           onCancel={() => setStep("choose")}
           busy={busy}
@@ -71,18 +71,18 @@ export function UnlockSheet({ target, visible, onClose, onUnlocked }: { target: 
         />
       ) : (
         <>
-          <Text variant="h2">{target.kind === "RECIPE" ? "나머지 단계를 열어 볼까요?" : "이 강의를 열어 볼까요?"}</Text>
+          <Text variant="h2">{target.kind === "RECIPE" ? t("나머지 단계를 열어 볼까요?") : t("이 강의를 열어 볼까요?")}</Text>
           <Text variant="body" color={p.muted}>
             {target.kind === "RECIPE"
-              ? "사진, 재료, 앞 2단계는 지금도 볼 수 있어요."
+              ? t("사진, 재료, 앞 2단계는 지금도 볼 수 있어요.")
               : target.includedInMaster
-                ? "마스터 구독에 포함된 클래스예요. 미리보기 강의는 지금도 볼 수 있어요."
-                : "미리보기 강의는 지금도 볼 수 있어요."}
+                ? t("마스터 구독에 포함된 클래스예요. 미리보기 강의는 지금도 볼 수 있어요.")
+                : t("미리보기 강의는 지금도 볼 수 있어요.")}
           </Text>
           <View style={{ gap: 10 }}>
             {target.kind === "RECIPE" || target.includedInMaster ? (
               <PrimaryButton
-                label={target.kind === "CLASS" ? "마스터 구독으로 보기" : "구독하고 모두 보기"}
+                label={target.kind === "CLASS" ? t("마스터 구독으로 보기") : t("구독하고 모두 보기")}
                 onPress={() => {
                   onClose();
                   router.push({ pathname: "/paywall", params: { reason: target.kind === "CLASS" ? "class" : "recipe" } });
@@ -91,12 +91,12 @@ export function UnlockSheet({ target, visible, onClose, onUnlocked }: { target: 
             ) : null}
             {showBuyOne ? (
               <SecondaryButton
-                label={`이 ${what}만 사기 · ${won(target.priceKrw!)}`}
-                onPress={() => requireLogin(`${what}를 사려면 로그인이 필요해요.`) && setStep("confirm")}
+                label={isRecipe ? t("이 레시피만 사기 · {price}", { price: won(target.priceKrw!) }) : t("이 클래스만 사기 · {price}", { price: won(target.priceKrw!) })}
+                onPress={() => requireLogin(isRecipe ? t("레시피를 사려면 로그인이 필요해요.") : t("클래스를 사려면 로그인이 필요해요.")) && setStep("confirm")}
               />
             ) : target.canBuyOne && !target.includedInMaster && target.kind === "CLASS" ? (
               <Text variant="body" color={p.muted}>
-                이 클래스는 앱에서 아직 살 수 없어요.
+                {t("이 클래스는 앱에서 아직 살 수 없어요.")}
               </Text>
             ) : null}
             {msg ? (

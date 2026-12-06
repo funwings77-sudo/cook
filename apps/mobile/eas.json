@@ -52,7 +52,7 @@
       "extends": "preview",
       "env": {
         "APP_VARIANT": "preview",
-        "EXPO_PUBLIC_API_URL": "https://latina-grounds-algorithm-sox.trycloudflare.com/api/v1"
+        "EXPO_PUBLIC_API_URL": "https://incentives-grows-rendering-species.trycloudflare.com/api/v1"
       },
       "android": {
         "buildType": "apk"
