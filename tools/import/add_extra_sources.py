@@ -40,7 +40,7 @@ MAFF = OrderedDict([("key", "MAFF"), ("kind", "PUBLIC_DATA"), ("name", "農林�
                     ("attribution", "출처: 農林水産省「うちの郷土料理」(https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/)를 솥담이 한국어로 옮기고 정리(가공)함")])
 RDA = OrderedDict([("key", "RDA"), ("kind", "PUBLIC_DATA"), ("name", "농촌진흥청 국립식량과학원 농식품 이달의 식재료"),
                    ("url", "https://www.data.go.kr/data/15168024/openapi.do"), ("license", "공공데이터 이용허락범위 제한 없음(출처 표시)"),
-                   ("attribution", "농촌진흥청 국립식량과학원 「농식품 이달의 식재료」 오픈API, 공공데이터포털(data.go.kr/data/15168024)")])
+                   ("attribution", "농촌진흥청 국립식량과학원 「농식품 이달의 식재료」 오픈API(레시피·사진), 공공데이터포털(data.go.kr/data/15168024)")])
 MAFF_PREF_KO = {
     "hokkaido": "홋카이도", "aomori": "아오모리현", "iwate": "이와테현", "miyagi": "미야기현", "akita": "아키타현", "yamagata": "야마가타현",
     "fukushima": "후쿠시마현", "ibaraki": "이바라키현", "tochigi": "도치기현", "gunma": "군마현", "saitama": "사이타마현", "chiba": "지바현",
@@ -301,6 +301,15 @@ def rda_split_steps(text: str) -> list[str]:
     return [x.strip() for x in parts if x and x.strip()]
 
 
+RDA_IMG = os.path.join(HERE, "..", "..", "apps", "api", "src", "main", "resources", "static", "seed", "public", "rda")
+
+
+def rda_cover(sn: int) -> str | None:
+    """농진청 공식 사진(fetch_rda_photos.py → webp_rda_photos.mjs 로 만든 WebP)이 있으면 그 주소"""
+    name = f"{sn:04d}.webp"
+    return f"/seed/public/rda/{name}" if os.path.isfile(os.path.join(RDA_IMG, name)) else None
+
+
 def rda_records(existing_titles: set[str]) -> tuple[list[dict], int]:
     path = os.path.join(EXTRA, "rda_month.json")
     if not os.path.isfile(path):
@@ -365,7 +374,7 @@ def rda_records(existing_titles: set[str]) -> tuple[list[dict], int]:
             ("summary", f"농촌진흥청이 {', '.join(f'{m}월' for m in months)} 제철 식재료로 소개한 레시피예요." if months else "농촌진흥청이 소개한 제철 식재료 레시피예요."),
             ("country", "KR"), ("category", "COOKING"), ("course", P.course_other(title)), ("cookingMethod", method),
             ("level", P.level_of(len(ings), len(steps), minutes, method)), ("minutes", minutes), ("minutesEstimated", True),
-            ("servings", servings or 2), ("officialKcal", None), ("adultOnly", False), ("cover", None), ("ingredients", ings), ("steps", steps),
+            ("servings", servings or 2), ("officialKcal", None), ("adultOnly", False), ("cover", rda_cover(int(d["recipeSn"]))), ("ingredients", ings), ("steps", steps),
             ("tips", tips), ("region", None), ("themes", []),
         ])
         recs.append(finish(rec, RDA, url="https://www.data.go.kr/data/15168024/openapi.do"))

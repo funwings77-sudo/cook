@@ -23,3 +23,4 @@ deploy/gcp/deploy.env
 .vercel
 
 __pycache__/
+tools/import/extra/rda_img_raw/

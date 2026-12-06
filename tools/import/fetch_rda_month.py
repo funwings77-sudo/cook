@@ -75,21 +75,26 @@ def strip_img(d):
     return d
 
 
-recipes, foods = {}, {}
-for m in range(1, 13):
-    mm = str(m)  # 앞에 0을 붙이면(01) 0건이 온다
-    for it in items(call("recipeList", srchMonth=mm, srchFdmtNm="")):
-        recipes.setdefault(str(it.get("recipeSn")), {"months": set(), "name": it.get("recipeNm")})["months"].add(m)
-    for it in items(call("foodList", srchMonth=mm, srchFdmtNm="")):
-        foods.setdefault(str(it.get("fdmtSn")), {"months": set(), "name": it.get("fdmtNm")})["months"].add(m)
-    print("month", mm, "recipes", len(recipes), "foods", len(foods), flush=True)
+def main() -> None:
+    recipes, foods = {}, {}
+    for m in range(1, 13):
+        mm = str(m)  # 앞에 0을 붙이면(01) 0건이 온다
+        for it in items(call("recipeList", srchMonth=mm, srchFdmtNm="")):
+            recipes.setdefault(str(it.get("recipeSn")), {"months": set(), "name": it.get("recipeNm")})["months"].add(m)
+        for it in items(call("foodList", srchMonth=mm, srchFdmtNm="")):
+            foods.setdefault(str(it.get("fdmtSn")), {"months": set(), "name": it.get("fdmtNm")})["months"].add(m)
+        print("month", mm, "recipes", len(recipes), "foods", len(foods), flush=True)
 
-out_r, out_f = [], []
-for sn, r in recipes.items():
-    d = strip_img(body(call("recipeCont", srchRecipeSn=sn)))
-    out_r.append({"recipeSn": sn, "name": r["name"], "months": sorted(r["months"]), "detail": d})
-for sn, f in foods.items():
-    d = strip_img(body(call("foodCont", srchFdmtSn=sn)))
-    out_f.append({"fdmtSn": sn, "name": f["name"], "months": sorted(f["months"]), "detail": d})
-json.dump({"recipes": out_r, "foods": out_f}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("done recipes", len(out_r), "foods", len(out_f), "->", OUT)
+    out_r, out_f = [], []
+    for sn, r in recipes.items():
+        d = strip_img(body(call("recipeCont", srchRecipeSn=sn)))
+        out_r.append({"recipeSn": sn, "name": r["name"], "months": sorted(r["months"]), "detail": d})
+    for sn, f in foods.items():
+        d = strip_img(body(call("foodCont", srchFdmtSn=sn)))
+        out_f.append({"fdmtSn": sn, "name": f["name"], "months": sorted(f["months"]), "detail": d})
+    json.dump({"recipes": out_r, "foods": out_f}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("done recipes", len(out_r), "foods", len(out_f), "->", OUT)
+
+
+if __name__ == "__main__":
+    main()

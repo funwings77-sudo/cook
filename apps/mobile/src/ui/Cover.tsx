@@ -2,7 +2,7 @@ import { memo, useState } from "react";
 import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { Image } from "expo-image";
 import { useReducedMotion } from "react-native-reanimated";
-import { dishArt, type Category, type DishInfo } from "@sotdam/shared";
+import { ACCENT_SPOTS, dishArt, dishPattern, type Category, type DishInfo } from "@sotdam/shared";
 import { Text } from "./Text";
 import { usePalette } from "./theme";
 
@@ -23,6 +23,12 @@ export const hasPhoto = (r: { coverUrl?: string | null }) => !!r.coverUrl && r.c
  * 불러오는 동안 사진 평균색(dominantColor) 또는 따뜻한 갈색으로 채우고 0.3초 서서히 나타난다.
  * 사진이 없거나 깨지면 분류 그림 + 어두운 따뜻한 그라데이션.
  */
+/** 앱은 배경 크기 지정이 없어 점무늬(1)는 빼고, 줄무늬·동심원만 그라데이션 앞에 깐다 */
+function artBackground(art: { from: string; to: string; pattern: number }): string {
+  const base = `radial-gradient(circle at 50% 42%, ${art.from} 0%, ${art.to} 78%)`;
+  return art.pattern >= 2 ? `${dishPattern(art.pattern)}, ${base}` : base;
+}
+
 export const Cover = memo(function Cover({
   uri,
   category,
@@ -55,13 +61,18 @@ export const Cover = memo(function Cover({
     <View
       style={[
         { backgroundColor: showImg ? (placeholderColor ?? p.photo) : p.tileCream, borderRadius: rounded, overflow: "hidden" },
-        !showImg && { backgroundImage: art ? `radial-gradient(circle at 50% 42%, ${art.from} 0%, ${art.to} 78%)` : WARM[cat] },
+        !showImg && { backgroundImage: art ? artBackground(art) : WARM[cat] },
         style,
       ]}
     >
       {!showImg ? (
         <View style={[StyleSheet.absoluteFill, styles.center]} importantForAccessibility="no-hide-descendants">
           <Text style={art ? { fontSize: emojiSize * 1.5, lineHeight: emojiSize * 1.8, textShadowColor: "rgba(0,0,0,0.45)", textShadowOffset: { width: 0, height: 6 }, textShadowRadius: 14 } : { fontSize: 40, opacity: 0.9 }}>{art ? art.emoji : EMOJI[cat]}</Text>
+          {art?.accents.map((e, i) => (
+            <Text key={e} style={{ position: "absolute", left: ACCENT_SPOTS[i].left as `${number}%`, top: ACCENT_SPOTS[i].top as `${number}%`, fontSize: emojiSize * 0.62,
+              transform: [{ translateX: -emojiSize * 0.31 }, { translateY: -emojiSize * 0.4 }, { rotate: ACCENT_SPOTS[i].rotate }], opacity: 0.9,
+              textShadowColor: "rgba(0,0,0,0.45)", textShadowOffset: { width: 0, height: 4 }, textShadowRadius: 8 }}>{e}</Text>
+          ))}
         </View>
       ) : (
         <Image
