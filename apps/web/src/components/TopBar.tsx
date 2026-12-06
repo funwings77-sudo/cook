@@ -65,11 +65,25 @@ export function useTrackNavigation() {
   }, [path]);
 }
 
-/** 뒤로 가기 원형 버튼. 앱 안에서 지나온 화면이 없으면 fallback(기본 홈)으로. */
+/**
+ * 이전 화면이 솥담 안에 있는지: 이번 방문에서 지나온 화면이 있거나(앱 안 이동),
+ * 새로 고침·전체 새로 불러오기 뒤라도 바로 앞 페이지가 같은 사이트였으면 브라우저 기록으로 돌아간다.
+ */
+function canGoBackInApp(): boolean {
+  if (typeof window === "undefined" || window.history.length <= 1) return false;
+  if (visited.length > 1) return true;
+  try {
+    return !!document.referrer && new URL(document.referrer).origin === window.location.origin;
+  } catch {
+    return false;
+  }
+}
+
+/** 뒤로 가기 원형 버튼. 이전 화면이 솥담 밖(새 탭·외부 링크)이면 fallback(기본 홈)으로. */
 export function BackCircle({ fallback = "/", photo }: { fallback?: string; photo?: boolean }) {
   const router = useRouter();
   return (
-    <IconCircle label="이전 화면" photo={photo} onClick={() => (visited.length > 1 && history.length > 1 ? router.back() : router.push(fallback))}>
+    <IconCircle label="이전 화면" photo={photo} onClick={() => (canGoBackInApp() ? router.back() : router.push(fallback))}>
       <ArrowLeft size={22} />
     </IconCircle>
   );
