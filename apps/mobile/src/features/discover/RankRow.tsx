@@ -40,7 +40,7 @@ export const RankRow = memo(function RankRow({ e }: { e: RankingEntry }) {
           </Text>
         )}
       </View>
-      <Cover uri={r.coverUrl} category={r.category} style={styles.img} rounded={14} />
+      <Cover uri={r.coverUrl} category={r.category} dish={r} emojiSize={22} style={styles.img} rounded={14} />
       <View style={{ flex: 1, gap: 2 }}>
         <Text variant="bodyBold" numberOfLines={2}>
           {r.title}

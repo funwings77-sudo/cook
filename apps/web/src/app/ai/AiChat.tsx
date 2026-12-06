@@ -174,7 +174,7 @@ async function route(q: string, ctx: Ctx): Promise<ReactNode> {
         {list.map((r) => (
           <li key={r.id}>
             <Link href={`/recipes/${encodeURIComponent(r.slug)}`} className="flex items-center gap-3">
-              <span className="h-16 w-16 shrink-0 overflow-hidden rounded-[14px]"><Cover src={r.coverUrl} alt="" category={r.category} iconSize={22} /></span>
+              <span className="h-16 w-16 shrink-0 overflow-hidden rounded-[14px]"><Cover src={r.coverUrl} alt="" category={r.category} iconSize={22} dish={r} /></span>
               <span className="glass min-w-0 flex-1 rounded-[16px] px-3.5 py-2.5">
                 <span className="block truncate text-[15px] font-bold">{r.title}</span>
                 <RateTime rating={r.rating} minutes={r.minutes} className="mt-0.5" />

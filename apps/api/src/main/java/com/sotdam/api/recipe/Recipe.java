@@ -3,6 +3,7 @@ package com.sotdam.api.recipe;
 import com.sotdam.api.common.Chosung;
 import com.sotdam.api.common.JsonConverters;
 import jakarta.persistence.*;
+import org.hibernate.annotations.Formula;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,6 +31,11 @@ public class Recipe {
     private int totalMinutes;
     private int servings;
     private String coverUrl;
+
+    /** 목록 정렬용: 사진이 있으면 1(사진 있는 레시피를 먼저 보여 준다). 읽기 전용 계산 열 */
+    @Formula("case when cover_url is null or cover_url = '' then 0 else 1 end")
+    @Setter(lombok.AccessLevel.NONE)
+    private int hasCover;
     private String accessType;   // FREE | PREMIUM | PAID
     private Long priceKrw;
     private boolean verified;

@@ -2,7 +2,7 @@ import { memo, useState } from "react";
 import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { Image } from "expo-image";
 import { useReducedMotion } from "react-native-reanimated";
-import type { Category } from "@sotdam/shared";
+import { dishArt, type Category, type DishInfo } from "@sotdam/shared";
 import { Text } from "./Text";
 import { usePalette } from "./theme";
 
@@ -30,6 +30,8 @@ export const Cover = memo(function Cover({
   rounded = 0,
   placeholderColor,
   position = "center",
+  dish,
+  emojiSize = 40,
 }: {
   uri?: string | null;
   category?: Category;
@@ -39,23 +41,27 @@ export const Cover = memo(function Cover({
   placeholderColor?: string;
   /** 음식이 가운데 오게: 기본 가운데(상세 위쪽은 "top"이 아닌 가운데 55% 근처) */
   position?: "center" | "top";
+  /** 레시피면 넘긴다: 사진이 없을 때 요리 이름·종류에 맞춘 그림 표지(dishArt) */
+  dish?: DishInfo;
+  emojiSize?: number;
 }) {
   const p = usePalette();
   const reduce = useReducedMotion();
   const [broken, setBroken] = useState<string | null>(null);
   const cat = category ?? "COOKING";
   const showImg = !!uri && broken !== uri;
+  const art = !showImg && dish ? dishArt({ ...dish, category: dish.category ?? cat }) : null;
   return (
     <View
       style={[
         { backgroundColor: showImg ? (placeholderColor ?? p.photo) : p.tileCream, borderRadius: rounded, overflow: "hidden" },
-        !showImg && { backgroundImage: WARM[cat] },
+        !showImg && { backgroundImage: art ? `radial-gradient(circle at 50% 42%, ${art.from} 0%, ${art.to} 78%)` : WARM[cat] },
         style,
       ]}
     >
       {!showImg ? (
         <View style={[StyleSheet.absoluteFill, styles.center]} importantForAccessibility="no-hide-descendants">
-          <Text style={{ fontSize: 40, opacity: 0.9 }}>{EMOJI[cat]}</Text>
+          <Text style={art ? { fontSize: emojiSize * 1.5, lineHeight: emojiSize * 1.8, textShadowColor: "rgba(0,0,0,0.45)", textShadowOffset: { width: 0, height: 6 }, textShadowRadius: 14 } : { fontSize: 40, opacity: 0.9 }}>{art ? art.emoji : EMOJI[cat]}</Text>
         </View>
       ) : (
         <Image

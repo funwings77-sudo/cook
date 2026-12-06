@@ -158,7 +158,7 @@ function FeaturedCard({ r }: { r: RecipeCard }) {
   return (
     <div className="card overflow-hidden !rounded-[18px]">
       <Link href={`/recipes/${r.slug}`} className="relative block aspect-[16/10] overflow-hidden rounded-t-[22px]">
-        <Cover src={r.coverUrl} alt="" category={r.category} iconSize={56} eager />
+        <Cover src={r.coverUrl} alt="" category={r.category} iconSize={56} eager dish={r} />
         <span className="accent-soft absolute bottom-3 left-3 rounded-full bg-[#2a1a10]/80 px-3 py-1 text-[13px] font-bold backdrop-blur">추천</span>
         <span className="absolute right-3 top-3 flex flex-col items-end gap-1">
           {r.access !== "FREE" && <span className="on-photo rounded-full px-2.5 py-1 text-[12px] font-bold">{r.access === "PAID" ? "유료" : "구독"}</span>}
@@ -193,7 +193,7 @@ function ContinueCard({ feed, local }: { feed?: HomeFeed; local: CookProgress | 
   return (
     <Link href={href} className="card mt-5 flex items-center gap-4 p-3 pr-2">
       <span className="h-16 w-16 shrink-0 overflow-hidden rounded-[16px]">
-        {cc ? <Cover src={cc.recipe.coverUrl} alt="" category={cc.recipe.category} iconSize={24} />
+        {cc ? <Cover src={cc.recipe.coverUrl} alt="" category={cc.recipe.category} iconSize={24} dish={cc.recipe} />
           : <span aria-hidden className="food-glyph flex h-full w-full items-center justify-center text-[26px]">{batch && !local ? "🫙" : "🍳"}</span>}
       </span>
       <span className="min-w-0 flex-1">

@@ -188,7 +188,7 @@ const CookRow = memo(function CookRow({ c }: { c: CookableRecipe }) {
         accessibilityLabel={`${tierText ? `${tierText}, ` : ""}${r.title}, ${minutesLabel(r.minutes)}, 재료 ${total}개 중 ${have}개 있어요${missing.length ? `, 없는 재료 ${missing.map((i) => i.name).join(", ")}` : ""}. ${c.reason}`}
         style={({ pressed }) => [styles.rowMain, { opacity: pressed ? 0.85 : 1 }]}
       >
-        <Cover uri={r.coverUrl} category={r.category} style={styles.cover} rounded={12} />
+        <Cover uri={r.coverUrl} category={r.category} dish={r} emojiSize={22} style={styles.cover} rounded={12} />
         <View style={{ flex: 1, gap: 4 }}>
           <View style={styles.meta}>
             {c.tier === "READY" ? (

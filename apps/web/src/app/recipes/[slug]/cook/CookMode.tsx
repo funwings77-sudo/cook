@@ -14,7 +14,7 @@ import { clock, minutesText } from "@/lib/format";
 import { errorKind } from "@/lib/errors";
 import { Cover } from "@/components/Cover";
 import { PaywallSheet } from "@/components/PaywallSheet";
-import { ArrowLeft, ArrowRight, CameraIcon, MicIcon, SparkleIcon, StarIcon, XIcon } from "@/components/Icons";
+import { ArrowLeft, ArrowRight, CameraIcon, MicIcon, SpeakerIcon, SparkleIcon, StarIcon, XIcon } from "@/components/Icons";
 import { AiHelperSheet } from "@/components/AiHelper";
 import { Checklist } from "@/components/Checklist";
 import { errorMessage } from "@/lib/errors";
@@ -102,6 +102,34 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
   const step: Step | undefined = steps[idx];
   const isLast = idx === total - 1;
 
+  // 단계 읽어 주기(자동): 켜 두면 단계가 바뀔 때마다 소리 내어 읽는다. 브라우저는 사용자가 한 번 눌러야 소리를 내므로 버튼으로 켠다
+  const [autoRead, setAutoRead] = useState(false);
+  useEffect(() => { try { setAutoRead(localStorage.getItem("sotdam.cook.autoRead") === "1"); } catch { /* 저장소 없음 */ } }, []);
+  const readStep = useCallback((i: number) => {
+    const st = steps[i];
+    if (!st) return;
+    const parts = [`${i + 1}단계. ${st.text}`];
+    if (st.needs.length) parts.push(`준비할 것은 ${st.needs.join(", ")}이에요.`);
+    if (st.timerSeconds) parts.push(`${st.timerLabel ?? "타이머"} ${minutesText(Math.max(1, Math.round(st.timerSeconds / 60)))}. 타이머라고 말하거나 버튼을 누르면 시작해요.`);
+    if (i === total - 1) parts.push("마지막 단계예요.");
+    speak(parts.join(" "));
+  }, [steps, total]);
+  const toggleAutoRead = useCallback(() => {
+    setAutoRead((on) => {
+      const v = !on;
+      try { localStorage.setItem("sotdam.cook.autoRead", v ? "1" : "0"); } catch { /* 저장소 없음 */ }
+      if (v) readStep(idx); else stopSpeaking();
+      return v;
+    });
+  }, [idx, readStep]);
+  const lastRead = useRef(-1);
+  useEffect(() => {
+    if (!autoRead || finished || lastRead.current === idx) return;
+    lastRead.current = idx;
+    readStep(idx);
+  }, [autoRead, idx, finished, readStep]);
+  useEffect(() => () => stopSpeaking(), []);
+
   const startTimer = useCallback((s: Step | undefined) => {
     if (!s?.timerSeconds) return;
     const id = `${s.order}-${Date.now()}`;
@@ -126,10 +154,10 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
   const onVoice = useCallback((c: VoiceCommand) => {
     if (c === "next") next();
     else if (c === "prev") prev();
-    else if (c === "read" && step) speak(step.text);
+    else if (c === "read" && step) readStep(idx);
     else if (c === "timer") startTimer(step);
     else if (c === "stop") { stopSpeaking(); pauseTimers(); }
-  }, [next, prev, step, startTimer, pauseTimers]);
+  }, [next, prev, step, idx, readStep, startTimer, pauseTimers]);
   const voice = useVoiceCommands(onVoice);
 
   useEffect(() => {
@@ -163,6 +191,9 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
         <div className="flex flex-1 gap-1" role="progressbar" aria-valuemin={1} aria-valuemax={total} aria-valuenow={idx + 1} aria-label={`${total}단계 중 ${idx + 1}단계`}>
           {steps.map((_, i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= idx ? "bg-cook-text" : "bg-cook-line"}`} />)}
         </div>
+        <button type="button" onClick={toggleAutoRead} aria-pressed={autoRead}
+          aria-label={autoRead ? "단계 읽어 주기 끄기" : "단계 읽어 주기 켜기"}
+          className={`flex h-12 w-12 items-center justify-center rounded-full ${autoRead ? "bg-sage text-on-sage" : "bg-cook-card"}`}><SpeakerIcon on={autoRead} /></button>
         {voice.supported && (
           <button type="button" onClick={voice.toggle} aria-pressed={voice.listening}
             aria-label={voice.listening ? "음성 명령 끄기" : "음성 명령 켜기"}
@@ -173,6 +204,7 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
         {idx + 1} / {total}단계{r.locked ? ` (미리 보기)` : ""}
         {voice.listening && (voice.paused ? " · 읽는 동안은 잠깐 안 들어요" : " · “다음”, “이전”, “타이머”, “멈춰”, “읽어 줘”라고 말해 보세요")}
         {voice.listening && voice.heard && !voice.paused && <span className="sr-only" aria-live="polite">들은 말: {voice.heard}</span>}
+        {autoRead && " · 단계를 읽어 드려요"}
         {wake && " · 화면이 꺼지지 않아요"}
       </p>
       {voice.error && <p className="px-5 text-[14px] text-cook-muted">{voice.error}</p>}
@@ -180,8 +212,14 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
       {/* 가운데: 한 단계 한 화면 */}
       <div className="flex-1 overflow-y-auto px-5 pb-4 pt-6">
         <div className="anim-fade mx-auto w-full max-w-2xl" key={idx}>
-          {step.loopVideoUrl && (
+          {step.loopVideoUrl ? (
             <video src={step.loopVideoUrl} autoPlay loop muted playsInline className="mb-5 aspect-video w-full rounded-[22px] bg-cook-card object-cover" />
+          ) : (
+            // 단계 사진이 있으면 그것, 없으면 완성 사진(또는 그림 표지)을 보여 무엇을 만드는지 늘 보이게
+            <figure className="relative mb-5 aspect-video w-full overflow-hidden rounded-[22px] bg-cook-card">
+              <Cover src={step.imageUrl || r.coverUrl} alt={step.imageUrl ? `${idx + 1}단계 사진` : `${r.title} 완성 사진`} category={r.category} dish={r} iconSize={48} eager />
+              {!step.imageUrl && <figcaption className="absolute bottom-2 left-2 rounded-full bg-black/55 px-3 py-1 text-[13px] font-semibold text-white">{r.coverUrl ? "완성 모습" : "완성 그림"}</figcaption>}
+            </figure>
           )}
           <p className="text-[26px] font-extrabold leading-snug tracking-[-0.03em]" aria-live="polite">{step.text}</p>
 

@@ -38,7 +38,7 @@ export const RecipeCardView = memo(function RecipeCardView({ r }: { r: RecipeCar
         style={({ pressed }) => [styles.press, { opacity: pressed ? 0.85 : 1 }]}
       >
         <View>
-          <Cover uri={r.coverUrl} category={r.category} style={styles.cover} placeholderColor={dominant(r)} />
+          <Cover uri={r.coverUrl} category={r.category} dish={r} style={styles.cover} placeholderColor={dominant(r)} />
           {r.access !== "FREE" ? (
             <View style={[styles.lock, { backgroundColor: scrimCircle }]}>
               <Ionicons name="lock-closed" size={12} color="#ffffff" />
@@ -99,7 +99,7 @@ export const RecipeHeroCard = memo(function RecipeHeroCard({ r, width }: { r: Re
         accessibilityLabel={`${r.sponsor ? `광고, ${r.sponsor.brand} 협찬, ` : ""}${r.title}, ${minutesLabel(r.minutes)}${rating ? `, 별점 ${rating}` : ""}${r.access !== "FREE" ? ", 잠김" : ""}`}
         style={({ pressed }) => [StyleSheet.absoluteFill, { opacity: pressed ? 0.92 : 1 }]}
       >
-        <Cover uri={r.coverUrl} category={r.category} style={StyleSheet.absoluteFill} placeholderColor={dominant(r)} />
+        <Cover uri={r.coverUrl} category={r.category} dish={r} style={StyleSheet.absoluteFill} placeholderColor={dominant(r)} />
         <View style={[StyleSheet.absoluteFill, heroFade("strong"), { top: "38%" }]} pointerEvents="none" />
         <View style={styles.heroTop} pointerEvents="none">
           <TimePill label={minutesLabel(r.minutes)} />
@@ -157,7 +157,7 @@ export const TodayCard = memo(function TodayCard({ r }: { r: RecipeCard }) {
         style={({ pressed }) => ({ opacity: pressed ? 0.9 : 1 })}
       >
         <View>
-          <Cover uri={r.coverUrl} category={r.category} style={styles.todayImg} placeholderColor={dominant(r)} />
+          <Cover uri={r.coverUrl} category={r.category} dish={r} style={styles.todayImg} placeholderColor={dominant(r)} />
           <View style={styles.todayBadges} pointerEvents="none">
             <SoftBadge label="추천" icon="sparkles" onPhoto />
             {r.sponsor ? <SponsorBadge sponsor={r.sponsor} overlay /> : null}

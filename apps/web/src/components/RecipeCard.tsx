@@ -118,7 +118,7 @@ export function RecipeCardView({ r, q }: { r: Card; q?: string }) {
     <div className="relative h-full">
       <Link href={`/recipes/${r.slug}`} className="card block h-full overflow-hidden">
         <div className="relative aspect-[4/3] overflow-hidden rounded-t-[18px]">
-          <Cover src={r.coverUrl} alt="" category={r.category} />
+          <Cover src={r.coverUrl} alt="" category={r.category} dish={r} />
           <div className="absolute left-2 top-2 flex flex-col items-start gap-1">
             <AccessBadge r={r} />
             {r.sponsor && <SponsorBadge sponsor={r.sponsor} overlay />}

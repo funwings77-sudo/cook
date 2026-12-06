@@ -204,7 +204,7 @@ function RecipeBody({ r, fromCache, paid, reload }: { r: RecipeDetail; fromCache
       <ScrollView contentContainerStyle={{ paddingBottom: 110 + insets.bottom }} contentInsetAdjustmentBehavior="never">
         {/* 사진 위쪽 가득(약 42%) + 뒤로·하트 원 + 오른쪽 아래 시간 배지 */}
         <View style={{ height: heroH, backgroundColor: p.photo }}>
-          <Cover uri={r.coverUrl} category={r.category} style={StyleSheet.absoluteFill} placeholderColor={dominant(r)} />
+          <Cover uri={r.coverUrl} category={r.category} dish={r} emojiSize={64} style={StyleSheet.absoluteFill} placeholderColor={dominant(r)} />
           <View style={[styles.topScrim, { height: insets.top + 90 }]} pointerEvents="none" />
           <View style={[styles.heroBar, { top: insets.top + 6 }]}>
             <IconCircle icon="chevron-back" label="이전" tone="scrim" onPress={goBack} />

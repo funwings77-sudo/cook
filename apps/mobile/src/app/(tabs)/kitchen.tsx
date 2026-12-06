@@ -392,7 +392,7 @@ function AiResult({ ai, adult }: { ai: AiPantryRecipeResult; adult: boolean }) {
             </>
           }
         >
-          <Cover uri={r.coverUrl} category={r.category} style={{ width: "100%", aspectRatio: 2.2 }} rounded={radius.small} />
+          <Cover uri={r.coverUrl} category={r.category} dish={r} style={{ width: "100%", aspectRatio: 2.2 }} rounded={radius.small} />
         </ResultCard>
       ))}
       {idea ? (

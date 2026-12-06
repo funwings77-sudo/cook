@@ -498,7 +498,7 @@ function BotAnswer({ m, onOpen, onPick }: { m: Extract<Msg, { role: "bot" }>; on
           accessibilityLabel={`${r.sponsor ? `광고, ${r.sponsor.brand} 협찬, ` : ""}${r.title}, ${minutesLabel(r.minutes)}${r.rating ? `, 별점 ${r.rating.toFixed(1)}` : ""}${r.access !== "FREE" ? ", 잠김" : ""}`}
           style={({ pressed }) => [styles.recipeRow, { opacity: pressed ? 0.8 : 1 }]}
         >
-          <Cover uri={r.coverUrl} category={r.category} rounded={16} style={styles.recipeImg} />
+          <Cover uri={r.coverUrl} category={r.category} dish={r} emojiSize={22} rounded={16} style={styles.recipeImg} />
           <View style={[styles.recipeBubble, glass(p)]}>
             <Text variant="bodyBold" numberOfLines={1}>
               {r.title}

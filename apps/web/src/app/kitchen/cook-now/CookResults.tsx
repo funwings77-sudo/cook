@@ -178,7 +178,7 @@ function CookRow({ c, onAddShopping }: { c: CookableRecipe; onAddShopping: AddSh
   return (
     <li className="card overflow-hidden">
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls={bodyId} className="flex w-full gap-3 p-3 text-left">
-        <span className="relative h-[84px] w-[84px] shrink-0 overflow-hidden rounded-[14px]"><Cover src={r.coverUrl} alt="" category={r.category} iconSize={28} /></span>
+        <span className="relative h-[84px] w-[84px] shrink-0 overflow-hidden rounded-[14px]"><Cover src={r.coverUrl} alt="" category={r.category} iconSize={28} dish={r} /></span>
         <span className="min-w-0 flex-1">
           <span className="flex items-start gap-2">
             <span className="line-clamp-2 flex-1 text-[16px] font-bold leading-snug">{r.title}</span>

@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { router, useLocalSearchParams } from "expo-router";
-import { Pressable, StyleSheet, Switch, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, Switch, TextInput, View } from "react-native";
 import { FlashList } from "@shopify/flash-list";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { countryName, won, type Allergen, type Course, type Diet, type RecipeQuery, type RecipeQueryV3 } from "@sotdam/shared";
+import { countryName, won, type RecipeCard, type Allergen, type Course, type Diet, type RecipeQuery, type RecipeQueryV3 } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { usePantry } from "@/lib/offline";
 import { ALLERGENS, allergenLabel, COOKING_METHODS, cookingMethodLabel, COURSES, courseLabel, DIETS, dietLabel } from "@/lib/labels";
@@ -87,15 +87,40 @@ export default function Search() {
         api.recipes.search(query!),
         paid ? Promise.resolve(null) : api.ads.serve("SEARCH_TOP").catch(() => null),
       ]);
-      return withAd(page.items, ad, paid);
+      return { feed: withAd(page.items, ad, paid), total: page.total };
     },
     [JSON.stringify(query), paid],
     !!query,
   );
-  const items = useMemo(
-    () => (res.data ? visibleCards(res.data, adult, paid).filter((it) => isAd(it) || filters.sponsored !== false || !it.sponsor) : []),
-    [res.data, adult, paid, filters.sponsored],
-  );
+  // 더 보기(끝까지 내리면 다음 쪽): 조건이 바뀌면(qKey) 버린다 — 찾은 수와 볼 수 있는 수가 맞게
+  const qKey = JSON.stringify(query);
+  const [extra, setExtra] = useState<{ key: string; items: RecipeCard[]; page: number; done?: boolean }>({ key: "", items: [], page: 0 });
+  const [moreBusy, setMoreBusy] = useState(false);
+  const moreRef = useRef(false);
+  const extraItems = extra.key === qKey ? extra.items : [];
+  const loaded = (res.data?.feed.filter((i) => !isAd(i)).length ?? 0) + extraItems.length;
+  const canMore = !!res.data && !res.loading && loaded < res.data.total && !(extra.key === qKey && extra.done);
+  const loadMore = useCallback(async () => {
+    if (!query || !canMore || moreRef.current) return;
+    moreRef.current = true;
+    setMoreBusy(true);
+    const page = (extra.key === qKey ? extra.page : 0) + 1;
+    try {
+      const r = await api.recipes.search({ ...query, page });
+      setExtra((e) => ({ key: qKey, items: [...(e.key === qKey ? e.items : []), ...r.items], page, done: r.items.length === 0 }));
+    } catch {
+      /* 다음에 다시 내리면 또 시도 */
+    } finally {
+      moreRef.current = false;
+      setMoreBusy(false);
+    }
+  }, [query, qKey, canMore, extra]);
+  const items = useMemo(() => {
+    if (!res.data) return [];
+    const seen = new Set(res.data.feed.filter((i) => !isAd(i)).map((i) => (i as RecipeCard).id));
+    const all: FeedItem[] = [...res.data.feed, ...extraItems.filter((x) => !seen.has(x.id))];
+    return visibleCards(all, adult, paid).filter((it) => isAd(it) || filters.sponsored !== false || !it.sponsor);
+  }, [res.data, extraItems, adult, paid, filters.sponsored]);
   const realCount = items.filter((i) => !isAd(i)).length;
 
   // 0건이면 비슷한 레시피 3개: 검색어가 있으면 /recipes/suggest, 아니면 인기순
@@ -265,6 +290,18 @@ export default function Search() {
         contentContainerStyle={{ paddingHorizontal: space.screenX - 6, paddingBottom: TAB_BAR_SPACE + insets.bottom }}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
+        onEndReached={loadMore}
+        onEndReachedThreshold={0.6}
+        ListFooterComponent={
+          query && res.data && realCount > 0 ? (
+            <View style={{ alignItems: "center", paddingVertical: 20, gap: 6 }}>
+              {moreBusy ? <ActivityIndicator color={p.primaryText} /> : null}
+              <Text variant="caption" color={p.muted}>
+                {res.data.total}개 중 {loaded}개{canMore ? " · 내리면 더 보여요" : ""}
+              </Text>
+            </View>
+          ) : null
+        }
       />
       <FilterSheet visible={filterOpen} value={filters} avoid={avoid} onClose={() => setFilterOpen(false)} onApply={(f) => (setFilters(f), setFilterOpen(false))} />
     </View>

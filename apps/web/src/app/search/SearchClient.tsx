@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import type { Allergen, Category, CookingMethod, Course, Diet, Level, RecipeQueryV3 } from "@sotdam/shared";
+import type { Allergen, Category, CookingMethod, Course, Diet, Level, RecipeCard, RecipeQueryV3 } from "@sotdam/shared";
 import { categoryLabel, levelLabel, countryName } from "@sotdam/shared";
 import type { RecipeQuery } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync, useDebounced } from "@/lib/hooks";
 import { country, flag } from "@/lib/format";
-import { Chip, Screen, SectionTitle } from "@/components/ui";
+import { Chip, Screen, SecondaryButton, SectionTitle } from "@/components/ui";
 import { CardGridSkeleton, EmptyState, ErrorState } from "@/components/states";
 import { FeedGrid } from "@/components/FeedGrid";
 import { ChevronRight, ClockIcon, FilterIcon, FridgeIcon, MinusIcon, PlusIcon, SearchIcon, SparkleIcon, XIcon } from "@/components/Icons";
@@ -99,6 +99,23 @@ export function SearchClient() {
     cookingMethod: method || undefined, maxKcal: maxKcal ?? undefined, source: source || undefined,
   };
   const results = useAsync(() => api.recipes.search(query), [JSON.stringify(query)], ready && active);
+  // 더 보기: 첫 쪽(24개) 뒤의 쪽들. 조건이 바뀌면(qKey) 버린다 — "N개를 찾았어요"와 실제로 볼 수 있는 수가 맞게
+  const qKey = JSON.stringify(query);
+  const [extra, setExtra] = useState<{ key: string; items: RecipeCard[]; page: number; done?: boolean }>({ key: "", items: [], page: 0 });
+  const [moreBusy, setMoreBusy] = useState(false);
+  const [moreError, setMoreError] = useState(false);
+  const extraItems = extra.key === qKey ? extra.items : [];
+  const shownItems = results.data ? [...results.data.items, ...extraItems.filter((x) => !results.data!.items.some((y) => y.id === x.id))] : [];
+  const canMore = !!results.data && shownItems.length < results.data.total && !(extra.key === qKey && extra.done);
+  async function loadMore() {
+    if (moreBusy) return;
+    setMoreBusy(true); setMoreError(false);
+    const page = (extra.key === qKey ? extra.page : 0) + 1;
+    try {
+      const r = await api.recipes.search({ ...query, page });
+      setExtra((e) => ({ key: qKey, items: [...(e.key === qKey ? e.items : []), ...r.items], page, done: r.items.length === 0 }));
+    } catch { setMoreError(true); } finally { setMoreBusy(false); }
+  }
   const noResults = !!results.data && results.data.items.length === 0;
   // 0건이면: 검색어가 있으면 낱말·초성·재료로 비슷한 레시피 3개(recipes.suggest), 없거나 실패하면 인기 레시피.
   const similar = useAsync(async () => {
@@ -248,7 +265,15 @@ export function SearchClient() {
       ) : results.data ? (
         <>
           <p className="mb-3 mt-6 text-[15px] text-muted">{results.data.total}개를 찾았어요{servings ? ` · 재료비는 ${servings}명 기준으로 다시 계산했어요(추정)` : ""}{maxKcal || sort === "KCAL_ASC" ? " · 열량을 모르는 레시피는 빼거나 뒤로 보냈어요" : ""}</p>
-          <FeedGrid items={results.data.items} q={dq} />
+          <FeedGrid items={shownItems} q={dq} />
+          {canMore && (
+            <div className="mt-5 flex flex-col items-center gap-2">
+              <SecondaryButton onClick={loadMore} disabled={moreBusy} className="w-full">
+                {moreBusy ? "불러오는 중…" : `더 보기 (${shownItems.length} / ${results.data.total})`}
+              </SecondaryButton>
+              {moreError && <p role="alert" className="text-[14px] text-muted">불러오지 못했어요. 다시 눌러 주세요.</p>}
+            </div>
+          )}
         </>
       ) : null}
     </Screen>

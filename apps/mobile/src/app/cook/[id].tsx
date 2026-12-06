@@ -16,6 +16,7 @@ import { setPrefs, usePrefs } from "@/lib/prefs";
 import { useAsync } from "@/lib/useAsync";
 import { requestVoicePermission, useVoiceCommands, voiceAvailable, type VoiceCommand } from "@/lib/voice";
 import { Checklist } from "@/ui/Checklist";
+import { Cover } from "@/ui/Cover";
 import { FadeIn } from "@/ui/FadeIn";
 import { Sheet } from "@/ui/Sheet";
 import { Completion } from "@/features/cook/Completion";
@@ -177,7 +178,7 @@ function CookMode({ r }: { r: RecipeDetail }) {
     if (c === "prev") return step > 0 ? go(step - 1) : undefined;
     if (c === "timer") return startTimer();
     if (c === "stop") return stopSpeaking();
-    if (c === "read" && s) return speak(s.text);
+    if (c === "read" && s) return speak(stepSpeech());
   };
   const { listening } = useVoiceCommands(voiceOn, speaking, onVoice);
   const toggleVoice = async () => {
@@ -190,11 +191,22 @@ function CookMode({ r }: { r: RecipeDetail }) {
   const needsGuard = guardian && !!s && s.safety.some((t) => GUARDED.includes(t)) && !confirmed[step];
   const safety = useMemo(() => (s ? s.safety.map((t) => safetyLabel[t]) : []), [s]);
 
+  // 읽을 말: 단계 번호 · 주의 · 할 일 · 준비할 것 · 타이머 · 마지막 단계
+  const stepSpeech = () => {
+    if (!s) return "";
+    const parts = [`${step + 1}단계.`];
+    if (safety.length) parts.push(`${safety.join(". ")}.`);
+    parts.push(s.text);
+    if (s.needs.length) parts.push(`준비할 것은 ${s.needs.join(", ")}이에요.`);
+    if (s.timerSeconds) parts.push(`${s.timerLabel || "타이머"} ${formatDur(s.timerSeconds)}. 타이머 버튼을 누르거나 타이머라고 말하면 시작해요.`);
+    if (step === total - 1) parts.push("마지막 단계예요.");
+    return parts.join(" ");
+  };
   // 자동 읽기: 단계가 바뀌면(보호자 확인이 끝난 뒤) 소리 내어 읽는다. 읽는 동안 음성 명령은 잠시 쉰다.
   const autoRead = usePrefs((p) => !!p.autoRead);
   useEffect(() => {
     if (!autoRead || finished || !s || needsGuard) return;
-    const t = setTimeout(() => speak(safety.length ? `${safety.join(". ")}. ${s.text}` : s.text), 350);
+    const t = setTimeout(() => speak(stepSpeech()), 350);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoRead, step, needsGuard, finished]);
@@ -288,6 +300,15 @@ function CookMode({ r }: { r: RecipeDetail }) {
           </View>
         ) : (
           <>
+            {/* 단계 사진이 있으면 그것, 없으면 완성 사진(또는 그림 표지): 무엇을 만드는지 늘 보이게 */}
+            <View style={styles.visual}>
+              <Cover uri={s.imageUrl || r.coverUrl} category={r.category} dish={r} emojiSize={44} style={StyleSheet.absoluteFill} />
+              {!s.imageUrl ? (
+                <View style={styles.visualTag}>
+                  <Text variant="caption" color="#fff">{r.coverUrl ? "완성 모습" : "완성 그림"}</Text>
+                </View>
+              ) : null}
+            </View>
             <FadeIn key={step}>
               <Text variant="cookStep" color={color.cookText} accessibilityRole="header">
                 {s.text}
@@ -312,7 +333,7 @@ function CookMode({ r }: { r: RecipeDetail }) {
               <SecondaryButton
                 label={speaking ? "그만 읽기" : "읽어 주기"}
                 icon={speaking ? "stop-circle-outline" : "volume-high-outline"}
-                onPress={() => (speaking ? stopSpeaking() : speak(s.text))}
+                onPress={() => (speaking ? stopSpeaking() : speak(stepSpeech()))}
                 style={styles.tool} fg={color.cookText}
               />
             </View>
@@ -383,6 +404,8 @@ function formatDur(sec: number) {
 }
 
 const styles = StyleSheet.create({
+  visual: { width: "100%", aspectRatio: 16 / 9, borderRadius: 22, overflow: "hidden", marginBottom: 20, backgroundColor: "#241c18" },
+  visualTag: { position: "absolute", left: 8, bottom: 8, backgroundColor: "rgba(0,0,0,0.55)", borderRadius: 999, paddingHorizontal: 12, paddingVertical: 4 },
   root: { flex: 1, backgroundColor: color.cookBg },
   topRow: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: space.screenX - 4 },
   exit: { width: size.touchMin, height: size.touchMin, alignItems: "center", justifyContent: "center" },

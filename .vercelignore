@@ -1,0 +1,11 @@
+# Vercel 에는 웹(apps/web)과 공용 패키지(packages/shared)만 올린다
+apps/api
+apps/console
+apps/mobile
+deploy
+tools
+docs
+**/node_modules
+**/.next
+**/.next-deploy
+**/target*

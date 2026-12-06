@@ -123,6 +123,8 @@ public class RecipeService {
             case "KCAL_ASC" -> Sort.by(Sort.Order.asc("kcalPerServing").nullsLast(), Sort.Order.desc("id"));
             default -> Sort.by(Sort.Order.desc("verified"), Sort.Order.desc("ratingSum"), Sort.Order.desc("id"));
         };
+        // 사진 있는 레시피를 먼저(같은 순서 기준 안에서). 사진 없는 공개 레시피는 그림 표지로 뒤에 나온다
+        sort = Sort.by(Sort.Order.desc("hasCover")).and(sort);
         if (byHave) {
             // 가진 재료 검색: 후보를 넉넉히 가져와 "가진 재료 수"로 다시 정렬
             List<RecipeDtos.RecipeCard> all = recipes.findAll(spec, sort).stream().map(r -> mapper.card(r, pantry, people))

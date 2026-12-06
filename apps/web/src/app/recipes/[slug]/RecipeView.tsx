@@ -206,7 +206,7 @@ function RecipeBody({ recipe: r, onChanged }: { recipe: RecipeDetail; onChanged:
     <article className="pb-36">
       {/* 사진 위쪽 가득(약 42%) — 뒤로·공유·저장 원, 오른쪽 아래 시간 배지 */}
       <header className="relative h-[42vh] max-h-[440px] min-h-[280px] w-full overflow-hidden">
-        <Cover src={r.coverUrl} alt={r.title} category={r.category} iconSize={84} eager />
+        <Cover src={r.coverUrl} alt={r.title} category={r.category} iconSize={84} eager dish={r} />
         <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent" />
         <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/40 to-transparent" />
         <div className="absolute inset-x-0 top-0 flex items-center justify-between px-[18px] pt-3" style={{ paddingTop: "max(12px, env(safe-area-inset-top))" }}>

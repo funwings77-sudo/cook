@@ -7,7 +7,8 @@ import type { ExpoConfig, ConfigContext } from "expo/config";
  * - EXPO_PUBLIC_EAS_PROJECT_ID 또는 EAS_PROJECT_ID (eas init 후 받은 프로젝트 ID — 푸시 토큰에 필요)
  * - EXPO_OWNER (선택, EAS 계정/조직 이름)
  */
-const projectId = process.env.EXPO_PUBLIC_EAS_PROJECT_ID || process.env.EAS_PROJECT_ID || undefined;
+// EAS 프로젝트(expo.dev · 2026-12-06 eas init). 환경 변수가 있으면 그것을 쓴다
+const projectId = process.env.EXPO_PUBLIC_EAS_PROJECT_ID || process.env.EAS_PROJECT_ID || "df620b17-2641-47fa-bed7-1c36bdf54f27";
 const MIC = "요리 모드에서 \"다음\", \"타이머\" 같은 말을 알아들을 때만 마이크를 써요.";
 const SPEECH = "요리 모드에서 손을 쓰지 않고 말로 다음 단계로 넘어갈 수 있게 음성을 글자로 바꿔요.";
 export default ({ config }: ConfigContext): ExpoConfig => ({
@@ -71,6 +72,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     "expo-web-browser",
     // 바코드 읽기. 이미지 피커와 같은 카메라 설명을 쓴다(마이크는 쓰지 않음).
     ["expo-camera", { cameraPermission: "요리 사진을 찍거나 상품 바코드를 읽을 때만 카메라를 써요.", recordAudioAndroid: false }],
+    // 시험용 APK(PC 서버 http://)에서만 평문 통신 허용 — 출시용(https)에는 영향 없음
+    "./plugins/withLanCleartext",
   ],
   experiments: { typedRoutes: true },
   extra: {

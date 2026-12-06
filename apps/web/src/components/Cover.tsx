@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Category } from "@sotdam/shared";
+import { dishArt, type Category, type DishInfo } from "@sotdam/shared";
 import { BreadIcon, JarIcon, PotIcon } from "./Icons";
 
 /**
@@ -9,9 +9,11 @@ import { BreadIcon, JarIcon, PotIcon } from "./Icons";
  * 0.3초 서서히 나타낸다. 없거나 깨지면 분류 그림 + 어두운 따뜻한 그라데이션(빈 회색 칸 금지).
  * food: 음식 사진이면 아주 약한 색 보정 + 가장자리 비네트(사람 얼굴·상품 사진에는 끈다). 기본은 category를 줬을 때 켠다.
  */
-export function Cover({ src, alt, category, className = "", iconSize = 40, food, placeholder, eager }: {
+export function Cover({ src, alt, category, className = "", iconSize = 40, food, placeholder, eager, dish }: {
   src?: string | null; alt: string; category?: Category; className?: string; iconSize?: number;
   food?: boolean; placeholder?: string | null; eager?: boolean;
+  /** 레시피면 넘긴다: 사진이 없을 때 요리 이름·종류에 맞춘 그림 표지(dishArt)를 그린다 */
+  dish?: DishInfo;
 }) {
   const [broken, setBroken] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -29,6 +31,17 @@ export function Cover({ src, alt, category, className = "", iconSize = 40, food,
           onLoad={() => setLoaded(true)} onError={() => setBroken(true)}
           className={`photo-in h-full w-full object-cover ${isFood ? "food-photo" : ""} ${loaded ? "is-loaded" : ""}`} />
         {isFood && <span aria-hidden className="photo-vignette pointer-events-none absolute inset-0" />}
+      </span>
+    );
+  }
+  if (dish) {
+    const art = dishArt({ ...dish, category: dish.category ?? category });
+    return (
+      <span role="img" aria-label={alt || undefined} aria-hidden={alt ? undefined : true}
+        className={`dish-art relative flex h-full w-full items-center justify-center overflow-hidden ${className}`}
+        style={{ backgroundImage: `radial-gradient(circle at 50% 42%, ${art.from} 0%, ${art.to} 78%)` }}>
+        <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(255,180,110,0.16),transparent_55%)]" />
+        <span aria-hidden className="relative select-none leading-none drop-shadow-[0_6px_14px_rgba(0,0,0,0.45)]" style={{ fontSize: Math.round(iconSize * 1.5) }}>{art.emoji}</span>
       </span>
     );
   }
