@@ -1,10 +1,11 @@
 import { countryName, levelLabel, categoryLabel, t, type Category, type Level } from "@sotdam/shared";
 
 export function flag(code: string): string {
-  if (!/^[A-Za-z]{2}$/.test(code)) return "🌍";
+  if (!/^[A-Za-z]{2}$/.test(code) || code.toUpperCase() === "ZZ") return "🌍";
   return String.fromCodePoint(...[...code.toUpperCase()].map((c) => 0x1f1a5 + c.charCodeAt(0)));
 }
-export const country = (code: string) => countryName[code] ?? code;
+/** ZZ = 나라를 정하지 않은 레시피(여러 나라 섞인 요리 등) → '기타' */
+export const country = (code: string) => countryName[code] ?? (code === "ZZ" ? t("기타") : code);
 export const level = (l: Level) => levelLabel[l];
 export const category = (c: Category) => categoryLabel[c];
 export function minutesText(m: number): string {

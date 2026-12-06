@@ -110,6 +110,24 @@ public class MarketController {
         return out;
     }
 
+    public record CountryCount(String country, long count) {}
+
+    /** 나라별 레시피 수 — 찾기 화면 '나라로' 칩 */
+    @GetMapping("/recipes/countries")
+    @Transactional(readOnly = true)
+    public List<CountryCount> countries() {
+        boolean adult = adult();
+        Map<String, long[]> counts = new LinkedHashMap<>();
+        for (Recipe r : recipes.findByStatus("PUBLISHED")) {
+            if (r.getCountry() == null || r.getCountry().isBlank() || (!adult && r.isAdultOnly())) continue;
+            counts.computeIfAbsent(r.getCountry().toUpperCase(Locale.ROOT), x -> new long[1])[0]++;
+        }
+        List<CountryCount> out = new ArrayList<>();
+        counts.forEach((k, v) -> out.add(new CountryCount(k, v[0])));
+        out.sort(Comparator.comparingLong(CountryCount::count).reversed().thenComparing(CountryCount::country));
+        return out;
+    }
+
     public record ThemeCount(String theme, long count) {}
 
     /** 테마별 레시피 수(나라를 주면 그 나라 안에서) — 찾기 화면 테마 칩 */

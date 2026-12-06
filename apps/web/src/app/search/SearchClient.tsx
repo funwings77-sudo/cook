@@ -91,6 +91,11 @@ export function SearchClient() {
   }, [dq, mode, ctry, maxMinutes, cat, lvl, exclude, diets, allergenFree, maxCost, course, servings, region, theme, hideSponsored, method, maxKcal, source, sort, router, pathname]);
 
   const regions = useAsync(() => api.recipes.regions(ctry ?? undefined), [ctry], ready && mode === "country" && !!ctry);
+  const countries = useAsync(() => api.recipes.countries(), [], ready && mode === "country");
+  // 레시피가 있는 나라만, 많은 순(목록을 못 받으면 원래 순서로 다 보인다)
+  const countryList = countries.data ? countries.data.filter((x) => x.count > 0 && (countryName[x.country] || x.country === "ZZ")).map((x) => x.country).sort((a, b) => Number(a === "ZZ") - Number(b === "ZZ")) : Object.keys(countryName);
+  const countryCount = new Map((countries.data ?? []).map((x) => [x.country, x.count]));
+  const countryTotal = (countries.data ?? []).reduce((n, x) => n + x.count, 0);
   const themes = useAsync(() => api.recipes.themes(ctry ?? undefined), [ctry], ready && mode === "theme");
   const active = !!(dq || ctry || region || theme || maxMinutes || cat || lvl || extraCount || (mode === "have" && have.length));
   const query: RecipeQuery & RecipeQueryV3 = {
@@ -198,8 +203,13 @@ export function SearchClient() {
       )}
       {mode === "country" && (
         <div className="no-scrollbar -mx-[18px] mt-4 flex gap-2 overflow-x-auto px-[18px]">
-          {Object.keys(countryName).map((c) => (
-            <Chip key={c} selected={ctry === c} onClick={() => { setCtry(ctry === c ? null : c); setRegion(null); }}><span aria-hidden>{flag(c)}</span>{country(c)}</Chip>
+          <Chip selected={!ctry} onClick={() => { setCtry(null); setRegion(null); }}>
+            {t("전체")}{countries.data && <span className="text-[13px] opacity-70">{countryTotal.toLocaleString()}</span>}
+          </Chip>
+          {countryList.map((c) => (
+            <Chip key={c} selected={ctry === c} onClick={() => { setCtry(ctry === c ? null : c); setRegion(null); }}>
+              <span aria-hidden>{flag(c)}</span>{country(c)}{countryCount.has(c) && <span className="text-[13px] opacity-70">{countryCount.get(c)!.toLocaleString()}</span>}
+            </Chip>
           ))}
         </div>
       )}

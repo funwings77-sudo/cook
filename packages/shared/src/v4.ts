@@ -144,6 +144,7 @@ export interface MagazineInput { slug: string; title: string; month: string; cov
 // ───────── A6. 레시피 도구 · 지역 ─────────
 export interface RecipeTools { tools: string[]; products: Product[] } // 도구 이름 + 마켓 주방용품 중 맞는 상품
 export interface RegionCount { country: string; region: string; count: number }
+export interface CountryCount { country: string; count: number }
 /** 재료 고르는 법(농진청 「농식품 이달의 식재료」) — ingredient: 레시피에 적힌 재료 이름, months: 제철 달 */
 export interface IngredientGuide { ingredient: string; name: string; months: number[]; choose: string[]; prep: string[]; eat: string[] }
 export interface RecipeGuides { guides: IngredientGuide[]; source: { name: string; url: string; license: string; attribution: string } | null }

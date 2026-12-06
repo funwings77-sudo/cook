@@ -68,6 +68,9 @@ export default function Search() {
     (filters.cookingMethod ? 1 : 0) + (filters.maxKcal ? 1 : 0) + (filters.source ? 1 : 0) + (filters.sort === "KCAL_ASC" ? 1 : 0);
   // 나라를 고르면 그 나라의 향토 지역(레시피 수와 함께)
   const regions = useAsync(() => api.recipes.regions(country), [country], mode === "country" && !!country);
+  const countries = useAsync(() => api.recipes.countries(), [], mode === "country");
+  // 레시피가 있는 나라만, 많은 순(못 받으면 원래 순서로 다)
+  const countryList = countries.data ? countries.data.filter((x) => x.count > 0 && (countryName[x.country] || x.country === "ZZ")).sort((a, b) => Number(a.country === "ZZ") - Number(b.country === "ZZ")) : Object.keys(countryName).map((c) => ({ country: c, count: -1 }));
   // 테마별(향토요리·정밀 레시피…) 레시피 수
   const themes = useAsync(() => api.recipes.themes(), [], mode === "theme");
 
@@ -239,8 +242,13 @@ export default function Search() {
       ) : null}
       {mode === "country" ? (
         <View style={styles.wrap}>
-          {Object.keys(countryName).map((c) => (
-            <Chip key={c} label={countryName[c]} selected={country === c} onPress={() => { setCountry(country === c ? undefined : c); setFilters((f) => ({ ...f, region: undefined })); }} />
+          <Chip
+            label={countries.data ? `${t("전체")} ${countries.data.reduce((n, x) => n + x.count, 0).toLocaleString()}` : t("전체")}
+            selected={!country}
+            onPress={() => { setCountry(undefined); setFilters((f) => ({ ...f, region: undefined })); }}
+          />
+          {countryList.map(({ country: c, count }) => (
+            <Chip key={c} label={`${countryName[c] ?? t("기타")}${count >= 0 ? ` ${count.toLocaleString()}` : ""}`} selected={country === c} onPress={() => { setCountry(country === c ? undefined : c); setFilters((f) => ({ ...f, region: undefined })); }} />
           ))}
         </View>
       ) : null}

@@ -4,7 +4,7 @@ import type { BatchKind, FermentBatch, Page, Product, RecipeCard } from "./types
 import type {
   LiveSession, LiveJoin, LiveInput, Promotion, PromotionInput, MyCoupon, PromotionReport, SponsorBrief, SponsorBriefInput,
   SponsorApplication, TesterCampaign, TesterCampaignInput, TesterApplication, ProductReview, MagazineIssueCard, MagazineIssue,
-  MagazineInput, RecipeTools, RegionCount, BarcodeLookup, BrandInsight, RecipePairings, DrinkPairings, Drink, InventoryItem,
+  MagazineInput, RecipeTools, RegionCount, CountryCount, BarcodeLookup, BrandInsight, RecipePairings, DrinkPairings, Drink, InventoryItem,
   InventoryInput, InventoryUseResult, FermentStyle, TastingNote, TastingInput, TastingStats, TastingKind, BrewRecipe, BrewRecipeQuery,
   DeviceToken,
 } from "./v4";
@@ -59,6 +59,7 @@ export function v4Endpoints({ get, post, put, del }: Http) {
       tools: (id: number) => get<RecipeTools>(`/recipes/${id}/tools`),
       guides: (id: number) => get<import("./v4").RecipeGuides>(`/recipes/${id}/guides`),
       regions: (country?: string) => get<RegionCount[]>("/recipes/regions", { country }),
+      countries: () => get<CountryCount[]>("/recipes/countries"),
       themes: (country?: string) => get<import("./types").ThemeCount[]>("/recipes/themes", { country }),
       pairings: (id: number) => get<RecipePairings>(`/recipes/${id}/pairings`),
     },
