@@ -28,3 +28,5 @@ tools/import/extra/rda_img_raw/
 tools/import/extra/wikibooks_raw/
 /tools/import/extra/mfds_step_raw/
 /.env.local
+/tools/import/extra/commons_raw/
+/tools/import/extra/commons_cache.json

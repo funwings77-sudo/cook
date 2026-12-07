@@ -1,0 +1,161 @@
+[
+{"id":"WB-nigeriansesamechicken","skip":false,"skipReason":null,"title_ko":"나이지리아 참깨 치킨","summary_ko":"바삭하게 튀긴 닭고기에 꿀과 참기름 소스를 입힌 요리로, 흰밥과 잘 어울려요.","ingredients":[
+{"name_ko":"뼈 없는 닭고기","amount_ko":"적당량","note_ko":"한입 크기","grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"파프리카 가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"양파가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"마늘가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"달걀","amount_ko":"1개","note_ko":"푼 것","grams":50,"optional":false},
+{"name_ko":"옥수수 전분","amount_ko":"3큰술","note_ko":"튀김옷용","grams":24,"optional":false},
+{"name_ko":"식용유","amount_ko":"적당량","note_ko":"튀김용","grams":null,"optional":false},
+{"name_ko":"참기름","amount_ko":"2큰술","note_ko":null,"grams":27,"optional":false},
+{"name_ko":"마늘","amount_ko":"적당량","note_ko":"다지기","grams":null,"optional":false},
+{"name_ko":"꿀","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"설탕","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"옥수수 전분","amount_ko":"1큰술","note_ko":"소스용","grams":8,"optional":false},
+{"name_ko":"물","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"참깨","amount_ko":"2작은술","note_ko":null,"grams":6,"optional":false},
+{"name_ko":"쪽파","amount_ko":"2큰술","note_ko":"곱게 다지기","grams":10,"optional":false}
+],"steps":["닭고기에 소금, 파프리카 가루, 후춧가루, 양파가루, 마늘가루로 간해요. 푼 달걀을 입히고 30분 재워요.","옥수수 전분 3큰술을 섞어 닭고기에 골고루 입혀요.","팬에 기름을 2.5~5cm 높이로 달궈요.","닭고기를 뜨거운 기름에 넣고 양면이 갈색으로 바삭해지도록 한 면에 6~8분 튀겨요.","닭고기를 기름에서 꺼내 식혀요.","웍에 참기름을 달궈요. 다진 마늘을 넣고 향이 날 때까지 약 1분 볶아요.","꿀과 설탕을 넣어요. 중불에서 저으며 걸쭉해질 때까지 약 3분 끓여요.","옥수수 전분 1큰술과 물을 섞어 소스에 저어 넣어요.","튀긴 닭고기를 소스에 다시 넣고 잘 버무려요. 참깨와 쪽파로 장식하고 약불에서 2분 더 익혀요.","뜨겁게 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"NG","level":"MEDIUM","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-algeriancouscous","skip":true,"skipReason":"재료 누락(닭고기·병아리콩 등이 재료에 없고 분량 없음)"},
+{"id":"WB-alkubusnigeriansteamedbread","skip":false,"skipReason":null,"title_ko":"알쿠부스(나이지리아 찐빵)","summary_ko":"나이지리아 북부의 찐 밀빵으로, 아랍에서 전해졌다고 해요.","ingredients":[
+{"name_ko":"밀가루","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"인스턴트 이스트","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"베이킹파우더","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"물","amount_ko":"적당량","note_ko":"반죽이 될 만큼","grams":null,"optional":false},
+{"name_ko":"식용유","amount_ko":"적당량","note_ko":"틀에 바르기용","grams":null,"optional":false}
+],"steps":["밀가루를 볼에 체 쳐요.","이스트, 소금, 베이킹파우더, 반죽이 될 만큼의 물을 섞어요.","반죽을 덮어 1시간 발효시켜요.","반죽을 살살 눌러 가스를 빼요.","틀에 기름을 바르고 반죽을 옮겨요.","틀을 덮어 찜기에 넣어요. 속까지 익어 가운데에 꼬치를 찔렀을 때 묻어나지 않을 때까지 쪄요.","불에서 내려 식혀요.","찐빵을 틀에서 꺼내 내요."],"tips_ko":[],"servings":4,"minutes":null,"country":"NG","level":"MEDIUM","category":"BAKING","course":"BREAD","adultOnly":false},
+{"id":"WB-arjolimalteseherbedbreaddip","skip":false,"skipReason":null,"title_ko":"아르졸리(몰타식 허브 빵 딥)","summary_ko":"딱딱한 빵을 불려 허브, 마늘, 올리브 등과 함께 으깨 만든 몰타의 딥(스프레드)이에요. 보통 빵과 함께 먹어요.","ingredients":[
+{"name_ko":"몰타 갈레티(둥글고 단단한 선원용 비스킷)","amount_ko":"2봉지","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"바질","amount_ko":"적당량","note_ko":"곱게 다지기","grams":null,"optional":false},
+{"name_ko":"민트","amount_ko":"적당량","note_ko":"곱게 다지기","grams":null,"optional":false},
+{"name_ko":"파슬리","amount_ko":"적당량","note_ko":"곱게 다지기","grams":null,"optional":false},
+{"name_ko":"마늘","amount_ko":"4쪽","note_ko":"다지기","grams":20,"optional":false},
+{"name_ko":"올리브(검은색, 초록색)","amount_ko":"적당량","note_ko":"다지기","grams":null,"optional":false},
+{"name_ko":"케이퍼","amount_ko":"적당량","note_ko":"다지기","grams":null,"optional":false},
+{"name_ko":"안초비 페이스트","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"토마토 페이스트(쿤세르바)","amount_ko":"1작은술","note_ko":null,"grams":5,"optional":false}
+],"steps":["갈레티를 물에 하룻밤 담가 부드럽게 해요.","불린 갈레티와 나머지 재료를 절구에 넣고 반죽 같은 농도가 되도록 으깨요."],"tips_ko":["갈레티 대신 마른 몰타 빵을 써도 돼요.","말린 토마토 한두 개를 넣으면 매콤한 맛이 나요.","다른 몰타식 아졸리는 껍질과 씨를 뺀 토마토 과육을 많이 다져 곱게 다진 마늘, 올리브유를 듬뿍 섞어 맛이 어우러지도록 최소 1시간 두어요."],"servings":null,"minutes":null,"country":"MT","level":"EASY","category":"COOKING","course":"SAUCE","adultOnly":false},
+{"id":"WB-asaakpaakpanigeriancornporridge","skip":false,"skipReason":null,"title_ko":"아사 아크파크파(나이지리아 옥수수죽)","summary_ko":"나이지리아 아콰 이봄 사람들의 옥수수죽으로, 보통 옥수수 수확철에 만들어요.","ingredients":[
+{"name_ko":"말린 옥수수","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"코코넛","amount_ko":"1개","note_ko":"통째","grams":null,"optional":false},
+{"name_ko":"물","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"양파","amount_ko":"적당량","note_ko":"다지기","grams":null,"optional":false},
+{"name_ko":"간 크로피시(민물 가재)","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"말린 생선(스톡피시)","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"팜유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"간 후추","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"조미 큐브(육수 큐브)","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"플루티드 호박잎","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["말린 옥수수 알갱이를 굵은 가루로 갈아요.","코코넛을 깨서 코코넛 물을 모두 받아 두어요. 껍질에서 과육을 떼어 조각으로 썰고 따뜻한 물과 함께 곱게 갈아요.","간 코코넛을 걸러 찌꺼기를 꼭 짜서 액체를 모두 빼요.","코코넛 물과 짜낸 코코넛 밀크를 냄비에 담아요. 다진 양파, 말린 생선, 간 크로피시, 팜유를 조금 넣어요. 끓인 뒤 잠깐 끓여요.","후추, 소금, 조미 큐브를 넣어요. 옥수수가루를 조금씩 저어 넣고 약 10분 끓여요.","필요하면 액체를 더 넣어요. 죽 같은 농도여야 해요. 호박잎을 넣고 부드러워질 때까지 두어요.","불에서 내려 뜨겁게 내요."],"tips_ko":["신선하게 간 옥수수 대신 굵은 옥수수가루를 써도 돼요.","직접 만들기 싫으면 시판 코코넛 밀크를 써도 돼요."],"servings":null,"minutes":45,"country":"NG","level":"EASY","category":"COOKING","course":"RICE","adultOnly":false},
+{"id":"WB-asidasudaneseporridge","skip":false,"skipReason":null,"title_ko":"아시다(수단식 밀가루 죽)","summary_ko":"밀가루나 수수가루로 만드는 수단의 전통 죽으로, 꿀이나 대추야자를 곁들이고 향신료로 맛을 내요.","ingredients":[
+{"name_ko":"밀가루 또는 수수가루","amount_ko":"2컵(480ml)","note_ko":null,"grams":250,"optional":false},
+{"name_ko":"물","amount_ko":"2컵(480ml)","note_ko":null,"grams":480,"optional":false},
+{"name_ko":"소금","amount_ko":"¼작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"꿀 또는 대추야자","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"계핏가루 또는 카다멈가루","amount_ko":"적당량","note_ko":null,"grams":null,"optional":true},
+{"name_ko":"기(정제버터) 또는 식용유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["볼에 밀가루와 소금을 넣고 소금이 골고루 퍼지게 잘 섞어요.","큰 냄비에 물을 끓여요. 끓는 물에 가루 혼합물을 조금씩 넣으며 덩어리지지 않게 나무 숟가락이나 주걱으로 계속 저어요.","불을 약하게 줄이고 죽처럼 걸쭉해질 때까지 계속 저어요. 보통 10~15분 걸려요. 저으면서 냄비 옆면과 바닥을 긁어 눌어붙지 않게 해요.","죽이 걸쭉해지면 냄비를 불에서 내려요. 손에 찬물을 묻혀 달라붙지 않게 하고, 뜨거운 아시다를 매끄러운 둥근 덩어리로 빚어요. 원하면 1인분씩 나눠 빚어도 돼요.","아시다 가운데에 작은 구멍을 내어 꿀을 채우거나 대추야자를 몇 개 놓아요. 원하면 계핏가루나 카다멈가루를 뿌려 풍미를 더해요.","아시다를 접시나 개인 접시에 옮겨요. 기나 식용유를 조금 둘러 풍미와 윤기를 더해요. 아시다는 전통적으로 손가락으로 한 조각 떼어 작은 공 모양으로 굴려 꿀이나 대추야자 속에 찍어 먹어요. 따뜻하게 또는 실온으로 먹어요."],"tips_ko":[],"servings":null,"minutes":15,"country":"SD","level":"EASY","category":"COOKING","course":"RICE","adultOnly":false},
+{"id":"WB-atamasoup","skip":false,"skipReason":null,"title_ko":"아타마 수프(나이지리아 야자열매 수프)","summary_ko":"나이지리아 남부 사람들이 즐겨 먹는 진한 야자열매 수프로, 아콰 이봄 지방의 방가 수프예요.","ingredients":[
+{"name_ko":"고기","amount_ko":"1kg","note_ko":null,"grams":1000,"optional":false},
+{"name_ko":"훈제 생선","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"무두 야자열매","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"라임 또는 명반","amount_ko":"작은 조각","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"간 크로피시(민물 가재)","amount_ko":"1큰술","note_ko":null,"grams":8,"optional":false},
+{"name_ko":"아타마잎","amount_ko":"작은 1단","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"중간 크기 달팽이","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"물","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"우야약(향신료)","amount_ko":"작은 조각","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"마기 큐브","amount_ko":"2개","note_ko":"입맛에 맞게 더","grams":null,"optional":false},
+{"name_ko":"페리윙클(작은 고둥)","amount_ko":"1컵(240ml)","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":"입맛에 맞게","grams":null,"optional":false}
+],"steps":["페리윙클의 꼬리 끝을 조금 자른 뒤 깨끗이 씻고, 소금 1작은술과 함께 거품이 날 때까지 8~10분 삶아요. 꺼내서 이물질을 없애도록 깨끗이 씻어요.","야자열매를 씻어 약 30분 삶아요. 물을 따라내고 몇 분 빻아요. 야자열매를 따뜻한 물에 넣고 잘 섞어 기름진 추출액만 걸러내요.","달팽이에서 먹지 못하는 부분을 제거하고 소금 2큰술을 넣어 주물러 점액을 빼요. 라임으로 남은 점액을 깨끗이 씻어내요. 간해서 익을 때까지 삶아요.","아타마잎을 잘라 곱게 갈아요.","기름진 야자열매 추출액을 냄비에 붓고 약 5분 끓인 뒤, 삶은 달팽이, 고기, 손질한 생선, 페리윙클, 후추, 마기를 넣어요. 저은 뒤 약 10분 끓여요.","아타마잎을 넣고 젓지 않은 채 10분 끓여요.","우야약과 소금을 입맛에 맞게 넣고 잘 저어요. 10~15분 더 끓여요.","불에서 내려 빻은 얌, 푸푸, 삶은 밥과 함께 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"NG","level":"MEDIUM","category":"COOKING","course":"SOUP","adultOnly":false},
+{"id":"WB-bageltoast","skip":false,"skipReason":null,"title_ko":"베이글 토스트(이스라엘식)","summary_ko":"베이글에 치즈와 채소를 넣어 그릴에 구운 현대 이스라엘의 간식으로, 겉은 바삭하고 눅눅하지 않아야 맛있어요.","ingredients":[
+{"name_ko":"참깨 베이글","amount_ko":"1개 이상","note_ko":"그릴 크기에 맞게","grams":null,"optional":false},
+{"name_ko":"브린자 치즈(또는 페타 치즈)","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"슬라이스 하드 치즈","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"초록 올리브","amount_ko":"적당량","note_ko":"슬라이스","grams":null,"optional":false},
+{"name_ko":"옥수수","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"토마토","amount_ko":"1개","note_ko":"슬라이스","grams":150,"optional":false},
+{"name_ko":"양파","amount_ko":"1개","note_ko":"슬라이스","grams":150,"optional":false},
+{"name_ko":"케첩","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"사우전드 아일랜드 드레싱","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["베이글을 반으로 갈라요.","베이글 반쪽에 브린자 치즈(또는 페타 치즈)를 발라요.","하드 치즈 몇 장을 덮어요.","옥수수와 슬라이스한 초록 올리브를 올려요.","토마토와 양파 슬라이스를 몇 장 올려요.","케첩과 사우전드 아일랜드 드레싱을 뿌려요.","다른 베이글 반쪽으로 덮어요.","베이글 위에 사우전드 아일랜드 드레싱을 더 뿌리고 그릴에 올려요.","그릴을 작동시켜요.","치즈가 모두 녹고 겉이 중간 정도의 짙은 갈색으로 바삭해지면(약 2분) 꺼내요.","바로 먹어요. 슬라이스한 토마토, 오이, 피클 등과 함께 내요."],"tips_ko":["버섯, 크림치즈, 핫소스도 넣을 수 있어요."],"servings":null,"minutes":2,"country":"IL","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-bakedpotatohalves","skip":false,"skipReason":null,"title_ko":"구운 반쪽 감자","summary_ko":"껍질을 벗기지 않고 반으로 잘라 소금을 문질러 오븐에 굽는 간단한 감자 요리예요.","ingredients":[
+{"name_ko":"감자","amount_ko":"적당량","note_ko":"비슷한 크기, 개당 약 250g","grams":250,"optional":false},
+{"name_ko":"라드 또는 다른 지방","amount_ko":"적당량","note_ko":"팬에 바르기용","grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"감자 1개당 ¼~½작은술","note_ko":null,"grams":null,"optional":false}
+],"steps":["크기가 비슷한 감자를 골라요(각각 약 250g).","감자를 잘 씻고 상한 부분을 도려내요. 껍질은 벗기지 않아요.","감자마다 가장 얇은 반쪽이 나오는 방향으로 반으로 잘라요.","한 쪽의 평평한 면에 소금 ¼~½작은술을 올리고 두 쪽을 서로 문질러 양쪽에 소금을 묻혀요.","기름칠한 팬에 평평한 면이 아래로 가게 놓고 220°C로 예열한 오븐에 넣어요. 45분 정도 구우면 돼요. 평평한 면이 맛있는 주황색 껍질이 돼야 해요.","뜨겁게 내요. 먹으면서 손으로 껍질을 벗기거나 껍질째 먹어요."],"tips_ko":[],"servings":2,"minutes":60,"country":null,"level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-baloneysandwich","skip":false,"skipReason":null,"title_ko":"볼로냐 소시지 샌드위치","summary_ko":"볼로냐 소시지(미국식 햄)를 겹겹이 쌓아 만드는 아주 기본적인 샌드위치예요.","ingredients":[
+{"name_ko":"볼로냐 소시지(미국식 햄)","amount_ko":"16장","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"갈색 머스터드","amount_ko":"약 28g(1oz)","note_ko":null,"grams":28,"optional":false},
+{"name_ko":"카이저 번","amount_ko":"1개","note_ko":"반으로 가르기","grams":null,"optional":false}
+],"steps":["빵 한쪽에 볼로냐 소시지를 벤 다이어그램 모양으로 쌓아요. 왼쪽과 오른쪽을 번갈아 올려 카이저 번 아래쪽 가장자리 밖으로 늘어지게 해요.","다른 빵 조각의 부드러운 면에 갈색 머스터드를 발라요. 샌드위치를 빵으로 덮어요."],"tips_ko":["어떤 빵이나 롤빵을 써도 돼요.","볼로냐 양은 원하는 대로 줄이거나 늘려요.","토마토, 상추, 마요네즈, 슬라이스 치즈 등 다른 속재료를 넣어도 돼요."],"servings":1,"minutes":null,"country":"US","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-basicwhippedcream","skip":false,"skipReason":null,"title_ko":"기본 휘핑크림","summary_ko":"집에서 만드는 휘핑크림 만드는 법이에요.","ingredients":[
+{"name_ko":"차가운 생크림","amount_ko":"1컵(240ml)","note_ko":"휘핑용","grams":240,"optional":false},
+{"name_ko":"설탕 또는 슈거파우더","amount_ko":"1~2큰술","note_ko":"입맛에 맞게","grams":15,"optional":true},
+{"name_ko":"바닐라 등 향료","amount_ko":"적당량","note_ko":null,"grams":null,"optional":true}
+],"steps":["볼과 전동 믹서의 휘핑 날을 냉장고에서 최소 10분 차갑게 해요. 여러 종류의 날이 있으면 거품기 날을 써요. 믹서가 따뜻하면 크림이 부풀지 않으니 이 단계가 아주 중요해요.","차가운 크림을 차가운 볼에 부어요. 중간 속도에서 거품이 일 때까지 휘핑해요.","크림이 날 주변에서 걸쭉해지고 자국이 남을 때까지 계속 휘핑해요. 이때부터 너무 오래 휘핑하기 쉬우니 잘 지켜봐요.","원하는 단단함이 될 때까지 10~30초씩 끊어 휘핑하며 자주 확인해요. 매끄러운 크림에 작은 알갱이나 덩어리가 생기기 시작하면 바로 멈춰요. 너무 휘핑한 크림은 알갱이가 보여요.","쓸 때까지 냉장해요."],"tips_ko":["지방 함량이 최소 30%인 크림을 써야 해요. 지방이 휘핑크림을 안정시켜요.","달걀흰자 휘핑과 달리 혼합물에 지방이 없어야 할 필요는 없어요(크림 자체가 지방이 많아요). 하지만 볼과 믹서가 마르고 차가워야 하고 크림도 차가워야 해요.","손으로 휘핑해도 충분히 가능해요. 달걀흰자보다 훨씬 쉬워요. 크림 양이 아주 많지 않다면 손으로 하면 너무 오래 휘핑하는 것을 막을 수 있어요.","중간 속도(고속 대신)로 휘핑하면 조금 느리지만 더 안정적인 거품이 돼요."],"servings":null,"minutes":null,"country":null,"level":"EASY","category":"COOKING","course":"SAUCE","adultOnly":false},
+{"id":"WB-beefmuchomougandanbeefskewers","skip":false,"skipReason":null,"title_ko":"비프 무초모(우간다 소고기 꼬치)","summary_ko":"우간다 길거리 음식으로, 집에서 마당 파티용으로 만들기에도 좋아요. 속이 아주 부드럽고 양파 꼬치와 함께 먹으면 맛있어요.","ingredients":[
+{"name_ko":"식용유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"레몬즙","amount_ko":"중간 크기 레몬 1개 분량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":"입맛에 맞게","grams":null,"optional":false},
+{"name_ko":"커민가루","amount_ko":"½작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"마늘가루","amount_ko":"½작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"카다멈가루","amount_ko":"¼작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"카이엔 페퍼","amount_ko":"¼작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"스튜용 소고기","amount_ko":"907g","note_ko":"깍둑썰기","grams":907,"optional":false},
+{"name_ko":"양파","amount_ko":"큰 것 1개","note_ko":"4등분해서 낱장으로 떼기","grams":200,"optional":false}
+],"steps":["볼에 식용유, 레몬즙, 소금, 커민, 마늘가루, 카다멈, 카이엔 페퍼를 섞어요.","소고기와 양파를 넣고 섞어요. 덮어서 냉장고에서 약 9~10시간, 하룻밤까지 재워요.","그릴을 센 불로 예열하고 오븐은 95°C로 예열해요.","고기와 양파를 양념에서 꺼내 금속 꼬치에 번갈아 꿰어요.","꼬치를 겉이 단단하게 익을 때까지 구워요(한 면에 약 2분).","꼬치를 베이킹 시트로 옮겨 예열한 오븐에서 속까지 익고 부드러워질 때까지 약 45분 구워요.","비프 무초모를 페리페리 소스에 찍어 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"UG","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-beurremont","skip":false,"skipReason":null,"title_ko":"뵈르 몽테(프랑스식 유화 버터 소스)","summary_ko":"버터를 물에 유화시킨 프랑스 소스로, 그대로 찍어 먹거나 요리에 쓰거나 재료를 더해 쓸 수 있어요. 뵈르 블랑과 비슷한 소스예요.","ingredients":[
+{"name_ko":"물","amount_ko":"무게 기준 3","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"차가운 버터","amount_ko":"무게 기준 8","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"양념","amount_ko":"적당량","note_ko":"원하는 대로","grams":null,"optional":false}
+],"steps":["적당한 크기의 소스팬에 물을 약하게 끓여요.","버터를 넣고 천천히 거품기로 저어 매끄럽게 섞어요. 다음 덩어리를 넣기 전에 버터가 완전히 유화되었는지 확인해요.","원하는 대로 양념해요.","쓸 때까지 따뜻하게 두어요. 너무 가열하면 유화가 깨져요."],"tips_ko":[],"servings":null,"minutes":null,"country":"FR","level":"MEDIUM","category":"COOKING","course":"SAUCE","adultOnly":false},
+{"id":"WB-braaisouthafricanbarbecue","skip":false,"skipReason":null,"title_ko":"브라이(남아프리카공화국 바비큐)","summary_ko":"남아프리카공화국에서 가족 모임과 파티 때 즐겨 먹는 숯불 구이예요. 미국 바비큐와 비슷해요.","ingredients":[
+{"name_ko":"고기 또는 해산물","amount_ko":"적당량","note_ko":"손질해서 덩어리로 썰기","grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"생강","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"카레가루","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"엑스트라 버진 올리브유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["고기나 해산물에 후춧가루, 생강, 카레가루를 문질러요. 1시간 두어요.","고기를 꼬치에 꿰고 올리브유를 발라요.","나무 불 위에서 고기를 뒤집어 가며 갈색이 되고 마를 때까지 구워요."],"tips_ko":["바비큐보다 가족 모임에서 느긋하게 만들어요.","주인을 '브라이마스터'라고 불러요.","남아공에는 두 가지 브라이가 있어요. '촙앤돕' 브라이는 손님이 고기와 와인을 가져오고 주인이 나머지를 준비해요. '브링앤브라이'는 손님이 음식을 가져오고 주인은 불만 제공해요.","브라이는 단순한 고기 굽기가 아니라 남아공에서 사람들이 어울리는 하나의 문화 경험이에요."],"servings":4,"minutes":null,"country":"ZA","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-campfirebananaboat","skip":false,"skipReason":null,"title_ko":"캠프파이어 바나나 보트","summary_ko":"캠핑에서 아주 쉽게 만드는 인기 디저트로, 접시 없이 껍질째 먹을 수 있어요.","ingredients":[
+{"name_ko":"바나나","amount_ko":"1개","note_ko":null,"grams":120,"optional":false},
+{"name_ko":"미니 마시멜로","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"초콜릿 칩","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["바나나 안쪽 곡선에서 너비 약 4cm의 껍질을 한쪽 끝은 붙인 채 벗겨요.","바나나 길이를 따라 쐐기 모양으로 오려내요.","빈 곳에 미니 마시멜로와 초콜릿 칩을 채워요.","껍질을 덮고 두꺼운 포일로 잘 싸요.","숯불 위에 약 5분 놓아요.","조심스럽게 열어 바나나 껍질째 숟가락으로 먹어요."],"tips_ko":[],"servings":1,"minutes":5,"country":"US","level":"EASY","category":"COOKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-cannabutter","skip":true,"skipReason":"대마를 넣는 레시피"},
+{"id":"WB-carrotfufu","skip":false,"skipReason":null,"title_ko":"당근 푸푸(나이지리아식 저탄수 당근 반죽)","summary_ko":"당근으로 만드는 나이지리아식 푸푸로, 탄수화물이 적어요. 당근을 곱게 갈면 만들기 쉬워요.","ingredients":[
+{"name_ko":"당근","amount_ko":"적당량","note_ko":"썰기","grams":null,"optional":false},
+{"name_ko":"차전자피 가루 또는 잔탄검","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"물","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["썬 당근을 매끄럽게 갈아요.","당근을 면포에 옮겨 물기를 모두 짜내요.","당근 건더기를 냄비에 넣고 중불에서 5분 익혀요.","차전자피를 넣고 저어 푸푸가 걸쭉해지고 뭉치게 해요."],"tips_ko":["차전자피는 당근 푸푸를 빚을 수 있게 하고 에바 같은 식감을 줘요.","당근의 검은 반점은 잘라내거나 긁어내요."],"servings":1,"minutes":15,"country":"NG","level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-chipotlebbqchickennuggets","skip":false,"skipReason":null,"title_ko":"치폴레 바비큐 치킨 너겟","summary_ko":"레몬즙과 바비큐 양념을 입혀 옥수수가루로 튀긴 닭고기 너겟이에요.","ingredients":[
+{"name_ko":"뼈 없고 껍질 없는 닭 가슴살","amount_ko":"4조각(반쪽)","note_ko":"약 4cm 크기로 썰기","grams":600,"optional":false},
+{"name_ko":"옥수수가루","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"레몬즙","amount_ko":"적당량","note_ko":"갓 짠 것","grams":null,"optional":false},
+{"name_ko":"치폴레 바비큐 럽(양념 가루)","amount_ko":"3큰술","note_ko":null,"grams":24,"optional":false},
+{"name_ko":"튀김용 기름","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":false}
+],"steps":["파이 팬 하나에 옥수수가루를, 다른 하나에 레몬즙을 담아요.","닭고기를 레몬즙에 담갔다가 바비큐 럽으로 간해요. 다시 레몬즙에 담가요.","닭고기를 세 조각씩 옥수수가루에 묻히고 다시 레몬즙에 담갔다가 옥수수가루를 한 번 더 묻혀요.","기름을 175°C로 달궈 닭고기를 나눠서 6분 튀겨요. 종이 타월이 아닌 식힘망에서 기름을 빼요.","후춧가루를 뿌려 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"US","level":"MEDIUM","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-chocolatechipcookiesiii","skip":false,"skipReason":null,"title_ko":"초코칩 쿠키 III","summary_ko":"오랜 세월 가족을 위해 만들며 다듬어진 초코칩 쿠키예요.","ingredients":[
+{"name_ko":"버터","amount_ko":"½컵(120ml)","note_ko":"부드럽게","grams":113,"optional":false},
+{"name_ko":"설탕","amount_ko":"½컵(120ml)","note_ko":null,"grams":100,"optional":false},
+{"name_ko":"황설탕","amount_ko":"¼컵(60ml)","note_ko":"꾹꾹 눌러 담기","grams":50,"optional":false},
+{"name_ko":"달걀","amount_ko":"1개","note_ko":null,"grams":50,"optional":false},
+{"name_ko":"바닐라","amount_ko":"1작은술","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"밀가루","amount_ko":"1컵(240ml)","note_ko":null,"grams":125,"optional":false},
+{"name_ko":"소금","amount_ko":"½작은술","note_ko":null,"grams":3,"optional":false},
+{"name_ko":"베이킹소다","amount_ko":"½작은술","note_ko":null,"grams":3,"optional":false},
+{"name_ko":"세미스위트 초콜릿 칩","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["볼에 버터와 설탕을 잘 섞이도록 크림화해요.","달걀과 바닐라를 섞어요.","밀가루, 소금, 베이킹소다를 섞어요. 이 가루를 젖은 재료에 섞어요.","초콜릿 칩을 접어 넣어요.","쿠키 반죽을 유산지를 깐 베이킹 시트에 떠서 올려요. 175°C에서 황금빛 갈색이 될 때까지 구워요.","살짝 식힌 뒤 베이킹 시트에서 떼어내요. 완전히 식혀요."],"tips_ko":[],"servings":null,"minutes":null,"country":"CA","level":"EASY","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-colabbqchicken","skip":false,"skipReason":null,"title_ko":"콜라 바비큐 치킨","summary_ko":"달콤하고 매콤한 콜라 바비큐 소스를 발라 구운 닭고기예요.","ingredients":[
+{"name_ko":"뼈 없고 껍질 없는 닭 가슴살","amount_ko":"4장","note_ko":null,"grams":600,"optional":false},
+{"name_ko":"닭 다리(드럼스틱)","amount_ko":"4개","note_ko":null,"grams":600,"optional":false},
+{"name_ko":"바비큐 치킨 럽(양념 가루)","amount_ko":"¼컵(60ml)","note_ko":null,"grams":30,"optional":false},
+{"name_ko":"콜라 바비큐 소스","amount_ko":"1컵(240ml)","note_ko":null,"grams":240,"optional":false}
+],"steps":["닭고기에 럽을 뿌려요.","냉장고에서 최소 1시간 두어요.","그릴을 중불로 예열해요.","닭고기를 그릴에 올리고 자주 뒤집으며 뒤집을 때마다 소스를 발라요. 속 온도가 가슴살은 74°C, 닭 다리는 77°C가 될 때까지 해요.","15분 두었다가 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"US","level":"MEDIUM","category":"COOKING","course":"MAIN","adultOnly":false}
+]

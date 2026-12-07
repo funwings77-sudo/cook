@@ -220,6 +220,7 @@ function RecipeBody({ recipe: r, onChanged }: { recipe: RecipeDetail; onChanged:
           <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-[12px] font-bold">
             {r.sponsor && <SponsorBadge sponsor={r.sponsor} overlay />}
             {r.verified && <span className="on-photo inline-flex min-h-7 items-center gap-1 rounded-full px-2.5"><ShieldIcon size={13} /> {t("전문가 검수")}</span>}
+            {source?.coverCredit && <span className="on-photo inline-flex min-h-7 items-center rounded-full px-2.5" title={t("같은 요리의 참고 사진이에요")}>{t("참고 사진")}</span>}
             {r.access !== "FREE" && <span className="on-photo inline-flex min-h-7 items-center gap-1 rounded-full px-2.5"><LockIcon size={13} /> {r.access === "PAID" && r.priceKrw ? t("단품 {price}", { price: won(r.priceKrw) }) : t("구독 레시피")}</span>}
           </div>
           <TimePill minutes={r.minutes} className="shrink-0" />
@@ -421,6 +422,13 @@ function RecipeBody({ recipe: r, onChanged }: { recipe: RecipeDetail; onChanged:
           {source.translated && " · " + (source.kind === "PUBLIC_DOMAIN" ? t("퍼블릭 도메인 레시피를 솥담이 번역했어요") : t("원문을 솥담이 우리말로 옮기고 정리했어요"))}
           {source.url && <> · <a href={source.url} target="_blank" rel="noreferrer noopener" className="font-semibold underline">{t("출처 보기 ↗")}</a></>}
           {source.kind === "OPEN_LICENSE" && <> · {t("라이선스: {license}", { license: source.license })} · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noreferrer noopener" className="font-semibold underline">CC BY-SA 4.0</a></>}
+          {source.coverCredit && (
+            <span className="mt-1.5 block">
+              <span className="font-bold text-fg">{t("참고 사진")}</span> · {t("같은 요리의 참고 사진이에요")} · {source.coverCredit.author} · {source.coverCredit.licenseUrl
+                ? <a href={source.coverCredit.licenseUrl} target="_blank" rel="noreferrer noopener" className="underline">{source.coverCredit.license}</a>
+                : source.coverCredit.license} · <a href={source.coverCredit.sourceUrl} target="_blank" rel="noreferrer noopener" className="font-semibold underline">{source.coverCredit.site} ↗</a>
+            </span>
+          )}
         </p>
       )}
 

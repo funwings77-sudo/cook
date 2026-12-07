@@ -688,6 +688,29 @@ def enrich_mfds(recipes: list[dict]) -> int:
     return n
 
 
+COMMONS_DIR = os.path.join(P.OUT_IMG, "commons")  # fetch_commons_covers.py 가 만든 참고 사진 사본
+
+
+def apply_commons(recipes: list[dict]) -> int:
+    """사진 없는 레시피에 위키미디어 공용 '참고 사진'(같은 요리의 자유 라이선스 사진)과 저작자·라이선스를 붙인다.
+    다시 돌려도 같은 결과가 되게, 예전에 붙인 참고 사진을 먼저 뗀다. 출처 자체 사진이 있으면 건드리지 않는다."""
+    path = os.path.join(EXTRA, "commons_covers.json")
+    found = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
+    n = 0
+    for rec in recipes:
+        if (rec.get("cover") or "").startswith("/seed/public/commons/"):
+            rec["cover"] = None
+        rec.pop("coverCredit", None)
+        c = found.get(rec["originalId"])
+        if rec.get("cover") or not c or not os.path.isfile(os.path.join(COMMONS_DIR, c["file"])):
+            continue
+        rec["cover"] = "/seed/public/commons/" + c["file"]
+        rec["coverCredit"] = OrderedDict([("author", c.get("author")), ("license", c["license"]), ("licenseUrl", c.get("licenseUrl")),
+                                          ("sourceUrl", c["sourceUrl"]), ("site", "Wikimedia Commons")])
+        n += 1
+    return n
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     doc = json.load(open(OUT, encoding="utf-8"), object_pairs_hook=OrderedDict)
@@ -711,6 +734,7 @@ def main() -> int:
     wiki, wiki_why = wikibooks_records(taken)
     recipes = keep + kfi + maff + school + kimchi + rda + mafra + usda + wiki
     mfds_enriched = enrich_mfds(recipes)
+    commons_covers = apply_commons(recipes)
     for r in recipes:  # 급식 팁이 바뀐 레시피의 해시 다시
         r.pop("hash", None)
         r["hash"] = P.content_hash(r)
@@ -748,7 +772,7 @@ def main() -> int:
     print(f"KFI {len(kfi)} · MAFF {len(maff)} · 솥담 급식 {len(school)} · 김치 {len(kimchi)} · 급식 팁 붙임 {matched} · 맞는 레시피 없음 {len(missing)}: {', '.join(missing)}")
     print(f"농진청 이달의 식재료 {len(rda)} (같은 이름이라 뺌 {rda_dup})")
     print(f"농식품 포털 레시피 {len(mafra)} (같은 이름이라 뺌 {mafra_dup} · 재료·과정 없음 {mafra_skip})")
-    print(f"USDA {len(usda)} {dict(usda_why)} · Wikibooks {len(wiki)} {dict(wiki_why)} · 식약처 영양·팁 보강 {mfds_enriched}")
+    print(f"USDA {len(usda)} {dict(usda_why)} · Wikibooks {len(wiki)} {dict(wiki_why)} · 식약처 영양·팁 보강 {mfds_enriched} · 참고 사진 {commons_covers}")
     print(f"합계 {len(recipes)}")
     return 0
 

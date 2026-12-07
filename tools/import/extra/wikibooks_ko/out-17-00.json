@@ -1,0 +1,212 @@
+[
+{"id":"WB-miyanridinigeriansesamesoup","skip":false,"skipReason":null,"title_ko":"미얀 리디(나이지리아 참깨 수프)","summary_ko":"나이지리아 북부 사람들이 즐겨 먹는, 볶은 참깨로 만드는 수프예요.","ingredients":[
+{"name_ko":"소고기","amount_ko":"적당량","note_ko":"아무 부위나, 조각으로 썰기","grams":null,"optional":false},
+{"name_ko":"양파","amount_ko":"큰 것 1개","note_ko":"다지기","grams":200,"optional":false},
+{"name_ko":"조미 큐브","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"붉은 파프리카(타타셰)","amount_ko":"적당량","note_ko":"갈기","grams":null,"optional":false},
+{"name_ko":"볶은 참깨(리디)","amount_ko":"2컵(480ml)","note_ko":null,"grams":300,"optional":false},
+{"name_ko":"팜유","amount_ko":"3국자","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"양파","amount_ko":"적당량","note_ko":"얇게 썰기","grams":null,"optional":false},
+{"name_ko":"훈제 말린 생선","amount_ko":"중간 크기 2마리","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"시금치(알라야후)","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["고기를 다진 양파, 조미 큐브와 함께 삶아요.","볶은 참깨를 곱게 갈아요.","냄비에 팜유를 달구고 얇게 썬 양파와 간 파프리카를 넣어 양파가 부드러워질 때까지 볶아요.","삶은 고기와 육수를 넣고, 생선도 넣어요. 뚜껑을 덮고 소스가 걸쭉해질 때까지 끓여요.","간 참깨를 넣고 저으면서 10분 끓여요. 너무 되직하면 물을 조금 넣어요.","시금치를 넣고 불을 꺼요.","투워 시나프카, 빻은 얌, 익힌 밀 등 좋아하는 주식과 함께 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"NG","level":"EASY","category":"COOKING","course":"SOUP","adultOnly":false},
+{"id":"WB-phulouriesplitpeafritters","skip":false,"skipReason":null,"title_ko":"풀루리(완두콩 튀김)","summary_ko":"매운 달이나 새콤한 처트니와 곁들여 먹는 완두콩 튀김 반찬이에요.","ingredients":[
+{"name_ko":"말린 완두콩(스플릿 피)","amount_ko":"약 240ml(½파인트)","note_ko":"또는 완두콩 가루 454g","grams":200,"optional":false},
+{"name_ko":"밀가루","amount_ko":"½컵(120ml)","note_ko":null,"grams":60,"optional":false},
+{"name_ko":"베이킹파우더","amount_ko":"1작은술","note_ko":null,"grams":4,"optional":false},
+{"name_ko":"마늘","amount_ko":"2~3쪽","note_ko":"갈기","grams":10,"optional":false},
+{"name_ko":"달걀","amount_ko":"1개","note_ko":"푼 것","grams":50,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"강황가루","amount_ko":"¼작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"커민가루(기라)","amount_ko":"½작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"튀김용 기름","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["통 완두콩을 쓸 때는 약하게 소금 간한 찬물에 하룻밤 불려요. 물기를 빼고 분쇄기나 푸드프로세서로 곱게 갈아요.","모든 재료를 섞고, 숟가락으로 떨어뜨릴 수 있을 정도의 농도가 되도록 물을 넣어요.","반죽을 엄지와 검지로 짜서 지름 약 2cm의 동그란 모양으로 뜨거운 기름에 떨어뜨려요.","황금빛 갈색이 될 때까지 튀긴 뒤 건져서 종이 타월에 기름을 빼요."],"tips_ko":[],"servings":null,"minutes":null,"country":null,"level":"MEDIUM","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-potatocastle","skip":false,"skipReason":null,"title_ko":"포테이토 캐슬(감자 버섯 오븐 구이)","summary_ko":"감자와 버섯에 크림과 치즈를 얹어 오븐에 굽는 요리예요.","ingredients":[
+{"name_ko":"감자","amount_ko":"4개","note_ko":null,"grams":600,"optional":false},
+{"name_ko":"버섯","amount_ko":"200g","note_ko":null,"grams":200,"optional":false},
+{"name_ko":"올리브유 또는 버터","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"생크림","amount_ko":"1팩(200ml)","note_ko":null,"grams":200,"optional":false},
+{"name_ko":"신선한 흰 치즈","amount_ko":"200g","note_ko":null,"grams":200,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"고춧가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"흰 빵가루","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["감자를 살짝 삶아요. 얇게 썰거나 으깨고 소금과 후춧가루로 간해요.","버섯을 기름에 살짝 볶아요.","내열 접시에 기름을 얇게 바르고 감자 절반을 바닥에 깐 뒤 버섯을 올려요. 생크림 절반과 양념을 뿌리고 빵가루와 치즈를 약간 뿌려요.","남은 감자를 펴 올리고 남은 생크림을 전체에 부은 뒤 빵가루를 더 뿌려요.","20분 구워요. 치즈를 더 올려 다시 오븐에 넣고 치즈가 녹아 노릇해질 때까지 구워요."],"tips_ko":["할루미, 모차렐라, 말린 응유 치즈도 잘 어울려요."],"servings":null,"minutes":null,"country":null,"level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-pumpkinmuffins","skip":false,"skipReason":null,"title_ko":"단호박 머핀","summary_ko":"삶아 으깬 호박을 넣어 만드는 촉촉한 머핀이에요.","ingredients":[
+{"name_ko":"중력분","amount_ko":"2컵(480ml)","note_ko":"체 치기","grams":250,"optional":false},
+{"name_ko":"설탕","amount_ko":"¼컵(60ml)","note_ko":null,"grams":50,"optional":false},
+{"name_ko":"베이킹파우더","amount_ko":"3작은술","note_ko":null,"grams":12,"optional":false},
+{"name_ko":"소금","amount_ko":"½작은술","note_ko":null,"grams":3,"optional":false},
+{"name_ko":"계핏가루","amount_ko":"½작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"달걀","amount_ko":"1개","note_ko":null,"grams":50,"optional":false},
+{"name_ko":"우유","amount_ko":"½컵(120ml)","note_ko":null,"grams":120,"optional":false},
+{"name_ko":"호박","amount_ko":"1컵(240ml)","note_ko":"익혀서 으깬 것(통조림 호박도 가능)","grams":240,"optional":false},
+{"name_ko":"식용유","amount_ko":"¼컵(60ml)","note_ko":null,"grams":55,"optional":false}
+],"steps":["밀가루, 설탕, 베이킹파우더, 소금, 계핏가루를 체 쳐서 볼에 담아요.","달걀을 풀고 우유, 호박, 식용유를 섞어요.","가루 재료 가운데를 우묵하게 만들고 호박 반죽을 한 번에 부어요.","밀가루가 겨우 젖을 정도로만 재빨리 섞어요.","기름칠한 머핀 틀에 ⅔쯤 채워요.","220°C 오븐에서 25분 굽거나, 가운데에 꼬치를 찔렀을 때 묻어나지 않을 때까지 구워요.","머핀 둘레에 주걱을 둘러 틀에서 떼어내고 바로 내요."],"tips_ko":[],"servings":null,"minutes":25,"country":"US","level":"EASY","category":"BAKING","course":"BREAD","adultOnly":false},
+{"id":"WB-sevpuricrispyindiansnackwithpotato","skip":false,"skipReason":null,"title_ko":"세브 푸리(감자를 곁들인 바삭한 인도 간식)","summary_ko":"바삭한 푸리 위에 감자와 처트니, 세브를 올려 먹는 인도 길거리 간식이에요.","ingredients":[
+{"name_ko":"납작하고 바삭한 푸리","amount_ko":"10개","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"삶은 감자","amount_ko":"½컵(120ml)","note_ko":"깍둑썰기","grams":80,"optional":false},
+{"name_ko":"타마린드 처트니","amount_ko":"3큰술","note_ko":null,"grams":45,"optional":false},
+{"name_ko":"고수 처트니","amount_ko":"3큰술","note_ko":null,"grams":45,"optional":false},
+{"name_ko":"커민씨(지라)","amount_ko":"½작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"붉은 고춧가루(랄 미르치)","amount_ko":"½작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"양파","amount_ko":"½컵(120ml)","note_ko":"다지기","grams":75,"optional":false},
+{"name_ko":"가는 세브(병아리콩 가루 튀김)","amount_ko":"1컵(240ml)","note_ko":null,"grams":50,"optional":false}
+],"steps":["푸리를 접시에 늘어놓고 가운데에 구멍을 내요.","삶은 감자 조각을 조금씩 채워요.","타마린드 처트니와 초록 처트니를 각각 ¼작은술쯤 넣어요. 커민가루, 소금, 고춧가루를 뿌려요.","곱게 다진 양파를 올리고 세브를 푸리 위에 듬뿍 뿌려요.","곱게 다진 고수로 장식해요.","바로 먹어요."],"tips_ko":[],"servings":null,"minutes":null,"country":"IN","level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-tabboulehii","skip":false,"skipReason":null,"title_ko":"타불레 II","summary_ko":"새콤하고 쫄깃한 지중해식 샐러드로, 만드는 사람마다 조금씩 달라요.","ingredients":[
+{"name_ko":"불구르","amount_ko":"¼컵(60ml)","note_ko":null,"grams":40,"optional":false},
+{"name_ko":"레몬즙","amount_ko":"레몬 1개 분량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"파슬리","amount_ko":"1단","note_ko":"가능하면 플랫 파슬리, 아주 곱게 다지기","grams":null,"optional":false},
+{"name_ko":"민트잎","amount_ko":"½단","note_ko":"곱게 다지기","grams":null,"optional":false},
+{"name_ko":"토마토","amount_ko":"큰 것 1개","note_ko":"깍둑썰기","grams":200,"optional":false},
+{"name_ko":"양파","amount_ko":"작은 것 1개","note_ko":"다지기","grams":80,"optional":false},
+{"name_ko":"소금","amount_ko":"½작은술","note_ko":"입맛에 맞게","grams":3,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"½작은술","note_ko":"입맛에 맞게","grams":1,"optional":false},
+{"name_ko":"올리브유","amount_ko":"¼컵(60ml)","note_ko":null,"grams":55,"optional":false}
+],"steps":["불구르를 레몬즙에 담가 15분 둬요.","불구르가 부드러워지면 올리브유를 마지막에 넣으면서 모든 재료를 섞어요.","잘 버무리고 레몬즙은 취향대로 더해요."],"tips_ko":["타불레는 만들어서 바로 먹으면 맛있어요. 오래 두면 맛이 떨어져요."],"servings":null,"minutes":null,"country":"LB","level":"EASY","category":"COOKING","course":"SALAD","adultOnly":false},
+{"id":"WB-texmexsliders","skip":false,"skipReason":null,"title_ko":"텍스멕스 슬라이더","summary_ko":"양념한 소고기 패티에 치즈를 올려 작은 빵에 끼운 미니 버거예요.","ingredients":[
+{"name_ko":"다진 소고기(목심, 지방 20%)","amount_ko":"450g","note_ko":null,"grams":450,"optional":false},
+{"name_ko":"커민","amount_ko":"¼작은술","note_ko":"갓 간 것","grams":1,"optional":false},
+{"name_ko":"마늘가루","amount_ko":"½작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"굵은 소금","amount_ko":"½작은술","note_ko":null,"grams":3,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"½작은술","note_ko":"갓 간 것","grams":1,"optional":false},
+{"name_ko":"치폴레 가루","amount_ko":"1큰술","note_ko":null,"grams":8,"optional":false},
+{"name_ko":"몬터레이 잭 치즈","amount_ko":"4장","note_ko":"얇은 것","grams":80,"optional":false},
+{"name_ko":"작은 빵(약 2.5cm)","amount_ko":"16개","note_ko":"반으로 갈라 굽기","grams":null,"optional":false},
+{"name_ko":"버터","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["전기 그리들을 175°C로 예열해요.","양념 재료를 섞어 두어요.","유산지를 깐 오븐 팬에 고기를 펴 놓고 랩을 덮은 뒤, 밀대로 팬 가득 차도록 밀어요.","팬에서 유산지째 꺼내고 고기를 피자 커터로 16개의 같은 크기 패티로 잘라요.","패티 양면에 양념을 뿌려요. 예열한 그리들에서 한 면당 1분씩 굽고, 뒤집은 뒤 익은 면에 치즈를 올려요.","그동안 빵마다 버터를 발라요. 패티를 빵에 넣고 덮어 원하는 소스와 함께 따뜻하게 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"US","level":"MEDIUM","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-tiranafrgeswithpeppers","skip":false,"skipReason":null,"title_ko":"티라나 페르게세(알바니아식 파프리카 요리)","summary_ko":"알바니아의 파프리카 요리로, 전채로 내기도 해요.","ingredients":[
+{"name_ko":"파프리카","amount_ko":"227g","note_ko":"초록 또는 빨강","grams":227,"optional":false},
+{"name_ko":"빨간 토마토","amount_ko":"454g","note_ko":null,"grams":454,"optional":false},
+{"name_ko":"짭짤한 코티지치즈 또는 그리스 페타치즈","amount_ko":"227g","note_ko":null,"grams":227,"optional":false},
+{"name_ko":"밀가루","amount_ko":"1큰술","note_ko":null,"grams":8,"optional":false},
+{"name_ko":"버터","amount_ko":"113g","note_ko":null,"grams":113,"optional":false},
+{"name_ko":"엑스트라 버진 올리브유","amount_ko":"3큰술","note_ko":null,"grams":40,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"고추","amount_ko":"약간","note_ko":null,"grams":null,"optional":false}
+],"steps":["토마토와 파프리카의 껍질을 벗겨요. 소스팬에 올리브유와 함께 5~7분 볶고, 15분 식혀요.","토마토와 파프리카를 원하는 크기로 썰어요.","다른 소스팬에 버터를 녹여요. 밀가루, 코티지치즈, 후춧가루, 소금, 고추를 입맛에 맞게 넣고 잘 섞은 뒤 채소에 부어 섞어요.","채소 혼합물을 175°C로 예열한 오븐에서 15분 구워요.","오븐에서 꺼내 바로 내요."],"tips_ko":[],"servings":4,"minutes":null,"country":"AL","level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-balsamicsteakandbriepaninis","skip":false,"skipReason":null,"title_ko":"발사믹 스테이크 브리 파니니","summary_ko":"발사믹으로 맛을 낸 스테이크와 브리 치즈를 넣어 구운 샌드위치예요.","ingredients":[
+{"name_ko":"뼈 없는 소고기 립아이 스테이크","amount_ko":"2장(각 340~450g)","note_ko":null,"grams":800,"optional":false},
+{"name_ko":"발사믹 식초","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"적당량","note_ko":"갓 간 것","grams":null,"optional":false},
+{"name_ko":"녹인 버터","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"식빵","amount_ko":"12장","note_ko":"두께 약 1.2cm","grams":null,"optional":false},
+{"name_ko":"브리 치즈","amount_ko":"6장","note_ko":"얇게, 껍질 제거","grams":120,"optional":false}
+],"steps":["스테이크에 발사믹 식초를 바르고 굵은 소금과 후춧가루를 넉넉히 뿌려요.","뚜껑을 덮고 자주 뒤집으며 원하는 정도로 구워요(중간 레어 60°C, 웰던에 가까운 미디엄 70°C, 가장 익힌 것 75°C).","꺼내서 10분 두어요. 결 반대 방향으로 비스듬히 얇게 썰고 발사믹 식초를 뿌려요.","식빵 6장 위에 치즈를 한 장씩 올리고, 치즈가 덮일 만큼 스테이크를 올린 뒤 나머지 식빵으로 덮어요.","바깥쪽 식빵 면에 녹인 버터를 발라 두어요.","그릴 팬이나 그리들을 중강불에서 4~5분 달궈요. 샌드위치를 넣고(필요하면 나눠서) 양면이 노릇하고 치즈가 녹을 때까지 구워요. 따뜻하게 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"IT","level":"MEDIUM","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-beercheeserisotto","skip":false,"skipReason":null,"title_ko":"맥주 치즈 리조토","summary_ko":"맥주를 넣어 웰시 래빗 같은 풍미를 낸 든든한 치즈 리조토예요. 홉 향보다 맥아 향이 나는 앰버 에일이나 벨기에 에일이 잘 어울려요.","ingredients":[
+{"name_ko":"양파","amount_ko":"큰 것 ½개","note_ko":"깍둑썰기","grams":100,"optional":false},
+{"name_ko":"올리브유","amount_ko":"1큰술","note_ko":null,"grams":14,"optional":false},
+{"name_ko":"아르보리오 쌀","amount_ko":"1컵(240ml)","note_ko":"씻지 않은 것","grams":200,"optional":false},
+{"name_ko":"뜨거운 채소 육수","amount_ko":"1½컵(360ml)","note_ko":"대략","grams":360,"optional":false},
+{"name_ko":"맥주","amount_ko":"½컵(120ml)","note_ko":null,"grams":120,"optional":false},
+{"name_ko":"파르메산 치즈","amount_ko":"¼컵(60ml)","note_ko":"간 것","grams":25,"optional":false},
+{"name_ko":"체더치즈","amount_ko":"¼컵(60ml)","note_ko":"채 썬 것, 취향껏","grams":30,"optional":false}
+],"steps":["육수를 끓기 직전까지 데워 뜨겁게 유지해요.","두꺼운 중간 크기 냄비에 올리브유와 소금을 넉넉히 한 꼬집 넣고 양파를 볶아요. 양파가 부드럽고 투명해지면 쌀을 넣고 알알이 기름이 묻을 때까지 볶아요.","맥주를 넣고 저으면서 끓여요. 맥주가 거의 졸아들면 뜨거운 육수를 80~120ml씩 넣고 계속 저으며 끓여요. 이 과정을 약 20분 반복해요. 육수 대부분을 쓰고 쌀이 알맞게 익을 때까지 해요. 쌀에서 나오는 전분으로 걸쭉하고 크리미한 소스가 돼요.","불에서 내리고 파르메산 치즈를 넣어 저어요. 치즈가 녹으면 체더치즈를 넣고 저어 녹여요. 더 진한 치즈 맛을 원하면 치즈를 더 넣어요."],"tips_ko":[],"servings":null,"minutes":null,"country":"US","level":"MEDIUM","category":"COOKING","course":"RICE","adultOnly":false},
+{"id":"WB-breadwithtomatosaucepappaalpomodoro","skip":false,"skipReason":null,"title_ko":"파파 알 포모도로(토마토 빵죽)","summary_ko":"마른 빵과 토마토 퓌레로 만드는 토스카나식 빵 요리예요.","ingredients":[
+{"name_ko":"마른 빵","amount_ko":"½덩이","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"토마토 퓌레","amount_ko":"750ml","note_ko":null,"grams":750,"optional":false},
+{"name_ko":"마늘","amount_ko":"1~2쪽","note_ko":"으깨서 곱게 다지기","grams":6,"optional":false},
+{"name_ko":"올리브유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"바질잎","amount_ko":"한 줌","note_ko":"손으로 뜯기","grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":false}
+],"steps":["빵을 물에 잠깐 담가 손으로 으깰 수 있게 해요. 푹 젖으면 안 돼요.","큰 프라이팬에 기름을 두르고 마늘이 색이 변하기 시작할 때까지 볶아요.","토마토 퓌레와 소금을 넣고 중불에서 끓어오를 때까지 끓여요.","빵을 물기를 짜서 호두보다 작지 않게 떼어 넣고, 전체가 빨갛게 될 때까지 토마토와 계속 섞어요.","이때 토마토는 아직 신선한 향이 남아 있어야 해요.","불에서 내려 그릇에 담고, 올리브유를 두르고 후춧가루와 바질잎을 올려 따뜻하게 내요."],"tips_ko":[],"servings":2,"minutes":null,"country":"IT","level":"EASY","category":"COOKING","course":"SOUP","adultOnly":false},
+{"id":"WB-caramelizedraspberrysauce","skip":false,"skipReason":null,"title_ko":"카라멜 라즈베리 소스","summary_ko":"구운 라즈베리로 만드는 소스로, 아이스크림이나 과일에 얹어 먹어요.","ingredients":[
+{"name_ko":"냉동 라즈베리","amount_ko":"1컵(240ml)","note_ko":"해동","grams":125,"optional":false},
+{"name_ko":"설탕","amount_ko":"¼컵(60ml)","note_ko":null,"grams":50,"optional":false},
+{"name_ko":"생크림","amount_ko":"¼컵(60ml)","note_ko":null,"grams":60,"optional":false},
+{"name_ko":"소금","amount_ko":"1꼬집","note_ko":null,"grams":null,"optional":true},
+{"name_ko":"무염버터","amount_ko":"¼컵(60ml)","note_ko":"나눠서 사용","grams":57,"optional":false},
+{"name_ko":"바닐라 익스트랙트","amount_ko":"1큰술","note_ko":null,"grams":15,"optional":false},
+{"name_ko":"아이스크림 또는 과일","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["베이킹 시트에 라즈베리를 놓고 설탕 절반을 뿌려요. 예열한 브로일러 아래 13~15cm 거리에서 진한 갈색이 될 때까지 구워요.","꺼내서 식혀 두어요.","두꺼운 소스팬에 생크림, 소금, 남은 설탕을 넣고 중강불에 올려요. 라즈베리를 넣고 쉽게 으깨질 때까지 끓여요.","불에서 내려 식혀요. 푸드프로세서나 블렌더로 곱게 갈아요. 핸드블렌더로 팬에서 바로 갈아도 돼요.","섞은 것을 다시 팬에 붓고 중강불에서 끓여요. 처음 양의 ⅓ 정도가 남을 때까지 졸여요.","버터와 바닐라를 넣고 매끄럽게 저은 뒤 식혀요.","아이스크림이나 과일 위에 소스를 부어 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"US","level":"MEDIUM","category":"COOKING","course":"SAUCE","adultOnly":false},
+{"id":"WB-cinnamonglazedapples","skip":false,"skipReason":null,"title_ko":"시나몬 글레이즈 사과","summary_ko":"돼지고기 요리에 곁들이거나 디저트로 먹는 사과 요리예요.","ingredients":[
+{"name_ko":"허니크리스프 사과","amount_ko":"2개","note_ko":"1.2cm 두께의 웨지로 썰기","grams":400,"optional":false},
+{"name_ko":"설탕","amount_ko":"¼컵(60ml)","note_ko":null,"grams":50,"optional":false},
+{"name_ko":"무염버터","amount_ko":"¼컵(60ml)","note_ko":"나눠서 사용","grams":57,"optional":false},
+{"name_ko":"계핏가루","amount_ko":"1작은술","note_ko":"갓 간 것","grams":2,"optional":false},
+{"name_ko":"브랜디","amount_ko":"⅓컵(80ml)","note_ko":null,"grams":80,"optional":false},
+{"name_ko":"오렌지즙","amount_ko":"오렌지 ½개 분량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"1꼬집","note_ko":null,"grams":null,"optional":false}
+],"steps":["큰 스테인리스 팬에 버터 2큰술을 중불에서 녹여요.","사과를 넣고 자주 뒤집으며 가장자리가 살짝 갈색이 될 때까지 익혀요. 꺼내서 따뜻하게 두어요.","같은 팬에 설탕, 소금, 오렌지즙, 계핏가루를 넣어요. 철제 거품기로 바닥에 눌어붙은 것을 긁어 풀어요.","버터를 1큰술씩 넣으며 계속 저어 녹여요. 버터를 다 녹이면 끓여요(세게 끓일수록 불꽃이 화려해져요).","브랜디를 조심스레 넣고, 저절로 불이 붙지 않으면 긴 성냥이나 점화기로 불을 붙여요.","사과를 다시 넣고 원하는 무르기에 따라 1~2분 익혀요.","사과를 팬에서 꺼내 소스를 끼얹어 따뜻하게 내요."],"tips_ko":["술은 병에서 바로 붓지 마세요. 불이 붙으면 병 안에서 폭발할 수 있어요."],"servings":null,"minutes":null,"country":"US","level":"MEDIUM","category":"COOKING","course":"DESSERT","adultOnly":true},
+{"id":"WB-creamcheesestuffedbellpeppers","skip":false,"skipReason":null,"title_ko":"크림치즈 파프리카 구이","summary_ko":"크림치즈와 베이컨을 채워 오븐에 굽는 파프리카 요리예요.","ingredients":[
+{"name_ko":"파프리카","amount_ko":"4개","note_ko":"여러 색, 꼭지와 씨 제거","grams":600,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"크림치즈","amount_ko":"1컵(240ml)","note_ko":null,"grams":230,"optional":false},
+{"name_ko":"베이컨","amount_ko":"2줄","note_ko":"바삭하게 익혀 부수기","grams":30,"optional":false},
+{"name_ko":"무염버터","amount_ko":"¼컵(60ml)","note_ko":"작게 깍둑썰기","grams":57,"optional":false},
+{"name_ko":"핫소스","amount_ko":"약간","note_ko":null,"grams":null,"optional":false}
+],"steps":["치즈, 베이컨, 버터, 소금, 후춧가루, 핫소스를 섞어요. 깍지 없는 짤주머니에 넣고 파프리카마다 짜 넣어요.","기름칠하지 않은 하프 시트 팬에 올려요.","190°C 오븐에서 위가 노릇하고 보글보글할 때까지 약 35분 구워요.","바로 내요."],"tips_ko":[],"servings":null,"minutes":35,"country":"US","level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-crispyroastpotatoes","skip":false,"skipReason":null,"title_ko":"바삭한 구운 감자","summary_ko":"겉은 바삭하고 속은 부드러우면서 씹는 맛이 살아 있는 구운 감자예요.","ingredients":[
+{"name_ko":"감자","amount_ko":"큰 것 5개","note_ko":"붉은 껍질 또는 작은 러셋, 4cm 깍둑썰기","grams":900,"optional":false},
+{"name_ko":"소금","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"적당량","note_ko":"갓 간 것","grams":null,"optional":false},
+{"name_ko":"올리브유","amount_ko":"¾컵(180ml)","note_ko":null,"grams":165,"optional":false},
+{"name_ko":"이탈리안 시즈닝","amount_ko":"2큰술","note_ko":null,"grams":6,"optional":false},
+{"name_ko":"마늘가루","amount_ko":"1큰술","note_ko":null,"grams":8,"optional":false},
+{"name_ko":"밀가루","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["올리브유, 이탈리안 시즈닝, 마늘가루를 섞어 두어요.","큰 냄비에 소금물을 끓여 감자를 부드러워지기 직전까지 삶아요.","감자를 건져 밀가루를 묻혀요. 식힘망에 놓고 1시간 말려요.","감자를 기름 혼합물에 넣고 버무려요. 기름칠한 시트 팬에 한 겹으로 펴요.","소금을 한 줌 가까이 뿌리고 후춧가루를 넉넉히 갈아 뿌려요.","260°C 오븐 아래쪽 3분의 1 칸에서 겉이 진한 갈색으로 바삭해질 때까지 15~20분 구워요. 중간에 한 번 뒤섞어요.","따뜻하게 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"GB","level":"MEDIUM","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-damodagroundnutstew","skip":false,"skipReason":null,"title_ko":"다모다(땅콩 스튜)","summary_ko":"세네갈과 감비아에서 즐겨 먹는, 고기나 생선, 닭고기, 채소로 끓이는 땅콩 스튜예요.","ingredients":[
+{"name_ko":"양파","amount_ko":"중간 크기 1개","note_ko":"곱게 다지기","grams":150,"optional":false},
+{"name_ko":"쪽파","amount_ko":"중간 크기 1단","note_ko":"썰기","grams":null,"optional":false},
+{"name_ko":"마늘","amount_ko":"중간 크기 2쪽","note_ko":"다지기","grams":10,"optional":false},
+{"name_ko":"매운 고추","amount_ko":"적당량","note_ko":"다지기","grams":null,"optional":false},
+{"name_ko":"치킨 부이용 큐브","amount_ko":"적당량","note_ko":"으깨기","grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"땅콩버터","amount_ko":"2컵(480ml)","note_ko":null,"grams":500,"optional":false},
+{"name_ko":"닭고기","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"식초","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"머스터드 가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":true},
+{"name_ko":"식용유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"채소(토마토, 당근, 감자 등)","amount_ko":"적당량","note_ko":"구하기 쉬운 것으로, 작게 썰기(절구에 빻아도 됨)","grams":null,"optional":false},
+{"name_ko":"토마토 페이스트","amount_ko":"약 740g(26oz)","note_ko":null,"grams":740,"optional":false},
+{"name_ko":"물","amount_ko":"약 2컵(480ml)","note_ko":null,"grams":480,"optional":false}
+],"steps":["양파, 쪽파, 마늘, 고추, 부이용 큐브, 소금을 함께 절구에 빻아요.","땅콩버터를 물로 묽게 풀어 매끄럽게 부을 수 있게 해요. 원하면 체에 걸러 이물질을 걸러내요.","닭고기에 식초와 머스터드 가루로 밑간해요.","닭고기를 타지 않게 양면이 갈색이 되도록 튀기듯 구워 꺼내 두어요.","같은 팬에 빻은 양념과 다른 채소를 넣고 볶아요.","땅콩버터, 토마토 페이스트, 닭고기, 물을 넣고 소스가 걸쭉해지고 위에 기름이 뜰 때까지 끓여요.","다 되면 흰밥이나 좋아하는 곁들임과 함께 내요."],"tips_ko":["고기와 채소의 종류는 바꿔도 돼요."],"servings":null,"minutes":null,"country":"GM","level":"MEDIUM","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-dryrub","skip":false,"skipReason":null,"title_ko":"드라이 럽(고기용 양념 가루)","summary_ko":"갈비, 돼지 로스트 등 고기에 문질러 쓰는 양념 가루예요. 고기에 바른 뒤 냉장고에서 1시간쯤 재워요.","ingredients":[
+{"name_ko":"파프리카 가루","amount_ko":"¼컵(60ml)","note_ko":null,"grams":30,"optional":false},
+{"name_ko":"연한 흑설탕","amount_ko":"¼컵(60ml)","note_ko":null,"grams":50,"optional":false},
+{"name_ko":"소금","amount_ko":"3큰술","note_ko":null,"grams":54,"optional":false},
+{"name_ko":"머스터드 가루","amount_ko":"1작은술","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"1작은술","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"카이엔 페퍼","amount_ko":"½작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"커민가루","amount_ko":"½작은술","note_ko":null,"grams":1,"optional":false}
+],"steps":["지퍼백에 모든 재료를 넣고 잘 흔들어 섞어요.","밀폐 용기에 담아 보관해요."],"tips_ko":[],"servings":null,"minutes":5,"country":"US","level":"EASY","category":"COOKING","course":"SAUCE","adultOnly":false},
+{"id":"WB-egyptianmilkpuddingmahalabiya","skip":false,"skipReason":null,"title_ko":"마할라비야(이집트 우유 푸딩)","summary_ko":"우유, 설탕, 장미수와 오렌지 꽃물로 만드는 부드럽고 크리미한 이집트 대표 디저트예요. 다진 피스타치오나 아몬드, 계핏가루를 얹어 내요.","ingredients":[
+{"name_ko":"우유","amount_ko":"4컵(960ml)","note_ko":null,"grams":960,"optional":false},
+{"name_ko":"설탕","amount_ko":"½컵(120ml)","note_ko":null,"grams":100,"optional":false},
+{"name_ko":"옥수수 전분","amount_ko":"¼컵(60ml)","note_ko":null,"grams":32,"optional":false},
+{"name_ko":"장미수","amount_ko":"1작은술","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"오렌지 꽃물","amount_ko":"1작은술","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"계핏가루","amount_ko":"적당량","note_ko":"장식용","grams":null,"optional":true},
+{"name_ko":"피스타치오 또는 아몬드","amount_ko":"적당량","note_ko":"잘게 부수기, 장식용","grams":null,"optional":true}
+],"steps":["냄비에 우유, 설탕, 옥수수 전분을 넣고 거품기나 숟가락으로 잘 저어 녹여요.","냄비를 중불에 올리고 계속 저으며 걸쭉해지고 살짝 끓어오를 때까지 10~15분 끓여요.","불을 약하게 줄이고 푸딩이 매끄럽고 크리미해질 때까지 계속 저으며 2~3분 더 끓여요.","불에서 내리고 장미수와 오렌지 꽃물을 넣어 잘 섞어요.","푸딩을 그릇이나 디저트 컵에 나눠 담아요. 몇 분 식힌 뒤 냉장고에서 최소 2시간, 차갑게 굳을 때까지 두어요.","먹기 직전에 계핏가루와 다진 피스타치오나 아몬드를 듬뿍 뿌려요.","차갑게 내요."],"tips_ko":["그대로 먹어도 좋고, 신선한 과일이나 꿀을 곁들여도 좋아요."],"servings":null,"minutes":null,"country":"EG","level":"EASY","category":"COOKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-firiresenegalesefriedfishwithsauce","skip":false,"skipReason":null,"title_ko":"피리레(세네갈식 생선튀김과 소스)","summary_ko":"세네갈 사람들이 즐겨 먹는 저녁 요리로, 빵이나 신선한 샐러드와 함께 내요.","ingredients":[
+{"name_ko":"생선","amount_ko":"1마리","note_ko":"통째로 손질","grams":null,"optional":false},
+{"name_ko":"마늘","amount_ko":"2쪽","note_ko":"다지기","grams":10,"optional":false},
+{"name_ko":"머스터드","amount_ko":"1큰술","note_ko":null,"grams":15,"optional":false},
+{"name_ko":"식초","amount_ko":"1큰술","note_ko":null,"grams":15,"optional":false},
+{"name_ko":"고춧가루","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"붉은 고춧가루","amount_ko":"약간","note_ko":"입맛에 맞게","grams":null,"optional":false},
+{"name_ko":"양파","amount_ko":"중간 크기 1개(250g)","note_ko":"다지기","grams":250,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"튀김용 기름","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"풋고추(피망)","amount_ko":"½개","note_ko":"길게 썰기","grams":null,"optional":false},
+{"name_ko":"상추","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"오이","amount_ko":"중간 크기 1개","note_ko":"껍질 벗겨 썰기","grams":200,"optional":false},
+{"name_ko":"플랜틴","amount_ko":"적당량","note_ko":"껍질 벗겨 썰기","grams":null,"optional":false},
+{"name_ko":"방울토마토","amount_ko":"2개","note_ko":null,"grams":30,"optional":false}
+],"steps":["생선을 깨끗이 씻고 몸통에 칼집을 넣어요.","마늘, 머스터드, 식초, 고춧가루, 붉은 고춧가루, 양파, 소금 한 꼬집을 섞어 생선에 문지르고 15분 재워요.","생선에서 양파를 긁어내 따로 두어요.","팬에 기름을 중불로 달구고 생선을 넣어 양면이 갈색이 되도록 튀겨요. 꺼내서 두어요.","같은 팬에 재운 양파를 넣고 2~3분마다 저으며 갈색이 될 때까지 볶아요.","풋고추를 넣어요. 중불로 줄여 약 7분 익혀요. 이 소스는 따로 두어요.","식초, 기름, 머스터드를 조금씩 섞어 드레싱을 만들어요. 상추와 오이를 드레싱에 버무려 두어요.","플랜틴을 튀기고 소금으로 간해요.","접시에 샐러드를 담고 가운데에 생선을 놓아요. 토마토와 플랜틴으로 장식하고 따로 둔 소스와 함께 내요."],"tips_ko":["플랜틴 대신 빵과 먹어도 좋고, 마요네즈와도 잘 어울려요."],"servings":null,"minutes":null,"country":"SN","level":"MEDIUM","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-gambianbaobabjuicebouye","skip":false,"skipReason":null,"title_ko":"부예(감비아 바오바브 주스)","summary_ko":"바오바브 열매로 만드는 부드럽고 크리미한 감비아 음료예요. 더운 날씨에 갈증을 풀어줘요.","ingredients":[
+{"name_ko":"바오바브 열매 과육","amount_ko":"1컵(240ml)","note_ko":null,"grams":200,"optional":false},
+{"name_ko":"물","amount_ko":"4컵(960ml)","note_ko":null,"grams":960,"optional":false},
+{"name_ko":"무가당 연유(에바포레이티드 밀크) 또는 가당 연유","amount_ko":"1컵(240ml)","note_ko":null,"grams":240,"optional":false},
+{"name_ko":"설탕","amount_ko":"¼컵(60ml)","note_ko":"입맛에 맞게 조절","grams":50,"optional":false},
+{"name_ko":"비타민 C 가루","amount_ko":"½작은술","note_ko":null,"grams":2,"optional":true},
+{"name_ko":"얼음","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"민트잎","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["블렌더에 바오바브 과육과 물을 넣고 고속으로 매끄럽게 갈아요.","주전자 위에 체나 면포를 얹고 간 것을 걸러요. 과육이나 씨가 걸러져 더 부드러워져요.","주전자에 연유, 설탕, 비타민 C 가루(쓸 경우)를 넣고 설탕이 녹도록 잘 저어요.","부예 주스를 냉장고에서 최소 1시간 두어 차갑게 하고 맛이 어우러지게 해요.","차가워지면 내기 전에 한 번 잘 저어요.","얼음을 채운 잔에 따라요.","잔마다 민트잎으로 장식해요.","바로 내요."],"tips_ko":["설탕 양으로 단맛을 조절해요. 바닐라 익스트랙트나 라임즙을 약간 더하기도 해요."],"servings":null,"minutes":null,"country":"GM","level":"EASY","category":"COOKING","course":"DRINK","adultOnly":false}
+]

@@ -92,6 +92,9 @@ public class Recipe {
     private String sourceOriginalId;      // KR-MFDS-00018 · WD-BASED-…
     private String sourceHash;
     private String originalLanguage;
+    @Convert(converter = RecipeJson.CoverCreditConv.class)
+    @Column(name = "cover_credit_json")
+    private RecipeDtos.CoverCredit coverCredit;     // 참고 사진(위키미디어 공용)의 저작자·라이선스
     @Convert(converter = RecipeJson.OriginalConv.class)
     @Column(name = "original_json")
     private RecipeDtos.Original original;

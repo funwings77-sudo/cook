@@ -227,6 +227,7 @@ public class PublicRecipeImporter {
             r.setNutrition(null); // 예전에 넣은 공식값이 원본에서 빠졌으면 지운다(저장 훅이 다시 추정)
         }
         r.setCoverUrl(it.cover() == null || it.cover().isBlank() ? null : filesBase + it.cover());
+        r.setCoverCredit(coverCredit(it));
         r.setAccessType("FREE");
         r.setPriceKrw(null);
         r.setVerified(false); // 전문가 검수 표시는 하지 않는다(출처 표시로 대신)
@@ -372,5 +373,17 @@ public class PublicRecipeImporter {
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    /** 참고 사진 출처: 사진이 서버 안 공용 사진 폴더에 있고 원본 주소가 위키미디어일 때만(다른 주소는 버린다) */
+    static RecipeDtos.CoverCredit coverCredit(PublicRecipeFile.Item it) {
+        var c = it.coverCredit();
+        if (c == null || it.cover() == null || !it.cover().startsWith("/seed/public/commons/")) return null;
+        if (c.license() == null || c.license().isBlank() || c.sourceUrl() == null || !c.sourceUrl().startsWith("https://commons.wikimedia.org/")) return null;
+        String lu = c.licenseUrl();
+        String licUrl = lu != null && (lu.startsWith("https://creativecommons.org/") || lu.startsWith("http://creativecommons.org/")
+                || lu.startsWith("https://commons.wikimedia.org/") || lu.startsWith("https://en.wikipedia.org/")) ? lu.replaceFirst("^http:", "https:") : null;
+        return new RecipeDtos.CoverCredit(cut(c.author() == null || c.author().isBlank() ? "작자 미상" : c.author().trim(), 200), cut(c.license().trim(), 60),
+                licUrl, cut(c.sourceUrl(), 300), "Wikimedia Commons");
     }
 }

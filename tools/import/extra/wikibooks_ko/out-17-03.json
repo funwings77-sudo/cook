@@ -1,0 +1,192 @@
+[
+{"id":"WB-roastedmeatballskyufteta","skip":false,"skipReason":null,"title_ko":"키우프테타(불가리아식 구운 미트볼)","summary_ko":"오븐에 구워 만드는 불가리아식 납작 미트볼이에요.","ingredients":[
+{"name_ko":"다진 돼지고기","amount_ko":"227g","note_ko":"너무 기름지지 않은 것","grams":227,"optional":false},
+{"name_ko":"다진 소고기","amount_ko":"113g","note_ko":null,"grams":113,"optional":false},
+{"name_ko":"양파","amount_ko":"1개","note_ko":"곱게 다지기","grams":150,"optional":false},
+{"name_ko":"부순 빵","amount_ko":"½컵(120ml)","note_ko":"하루 이상 지난 빵이 좋음","grams":30,"optional":false},
+{"name_ko":"달걀","amount_ko":"1개","note_ko":null,"grams":50,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"약간","note_ko":"검은 후추","grams":null,"optional":false},
+{"name_ko":"흰 후춧가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"말린 타임","amount_ko":"1½작은술","note_ko":"생타임이면 원하는 만큼","grams":2,"optional":false},
+{"name_ko":"육두구","amount_ko":"1작은술","note_ko":"간 것","grams":2,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false}
+],"steps":["모든 재료를 볼에 넣고 잘 치대요.","반죽을 지름 약 2.5cm 공 모양으로 빚고 1.5cm 두께로 납작하게 눌러요.","기름을 조금 바르거나 쿠킹 스프레이를 뿌린 베이킹 팬에 놓고 중간~센 불로 15분, 황금빛 갈색이 될 때까지 구워요.","미트볼을 뒤집어 반대쪽도 5분 더 황금빛 갈색이 되게 구워요.","다 되면 바로 팬에서 꺼내 키친타월에 올려 기름을 빼요.","샐러드나 좋아하는 소스와 함께 뜨겁게 내요."],"tips_ko":[],"servings":null,"minutes":20,"country":"BG","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-rockcookies","skip":false,"skipReason":null,"title_ko":"록 쿠키","summary_ko":"건포도와 향신료를 넣어 거칠게 빚어 굽는 영국식 쿠키예요.","ingredients":[
+{"name_ko":"밀가루","amount_ko":"4컵(960ml)","note_ko":null,"grams":500,"optional":false},
+{"name_ko":"소금","amount_ko":"½작은술","note_ko":null,"grams":3,"optional":false},
+{"name_ko":"베이킹파우더","amount_ko":"1작은술","note_ko":null,"grams":4,"optional":false},
+{"name_ko":"버터","amount_ko":"¾컵(180ml)","note_ko":null,"grams":170,"optional":false},
+{"name_ko":"설탕","amount_ko":"1컵(240ml)","note_ko":null,"grams":200,"optional":false},
+{"name_ko":"말린 커런트","amount_ko":"113g","note_ko":null,"grams":113,"optional":false},
+{"name_ko":"메이스","amount_ko":"¼작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"레몬 제스트","amount_ko":"레몬 ½개 분량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"달걀","amount_ko":"3개","note_ko":"잘 푼 것","grams":150,"optional":false},
+{"name_ko":"설탕에 절인 체리","amount_ko":"적당량","note_ko":"장식용","grams":null,"optional":false}
+],"steps":["오븐을 175°C로 예열해요.","밀가루, 소금, 베이킹파우더를 체 치고 버터를 손으로 비벼 섞어요. 설탕, 커런트, 메이스, 레몬 제스트를 넣어요. 달걀을 넣고 섞어요.","지름 약 2.5cm의 거친 공 모양으로 빚어요. 잘 뭉쳐지지 않으면 물을 뿌려요. 설탕에 절인 체리 ⅛조각으로 장식해요.","175°C에서 9분 구워요. 식혀요."],"tips_ko":[],"servings":null,"minutes":9,"country":"GB","level":"EASY","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-rosto","skip":false,"skipReason":null,"title_ko":"로스토(한 냄비 이탈리아식 돼지고기 파스타)","summary_ko":"오븐 없이 한 냄비로 파스타와 고기 요리 두 코스를 만드는 이탈리아 기원의 요리예요. 닭 허벅지나 소고기로도 많이 만들어요.","ingredients":[
+{"name_ko":"돼지 등심","amount_ko":"1kg","note_ko":null,"grams":1000,"optional":false},
+{"name_ko":"당근","amount_ko":"2개","note_ko":null,"grams":250,"optional":false},
+{"name_ko":"감자","amount_ko":"4개","note_ko":"4등분","grams":600,"optional":false},
+{"name_ko":"양파","amount_ko":"1개","note_ko":"다지기","grams":150,"optional":false},
+{"name_ko":"펜네 또는 마카로니","amount_ko":"500g","note_ko":null,"grams":500,"optional":false},
+{"name_ko":"버섯","amount_ko":"250g","note_ko":null,"grams":250,"optional":false},
+{"name_ko":"신선한 토마토","amount_ko":"500g","note_ko":null,"grams":500,"optional":false},
+{"name_ko":"으깬 토마토 통조림(토마테 트리투라도)","amount_ko":"1캔","note_ko":"토마토 페이스트 또는 껍질·씨 제거 후 간 토마토 3개로 대체 가능","grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"마늘","amount_ko":"1쪽","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"올리브유","amount_ko":"적당량","note_ko":"볶음용","grams":null,"optional":false},
+{"name_ko":"화이트 와인","amount_ko":"조금","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"설탕","amount_ko":"약간","note_ko":"입맛에 맞게","grams":null,"optional":false},
+{"name_ko":"간 치즈(에담 또는 파르메산)","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["으깬 마늘과 다진 양파를 부드러워질 때까지 볶아요.","토마토를 넣고 5분 볶은 뒤 돼지 등심을 넣어 겉이 익을 때까지 갈색으로 지져요.","으깬 토마토 통조림과 화이트 와인을 한 방울 넣어요.","감자와 당근을 넣고 고기, 감자, 당근이 익을 때까지 끓여요.","끝나기 약 10분 전에 버섯을 넣어요.","소금, 후춧가루, 설탕으로 입맛에 맞게 간해요.","마카로니를 알덴테로 삶아요.","고기를 스튜에서 꺼내 썰어요.","고기, 감자, 파스타를 한 접시에 담고 파스타에 소스를 붓고 간 치즈를 올려 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"IT","level":"MEDIUM","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-sangahcamerooniancornandcassavaleaf","skip":false,"skipReason":null,"title_ko":"상가(카메룬 옥수수 카사바잎 요리)","summary_ko":"옥수수, 카사바잎, 팜넛 크림으로 만드는 카메룬 요리예요.","ingredients":[
+{"name_ko":"팜넛 크림","amount_ko":"1kg","note_ko":null,"grams":1000,"optional":false},
+{"name_ko":"물","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"카사바잎","amount_ko":"500g","note_ko":"잘 빻은 것","grams":500,"optional":false},
+{"name_ko":"단옥수수 알갱이","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"호미(향신료)","amount_ko":"적당량","note_ko":"입맛에 맞게","grams":null,"optional":false}
+],"steps":["냄비에 물과 팜넛 크림을 넣고 몇 분 끓여요.","빻은 카사바잎을 넣고 저어요. 뚜껑을 덮고 20분 끓여요.","옥수수를 원하는 만큼 넣고 저어요. 호미로 입맛에 맞게 간해요.","뜨겁게 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"CM","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-scotchbonnetpepperpoppers","skip":false,"skipReason":null,"title_ko":"스카치 보닛 고추 포퍼","summary_ko":"스카치 보닛 고추에 리코타와 소시지 속을 채워 구운 아주 매운 안주예요.","ingredients":[
+{"name_ko":"스카치 보닛 고추","amount_ko":"24개","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"전지 리코타 치즈","amount_ko":"1컵(240ml)","note_ko":null,"grams":240,"optional":false},
+{"name_ko":"파르메산 치즈","amount_ko":"½컵(120ml)","note_ko":"갓 갈아 놓은 것","grams":40,"optional":false},
+{"name_ko":"양파","amount_ko":"¼컵(60ml)","note_ko":"곱게 다지기","grams":40,"optional":false},
+{"name_ko":"이탈리안 소시지","amount_ko":"113g","note_ko":null,"grams":113,"optional":false}
+],"steps":["오븐을 175°C로 예열해요.","소시지를 중강불에서 볶으며 작은 완두콩 크기로 다져요. 기름을 빼고 살짝 식혀요.","볼에 리코타, 파르메산, 양파를 소시지와 섞어 속을 만들어요.","고추 꼭지 아래 약 6mm 지점에서 윗부분을 잘라요. 윗부분은 따로 두어요.","날카로운 칼로 고추마다 씨와 속막을 파내요. 매운 정도를 조절하려면 필요한 만큼 씨와 속막을 속에 섞어요. 예를 들어 보통 맵기는 고추 6~8개 분량의 씨와 속막을 넣어요. 보통 맵기의 포퍼는 칵테일 시간에 잘 어울려요. 아주 맵게 하려면 각 고추에 씨와 속막을 그대로 둬요.","손가락으로 고추마다 속을 채우고 윗부분을 다시 덮어요.","유산지를 깐 트레이에 올려 15~20분, 원하는 정도로 구워요.","살짝 식혀서 내요."],"tips_ko":["피부가 예민하면 조리용 장갑을 껴야 할 수 있어요. 고추를 만질 때 눈을 조심하세요."],"servings":null,"minutes":20,"country":"US","level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-shrewsburycakes","skip":false,"skipReason":null,"title_ko":"슈루즈버리 케이크","summary_ko":"영국식 작은 디저트 쿠키로, 여러 개를 한꺼번에 내요.","ingredients":[
+{"name_ko":"설탕","amount_ko":"½컵(120ml)","note_ko":null,"grams":100,"optional":false},
+{"name_ko":"중력분","amount_ko":"½컵(120ml)","note_ko":null,"grams":63,"optional":false},
+{"name_ko":"달걀흰자","amount_ko":"1개","note_ko":null,"grams":33,"optional":false},
+{"name_ko":"육두구","amount_ko":"¼작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"무염버터","amount_ko":"1컵(113g)","note_ko":"부드럽게","grams":113,"optional":false}
+],"steps":["오븐을 175°C로 예열해요.","볼에 버터와 설탕을 넣고 가볍게 부풀 때까지 크림처럼 섞어요.","달걀을 넣고 완전히 섞어요.","육두구와 밀가루를 넣고 완전히 섞어요.","쿠키 시트에 스프레이를 뿌리거나 버터를 발라요.","반죽을 1작은술씩 떠서 약 5cm 간격으로 쿠키 시트에 놓아요.","오븐에 넣어 175°C에서 10분 구워요.","오븐에서 꺼내요. 쿠키가 서로 붙었으면 칼로 잘라 떼요.","주걱으로 접시에 옮겨요.","맛있게 먹어요."],"tips_ko":[],"servings":null,"minutes":10,"country":"GB","level":"EASY","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-spicygrilledduckbreasts","skip":false,"skipReason":null,"title_ko":"매콤한 오리 가슴살 구이","summary_ko":"붉은 고춧가루로 양념해 그릴에 구운 오리 가슴살이에요.","ingredients":[
+{"name_ko":"뼈 없는 오리 가슴살","amount_ko":"4장(약 800g)","note_ko":null,"grams":800,"optional":false},
+{"name_ko":"올리브유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"약간","note_ko":"갓 간 것","grams":null,"optional":false},
+{"name_ko":"고춧가루(크러시드 레드페퍼)","amount_ko":"1큰술","note_ko":null,"grams":5,"optional":false}
+],"steps":["오리에 올리브유를 바르고 소금, 후춧가루, 고춧가루를 넉넉히 뿌려 두어요.","그릴을 중강불로 달궈요. 오리 가슴살을 올리고 뚜껑을 덮어 4~5분 구워요. 뒤집어서 미디엄 레어로 3~4분 더 구워요.","접시에 꺼내 5분 두어요.","비스듬히 썰어 따뜻하게 내요."],"tips_ko":[],"servings":4,"minutes":null,"country":"FR","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-strudel","skip":false,"skipReason":null,"title_ko":"슈트루델","summary_ko":"필로 반죽으로 얇은 층을 만든 사과 슈트루델이에요. 따뜻할 때 아이스크림과 함께 내요.","ingredients":[
+{"name_ko":"신선한 사과","amount_ko":"4개","note_ko":"가능하면 붉은 사과, 껍질 벗기고 씨 제거 후 깍둑썰기","grams":800,"optional":false},
+{"name_ko":"계핏가루","amount_ko":"½작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"설탕","amount_ko":"2큰술","note_ko":null,"grams":25,"optional":false},
+{"name_ko":"녹인 버터","amount_ko":"½컵(120ml)","note_ko":null,"grams":113,"optional":false},
+{"name_ko":"필로 반죽","amount_ko":"적당량","note_ko":"시트","grams":null,"optional":false}
+],"steps":["오븐을 200°C로 예열해요.","사과 껍질을 벗기고 씨를 빼고 깍둑썰기해요.","사과, 계핏가루, 설탕을 잘 섞어요.","필로 반죽 시트에 버터를 넉넉히 발라요.","필로 시트 위에 사과 혼합물을 펴요.","사과 층 하나마다 필로 반죽 두 겹을 번갈아 쌓아요.","녹인 버터를 발라요.","30분 또는 반죽이 황금빛 갈색이 될 때까지 구워요."],"tips_ko":["더 새콤하게 하려면 빨간 사과 3개와 초록 사과 1개를 써요."],"servings":null,"minutes":30,"country":"AT","level":"MEDIUM","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-tahinicookies","skip":false,"skipReason":null,"title_ko":"타히니 쿠키","summary_ko":"타히니와 꿀, 귀리, 호두로 만드는 간단한 쿠키예요.","ingredients":[
+{"name_ko":"타히니","amount_ko":"6큰술","note_ko":null,"grams":90,"optional":false},
+{"name_ko":"꿀","amount_ko":"½컵(120ml)","note_ko":null,"grams":170,"optional":false},
+{"name_ko":"계핏가루","amount_ko":"½작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"퀵 오트밀","amount_ko":"1½컵(360ml)","note_ko":null,"grams":135,"optional":false},
+{"name_ko":"호두","amount_ko":"½컵(120ml)","note_ko":"다지기","grams":60,"optional":false}
+],"steps":["오븐을 175°C로 예열해요. 쿠키 시트에 기름을 발라요.","중간 볼에 타히니, 꿀, 계핏가루를 저어 섞어요.","호두와 오트밀을 넣고 잘 섞어요.","준비한 쿠키 시트에 1작은술씩 떠서 놓아요. 쿠키 사이는 약 5cm 간격을 둬요.","예열한 오븐에서 10분, 가장자리가 살짝 갈색이 될 때까지 구워요.","시트 위에서 몇 분 식힌 뒤 식힘망에 옮겨 완전히 식혀요."],"tips_ko":[],"servings":null,"minutes":10,"country":"IL","level":"EASY","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-tiramisupaninis","skip":false,"skipReason":null,"title_ko":"티라미수 파니니","summary_ko":"마스카르포네, 커피, 코코아의 티라미수 풍미를 샌드위치로 만든 디저트예요.","ingredients":[
+{"name_ko":"식빵","amount_ko":"8장","note_ko":"구운 것","grams":null,"optional":false},
+{"name_ko":"마스카르포네 치즈","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"진한 커피 또는 에스프레소","amount_ko":"1¼컵(300ml)","note_ko":"식힌 것","grams":300,"optional":false},
+{"name_ko":"코코아가루","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"헤이즐넛 오일","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["33×23cm 로스팅 팬에 커피를 부어요. 식빵을 넣고 뜨면 무게를 올려요. 30분 두어요.","빵을 꺼내고 남은 커피는 버려요.","빵을 다시 구워요. 옆으로 꽂는 전기 토스터는 액체 때문에 위험하니 쓰지 마세요.","빵에 마스카르포네 치즈를 넉넉히 발라요.","빵 2장을 치즈가 안쪽으로 가게 붙여요. 바깥쪽에 헤이즐넛 오일을 넉넉히 발라요.","그릴 팬을 중강불로 달궈요. 샌드위치를 넣고(필요하면 나눠서) 양면이 갈색이 되고 치즈가 녹을 때까지 구워요. 코코아가루를 뿌리고 헤이즐넛 오일을 두르고 따뜻하게 내요."],"tips_ko":[],"servings":4,"minutes":null,"country":"IT","level":"EASY","category":"COOKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-turonfilipinoplantainspringrolls","skip":false,"skipReason":null,"title_ko":"투론(필리핀식 바나나 스프링롤)","summary_ko":"사바 바나나와 잭프루트를 넣어 튀긴 바삭한 필리핀 간식이에요.","ingredients":[
+{"name_ko":"사바 바나나(플랜틴)","amount_ko":"2개","note_ko":"7.5cm 길이로 10조각","grams":null,"optional":false},
+{"name_ko":"잭프루트","amount_ko":"적당량","note_ko":"썰기","grams":null,"optional":true},
+{"name_ko":"룸피아(스프링롤) 피","amount_ko":"10장","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"튀김용 기름","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"황설탕","amount_ko":"½컵(120ml)","note_ko":null,"grams":100,"optional":false}
+],"steps":["룸피아 피를 작업대에 놓아요. 바나나 조각과 잭프루트를 가운데에 일렬로 놓아요.","피의 양옆을 가운데로 접고 전체를 돌돌 말아요. 겹치는 끝에 물을 살짝 바르고 눌러 붙여요.","속 채우기와 말기를 반복해 총 10개를 만들어요.","팬에 기름을 2.5cm 높이로 중불에 달궈요. 롤을 넣고 사방이 황금빛 갈색이 될 때까지 튀겨요.","팬에서 꺼내 여분의 기름을 빼요.","바닥이 두꺼운 팬에 설탕을 넣어요. 중불에서 가끔 저으며 조심스럽게 완전히 녹을 때까지 가열해요. 타지 않게 주의해요.","녹은 설탕 팬을 불에서 내려요. 바로 롤을 넣고 굴려 카라멜 설탕을 입혀요.","설탕에서 롤을 꺼내 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"PH","level":"MEDIUM","category":"COOKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-wineglazedporkchops","skip":false,"skipReason":null,"title_ko":"와인 글레이즈 돼지갈비 구이","summary_ko":"졸인 레드 와인 소스를 바르며 구운 두툼한 돼지갈비 스테이크예요.","ingredients":[
+{"name_ko":"뼈 있는 두툼한 돼지 갈비 초프","amount_ko":"4개","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"촙 럽(고기용 양념 가루)","amount_ko":"½컵(120ml)","note_ko":null,"grams":60,"optional":false},
+{"name_ko":"사과 식초","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"레드 와인","amount_ko":"1컵(240ml)","note_ko":null,"grams":240,"optional":false},
+{"name_ko":"버터","amount_ko":"¼컵(60ml)","note_ko":"나눠서 사용","grams":57,"optional":false}
+],"steps":["돼지갈비에 사과 식초를 넉넉히 발라요. 촙 럽을 뿌리고 살짝 눌러요.","큰 소스팬에 와인을 센 불로 끓이고 불을 붙여요. 절반이 될 때까지 졸여요.","거품기로 저으며 버터를 1큰술씩 넣어 모두 녹여요.","센 불 그릴에서 돼지갈비를 2분 굽고 와인 혼합물을 발라요. 90도 돌려 2분 굽고 바르고, 반대쪽도 같은 방식으로 한 번 더 해요.","꺼내서 5분 두어요. 남은 와인 혼합물과 함께 내요."],"tips_ko":[],"servings":4,"minutes":null,"country":"US","level":"MEDIUM","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-braisedbeefshortribs","skip":false,"skipReason":null,"title_ko":"소갈비 와인 찜(브레이즈드 비프 쇼트립)","summary_ko":"저렴한 소갈비를 와인과 채소에 푹 익혀 만드는 겨울 요리예요. 오븐 열로 집 안이 따뜻해지고 냄새가 정말 좋아요.","ingredients":[
+{"name_ko":"뼈 있는 소갈비","amount_ko":"8개(약 1.6~1.8kg)","note_ko":null,"grams":1700,"optional":false},
+{"name_ko":"올리브유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"양파","amount_ko":"큰 것 1개","note_ko":"껍질 벗겨 세로로 썰기","grams":200,"optional":false},
+{"name_ko":"셀러리","amount_ko":"4대","note_ko":"썰기","grams":200,"optional":false},
+{"name_ko":"당근","amount_ko":"4개","note_ko":"껍질 벗겨 썰기","grams":400,"optional":false},
+{"name_ko":"마늘","amount_ko":"3쪽","note_ko":"으깨서 썰기","grams":15,"optional":false},
+{"name_ko":"타임","amount_ko":"4줄기","note_ko":"말린 것이면 1작은술","grams":null,"optional":false},
+{"name_ko":"토마토 페이스트","amount_ko":"1캔","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"드라이 레드 와인","amount_ko":"1병","note_ko":null,"grams":750,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":false}
+],"steps":["와인을 한 잔 따라 두어요.","오븐을 175°C로 예열해요.","갈비 옆면의 큰 지방 덩어리를 제거하고(정육점에서 해주는 경우가 많지만 더 정성껏 손질해야 할 때도 있어요) 모든 면에 소금과 후춧가루를 뿌려요.","더치 오븐에 올리브유 약 2큰술을 중강불로 달궈요.","갈비를 넣고 모든 면이 갈색이 되도록 지져요(한 면에 약 2~3분). 팬이 붐비지 않게 나눠서 해요.","고기를 지지는 동안 토마토 페이스트에 와인(병의 ⅓)을 넣어 묽게 풀어요.","고기를 꺼내 두어요.","채소를 부드러워질 때까지 5~10분 볶아요.","와인으로 팬 바닥에 눌어붙은 것을 긁어 풀어요.","토마토 페이스트 혼합물과 소금, 후춧가루를 입맛에 맞게 넣어요.","갈비를 채소 사이에 놓아요.","타임을 넣어요.","남은 와인을 갈비가 거의 잠길 만큼 부어요.","남은 와인은 거의 비운 잔에 따라요.","뚜껑을 덮고 오븐에서 2시간 30분~3시간, 중간에 한 번 갈비를 뒤집으며 갈비가 포크로 쉽게 들어가고 뼈에서 떨어질 때까지 익혀요.","갈비를 조림 국물과 채소와 함께 으깬 감자 위에 올리거나, 햇감자 옆에, 또는 에그 누들 위에 내요."],"tips_ko":["갈비와 조림 국물을 따로 두고 채소는 걸러낸 뒤, 조림 국물을 중불에서 졸여 걸쭉하게 해요.","갈비와 조림 국물을 따로 두고 채소와 조림 국물을 블렌더나 푸드프로세서로 갈아 중불에서 졸여요.","채소를 볶기 전에 모두 갈아서 센 불에서 거의 타기 직전까지 볶아요.","하룻밤 냉장하고 굳은 기름을 걷어낸 뒤, 중약불에서 소스가 졸아들 때까지 다시 데워요."],"servings":null,"minutes":210,"country":"US","level":"MEDIUM","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-indiancurrymarinade","skip":false,"skipReason":null,"title_ko":"인도식 카레 마리네이드","summary_ko":"요리에 카레 페이스트 대신 쓰면 풍미가 더해지는 양념이에요.","ingredients":[
+{"name_ko":"볶은 고수씨","amount_ko":"1작은술","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"볶은 커민씨","amount_ko":"¼작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"플레인 요거트","amount_ko":"⅓컵(80ml)","note_ko":null,"grams":80,"optional":false},
+{"name_ko":"레드 카레 페이스트","amount_ko":"¼컵(60ml)","note_ko":null,"grams":60,"optional":false},
+{"name_ko":"카레가루","amount_ko":"1큰술","note_ko":null,"grams":6,"optional":false},
+{"name_ko":"월계수잎","amount_ko":"1장","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"1½작은술","note_ko":null,"grams":9,"optional":false},
+{"name_ko":"흰 후춧가루","amount_ko":"1½작은술","note_ko":"갓 간 것","grams":3,"optional":false},
+{"name_ko":"카이엔 페퍼","amount_ko":"1큰술","note_ko":null,"grams":6,"optional":false},
+{"name_ko":"생강","amount_ko":"1큰술","note_ko":"다지기","grams":8,"optional":false},
+{"name_ko":"말린 고수잎","amount_ko":"1작은술","note_ko":null,"grams":1,"optional":false}
+],"steps":["볶은 향신료와 월계수잎을 향신료 그라인더에 넣고 곱게 갈릴 때까지 펄스로 돌려요. 나머지 재료와 간 향신료를 섞어요.","냉장 보관하면 최대 1주 반까지 쓸 수 있어요. 쓰기 전에 잘 흔들어요."],"tips_ko":[],"servings":null,"minutes":null,"country":"IN","level":"EASY","category":"COOKING","course":"SAUCE","adultOnly":false},
+{"id":"WB-karnatakastylerasamtamarindandtomatosoup","skip":false,"skipReason":null,"title_ko":"카르나타카식 라삼(타마린드 토마토 수프)","summary_ko":"토마토나 타마린드로 새콤하게 끓이는 남인도 카르나타카 지방의 수프예요.","ingredients":[
+{"name_ko":"토어 달(비둘기콩)","amount_ko":"¼컵(60ml)","note_ko":null,"grams":50,"optional":false},
+{"name_ko":"큰 토마토","amount_ko":"4개(약 450g 통조림 분량)","note_ko":"또는 타마린드 농축 페이스트 2큰술","grams":450,"optional":false},
+{"name_ko":"소금","amount_ko":"¼작은술","note_ko":"또는 입맛에 맞게 덜","grams":1,"optional":false},
+{"name_ko":"고춧가루","amount_ko":"½작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"강황가루","amount_ko":"½작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"아위(힝) 가루","amount_ko":"½작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"코코넛","amount_ko":"1큰술","note_ko":"강판에 간 것","grams":8,"optional":false},
+{"name_ko":"고수가루","amount_ko":"½작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"식용유","amount_ko":"3큰술","note_ko":null,"grams":42,"optional":false},
+{"name_ko":"겨자씨","amount_ko":"½작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"커민씨","amount_ko":"½작은술","note_ko":null,"grams":1,"optional":true},
+{"name_ko":"커리 잎","amount_ko":"4줄기","note_ko":"씻은 것","grams":null,"optional":false},
+{"name_ko":"고수잎","amount_ko":"1단","note_ko":"다지기","grams":null,"optional":false}
+],"steps":["달을 충분한 물과 함께 압력솥에 익혀요.","토마토를 쓸 경우 먼저 살짝 데쳐 껍질을 벗기고 대충 썰어요.","익힌 달에 소금, 고춧가루, 강황가루, 토마토 또는 타마린드 추출물을 넣어요.","3~4분 끓여요.","아위, 간 코코넛, 고수가루를 넣어요.","필요하면 다른 향신료도 넣어요.","코코넛이 잘 익도록 몇 분 더 끓여요.","별도의 프라이팬에 기름을 중불로 달궈요.","겨자씨와 커민씨를 넣어요.","겨자씨가 톡톡 튀면 불에서 내려 커리 잎과 함께 수프에 넣어요.","고수잎으로 장식해요."],"tips_ko":[],"servings":null,"minutes":null,"country":"IN","level":"EASY","category":"COOKING","course":"SOUP","adultOnly":false},
+{"id":"WB-beurreblanc","skip":false,"skipReason":null,"title_ko":"뵈르 블랑(프랑스식 화이트 버터 소스)","summary_ko":"화이트 와인과 샬롯을 졸이고 차가운 버터를 넣어 유화시킨 프랑스 루아르 지방의 소스로, 송어나 강꼬치고기 같은 민물 생선에 곁들여요.","ingredients":[
+{"name_ko":"화이트 와인","amount_ko":"1컵(240ml)","note_ko":"드라이한 향이 좋은 프랑스산 화이트(푸이 퓌메 등)","grams":240,"optional":false},
+{"name_ko":"레몬즙","amount_ko":"레몬 1개 분량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"샬롯","amount_ko":"1~2개","note_ko":"다지기","grams":40,"optional":false},
+{"name_ko":"생크림","amount_ko":"1큰술","note_ko":"전통 방식은 아님","grams":15,"optional":true},
+{"name_ko":"무염버터","amount_ko":"10~12큰술","note_ko":"아주 차갑게, 깍둑이나 덩어리로","grams":150,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"흰 후춧가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":false}
+],"steps":["산에 반응하지 않는 소스팬에 화이트 와인, 레몬즙, 다진 샬롯을 넣어요.","약 2큰술이 될 때까지 졸여요. 끓여도 소스에는 해롭지 않으니 주저하지 마세요. 졸이고 나서도 샬롯이 꽤 촉촉해야 해요. 팬이 말라 있으면 소스가 잘 안 엉길 가능성이 높아요.","불을 약하게 줄여요. 소스의 유화를 더 안정되게 하려면 이때 생크림을 넣어요. 다만 전통 프랑스 요리법에서는 인정하지 않아요.","차가운 버터를 한 조각씩 넣으며 힘차게 저어요. 기술적으로 소스 온도는 95°C 미만이어야 하니 일부 젓기는 불에서 내려서 해요. 1~2조각을 저어 넣고 더 넣는 방식으로 버터를 모두 넣을 때까지 계속해요.","소금과 흰 후춧가루로 간하고 바로 내요. 보온병 같은 진공 용기에 담아 둘 수 있지만 오래 두는 것은 권하지 않아요."],"tips_ko":["미국 요리사들은 담기 전에 샬롯을 걸러 모양을 더하기도 하지만, 샬롯을 충분히 다졌다면 질감에 나쁜 영향이 없어요.","소스에 산성 재료가 들어 있으니 스테인리스, 도자기, 법랑 같은 산에 반응하지 않는 냄비를 써야 해요."],"servings":null,"minutes":null,"country":"FR","level":"MEDIUM","category":"COOKING","course":"SAUCE","adultOnly":false},
+{"id":"WB-chipotleketchup","skip":false,"skipReason":null,"title_ko":"치폴레 케첩","summary_ko":"토마토 페이스트에 치폴레를 넣어 매콤하게 끓인 케첩이에요.","ingredients":[
+{"name_ko":"토마토 페이스트","amount_ko":"약 1kg(36oz)","note_ko":null,"grams":1020,"optional":false},
+{"name_ko":"사과 식초","amount_ko":"¾컵(180ml)","note_ko":null,"grams":180,"optional":false},
+{"name_ko":"아도보 소스에 절인 치폴레","amount_ko":"5개","note_ko":"퓌레로 갈기","grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"1큰술","note_ko":null,"grams":18,"optional":false},
+{"name_ko":"양파가루","amount_ko":"2큰술","note_ko":null,"grams":14,"optional":false},
+{"name_ko":"마늘가루","amount_ko":"2큰술","note_ko":null,"grams":18,"optional":false},
+{"name_ko":"아도보 소스","amount_ko":"¼컵(60ml)","note_ko":null,"grams":60,"optional":false}
+],"steps":["큰 소스팬에 모든 재료를 넣고 센 불에서 끓여요. 가끔 저으며 30분 끓여요.","산에 반응하지 않는 용기에 담아 냉장 보관해요. 최대 2개월까지 둘 수 있어요."],"tips_ko":[],"servings":null,"minutes":30,"country":"MX","level":"EASY","category":"COOKING","course":"SAUCE","adultOnly":false},
+{"id":"WB-hartshornesweetsauce","skip":false,"skipReason":null,"title_ko":"하트숀 스위트 소스","summary_ko":"레드 와인과 식초, 양파, 계피로 끓이는 옛 영국식 달콤한 소스예요.","ingredients":[
+{"name_ko":"레드 와인","amount_ko":"2잔","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"식초","amount_ko":"1잔","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"쿨리(진한 고기 육수)","amount_ko":"3작은술","note_ko":null,"grams":15,"optional":false},
+{"name_ko":"설탕","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"양파","amount_ko":"1개","note_ko":"썰기","grams":150,"optional":false},
+{"name_ko":"계피","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"월계수잎","amount_ko":"1장","note_ko":null,"grams":null,"optional":false}
+],"steps":["소스팬에 모든 재료를 넣어요.","15분 끓여요."],"tips_ko":[],"servings":null,"minutes":15,"country":"GB","level":"EASY","category":"COOKING","course":"SAUCE","adultOnly":false},
+{"id":"WB-italianchickenrolls","skip":false,"skipReason":null,"title_ko":"이탈리안 치킨 롤","summary_ko":"치즈 속을 넣어 말아 토마토 소스와 구운 닭가슴살 요리예요.","ingredients":[
+{"name_ko":"리코타 치즈","amount_ko":"57g","note_ko":null,"grams":57,"optional":false},
+{"name_ko":"크림치즈","amount_ko":"57g","note_ko":null,"grams":57,"optional":false},
+{"name_ko":"모차렐라 치즈","amount_ko":"1컵(240ml)","note_ko":"간 것, 나눠서 사용","grams":100,"optional":false},
+{"name_ko":"뼈 없고 껍질 없는 닭 가슴살","amount_ko":"2장","note_ko":"반으로 자르기","grams":350,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"약간","note_ko":"갓 간 것","grams":null,"optional":false},
+{"name_ko":"이탈리안 토마토 소스","amount_ko":"1컵(240ml)","note_ko":null,"grams":240,"optional":false}
+],"steps":["리코타, 크림치즈, 모차렐라 ½컵을 섞어 두어요.","닭고기를 랩 한 장 위에 놓고 다른 랩으로 덮어요. 6mm 두께로 두드려 펴요.","닭고기 한쪽 면에 소금과 후춧가루를 넉넉히 뿌려요. 간하지 않은 면에 치즈 혼합물을 펴 바르고 돌돌 말아요.","이음매가 아래로 가게 기름칠한 33×23cm(또는 더 작은) 베이킹 접시에 놓아요. 소스를 붓고 220°C 오븐에서 20분, 또는 속 온도가 74°C가 될 때까지 구워요.","브로일러를 켜요. 닭고기에 치즈를 뿌리고 치즈가 녹을 때까지 브로일러 아래에 넣어요. 꺼내서 따뜻하게 내요."],"tips_ko":[],"servings":4,"minutes":20,"country":"IT","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-passoverhazelnutchocolateloaf","skip":false,"skipReason":null,"title_ko":"유월절 헤이즐넛 초콜릿 로프 케이크","summary_ko":"헤이즐넛과 초콜릿으로 만드는 유월절용 로프 케이크예요. 밀가루 대신 감자 전분이나 쌀가루를 써요.","ingredients":[
+{"name_ko":"헤이즐넛","amount_ko":"1컵(240ml)","note_ko":null,"grams":130,"optional":false},
+{"name_ko":"세미스위트 또는 비터스위트 초콜릿","amount_ko":"170g(6oz)","note_ko":null,"grams":170,"optional":false},
+{"name_ko":"무염 마가린","amount_ko":"5½큰술(125g)","note_ko":null,"grams":125,"optional":false},
+{"name_ko":"감자 전분 또는 쌀가루","amount_ko":"½큰술","note_ko":null,"grams":4,"optional":false},
+{"name_ko":"달걀","amount_ko":"4개","note_ko":"실온","grams":200,"optional":false},
+{"name_ko":"달걀흰자","amount_ko":"1개","note_ko":"실온","grams":33,"optional":false},
+{"name_ko":"설탕","amount_ko":"½컵(120ml)","note_ko":null,"grams":100,"optional":false}
+],"steps":["오븐을 175°C로 예열하고 헤이즐넛을 약 15분 구워요.","문질러서 껍질을 벗기고 견과를 식혀요.","견과와 초콜릿 57g을 작은 칩 크기로 굵게 다져 두어요.","23×13cm 로프 팬에 마가린 ½큰술을 바르고 감자 전분을 가볍게 뿌려요.","남은 초콜릿을 작게 부수어 이중 냄비 위쪽에 넣어요.","뚜껑을 덮고 끓는 물 위에서 녹여요.","마가린을 조금씩 넣으며 매끄럽고 고르게 섞일 때까지 거품기로 저어요. 따로 두어요.","달걀노른자를 휘핑하면서 설탕을 천천히 넣어 연하고 걸쭉해질 때까지(약 10분) 휘핑해요.","식힌 초콜릿을 넣고 완전히 섞일 때까지 저어요. 따로 두어요.","달걀흰자 5개 분량을 센 속도로 단단하게 휘핑해요.","고무 주걱으로 견과의 절반, 초콜릿 칩, 흰자 휘핑의 ¼을 초콜릿 혼합물에 접어 넣어요.","흰자의 또 ¼과 남은 견과로 반복해요.","순서를 거꾸로 해서 초콜릿 혼합물을 남은 흰자 위에 부어요.","두 혼합물을 전체가 고를 때까지 부드럽게 접어 섞어요.","반죽을 팬에 부어요.","오븐 가운데 칸에서 약 55분, 또는 케이크 테스터가 마른 채 나올 때까지 구워요.","식혀요. 꺼내기 전에 칼로 옆면을 풀어요."],"tips_ko":[],"servings":null,"minutes":55,"country":"IL","level":"MEDIUM","category":"BAKING","course":"DESSERT","adultOnly":false}
+]

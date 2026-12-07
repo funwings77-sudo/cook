@@ -1,0 +1,192 @@
+[
+{"id":"WB-mahshiegyptianstuffedvegetables","skip":false,"skipReason":null,"title_ko":"마흐시(이집트식 채소 쌀 채우기)","summary_ko":"애호박, 가지, 파프리카, 토마토 등 여러 채소에 쌀과 허브 속을 채워 익히는 이집트 요리예요. 보통 잔치나 모임 때 메인 요리로 내요.","ingredients":[
+{"name_ko":"속을 채울 채소(애호박, 가지, 파프리카, 토마토 등)","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"중립종 쌀","amount_ko":"1컵(240ml)","note_ko":null,"grams":200,"optional":false},
+{"name_ko":"토마토 페이스트","amount_ko":"½컵(120ml)","note_ko":null,"grams":125,"optional":false},
+{"name_ko":"올리브유","amount_ko":"¼컵(60ml)","note_ko":null,"grams":55,"optional":false},
+{"name_ko":"파슬리","amount_ko":"¼컵(60ml)","note_ko":"곱게 다지기","grams":15,"optional":false},
+{"name_ko":"민트잎","amount_ko":"¼컵(60ml)","note_ko":"곱게 다지기","grams":10,"optional":false},
+{"name_ko":"마늘","amount_ko":"2쪽","note_ko":"다지기","grams":10,"optional":false},
+{"name_ko":"커민가루","amount_ko":"1작은술","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"고수가루","amount_ko":"1작은술","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":"입맛에 맞게","grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"약간","note_ko":"입맛에 맞게","grams":null,"optional":false},
+{"name_ko":"물","amount_ko":"필요한 만큼","note_ko":null,"grams":null,"optional":false}
+],"steps":["채소 윗부분을 조심스럽게 잘라내고 씨와 속살을 파내 속이 빈 껍질을 만들어요. 파낸 채소 속살은 나중에 쓰게 따로 두어요.","볼에 쌀, 토마토 페이스트, 올리브유, 다진 파슬리, 다진 민트, 다진 마늘, 커민, 고수가루, 소금, 후춧가루를 넣고 모든 재료가 고루 섞이도록 잘 섞어요.","속 빈 채소마다 쌀과 허브 혼합물을 단단히 채우되, 익으면서 쌀이 불어나도록 윗부분에 공간을 조금 남겨요.","속을 채운 채소를 베이킹 접시나 캐서롤 접시에 서로 붙여 놓아 서로 지탱하게 해요.","따로 둔 채소 속살로 속을 채운 채소 사이 빈 공간을 채워요. 익는 동안 채소가 움직이지 않게 도와줘요.","속을 채운 채소가 반쯤 잠기게 접시에 물을 넉넉히 부어요. 촉촉하게 익는 환경이 만들어져요.","베이킹 접시를 알루미늄 포일로 덮고 수분이 날아가지 않게 꽉 봉해요.","오븐을 180°C로 예열하고 마흐시를 약 60~75분, 채소가 부드러워지고 쌀 속이 익을 때까지 구워요.","포일을 벗기고 속을 채운 채소 윗부분이 살짝 갈색이 되도록 10~15분 더 구워요.","다 익으면 오븐에서 꺼내 살짝 식힌 뒤 내요."],"tips_ko":[],"servings":null,"minutes":85,"country":"EG","level":"MEDIUM","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-minestroneallacasalinga","skip":false,"skipReason":null,"title_ko":"카살링가식 미네스트로네(가정식 채소 쌀 수프)","summary_ko":"여러 가지 채소와 쌀을 육수에 넣어 끓이는 이탈리아 가정식 수프예요.","ingredients":[
+{"name_ko":"채소","amount_ko":"적당량","note_ko":"종류는 상관없음","grams":null,"optional":false},
+{"name_ko":"버터","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"육수","amount_ko":"넉넉히","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"쌀","amount_ko":"113g","note_ko":"익히지 않은 것","grams":113,"optional":false},
+{"name_ko":"미네스트로네용 양념","amount_ko":"2~3숟가락","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"간 치즈","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["채소를 끓는 소금물에 데치고 물기를 빼서 버터에 볶아요.","좋은 육수를 넉넉히 붓고 약불에 올려요.","쌀을 육수에 푹 익을 때까지 삶아요. 육수와 채소를 넣어요.","미네스트로네 양념으로 간하고 간 치즈는 따로 내요."],"tips_ko":["어떤 채소를 써도 좋아요."],"servings":null,"minutes":null,"country":"IT","level":"MEDIUM","category":"COOKING","course":"SOUP","adultOnly":false},
+{"id":"WB-montereyjackchickenbreasts","skip":false,"skipReason":null,"title_ko":"몬터레이 잭 치킨","summary_ko":"커민과 몬터레이 잭 치즈로 멕시코풍을 더한 닭가슴살 요리예요. 아이들이 좋아해요.","ingredients":[
+{"name_ko":"뼈 없고 껍질 없는 닭 가슴살","amount_ko":"4장","note_ko":null,"grams":600,"optional":false},
+{"name_ko":"올리브유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"약간","note_ko":"갓 간 것","grams":null,"optional":false},
+{"name_ko":"커민","amount_ko":"4꼬집","note_ko":"갓 간 것","grams":null,"optional":false},
+{"name_ko":"몬터레이 잭 치즈","amount_ko":"½컵(120ml)","note_ko":"채 썬 것","grams":50,"optional":false}
+],"steps":["닭고기 양면에 올리브유를 바르고 소금, 후춧가루, 커민 1꼬집을 넉넉히 뿌려요.","큰 로스팅 팬에 놓고 닭 가슴살 하나에 프로브 온도계를 꽂아요. 200°C 오븐 가운데 칸에서 속 온도가 74°C가 될 때까지 구워요.","꺼내서 치즈를 뿌려요. 치즈가 녹을 때까지 오븐에 다시 넣어요.","따뜻하게 내요."],"tips_ko":[],"servings":4,"minutes":null,"country":"US","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-musselsinonionandbuttersaucemoulesmariniere","skip":false,"skipReason":null,"title_ko":"물 마리니에르(양파 버터 홍합 찜)","summary_ko":"샬롯과 마늘, 버터, 셰리로 맛을 낸 프랑스식 홍합 요리예요.","ingredients":[
+{"name_ko":"샬롯","amount_ko":"6개","note_ko":"다지기","grams":150,"optional":false},
+{"name_ko":"마늘","amount_ko":"1쪽","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"버터","amount_ko":"¼컵(60ml)","note_ko":null,"grams":57,"optional":false},
+{"name_ko":"드라이 셰리","amount_ko":"¼컵(60ml)","note_ko":null,"grams":60,"optional":false},
+{"name_ko":"월계수잎","amount_ko":"½장","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"홍합","amount_ko":"약 2.8리터(3쿼트)","note_ko":"문질러 씻고 수염 제거","grams":null,"optional":false},
+{"name_ko":"파슬리","amount_ko":"¼컵(60ml)","note_ko":"다지기","grams":15,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"넉넉히","note_ko":null,"grams":null,"optional":false}
+],"steps":["샬롯과 마늘 한 쪽을 버터 ¼컵에 황금빛이 될 때까지 볶아요.","큰 스킬렛에 셰리와 월계수잎을 넣어요.","볶은 샬롯, 홍합, 소금, 후춧가루를 넉넉히 넣어요.","중강불에서 6~8분 팬을 흔들어요. 홍합이 고르게 익도록 하고 껍데기가 열리면 불에서 내려요.","열리지 않은 홍합은 버려요.","홍합을 데운 그릇에 부어요.","파슬리를 뿌려 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"FR","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-nigerianbeansandplantain","skip":false,"skipReason":null,"title_ko":"나이지리아식 콩과 플랜틴","summary_ko":"점심으로 주로 먹는 나이지리아 요리로, 팜유를 넣은 콩죽에 튀긴 플랜틴을 곁들여요.","ingredients":[
+{"name_ko":"콩","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"양파","amount_ko":"적당량","note_ko":"다지기","grams":null,"optional":false},
+{"name_ko":"조미 큐브","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"말린 고추","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"물","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"플랜틴","amount_ko":"적당량","note_ko":"껍질 벗겨 썰기","grams":null,"optional":false},
+{"name_ko":"팜유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["콩을 씻어 냄비에 양파, 조미 큐브, 고추, 소금과 함께 넣어요.","끓여서 콩이 부드러워질 때까지 익혀요.","팜유를 넣고 몇 분 더 끓여요.","플랜틴을 뜨거운 기름에 튀겨요.","콩과 플랜틴을 함께 내요."],"tips_ko":[],"servings":null,"minutes":45,"country":"NG","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-nigerianbeansandyam","skip":false,"skipReason":null,"title_ko":"나이지리아식 콩과 얌","summary_ko":"나이지리아에서 점심으로 자주 먹는 콩과 얌 요리예요.","ingredients":[
+{"name_ko":"말린 콩","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"양파","amount_ko":"적당량","note_ko":"다지기","grams":null,"optional":false},
+{"name_ko":"육수 큐브","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":"입맛에 맞게","grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"약간","note_ko":"입맛에 맞게","grams":null,"optional":false},
+{"name_ko":"팜유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"얌","amount_ko":"적당량","note_ko":"껍질 벗겨 덩어리로 썰기","grams":null,"optional":false}
+],"steps":["콩을 씻어 물기를 빼고 양파, 육수 큐브, 소금, 후춧가루와 함께 냄비에 담아요.","재료가 잠길 만큼 물을 부어요. 콩이 거의 부드러워질 때까지 끓여요.","얌을 넣고 얌과 콩이 부드러워질 때까지 끓여요.","팜유를 넣고 3분 더 익혀요.","내요."],"tips_ko":[],"servings":null,"minutes":45,"country":"NG","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-nigerianbeefshawarma","skip":false,"skipReason":null,"title_ko":"나이지리아식 소고기 샤와르마","summary_ko":"레바논 요리 샤와르마가 나이지리아에서 일상 음식으로 자리 잡은 거예요. 피타 빵에 소고기와 채소를 넣어 구워요.","ingredients":[
+{"name_ko":"양파","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"마늘","amount_ko":"적당량","note_ko":null,"grams":null,"optional":true},
+{"name_ko":"생강","amount_ko":"적당량","note_ko":null,"grams":null,"optional":true},
+{"name_ko":"소고기","amount_ko":"적당량","note_ko":"썰기","grams":null,"optional":false},
+{"name_ko":"육수 큐브","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"나이지리아 카레가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":true},
+{"name_ko":"타임","amount_ko":"약간","note_ko":null,"grams":null,"optional":true},
+{"name_ko":"식용유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"피타 빵","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"양배추","amount_ko":"적당량","note_ko":"채 썰기","grams":null,"optional":false},
+{"name_ko":"당근","amount_ko":"적당량","note_ko":"채 썰기","grams":null,"optional":false},
+{"name_ko":"풋 파프리카","amount_ko":"적당량","note_ko":"썰기","grams":null,"optional":false},
+{"name_ko":"오이","amount_ko":"적당량","note_ko":"썰기","grams":null,"optional":false},
+{"name_ko":"고춧가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"케첩","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"마요네즈","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["양파, 마늘, 생강을 갈아 페이스트로 만들어요.","냄비에 소고기와 양파 페이스트를 섞어요. 육수 큐브, 소금, 카레가루, 타임으로 간해요. 물을 조금 넣고 약 15분 익혀요. 다 되면 저어서 식용유를 두른 팬에 3분 볶아요.","피타 빵을 열어 두 장으로 나눠요. 한 장을 다른 장 위에 놓아요.","위쪽 빵에 마요네즈를 살살 펴 발라요. 양배추, 당근, 풋 파프리카, 오이, 익힌 소고기를 올려요. 고춧가루를 뿌리고 케첩과 마요네즈를 뿌려요.","접어서 속을 감싸요. 식용유를 바른 달군 팬에 올려요. 열린 쪽이 옆으로 가게 해서 샤와르마를 데워요. 뒤집어서 반대쪽도 같게 해요.","뜨거울 때 내요."],"tips_ko":[],"servings":null,"minutes":20,"country":"NG","level":"MEDIUM","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-nigeriancauliflowerfufu","skip":false,"skipReason":null,"title_ko":"나이지리아 콜리플라워 푸푸","summary_ko":"식이섬유가 풍부한 콜리플라워로 만드는 나이지리아식 푸푸(반죽형 주식)로, 빻은 얌과 비슷한 식감이에요.","ingredients":[
+{"name_ko":"콜리플라워","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"팜유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":true},
+{"name_ko":"차전자피","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["콜리플라워를 작게 썰어 블렌더로 갈아 퓌레를 만들어요.","콜리플라워 혼합물을 천에 걸러 건더기만 남겨요.","체 천을 짜서 비교적 마를 때까지 물기를 더 빼고 반죽을 만들어요.","반죽을 소스팬에 옮겨 중불에 올리고 차전자피를 저어 넣어요.","저으며 빚어 페이스트처럼 만들고 1인분씩 나눠 모양을 잡아요."],"tips_ko":["차전자피는 콜리플라워 푸푸를 빚을 수 있게 해줘요."],"servings":2,"minutes":25,"country":"NG","level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-nigerianvegetablerice","skip":false,"skipReason":null,"title_ko":"나이지리아 채소밥","summary_ko":"잎채소를 듬뿍 넣은 나이지리아식 밥으로, 닭고기나 소고기 등과 함께 먹어요.","ingredients":[
+{"name_ko":"쌀","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"말린 생선","amount_ko":"적당량","note_ko":"씻은 것","grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"생고추","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"양파","amount_ko":"적당량","note_ko":"생선 삶을 때 쓸 것","grams":null,"optional":false},
+{"name_ko":"식용유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"양파","amount_ko":"적당량","note_ko":"다지기(볶음용)","grams":null,"optional":false},
+{"name_ko":"스톡피시(말린 대구)","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"육수 큐브","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"카메룬 고추","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"초록 잎채소","amount_ko":"적당량","note_ko":"헹군 것","grams":null,"optional":false},
+{"name_ko":"우지자잎","amount_ko":"적당량","note_ko":"헹군 것","grams":null,"optional":false},
+{"name_ko":"센트 리프(향 잎)","amount_ko":"적당량","note_ko":"헹군 것","grams":null,"optional":false}
+],"steps":["쌀을 헹궈 물기를 빼요.","쌀을 반쯤 익을 때까지 삶아 물기를 빼요. 잘 헹구어 따로 두어요.","냄비에 말린 생선, 소금, 생고추, 양파를 넣어요. 물을 조금 넣고 생선이 부드러워질 때까지 익혀요.","깨끗한 냄비에 식용유를 얇게 두르고 데워요. 다진 양파를 넣고 몇 분 볶아요.","익힌 쌀, 스톡피시, 육수 큐브, 카메룬 고추, 소금을 넣어요.","초록 잎채소, 우지자잎, 센트 리프를 섞어 넣고 위에 말린 생선을 올려요. 뚜껑을 덮고 밥이 속까지 익을 때까지 익혀요.","불에서 내려 내요."],"tips_ko":[],"servings":null,"minutes":45,"country":"NG","level":"EASY","category":"COOKING","course":"RICE","adultOnly":false},
+{"id":"WB-nniedenigerianpoundedcocoyam","skip":false,"skipReason":null,"title_ko":"니 에데(나이지리아 코코얌 반죽)","summary_ko":"코코얌과 카사바 가루로 만드는 나이지리아 요리로, 에구시, 오그보노, 오크라 수프와 함께 먹어요.","ingredients":[
+{"name_ko":"코코얌","amount_ko":"적당량","note_ko":"머리 부분","grams":null,"optional":false},
+{"name_ko":"카사바 가루","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"물","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["코코얌을 작게 썰어요. 헹궈서 몇 분 삶고 물기를 빼요.","카사바 가루에 물을 섞어 반죽을 만들어 공 모양으로 빚어요.","카사바 공을 몇 분 삶아 물기를 빼요.","카사바 공과 코코얌을 함께 매끄럽고 덩어리 없이 빻아요.","좋아하는 수프와 함께 내요."],"tips_ko":["코코얌을 빻으면 부드럽고 끈적해져요. 카사바 가루가 접착제 역할을 하며 혼합물을 걸쭉하게 해 모양 잡기 쉽게 해줘요."],"servings":6,"minutes":20,"country":"NG","level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-oatbrancereal","skip":false,"skipReason":null,"title_ko":"귀리겨 시리얼(오트 브랜 죽)","summary_ko":"귀리겨와 물, 소금의 비율을 맞춘 간단한 아침 죽이에요.","ingredients":[
+{"name_ko":"귀리겨(오트 브랜)","amount_ko":"2큰술","note_ko":null,"grams":12,"optional":false},
+{"name_ko":"물","amount_ko":"1컵(240ml)","note_ko":null,"grams":240,"optional":false},
+{"name_ko":"소금","amount_ko":"⅛작은술","note_ko":null,"grams":1,"optional":false}
+],"steps":["물을 끓여요.","귀리겨와 소금을 저어 넣어요.","불을 줄이고 4~6분 익혀요."],"tips_ko":["메이플 시럽과 얇게 썬 바나나를 곁들이면 좋아요."],"servings":1,"minutes":6,"country":"US","level":"EASY","category":"COOKING","course":"RICE","adultOnly":false},
+{"id":"WB-ofeugbanigerianokraandugbasoup","skip":false,"skipReason":null,"title_ko":"오페 우그바(나이지리아 오크라 우그바 수프)","summary_ko":"오크라와 우그바(발효 기름콩)로 끓이는 나이지리아 수프예요.","ingredients":[
+{"name_ko":"간 크로피시(민물 가재)","amount_ko":"한 줌","note_ko":null,"grams":15,"optional":false},
+{"name_ko":"신선한 하바네로 고추","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"다와다와(발효 콩 향신료)","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"소고기(또는 다른 고기)","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"여러 부위 고기","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"스톡피시(말린 대구)","amount_ko":"2조각","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":"입맛에 맞게","grams":null,"optional":false},
+{"name_ko":"조미 큐브","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"팜유","amount_ko":"⅔국자","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"오크라","amount_ko":"15~20개","note_ko":"썰기","grams":null,"optional":false},
+{"name_ko":"우그바(발효 기름콩 조각)","amount_ko":"1컵(240ml)","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"우구잎 또는 시금치","amount_ko":"적당량","note_ko":"씻어서 썰기","grams":null,"optional":false}
+],"steps":["크로피시, 신선한 하바네로, 다와다와를 곱게 갈아 페이스트로 만들어요.","소고기, 여러 부위 고기, 스톡피시를 냄비에 넣어요. 고기가 제 육즙으로 익게 두었다가 물을 더 넣어요.","소금과 조미 큐브를 넣어요. 약 25~30분 약불에서 끓여요.","간 페이스트를 끓는 고기에 저어 넣어요. 믹서에 남은 페이스트는 물을 조금 넣어 씻어 냄비에 넣어요.","팜유를 저어 넣고 약 10분 끓여요. 계속하기 전에 냄비에 국물이 너무 많지 않은지 확인해요.","오크라, 우그바, 우구잎을 넣고 저어요. 채소가 너무 익지 않게 불에서 내려요.","좋아하는 주식과 함께 수프를 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"NG","level":"EASY","category":"COOKING","course":"SOUP","adultOnly":false},
+{"id":"WB-passoverhazelnutloafcake","skip":false,"skipReason":null,"title_ko":"유월절 헤이즐넛 로프 케이크","summary_ko":"유월절에 먹을 수 있는 코셔 케이크로, 초콜릿 없는 누텔라 같은 맛이 나요.","ingredients":[
+{"name_ko":"달걀","amount_ko":"5개","note_ko":"노른자와 흰자 분리","grams":250,"optional":false},
+{"name_ko":"껍질 벗긴 헤이즐넛","amount_ko":"227g","note_ko":"데쳐서 껍질을 벗긴 것","grams":227,"optional":false},
+{"name_ko":"설탕","amount_ko":"1컵(240ml) 약간 못 미치게","note_ko":null,"grams":190,"optional":false}
+],"steps":["오븐을 180°C로 예열해요.","헤이즐넛을 푸드프로세서에서 곱게 갈아요. 약 3½컵이 나와야 해요.","설탕과 달걀노른자를 연한 노란색이 될 때까지 휘핑해요.","달걀흰자를 부드러운 뿔이 설 때까지 휘핑해요.","간 견과와 달걀흰자를 달걀노른자 혼합물에 접어 섞어요.","얕고 넓은 오븐용 접시에 부어요.","30분, 표면이 황금빛 갈색이 될 때까지 구워요."],"tips_ko":[],"servings":null,"minutes":30,"country":"IL","level":"MEDIUM","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-peppercrustedflanksteak","skip":false,"skipReason":null,"title_ko":"후추 크러스트 플랭크 스테이크","summary_ko":"스테이크 오 푸아브르와 비슷하지만 소스 없이 그릴에 구운 후추 스테이크예요.","ingredients":[
+{"name_ko":"통후추","amount_ko":"¼컵(60ml)","note_ko":"굵게 으깬 것","grams":30,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"카이엔 페퍼","amount_ko":"¾작은술","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"훈제 파프리카 가루","amount_ko":"1½큰술","note_ko":null,"grams":10,"optional":false},
+{"name_ko":"플랭크 스테이크","amount_ko":"1장(454g)","note_ko":null,"grams":454,"optional":false},
+{"name_ko":"디종 머스터드","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["통후추, 소금, 카이엔 페퍼, 파프리카 가루를 섞어 두어요.","스테이크에 머스터드를 바르고 양념 혼합물을 묻혀 살살 문질러요.","센 불 그릴에서 양면에 자국이 날 때까지 구워요. 중불로 줄여 자주 뒤집으며 미디엄 레어에 해당하는 속 온도 60°C가 될 때까지 구워요.","꺼내서 덮지 않고 7분 두어요.","결 반대 방향으로 최대한 얇게 썰어 따뜻하게 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"US","level":"MEDIUM","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-pezzettidicavalloitalianhorseandtomato","skip":false,"skipReason":null,"title_ko":"페체티 디 카발로(이탈리아식 말고기 토마토 조림)","summary_ko":"'말고기 조각'이라는 뜻의 이탈리아 요리로, 말고기를 토마토 소스에 오래 졸여요.","ingredients":[
+{"name_ko":"말고기","amount_ko":"1kg","note_ko":null,"grams":1000,"optional":false},
+{"name_ko":"토마토 소스","amount_ko":"1L","note_ko":null,"grams":1000,"optional":false},
+{"name_ko":"양파","amount_ko":"적당량","note_ko":"다지기","grams":null,"optional":false},
+{"name_ko":"엑스트라 버진 올리브유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"파슬리","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"당근","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"셀러리","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"고추","amount_ko":"적당량","note_ko":"입맛에 맞게","grams":null,"optional":false},
+{"name_ko":"월계수잎","amount_ko":"2장","note_ko":null,"grams":null,"optional":false}
+],"steps":["말고기를 깍둑썰기해 팬에 양파와 함께 갈색이 될 때까지 볶아요.","토마토 소스를 넣어요.","당근, 파슬리, 셀러리, 월계수잎, 고추를 입맛에 맞게 넣어요.","약불에서(가능하면 토기 냄비에) 익혀요.","위에 뜬 거품을 걷어내고 4시간 끓여요.","직접 만든 빵과 함께 내요."],"tips_ko":[],"servings":null,"minutes":240,"country":"IT","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-pierogiii","skip":false,"skipReason":null,"title_ko":"피에로기 II(폴란드식 만두)","summary_ko":"밀가루 반죽에 양배추 절임이나 치즈 속을 채워 삶아 버터에 부치는 폴란드식 만두예요.","ingredients":[
+{"name_ko":"중력분","amount_ko":"2컵(480ml)","note_ko":null,"grams":250,"optional":false},
+{"name_ko":"달걀","amount_ko":"1개","note_ko":null,"grams":50,"optional":true},
+{"name_ko":"소금","amount_ko":"½작은술","note_ko":null,"grams":3,"optional":false},
+{"name_ko":"물","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"피에로기 속(사워크라우트 또는 치즈 등)","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"버터","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["밀가루와 소금을 체 쳐서 큰 볼에 담아요.","달걀을 포크로 살짝 풀어 밀가루 혼합물에 넣어요.","밀대로 밀 수 있을 만큼 부드럽지만 갈라지거나 부서질 만큼 마르지 않게 물을 넣어 반죽을 만들어요.","밀가루를 뿌린 도마에 반죽을 크래커 두께로 밀어요.","테두리가 있는 큰 유리컵이나 큰 쿠키 커터로 지름 약 7.5~10cm의 원을 잘라요.","원마다 속을 넉넉히 한 숟갈 올리고 반으로 접어 반달 모양으로 만들어요.","손가락으로 가장자리를 꼭꼭 눌러 붙이고, 가장자리를 살살 접으며 눌러 약 6mm 주름 모양을 만들어요.","피에로기를 끓는 소금물에 넣고 위로 떠오를 때까지 삶아요. 구멍 뚫린 국자로 하나씩 조심스럽게 건져요.","스킬렛에 버터를 녹여 피에로기를 황금빛 갈색이 될 때까지 부쳐요.","따뜻하게 또는 차갑게 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"PL","level":"MEDIUM","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-portobelloeggs","skip":false,"skipReason":null,"title_ko":"포토벨로 에그(버섯 달걀 구이)","summary_ko":"큼직한 포토벨로 버섯에 달걀을 채워 구운 요리예요.","ingredients":[
+{"name_ko":"큰 포토벨로 버섯","amount_ko":"4~5개","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"달걀","amount_ko":"3개","note_ko":null,"grams":150,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"올리브유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"파르메산 치즈","amount_ko":"적당량","note_ko":"채 썬 것","grams":null,"optional":false}
+],"steps":["오븐을 175°C로 예열해요.","버섯을 젖은 천으로 닦고 줄기를 떼어 버려요. 겉면에 올리브유를 발라요.","달걀을 소금, 후춧가루와 함께 풀어요.","버섯을 쿠키 시트에 놓고 각각 달걀로 채워요.","파르메산 치즈를 올리고 달걀이 완전히 익을 때까지(약 10분) 구워요."],"tips_ko":[],"servings":null,"minutes":10,"country":"US","level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-potatopie","skip":false,"skipReason":null,"title_ko":"감자 파이","summary_ko":"얇게 썬 감자와 양파를 파이 접시에 켜켜이 담고 퍼프 페이스트리를 덮어 구운 파이예요.","ingredients":[
+{"name_ko":"감자","amount_ko":"454g","note_ko":null,"grams":454,"optional":false},
+{"name_ko":"양파","amount_ko":"약 21g(¾oz)","note_ko":"다지기","grams":21,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"버터","amount_ko":"57g","note_ko":"다지기","grams":57,"optional":false},
+{"name_ko":"퍼프 페이스트리","amount_ko":"적당량","note_ko":"약 3mm 두께로 민 것","grams":null,"optional":false}
+],"steps":["감자 껍질을 벗기고 아주 얇게 썰어요.","파이 접시에 감자를 켜켜이 담고, 각 층 사이에 양파, 소금, 후춧가루를 넣어요.","감자에 물을 조금 뿌리고 잘게 썬 버터를 위에 흩뿌려요.","민 퍼프 페이스트리로 속을 덮어요.","190°C에서 황금빛이 나고 속까지 익을 때까지(약 1시간 30분) 구워요."],"tips_ko":[],"servings":null,"minutes":90,"country":"GB","level":"EASY","category":"BAKING","course":"MAIN","adultOnly":false},
+{"id":"WB-puffpastryi","skip":false,"skipReason":null,"title_ko":"퍼프 페이스트리 I","summary_ko":"버터를 반죽에 켜켜이 접어 넣어 만드는 퍼프 페이스트리예요.","ingredients":[
+{"name_ko":"밀가루","amount_ko":"1kg","note_ko":null,"grams":1000,"optional":false},
+{"name_ko":"버터","amount_ko":"450g","note_ko":null,"grams":450,"optional":false},
+{"name_ko":"찬물","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["버터를 밀가루에 비벼 섞어요.","단단한 반죽이 될 만큼만 물을 섞어요.","반죽을 약 3mm 두께로 밀어요.","반죽 전체에 버터를 한 겹 펴 발라요. 밀가루를 조금 뿌리고 반죽을 접어 버터를 감싼 뒤 다시 밀어요.","반죽을 접어 버터를 층으로 넣는 일을 세 번 반복해요. 버터를 넣은 뒤마다 버터와 반죽이 차갑고 단단하게 유지되도록 최소 15분에서 최대 30분 냉장해요."],"tips_ko":[],"servings":null,"minutes":null,"country":"FR","level":"MEDIUM","category":"BAKING","course":"BREAD","adultOnly":false},
+{"id":"WB-qabulicentralasianricepilaf","skip":false,"skipReason":null,"title_ko":"카불리(중앙아시아식 병아리콩 필라프)","summary_ko":"병아리콩과 쌀, 볶은 양파를 함께 담아 내는 중앙아시아식 필라프예요.","ingredients":[
+{"name_ko":"말린 병아리콩","amount_ko":"500g","note_ko":null,"grams":500,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"붉은 고춧가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"생강 마늘 페이스트","amount_ko":"½작은술","note_ko":null,"grams":3,"optional":false},
+{"name_ko":"쌀","amount_ko":"1kg","note_ko":null,"grams":1000,"optional":false},
+{"name_ko":"쇼트닝","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"양파","amount_ko":"3개","note_ko":"다지기","grams":450,"optional":false},
+{"name_ko":"붉은 고춧가루","amount_ko":"적당량","note_ko":"볶음용","grams":null,"optional":false},
+{"name_ko":"토마토 페이스트","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"강황가루","amount_ko":"¼작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"고수","amount_ko":"½컵(120ml)","note_ko":"다지기","grams":15,"optional":false},
+{"name_ko":"풋고추","amount_ko":"4~5개","note_ko":"반으로 자르기","grams":null,"optional":false}
+],"steps":["병아리콩을 30분 불려요.","병아리콩을 소금, 붉은 고춧가루, 생강 마늘 페이스트와 함께 삶아요. 병아리콩이 익은 뒤 물이 남아 있지 않아야 해요.","물이 남아 있으면 대부분 흡수될 때까지 더 익혀요.","그동안 쌀을 팔팔 끓여요. 불을 최소로 줄이고 뚜껑을 덮어요. 8~10분 익히고 불을 끈 뒤 비슷한 시간 뜸을 들여요.","역시 그동안 팬에 쇼트닝을 달궈요. 양파를 연한 갈색이 될 때까지 볶은 뒤 토마토 페이스트, 소금, 붉은 고춧가루, 강황가루를 넣어요.","볶은 양파 양념, 삶은 병아리콩, 밥을 큰 접시나 냄비에 담아요.","다진 고수와 풋고추로 장식해 뜨겁게 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"AF","level":"MEDIUM","category":"COOKING","course":"RICE","adultOnly":false}
+]

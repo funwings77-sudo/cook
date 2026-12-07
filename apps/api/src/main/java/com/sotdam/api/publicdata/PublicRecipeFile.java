@@ -33,7 +33,12 @@ public record PublicRecipeFile(Integer format, List<SourceMeta> sources, Map<Str
                        // 나라 안 지역(원본에 있을 때) · 출처 테마(RecipeThemes.CODES)
                        String region, List<String> themes,
                        // 출처가 밝힌 1인분 영양(식약처·USDA 등). 있으면 재료로 계산한 추정치 대신 쓴다
-                       OfficialNutrition officialNutrition) {}
+                       OfficialNutrition officialNutrition,
+                       // cover 가 위키미디어 공용 '참고 사진'일 때 저작자·라이선스·원본 주소
+                       CoverCreditIn coverCredit) {}
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record CoverCreditIn(String author, String license, String licenseUrl, String sourceUrl, String site) {}
 
     /** 1인분 기준 공식 영양 — kcal·탄수화물·단백질·지방(g)·나트륨(mg) */
     @JsonIgnoreProperties(ignoreUnknown = true)

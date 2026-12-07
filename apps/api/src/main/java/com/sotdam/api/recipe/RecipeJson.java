@@ -33,6 +33,12 @@ final class RecipeJson {
     }
 
     @Converter
+    static class CoverCreditConv implements AttributeConverter<RecipeDtos.CoverCredit, String> {
+        public String convertToDatabaseColumn(RecipeDtos.CoverCredit v) { return v == null ? null : Json.write(v); }
+        public RecipeDtos.CoverCredit convertToEntityAttribute(String s) { return s == null || s.isBlank() ? null : Json.read(s, RecipeDtos.CoverCredit.class); }
+    }
+
+    @Converter
     static class NutritionConv implements AttributeConverter<RecipeDtos.Nutrition, String> {
         public String convertToDatabaseColumn(RecipeDtos.Nutrition v) { return v == null ? null : Json.write(v); }
         public RecipeDtos.Nutrition convertToEntityAttribute(String s) { return s == null || s.isBlank() ? null : Json.read(s, RecipeDtos.Nutrition.class); }

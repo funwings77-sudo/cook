@@ -15,6 +15,16 @@ export interface RecipeSource {
   url: string;
   attribution?: string; // 표기 문구(출처 띠·출처 화면에 그대로)
   translated?: boolean; // 영어 원문을 솥담이 번역한 레시피("퍼블릭 도메인 레시피를 솥담이 번역했어요")
+  coverCredit?: CoverCredit; // 대표 사진이 '참고 사진'(같은 요리의 자유 라이선스 사진)일 때 — 저작자·라이선스를 꼭 함께 보여 준다
+}
+
+/** 참고 사진(위키미디어 공용)의 저작자·라이선스·원본 주소 */
+export interface CoverCredit {
+  author: string;
+  license: string; // 예: "CC BY-SA 4.0", "Public domain"
+  licenseUrl?: string;
+  sourceUrl: string; // 위키미디어 공용 파일 페이지
+  site: string; // "Wikimedia Commons"
 }
 
 /** 번역 레시피의 원문('원문 보기') */

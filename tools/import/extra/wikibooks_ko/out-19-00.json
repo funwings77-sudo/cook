@@ -1,0 +1,1905 @@
+[
+ {
+  "id": "WB-nigeriancake",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 케이크",
+  "summary_ko": "파운드 케이크를 변형한 나이지리아식 케이크예요. 생일, 기념일, 결혼식 같은 축하 자리에 주로 내요.",
+  "ingredients": [
+   {
+    "name_ko": "말린 과일",
+    "amount_ko": "적당량",
+    "note_ko": "브랜디에 불려 부드럽게",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "브랜디",
+    "amount_ko": "적당량",
+    "note_ko": "말린 과일 불리기용",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕(그래뉴당)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "바닐라",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "박력분(플레인 밀가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "베이킹파우더",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "말린 과일을 브랜디에 담가 통통해질 때까지 불려요.",
+   "볼에 버터와 설탕을 넣고 가볍고 보슬보슬해질 때까지 크림처럼 섞어요.",
+   "다른 볼에 달걀을 깨서 잘 풀어요. 버터 크림이 완성되면 달걀을 넣고 완전히 섞어요.",
+   "바닐라 추출물이나 다른 향료를 넣고 주걱으로 골고루 섞어요.",
+   "브랜디에 불린 말린 과일을 브랜디째 넣어 섞어요.",
+   "오븐을 150°C로 예열해요.",
+   "밀가루와 베이킹파우더를 잘 섞어 체에 쳐요. 반죽에 조금씩 넣으면서 한 방향으로 저어 공기를 머금게 해요.",
+   "케이크 틀에 버터를 바르고 밀가루를 뿌려 반죽이 달라붙지 않게 해요.",
+   "반죽을 틀에 붓고, 작업대에 틀을 몇 번 가볍게 두드려 표면을 평평하게 해요.",
+   "예열한 오븐에 넣고 케이크가 부풀고 가운데 꽂은 꼬치나 칼에 반죽이 묻어나지 않을 때까지 구워요.",
+   "오븐에서 꺼내 5분 식혀요.",
+   "틀에서 빼서 실온까지 완전히 식혀요.",
+   "원하는 대로 장식하거나, 오래 두려면 냉동 보관해요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": true
+ },
+ {
+  "id": "WB-nigeriancarrotpudding",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 당근 푸딩",
+  "summary_ko": "당근에 우유와 땅콩을 넣어 만드는 간단한 디저트예요. 아침 식사로 먹기도 해요.",
+  "ingredients": [
+   {
+    "name_ko": "당근",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서 깍둑썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "땅콩",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "냄비에 당근과 우유를 넣고 센 불에 올려요. 끓어오르면 당근이 부드러워질 때까지 뭉근히 끓여요.",
+   "땅콩을 넣고 부드러워질 때까지 더 끓여요.",
+   "불에서 내려 설탕을 넣고 완전히 녹을 때까지 저어요.",
+   "설탕이 녹도록 냄비를 다시 불에 올려 몇 분 데워요.",
+   "불을 끄고 뚜껑 있는 용기에 옮겨 담아요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigeriancarrotstew",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 당근 스튜",
+  "summary_ko": "토마토 스튜 대신 당근으로 만드는 토마토 없는 스튜예요. 나이지리아에서는 흔하지 않지만 맛이 좋아요.",
+  "ingredients": [
+   {
+    "name_ko": "고기",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고형 육수(스톡 큐브)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "통째로",
+    "note_ko": "껍질을 벗겨 고기 삶기용",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "당근",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "당근 양과 같은 양, 깍둑썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식물성 기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생강",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "월계수 잎",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "나이지리아 카레 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "타임",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "고기에 소금, 후추, 고형 육수를 넣어 간해요. 통양파와 함께 냄비에 넣고 물을 잠기게 부어 아주 부드러워질 때까지 삶아요.",
+   "고기를 건지고 삶은 국물은 따로 남겨 둬요.",
+   "고기를 작게 썰어 기름에 모든 면이 노릇해지도록 튀기듯 볶아요.",
+   "당근을 썰어요. 냄비에 당근, 고추, 같은 양의 깍둑썬 양파를 넣고 물을 잠기게 부어 당근이 부드러워질 때까지 끓여요. 물을 따라 버리고 채소를 곱게 갈아 퓌레로 만들어요.",
+   "팬에 식물성 기름 2큰술을 달구고 다진 양파, 생강, 마늘을 넣어 1분 볶아요.",
+   "갈아 둔 채소 퓌레를 넣고 중불에서 10분 익혀요.",
+   "월계수 잎을 넣고 카레 가루, 타임, 소금, 고형 육수 2개로 간해요.",
+   "남겨 둔 고기 육수를 원하는 농도가 될 만큼 넣고 저어요. 뚜껑을 덮고 가끔 저으며 10분 끓여요.",
+   "볶은 고기를 넣고 5분 뭉근히 끓여요.",
+   "필요하면 간을 맞추고 월계수 잎을 건져요.",
+   "불에서 내려 삶은 밥이나 다른 곁들임과 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigerianchickenfriedrice",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 치킨 볶음밥",
+  "summary_ko": "간장, 밥, 양념한 닭고기, 색색의 채소로 만드는 간단하고 빠른 볶음밥이에요. 카레나 강황을 쓰는 일반 나이지리아 볶음밥과는 다른 종류예요.",
+  "ingredients": [
+   {
+    "name_ko": "닭고기",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식물성 기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "흰쌀",
+    "amount_ko": "적당량",
+    "note_ko": "씻지 않은 생쌀 기준",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "닭 육수",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생강",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "완두콩",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "껍질콩(그린빈)",
+    "amount_ko": "적당량",
+    "note_ko": "썰어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "당근",
+    "amount_ko": "적당량",
+    "note_ko": "썰어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스위트콘",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "간장",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "후춧가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "쪽파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "닭고기에 간을 해 부드러워질 때까지 익혀요. 잘게 찢어 기름에 살짝 볶은 뒤 따로 둬요.",
+   "쌀을 닭 육수에 넣어 밥을 지은 뒤 실온으로 식혀요.",
+   "프라이팬에 기름을 조금 두르고 달궈요. 달걀을 풀어 넣고 익힌 뒤 꺼내 따로 둬요.",
+   "뜨거운 팬에 기름을 조금 더 두르고 생강, 마늘, 양파를 넣어 2분 동안 향이 날 때까지 볶아요.",
+   "나머지 채소를 넣고 부드러워질 때까지 5분 볶아요. 간장 1큰술을 넣고 후춧가루로 간해요.",
+   "밥을 넣고 간장 몇 큰술을 더 넣어 잘 섞어요.",
+   "찢은 닭고기를 넣고 잘 버무려 모든 재료가 따뜻해지게 해요.",
+   "불에서 내려 다진 쪽파를 얹어요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "RICE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigerianchickenpeppersoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 치킨 페퍼 수프",
+  "summary_ko": "나이지리아 전통 페퍼 수프를 닭고기로 만든 매콤한 수프예요.",
+  "ingredients": [
+   {
+    "name_ko": "닭고기",
+    "amount_ko": "적당량",
+    "note_ko": "한입 크기로 썰어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "타임",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "에후(칼라바시 너트메그)",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 벗겨 갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "붉은 양파",
+    "amount_ko": "적당량",
+    "note_ko": "4등분",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "타타셰(붉은 파프리카)",
+    "amount_ko": "적당량",
+    "note_ko": "썰어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "하바네로 고추",
+    "amount_ko": "적당량",
+    "note_ko": "썰어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "센트 리프(향미 잎)",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "파슬리",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "닭고기를 아주 깨끗이 씻어요. 냄비에 담고 타임, 칼라바시 너트메그, 원하는 다른 양념을 넣어 잘 섞어요.",
+   "4등분한 양파를 넣고 재료가 잠기도록 물을 부어요. 끓어오르면 닭고기가 부드러워질 때까지 뭉근히 끓여요.",
+   "양파 조각은 건져서 버려요. 썬 타타셰와 하바네로, 센트 리프, 파슬리를 넣고 5분 이내로 끓여요.",
+   "소금으로 간해요.",
+   "흰밥이나 아기디와 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigerianchickenwithcoconutsauce",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 코코넛 소스 치킨",
+  "summary_ko": "닭고기에 코코넛 소스를 곁들이는, 만들기 쉽고 맛있는 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "닭고기",
+    "amount_ko": "적당량",
+    "note_ko": "조각으로 썰어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "나이지리아 카레 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "깍둑썰기, 닭고기 양념용",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생강",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "타임",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "넛메그 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고형 육수(스톡 큐브)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘 페이스트",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "깍둑썰기, 소스용",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "당근",
+    "amount_ko": "적당량",
+    "note_ko": "깍둑썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "완두콩",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "코코넛 밀크",
+    "amount_ko": "적당량",
+    "note_ko": "생 코코넛 밀크 또는 통조림",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "닭고기에 소금, 후추, 카레 가루, 양파, 생강, 타임, 넛메그, 고형 육수를 넣어 잘 버무리고 약 1시간 재워 간이 배게 해요.",
+   "닭고기를 냄비에 옮겨 물이나 기름 없이 10분 익혀요.",
+   "물을 조금 넣고 섞어 끓여요. 국물이 조금 남을 때까지 뭉근히 끓여요.",
+   "다른 냄비를 중불에 달궈요. 마늘 페이스트와 깍둑썬 양파를 넣고 채소를 넣은 뒤 소금, 후추, 타임, 고형 육수, 카레 가루로 간해요.",
+   "닭고기를 익히고 나온 육수를 1컵(240ml) 이하로 넣고 저어요. 익힌 닭고기를 넣고 코코넛 밀크를 넣어요. 소스가 크림 같은 질감이 되고 위에 기름이 떠오를 때까지 10분 끓여요.",
+   "간을 보고 필요하면 맞춰요. 삶은 흰밥과 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigerianchinchin",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 친친",
+  "summary_ko": "나이지리아에서 유명한 달콤한 튀김 과자예요. 가나에서는 짭짤한 버전이 더 인기가 많아요.",
+  "ingredients": [
+   {
+    "name_ko": "박력분(플레인 밀가루)",
+    "amount_ko": "적당량",
+    "note_ko": "체에 쳐서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "넛메그",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마가린",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "연유(무가당 농축 우유)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식물성 기름",
+    "amount_ko": "적당량",
+    "note_ko": "튀김용",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "볼에 밀가루를 체에 치고 설탕과 넛메그를 넣어 골고루 섞어요.",
+   "분유를 쓴다면 이때 넣어요.",
+   "큰술로 마가린을 조금씩 떠서 밀가루에 넣고, 마가린이 골고루 퍼지도록 비벼 섞어요.",
+   "마가린을 섞은 가루에 연유와 물을 넣고 반죽이 되기 시작할 때까지 버무려요.",
+   "손으로 매끈한 공 모양이 될 때까지 치대요. 필요하면 물을 더 넣어 매끈한 반죽을 만들어요.",
+   "반죽을 덮어 10분 쉬게 해요.",
+   "밀대로 반죽을 5mm 두께로 밀어요.",
+   "원하는 모양과 크기로 잘라요.",
+   "냄비에 식물성 기름을 달궈요. 반죽 조각을 넣고 계속 저으며 연한 갈색이 될 때까지 튀겨요.",
+   "튀긴 것을 기름에서 건져 체에 올려 기름기를 빼요.",
+   "기름이 빠지면 평평한 쟁반에 펼쳐 빨리 말리고 식혀요.",
+   "밀폐 용기에 보관해요."
+  ],
+  "tips_ko": [
+   "5mm 이하 두께라면 원하는 모양으로 자유롭게 잘라도 돼요.",
+   "진짜 친친의 맛을 내려면 넛메그가 꼭 필요해요.",
+   "자른 반죽에 덧가루를 살짝 뿌리면 서로 달라붙지 않아요. 너무 많이 뿌리면 튀길 때 기름이 거품이 많이 일어 눅눅해져요.",
+   "튀김 기름은 아주 뜨거워야 해요. 기름이 미지근하면 눅눅해지고 거품도 생겨요.",
+   "기름을 넉넉히 쓰고 한꺼번에 너무 많이 넣지 마세요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigeriancoconutrice",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 코코넛 라이스",
+  "summary_ko": "흰쌀을 코코넛 밀크에 불리거나 코코넛 플레이크와 함께 지어 만드는 밥이에요.",
+  "ingredients": [
+   {
+    "name_ko": "코코넛 오일",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "붉은 양파",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "카레 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "적당량",
+    "note_ko": "썰어서",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "타타셰(붉은 파프리카)",
+    "amount_ko": "적당량",
+    "note_ko": "썰어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고형 육수(스톡 큐브)",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "단고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "코코넛 밀크",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "쌀",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "냄비에 코코넛 오일을 달궈요. 슬라이스한 양파를 넣고 색이 옅어질 때까지 볶아요.",
+   "카레 가루, 썬 토마토, 후추나 고추, 소금, 타타셰, 건새우 가루, 고형 육수, 단고추를 넣고 저으며 5분 익혀요.",
+   "코코넛 밀크와 쌀을 넣고 쌀이 부드러워질 때까지 약 45분 익혀요.",
+   "구운 닭고기, 튀긴 생선, 소고기 중 하나와 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "RICE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigerianconcoctionrice",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 콘콕션 라이스",
+  "summary_ko": "졸로프 라이스와 비슷한 나이지리아 전통 밥 요리예요. 무이무이, 튀긴 플랜틴, 닭고기 등과 자주 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "말린 생선(드라이피시)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스톡피시(말린 대구)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "깍둑썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고형 육수(스톡 큐브)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마른 고추",
+    "amount_ko": "적당량",
+    "note_ko": "갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "이루(발효 로커스트빈)",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "장립종 흰쌀",
+    "amount_ko": "적당량",
+    "note_ko": "반쯤 익혀 물을 뺀 것",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "센트 리프(향미 잎)",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서 썰기",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "말린 생선과 스톡피시를 따뜻한 물에 부드러워질 때까지 불려요. 깨끗이 손질해 작게 잘라요.",
+   "냄비에 말린 생선, 스톡피시, 깍둑썬 양파, 고형 육수를 넣고 재료가 잠기도록 물을 부어요. 부드러워질 때까지 뭉근히 끓여요.",
+   "건새우 가루, 팜유, 간 고추, 이루를 넣어요. 필요하면 물을 더 넣고 뚜껑을 덮어 7분 동안 팜유가 다른 재료와 잘 섞이도록 뭉근히 끓여요.",
+   "반쯤 익힌 쌀과 센트 리프를 넣어요. 필요하면 재료가 잠기게 물을 더 넣고 국물이 모두 증발할 때까지 뭉근히 끓여요.",
+   "불에서 내려 잘 저어요.",
+   "튀긴 플랜틴, 무이무이, 구운 닭고기나 소고기와 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "RICE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigeriancornporridgeandbeans",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 옥수수 콩죽(아달루)",
+  "summary_ko": "요루바어로 아달루라 부르는, 콩과 옥수수로 만드는 나이지리아 전통 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "스위트콘",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 콩",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고형 육수(스톡 큐브)",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "통조림 옥수수라면 국물을 따라 버려요. 생옥수수라면 알갱이를 칼로 잘라내요.",
+   "콩에서 이물질을 골라내고 씻어 냄비에 담아요.",
+   "콩이 잠기게 물을 붓고 양파를 쓴다면 함께 넣어요. 끓어오르면 콩이 부드러워질 때까지 익혀요.",
+   "옥수수 알갱이, 건새우 가루, 후추, 고형 육수를 넣고 옥수수가 부드러워질 때까지 뭉근히 끓여요.",
+   "약 12분 뒤에 잘 저어요. 팜유와 소금을 넣고 몇 분 더 뭉근히 끓여요.",
+   "그릇에 담아 내요."
+  ],
+  "tips_ko": [
+   "생옥수수를 쓸 때는 부드러워지는 데 시간이 걸리므로 처음 콩을 삶을 때 함께 넣어요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigeriancornedbeefstew",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 콘드비프 스튜",
+  "summary_ko": "흰밥이나 파스타와 함께 먹으면 특히 맛있는 나이지리아식 콘드비프 스튜예요.",
+  "ingredients": [
+   {
+    "name_ko": "식물성 기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "통조림 콘드비프",
+    "amount_ko": "적당량",
+    "note_ko": "조각으로 썰어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "폰모(소가죽 요리)",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "타임",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": "갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "카레 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "나이지리아 토마토 스튜",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "냄비에 식물성 기름을 조금 달궈요. 슬라이스한 양파를 넣고 부드러워질 때까지 볶아요.",
+   "콘드비프를 넣고 덩어리를 풀어 주며 색이 옅어질 때까지 볶아요.",
+   "폰모를 쓴다면 이때 넣어요. 고기와 양파가 겨우 잠길 만큼 물을 넣고, 고기가 완전히 익을 때까지 뭉근히 끓여요.",
+   "타임, 조미료 큐브, 후추, 카레 가루, 건새우 가루, 토마토 스튜를 넣고 소금으로 간해요.",
+   "잘 저은 뒤 뚜껑을 덮고 걸쭉하게 완성될 때까지 몇 분 뭉근히 끓여요.",
+   "그릇에 담아 내요."
+  ],
+  "tips_ko": [
+   "원하면 익힌 고기, 생선, 달걀을 함께 넣어도 돼요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigeriancottonseedsoupobekoowu",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 목화씨 수프(오베 쿠우)",
+  "summary_ko": "오베 쿠우 또는 오페 오루루라고도 하는 수프로, 나이지리아 온도 지역 사람들이 주로 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "목화씨",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "기름야자 열매",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "나이지리아 훈제 생선 또는 말린 생선",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "야생 고기(부시미트)",
+    "amount_ko": "적당량",
+    "note_ko": "조각으로 썰어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "이루(발효 로커스트빈)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "적당량",
+    "note_ko": "생것을 갈아 페이스트로",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마른 고추",
+    "amount_ko": "적당량",
+    "note_ko": "갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "시금치",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서 채 썰기",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "섬유가 붙은 통 목화씨를 쓴다면 이물질을 골라내요. 목화씨를 뜨거운 물과 함께 갈아 잘 섞은 뒤 체에 걸러 목화씨 우유를 만들어요.",
+   "기름야자 열매를 씻어 부드러워질 때까지 물에 삶아요. 부드러워진 열매를 찧어 따뜻한 물과 섞고 걸러 기름기 있는 즙을 얻어요.",
+   "야자 열매즙을 냄비에서 끓여요. 목화씨 우유를 넣고 거품이 사라질 때까지 끓여요.",
+   "훈제 생선, 고기, 건새우 가루, 이루, 다진 양파, 간 토마토, 간 고추, 조미료 큐브를 넣어요. 저으며 최소 23분 뭉근히 끓여요.",
+   "시금치를 넣고 잠깐 끓여요. 필요하면 간을 맞춰요.",
+   "불에서 내려 원하는 스왈로(곁들임 반죽 음식)와 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigeriancreampotatosalad",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 크림 감자 샐러드",
+  "summary_ko": "감자, 양배추, 드레싱으로 만드는 차가운 샐러드예요. 나이지리아에서 흔하진 않지만 색다른 샐러드예요.",
+  "ingredients": [
+   {
+    "name_ko": "감자",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "삶은 달걀",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 벗겨 썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "크림",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "렐리시",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "머스터드",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마요네즈",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양배추",
+    "amount_ko": "적당량",
+    "note_ko": "채 썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "감자를 소금물에 넣고 감자 크기에 따라 부드러워질 때까지 약 15분 삶아요. 물을 빼고 식혀요.",
+   "감자 껍질을 벗기고 작게 썰어요.",
+   "감자, 썬 달걀, 크림, 양파, 렐리시, 머스터드, 마요네즈, 양배추, 마늘, 소금, 후추를 함께 섞어요.",
+   "차가워질 때까지 냉장고에 두었다가 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SALAD",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigeriancustard",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 커스터드",
+  "summary_ko": "나이지리아에서 아침으로 많이 먹는 음식이에요. 아카무(팝)나 오기 대신 먹기도 하고, 빵이나 아카라와 함께 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "커스터드 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "찬물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "끓는 물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "그릇에 커스터드 가루를 담고 찬물을 조금 넣어 덩어리 없이 매끈하게 저어요.",
+   "끓는 물을 조금씩 넣으며 저어요.",
+   "커스터드가 굳도록 두어요. 너무 되거나 단단하면 물을 넣어 원하는 농도로 맞춰요.",
+   "우유와 설탕을 넣고 저어요.",
+   "그릇에 담아 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigeriandambuncouscous",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 담분 쿠스쿠스",
+  "summary_ko": "나이지리아 북부 요리로, 항상 찐다는 점이 특징이에요. 채소를 듬뿍 얹어 맛있고 영양도 풍부하며 보통 단품으로 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "소고기",
+    "amount_ko": "적당량",
+    "note_ko": "조각으로 썰어서",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "쿠스쿠스",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식물성 기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "모링가 잎(조갈레)",
+    "amount_ko": "적당량",
+    "note_ko": "썰어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "파프리카",
+    "amount_ko": "적당량",
+    "note_ko": "강판에 갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스카치 보닛 고추",
+    "amount_ko": "적당량",
+    "note_ko": "강판에 갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생 완두콩",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "쪽파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "당근",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 벗겨 썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "오이",
+    "amount_ko": "적당량",
+    "note_ko": "얇게 썰기",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "고기를 깨끗이 씻어 삶은 뒤 따로 둬요.",
+   "쿠스쿠스에 소금, 식물성 기름, 물 한 방울을 섞어요. 이 혼합물을 찜기 바구니나 체에 옮겨요.",
+   "냄비에 물을 몇 cm 높이로 끓여요. 쿠스쿠스를 담은 찜기 바구니를 올리고 뚜껑을 덮어 몇 분 쪄요.",
+   "모링가 잎을 쿠스쿠스에 넣어요. 뚜껑을 덮고 잠시 더 쪄요.",
+   "소스팬에 식물성 기름을 얇게 두르고 달궈요. 다진 양파를 넣고 황금빛 갈색이 될 때까지 볶아요. 파프리카, 고추, 완두콩, 쪽파, 당근을 넣어요.",
+   "채소에 조미료 큐브와 소금으로 간해요. 익힌 고기를 넣고 함께 볶아요.",
+   "쿠스쿠스를 채소와 고기에 조금씩 섞어 넣어요. 약 5분 더 쪄요.",
+   "불에서 내려 접시에 옮기고 오이 슬라이스를 얹어요.",
+   "뜨거울 때 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "RICE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigeriandodofriedripeplantain",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 도도(튀긴 잘 익은 플랜틴)",
+  "summary_ko": "잘 익은 플랜틴을 튀긴 나이지리아 요리예요. 졸로프 라이스, 쌀과 콩, 콩죽과 자주 곁들여요.",
+  "ingredients": [
+   {
+    "name_ko": "잘 익은 플랜틴",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후춧가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식물성 기름",
+    "amount_ko": "적당량",
+    "note_ko": "튀김용",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "잘 익은 플랜틴을 작게 썰어요. 소금과 후추로 입맛에 맞게 간해 버무려요.",
+   "프라이팬에 기름을 몇 cm 높이로 달궈요. 플랜틴 조각을 넣고 모든 면이 황금빛 갈색이 될 때까지 튀겨요.",
+   "졸로프 라이스나 콩죽과 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigeriandryfishpeppersoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 말린 생선 페퍼 수프",
+  "summary_ko": "매콤한 나이지리아 요리예요. 에바, 아말라, 밀, 쌀, 얌, 흰 아기디 같은 스왈로(곁들임 반죽 음식)와 함께 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "말린 생선(드라이피시)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고형 육수(스톡 큐브)",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "카메룬 고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우지자 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우타지 잎",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "말린 생선을 끓는 물에 씻어요.",
+   "냄비에 말린 생선, 슬라이스한 양파, 소금, 고형 육수, 카메룬 고추를 넣어요. 물을 잠기게 붓고 끓여요. 생선이 부드러워지고 물이 국물이 될 때까지 뭉근히 끓여요.",
+   "우지자 가루, 건새우 가루, 팜유, 우타지 잎을 넣어요. 원하면 물을 더 넣어요.",
+   "뜨거울 때 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigeriandryfishstew",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 말린 생선 스튜",
+  "summary_ko": "적은 비용으로도 만들 수 있는, 나이지리아에서 인기 있는 간단한 스튜예요.",
+  "ingredients": [
+   {
+    "name_ko": "토마토",
+    "amount_ko": "적당량",
+    "note_ko": "갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 생선(드라이피시)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "조미료 큐브(스톡 큐브)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "땅콩기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "믹스 허브",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "센트 리프(향미 잎)",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "냄비에 갈아 둔 토마토, 양파, 고추를 넣고 센 불에서 물기가 모두 날아갈 때까지 끓여요.",
+   "다른 냄비에 말린 생선, 다진 양파, 소금, 조미료 큐브를 넣고 약 20분 동안 물기가 없어질 때까지 익혀요. 생선 뼈를 발라요.",
+   "팬에 기름을 달궈 양파, 마늘, 믹스 허브, 소금, 조미료 큐브를 넣고 약 7분 저으며 익혀요.",
+   "건새우 가루를 넣고 불을 꺼요.",
+   "볶은 생선과 양파를 익힌 토마토에 넣고 기름을 더해 약 15~20분 잘 볶아요. 센트 리프를 넣고 불을 꺼요.",
+   "삶은 얌, 흰밥, 삶은 플랜틴과 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigeriandryfishandpumpkinleaf",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 말린 생선과 호박잎 요리",
+  "summary_ko": "말린 생선과 호박잎(우그우)을 팜유로 볶듯 익혀 만드는 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생 고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 생선(드라이피시)",
+    "amount_ko": "적당량",
+    "note_ko": "손질해서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "고형 육수(스톡 큐브)",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "포타시(식용 칼륨염)",
+    "amount_ko": "적당량",
+    "note_ko": "갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "뜨거운 물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "나이지리아 호박잎(우그우)",
+    "amount_ko": "적당량",
+    "note_ko": "채 썰기",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "양파, 고추, 건새우 가루를 굵게 갈아요.",
+   "간 재료를 냄비에 옮겨 중불에서 5분 익혀요.",
+   "말린 생선, 소금, 고형 육수를 넣어요.",
+   "포타시에 뜨거운 물을 조금과 팜유를 섞어요.",
+   "포타시 혼합물을 냄비에 넣고 몇 분 익혀요.",
+   "우그우 잎을 넣고 2분 뭉근히 끓여요.",
+   "뜨거울 때 삶은 얌이나 삶은 플랜틴과 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigerianeditansoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 에디탄 수프",
+  "summary_ko": "나이지리아 에픽 사람들이 먹는 채소 수프예요. 쓴맛이 나는 잎채소 에디탄으로 만들어요. 만드는 방법은 아팡 수프와 비슷하지만 맛은 달라요.",
+  "ingredients": [
+   {
+    "name_ko": "고기",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브",
+    "amount_ko": "적당량",
+    "note_ko": "부숴서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "씻기용과 간 맞추기용",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스톡피시(말린 대구)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 생선(드라이피시)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "에디탄 잎",
+    "amount_ko": "적당량",
+    "note_ko": "얇게 썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "워터리프",
+    "amount_ko": "적당량",
+    "note_ko": "곱게 다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "고기에 후추, 조미료 큐브, 소금으로 간해요.",
+   "간한 고기와 다진 양파를 냄비에 넣고 물을 잠기게 부어 고기가 반쯤 익을 때까지 익혀요.",
+   "스톡피시와 말린 생선을 넣어요. 고기가 익고 생선이 부드러워질 때까지 익혀요. 진한 국물이 조금 남아 있어야 해요.",
+   "물을 끓여 소금을 넣어요. 뜨거운 소금물로 에디탄 잎을 씻고, 체에 올려 짜서 물기를 빼요. 잎에서 쓴맛이 사라질 때까지 이 과정을 반복해요.",
+   "고기가 익으면 워터리프를 냄비에 넣고 약 3분 익혀요.",
+   "물기를 뺀 에디탄 잎을 넣고 저은 뒤 뚜껑을 덮어 약 5분 익혀요.",
+   "팜유와 건새우 가루를 넣어요. 조미료 큐브, 후추, 소금으로 입맛에 맞게 간해요.",
+   "원하는 스왈로(곁들임 반죽 음식)와 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ }
+]

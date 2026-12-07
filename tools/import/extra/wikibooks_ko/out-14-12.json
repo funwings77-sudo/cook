@@ -1,0 +1,19 @@
+[
+{"id":"WB-kroppkakorswedishpotatoandporkdumplings","skip":false,"skipReason":null,"title_ko":"크롭카코르(스웨덴식 감자 돼지고기 만두)","summary_ko":"으깬 감자 반죽에 돼지고기와 베이컨 속을 넣어 삶은 스웨덴 전통 요리예요. 버터와 링곤베리 잼을 곁들여요.","ingredients":[
+{"name_ko":"삶은 감자","amount_ko":"1kg","note_ko":"으깨기","grams":1000,"optional":false},
+{"name_ko":"달걀노른자","amount_ko":"2개","note_ko":null,"grams":40,"optional":false},
+{"name_ko":"중력분","amount_ko":"1과 1/4컵(300ml)","note_ko":null,"grams":155,"optional":false},
+{"name_ko":"소금","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"양파","amount_ko":"1개","note_ko":"잘게 다지기","grams":150,"optional":false},
+{"name_ko":"훈제 햄","amount_ko":"100g","note_ko":"깍둑썰기","grams":100,"optional":false},
+{"name_ko":"베이컨","amount_ko":"100g","note_ko":"깍둑썰기","grams":100,"optional":false},
+{"name_ko":"백후추","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"올스파이스","amount_ko":"약간","note_ko":null,"grams":null,"optional":true},
+{"name_ko":"녹인 버터와 링곤베리 또는 크랜베리 잼","amount_ko":"곁들임용","note_ko":null,"grams":null,"optional":false}],
+"steps":["으깬 감자를 작업대에 쌓고 가운데를 우묵하게 만들어요.","우묵한 곳에 노른자, 밀가루, 소금을 넣고 재빨리 반죽해요. 너무 오래 치대면 반죽이 질겨져요. 몇 분 쉬게 해요.","양파를 투명해질 때까지 볶아요. 베이컨과 햄을 넣고 색이 날 때까지 익혀요. 후추로 간해요.","반죽을 굵은 통 모양으로 빚어 두껍게 썰고, 각 조각 가운데를 우묵하게 눌러요.","양파와 고기 속을 우묵한 곳에 올리고 다른 반죽 조각으로 덮어요. 가장자리를 눌러 붙이고 공 모양으로 굴려요.","소금 넣은 끓는 물에 공을 넣고 떠오를 때까지 약 10~12분 삶아요. 한꺼번에 너무 많이 넣으면 잘 안 떠오르니 조심해요.","구멍 뚫린 국자로 건져 따뜻한 접시에 담아요.","녹인 버터, 링곤베리나 크랜베리 잼과 함께 뜨겁게 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"SE","level":"MEDIUM","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-krummelpapsouthafricanmaizeporridge","skip":false,"skipReason":null,"title_ko":"크룸멜팝(남아프리카 옥수수죽)","summary_ko":"옥수수 가루를 부스러기 모양으로 오래 쪄 익힌 남아프리카의 옥수수죽이에요. 아침에는 우유, 버터, 설탕과, 저녁에는 그레이비와 함께 먹어요.","ingredients":[
+{"name_ko":"소금","amount_ko":"1작은술","note_ko":null,"grams":6,"optional":false},
+{"name_ko":"뜨거운 물","amount_ko":"250ml","note_ko":"필요하면 더","grams":250,"optional":false},
+{"name_ko":"옥수수 가루","amount_ko":"700ml","note_ko":null,"grams":450,"optional":false}],
+"steps":["큰 냄비(밥 짓는 냄비)에 옥수수 가루와 소금을 섞어요.","뜨거운 물의 1/3을 넣고 포크로 섞어 작은 알갱이나 부스러기를 만들어요.","물을 아주 조금씩 더 넣으며 저어요. 물을 너무 많이 넣지 마세요.","냄비를 약불에 올리고 뚜껑을 덮어요. 10분마다 포크로 저으며 익혀요. 뚜껑은 계속 덮어 두세요. 옥수수를 익히는 건 수증기예요.","35분 뒤 맛을 보고 다 익었는지 확인해요. 아직 옥수수 맛이 나면 계속 익혀요. 이 죽은 너무 익혀도 괜찮지만 타지는 않게 해야 해요. 익히는 데 약 50분 걸려요."],"tips_ko":[],"servings":null,"minutes":50,"country":"ZA","level":"EASY","category":"COOKING","course":"RICE","adultOnly":false}
+]

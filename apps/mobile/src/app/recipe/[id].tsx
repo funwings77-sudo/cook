@@ -212,6 +212,7 @@ function RecipeBody({ r, fromCache, paid, reload }: { r: RecipeDetail; fromCache
           </View>
           <View style={styles.heroBadges} pointerEvents="none">
             <SponsorBadge sponsor={r.sponsor} overlay />
+            {src?.coverCredit ? <SoftBadge label={t("참고 사진")} onPhoto /> : null}
             <View style={{ flex: 1 }} />
             <SoftBadge label={timeLabel} icon="time-outline" onPhoto />
           </View>
@@ -611,6 +612,16 @@ function RecipeBody({ r, fromCache, paid, reload }: { r: RecipeDetail; fromCache
                     {src.kind === "OPEN_LICENSE" ? (
                       <Text variant="caption" color={p.muted}>
                         {t("라이선스: {license}", { license: src.license })}
+                      </Text>
+                    ) : null}
+                    {src.coverCredit ? (
+                      <Text
+                        variant="caption"
+                        color={p.muted}
+                        accessibilityRole="link"
+                        onPress={() => Linking.openURL(src.coverCredit!.sourceUrl).catch(() => undefined)}
+                      >
+                        {t("참고 사진")} · {t("같은 요리의 참고 사진이에요")} · {src.coverCredit.author} · {src.coverCredit.license} · {src.coverCredit.site} ↗
                       </Text>
                     ) : null}
                   </>

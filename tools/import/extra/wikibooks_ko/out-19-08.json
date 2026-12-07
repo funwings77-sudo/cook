@@ -1,0 +1,1583 @@
+[
+ {
+  "id": "WB-ukazisoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "우카지 수프",
+  "summary_ko": "오카지 잎과 워터리프로 끓이는 이그보 수프예요. 아팡 수프와 비슷하지만 오카지 수프가 더 걸쭉해요.",
+  "ingredients": [
+   {
+    "name_ko": "고기",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "말린 생선(드라이피시)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고형 육수(스톡 큐브)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "아차라",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "오카지 잎",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "고기와 생선을 고형 육수와 함께 물에 넣고 고기가 부드러워질 때까지 삶아요.",
+   "팜유와 후추를 넣어요. 노랗게 될 때까지 익혀요.",
+   "불을 줄여요. 아차라와 건새우 가루를 넣어요. 고형 육수와 소금으로 간하고 5분 더 익혀요.",
+   "오카지 잎을 넣고 3분 익혀요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-ukodourhoboyamandplantainpeppersoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "우코도(우르호보 얌 플랜틴 페퍼 수프)",
+  "summary_ko": "나이지리아 이소코와 우르호보 사람들의 매콤한 얌과 플랜틴 수프예요. 재료를 시장에서 쉽게 살 수 있어 저렴하고 구하기 쉬워요. 취향에 따라 걸쭉하게도 묽게도 끓여요.",
+  "ingredients": [
+   {
+    "name_ko": "얌",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 벗겨 덩어리로",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "덜 익은 플랜틴",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 벗겨 덩어리로",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "페퍼 수프 향신료",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "카메룬 고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "센트 리프(에피린)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "염소고기",
+    "amount_ko": "적당량",
+    "note_ko": "작게 썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식물성 기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브(스톡 큐브)",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "얌과 플랜틴 덩어리를 헹궈요.",
+   "냄비에 물을 부어 뭉근히 끓여요. 수프를 걸쭉하게 하려면 물을 적게, 묽게 하려면 많이 넣어요.",
+   "페퍼 수프 향신료, 카메룬 고추, 센트 리프를 넣어요.",
+   "염소고기와 식물성 기름을 넣어요. 뚜껑을 덮고 약 5분 뭉근히 끓여요.",
+   "얌과 플랜틴 조각, 조미료 큐브를 넣어요. 부드러워질 때까지 익혀요.",
+   "소금으로 간을 맞춰 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-ukpookanigeriancornpudding",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "우크포 오카(나이지리아 옥수수 푸딩)",
+  "summary_ko": "나이지리아 델타주 이카 이보 사람들이 즐겨 먹는 옥수수 별미예요. 니 오카, 에코키, 사팔라, 이그반쿠 오카라고도 해요.",
+  "ingredients": [
+   {
+    "name_ko": "옥수수",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생 고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "옥수수, 고추, 양파, 건새우 가루를 물 조금과 함께 갈아요.",
+   "혼합물을 볼에 옮기고 소금과 팜유를 입맛에 맞게 넣어 저어요.",
+   "혼합물을 틀에 부어요. 끓는 물에 올려 45분 쪄요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-unripeplantainporridge",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "덜 익은 플랜틴 죽",
+  "summary_ko": "덜 익은 플랜틴과 채소로 만드는 나이지리아 요리로, 이그보 사람들이 주로 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "덜 익은 플랜틴",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 벗겨 슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스톡피시(말린 대구)",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "생선",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우그우(호박잎)",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서 다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "폰모(소가죽)",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "슬라이스한 플랜틴, 조미료 큐브, 생선, 건새우 가루, 후추를 냄비에 살살 섞어요. 플랜틴이 으깨지지 않게 해요.",
+   "재료와 같은 높이까지 물을 부어요. 젓지 않고 끓여요.",
+   "소금과 팜유를 넣어요. 모두 익고 플랜틴이 부드러워질 때까지 뭉근히 끓여요.",
+   "우그우 잎을 넣고 뚜껑을 덮어 익도록 둬요.",
+   "불에서 내려 몇 분 두었다가 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-unripeplantainandpotatoporridge",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "덜 익은 플랜틴 고구마 죽",
+  "summary_ko": "덜 익은 플랜틴, 고구마, 우그우로 만드는 나이지리아 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "파프리카",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "갈기용과 깍둑썰기용",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생강",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "폰모(소가죽)",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "스톡피시(말린 대구)",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "덜 익은 플랜틴",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 벗겨 깍둑썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고구마",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 벗겨 깍둑썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우그우 잎",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "파프리카, 양파, 생강을 함께 갈아요.",
+   "폰모와 스톡피시를 부드러워질 때까지 삶아요.",
+   "깍둑썬 플랜틴과 고구마를 냄비에 넣고 잠기게 물을 부어 끓여요.",
+   "팜유, 소금, 간 고추 혼합물, 깍둑썬 양파, 건새우 가루, 폰모, 스톡피시, 조미료 큐브를 넣어요. 뚜껑을 덮고 부드러워질 때까지 익혀요.",
+   "우그우 잎을 넣고 2분 익혀요.",
+   "그릇에 담아 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-vealgravysoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "송아지 그레이비 수프",
+  "summary_ko": "송아지고기로 끓이는 수프예요.",
+  "ingredients": [
+   {
+    "name_ko": "라드",
+    "amount_ko": "얇은 조각",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "햄",
+    "amount_ko": "몇 장",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "송아지 커틀릿",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "당근",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "파스닙",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "셀러리",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "정향",
+    "amount_ko": "몇 개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "육수",
+    "amount_ko": "1큰술",
+    "note_ko": "처음 넣는 육수",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "옅은 육수",
+    "amount_ko": "적당량",
+    "note_ko": "추가용",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "타임",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "버섯",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "스튜팬 바닥에 얇은 라드 조각을 깔고 햄 몇 장, 송아지 커틀릿 슬라이스, 슬라이스한 양파, 당근, 파스닙, 셀러리를 올려요. 고기 위에 정향 몇 개와 육수 1큰술을 넣어요.",
+   "이렇게 불에 올려 송아지에서 육즙이 나올 때까지 익혀요. 불을 세게 하여 고기가 팬 바닥에 눌어붙어 갈색이 될 때까지 익혀요.",
+   "옅은 육수를 충분히 넣고 약불에서 고기가 푹 익을 때까지 뭉근히 끓여요. 타임과 버섯을 조금 넣어요.",
+   "거품을 걷어내고 맑게 걸러 써요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "GB",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-veganpaprikabratwurst",
+  "skip": true,
+  "skipReason": "재료 양과 만드는 순서가 빠져 따라 할 수 없음"
+ },
+ {
+  "id": "WB-vegetablecoconutrice",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "채소 코코넛 라이스",
+  "summary_ko": "쌀과 채소를 코코넛 밀크에 익힌 요리로, 대륙식이지만 나이지리아에서도 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "식물성 기름 또는 코코넛 오일",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생강",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 벗겨 다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "쌀",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마기(고형 육수)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "코코넛 밀크",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "당근",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "쪽파",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "냄비에 식용유를 얇게 두르고 달궈요. 마늘, 양파, 생강을 넣고 5분, 황금빛이 될 때까지 볶아요.",
+   "쌀, 후추, 마기, 소금을 넣어요. 쌀이 다른 재료와 섞이도록 몇 분 볶아요.",
+   "코코넛 밀크와 물을 조금 넣어요. 20분 뭉근히 끓여요.",
+   "채소를 넣고 5분 익혀요.",
+   "냄비를 불에서 내려 5분 뜸을 들여요.",
+   "밥을 잘 섞어 원하는 고기나 생선과 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "RICE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-vietnamesecaramelsaucencmau",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "베트남 카라멜 소스(느억 마우)",
+  "summary_ko": "뚝배기 요리에 흔히 쓰는 베트남 카라멜 소스(시럽)예요.",
+  "ingredients": [
+   {
+    "name_ko": "설탕(그래뉴당)",
+    "amount_ko": "½컵(120ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물 또는 피시 소스",
+    "amount_ko": "¼컵(60ml)",
+    "note_ko": "설탕과 함께 끓이는 용",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물 또는 피시 소스",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": "마지막에 넣는 용",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "작은 소스팬에 설탕과 물(또는 피시 소스) ¼컵(60ml)을 넣고 약불에 올려요.",
+   "타지 않도록 팬을 자주 돌려 줘요. 설탕이 연한 갈색이 되면 불에서 내려요.",
+   "물(또는 피시 소스) 1컵(240ml)을 넣고 저어요. 튀지 않게 조심해요.",
+   "조금 식혔다가 소스를 다시 불에 올려요. 약불에서 설탕이 모두 녹을 때까지 익혀요.",
+   "소스를 식혀 병에 담아 냉장고에 두고 두고두고 써요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "VN",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-wainarfilawahausapancake",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "와이나르 필라와(하우사 팬케이크)",
+  "summary_ko": "하우사족의 팬케이크예요. 와이나는 튀긴 케이크, 필라와는 밀가루라는 뜻으로 '밀가루 팬케이크'라는 이름이에요. 이 버전은 채소를 넣어요.",
+  "ingredients": [
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고추 또는 파프리카",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "볼에 밀가루와 소금을 섞어요.",
+   "물을 조금씩 넣으며 저어 중간 정도 농도의 반죽을 만들어요.",
+   "팜유를 조금 넣고 슬라이스한 양파와 고추를 넣어 저어요.",
+   "프라이팬을 달궈 기름을 조금 발라요.",
+   "반죽을 팬에 부어 황금빛이 될 때까지 익혀요.",
+   "팬케이크를 뒤집어 반대쪽도 황금빛이 될 때까지 익혀요.",
+   "불에서 내려 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "BREAD",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-warasoyanigeriantofu",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "와라 소야(나이지리아 두부)",
+  "summary_ko": "콩으로 만드는 나이지리아 별미로, 나이지리아 북부에서 주로 먹어요. 스튜, 수프, 향토 음식과 함께 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "말린 대두",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "라임즙",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마기 조미료 큐브",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "대두를 물에 하룻밤 불려요. 물기를 빼고 손이나 믹서로 곱게 갈아요.",
+   "간 대두를 체에 걸러 즙을 냄비에 옮겨요.",
+   "끓인 뒤 45분~1시간 뭉근히 끓여요.",
+   "젓지 않고 라임즙을 넣어요. 와라 응고물이 생기기 시작해요. 냄비에 뚜껑을 덮고 불에서 내려 1시간 둬요.",
+   "볼이나 싱크대 위에 거즈를 깔고 와라 응고물을 조심히 부어요. 거즈를 위로 접어 가능한 한 많은 물기를 짜내요. 무거운 물건을 올린 쟁반을 위에 얹어 4~5시간 물기를 빼요.",
+   "와라를 원하는 크기로 썰어요. 소금, 조미료 큐브, 후추로 간해요.",
+   "와라를 갈색이 될 때까지 튀겨 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-whiskeybarbecuesauce",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "위스키 바비큐 소스",
+  "summary_ko": "위스키가 많이 들어가는 바비큐 소스예요. 끓여도 위스키가 남을 수 있어요.",
+  "ingredients": [
+   {
+    "name_ko": "위스키",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "케첩",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우스터소스",
+    "amount_ko": "¼컵(60ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "간장",
+    "amount_ko": "¼컵(60ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "사과 식초",
+    "amount_ko": "¼컵(60ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "닭 육수",
+    "amount_ko": "¼컵(60ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "모든 재료를 큰 소스팬에 넣어요. 센 불에서 끓여 저으며 10분 익혀요.",
+   "산에 반응하지 않는 용기에 담아 냉장 보관하고 최대 2개월 안에 먹어요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": true
+ },
+ {
+  "id": "WB-yampeppersoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "얌 페퍼 수프",
+  "summary_ko": "얌과 페퍼 수프 재료를 함께 끓이는 수프예요. 닭고기 얌 페퍼 수프(지 미리 오쿠)와는 조금 달라요. 나이지리아 동부에서 인기 있어요.",
+  "ingredients": [
+   {
+    "name_ko": "모둠 소고기",
+    "amount_ko": "적당량",
+    "note_ko": "조각으로 썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "얌",
+    "amount_ko": "1개",
+    "note_ko": "껍질을 벗겨 슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소 심장",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "샤키(소 내장)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소 콩팥",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "센트 리프",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "에후 씨앗",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 벗겨 갈아서",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "냄비에 소고기, 양파, 조미료 큐브를 넣고 물을 잠기게 부어 끓여요. 30분 뭉근히 끓여요.",
+   "슬라이스한 얌, 소 심장, 샤키, 콩팥을 넣어요. 소금으로 간하고 얌이 부드러워질 때까지 15분 더 익혀요. 필요하면 물을 더해요.",
+   "고추, 센트 리프, 에후 씨앗을 넣어요. 뚜껑을 덮고 2분 익혀요.",
+   "그릇에 담아 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-yamporridge",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "얌 죽(아사로)",
+  "summary_ko": "나이지리아에서 아사로라고 부르는 맛있는 얌 요리예요. 요루바 사람들은 고추 혼합물과 함께 먹어요. 아침, 점심, 저녁 모두 먹고 파티에서도 인기예요.",
+  "ingredients": [
+   {
+    "name_ko": "얌",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 벗겨 각설탕 크기로 깍둑썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생 고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "적당량",
+    "note_ko": "신선한 것",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "땅콩기름",
+    "amount_ko": "적당량",
+    "note_ko": "소량",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후춧가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "익힌 고기 또는 생선",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "깍둑썬 얌을 헹궈 깨끗한 냄비에 옮겨요.",
+   "생 고추, 토마토, 양파, 건새우 가루를 매끈한 페이스트로 갈아요. 페이스트를 얌 냄비에 넣어요.",
+   "팜유와 땅콩기름을 조금 넣어요. 소금과 조미료 큐브로 입맛에 맞게 간해요.",
+   "얌을 중강불에서 부드러워질 때까지 익혀요.",
+   "약불에서 나무 숟가락으로 저으며 전체가 걸쭉해질 때까지 익혀요.",
+   "익힌 고기나 생선을 쓴다면 넣어요.",
+   "그릇에 담아 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-yamandeggsauce",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "얌과 달걀 소스",
+  "summary_ko": "주로 아침으로 먹는 얌과 달걀 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "얌",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "한 꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "땅콩기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "얌의 껍질을 벗기고 썰어요. 물에 부드러워질 때까지 삶아 물기를 빼요.",
+   "토마토와 고추를 함께 갈아요. 달걀, 소금 한 꼬집과 함께 풀어요.",
+   "뜨거운 팬에 기름을 조금 두르고 달걀 혼합물을 익혀요.",
+   "달걀을 얌과 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-yamaritanigerianfriedyam",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "야마리타(나이지리아 얌 튀김)",
+  "summary_ko": "반죽옷을 입혀 튀긴 나이지리아 얌 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "얌",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 벗겨 직사각형으로 썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "타임",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "카레 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식물성 기름",
+    "amount_ko": "적당량",
+    "note_ko": "튀김용",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "얌 조각을 물에 헹궈요.",
+   "냄비에 물을 끓여요. 얌 조각을 넣고 얌이 부드러워질 때까지 몇 분 삶아요.",
+   "얌의 물기를 빼요.",
+   "달걀, 후추, 소금, 조미료 큐브를 섞어요.",
+   "밀가루, 타임, 카레를 섞어요. 이 혼합물을 달걀에 넣어 저어요. 필요하면 물을 조금 넣어 묽은 반죽을 만들어요.",
+   "깊은 냄비에 식물성 기름을 달궈요. 온도는 약 175~190°C가 좋아요.",
+   "얌 조각을 반죽에 담갔다가 뜨거운 기름에 넣어요. 모든 면이 황금빛 갈색이 될 때까지 튀겨요.",
+   "야마리타를 구멍 뚫린 국자로 기름에서 건져 남은 기름을 빼요.",
+   "뜨거울 때 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-yorubayamporridge",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "요루바 얌 죽",
+  "summary_ko": "아사로라고도 하는 나이지리아 서부의 향토 음식이에요. 얌, 고추, 고기, 채소가 주재료이고 식이섬유, 비타민, 미네랄이 들어 있어요.",
+  "ingredients": [
+   {
+    "name_ko": "얌",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 벗겨서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 생선(드라이피시)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토 페이스트",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고춧가루(간 고추)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "냄비에 얌과 슬라이스한 양파를 넣고 물을 잠기게 부어요.",
+   "뚜껑을 덮고 얌이 부드러워질 때까지 삶아요.",
+   "건새우 가루, 말린 생선, 토마토 페이스트, 간 고추를 넣어요.",
+   "소금과 조미료 큐브로 간해요.",
+   "팜유를 넣어요. 뚜껑을 덮고 약 5~7분 뭉근히 끓여요.",
+   "불에서 내려 원하는 정도로 으깨요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-yubeshijapanesewalnutmochiconfection",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "유베시(일본식 호두 모찌 과자)",
+  "summary_ko": "호두를 넣은 달콤한 찹쌀 과자예요.",
+  "ingredients": [
+   {
+    "name_ko": "호두",
+    "amount_ko": "적당량",
+    "note_ko": "굵게 다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "간장",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "단 찹쌀가루(시라타마코)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "팬에 설탕, 간장, 물을 넣어요. 설탕이 녹아 끓을 때까지 타지 않게 저으며 뭉근히 끓여요.",
+   "찹쌀가루를 넣고 잘 섞어 반죽을 만들어요.",
+   "반죽을 전자레인지에서 30~40초 데운 뒤 꺼내 잘 섞어요. 갈색이 될 때까지 이것을 반복해요.",
+   "반죽에 호두를 섞어요.",
+   "반죽을 다시 불에 올려 1~2번 더 가열해요. 단단하게 갈색이 되면 반죽이 완성된 거예요.",
+   "반죽을 납작한 용기에 담아 식혀요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "JP",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-asungoatinpeppersauce",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "아순(고추 소스 염소고기)",
+  "summary_ko": "고추 소스에 구운 염소고기를 넣은 나이지리아 요리예요. 나이지리아 파티에서 자주 볼 수 있는 요루바의 별미예요.",
+  "ingredients": [
+   {
+    "name_ko": "염소고기",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서 작게 썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고형 육수(스톡 큐브)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "중간 크기 2개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생 하바네로 고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "파프리카",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1개",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식물성 기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "염소고기를 깨끗한 볼에 담고 소금과 고형 육수를 넣어 잘 주물러요. 간이 배도록 최소 2시간 재워요.",
+   "재운 염소고기를 전기 바비큐 그릴이나 오븐 그릴에 올려요. 고기에 식물성 기름을 발라요.",
+   "그릴 뚜껑을 덮고 약 20분 구워요. 오븐 그릴을 쓴다면 180°C에서 약 40분 구워요.",
+   "푸드 프로세서에 하바네로와 양파를 넣고 굵은 페이스트로 갈아요.",
+   "팬을 중불에 올려요. 구운 고기와 물 약 ¾컵(180ml)을 넣어 수분을 더해요. 약 5~10분 익혀요.",
+   "고추 양파 혼합물을 넣고 약 5~7분 익혀요.",
+   "다진 파프리카와 양파를 넣어요. 골고루 섞고 소금으로 간을 맞춰요.",
+   "식물성 기름 1큰술을 넣고 아주 잘 섞어요. 약 2분 뭉근히 끓여요.",
+   "그릇에 담아 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-alabamawhitesauce",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "앨라배마 화이트 소스",
+  "summary_ko": "마요네즈 베이스의 흰 바비큐 소스예요. 앨라배마의 빅 밥 깁슨 바비큐 식당의 로버트 깁슨이 원조라고 해요. 고기에 발라도 되고 찍어 먹는 소스로도 좋아요.",
+  "ingredients": [
+   {
+    "name_ko": "마요네즈",
+    "amount_ko": "1쿼트(960ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "사과 식초",
+    "amount_ko": "3컵(720ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물엿(콘시럽)",
+    "amount_ko": "½컵(120ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "카이엔 페퍼",
+    "amount_ko": "약 ¼큰술",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "시판 호스래디시",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬즙",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "모든 재료를 아주 큰 믹서나 푸드 프로세서에 넣어요. 1분 동안, 완전히 섞여 매끈해질 때까지 갈아요. 큰 볼에 소스를 부어요.",
+   "닭고기나 다른 가금류, 고기를 구울 때 마지막 몇 분 동안 가볍게 발라요. 찍어 먹는 소스로도 좋으니 식탁에 올릴 소스를 조금 따로 둬요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ }
+]

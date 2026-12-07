@@ -1,6 +1,7 @@
 """Wikibooks Cookbook 레시피 수집·선별 (CC BY-SA 4.0 — 번역·가공한 결과도 CC BY-SA 4.0으로 공개해야 한다).
 
 python -I tools/import/fetch_wikibooks.py [--limit=1300]
+python -I tools/import/fetch_wikibooks.py --more     # 이미 고른 것은 그대로 두고, 기준에 맞는 나머지 전부를 뒤에 덧붙인다(분류 상한 없음)
 then: 번역(tools/import/extra/wikibooks_ko.json) → python -I tools/import/add_extra_sources.py
 
 - 원본: Hugging Face gossminn/wikibooks-cookbook (2024-07-31 덤프, CC BY-SA 4.0). 그 안의 recipes_parsed.json 은 분수(½ 등)가
@@ -159,7 +160,16 @@ def main() -> None:
     limit = int(next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--limit=")), "1300"))
     os.makedirs(RAW, exist_ok=True)
     index = json.loads(cached("recipes_parsed.json", HF + "recipes_parsed.json"))
-    picked = select(index, limit)
+    more = "--more" in sys.argv[1:]
+    prev = json.load(open(OUT, encoding="utf-8"))["recipes"] if more and os.path.isfile(OUT) else []
+    if more:
+        global CAT_CAP
+        CAT_CAP = 10 ** 9
+        have = {r["id"] for r in prev}
+        picked = [x for x in select(index, 10 ** 9) if "WB-" + norm(x["recipe_data"]["title"])[:60] not in have]
+        print("more", len(picked), "kept", len(prev), flush=True)
+    else:
+        picked = select(index, limit)
     out, bad = [], []
     for n, x in enumerate(picked, 1):
         r = x["recipe_data"]
@@ -189,6 +199,9 @@ def main() -> None:
             print(n, "/", len(picked), flush=True)
     ids = Counter(r["id"] for r in out)
     out = [r for r in out if ids[r["id"]] == 1]
+    if more:
+        seen = {r["id"] for r in prev}
+        out = prev + [r for r in out if r["id"] not in seen]
     json.dump({"source": "https://huggingface.co/datasets/gossminn/wikibooks-cookbook (2024-07-31, CC BY-SA 4.0)", "recipes": out},
               open(OUT, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
     print("done", len(out), "bad", len(bad), bad[:10])
