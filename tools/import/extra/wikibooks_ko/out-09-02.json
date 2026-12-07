@@ -1,0 +1,1471 @@
+[
+ {
+  "id": "WB-eggnoodlesiii",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "달걀 국수 III",
+  "summary_ko": "밀가루 화산에 달걀을 넣어 반죽하는 수제 달걀 국수예요.",
+  "ingredients": [
+   {
+    "name_ko": "달걀",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "1컵(약 125g)",
+    "note_ko": null,
+    "grams": 125,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "2~6큰술(30~90ml)",
+    "note_ko": null,
+    "grams": 45,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "1~2작은술(5~10ml)",
+    "note_ko": null,
+    "grams": 5,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "매끈한 작업대에 밀가루를 쌓고 가운데를 파서 화산 모양으로 만들어요.",
+   "밀가루 가운데에 달걀을 깨 넣어요. 기름을 넣으려면 지금 넣어요. 맛과 식감이 달라져요.",
+   "손으로 치대거나 포크로 섞기 시작해요. 반죽하면서 물을 한 작은술씩 천천히 넣어요. 물 6큰술을 다 쓰지 않을 수도 있고, 더 필요할 수도 있어요.",
+   "반죽의 질감이 일정해질 때까지 치대요.",
+   "반죽을 다루기 좋은 크기로 나눠요. 한 덩이씩 꺼내고 나머지는 덮어 둬요.",
+   "반죽을 매끈한 롤러에 점점 얇게 설정을 바꿔가며 여러 번 밀어요. 원하는 두께가 되면 홈이 있는 롤러로 썰어요."
+  ],
+  "tips_ko": [
+   "파스타 기계를 쓰면 훨씬 빨라서 권해요.",
+   "재료를 늘려도 방법은 같아요.",
+   "반죽이 마를수록 결과가 좋아요. 너무 질면 서로 달라붙어 한 덩이로 익어버려요.",
+   "삶을 때 서로 붙지 않게 만든 면에 밀가루를 먼저 묻히고, 물은 세게 끓여 계속 움직이게 해요.",
+   "푸드프로세서에 재료를 섞으면 빵가루 같은 입자가 되는데, 이를 눌러 뭉치면 더 빨리 반죽할 수 있어요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "IT",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "NOODLE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-fainachickpeaflatbread",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "파이나(병아리콩 플랫브레드)",
+  "summary_ko": "병아리콩 가루로 만든 플랫브레드로, 우루과이·아르헨티나 피자집에서 피자 위에 얹어 먹는 '피자 아 카바요'로도 유명해요.",
+  "ingredients": [
+   {
+    "name_ko": "병아리콩 가루",
+    "amount_ko": "250g",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "넉넉히 2큰술",
+    "note_ko": null,
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "미지근한 물",
+    "amount_ko": "500ml",
+    "note_ko": null,
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": "반죽용, 팬에 바르는 용 별도",
+    "grams": 27,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "볼에 병아리콩 가루, 밀가루, 소금, 물을 섞어요. 거품기로 천천히 휘젓거나 푸드프로세서로 섞어도 돼요. 기름 2큰술을 넣어요.",
+   "지름 약 45cm의 둥근 베이킹 팬에 기름을 두르고 오븐에서 몇 분 예열해요. 팬을 꺼내 뜨거운 팬에 반죽을 부어요.",
+   "오븐에 다시 넣고 약 20분, 윗면이 노릇해지고 가장자리가 튀긴 듯 마를 때까지 구워요.",
+   "오븐에서 꺼내 2~3분 두었다가 후추를 뿌리고 조각으로 잘라요."
+  ],
+  "tips_ko": [
+   "가장자리가 바삭한 '파이나 데 오리야'와 요크셔 푸딩 같은 식감의 '파이나 델 메디오'로 나뉘어요."
+  ],
+  "servings": null,
+  "minutes": 30,
+  "country": "UY",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "BREAD",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-fancycrpes",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "팬시 크레이프",
+  "summary_ko": "토머스 켈러의 책 『부숑』 레시피를 바탕으로 생크림과 바닐라를 넣어 만든 크레이프예요.",
+  "ingredients": [
+   {
+    "name_ko": "중력분",
+    "amount_ko": "220g(1컵)",
+    "note_ko": null,
+    "grams": 220,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 25,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "4개",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "우유",
+    "amount_ko": "172ml(¾컵)",
+    "note_ko": null,
+    "grams": 172,
+    "optional": false
+   },
+   {
+    "name_ko": "생크림",
+    "amount_ko": "172ml(¾컵)",
+    "note_ko": null,
+    "grams": 172,
+    "optional": false
+   },
+   {
+    "name_ko": "바닐라",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": "에센스·빈·페이스트 또는 오렌지 제스트 등 다른 향",
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": "녹이기",
+    "grams": 42,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "믹싱볼에 밀가루, 소금, 설탕을 섞어요.",
+   "다른 볼에 달걀을 풀고 우유, 생크림, 바닐라를 넣어 잘 휘저어요.",
+   "젖은 반죽의 절반을 가루 볼에 붓고 아주 잘 휘저어요. 이때 글루텐이 생기니 취향대로 휘젓는 정도를 조절해요.",
+   "나머지 반죽도 붓고 휘저어 섞어요. 덮어서 최소 1시간, 되도록 하룻밤 냉장해요. 이때 맛이 깊어지고 글루텐이 완성돼요.",
+   "반죽을 약 30분 실온에 둬요.",
+   "팬을 중불로 달궈요. 버터를 녹여 반죽에 섞어요.",
+   "팬이 뜨겁되 연기가 나지 않을 때, 반죽 ⅓컵을 가운데 붓고 팬을 기울이고 돌려 고르게 펴요. 실패해도 괜찮으니 끝까지 익혀 먹어요.",
+   "크레이프가 팬에서 떨어지기 시작하면 뒤집어요. 더 바삭하게 하려면 타지 않게 더 익혀요. 몇 cm 폭의 얇은 도구라면 뭐든 밑에 넣어 뒤집을 수 있어요. 팬이 뜨거울수록 빨리 익어요. 센 불이면 20초 정도에도 익지만 약불에 천천히 익혀도 괜찮아요.",
+   "크레이프를 따뜻하게 내요.",
+   "보관할 때는 수분이 마르지 않도록 밀봉해 냉장하고, 팬에서 다시 데워요."
+  ],
+  "tips_ko": [
+   "우유·생크림 없는 크레이프는 오틀리 같은 맛이 중성적인 식물성 우유를 쓰세요. 생크림처럼 되도록 지방이 많은 제품을 골라요. 버터 대신 포도씨유 같은 중성 기름 1.5큰술을 써요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "FR",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-fishsaucevegan",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "비건 피시소스",
+  "summary_ko": "멸치로 내는 피시소스의 감칠맛을 해초와 간장으로 흉내 낸 비건 소스예요.",
+  "ingredients": [
+   {
+    "name_ko": "말린 해초(채 썬 것)",
+    "amount_ko": "1½컵(360ml)",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "4컵(960ml)",
+    "note_ko": null,
+    "grams": 960,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "아주 큰 것 3쪽",
+    "note_ko": "껍질째 으깨기",
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "통후추",
+    "amount_ko": "1½큰술(22ml)",
+    "note_ko": null,
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "중국 진간장",
+    "amount_ko": "½컵(120ml)",
+    "note_ko": null,
+    "grams": 130,
+    "optional": false
+   },
+   {
+    "name_ko": "끓는 물",
+    "amount_ko": "필요한 만큼",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "냄비에 해초를 넣고 물 4컵을 부어요.",
+   "끓으면 불을 줄여 보글보글 끓게 해요.",
+   "20분 끓여요.",
+   "나머지 재료와 물을 넣어 냄비 안이 모두 약 6컵이 되게 해요.",
+   "다시 끓으면 꽤 센 불에서 최소 30분 끓여요.",
+   "그때부터 맛을 봐요(진하니 조금만).",
+   "국물이 절반쯤 졸아 먹기에 거의 너무 짤 정도가 되면 완성이에요.",
+   "고운 체나 커피 필터로 걸러 식혀요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": 90,
+  "country": null,
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-flapjacks",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "플랩잭(영국식 오트바)",
+  "summary_ko": "귀리와 시럽으로 굽는, 한 시간 안에 만드는 영국식 오트 바예요. 미국식 팬케이크와는 달라요.",
+  "ingredients": [
+   {
+    "name_ko": "마가린",
+    "amount_ko": "150g",
+    "note_ko": null,
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "시럽",
+    "amount_ko": "75g",
+    "note_ko": null,
+    "grams": 75,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "75g",
+    "note_ko": null,
+    "grams": 75,
+    "optional": false
+   },
+   {
+    "name_ko": "퀵 롤드 오트(포리지 오트 아님)",
+    "amount_ko": "200g",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "냄비에 마가린을 약불로 녹여요.",
+   "마가린이 녹으면 시럽을 넣고 잘 저어요.",
+   "설탕을 넣고 잘 저어요.",
+   "퀵 롤드 오트를 넣고 고루 섞일 때까지 저어요.",
+   "기름을 충분히 바른 논스틱 틀에 반죽을 눌러 담아요.",
+   "180°C(오븐에 따라 조절)에서 30분 구워요.",
+   "틀에 둔 채 식혀요."
+  ],
+  "tips_ko": [
+   "귀리는 가공 중 밀이 섞일 수 있어 밀 알레르기나 셀리악병이 있다면 '글루텐프리' 또는 '밀 무함유' 표시를 확인하세요.",
+   "우유나 콩 알레르기가 있으면 유제품·콩 무함유 마가린을 쓰세요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "GB",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-flapjackstraditionalscottishrecipe",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "플랩잭(전통 스코틀랜드식)",
+  "summary_ko": "귀리로 만든 스코틀랜드식 구운 오트 바예요.",
+  "ingredients": [
+   {
+    "name_ko": "버터 또는 마가린",
+    "amount_ko": "75g",
+    "note_ko": null,
+    "grams": 75,
+    "optional": false
+   },
+   {
+    "name_ko": "연한 흑설탕",
+    "amount_ko": "50~75g",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "골든 시럽",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 21,
+    "optional": false
+   },
+   {
+    "name_ko": "포리지 오트",
+    "amount_ko": "175g",
+    "note_ko": null,
+    "grams": 175,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "냄비에 버터, 설탕, 골든 시럽을 넣고 약불에서 지방과 설탕이 녹을 때까지 저어요.",
+   "포리지 오트를 넣고 잘 섞어요.",
+   "기름을 충분히 바른 18cm 정사각 틀에 눌러 담아요.",
+   "오븐 가운데 칸에서 180°C로 25분, 고르게 황금빛 갈색이 될 때까지 구워요.",
+   "따뜻할 때 틀 안에서 직사각형으로 잘라요.",
+   "꺼내기 전에 틀에서 거의 식을 때까지 둬요.",
+   "맛있게 먹어요."
+  ],
+  "tips_ko": [
+   "설탕과 골든 시럽 대신 꿀 75g을 써도 돼요.",
+   "건포도 50g을 넣어도 좋아요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "GB",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-frenchcanadianshepherdspieptchinois",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "파테 시누아(프랑스계 캐나다식 셰퍼드 파이)",
+  "summary_ko": "퀘벡의 전통 메인 요리로 추운 계절에 자주 먹고, 보통 절인 비트를 곁들여요.",
+  "ingredients": [
+   {
+    "name_ko": "감자(흰 감자)",
+    "amount_ko": "중간 크기 8개",
+    "note_ko": null,
+    "grams": 1200,
+    "optional": false
+   },
+   {
+    "name_ko": "다진 소고기",
+    "amount_ko": "900g",
+    "note_ko": null,
+    "grams": 900,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "작은 것 1개",
+    "note_ko": "다지기",
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "초록 파프리카",
+    "amount_ko": "작은 것 1개",
+    "note_ko": "다지기",
+    "grams": 100,
+    "optional": true
+   },
+   {
+    "name_ko": "통조림 옥수수알",
+    "amount_ko": "1캔(425g)",
+    "note_ko": "물기 빼기, 또는 크림 스타일 옥수수",
+    "grams": 425,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 28,
+    "optional": false
+   },
+   {
+    "name_ko": "우유",
+    "amount_ko": "½컵(120ml)",
+    "note_ko": null,
+    "grams": 120,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "파프리카 가루",
+    "amount_ko": "약간",
+    "note_ko": "뿌리는 용",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "감자를 소금 약간 넣은 물에 부드럽게 삶아 건져요. 버터 2큰술과 발라 펼 수 있을 정도의 우유를 넣어 으깨요. 따로 둬요.",
+   "다진 소고기를 양파, 파프리카와 함께 갈색이 되도록 볶아요. 기름을 따라내고 고기를 캐서롤 그릇 바닥에 깔아요.",
+   "크림 옥수수와 옥수수알을 섞어 고기 위에 펴요.",
+   "으깬 감자를 맨 위에 펴서 '껍질'을 만들어요. 파프리카 가루를 살짝 뿌리고 소금·후추로 간한 뒤 원하면 포크로 줄무늬를 내요.",
+   "뚜껑 없이 200°C에서 감자가 황금빛 갈색이 될 때까지(약 30분) 구워요.",
+   "차갑게 썬 절인 비트를 듬뿍 곁들여 뜨겁게 내요."
+  ],
+  "tips_ko": [
+   "감자에 파르메산 ½컵을 섞거나 구워 내기 전에 감자 위에 진한 체더 치즈를 올려도 좋아요."
+  ],
+  "servings": null,
+  "minutes": 45,
+  "country": "CA",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-freshtomatogalette",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "생토마토 갈레트",
+  "summary_ko": "퍼프 페이스트리에 토마토를 겹쳐 얹어 굽는 갈레트예요.",
+  "ingredients": [
+   {
+    "name_ko": "퍼프 페이스트리",
+    "amount_ko": "1장",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "5개",
+    "note_ko": null,
+    "grams": 750,
+    "optional": false
+   },
+   {
+    "name_ko": "타임",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "머스터드 가루",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "판코 또는 고운 마른 빵가루",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": null,
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "파르메산 치즈",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": "갓 갈기",
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "1개",
+    "note_ko": "풀기",
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "바질 잎",
+    "amount_ko": "적당량",
+    "note_ko": "장식용, 신선한 것",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "오븐을 200°C로 예열해요.",
+   "토마토를 0.5cm 두께로 썰어 따로 둬요.",
+   "볼에 파르메산 2큰술, 타임, 머스터드 가루를 섞어요.",
+   "팬에 유산지를 깔고 퍼프 페이스트리를 올려요.",
+   "가장자리 약 4cm를 비우고 빵가루 2큰술을 펴 뿌려요.",
+   "치즈 섞은 것을 고르게 뿌려요.",
+   "가운데부터 토마토를 동심원으로 서로 겹치게 놓아요.",
+   "남은 빵가루와 파르메산을 위에 뿌리고, 원하면 후추를 약간 뿌려요. 남은 반죽 가장자리를 토마토 위로 조심히 접어요.",
+   "갈레트에 푼 달걀을 바르고 약 30~40분, 반죽이 속까지 익고 황금빛 갈색이 될 때까지 구워요.",
+   "살짝 식힌 뒤 신선한 바질 잎으로 장식해 내요."
+  ],
+  "tips_ko": [
+   "취향에 따라 크렘 프레슈를 곁들여도 좋아요."
+  ],
+  "servings": null,
+  "minutes": 60,
+  "country": "FR",
+  "level": "MEDIUM",
+  "category": "BAKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-friedpotatowedges",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "웨지 감자튀김",
+  "summary_ko": "큼직하게 썬 감자를 튀겨 만드는 웨지 감자예요.",
+  "ingredients": [
+   {
+    "name_ko": "감자(러셋 권장)",
+    "amount_ko": "중간 크기 4개",
+    "note_ko": null,
+    "grams": 600,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유 또는 카놀라유",
+    "amount_ko": "4큰술(60ml)",
+    "note_ko": null,
+    "grams": 55,
+    "optional": false
+   },
+   {
+    "name_ko": "굵은 소금",
+    "amount_ko": "5g",
+    "note_ko": "파프리카 가루나 양파 소금도 가능",
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "파슬리 또는 오레가노",
+    "amount_ko": "4g",
+    "note_ko": "다른 향신료도 가능",
+    "grams": 4,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "감자를 고르게 썰어요. 너무 큰 웨지는 고르게 익지 않아요.",
+   "각 감자에 향신료와 소금을 뿌려요.",
+   "웨지를 갈색으로 바삭해질 때까지 튀겨요. 더 바삭하게 하려면 오래 튀겨요.",
+   "바로 먹을 거면 식힘 틀에 두고, 아니면 플라스틱 용기에 담아 냉장해요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-friedwheatbreadballsbhatoora",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "바투라(튀긴 밀 빵)",
+  "summary_ko": "병아리콩 커리(촐레)와 함께 먹는 가볍고 부푼 인도식 튀김 빵이에요.",
+  "ingredients": [
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "5컵(650g)",
+    "note_ko": null,
+    "grams": 650,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "활성 드라이 이스트",
+    "amount_ko": "½작은술",
+    "note_ko": "또는 베이킹소다 1작은술",
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "기(정제 버터)",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": "반죽용, 튀김용 별도",
+    "grams": 9,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": null,
+    "grams": 8,
+    "optional": false
+   },
+   {
+    "name_ko": "요거트",
+    "amount_ko": "1컵(275g)",
+    "note_ko": null,
+    "grams": 275,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "밀가루와 소금을 함께 체 쳐요.",
+   "이스트를 미지근한 물 ½컵에 풀어 10분 둬요.",
+   "밀가루에 기와 설탕을 섞어요. 요거트와 푼 이스트(또는 베이킹소다)를 넣고 필요하면 미지근한 물을 조금 더 넣어요. 부드럽고 말랑해질 때까지 잘 치대요. 기름을 조금 묻혀가며 치대요.",
+   "젖은 천을 덮어 4시간 둬요.",
+   "프라이팬에 기를 달궈요.",
+   "반죽을 작은 공으로 나눠 아주 얇게 밀어요.",
+   "뜨거운 기에서 황금빛 갈색이 될 때까지 튀겨요. 많이 부풀어 안에 큰 공기 주머니가 생겨야 해요.",
+   "기름에서 건져 차나나 촐레(병아리콩 커리)와 함께 뜨겁게 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "IN",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "BREAD",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-fritopiebaked",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "프리토 파이(오븐 구이)",
+  "summary_ko": "콘칩에 칠리와 치즈를 얹어 먹는 미국식 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "프리토 콘칩",
+    "amount_ko": "3컵(710ml)",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "체더 치즈",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": "갈기",
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "칠리(수제 또는 통조림)",
+    "amount_ko": "2컵(590ml)",
+    "note_ko": null,
+    "grams": 500,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "오븐을 175°C로 예열해요.",
+   "베이킹 그릇에 프리토 2컵을 깔아요.",
+   "치즈 절반을 프리토 위에 뿌려요.",
+   "칠리를 프리토 위에 펴 발라요.",
+   "15~20분, 치즈가 보글거릴 때까지 구워요.",
+   "남은 치즈와 프리토를 위에 올려요.",
+   "뜨겁게 내요."
+  ],
+  "tips_ko": [
+   "사워크림, 할라페뇨, 양파, 핫소스, 토마토 등을 곁들이기도 해요."
+  ],
+  "servings": 4,
+  "minutes": 30,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-fruitsaladwithorangesodaensaladadefruta",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오렌지 소다 과일 샐러드(엔살라다 데 프루타)",
+  "summary_ko": "우루과이에서 크리스마스에 즐겨 먹는 시원한 과일 디저트로, 여름 내내 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "복숭아 통조림",
+    "amount_ko": "1캔(400g)",
+    "note_ko": "과즙 포함",
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "파인애플 조각 통조림",
+    "amount_ko": "1캔(150g)",
+    "note_ko": "과즙 포함",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "체리",
+    "amount_ko": "200g",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "씨 없는 포도",
+    "amount_ko": "200g",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "붉은 사과",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": 180,
+    "optional": false
+   },
+   {
+    "name_ko": "오렌지",
+    "amount_ko": "큰 것 1개",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "넥타린",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "자두",
+    "amount_ko": "2개",
+    "note_ko": null,
+    "grams": 120,
+    "optional": false
+   },
+   {
+    "name_ko": "바나나",
+    "amount_ko": "큰 것 1개",
+    "note_ko": null,
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "패션프루트",
+    "amount_ko": "2개",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "딸기",
+    "amount_ko": "작은 팩 1개",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "환타 오렌지(차갑게)",
+    "amount_ko": "1.25L 이하",
+    "note_ko": null,
+    "grams": 1250,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "큰 볼에 통조림 과일을 과즙째 담고, 복숭아는 작게 썰어요.",
+   "나머지 과일은 깨끗이 씻어요.",
+   "체리와 포도(꼭지와 잎 제거)를 볼에 넣어요.",
+   "나머지 과일을 작게 썰어 볼에 넣고 차게 식혀요.",
+   "내기 직전에 가볍게 섞고 차가운 환타를 부어요.",
+   "구멍 뚫린 국자로 떠서 여름 디저트로 내요."
+  ],
+  "tips_ko": [
+   "위 과일 중 빼도 되는 건 빼도 괜찮아요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "UY",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-gajjarhalwacarrotpudding",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "가자르 할와(당근 푸딩)",
+  "summary_ko": "간 당근을 우유에 졸여 만드는 인도식 디저트예요.",
+  "ingredients": [
+   {
+    "name_ko": "당근",
+    "amount_ko": "큰 것 2~3개",
+    "note_ko": null,
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "캐슈너트",
+    "amount_ko": "½컵(120g)",
+    "note_ko": "부순 것",
+    "grams": 75,
+    "optional": false
+   },
+   {
+    "name_ko": "건포도",
+    "amount_ko": "½컵(120g)",
+    "note_ko": "씻기",
+    "grams": 75,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "2~3작은술(10~15ml)",
+    "note_ko": null,
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "카르다몸",
+    "amount_ko": "4개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "계피가루",
+    "amount_ko": "1꼬집",
+    "note_ko": "올리는 용 포함",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 14,
+    "optional": false
+   },
+   {
+    "name_ko": "우유",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 240,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "당근의 상한 끝을 잘라내고 씻어 껍질을 벗겨요.",
+   "당근을 갈아 냄비에 담아요.",
+   "캐슈너트, 건포도, 소금, 설탕, 카르다몸, 계피, 버터, 우유를 넣어요.",
+   "냄비를 불에 올려 저으며 끓여요.",
+   "우유가 거의 졸아들 때까지 익혀요.",
+   "위에 계피가루를 뿌려 내요."
+  ],
+  "tips_ko": [
+   "우유가 거의 졸아들었을 때 코야(우유 졸인 것) 50~100g을 넣으면 더 진한 맛이 나요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "IN",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-garlicandlemondressing",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "마늘 레몬 드레싱",
+  "summary_ko": "샐러드나 파스타에 어울리는 아주 간단한 드레싱이에요.",
+  "ingredients": [
+   {
+    "name_ko": "마늘",
+    "amount_ko": "작은 것 1쪽",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "로즈마리",
+    "amount_ko": "1줄기",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬 껍질",
+    "amount_ko": "1조각(2.5x1.2cm)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "¾컵(180ml)",
+    "note_ko": null,
+    "grams": 160,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬즙",
+    "amount_ko": "¼컵(60ml)",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "도마에 마늘과 로즈마리를 놓고 묵직한 칼의 납작한 면으로 살짝 눌러 으깨요.",
+   "로즈마리, 마늘, 레몬 껍질을 뚜껑이 꼭 맞는 깨끗한 병에 넣어요.",
+   "기름과 레몬즙을 부어요.",
+   "뚜껑을 닫고 잘 흔들어요."
+  ],
+  "tips_ko": [
+   "냉장 보관하고 1주일 안에 먹어요.",
+   "샐러드, 해산물, 파스타, 찐 채소에 뿌려요."
+  ],
+  "servings": null,
+  "minutes": 5,
+  "country": null,
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-glazedonioncanapes",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "글레이즈드 양파 카나페",
+  "summary_ko": "카라멜라이즈한 양파를 크래커에 올려 사워크림을 얹은 한입 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "양파",
+    "amount_ko": "1개",
+    "note_ko": "잘게 썰기",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "버터 또는 마가린",
+    "amount_ko": "½컵(113g)",
+    "note_ko": null,
+    "grams": 113,
+    "optional": false
+   },
+   {
+    "name_ko": "흑설탕",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": null,
+    "grams": 8,
+    "optional": false
+   },
+   {
+    "name_ko": "꿀",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 21,
+    "optional": false
+   },
+   {
+    "name_ko": "크래커",
+    "amount_ko": "8~10개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "사워크림",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "작은 냄비에 버터 절반을 녹여요.",
+   "불을 중불로 하고 다진 양파를 넣어요.",
+   "양파가 타지 않도록 필요하면 남은 버터를 넣으며 천천히 카라멜라이즈해요.",
+   "카라멜라이즈되면 흑설탕과 꿀을 넣고 양파에 고루 입혀지도록 잘 섞어요.",
+   "양파를 크래커 위에 보기 좋게 올리고 사워크림을 조금 얹어 마무리해요."
+  ],
+  "tips_ko": [
+   "양파가 쉽게 타니 지켜보세요.",
+   "분량은 정확하지 않으니 취향에 맞게 조절해요."
+  ],
+  "servings": 8,
+  "minutes": null,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-glorifiedmacandcheese",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "글로리파이드 맥앤치즈",
+  "summary_ko": "맥앤치즈에 고기와 채소를 더해 메인 요리로 만든 오븐 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "마카로니",
+    "amount_ko": "250g",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "30g",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "45g(3큰술)",
+    "note_ko": null,
+    "grams": 45,
+    "optional": false
+   },
+   {
+    "name_ko": "우유",
+    "amount_ko": "240ml(1컵)",
+    "note_ko": null,
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "간 치즈(체더, 에멘탈, 그뤼예르 등)",
+    "amount_ko": "140g",
+    "note_ko": null,
+    "grams": 140,
+    "optional": false
+   },
+   {
+    "name_ko": "핫도그 소시지",
+    "amount_ko": "2개",
+    "note_ko": "썰기",
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "냉동 녹색 채소(시금치, 케일, 브로콜리, 완두콩 등)",
+    "amount_ko": "140g",
+    "note_ko": null,
+    "grams": 140,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "2개",
+    "note_ko": "썰기",
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "파르메산 치즈",
+    "amount_ko": "적당량",
+    "note_ko": "갈기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "파프리카 가루",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "오븐을 180°C로 예열하고 캐서롤 그릇에 기름을 발라요.",
+   "가스레인지에서 소금 넣은 물 2리터를 끓이고, 마카로니를 넣어 9분 또는 알덴테로 삶아요.",
+   "마카로니를 삶는 동안 루를 만들어요. 냄비에 밀가루와 버터를 넣고 약불에서 섞이며 보글거릴 때까지 저어요.",
+   "우유, 소금, 후추를 넣고 걸쭉해질 때까지 저어요. 불을 가장 약하게 하고 치즈, 썬 핫도그, 냉동 채소를 넣어요.",
+   "마카로니가 익으면 물기를 빼고 기름 바른 그릇에 담아요. 소스를 붓고 섞어요.",
+   "토마토 슬라이스를 위에 얹고 그 위에 파르메산과 파프리카 가루를 뿌려요.",
+   "40분 구워요."
+  ],
+  "tips_ko": [
+   "핫도그 대신 볶은 다진 소고기, 익힌 닭고기, 참치 통조림 등 원하는 고기를 써도 돼요. 채식이라면 깍둑썬 두부, 콩고기, 병아리콩, 갈색 렌틸콩 등을 써요."
+  ],
+  "servings": null,
+  "minutes": 60,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-grandmaspiecrust",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "할머니의 파이 크러스트",
+  "summary_ko": "쇼트닝으로 만드는 파이 크러스트로, 미리 구워 속을 채워 써요.",
+  "ingredients": [
+   {
+    "name_ko": "중력분",
+    "amount_ko": "1컵(150g)",
+    "note_ko": null,
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "½작은술(2.5g)",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "고형 식물성 쇼트닝",
+    "amount_ko": "10큰술(128g)",
+    "note_ko": null,
+    "grams": 128,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "증류 백식초",
+    "amount_ko": "½작은술(2.5ml)",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "차가운 물",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "마른 콩 또는 쌀",
+    "amount_ko": "적당량",
+    "note_ko": "블라인드 베이킹용",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "밀가루와 소금을 섞어요. 페이스트리 커터로 쇼트닝을 밀가루에 잘라 넣어 작은 완두콩 같은 질감이 되게 해요.",
+   "다른 볼에 달걀, 식초, 물을 잘 풀어요.",
+   "물과 달걀 섞은 것을 밀가루에 조금씩 뿌려요. 포크로 저어 반죽을 만들어요.",
+   "반죽을 공으로 뭉쳐 지름 10cm의 납작한 원반으로 만들어요. 랩으로 싸 30분 냉장해요.",
+   "반죽을 지름 20cm 원으로 밀어 20cm 파이 팬에 맞춰 깔아요.",
+   "굽지 않은 파이 셸에 포일이나 유산지를 깔고 마른 콩이나 쌀을 채워요.",
+   "220°C에서 연한 황금빛 갈색이 될 때까지(약 15~18분) 구워요.",
+   "속을 채우기 전에 식혀요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "US",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "BREAD",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-greenmangoandcumindrinkaampanna",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "아암 판나(풋망고 커민 음료)",
+  "summary_ko": "여름에 북인도에서 즐겨 마시는 풋망고 음료 농축액으로, 냉장고에서 약 2주 보관할 수 있어요.",
+  "ingredients": [
+   {
+    "name_ko": "풋망고",
+    "amount_ko": "중간 크기 4개",
+    "note_ko": null,
+    "grams": 1000,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "½컵(120ml)",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "암염",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": "평평하게",
+    "grams": 36,
+    "optional": false
+   },
+   {
+    "name_ko": "볶은 커민 씨",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": "평평하게",
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "볶은 고추",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "신선한 민트 잎",
+    "amount_ko": "한 줌",
+    "note_ko": null,
+    "grams": 10,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "망고를 각각 3조각으로 잘라요. 씨 양옆으로 2조각, 씨가 있는 부분 1조각이에요.",
+   "망고를 물 작은 컵 1개와 함께 압력솥에 넣고 익혀요. 압력솥이 한 번 울리면 바로 불을 꺼요.",
+   "5~7분 뒤 뚜껑을 열고 식혀요.",
+   "푸드프로세서로 설탕과 볶은 커민 씨를 갈아요. 고추를 쓸 때는 함께 갈아요.",
+   "푸드프로세서로 민트 잎을 다져요.",
+   "식으면 손으로 망고 과육을 믹서에 짜 넣어요. 껍질과 씨는 버려요.",
+   "망고 과육을 매끈하게 갈아요.",
+   "간 설탕, 암염, 볶은 커민, 고춧가루, 다진 민트를 넣고 잘 갈아요.",
+   "깨끗한 플라스틱이나 유리병에 담아 냉장해요.",
+   "낼 때는 물 한 잔에 망고 혼합물 4~5작은술을 넣어 마셔요."
+  ],
+  "tips_ko": [
+   "압력솥 대신 망고를 통째로 직화에 올려 껍질이 타고 속이 부드러워질 때까지 구워도 돼요. 탄 껍질은 쉽게 벗겨져 손으로 과육을 짤 수 있고 은은한 훈연향이 나요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "IN",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DRINK",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-grilledfruitpouches",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "구운 과일 포일 꾸러미",
+  "summary_ko": "복숭아와 자두를 설탕·브랜디와 함께 포일에 싸 그릴에 굽는 디저트예요.",
+  "ingredients": [
+   {
+    "name_ko": "복숭아",
+    "amount_ko": "4개",
+    "note_ko": "껍질 벗겨 8등분",
+    "grams": 600,
+    "optional": false
+   },
+   {
+    "name_ko": "결정 생강(크리스탈라이즈드 진저)",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": "으깨기",
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "자두",
+    "amount_ko": "4개",
+    "note_ko": "4등분",
+    "grams": 280,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "6큰술(90ml)",
+    "note_ko": null,
+    "grams": 75,
+    "optional": false
+   },
+   {
+    "name_ko": "무염버터",
+    "amount_ko": "½컵(113g)",
+    "note_ko": "나누어 사용",
+    "grams": 113,
+    "optional": false
+   },
+   {
+    "name_ko": "브랜디",
+    "amount_ko": "6온스(170ml)",
+    "note_ko": null,
+    "grams": 170,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬 제스트",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": "곱게 갈기",
+    "grams": 6,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "큰 볼에 과일, 설탕, 소금, 레몬, 브랜디를 넣고 버무려 따로 둬요.",
+   "알루미늄 포일 4장에 각각 결정 생강을 깔아요.",
+   "과일 섞은 것을 생강 위에 올려요. 버터 1큰술을 얹고 꾸러미 모양으로 접어요.",
+   "주전자형 그릴의 뜨거운 숯 쪽에 꾸러미를 놓고 7분 익혀요. 따뜻하게 내요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": 15,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": true
+ },
+ {
+  "id": "WB-grilledpeanutbuttersandwiches",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "땅콩버터 구운 샌드위치",
+  "summary_ko": "땅콩버터 샌드위치를 팬에 노릇하게 구운 간단한 간식이에요.",
+  "ingredients": [
+   {
+    "name_ko": "땅콩버터",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 32,
+    "optional": false
+   },
+   {
+    "name_ko": "식빵",
+    "amount_ko": "2장",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "버터 또는 마가린",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "식빵 사이에 땅콩버터를 발라요.",
+   "식빵 겉면에 말랑하거나 녹인 버터를 발라요.",
+   "논스틱 팬에 중불로 몇 번 뒤집으며 빵이 황금빛 갈색이 되고 땅콩버터가 녹을 때까지 구워요.",
+   "우유를 듬뿍 곁들여 내요."
+  ],
+  "tips_ko": [
+   "땅콩버터 젤리 샌드위치를 같은 방식으로 구워도 아주 맛있어요.",
+   "땅콩버터와 마시멜로 크림 샌드위치도 같은 방식으로 구워요. 맛있지만 좀 지저분할 수 있어요.",
+   "땅콩버터 대신 아몬드버터나 캐슈버터를 써도 돼요.",
+   "식빵 대신 다른 빵을 써도 돼요."
+  ],
+  "servings": 1,
+  "minutes": 10,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ }
+]

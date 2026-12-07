@@ -4,7 +4,7 @@ import type {
   RecipeNote, MealPlan, MealSlot, MealSuggestRequest, ImportRequest, ImportResult, RecipeDraft, AiPantryRecipeRequest, AiPantryRecipeResult,
   AiFermentHelpRequest, AiFermentHelpResult, AiSubstituteResult, AiUsage, PublicCook, Board, Thread, ThreadDetail, Answer, ReportTarget, Report,
   CreatorPage, Submission, Certificate, Job, JobInput, JobApplication, JobRole, Employment, HiringStatus, Team, ApiKeyInfo, ApiUsage,
-  NutritionAnalysis, CampaignReport, PriceCompare, RecipeQueryV3, ImageCredit,
+  NutritionAnalysis, CampaignReport, PriceCompare, RecipeQueryV3, ImageCredit, FoodProduct, FoodProductPage,
 } from "./v3";
 import type { Page, RecipeCard, RecipeDetail, FermentBatch, BatchKind, CookLog, Category } from "./types";
 
@@ -36,10 +36,15 @@ export function v3Endpoints({ get, post, put, patch, del }: Http) {
       search: (q: string, size = 20) => get<IngredientInfo[]>("/ingredients", { q, size }),
       get: (slug: string) => get<IngredientInfo>(`/ingredients/${encodeURIComponent(slug)}`),
       compare: (slug: string) => get<PriceCompare>(`/ingredients/${encodeURIComponent(slug)}/products`),
+      packaged: (slug: string, size = 12) => get<FoodProductPage>(`/ingredients/${encodeURIComponent(slug)}/packaged`, { size }),
       analyze: (lines: { name: string; grams?: number; household?: string }[], servings?: number) => post<NutritionAnalysis>("/ingredients/analyze", { lines, servings }),
     },
     seasonal: {
       get: (month?: number) => get<SeasonalFeed>("/seasonal", { month }),
+    },
+    foodProducts: {
+      search: (q?: string, size = 20) => get<FoodProductPage>("/food-products", { q, size }),
+      get: (barcode: string) => get<FoodProduct>(`/food-products/${encodeURIComponent(barcode)}`),
     },
     guides: {
       list: (q: { type?: GuideType; q?: string } = {}) => get<GuideCard[]>("/guides", q),

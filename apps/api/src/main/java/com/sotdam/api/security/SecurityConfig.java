@@ -47,7 +47,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/v1/recipes/ranking", "/api/v1/recipes/*/cooks", "/api/v1/ingredients", "/api/v1/ingredients/*",
                         "/api/v1/ingredients/*/products", "/api/v1/seasonal", "/api/v1/guides", "/api/v1/guides/*", "/api/v1/shorts",
                         "/api/v1/community/threads", "/api/v1/community/threads/*", "/api/v1/creators/*", "/api/v1/jobs", "/api/v1/jobs/*",
-                        "/api/v1/certificates/*").permitAll()
+                        "/api/v1/certificates/*", "/api/v1/food-products", "/api/v1/food-products/*", "/api/v1/ingredients/*/packaged").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/ingredients/analyze").permitAll()
                 // v5 지금 만들 수 있는 요리: 정밀 분석·재료 알아보기(로그인 선택 — 로그인하면 저장된 냉장고·재고도 합친다)
                 .requestMatchers(HttpMethod.POST, "/api/v1/pantry/cookable", "/api/v1/pantry/recognize").permitAll()
@@ -59,7 +59,7 @@ public class SecurityConfig {
                 // S1 커머스·마케팅: 라이브·판촉 쿠폰·체험단·상품 리뷰·바코드·매거진·레시피 도구·지역(로그인 선택)
                 .requestMatchers(HttpMethod.GET, "/api/v1/lives", "/api/v1/lives/*", "/api/v1/promotions", "/api/v1/tester-campaigns",
                         "/api/v1/tester-campaigns/*", "/api/v1/products/*", "/api/v1/products/*/reviews", "/api/v1/products/barcode/*", "/api/v1/magazine",
-                        "/api/v1/magazine/*", "/api/v1/recipes/*/tools", "/api/v1/recipes/regions", "/api/v1/recipes/countries", "/api/v1/recipes/themes", "/api/v1/recipes/*/guides").permitAll()
+                        "/api/v1/magazine/*", "/api/v1/recipes/*/tools", "/api/v1/recipes/regions", "/api/v1/recipes/countries", "/api/v1/recipes/themes", "/api/v1/recipes/*/guides", "/api/v1/recipes/*/text").permitAll()
                 // 데이터 API: JWT 대신 X-Api-Key(PartnerApiKeyFilter가 확인)
                 .requestMatchers("/partner/v1/**").permitAll()
                 .requestMatchers("/api/v1/studio/**").hasAnyRole("CREATOR", "BUSINESS")

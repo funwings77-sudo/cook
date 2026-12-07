@@ -179,6 +179,7 @@ public class PublicRecipeImporter {
         tx.executeWithoutResult(s -> runs.save(run));
         log.info("공개 레시피 가져오기: 새로 {} · 고침 {} · 그대로 {} · 숨김 {} · 실패 {} ({}ms)", result.created(), result.updated(),
                 result.unchanged(), result.removed(), result.failed(), ms);
+        if (!failures.isEmpty()) log.info("가져오지 못한 레시피(처음 20개): {}", failures.subList(0, Math.min(20, failures.size())));
         return result;
     }
 
@@ -216,6 +217,15 @@ public class PublicRecipeImporter {
         r.setCourse(it.course() != null && com.sotdam.api.discovery.RecipeDerivation.COURSES.contains(it.course()) ? it.course() : null);
         r.setCookingMethod(it.cookingMethod() != null && RecipeService.COOKING_METHODS.contains(it.cookingMethod()) ? it.cookingMethod() : null);
         r.setOfficialKcal(it.officialKcal() != null && it.officialKcal() > 0 ? it.officialKcal() : null);
+        // 출처가 밝힌 1인분 영양 → 레시피 전체(× 인원). 출처 이름이 붙어 있어 저장 훅이 자동 계산값으로 덮지 않는다
+        PublicRecipeFile.OfficialNutrition on = it.officialNutrition();
+        int people = it.servings() == null || it.servings() <= 0 ? 1 : it.servings();
+        if (on != null && on.kcal() != null && on.kcal() > 0) {
+            r.setNutrition(new RecipeDtos.Nutrition(on.kcal() * people, round1(nz(on.carbs()) * people), round1(nz(on.protein()) * people),
+                    round1(nz(on.fat()) * people), on.sodiumMg() == null ? 0 : on.sodiumMg() * people, officialSource(meta)));
+        } else if (r.getNutrition() != null && r.getNutrition().source() != null && r.getNutrition().source().startsWith(OFFICIAL_PREFIX)) {
+            r.setNutrition(null); // 예전에 넣은 공식값이 원본에서 빠졌으면 지운다(저장 훅이 다시 추정)
+        }
         r.setCoverUrl(it.cover() == null || it.cover().isBlank() ? null : filesBase + it.cover());
         r.setAccessType("FREE");
         r.setPriceKrw(null);
@@ -288,6 +298,16 @@ public class PublicRecipeImporter {
         int jong = (c - 0xAC00) % 28;
         return jong == 0 || jong == 8 ? "로" : "으로";
     }
+
+    static final String OFFICIAL_PREFIX = "출처 공식값: ";
+
+    private static String officialSource(PublicRecipeFile.SourceMeta meta) {
+        return cut(OFFICIAL_PREFIX + (meta != null && meta.name() != null ? meta.name() : "공개 레시피 원본"), 200);
+    }
+
+    private static double nz(Double d) { return d == null || d < 0 ? 0 : d; }
+
+    private static double round1(double d) { return Math.round(d * 10) / 10.0; }
 
     private static String cut(String s, int n) { return s == null ? null : s.length() <= n ? s : s.substring(0, n); }
 

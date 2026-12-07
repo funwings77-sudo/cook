@@ -31,7 +31,13 @@ public record PublicRecipeFile(Integer format, List<SourceMeta> sources, Map<Str
                        Boolean adultOnly, String cover, List<Ing> ingredients, List<StepIn> steps, List<String> tips, Source source,
                        RecipeDtos.Original original, String hash,
                        // 나라 안 지역(원본에 있을 때) · 출처 테마(RecipeThemes.CODES)
-                       String region, List<String> themes) {}
+                       String region, List<String> themes,
+                       // 출처가 밝힌 1인분 영양(식약처·USDA 등). 있으면 재료로 계산한 추정치 대신 쓴다
+                       OfficialNutrition officialNutrition) {}
+
+    /** 1인분 기준 공식 영양 — kcal·탄수화물·단백질·지방(g)·나트륨(mg) */
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record OfficialNutrition(Integer kcal, Double carbs, Double protein, Double fat, Integer sodiumMg) {}
 
     /** amount = 원문 양(예: "100g(1/2개)"), grams = g으로 바꾼 값(모르면 null), group = 원문 묶음(양념장·장식…), role = 정해진 무게(선택) */
     @JsonIgnoreProperties(ignoreUnknown = true)

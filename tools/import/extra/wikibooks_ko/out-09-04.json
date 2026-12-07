@@ -1,0 +1,1146 @@
+[
+ {
+  "id": "WB-khuskhushalwa",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "쿠스 쿠스 할와(망고 식빵 부침)",
+  "summary_ko": "망고를 갈아 만든 반죽에 식빵을 적셔 부치는 인도식 간식이에요.",
+  "ingredients": [
+   {
+    "name_ko": "망고",
+    "amount_ko": "중간 크기 1개",
+    "note_ko": "껍질과 씨 제거",
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 12,
+    "optional": false
+   },
+   {
+    "name_ko": "우유",
+    "amount_ko": "1½컵(360ml)",
+    "note_ko": null,
+    "grams": 360,
+    "optional": false
+   },
+   {
+    "name_ko": "바닐라 추출물",
+    "amount_ko": "2방울",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "계피가루",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마이다(중력분)",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 8,
+    "optional": false
+   },
+   {
+    "name_ko": "식빵",
+    "amount_ko": "2장",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유",
+    "amount_ko": "적당량",
+    "note_ko": "팬에 바르는 용",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "망고 과육, 설탕, 우유, 바닐라, 계피가루를 매끈하게 갈아요.",
+   "마이다를 조금 넣고 잘 휘저어 반죽을 만들어요.",
+   "식빵을 반죽에 적셔 기름 바른 팬에 양면이 갈색이 될 때까지 부쳐요.",
+   "뜨겁게 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "IN",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-kugelislithuanianbakedpotatopudding",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "쿠겔리스(리투아니아 감자 푸딩)",
+  "summary_ko": "감자, 베이컨, 우유, 양파, 달걀로 만드는 리투아니아의 구운 감자 푸딩이에요. 사워크림이나 바삭한 베이컨 조각과 함께 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "감자",
+    "amount_ko": "2.3kg(5파운드)",
+    "note_ko": "껍질 벗겨 갈기(푸드프로세서로 갈아도 됨)",
+    "grams": 2300,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "중간 크기 2개",
+    "note_ko": "갈기",
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "베이컨",
+    "amount_ko": "450g",
+    "note_ko": "튀겨서 부수기(기름 약 ¼컵 남기기)",
+    "grams": 454,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "1스틱(113g)",
+    "note_ko": "녹이기",
+    "grams": 113,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "6개",
+    "note_ko": null,
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "무가당 연유",
+    "amount_ko": "큰 캔 1개",
+    "note_ko": null,
+    "grams": 354,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "4작은술(20ml)",
+    "note_ko": null,
+    "grams": 24,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "약 1작은술(5ml)",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "간 감자와 양파를 섞어요.",
+   "베이컨을 튀겨 부숴요. 베이컨 기름 ¼컵과 함께 감자 혼합물에 넣고 잘 섞어요.",
+   "달걀을 풀어 연유, 녹인 버터, 소금, 후추를 섞어요.",
+   "달걀 섞은 것을 감자 혼합물에 섞어요.",
+   "기름을 충분히 바른 23x33cm 케이크 팬에 부어요. 딱 맞게 들어갈 거예요.",
+   "175°C에서 90분 구워요.",
+   "네모로 썰어 사워크림이나 애플소스를 얹어 내요."
+  ],
+  "tips_ko": [
+   "남은 것은 얇게 썰어 녹인 버터에 볶아 데우는 게 가장 좋아요. 전자레인지로도 잘 데워지고 냉동해도 좋아요.",
+   "감자와 양파에서 나온 물은 따라내지 마세요."
+  ],
+  "servings": null,
+  "minutes": 120,
+  "country": "LT",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-lahohspongyflatbreadii",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "라호(스펀지 플랫브레드) II",
+  "summary_ko": "팬케이크와 비슷하지만 한쪽 면이 구멍이 송송한 홍해 연안식 팬 빵이에요.",
+  "ingredients": [
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "500g",
+    "note_ko": null,
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "세몰리나",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "인스턴트 드라이 이스트",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 4,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "1L",
+    "note_ko": null,
+    "grams": 1000,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "큰 볼에 마른 재료를 모두 섞어요.",
+   "물을 넣고 묽은 반죽이 되도록 힘차게 휘저어요.",
+   "볼을 덮어 1시간 둬요.",
+   "프라이팬을 중불로 달궈 기름을 살짝 발라요.",
+   "반죽 한 국자를 부어 바닥에 펴요. 중불에서 윗면에 기포가 생길 때까지 익혀요.",
+   "팬에서 꺼내 식혀요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "SO",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "BREAD",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-lapislegitmanylayeredspicedcake",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "라피스 레기트(여러 겹 향신료 케이크)",
+  "summary_ko": "네덜란드 점령기에서 유래한 인도네시아의 향신료 케이크로, 얇은 층을 하나씩 구워 쌓아요.",
+  "ingredients": [
+   {
+    "name_ko": "정향",
+    "amount_ko": "10개",
+    "note_ko": "갈기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "카르다몸 씨",
+    "amount_ko": "10알",
+    "note_ko": "갈기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "육두구 가루",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": null,
+    "grams": 4,
+    "optional": false
+   },
+   {
+    "name_ko": "계피가루",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "바닐라 가루",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀노른자",
+    "amount_ko": "10개",
+    "note_ko": null,
+    "grams": 180,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀흰자",
+    "amount_ko": "4개",
+    "note_ko": null,
+    "grams": 120,
+    "optional": false
+   },
+   {
+    "name_ko": "슈퍼파인 설탕",
+    "amount_ko": "125g",
+    "note_ko": null,
+    "grams": 125,
+    "optional": false
+   },
+   {
+    "name_ko": "가당 연유",
+    "amount_ko": "195g",
+    "note_ko": null,
+    "grams": 195,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "500g",
+    "note_ko": null,
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "박력분",
+    "amount_ko": "125g",
+    "note_ko": null,
+    "grams": 125,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "정향, 카르다몸, 육두구, 계피를 섞어 체 쳐요.",
+   "버터를 매끄럽고 크리미하게 휘저어요.",
+   "노른자와 설탕을 폭신하게 휘핑해요.",
+   "다른 볼에 흰자를 폭신하게 휘핑해 노른자 혼합물에 섞어요.",
+   "향신료, 연유, 밀가루, 버터를 합쳐요.",
+   "케이크 팬에 기름을 발라요.",
+   "작은 컵으로 반죽 30~35ml를 팬에 펴 한 층을 만들어요.",
+   "예열한 오븐을 윗불로 190°C로 해서 황금빛이 될 때까지(4~5분) 구워요.",
+   "오븐에서 꺼내 버터를 발라 향을 입히고 반죽 30~35ml를 올려 다음 층을 만들어요.",
+   "굽기와 쌓기를 반복해 30~40층쯤 만들어요."
+  ],
+  "tips_ko": [
+   "일부 케이크 가게에서는 말린 자두(프룬)를 케이크 안과 위에 넣기도 해요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "ID",
+  "level": "CHALLENGE",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-lemonade",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "레모네이드",
+  "summary_ko": "레몬, 설탕, 물로 만드는 시원한 음료예요.",
+  "ingredients": [
+   {
+    "name_ko": "신선한 레몬즙",
+    "amount_ko": "1컵(250ml)",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕(백설탕 또는 터비나도 설탕)",
+    "amount_ko": "¾~1컵(160~225g)",
+    "note_ko": null,
+    "grams": 190,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "5~6컵(1.2~1.5L)",
+    "note_ko": null,
+    "grams": 1350,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "주전자에 레몬즙과 설탕을 넣고 설탕이 녹을 때까지 저어요.",
+   "물을 넣고 저어요.",
+   "차갑게 하거나 얼음 위에 따라 내요."
+  ],
+  "tips_ko": [
+   "터비나도 설탕을 쓰면 황금빛 갈색과 은은한 캐러멜 맛이 나요.",
+   "설탕은 따뜻한 액체에 더 잘 녹으니 물 일부를 데워 설탕을 녹인 뒤 나머지와 섞어도 돼요.",
+   "딸기나 라즈베리 등을 넣으면 색과 맛이 더해져요. 비트즙을 조금 넣으면 맛은 거의 그대로인 분홍 레모네이드가 돼요.",
+   "민트, 보리지, 라벤더, 레몬 버베나 같은 허브로 향을 바꿀 수 있어요.",
+   "레몬 껍질을 두들겨 썰어 넣으면 더 쌉싸름하고 향이 진해져요.",
+   "라임, 오렌지, 자몽 등 다른 감귤류를 써도 돼요. 설탕과 물은 입맛에 맞게 조절해요.",
+   "설탕을 다른 감미료로 바꿔도 돼요."
+  ],
+  "servings": null,
+  "minutes": 10,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DRINK",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-lemonadeextrasour",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "레모네이드(아주 새콤)",
+  "summary_ko": "신맛이 강한 레모네이드예요.",
+  "ingredients": [
+   {
+    "name_ko": "레몬",
+    "amount_ko": "중간 크기 약 6개",
+    "note_ko": "즙을 내어 1컵(250ml)",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "3¼컵(850ml)",
+    "note_ko": null,
+    "grams": 850,
+    "optional": false
+   },
+   {
+    "name_ko": "슈퍼파인 설탕",
+    "amount_ko": "¾컵(160g)",
+    "note_ko": null,
+    "grams": 160,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "시트러스 리머로 레몬즙을 내요. 레몬을 조리대에서 적당히 눌러 굴린 뒤 즙을 내면 더 많이 나와요. 씨가 들어가지 않게 해요. 과육이 싫으면 즙을 걸러내요.",
+   "설탕을 물에 녹여요. 설탕이 많으면 데우는 게 좋아요.",
+   "주전자에 레몬즙과 설탕물을 합쳐 잘 저어요.",
+   "차갑게 하거나 얼음 위에 따라 내요."
+  ],
+  "tips_ko": [
+   "설탕은 ¼컵(55g) 정도 더하거나 줄여도 돼요."
+  ],
+  "servings": null,
+  "minutes": 15,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DRINK",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-liberiancountrybeanstorborgee",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "라이베리아 컨트리 빈스 토르보르기",
+  "summary_ko": "라이베리아에서 즐겨 먹는 콩 스튜예요.",
+  "ingredients": [
+   {
+    "name_ko": "마른 콩",
+    "amount_ko": "1.35kg(48온스)",
+    "note_ko": null,
+    "grams": 1350,
+    "optional": false
+   },
+   {
+    "name_ko": "채소 육수",
+    "amount_ko": "4컵(960ml)",
+    "note_ko": null,
+    "grams": 960,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "중간 크기 2개",
+    "note_ko": "잘게 다지기",
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "세이탄",
+    "amount_ko": "620g(22온스)",
+    "note_ko": null,
+    "grams": 620,
+    "optional": false
+   },
+   {
+    "name_ko": "하바네로",
+    "amount_ko": "2개",
+    "note_ko": "잘게 다지기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 220,
+    "optional": false
+   },
+   {
+    "name_ko": "컨트리 소다(칼륨염)",
+    "amount_ko": "½작은술",
+    "note_ko": "또는 베이킹소다 2꼬집을 따뜻한 물에 녹인 것",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": "또는 입맛대로",
+    "grams": 6,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "콩을 골라 이물질을 제거해요. 조리 시간을 줄이려면 하룻밤 불려도 돼요. 냄비에 콩을 넣고 물을 잠기게 부어요. 부드러워질 때까지 삶고 필요하면 물을 더해요.",
+   "콩을 건져 원하는 질감으로 으깨요.",
+   "다른 냄비에 채소 육수를 끓여요. 으깬 콩, 양파, 물 1컵, 세이탄, 하바네로를 넣고 약 20~25분 끓여요.",
+   "팜유를 넣어요. 약불로 줄여 약 5분 끓이며 타지 않게 저어요.",
+   "칼륨염(또는 베이킹소다)과 소금을 입맛에 맞게 넣어 저어요.",
+   "불에서 내려 약 5분 두어요.",
+   "빵, 밥, 가리 등 원하는 곁들임과 함께 먹어요."
+  ],
+  "tips_ko": [
+   "베이킹소다를 쓰면 스튜에 거품이 올라요.",
+   "강낭콩, 핀토 콩, 크랜베리 콩 등 어떤 콩으로든 만들 수 있어요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "LR",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-lomein",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "로 메인",
+  "summary_ko": "고기와 채소, 국수를 간장에 볶는 중국식 볶음국수예요. 재료는 자유롭게 넣어요.",
+  "ingredients": [
+   {
+    "name_ko": "볶음용 고기(돼지고기, 소고기, 새우 등)",
+    "amount_ko": "1",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "볶음용 채소(물밤, 아스파라거스, 브로콜리, 호박, 죽순 등)",
+    "amount_ko": "1",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "삶은 로 메인 국수",
+    "amount_ko": "1",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "간장",
+    "amount_ko": "모든 재료가 듬뿍 묻을 만큼",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "팬에 두를 만큼",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "약간",
+    "note_ko": "으깨거나 다지기",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "콩나물",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "포장지 설명대로 냄비에 국수를 삶아요.",
+   "팬에 올리브유를 두르고 중약불에 올려요. 원하면 마늘을 넣되 타지 않게 해요.",
+   "고기와 채소를 팬에 넣고 소금·후추로 간한 뒤 간장을 살짝 입히고 다 익을 때까지(약 8~10분) 볶아요.",
+   "콩나물을 쓴다면 다 익기 직전에 넣고 살짝 투명해질 때까지만 익혀요.",
+   "국수를 건져 볶음에 넣어요.",
+   "간장을 두르고 약 1분 더 볶아 맛이 배게 해요."
+  ],
+  "tips_ko": [
+   "스파게티 면도 잘 어울려요. 더 건강하게 먹으려면 통밀 스파게티를 써요.",
+   "간장은 처음에는 조금만 넣고 맛을 본 뒤 더 넣어요. 더하는 게 빼는 것보다 쉬워요.",
+   "재료는 같은 비율로 맞추면 돼요(고기 1 : 채소 1 : 국수 1).",
+   "볶음용 고기·채소는 한입보다 조금 작게 썬 것을 말해요."
+  ],
+  "servings": null,
+  "minutes": 20,
+  "country": "CN",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "NOODLE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-lumberjacks",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "럼버잭스(당밀 쿠키)",
+  "summary_ko": "1830년대 뉴잉글랜드 베이킹을 보여주는, 당밀과 향신료를 넣은 부드러운 쿠키예요.",
+  "ingredients": [
+   {
+    "name_ko": "슈퍼파인 설탕",
+    "amount_ko": "1컵(200g)",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "흰 쇼트닝 또는 버터",
+    "amount_ko": "1컵(200g)",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "진한 당밀",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 340,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "2개",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "밀가루(셀프 라이징 아님)",
+    "amount_ko": "4컵(500g)",
+    "note_ko": "체 치기",
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "베이킹소다",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "계피가루",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": null,
+    "grams": 4,
+    "optional": false
+   },
+   {
+    "name_ko": "생강 가루",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "¼컵(50g)",
+    "note_ko": "굴리는 용",
+    "grams": 50,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "설탕과 쇼트닝을 크림처럼 섞어요.",
+   "당밀과 달걀을 넣고 잘 섞어요.",
+   "밀가루, 향신료, 베이킹소다를 함께 체 쳐서 달걀·버터 혼합물에 넣고 잘 섞어 반죽을 만들어요.",
+   "작은 볼에 설탕 ¼컵을 담아요.",
+   "손가락에 설탕을 묻히고 반죽을 떼어 호두 크기로 공 모양으로 굴려요.",
+   "반죽 공을 설탕에 굴려 기름 바른 쿠키 시트에 놓아요.",
+   "나머지 반죽도 같은 방식으로 빚어 설탕을 입히고, 쿠키 시트에 약 8cm 간격으로 놓아요.",
+   "예열한 175°C 오븐에서 10~15분 구워요.",
+   "완전히 식혀요. 식으면 쿠키가 부드러워야 해요."
+  ],
+  "tips_ko": [
+   "나라마다 당밀의 진하기가 다르니, 미국의 진한 당밀(Grandma's dark molasses)이 있다면 가장 좋아요.",
+   "머스코바도 설탕을 쓴다면 백설탕과 함께 넣어요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "US",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-mangoatchar",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "망고 아차르",
+  "summary_ko": "남아프리카 인도계 요리에서 커리에 곁들이는 매콤한 풋망고 절임이에요.",
+  "ingredients": [
+   {
+    "name_ko": "덜 익은 망고",
+    "amount_ko": "1.5kg",
+    "note_ko": "썰기",
+    "grams": 1500,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘·허브 소금",
+    "amount_ko": "4작은술(20ml)",
+    "note_ko": null,
+    "grams": 24,
+    "optional": false
+   },
+   {
+    "name_ko": "칠리 파우더",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": null,
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "커민 가루",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 12,
+    "optional": false
+   },
+   {
+    "name_ko": "고수 가루",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "카레 가루",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": null,
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "생꿀 또는 과당",
+    "amount_ko": "1½컵(360ml)",
+    "note_ko": null,
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "발사믹 식초",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": null,
+    "grams": 480,
+    "optional": false
+   },
+   {
+    "name_ko": "옥수수 전분 또는 감자 전분",
+    "amount_ko": "½컵(120g)",
+    "note_ko": null,
+    "grams": 120,
+    "optional": false
+   },
+   {
+    "name_ko": "머스터드 씨",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 18,
+    "optional": false
+   },
+   {
+    "name_ko": "커리 잎",
+    "amount_ko": "한 줌",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "엑스트라 버진 올리브유 또는 냉압착 해바라기유",
+    "amount_ko": "1½컵(360ml)",
+    "note_ko": null,
+    "grams": 330,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "망고와 기름을 뺀 모든 재료를 걸쭉해질 때까지 끓여요.",
+   "혼합물을 망고에 붓고 기름을 넣어 잘 섞어요.",
+   "식혀서 최소 12시간 냉장해요."
+  ],
+  "tips_ko": [
+   "커리나 채소 커리와 함께, 또는 식빵 위에 올려 먹어요. 고추 양은 취향대로 조절해요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "ZA",
+  "level": "EASY",
+  "category": "FERMENTATION",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-marinatedcucumbersandonions",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오이 양파 절임",
+  "summary_ko": "더운 여름에 먹기 좋은 가볍고 시원한 샐러드·반찬이에요.",
+  "ingredients": [
+   {
+    "name_ko": "오이",
+    "amount_ko": "2개",
+    "note_ko": null,
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "증류 백식초",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": null,
+    "grams": 480,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": null,
+    "grams": 9,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 4,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "식초, 기름, 소금, 설탕을 섞어 절임물을 만들어요.",
+   "오이의 양 끝을 잘라 껍질을 벗기고 썰어요.",
+   "양파는 껍질을 벗겨 최대한 얇게 썰어요.",
+   "절임물을 오이와 양파에 붓고 잘 섞어요.",
+   "서늘한 곳이나 냉장고에 최소 2시간 두고 가끔 저어요.",
+   "절임물째 그릇에 담고 샐러드 집게나 구멍 뚫린 국자로 덜어 내요."
+  ],
+  "tips_ko": [
+   "가벼운 샐러드유면 무엇이든 써도 돼요. 올리브유는 냉장하면 굳으니 피해요.",
+   "오이와 양파 비율은 2:1에서 2.5:1이 좋아요.",
+   "절임물에는 기름이 살짝만, 설탕은 식초의 신맛이 조금 누그러질 정도만 넣어요.",
+   "더 아삭한 피클을 원하면 오레가노 한 스푼을 더해요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "US",
+  "level": "EASY",
+  "category": "FERMENTATION",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-marlysponge",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "마를리 스펀지",
+  "summary_ko": "밀가루로 안정시킨 머랭으로, 다른 페이스트리의 구성 요소로 써요.",
+  "ingredients": [
+   {
+    "name_ko": "아몬드 가루",
+    "amount_ko": "150g",
+    "note_ko": null,
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "박력분",
+    "amount_ko": "70g",
+    "note_ko": null,
+    "grams": 70,
+    "optional": false
+   },
+   {
+    "name_ko": "슈퍼파인 설탕(첫 번째)",
+    "amount_ko": "250g",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀흰자",
+    "amount_ko": "250g",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "슈퍼파인 설탕(두 번째)",
+    "amount_ko": "150g",
+    "note_ko": null,
+    "grams": 150,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "아몬드, 밀가루, 첫 번째 설탕을 거품기로 섞어요.",
+   "달걀흰자를 부드러운 뿔이 설 때까지 휘핑해요.",
+   "두 번째 설탕을 조금씩 넣으며 단단한 뿔이 설 때까지 휘핑해요.",
+   "아몬드 혼합물을 흰자 거품에 접어 섞어요.",
+   "팬에 유산지를 깔고 필요한 지름으로 원을 그려요.",
+   "짤주머니로 원 안에 머랭을 나선형으로 짜요.",
+   "180°C에서 12~15분 구워요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "FR",
+  "level": "MEDIUM",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-meatandpotatoesinbrothnikujaga",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "니쿠자가(일본식 소고기 감자 조림)",
+  "summary_ko": "저녁 식탁에 자주 오르는 일본 가정식 소고기 감자 조림이에요.",
+  "ingredients": [
+   {
+    "name_ko": "얇게 썬 소고기",
+    "amount_ko": "200g",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "감자(작은 것)",
+    "amount_ko": "4개",
+    "note_ko": "한입 크기로 썰어 찬물에 담그기",
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1개",
+    "note_ko": "썰기",
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "1½컵(360ml)",
+    "note_ko": null,
+    "grams": 360,
+    "optional": false
+   },
+   {
+    "name_ko": "미림",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "간장",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": null,
+    "grams": 45,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 25,
+    "optional": false
+   },
+   {
+    "name_ko": "생강",
+    "amount_ko": "1쪽",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "실곤약(시라타키)",
+    "amount_ko": "100g",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "감자를 한입 크기로 썰어 찬물에 담가 둬요.",
+   "냄비에 미림, 간장, 설탕, 생강, 소고기를 넣고 2~3분 살짝 끓여요.",
+   "소고기를 건져 내요. 감자, 양파, 물을 넣고 끓여요.",
+   "뚜껑 없이 국물이 약 ⅓로 줄 때까지 졸여요.",
+   "소고기를 다시 넣고 실곤약을 더해 약 5분 졸여요.",
+   "불에서 내려 내요."
+  ],
+  "tips_ko": [
+   "소고기 대신 돼지고기를 써도 돼요. 감자 양은 입맛에 맞게 조절해요.",
+   "끓일 때 처음부터 국물이 감자를 완전히 덮을 필요는 없어요. 감자는 수증기로 익고, 국물이 적으면 맛이 진해져요.",
+   "진짜 미림이 감자가 부서지는 것을 막아줘요(특히 러셋 감자). 과하게 무르지 않게 하는 특별한 당이 들어 있어요."
+  ],
+  "servings": null,
+  "minutes": 30,
+  "country": "JP",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-microwaveoatporridge",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "전자레인지 오트밀 죽",
+  "summary_ko": "전자레인지로 2~3분이면 되는 간단한 오트밀 죽이에요.",
+  "ingredients": [
+   {
+    "name_ko": "물",
+    "amount_ko": "250ml",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "오트 플레이크",
+    "amount_ko": "100ml",
+    "note_ko": null,
+    "grams": 35,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "그릇에 물, 오트 플레이크, 소금을 섞어요.",
+   "전자레인지 강으로 2~3분 끓여요.",
+   "저어서 바로 내요."
+  ],
+  "tips_ko": [],
+  "servings": 1,
+  "minutes": 5,
+  "country": null,
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "RICE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-minienglishmuffinpizzas",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "미니 잉글리시 머핀 피자",
+  "summary_ko": "잉글리시 머핀에 피자 소스, 페퍼로니, 치즈를 올려 굽는 간단한 피자예요.",
+  "ingredients": [
+   {
+    "name_ko": "잉글리시 머핀",
+    "amount_ko": "4개",
+    "note_ko": null,
+    "grams": 230,
+    "optional": false
+   },
+   {
+    "name_ko": "시판 피자 소스",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "페퍼로니",
+    "amount_ko": "1봉",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "모차렐라 치즈",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "잉글리시 머핀을 반으로 갈라요.",
+   "머핀 반쪽마다 피자 소스 1큰술을 고르게 펴 발라요.",
+   "머핀 반쪽마다 페퍼로니 4장을 올려요.",
+   "미니 피자마다 모차렐라 ¼컵을 덮어요.",
+   "175°C에서 10분 구워요.",
+   "식힌 뒤 먹어요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": 20,
+  "country": "US",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "MAIN",
+  "adultOnly": false
+ }
+]

@@ -1,0 +1,191 @@
+[
+{"id":"WB-lemonicing","skip":false,"skipReason":null,"title_ko":"레몬 아이싱","summary_ko":"달걀노른자, 레몬즙, 슈거 파우더를 섞어 만드는 간단한 케이크용 아이싱이에요.","ingredients":[
+{"name_ko":"달걀노른자","amount_ko":"1개","note_ko":null,"grams":20,"optional":false},
+{"name_ko":"레몬즙","amount_ko":"2큰술(30ml)","note_ko":null,"grams":30,"optional":false},
+{"name_ko":"소금","amount_ko":"1꼬집","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"슈거 파우더","amount_ko":"1½컵(약 180g)","note_ko":null,"grams":180,"optional":false}
+],"steps":["작은 볼에 달걀노른자를 깨 넣어요.","레몬즙과 소금을 넣고 가볍게 풀어요.","슈거 파우더를 조금씩 넣으며 저어요."],"tips_ko":["더 단단한 아이싱을 원하면 슈거 파우더를 조금 더 넣으세요."],"servings":6,"minutes":30,"country":null,"level":"EASY","category":"BAKING","course":"SAUCE","adultOnly":false},
+{"id":"WB-lemonsponge","skip":false,"skipReason":null,"title_ko":"레몬 스펀지 푸딩","summary_ko":"레몬 향이 나는 반죽을 틀에 담아 중탕으로 구운 부드러운 디저트예요.","ingredients":[
+{"name_ko":"설탕","amount_ko":"225g(1컵)","note_ko":null,"grams":225,"optional":false},
+{"name_ko":"밀가루","amount_ko":"3큰술","note_ko":null,"grams":24,"optional":false},
+{"name_ko":"레몬","amount_ko":"1개","note_ko":"껍질은 갈고 즙은 짜기","grams":null,"optional":false},
+{"name_ko":"달걀","amount_ko":"2개","note_ko":"흰자와 노른자 분리","grams":100,"optional":false},
+{"name_ko":"버터","amount_ko":"1큰술","note_ko":null,"grams":14,"optional":false},
+{"name_ko":"소금","amount_ko":"1꼬집","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"우유","amount_ko":"250ml(1컵)","note_ko":null,"grams":250,"optional":false}
+],"steps":["달걀노른자를 가볍게 풀어요.","설탕과 밀가루를 섞고 레몬즙, 레몬 껍질, 노른자, 버터, 소금을 넣어요.","우유를 넣고 잘 섞어요.","달걀흰자를 단단하게 휘핑해 위 반죽에 살살 섞어요.","반죽을 커스터드 컵이나 라메킨에 부어요.","컵을 뜨거운 물을 담은 팬에 올려 175°C 오븐에서 약 40분 구워요."],"tips_ko":["파이 크러스트에 부어 구워도 돼요."],"servings":4,"minutes":60,"country":"US","level":"MEDIUM","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-mangoandyellowsplitpeacurry","skip":false,"skipReason":null,"title_ko":"망고 달(망고와 노란 렌틸콩 카레)","summary_ko":"남인도식 채식 요리로, 토르 달과 망고를 향신료와 함께 끓여요. 암추르 달이라고도 해요.","ingredients":[
+{"name_ko":"토르 달(노란 콩)","amount_ko":"1컵(240ml)","note_ko":null,"grams":200,"optional":false},
+{"name_ko":"망고","amount_ko":"통조림 2캔(생망고도 가능)","note_ko":"슬라이스","grams":800,"optional":false},
+{"name_ko":"양파","amount_ko":"1개","note_ko":"다지기","grams":150,"optional":false},
+{"name_ko":"갈랑갈 또는 생강","amount_ko":"1쪽","note_ko":null,"grams":10,"optional":false},
+{"name_ko":"마늘 페이스트","amount_ko":"1작은술","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"기(정제 버터)","amount_ko":"1작은술","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"힝(아사페티다) 가루","amount_ko":"1작은술","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"강황 가루","amount_ko":"3작은술","note_ko":null,"grams":9,"optional":false},
+{"name_ko":"가람 마살라","amount_ko":"1작은술","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"고춧가루","amount_ko":"1작은술","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"겨자씨","amount_ko":"2작은술","note_ko":null,"grams":6,"optional":false},
+{"name_ko":"커민","amount_ko":"1작은술","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"페누그릭 잎(메티)","amount_ko":"1작은술","note_ko":null,"grams":1,"optional":false}
+],"steps":["달을 하룻밤 불려요.","달을 물에 삶아요. 헹궈 물기를 빼고 따로 담아 둬요.","망고 슬라이스를 망고 국물에 삶아요. 삶은 달을 넣고 필요하면 물을 더해요.","다른 팬에 기름을 두르고 양파, 생강, 마늘 페이스트를 황금빛 갈색이 될 때까지 볶아요.","또 다른 팬에 기, 힝, 강황, 가람 마살라, 고춧가루, 겨자씨, 커민을 넣고 달궈요.","끓고 있는 망고와 달 냄비에 위 두 가지를 모두 넣어요.","페누그릭 잎을 넣고 계속 끓여요.","식힌 뒤 로티나 난, 밥과 함께 내요."],"tips_ko":[],"servings":2,"minutes":25,"country":"IN","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-manhattanclamchowderi","skip":false,"skipReason":null,"title_ko":"맨해튼 클램 차우더","summary_ko":"조개, 토마토, 채소를 넣고 끓인 붉은 토마토 맛 수프예요. 이름과 달리 로드아일랜드에서 유래했다고 해요.","ingredients":[
+{"name_ko":"감자 통조림","amount_ko":"425g(15oz)","note_ko":"작은 삶은 감자 2개로 대체 가능","grams":425,"optional":false},
+{"name_ko":"토마토 통조림(즙 포함)","amount_ko":"794g(28oz)","note_ko":"큰 토마토 2개와 토마토 주스로 대체 가능","grams":794,"optional":false},
+{"name_ko":"다진 조개 통조림","amount_ko":"184g(6.5oz) 이상","note_ko":null,"grams":184,"optional":false},
+{"name_ko":"셀러리","amount_ko":"2대","note_ko":null,"grams":80,"optional":false}
+],"steps":["토마토의 심을 도려내요. 하얀 부분과 씨를 제거하고 과육만 사용해요. 통조림 토마토는 체를 쓰면 편해요.","조개를 뺀 모든 재료를 조개와 비슷한 크기로 썰어요.","원하면 향신료를 더해요. 딜 씨, 바질, 타임, 셀러리 씨, 타라곤, 마조람, 생고수 등이 추천돼요. 마조람 대신 오레가노를 써도 돼요.","끓이지 말고, 셀러리가 부드러워질 때까지 차우더를 익혀요."],"tips_ko":["조개 대신 메기, 틸라피아, 명태 같은 단단한 생선을 써도 돼요.","감자 대신 익힌 밥을, 셀러리 대신 시금치나 해초를 쓸 수 있고, 레몬즙을 더해도 좋아요."],"servings":6,"minutes":90,"country":"US","level":"EASY","category":"COOKING","course":"SOUP","adultOnly":false},
+{"id":"WB-marzipanmuffins","skip":false,"skipReason":null,"title_ko":"마지팬 머핀","summary_ko":"귀리와 마지팬을 넣은 머핀이에요.","ingredients":[
+{"name_ko":"마지팬","amount_ko":"150g","note_ko":null,"grams":150,"optional":false},
+{"name_ko":"버터","amount_ko":"150g","note_ko":null,"grams":150,"optional":false},
+{"name_ko":"달걀","amount_ko":"3개","note_ko":null,"grams":150,"optional":false},
+{"name_ko":"우유","amount_ko":"100ml","note_ko":null,"grams":100,"optional":false},
+{"name_ko":"밀가루","amount_ko":"100g","note_ko":null,"grams":100,"optional":false},
+{"name_ko":"설탕","amount_ko":"100g","note_ko":null,"grams":100,"optional":false},
+{"name_ko":"곱게 빻은 귀리(오트밀)","amount_ko":"100g","note_ko":null,"grams":100,"optional":false},
+{"name_ko":"베이킹소다","amount_ko":"2작은술","note_ko":null,"grams":10,"optional":false},
+{"name_ko":"바닐라 설탕","amount_ko":"2봉지","note_ko":null,"grams":16,"optional":false}
+],"steps":["마지팬을 잘게 썰거나 포크로 으깨요. 버터, 우유, 달걀과 함께 잘 휘핑해요.","나머지 마른 재료를 섞어 버터·달걀 혼합물에 넣고 매끈한 반죽이 될 때까지 섞어요. 너무 되면 우유를 조금 더해요.","머핀 틀을 베이킹 시트에 올리고 반죽을 채운 뒤 180°C에서 20~25분 구워요.","원하면 초콜릿 아이싱과 스프링클로 장식해요."],"tips_ko":[],"servings":14,"minutes":40,"country":null,"level":"EASY","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-mashedpumpkin","skip":false,"skipReason":null,"title_ko":"단호박 퓌레(호박 으깸)","summary_ko":"작은 호박을 통째로 오븐에 구워 소금, 후추, 버터와 함께 간 부드러운 곁들임 요리예요.","ingredients":[
+{"name_ko":"호박","amount_ko":"작은 것 1개(500g 미만)","note_ko":null,"grams":500,"optional":false},
+{"name_ko":"소금","amount_ko":"1꼬집","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"후추","amount_ko":"1꼬집","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"버터","amount_ko":"약 1큰술","note_ko":null,"grams":14,"optional":false}
+],"steps":["호박을 흙이나 거름 같은 것이 남지 않게 깨끗이 씻어요. 꼭지를 잘라내요.","씻은 호박을 190°C 오븐에서 250g당 약 45분 구워요. 500g 미만의 작은 호박이 가장 좋아요.","호박을 꺼내 5~10분 식혀요.","그동안 소금, 버터, 후추 분쇄기를 준비해요.","호박을 큰 칼로 반으로 잘라요.","씨와 속을 빼내요. 씨는 구워 먹고 나머지는 버려요.","껍질과 과육을 분리해요.","뜨거운 호박 과육을 푸드 프로세서에 넣고 소금, 후추, 버터를 취향껏 넣어 갈아요."],"tips_ko":["오븐에서 꺼냈을 때 호박이 부드럽지 않으면 10~15분씩 더 구워요.","푸드 프로세서가 없으면 과육을 손으로 거의 매끈해질 때까지 으깨도 돼요."],"servings":4,"minutes":110,"country":null,"level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-microwave123cake","skip":false,"skipReason":null,"title_ko":"전자레인지 1-2-3 케이크","summary_ko":"달걀 1개, 꿀 1큰술, 우유 2큰술, 빵가루 3큰술로 전자레인지에서 빠르게 만드는 1인분 케이크예요. 계량이 크게 중요하지 않아요.","ingredients":[
+{"name_ko":"달걀","amount_ko":"1개","note_ko":null,"grams":50,"optional":false},
+{"name_ko":"꿀 또는 메이플 시럽","amount_ko":"1큰술","note_ko":null,"grams":21,"optional":false},
+{"name_ko":"우유","amount_ko":"2큰술(30ml)","note_ko":null,"grams":30,"optional":false},
+{"name_ko":"빵가루","amount_ko":"3큰술","note_ko":null,"grams":20,"optional":false}
+],"steps":["달걀을 매끈하게 풀어요.","꿀과 우유를 넣고 잘 섞어요.","빵가루를 넣고 고르게 섞어요.","빵가루가 수분을 먹도록 몇 분 둬요.","작은 실리콘 틀(예: 저렴한 로프 팬)에 반죽을 부어요.","전자레인지 강으로 4분, 또는 더 이상 부풀지 않은 뒤 조금 더 돌려요.","조금 식힌 뒤 원하면 접시에 뒤집어 꺼내요.","원하면 메이플 시럽이나 꿀을 더 뿌려요."],"tips_ko":["꿀을 넣기 전에 계량스푼에 기름을 발라 두면 꿀이 잘 미끄러져 나와요."],"servings":1,"minutes":8,"country":null,"level":"EASY","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-microwavechocolatecakei","skip":false,"skipReason":null,"title_ko":"전자레인지 초콜릿 케이크","summary_ko":"머그컵에서 몇 분 만에 만드는 간단한 초콜릿 케이크예요.","ingredients":[
+{"name_ko":"설탕","amount_ko":"4큰술","note_ko":null,"grams":50,"optional":false},
+{"name_ko":"밀가루","amount_ko":"4큰술","note_ko":null,"grams":32,"optional":false},
+{"name_ko":"무가당 코코아 가루","amount_ko":"4큰술","note_ko":null,"grams":24,"optional":false},
+{"name_ko":"달걀","amount_ko":"1개","note_ko":null,"grams":50,"optional":false},
+{"name_ko":"우유","amount_ko":"3큰술(45ml)","note_ko":null,"grams":45,"optional":false},
+{"name_ko":"식용유","amount_ko":"3큰술(45ml)","note_ko":"콩기름이나 해바라기유가 좋아요","grams":41,"optional":false},
+{"name_ko":"바닐라 익스트랙","amount_ko":"½~1작은술","note_ko":null,"grams":3,"optional":false},
+{"name_ko":"초코칩","amount_ko":"3큰술","note_ko":null,"grams":30,"optional":true}
+],"steps":["작은 볼이나 큰 머그컵에 마른 재료를 잘 섞어요.","달걀을 넣고 충분히 섞어요.","우유와 식용유를 넣고 잘 섞어요.","바닐라와 초코칩(쓸 경우)을 넣고 다시 섞어요.","기름칠한 지름 23cm 원형 팬 2개에 붓거나 큰 머그컵에 그대로 둬요.","전자레인지 강으로 3분, 또는 더 이상 부풀지 않을 때까지 돌려요.","조금 식힌 뒤 원하면 접시에 뒤집어 꺼내요."],"tips_ko":["계피 1작은술이나 바닐라를 더하면 풍미가 좋아요."],"servings":1,"minutes":5,"country":"US","level":"EASY","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-midwesternchickenwings","skip":false,"skipReason":null,"title_ko":"미드웨스턴 치킨 윙","summary_ko":"간장, 살구잼, 생강, 마늘에 재워 구운 순한 맛의 닭 날개예요. 매운 핫윙과는 달라요.","ingredients":[
+{"name_ko":"마늘","amount_ko":"2쪽","note_ko":"다지기","grams":10,"optional":false},
+{"name_ko":"생강","amount_ko":"1큰술","note_ko":"다지기","grams":8,"optional":false},
+{"name_ko":"간장","amount_ko":"1컵(240ml)","note_ko":null,"grams":255,"optional":false},
+{"name_ko":"살구잼(프리저브)","amount_ko":"340g(12oz)","note_ko":"살구 절임이나 살구 젤리가 아닌 잼","grams":340,"optional":false},
+{"name_ko":"닭 날개","amount_ko":"1.8~2.3kg(4~5파운드)","note_ko":null,"grams":2000,"optional":false}
+],"steps":["닭고기를 뺀 모든 재료를 볼에 넣고 섞어 양념장을 만들어요.","닭고기를 양념장에 담가 냉장고에서 최소 3시간 재워요. 공기가 거의 없도록 단단히 밀봉한 비닐봉지가 가장 좋다고 해요. 재울수록 맛이 좋아요.","그릴을 깨끗이 하고 중불로 예열해요.","닭 날개를 그릴에 올려요. 20분 동안 1~4번 뒤집어요."],"tips_ko":["닭 날개를 팔꿈치 관절에서 두 토막으로 자르면 좋아요.","건강이 신경 쓰이면 껍질을 벗기세요.","양념장을 닭과 함께 그릴에서 데운 뒤 다 익은 닭에 조금 더해도 돼요. 양념장은 반드시 끓여서 쓰세요.","생강 가루 1작은술로 생강을 대체할 수 있어요.","닭가슴살 등 다른 부위에도 쓸 수 있고, 꼬치 버전도 아주 맛있어요.","재우는 과정이 있으니 손, 조리대 등 주방을 깨끗하게 하고, 재웠던 양념장은 끓이지 않고는 절대 내지 마세요."],"servings":6,"minutes":180,"country":"US","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-naan","skip":false,"skipReason":null,"title_ko":"난","summary_ko":"요거트를 넣은 반죽으로 만드는 둥근 인도식 납작빵으로, 중앙아시아와 남아시아에서 뜨거운 요리에 곁들여요.","ingredients":[
+{"name_ko":"중력분","amount_ko":"450g(3컵)","note_ko":null,"grams":450,"optional":false},
+{"name_ko":"요거트","amount_ko":"240ml(1컵)","note_ko":null,"grams":240,"optional":false},
+{"name_ko":"베이킹소다","amount_ko":"1작은술","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"소금","amount_ko":"2작은술","note_ko":null,"grams":12,"optional":false},
+{"name_ko":"물","amount_ko":"180ml(¾컵)","note_ko":null,"grams":180,"optional":false}
+],"steps":["모든 재료와 충분한 물을 넣고 치대 반죽을 만들어요(물은 약 ¾컵이지만 상태를 보고 조절해요).","젖은 면포로 반죽을 싸서 2~3시간 발효시켜요.","반죽을 작은 공 모양으로 나눠요.","밀대로 밀거나 손으로 치고 늘려서 길쭉하거나 둥근 모양으로 만들어요.","표면에 물을 바르고 탄두르 화덕이나 예열한 오븐(오븐의 최고 온도)에서 구워요.","난이 약간 부풀고 4~5분이면 꺼낼 수 있어요.","난에 버터를 바르고 뜨겁게 내요."],"tips_ko":["더 바삭하게 하려면 구운 난을 예열한 그릴 밑에 30초 정도 넣었다가 버터를 발라 내요.","버터에 다진 마늘과 고수를 섞어 발라 풍미를 더하고, 마늘이 익도록 오븐이나 그릴에 잠깐 다시 넣어도 좋아요."],"servings":4,"minutes":120,"country":"IN","level":"MEDIUM","category":"BAKING","course":"BREAD","adultOnly":false},
+{"id":"WB-omutuoghanianmashedrice","skip":false,"skipReason":null,"title_ko":"오무 투오(가나식 으깬 쌀밥)","summary_ko":"쌀을 부드럽게 익힌 뒤 찧어 끈적한 덩어리로 만드는 가나 요리예요. 땅콩 스튜나 팜넛 수프와 잘 어울려요.","ingredients":[
+{"name_ko":"장립종 흰쌀","amount_ko":"1컵(240ml)","note_ko":null,"grams":200,"optional":false},
+{"name_ko":"소금","amount_ko":"1꼬집","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"버터","amount_ko":"1~2큰술","note_ko":null,"grams":21,"optional":false},
+{"name_ko":"물","amount_ko":"2컵(480ml)","note_ko":null,"grams":480,"optional":false}
+],"steps":["원하면 쌀을 여러 번 씻어 전분을 없애요. 전분이 끈기를 내므로 이 단계는 생략해도 돼요.","냄비에 쌀, 버터, 소금, 물을 넣고 약불에서 물이 모두 흡수되고 쌀이 부드러워질 때까지 천천히 익혀요.","나무 주걱으로 냄비 안의 쌀을 한쪽에서 다른 쪽으로 옮겨가며 찧어요. 쌀이 죽처럼 될 때까지 반복해요.","으깬 쌀을 물에 적신 그릇에 옮기고 살살 돌려 그릇 모양으로 만들어요.","땅콩 스튜나 좋아하는 수프와 함께 내요."],"tips_ko":["물과 소금의 균형을 맞추는 것이 중요해요.","원하면 좋아하는 향신료를 더해 풍미를 높여요."],"servings":2,"minutes":40,"country":"GH","level":"EASY","category":"COOKING","course":"RICE","adultOnly":false},
+{"id":"WB-paellavalenciana","skip":false,"skipReason":null,"title_ko":"파에야 발렌시아나","summary_ko":"닭, 토끼(또는 오리), 콩, 달팽이를 넣어 사프란 향으로 지은 스페인 발렌시아의 정통 파에야예요.","ingredients":[
+{"name_ko":"닭고기","amount_ko":"500g","note_ko":null,"grams":500,"optional":false},
+{"name_ko":"토끼고기 또는 오리고기","amount_ko":"500g","note_ko":null,"grams":500,"optional":false},
+{"name_ko":"소금","amount_ko":"20g","note_ko":null,"grams":20,"optional":false},
+{"name_ko":"올리브유","amount_ko":"8큰술(120ml)","note_ko":null,"grams":108,"optional":false},
+{"name_ko":"초록 파프리카","amount_ko":"250g","note_ko":"다지기","grams":250,"optional":true},
+{"name_ko":"마늘","amount_ko":"1쪽","note_ko":null,"grams":5,"optional":true},
+{"name_ko":"스위트 파프리카 가루","amount_ko":"1큰술","note_ko":null,"grams":7,"optional":false},
+{"name_ko":"토마토","amount_ko":"500g","note_ko":"깍둑썰기 또는 강판에 갈기","grams":500,"optional":false},
+{"name_ko":"물","amount_ko":"2L","note_ko":"가능하면 경수","grams":2000,"optional":false},
+{"name_ko":"삶은 달팽이","amount_ko":"24개","note_ko":null,"grams":null,"optional":true},
+{"name_ko":"큰 흰 강낭콩","amount_ko":"125g","note_ko":"통조림 또는 생것","grams":125,"optional":false},
+{"name_ko":"작은 흰 강낭콩","amount_ko":"100g","note_ko":"통조림 또는 생것","grams":100,"optional":false},
+{"name_ko":"생 줄기콩(러너빈 또는 껍질콩)","amount_ko":"125g","note_ko":null,"grams":125,"optional":false},
+{"name_ko":"사프란","amount_ko":"8~10가닥(또는 노란 식용 색소 1½작은술)","note_ko":"둘을 함께 써도 돼요","grams":null,"optional":false},
+{"name_ko":"칼라스파라 쌀 또는 봄바 쌀(또는 진주쌀)","amount_ko":"400g","note_ko":null,"grams":400,"optional":false},
+{"name_ko":"생 로즈마리","amount_ko":"6~8줄기","note_ko":null,"grams":null,"optional":false}
+],"steps":["달팽이, 닭고기, 토끼고기를 깨끗이 손질해요. 닭고기와 토끼고기는 작게 썰어 소금을 넉넉히 뿌려요.","파에야 팬에 올리브유를 두르고 달궈지면 닭고기와 토끼고기를 노릇하게 지져요.","초록 파프리카를 넣고 1분 볶아요. 마늘을 넣고 갈색이 될 때까지 볶아요. 마늘은 쉽게 타니 조심해요.","마늘이 갈색이 되면 파프리카 가루를 넣고, 가루가 타지 않게 바로 토마토를 넣어요. 토마토가 진해지고 걸쭉해지며 약간 졸 때까지 볶아요.","물을 붓고 팔팔 끓여요. 달팽이, 생 흰 강낭콩(통조림은 뒤에서 넣어요), 줄기콩, 사프란(또는 색소)을 넣어요. 센 불에서 10분 끓여요. 로즈마리 한 줄기를 국물에 30초 이내로만 휘저은 뒤 건져요.","10분이 지나면 맛이 우러난 국물이 돼요. 이때 함께 먹을 사람들이 맛을 보게 하는 게 관례예요. 소금이 더 필요한지 확인하기 위해서예요. 필요하면 모두가 만족할 때까지 한 꼬집씩 소금을 더해요.","쌀을 넣고 주걱으로 저어요. 그런 다음 주걱으로 쌀을 파에야 팬 바닥에 고르게 펴요. 쌀 층이 1cm 두께가 되어야 해요. 센 불에서 10분 익혀요.","불을 중불로 줄이고 4분 끓여요. 통조림 흰 강낭콩을 넣고 약불로 줄여 4분 더 끓여요. 쌀을 자주 맛보며 익은 정도를 확인해요. 씹었을 때 약간 단단하면 다 된 거예요. 이탈리아인이 파스타를 알덴테로 익히는 것과 비슷해요.","이때 팬 바닥에 쌀이 눌어붙어 있어야 해요. 이것이 발렌시아의 별미 소카랏이에요. 소카랏이 생기지 않았다면 센 불로 올리고 바닥에서 쌀이 타닥거리는 소리를 들어 보세요.","쌀이 거의 마르면 불에서 내리고, 쓰지 않은 로즈마리 줄기를 위에 올려요. 깨끗한 흰 수건으로 덮어요(흰 수건은 염료가 파에야에 묻어나는 것을 막아요). 5분 기다리면 쌀이 남은 국물을 마저 흡수해요."],"tips_ko":["스페인에서는 옛날부터 사프란으로 쌀을 노랗게 물들였어요. 하지만 사프란은 아주 비싸고 한 통에 몇 그램밖에 들어 있지 않아요. 그래서 스페인과 중남미의 요리사들은 양념이 섞인 노란 식용 색소를 훨씬 저렴하게 대신 쓰기도 해요."],"servings":6,"minutes":90,"country":"ES","level":"MEDIUM","category":"COOKING","course":"RICE","adultOnly":false},
+{"id":"WB-pancakesnorthamerican","skip":false,"skipReason":null,"title_ko":"팬케이크(북미식)","summary_ko":"달걀흰자를 휘핑해 넣어 폭신하게 만드는 북미식 팬케이크예요. 뜨거운 팬에서 구워요.","ingredients":[
+{"name_ko":"중력분","amount_ko":"120g","note_ko":"흰 밀가루, 통밀가루, 또는 1:1로 섞어서","grams":120,"optional":false},
+{"name_ko":"베이킹파우더","amount_ko":"1½작은술","note_ko":null,"grams":6,"optional":false},
+{"name_ko":"소금","amount_ko":"1꼬집","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"우유","amount_ko":"250ml(1컵)","note_ko":"버터밀크나 우유와 버터밀크 1:1로 대체 가능","grams":250,"optional":false},
+{"name_ko":"달걀","amount_ko":"1개","note_ko":"흰자와 노른자 분리","grams":50,"optional":false},
+{"name_ko":"설탕","amount_ko":"1큰술","note_ko":"소스, 시럽, 바나나·블루베리 같은 단 재료가 없을 때 추천","grams":12,"optional":true}
+],"steps":["큰 볼에 마른 재료를 고루 섞어요.","우유를 넣고 매끈해질 때까지 잘 섞어요.","달걀을 분리해 흰자는 중간 크기 볼에, 노른자는 반죽에 넣어요. 반죽을 잘 섞어요.","흰자를 단단하게 휘핑해 반죽에 살살 섞어요(더 묵직한 팬케이크를 원하거나 우유 대신 버터밀크 1컵을 쓸 때는 이 단계를 생략해요).","코팅 팬에 반죽을 국자로 하나씩 부어요.","가장자리가 마르고 표면에 거품이 생길 때까지 구워요. 뒤집어서 노릇해질 때까지 익혀요."],"tips_ko":["버터, 메이플 시럽, 과일, 초콜릿 스프레드, 녹인 초콜릿, 잼, 치즈와 함께 먹어요.","달걀흰자를 따로 휘핑하지 않고 달걀 한 개를 통째로 풀어 모든 젖은 재료와 마른 재료를 한꺼번에 섞는 변형도 많아요.","우유 대신 버터밀크나 요거트를, 흰 밀가루 대신 통밀가루를 쓸 수 있어요. 통밀은 더 묵직하고 빽빽한 팬케이크가 되니 비율을 바꿔가며 원하는 식감을 찾아 보세요.","반죽을 팬에 붓고 뒤집기 전에 바나나나 사과 슬라이스, 바삭한 베이컨 조각을 올려도 좋아요."],"servings":3,"minutes":15,"country":"US","level":"EASY","category":"COOKING","course":"BREAD","adultOnly":false},
+{"id":"WB-pattayafriedrice","skip":false,"skipReason":null,"title_ko":"파타야 볶음밥(오믈렛 싼 닭고기 볶음밥)","summary_ko":"닭고기 볶음밥을 얇은 오믈렛으로 싼 말레이시아식 요리예요. 일본의 오므라이스와 비슷해요.","ingredients":[
+{"name_ko":"올리브유","amount_ko":"3큰술(45ml)","note_ko":"볶음용 2큰술, 오믈렛용 1큰술","grams":41,"optional":false},
+{"name_ko":"마늘","amount_ko":"2쪽","note_ko":"다지기","grams":10,"optional":false},
+{"name_ko":"붉은 고추","amount_ko":"2개","note_ko":"1cm 크기로 썰기","grams":30,"optional":false},
+{"name_ko":"샬롯","amount_ko":"2개","note_ko":"얇게 썰기","grams":40,"optional":false},
+{"name_ko":"닭 안심(또는 가슴살)","amount_ko":"2조각","note_ko":"1.5cm 크기로 썰기","grams":200,"optional":false},
+{"name_ko":"완두콩","amount_ko":"250g(1컵)","note_ko":null,"grams":250,"optional":false},
+{"name_ko":"당근","amount_ko":"1개","note_ko":"깍둑썰기","grams":100,"optional":false},
+{"name_ko":"쪽파","amount_ko":"1대","note_ko":"1cm 크기로 썰기","grams":10,"optional":false},
+{"name_ko":"밥","amount_ko":"300g(2컵)","note_ko":"지은 것","grams":300,"optional":false},
+{"name_ko":"토마토 소스","amount_ko":"2큰술","note_ko":null,"grams":35,"optional":false},
+{"name_ko":"피시 소스(남플라)","amount_ko":"2큰술(30ml)","note_ko":null,"grams":30,"optional":false},
+{"name_ko":"소금","amount_ko":"1큰술","note_ko":null,"grams":18,"optional":false},
+{"name_ko":"후추","amount_ko":"1½큰술","note_ko":null,"grams":9,"optional":false},
+{"name_ko":"할라피뇨","amount_ko":"작은 것 1개","note_ko":"다지기","grams":15,"optional":false},
+{"name_ko":"달걀","amount_ko":"2개","note_ko":"오믈렛용","grams":100,"optional":false}
+],"steps":["코팅 팬에 기름을 달궈요. 기름이 뜨거워지면 마늘과 샬롯을 갈색이 나고 향이 날 때까지 저으며 볶아요.","닭고기, 당근, 완두콩, 붉은 고추, 다진 할라피뇨, 쪽파를 넣고 2분 저어요.","밥, 피시 소스, 토마토 소스, 소금, 후추를 넣고 고루 섞일 때까지 저어요.","오믈렛을 만들려면 다른 팬에 기름을 달궈요. 달걀을 풀어 팬에 붓고 바닥이 갈색이 될 때까지 익혀요.","달걀을 뒤집어 반대쪽도 익혀요.","오믈렛 가운데에 볶음밥을 둥글게 한 덩이 올려요. 오믈렛 네 모서리를 접어 밥을 감싸요. 뒤집어 접시에 담아요.","뜨거울 때 내요."],"tips_ko":[],"servings":3,"minutes":20,"country":"MY","level":"MEDIUM","category":"COOKING","course":"RICE","adultOnly":false},
+{"id":"WB-peanutcurrysauce","skip":false,"skipReason":null,"title_ko":"땅콩 카레 소스","summary_ko":"볶은 땅콩과 코코넛 밀크, 레드 커리 페이스트로 만든 소스예요. 구운 고기에 찍어 먹거나, 물을 섞어 양념장이나 드레싱으로 써요.","ingredients":[
+{"name_ko":"볶은 땅콩","amount_ko":"약 170ml(¾컵)","note_ko":"무염","grams":100,"optional":false},
+{"name_ko":"코코넛 밀크","amount_ko":"약 1L(4컵)","note_ko":"무가당","grams":1000,"optional":false},
+{"name_ko":"레드 커리 페이스트","amount_ko":"약 30ml(2큰술)","note_ko":null,"grams":30,"optional":false},
+{"name_ko":"설탕","amount_ko":"약 30ml(2큰술)","note_ko":null,"grams":25,"optional":false},
+{"name_ko":"레몬즙","amount_ko":"약 45ml(3큰술)","note_ko":null,"grams":45,"optional":false},
+{"name_ko":"피시 소스","amount_ko":"약 15ml(3작은술)","note_ko":null,"grams":15,"optional":false}
+],"steps":["땅콩을 곱게 다지거나 갈아요.","중간 크기 냄비에 코코넛 밀크의 절반을 넣고 센 불로 가열한 뒤 레드 커리 페이스트를 넣어요. 페이스트가 풀릴 때까지 저은 다음, 젓지 않고 센 불에서 10~12분 더 가열해 코코넛 밀크의 기름이 위로 올라오게 해요.","불을 중강불로 줄이고 간 땅콩을 넣어요. 저은 뒤 나머지 코코넛 밀크를 넣고 푹 끓여요. 불을 줄이고 설탕, 레몬즙, 피시 소스를 넣어요.","가끔 저으며 15~20분, 소스가 걸쭉해지고 기름이 다시 표면에 올라올 때까지 더 끓여요.","불에서 내려 30분쯤 두어요. 올라온 기름을 저어 섞어요. 소스는 땅콩버터보다 약간 묽어야 해요. 너무 되면 물이나 코코넛 밀크를 1작은술쯤 더해요."],"tips_ko":[],"servings":2,"minutes":30,"country":"TH","level":"EASY","category":"COOKING","course":"SAUCE","adultOnly":false},
+{"id":"WB-pineapplefriedrice","skip":false,"skipReason":null,"title_ko":"파인애플 볶음밥","summary_ko":"파인애플과 청경채, 달걀을 넣어 볶은 태국식 볶음밥이에요.","ingredients":[
+{"name_ko":"해바라기유","amount_ko":"5큰술(75ml)","note_ko":null,"grams":68,"optional":false},
+{"name_ko":"마늘","amount_ko":"3쪽","note_ko":"3조각으로 썰기","grams":15,"optional":false},
+{"name_ko":"적양파(샬롯)","amount_ko":"3개","note_ko":"다지기","grams":60,"optional":false},
+{"name_ko":"붉은 고추","amount_ko":"2개","note_ko":"1cm 크기로 썰기","grams":30,"optional":false},
+{"name_ko":"달걀","amount_ko":"2개","note_ko":"풀기","grams":100,"optional":false},
+{"name_ko":"뜨거운 밥","amount_ko":"300g","note_ko":null,"grams":300,"optional":false},
+{"name_ko":"청경채","amount_ko":"2포기","note_ko":"1cm 크기로 썰기","grams":200,"optional":false},
+{"name_ko":"파인애플 과육","amount_ko":"200g","note_ko":"깍둑썰기","grams":200,"optional":false},
+{"name_ko":"후추","amount_ko":"2큰술","note_ko":null,"grams":12,"optional":false},
+{"name_ko":"소금","amount_ko":"1큰술","note_ko":null,"grams":18,"optional":false}
+],"steps":["코팅 팬에 기름을 달궈요. 마늘, 적양파, 붉은 고추를 넣고 2분 볶아요.","달걀을 넣고, 이어서 밥, 청경채, 깍둑 썬 파인애플을 넣어요.","후추와 소금으로 간하고 뜨겁게 내요."],"tips_ko":[],"servings":8,"minutes":25,"country":"TH","level":"MEDIUM","category":"COOKING","course":"RICE","adultOnly":false},
+{"id":"WB-poppyseedchicken","skip":false,"skipReason":null,"title_ko":"양귀비씨 치킨 캐서롤","summary_ko":"삶은 닭고기에 마요네즈, 사워크림, 치즈를 올리고 크래커와 양귀비씨를 얹어 구운 푸짐한 오븐 요리예요.","ingredients":[
+{"name_ko":"닭가슴살","amount_ko":"4쪽","note_ko":"삶아서 깍둑썰기","grams":600,"optional":false},
+{"name_ko":"마요네즈","amount_ko":"240ml(1컵)","note_ko":"라이트나 무지방 가능","grams":225,"optional":false},
+{"name_ko":"사워크림","amount_ko":"240ml(1컵)","note_ko":"라이트 추천","grams":240,"optional":false},
+{"name_ko":"체다 치즈","amount_ko":"1컵(240ml)","note_ko":"간 것","grams":110,"optional":false},
+{"name_ko":"리츠 크래커","amount_ko":"2컵(약 1줄)","note_ko":"으깨기, 비슷한 크래커도 가능","grams":80,"optional":false},
+{"name_ko":"양귀비씨","amount_ko":"3큰술","note_ko":null,"grams":27,"optional":false},
+{"name_ko":"버터 또는 마가린","amount_ko":"113g(1스틱)","note_ko":"녹이기","grams":113,"optional":false}
+],"steps":["오븐을 175°C로 예열해요.","닭고기를 마요네즈, 사워크림과 섞어요. 이것을 23×33cm 캐서롤 접시 바닥에 펴요.","그 위에 치즈, 크래커, 양귀비씨를 차례로 뿌려요.","녹인 버터를 위에 고르게 부어요.","175°C 오븐에서 25분 구워요."],"tips_ko":["인원수에 맞게 양을 쉽게 조절할 수 있어요(예: 닭가슴살 3쪽, 마요네즈와 사워크림 각 ¾컵). 닭고기 층이 2.5~5cm 두께가 되도록 팬 크기를 맞추세요.","미리 조립해 냉장해 두었다가 35~40분 구워도 돼요.","굽기 전에 냉동할 경우, 크래커, 양귀비씨, 버터는 굽기 직전에 올리세요."],"servings":4,"minutes":45,"country":"US","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-potatokugel","skip":false,"skipReason":null,"title_ko":"감자 쿠겔","summary_ko":"갈아 만든 감자와 양파를 달걀과 섞어 구운 유대인 전통 감자 케이크 요리예요.","ingredients":[
+{"name_ko":"감자","amount_ko":"큰 것 8개","note_ko":null,"grams":2000,"optional":false},
+{"name_ko":"양파","amount_ko":"중간 크기 2개","note_ko":null,"grams":300,"optional":false},
+{"name_ko":"슈말츠(닭기름) 또는 식용유","amount_ko":"120ml(½컵)","note_ko":"녹인 것","grams":110,"optional":false},
+{"name_ko":"달걀","amount_ko":"5개","note_ko":"풀기","grams":250,"optional":false},
+{"name_ko":"소금","amount_ko":"1큰술","note_ko":null,"grams":18,"optional":false},
+{"name_ko":"후추","amount_ko":"1작은술","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"설탕","amount_ko":"2½큰술","note_ko":null,"grams":31,"optional":false}
+],"steps":["오븐을 220°C로 예열해요.","감자 껍질을 벗겨 덩어리로 썰고 푸드 프로세서에 넣어 곱게 갈아요. 양파도 같은 방법으로 갈아요.","감자와 양파에 달걀, 후추, 설탕, 소금을 섞어요.","23×33cm 팬에 기름을 넣고 아주 뜨거워질 때까지 가열해요. 기름 1~2큰술을 감자 반죽에 넣어 섞어요.","감자 반죽을 팬에 붓고 뚜껑을 덮지 않고 1시간 구워요."],"tips_ko":["감자 한두 개를 당근으로 바꾸면 색과 풍미가 좋아져요.","양파를 큰 것 1개로 줄여도 좋아요."],"servings":12,"minutes":90,"country":null,"level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-poutine","skip":false,"skipReason":null,"title_ko":"푸틴(감자튀김 치즈 그레이비)","summary_ko":"감자튀김에 치즈 커드와 그레이비를 얹은 캐나다 퀘벡 등지의 대표 요리예요. 이 레시피는 시판 그레이비를 쓰고 감자는 직접 튀겨요.","ingredients":[
+{"name_ko":"튀김용 식용유","amount_ko":"1L","note_ko":null,"grams":920,"optional":false},
+{"name_ko":"푸틴 소스(또는 그레이비) 통조림","amount_ko":"290g(1캔)","note_ko":null,"grams":290,"optional":false},
+{"name_ko":"감자","amount_ko":"중간 크기 5개","note_ko":null,"grams":750,"optional":false},
+{"name_ko":"신선한 체다 치즈 커드(또는 모짜렐라)","amount_ko":"2컵(480ml)","note_ko":null,"grams":250,"optional":false}
+],"steps":["감자를 손가락 굵기의 감자튀김 모양으로 썰고 흙이 없도록 잘 헹궈요.","그레이비를 약한 불에서 천천히 데우기 시작해요.","기름을 185°C로 달궈요.","썬 감자를 기름에서 약 5분 튀겨요.","처음 튀겨 감자를 익힌 뒤에는 보통 건져 두었다가 겉을 바삭하게 하려고 약 1분 더 튀겨요.","감자튀김을 기름에서 건져요. 원하면 종이 타월에 올려 기름을 빼요.","감자튀김을 접시에 담고 실온의 치즈 커드를 올려요.","그레이비를 위에 부어요. 치즈 커드가 녹기 시작하기 전에 바로 내야 해요."],"tips_ko":["하루도 안 된 신선한 체다 치즈 커드와 바삭한 감자튀김이 질감, 온도, 점도의 대비를 살리는 데 중요해요. 신선한 커드를 구하기 어려우면 모짜렐라 치즈를 대신 쓸 수 있어요.","전통적으로 소스는 가볍고 묽은 닭 그레이비예요. 닭 육수와 소고기 육수를 섞은 갈색 소스(소스 브륀)를 쓰기도 해요.","온도, 커드 크기, 튀김 기름, 그레이비 향신료 같은 작은 차이로도 푸틴 맛이 확연히 달라져요.","푸틴 전문점(푸티너리)에서는 고기 토핑을 올리고 그레이비를 조절한 수십 가지 종류를 팔아요.","그레이비 대신 마리나라 소스를 쓰고 다진 소고기나 소시지를 올리고 모짜렐라를 쓰면 토론토 등에서 파는 이탈리아식 푸틴이 돼요."],"servings":2,"minutes":20,"country":"CA","level":"MEDIUM","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-pumpkinbreadii","skip":false,"skipReason":null,"title_ko":"호박 빵(펌킨 브레드)","summary_ko":"호박 퓌레와 향신료를 넣어 구운 촉촉한 미국식 퀵 브레드예요.","ingredients":[
+{"name_ko":"달걀","amount_ko":"4개","note_ko":null,"grams":200,"optional":false},
+{"name_ko":"카놀라유","amount_ko":"1컵(240ml)","note_ko":null,"grams":220,"optional":false},
+{"name_ko":"호박 퓌레(통조림)","amount_ko":"425g(15oz 1캔)","note_ko":null,"grams":425,"optional":false},
+{"name_ko":"설탕","amount_ko":"3컵(600g)","note_ko":null,"grams":600,"optional":false},
+{"name_ko":"밀가루","amount_ko":"3½컵(840ml)","note_ko":null,"grams":440,"optional":false},
+{"name_ko":"베이킹소다","amount_ko":"1½작은술","note_ko":null,"grams":7,"optional":false},
+{"name_ko":"소금","amount_ko":"2작은술","note_ko":null,"grams":12,"optional":false},
+{"name_ko":"올스파이스 가루","amount_ko":"2작은술","note_ko":null,"grams":4,"optional":false},
+{"name_ko":"계피 가루","amount_ko":"2작은술","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"육두구(넛맥)","amount_ko":"1½작은술","note_ko":null,"grams":3,"optional":false},
+{"name_ko":"생 호박씨","amount_ko":"2큰술","note_ko":"장식용","grams":18,"optional":false}
+],"steps":["오븐을 190°C로 예열해요.","중간 크기 식빵 틀(약 22×11×6cm) 2개에 버터를 바르고 밀가루를 살짝 뿌려요.","스탠드 믹서에 패들을 끼워 달걀, 기름, 호박, 설탕을 매끈해질 때까지 섞어요.","다른 볼에 밀가루, 베이킹소다, 소금, 올스파이스, 계피, 넛맥을 섞어요.","믹서를 저속으로 돌리며 밀가루 혼합물을 ¼컵씩 호박 혼합물에 넣어요.","볼 옆면을 긁어내리고 모든 재료가 잘 섞일 때까지 30초쯤 더 섞어요.","반죽을 두 틀에 똑같이 나눠 담아요.","각 빵 위에 호박씨 1큰술씩 뿌려요.","40~45분, 가운데에 꽂은 꼬치가 깨끗하게 나올 때까지 구워요.","틀 안에서 5~10분 식힌 뒤 꺼내고, 철망에서 실온으로 식힌 뒤 자르거나 포장해요."],"tips_ko":[],"servings":16,"minutes":60,"country":"US","level":"MEDIUM","category":"BAKING","course":"BREAD","adultOnly":false}
+]

@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { RecipeDetail, Step } from "@sotdam/shared";
-import { safetyLabel, t } from "@sotdam/shared";
+import type { RecipeDetail, RecipeText, Step } from "@sotdam/shared";
+import { LOCALES, countryLanguage, getLocale, safetyLabel, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
-import { chime, speak, stopSpeaking, useVoiceCommands, useWakeLock, type VoiceCommand } from "@/lib/device";
+import { chime, hasVoice, speak, stopSpeaking, useVoiceCommands, useWakeLock, type VoiceCommand } from "@/lib/device";
 import { clearCookProgress, readCookProgress, readSettings, saveCookProgress } from "@/lib/storage";
 import { clock, minutesText } from "@/lib/format";
 import { errorKind } from "@/lib/errors";
@@ -103,18 +103,49 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
   const step: Step | undefined = steps[idx];
   const isLast = idx === total - 1;
 
+  // 두 언어로 보기(2026-12-07 사용자 요청): 고른 화면 언어 + 요리 나라 말. 한국어는 본문 그대로, 다른 말은 서버의 AI 번역(저장본)
+  const uiLang = getLocale();
+  const homeLang = countryLanguage(r.country, r.original?.language);
+  const [texts, setTexts] = useState<Record<string, RecipeText | "error">>({});
+  useEffect(() => {
+    if (r.locked) return; // 미리 보기 레시피는 번역하지 않는다
+    for (const l of new Set([uiLang, homeLang])) {
+      if (l === "ko") continue;
+      api.recipes.text(r.id, l).then((x) => setTexts((m) => ({ ...m, [l]: x })), () => setTexts((m) => ({ ...m, [l]: "error" })));
+    }
+  }, [r.id, r.locked, uiLang, homeLang]);
+  const stepIn = useCallback((l: string, i: number): { text: string; needs: string[] } | undefined => {
+    const st = steps[i];
+    if (!st) return undefined;
+    if (l === "ko") return { text: st.text, needs: st.needs };
+    const tx = texts[l];
+    return tx && tx !== "error" ? tx.steps[i] : undefined;
+  }, [steps, texts]);
+  const langName = (l: string) => LOCALES.find((x) => x.code === l)?.name ?? l;
+  // 읽는 언어: 화면 언어(ui) · 요리 나라 말(home). 두 말이 같으면 고를 것 없음
+  const [voiceLang, setVoiceLang] = useState<"ui" | "home">("ui");
+  useEffect(() => { try { if (localStorage.getItem("sotdam.cook.voiceLang") === "home") setVoiceLang("home"); } catch { /* 저장소 없음 */ } }, []);
+  const pickVoice = (v: "ui" | "home") => { setVoiceLang(v); try { localStorage.setItem("sotdam.cook.voiceLang", v); } catch { /* 저장소 없음 */ } };
+
   // 단계 읽어 주기(자동): 켜 두면 단계가 바뀔 때마다 소리 내어 읽는다. 브라우저는 사용자가 한 번 눌러야 소리를 내므로 버튼으로 켠다
   const [autoRead, setAutoRead] = useState(false);
   useEffect(() => { try { setAutoRead(localStorage.getItem("sotdam.cook.autoRead") === "1"); } catch { /* 저장소 없음 */ } }, []);
   const readStep = useCallback((i: number) => {
     const st = steps[i];
     if (!st) return;
-    const parts = [t("{n}단계. {text}", { n: i + 1, text: st.text })];
-    if (st.needs.length) parts.push(t("준비할 것은 {needs}이에요.", { needs: st.needs.join(", ") }));
+    if (voiceLang === "home" && homeLang !== uiLang) {
+      // 요리 나라 말로: 그 말의 단계 글과 준비물만(안내 문구는 화면 언어라 섞지 않는다). 아직 번역이 없으면 화면 언어로
+      const h = stepIn(homeLang, i);
+      if (h) { speak([h.text, h.needs.join(", ")].filter(Boolean).join(". "), homeLang); return; }
+    }
+    const u = stepIn(uiLang, i);
+    if (!u) { speak(st.text, "ko"); return; } // 화면 언어 번역이 아직 없으면 한국어 본문을 한국어 목소리로
+    const parts = [t("{n}단계. {text}", { n: i + 1, text: u.text })];
+    if (u.needs.length) parts.push(t("준비할 것은 {needs}이에요.", { needs: u.needs.join(", ") }));
     if (st.timerSeconds) parts.push(t("{label} {time}. 타이머라고 말하거나 버튼을 누르면 시작해요.", { label: st.timerLabel ?? t("타이머"), time: minutesText(Math.max(1, Math.round(st.timerSeconds / 60))) }));
     if (i === total - 1) parts.push(t("마지막 단계예요."));
-    speak(parts.join(" "));
-  }, [steps, total]);
+    speak(parts.join(" "), uiLang);
+  }, [steps, total, voiceLang, homeLang, uiLang, stepIn]);
   const toggleAutoRead = useCallback(() => {
     setAutoRead((on) => {
       const v = !on;
@@ -130,6 +161,13 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
     readStep(idx);
   }, [autoRead, idx, finished, readStep]);
   useEffect(() => () => stopSpeaking(), []);
+  // 읽는 언어를 바꾸면(자동 읽기 중이면) 지금 단계를 그 말로 다시 읽는다
+  const lastVoice = useRef(voiceLang);
+  useEffect(() => {
+    if (lastVoice.current === voiceLang) return;
+    lastVoice.current = voiceLang;
+    if (autoRead && !finished) readStep(idx);
+  }, [voiceLang, autoRead, finished, idx, readStep]);
 
   const startTimer = useCallback((s: Step | undefined) => {
     if (!s?.timerSeconds) return;
@@ -183,6 +221,11 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
   }
 
   const needsGuardian = guardian && !adultOk && step.safety.some((tag) => DANGER.has(tag));
+  // 크게: 화면 언어(번역이 아직 없으면 한국어 본문) · 작게: 요리 나라 말(화면 언어와 다를 때). 두 말이 모두 한국어가 아니면 한국어 본문은 감춘다
+  const uiText = stepIn(uiLang, idx);
+  const primary = uiText ? { lang: uiLang, ...uiText } : { lang: "ko", text: step.text, needs: step.needs };
+  const homeText = homeLang !== primary.lang ? stepIn(homeLang, idx) : undefined;
+  const secondary = homeText ? { lang: homeLang, ...homeText } : undefined;
 
   return (
     <div className="in-col fixed inset-y-0 z-50 flex flex-col bg-cook-bg text-cook-text">
@@ -209,6 +252,19 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
         {wake && " · " + t("화면이 꺼지지 않아요")}
       </p>
       {voice.error && <p className="px-5 text-[14px] text-cook-muted">{voice.error}</p>}
+      {homeLang !== uiLang && (
+        <div className="flex flex-wrap items-center gap-2 px-5 pt-2" role="radiogroup" aria-label={t("읽는 언어")}>
+          <span className="text-[14px] font-semibold text-cook-muted">{t("읽는 언어")}</span>
+          {([["ui", uiLang], ["home", homeLang]] as const).map(([k, l]) => (
+            <button key={k} type="button" role="radio" aria-checked={voiceLang === k}
+              onClick={() => pickVoice(k)}
+              className={`min-h-10 rounded-full px-4 text-[15px] font-bold ${voiceLang === k ? "bg-cook-text text-cook-bg" : "bg-cook-card"}`}>
+              {langName(l)}{k === "home" ? " · " + t("요리 나라 말") : ""}
+            </button>
+          ))}
+          {!hasVoice(voiceLang === "home" ? homeLang : uiLang) && <span className="text-[13px] text-cook-muted">{t("이 기기에 이 언어 목소리가 없을 수 있어요")}</span>}
+        </div>
+      )}
 
       {/* 가운데: 한 단계 한 화면 */}
       <div className="flex-1 overflow-y-auto px-5 pb-4 pt-6">
@@ -223,7 +279,20 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
               {!step.imageUrl && <figcaption className="absolute bottom-2 left-2 rounded-full bg-black/55 px-3 py-1 text-[13px] font-semibold text-white">{r.coverUrl ? t("완성 모습") : t("완성 그림")}</figcaption>}
             </figure>
           )}
-          <p className="text-[26px] font-extrabold leading-snug tracking-[-0.03em]" aria-live="polite">{step.text}</p>
+          <p className="text-[26px] font-extrabold leading-snug tracking-[-0.03em]" aria-live="polite" lang={primary.lang}>{primary.text}</p>
+          {secondary && (
+            <p className="mt-3 border-l-4 border-cook-line pl-3 text-[18px] font-semibold leading-snug text-cook-muted" lang={secondary.lang}>
+              <span className="mb-0.5 block text-[13px] font-bold">{langName(secondary.lang)}{secondary.lang === homeLang ? " · " + t("요리 나라 말") : ""}</span>
+              {secondary.text}
+            </p>
+          )}
+          {(uiLang !== "ko" || homeLang !== "ko") && !r.locked && (
+            <p className="mt-2 text-[13px] text-cook-muted">
+              {[uiLang, homeLang].some((l) => texts[l] === "error") ? t("다른 언어 글을 불러오지 못해 한국어로 보여 드려요.")
+                : [uiLang, homeLang].some((l) => l !== "ko" && !texts[l]) ? t("다른 언어 글을 준비하는 중이에요…")
+                : t("한국어가 아닌 글은 AI 번역이에요.")}
+            </p>
+          )}
 
           {step.safety.length > 0 && (
             <ul className="mt-5 space-y-2" aria-label={t("안전 안내")}>
@@ -239,7 +308,16 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
             <div className="mt-5 rounded-[22px] bg-cook-card p-5">
               <p className="text-[15px] font-bold text-cook-muted">{t("이 단계에 필요한 것")}</p>
               <ul className="mt-2 flex flex-wrap gap-2">
-                {step.needs.map((n) => <li key={n} className="rounded-full bg-cook-line px-3 py-1.5 text-[17px] font-semibold">{n}</li>)}
+                {step.needs.map((n, i) => {
+                  const a = primary.needs[i] ?? n;
+                  const b = secondary?.needs[i];
+                  return (
+                    <li key={n + i} className="rounded-[18px] bg-cook-line px-3 py-1.5 text-[17px] font-semibold">
+                      <span lang={primary.needs[i] ? primary.lang : "ko"}>{a}</span>
+                      {b && b !== a && <span lang={secondary!.lang} className="block text-[13px] font-medium text-cook-muted">{b}</span>}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}

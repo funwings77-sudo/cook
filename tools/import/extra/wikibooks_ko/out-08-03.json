@@ -1,0 +1,1886 @@
+[
+ {
+  "id": "WB-aztecaaztecinspiredbeansoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "아즈테카(아즈텍 풍 콩 수프)",
+  "summary_ko": "옥수수와 콩을 넣어 끓이는 간단하고 든든한 수프예요. 아즈텍 식단에서 영감을 받은 이름이에요.",
+  "ingredients": [
+   {
+    "name_ko": "옥수수 통조림",
+    "amount_ko": "1캔(약 480ml)",
+    "note_ko": null,
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "강낭콩(레드 키드니) 통조림",
+    "amount_ko": "1캔(약 480ml)",
+    "note_ko": null,
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "검은콩 통조림",
+    "amount_ko": "1캔(약 480ml)",
+    "note_ko": null,
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1/2개",
+    "note_ko": "곱게 다진 것",
+    "grams": 75,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "4쪽",
+    "note_ko": "곱게 다진 것",
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 페킨 고추",
+    "amount_ko": "6개",
+    "note_ko": "다진 것",
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "머스터드 씨, 소금, 후춧가루",
+    "amount_ko": "적당량",
+    "note_ko": "입맛대로",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "냄비에 재료를 모두 섞어요.",
+   "캔 3개 분량의 물을 부어요.",
+   "익을 때까지 끓여요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": 30,
+  "country": "MX",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-chickencacciatore",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "치킨 카치아토레",
+  "summary_ko": "토마토 소스에 닭고기와 양파를 푹 끓인 이탈리아 클래식 닭 요리로, 슬로 쿠커로 만들어요.",
+  "ingredients": [
+   {
+    "name_ko": "양파",
+    "amount_ko": "1과 1/2컵(360ml)",
+    "note_ko": "다진 것",
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "닭고기",
+    "amount_ko": "1.35kg",
+    "note_ko": "껍질 벗긴 부위",
+    "grams": 1350,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토 통조림",
+    "amount_ko": "400g(1캔)",
+    "note_ko": "국물째",
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토 페이스트 통조림",
+    "amount_ko": "155g(1캔)",
+    "note_ko": null,
+    "grams": 155,
+    "optional": false
+   },
+   {
+    "name_ko": "버섯 조각 통조림",
+    "amount_ko": "280g(1캔)",
+    "note_ko": "물기 뺀 것",
+    "grams": 280,
+    "optional": false
+   },
+   {
+    "name_ko": "월계수 잎",
+    "amount_ko": "1장",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "후춧가루",
+    "amount_ko": "1/4작은술",
+    "note_ko": null,
+    "grams": 0.5,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘 가루",
+    "amount_ko": "1/4작은술",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 오레가노",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 스위트 바질",
+    "amount_ko": "1/2작은술",
+    "note_ko": null,
+    "grams": 0.5,
+    "optional": false
+   },
+   {
+    "name_ko": "화이트 와인(또는 치킨 육수, 무알코올 화이트 와인)",
+    "amount_ko": "1/4컵(60ml)",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "액상 그레이비 브라우너",
+    "amount_ko": "1/2작은술",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 4,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "3.5리터 슬로 쿠커에 양파와 닭고기를 넣어요.",
+   "볼에 나머지 재료를 섞어 저어요.",
+   "닭고기 위에 부어 닭고기가 덮이게 해요.",
+   "약으로 6~8시간 또는 강으로 3~4시간 익혀요.",
+   "월계수 잎을 건져 내고 내요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": 420,
+  "country": "IT",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-coddle",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "코들(더블린식 소시지 감자 스튜)",
+  "summary_ko": "소시지, 베이컨, 감자, 양파를 육수에 오래 끓인 더블린의 서민 스튜로, 소다 브레드와 잘 어울려요.",
+  "ingredients": [
+   {
+    "name_ko": "소시지",
+    "amount_ko": "550g",
+    "note_ko": null,
+    "grams": 550,
+    "optional": false
+   },
+   {
+    "name_ko": "베이컨",
+    "amount_ko": "250g",
+    "note_ko": "3cm 길이로 썬 것",
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "치킨 육수 또는 물",
+    "amount_ko": "300ml",
+    "note_ko": null,
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "감자",
+    "amount_ko": "6개(중간 크기)",
+    "note_ko": null,
+    "grams": 900,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "2개(중간 크기)",
+    "note_ko": null,
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후춧가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "베이컨, 양파, 소시지가 완전히 잠기도록 육수를 붓고 약 5분 끓여요.",
+   "감자를 넣어요. 필요하면 한입 크기로 썰어서 넣고 나머지 육수를 부어요.",
+   "다시 끓으면 약불로 줄여 약 1시간, 감자가 풀어져 국물이 걸쭉해질 때까지 끓여요.",
+   "소금과 후추로 간해서 내요."
+  ],
+  "tips_ko": [
+   "냉장고에 보관했다가 전자레인지로 데워 먹을 수 있어요. 소다 브레드나 갈색 빵과 잘 어울려요."
+  ],
+  "servings": 4,
+  "minutes": 75,
+  "country": "IE",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-creamyaiolisalsa",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "크리미 아이올리 살사",
+  "summary_ko": "마늘이 유화제 역할을 하는 아이올리와 피코 데 가요풍 살사를 섞은 소스예요.",
+  "ingredients": [
+   {
+    "name_ko": "라임",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "몇 개",
+    "note_ko": "다진 것",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "5쪽",
+    "note_ko": null,
+    "grams": 25,
+    "optional": false
+   },
+   {
+    "name_ko": "할라피뇨 또는 세라노 고추",
+    "amount_ko": "1개 이상",
+    "note_ko": "다진 것",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고수",
+    "amount_ko": "1단",
+    "note_ko": "다진 것",
+    "grams": 30,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "믹서에 쓸 수 있는 볼에 라임즙을 짜 넣어요.",
+   "올리브유 2작은술과 나머지 재료를 모두 넣어요.",
+   "핸드 블렌더로 모두 곱게 갈아요.",
+   "올리브유를 조금씩 더하며 갈고 맛을 보며 원하는 크리미함이 될 때까지 해요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": 10,
+  "country": "MX",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-latkes",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "라트케(유대식 감자전)",
+  "summary_ko": "감자와 양파를 갈아 기름에 지진 유대 전통 감자전으로, 하누카 때 많이 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "감자",
+    "amount_ko": "4개(큰 것)",
+    "note_ko": "껍질 벗긴 것",
+    "grams": 800,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1개(중간 크기)",
+    "note_ko": "껍질 벗긴 것",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "1개",
+    "note_ko": "푼 것",
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "마초 가루(또는 옥수수가루·밀가루)",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 27,
+    "optional": false
+   },
+   {
+    "name_ko": "애플소스, 사워크림 또는 설탕",
+    "amount_ko": "적당량",
+    "note_ko": "곁들임",
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "감자와 양파를 갈아요.",
+   "간 감자와 양파를 면포나 고운 체에 넣고 꼭 짜서 물기를 빼요. 그래야 잘 튀겨져요.",
+   "물기 뺀 감자·양파에 달걀, 마초 가루, 소금을 섞어요.",
+   "25cm 팬에 기름을 중불로 꽤 뜨겁게 달궈요. 반죽을 한 장에 1~2큰술씩 떠 넣어요. 도중에 뒤집어 양면을 익혀요.",
+   "애플소스, 사워크림, 설탕 중 원하는 것을 곁들여 내요."
+  ],
+  "tips_ko": [
+   "치즈 라트케, 주키니 라트케, 사과 라트케 등으로 응용할 수 있어요."
+  ],
+  "servings": 4,
+  "minutes": null,
+  "country": "IL",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-malteserabbitstewstuffattalfenek",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "몰타식 토끼 스튜(스투파트 탈 페넥)",
+  "summary_ko": "토끼고기를 토마토와 와인에 4시간 약불로 푹 끓인 몰타의 대표 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "토끼",
+    "amount_ko": "1마리(약 2kg)",
+    "note_ko": "통째",
+    "grams": 2000,
+    "optional": false
+   },
+   {
+    "name_ko": "해바라기유",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 27,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "1쪽",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "감자",
+    "amount_ko": "300g",
+    "note_ko": "껍질 벗긴 것",
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "당근",
+    "amount_ko": "1개(작은 것)",
+    "note_ko": "껍질 벗겨 썬 것",
+    "grams": 80,
+    "optional": false
+   },
+   {
+    "name_ko": "으깬 토마토 통조림(펠라티)",
+    "amount_ko": "800g",
+    "note_ko": null,
+    "grams": 800,
+    "optional": false
+   },
+   {
+    "name_ko": "레드 와인",
+    "amount_ko": "200ml",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 12,
+    "optional": false
+   },
+   {
+    "name_ko": "월계수 잎",
+    "amount_ko": "2~3장",
+    "note_ko": "지중해산",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "타바스코 소스",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후춧가루",
+    "amount_ko": "적당량",
+    "note_ko": "갓 간 것",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "완두콩 통조림",
+    "amount_ko": "100g",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "믹스 스파이스",
+    "amount_ko": "1/2작은술",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "토끼를 관절 마디에서 잘라요. 갈비 부위는 3~4조각으로, 다리는 모든 관절에서 나눠요. 머리는 반으로 쪼개요. 전체를 큼직하게 10~12조각으로 자르되 큰 숟가락으로 다루기 쉬운 크기로 해요. 내장은 따로 떼어 둬요.",
+   "마늘을 다져요. 큰 프라이팬에 기름을 달궈 마늘 일부를 넣고 토끼 조각 일부를 넣어 익혀요.",
+   "익은 고기를 팬에서 꺼내 큰 용기에 담아요. 나머지 고기도 같은 방법으로 나눠 익히며 한 번 할 때마다 마늘을 넣어요. 고기는 잘 익되 너무 갈색이 되지 않아야 해요.",
+   "같은 기름에 내장을 통째로 잘 익혀요. 뼈 없는 작은 고기 조각 일부를 내장과 함께 두고, 주 고기와는 따로 둬요.",
+   "감자를 큼직하고 불규칙하게 썰어요. 고기 조각보다 조금 작게 해요.",
+   "육수 냄비에 튀긴 토끼고기, 감자, 다진 당근, 토마토 과육, 와인, 설탕, 월계수 잎을 넣어요. 소금, 후추, 믹스 스파이스, 타바스코를 조심해서 넣어요. 뚜껑을 덮고 약한 불에서 4시간 뭉근히 끓여요. 처음 1시간 동안은 가끔 저어요.",
+   "다 되면 완두콩을 넣고 부드러워질 때까지(약 10분) 더 익혀요."
+  ],
+  "tips_ko": [
+   "몰타에서는 상황과 집안 전통에 따라 다양하게 내요. 빵에 소스를 찍어 먹기도 하고, 내장과 작은 살코기를 소금·후추와 사워도우 빵과 함께 기다리는 아이들에게 주기도 해요.",
+   "페넥타(토끼 요리 잔치)는 전채, 스파게티(스튜 소스), 토끼고기와 감자(메인), 몰타식 트라이플이나 아이스크림(디저트) 순으로 내요.",
+   "가장 약한 불에서 오래 끓일수록 맛이 좋아요. 센 불에서는 2시간으로 줄일 수 있지만 서두를 요리가 아니에요. 시간이 되면 캠핑용 불에서 6시간 끓여 더 진한 맛을 내요."
+  ],
+  "servings": 5,
+  "minutes": 300,
+  "country": "MT",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-meatballsvegetarian",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "채식 미트볼",
+  "summary_ko": "고기 대용 간 제품과 달걀, 양파로 만들어 오븐에 굽는 채식 미트볼이에요. 둥글지 않고 한쪽이 납작한 반구 모양이 돼요.",
+  "ingredients": [
+   {
+    "name_ko": "양파",
+    "amount_ko": "1개(큰 것)",
+    "note_ko": "다진 것",
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "소고기 대체 간 제품(식물성)",
+    "amount_ko": "340g(1팩)",
+    "note_ko": null,
+    "grams": 340,
+    "optional": false
+   },
+   {
+    "name_ko": "히코리 훈제 바비큐 소스(또는 바비큐 소스·토마토소스·케첩)",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": null,
+    "grams": 45,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "2개",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "빵가루",
+    "amount_ko": "3큰술",
+    "note_ko": null,
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "파프리카 가루",
+    "amount_ko": "1/8작은술",
+    "note_ko": "말린 것",
+    "grams": 0.3,
+    "optional": false
+   },
+   {
+    "name_ko": "저염 간장",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "오븐을 180°C로 예열해요.",
+   "양파를 볶은 뒤 기름을 따라 버리고 따로 둬요.",
+   "큰 볼에 달걀을 풀어요. 고기 대체 제품을 넣고 포크로 잘 풀어요.",
+   "나머지 재료를 모두 넣고 잘 섞어요.",
+   "31x45cm 큰 베이킹 팬에 기름을 발라요.",
+   "반죽을 1큰술씩 떠서 팬에 놓아요. 30~40개가 나와요. 팬 위에서 반죽이 조금 흩어져도 괜찮아요.",
+   "180°C에서 22분 구워요.",
+   "미트볼을 뒤집어요.",
+   "9분 더 구워요."
+  ],
+  "tips_ko": [
+   "바비큐 소스나 간장이 감칠맛을 더해 진짜 고기처럼 느껴져요.",
+   "다른 조리된 고기 대체 간 제품으로도 만들 수 있어요."
+  ],
+  "servings": null,
+  "minutes": 51,
+  "country": "CA",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-mexicanchocolatecakewithmochabuttercream",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "멕시칸 초콜릿 케이크와 모카 버터크림",
+  "summary_ko": "계피를 넣은 초콜릿 케이크를 3겹으로 잘라 모카 버터크림을 바른 케이크예요.",
+  "ingredients": [
+   {
+    "name_ko": "논스틱 쿠킹 스프레이",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "이바라 초콜릿 또는 세미스위트 초콜릿",
+    "amount_ko": "85g",
+    "note_ko": null,
+    "grams": 85,
+    "optional": false
+   },
+   {
+    "name_ko": "무가당 초콜릿",
+    "amount_ko": "85g",
+    "note_ko": null,
+    "grams": 85,
+    "optional": false
+   },
+   {
+    "name_ko": "박력분",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "베이킹파우더",
+    "amount_ko": "2작은술",
+    "note_ko": null,
+    "grams": 8,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1/2작은술",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "계핏가루",
+    "amount_ko": "1작은술",
+    "note_ko": "세미스위트 초콜릿을 쓰면 2작은술",
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "1컵(226g, 2스틱)",
+    "note_ko": "부드럽게 한 것",
+    "grams": 226,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "1컵+2큰술(약 225g)",
+    "note_ko": null,
+    "grams": 225,
+    "optional": false
+   },
+   {
+    "name_ko": "바닐라",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 4,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "4개(큰 것)",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "우유",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "모카 버터크림",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "계핏가루, 무가당 코코아, 슈거 파우더",
+    "amount_ko": "적당량",
+    "note_ko": "장식용",
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "오븐을 180°C로 예열해요.",
+   "깊이 있는 23cm 스프링폼 팬에 스프레이를 넉넉히 뿌려요.",
+   "초콜릿을 중탕하거나 전자레인지 약한 출력으로 녹여요.",
+   "따로 두어 식혀요.",
+   "밀가루, 베이킹파우더, 소금, 계핏가루를 중간 볼에 체 쳐요.",
+   "큰 볼에 버터와 설탕을 넣고 전동 믹서 고속으로 크림처럼 휘핑해요.",
+   "바닐라와 달걀을 한 개씩 넣으며 매번 잘 저어요.",
+   "식힌 초콜릿을 붓고 모두 잘 섞일 때까지 저어요.",
+   "가루 재료의 1/3을 넣고 겨우 섞일 때까지 저은 뒤 우유 절반을 부어요.",
+   "잠깐 저은 뒤 가루 1/3과 남은 우유로 반복해요.",
+   "나머지 가루를 넣고 섞일 정도만 저어요. 너무 저으면 케이크가 질겨져요.",
+   "준비한 팬에 펴 담아 55분, 가운데를 이쑤시개로 찔러 묻어나지 않을 때까지 구워요.",
+   "완전히 식힌 뒤 조립하고 크림을 발라요.",
+   "긴 톱니 칼로 부드럽게 톱질하듯 케이크를 3등분으로 가로로 잘라요.",
+   "층 사이에 모카 버터크림을 바르고 고르게 쌓아요.",
+   "옆면과 윗면에도 버터크림을 발라요.",
+   "원하면 위에 계핏가루, 코코아, 슈거 파우더를 예쁘게 뿌려요."
+  ],
+  "tips_ko": [],
+  "servings": 10,
+  "minutes": 120,
+  "country": "MX",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-pastawithcornandtuna",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "옥수수 참치 크림치즈 파스타",
+  "summary_ko": "크림치즈, 옥수수, 참치, 페스토를 삶은 파스타에 버무리는 아주 쉬운 파스타예요. 차갑게 샐러드로도 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "마른 파스타",
+    "amount_ko": "머그컵 4컵",
+    "note_ko": "좋아하는 종류",
+    "grams": 320,
+    "optional": false
+   },
+   {
+    "name_ko": "크림치즈",
+    "amount_ko": "400g",
+    "note_ko": "플레인",
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "스위트콘 통조림",
+    "amount_ko": "410g",
+    "note_ko": null,
+    "grams": 410,
+    "optional": false
+   },
+   {
+    "name_ko": "참치 통조림",
+    "amount_ko": "1캔",
+    "note_ko": "옥수수 통조림과 같은 크기",
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "페스토",
+    "amount_ko": "3작은술",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "후춧가루",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "파스타를 소금과 올리브유 몇 방울을 넣은 넉넉한 물에 삶아요.",
+   "믹싱 볼에 나머지 재료를 모두 섞어요.",
+   "파스타가 익으면 체에 밭쳐 물기를 빼고 볼에 넣어요.",
+   "모든 재료에 골고루 묻도록 저어요.",
+   "바로 내요."
+  ],
+  "tips_ko": [
+   "차가운 파스타 샐러드로도 맛있어요. 점심용으로 넉넉히 만들어 저녁에 차갑게 먹어도 돼요.",
+   "이탈리아 사람들은 서빙하기 전에 큰 볼에서 파스타와 소스를 충분히 섞는다는 점을 기억해요."
+  ],
+  "servings": 4,
+  "minutes": null,
+  "country": null,
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "NOODLE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-potatopancakes",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "감자 팬케이크(감자전)",
+  "summary_ko": "간 감자와 양파를 달걀로 뭉쳐 기름에 지진 감자 팬케이크예요.",
+  "ingredients": [
+   {
+    "name_ko": "감자",
+    "amount_ko": "4개(큰 것)",
+    "note_ko": null,
+    "grams": 800,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1개(중간 크기)",
+    "note_ko": null,
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "1개",
+    "note_ko": "푼 것",
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "마초 가루(또는 옥수수가루·밀가루)",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 27,
+    "optional": false
+   },
+   {
+    "name_ko": "애플소스 또는 사워크림",
+    "amount_ko": "적당량",
+    "note_ko": "곁들임",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "감자와 양파를 껍질 벗겨 갈아요.",
+   "감자와 양파를 달걀, 마초 가루, 소금과 섞어요.",
+   "25cm 팬에 기름을 중불로 꽤 뜨겁게 달궈요. 반죽을 한 장에 1~2큰술씩 떠 놓아요. 한 번 뒤집어 양면을 지져요.",
+   "애플소스나 사워크림을 올려 내요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": null,
+  "country": null,
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-roastpork",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "로스트 포크(돼지고기 오븐 구이)",
+  "summary_ko": "돼지 등심이나 다릿살 덩어리를 오븐에 구워 겉 껍질을 바삭한 크래클링으로 만드는 영국식 로스트예요.",
+  "ingredients": [
+   {
+    "name_ko": "돼지 등심 또는 다릿살 덩어리",
+    "amount_ko": "2.5kg(1덩어리)",
+    "note_ko": "껍질 붙은 것",
+    "grams": 2500,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": "굵은소금 권장",
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "후춧가루",
+    "amount_ko": "1큰 꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "1/4컵(60ml)",
+    "note_ko": "또는 다른 좋은 식용유",
+    "grams": 55,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": null,
+    "grams": 480,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1개",
+    "note_ko": "다진 것",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "허브·향신료",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "조리하는 날 아침에 돼지고기를 냉장고에서 꺼내 실온이 되도록 둬요.",
+   "오븐을 220°C로 예열하고 쓸 로스팅 팬을 오븐에 넣어 같이 달궈요. 여분의 팬이 있으면 양파 하나를 같이 넣고 달궈요.",
+   "원하면 돼지고기의 껍질을 벗기고 고기를 펴서 나비 모양으로 갈라요.",
+   "원하는 허브나 향신료를 고기 전체에 문질러 간해요. 원하면 정향을 고기에 박고 말린 세이지를 뿌려요. 고기 한가운데에 넓게 칼집을 내어 생 세이지나 바질, 다진 사과, 마늘을 넣어도 돼요.",
+   "껍질을 벗겼다면 껍질을 오븐 위쪽 열린 선반에, 아래에 아무것도 없이 걸어 바삭해질 때까지 둬요.",
+   "로스팅 팬 바닥에 다진 양파를 펴 깔고 물을 조금 부은 뒤, 양파 위에 돼지고기를 올려요.",
+   "팬을 예열한 오븐 가운데 칸에 넣어요. 454g당 약 20분(1kg당 50분), 꼬치나 칼을 찔렀을 때 육즙이 맑게(분홍색이 아니게) 나올 때까지 구워요.",
+   "알루미늄 포일로 고기를 느슨하게 덮고 주방의 따뜻한 곳에서 15분쯤 쉬게 해요. 이때쯤 크래클링도 익어요. 안 익었으면 오븐을 최대 온도로 올려 지켜보세요. 금방 바삭해져요.",
+   "원하는 대로 썰어 채소와 함께 내요."
+  ],
+  "tips_ko": [
+   "보통 애플소스와 함께 내요. 애플소스에 장미수를 한두 방울 넣으면 은은한 향이 좋아요.",
+   "다진 신선한 세이지, 식초, 꿀을 팬에서 데워 15분 우려내 세이지 소스를 따로 낼 수 있어요.",
+   "으깬 감자(겨자를 살짝 넣어)와 간단한 믹스 샐러드가 잘 어울려요.",
+   "구우며 나온 육즙은 양파와 섞여 그대로 그레이비(쥐)가 돼요. 팬 바닥의 탄 것을 긁어 육즙과 섞어 체에 거르고 데워 고기와 함께 내요."
+  ],
+  "servings": 4,
+  "minutes": null,
+  "country": "GB",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-shakshukaii",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "샥슈카(토마토 달걀 요리)",
+  "summary_ko": "양파와 토마토 소스에 달걀을 풀어 익히는 중동의 인기 요리예요. 채식이에요.",
+  "ingredients": [
+   {
+    "name_ko": "양파",
+    "amount_ko": "1개",
+    "note_ko": "껍질 벗겨 다진 것",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 27,
+    "optional": false
+   },
+   {
+    "name_ko": "플럼 토마토(길쭉한 토마토)",
+    "amount_ko": "4~5개",
+    "note_ko": "다진 것",
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "2개",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "파프리카(붉은색 또는 초록색)",
+    "amount_ko": "1개",
+    "note_ko": "다진 것",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "바질 또는 후춧가루",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "카이엔 페퍼, 파프리카 가루, 강황 가루",
+    "amount_ko": "적당량",
+    "note_ko": "입맛대로",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "양파를 껍질 벗겨 다져 기름에 투명해질 때까지 볶아요.",
+   "토마토와 파프리카를 썰어 팬의 양파에 넣어요.",
+   "허브와 향신료를 넣어요. 뚜껑을 덮고 토마토가 골고루 익을 때까지(약불로 약 25분) 익혀요.",
+   "나무 주걱으로 양파 토마토 혼합물에 구멍 두 개를 내요.",
+   "달걀을 하나씩 구멍에 깨 넣어요. 뚜껑을 덮고 달걀이 굳을 때까지(약 5분 더) 익혀요.",
+   "빵과 함께 내요."
+  ],
+  "tips_ko": [
+   "참치와 마늘을 넣거나, 치즈를 위에 올리거나, 빵을 안에 넣는 응용이 있어요."
+  ],
+  "servings": 2,
+  "minutes": 40,
+  "country": "IL",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-bulgogi",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "불고기",
+  "summary_ko": "얇게 썬 소고기를 간장 양념에 재워 구워 밥과 함께 먹는 한국 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "구이용 소고기",
+    "amount_ko": "450g",
+    "note_ko": "최대한 얇게 썬 것",
+    "grams": 450,
+    "optional": false
+   },
+   {
+    "name_ko": "대파",
+    "amount_ko": "3대",
+    "note_ko": "어슷썰기",
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "양송이버섯",
+    "amount_ko": "4개",
+    "note_ko": "썬 것",
+    "grams": 60,
+    "optional": true
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1/2개",
+    "note_ko": "얇게 썬 것",
+    "grams": 75,
+    "optional": true
+   },
+   {
+    "name_ko": "간장",
+    "amount_ko": "3/4컵(180ml)",
+    "note_ko": null,
+    "grams": 180,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "1/4컵(60ml)",
+    "note_ko": null,
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "참기름",
+    "amount_ko": "1/4컵(60ml, 4큰술)",
+    "note_ko": null,
+    "grams": 55,
+    "optional": false
+   },
+   {
+    "name_ko": "후춧가루",
+    "amount_ko": "4작은술",
+    "note_ko": null,
+    "grams": 8,
+    "optional": false
+   },
+   {
+    "name_ko": "다진 마늘",
+    "amount_ko": "1~2큰술",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "미림",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 15,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "큰 볼에 재료를 모두 섞어요. 최소 30분 재우고, 하룻밤 재우면 맛이 가장 좋고 고기도 부드러워져요.",
+   "소고기를 구워요.",
+   "밥과 함께 내요."
+  ],
+  "tips_ko": [
+   "간장과 설탕은 같은 양으로 써요.",
+   "하루 전에 재울 때는 간장 양을 줄이고 냉장고에 넣어요.",
+   "불고기용으로 얇게 썬 소고기를 파는 곳이면 그걸 쓰는 게 가장 좋아요.",
+   "식탁 위에서 얕은 팬으로 구워도 되고, 그냥 프라이팬에 구워도 돼요.",
+   "중강불에 구워 고기와 채소의 육수를 밥에 얹어 먹어요.",
+   "설탕 대신 콜라(코카콜라가 가장 좋아요)에 재워도 돼요. 액체가 늘어 양념이 더 빨리 배요.",
+   "하룻밤 재울 때 설탕이나 콜라 대신 잘게 썬 한국 배 1개를 갈아 넣으면 고기가 더 부드러워져요."
+  ],
+  "servings": 6,
+  "minutes": null,
+  "country": "KR",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-dalmakhaniblacklentilswithcream",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "달 마카니(검은 렌틸콩 크림 커리)",
+  "summary_ko": "검은 우라드 달과 강낭콩을 푹 익혀 토마토 마살라와 크림으로 마무리한 펀자브의 대표 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "통 우라드 달(껍질 있는 검은 렌틸콩)",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "붉은 강낭콩(라즈마)",
+    "amount_ko": "1/3컵(80ml)",
+    "note_ko": "말린 것",
+    "grams": 65,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "5~6컵(1.2~1.4리터)",
+    "note_ko": "달 삶기용",
+    "grams": 1300,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "달 삶기용",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "붉은 고춧가루",
+    "amount_ko": "적당량",
+    "note_ko": "입맛대로",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "강황 가루",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "생강",
+    "amount_ko": "1큰술",
+    "note_ko": "간 것",
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "기(정제 버터) 또는 기름",
+    "amount_ko": "3~4큰술",
+    "note_ko": null,
+    "grams": 45,
+    "optional": false
+   },
+   {
+    "name_ko": "힝(아사페티다) 가루",
+    "amount_ko": "1큰 꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "월계수 잎",
+    "amount_ko": "2장",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "계피 스틱",
+    "amount_ko": "1/2개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "정향",
+    "amount_ko": "3개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1개(중간 크기)",
+    "note_ko": "곱게 다진 것",
+    "grams": 150,
+    "optional": true
+   },
+   {
+    "name_ko": "생강 마늘 페이스트",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "2~3개(중간 크기)",
+    "note_ko": "곱게 다진 것",
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "고수 가루",
+    "amount_ko": "2작은술",
+    "note_ko": null,
+    "grams": 4,
+    "optional": false
+   },
+   {
+    "name_ko": "생크림",
+    "amount_ko": "1/2컵(120ml)",
+    "note_ko": null,
+    "grams": 120,
+    "optional": false
+   },
+   {
+    "name_ko": "정제 버터(기)",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 14,
+    "optional": false
+   },
+   {
+    "name_ko": "고수잎",
+    "amount_ko": "2큰술",
+    "note_ko": "다진 것",
+    "grams": 5,
+    "optional": true
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "마무리 간",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "검은 우라드 달과 붉은 강낭콩을 씻어 미지근한 물에 하룻밤 충분히 불려요.",
+   "불린 달과 강낭콩을 물 5~6컵에 소금, 붉은 고춧가루, 강황, 간 생강을 넣고 부드러워질 때까지 삶아요.",
+   "삶은 달을 따로 둬요.",
+   "바닥이 두꺼운 팬에 기름이나 버터를 달궈요. 힝, 월계수 잎, 계피 스틱, 정향, 다진 양파를 넣고 연한 황금갈색이 될 때까지 익혀요. 양파가 갈색이 되면 생강 마늘 페이스트를 넣고 볶아요.",
+   "다진 토마토를 넣고 볶다가 고수 가루를 넣어요. 토마토가 푹 으깨질 때까지 볶아요.",
+   "삶은 달을 넣고 필요하면 물을 더해요.",
+   "잘 섞어 15~20분 뭉근히 끓여요.",
+   "생크림과 정제 버터를 넣고 5분 더 뭉근히 끓인 뒤 불에서 내려요. 먹기 전에 고수잎을 뿌려요.",
+   "난, 파라타, 밥과 함께 뜨겁게 내요."
+  ],
+  "tips_ko": [
+   "크림 대신 사워크림이나 저지방 요거트를 쓸 수 있어요.",
+   "기나 버터 대신 올리브유를 쓰고 크림은 빼도 돼요.",
+   "슬로 쿠커로 만들 수 있지만, 강낭콩의 독소를 없애려고 마지막 10분은 팬에서 팔팔 끓여야 해요.",
+   "이 달은 보통 다른 달보다 소금이 더 필요하니 맛을 보며 넣어요.",
+   "콩을 하룻밤 불리면 조리 시간이 줄어요."
+  ],
+  "servings": 5,
+  "minutes": null,
+  "country": "IN",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-mushroombarleybeansoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "버섯 보리 콩 수프",
+  "summary_ko": "버섯, 보리, 흰콩, 채소를 푹 끓인 든든한 수프예요.",
+  "ingredients": [
+   {
+    "name_ko": "물",
+    "amount_ko": "10컵(2.4리터)",
+    "note_ko": null,
+    "grams": 2400,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1개(중간 크기)",
+    "note_ko": "다진 것",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "버섯",
+    "amount_ko": "230g",
+    "note_ko": "도톰하게 썬 것",
+    "grams": 230,
+    "optional": false
+   },
+   {
+    "name_ko": "흰강낭콩",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 190,
+    "optional": false
+   },
+   {
+    "name_ko": "보리",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "당근",
+    "amount_ko": "1~2개",
+    "note_ko": "다진 것",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "애호박",
+    "amount_ko": "1~2개",
+    "note_ko": "다진 것",
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "채소 또는 닭 수프 믹스, 육수",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후춧가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "콩을 몇 시간 불려 따로 둬요.",
+   "수프를 끓일 큰 냄비에 양파를 넣고 약 3분 볶아요.",
+   "당근과 애호박을 넣고 5분 더 볶아요.",
+   "버섯을 넣고 물기가 다 나올 때까지 볶아요.",
+   "물, 보리, 콩, 양념, 육수(또는 수프 믹스)를 넣어요.",
+   "몇 시간 끓여요."
+  ],
+  "tips_ko": [
+   "버섯은 익히면 물이 많이 나와요. 위 방법처럼 수프에 넣거나, 졸여서 날려 채소 맛을 진하게 할 수 있어요.",
+   "깍둑썰기한 고기를 넣어도 돼요."
+  ],
+  "servings": 10,
+  "minutes": null,
+  "country": null,
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-penneallacasapenneincreamytomatosauce",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "펜네 알라 카사(토마토 크림 펜네)",
+  "summary_ko": "마늘, 생크림, 선드라이 토마토, 마리나라 소스에 시금치를 넣은 크리미한 토마토 펜네예요.",
+  "ingredients": [
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 14,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "1/4컵(60ml)",
+    "note_ko": "신선한 것, 다진 것",
+    "grams": 40,
+    "optional": false
+   },
+   {
+    "name_ko": "생크림",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": null,
+    "grams": 480,
+    "optional": false
+   },
+   {
+    "name_ko": "선드라이 토마토",
+    "amount_ko": "1/4컵(60ml)",
+    "note_ko": "가늘게 채 썬 것",
+    "grams": 25,
+    "optional": false
+   },
+   {
+    "name_ko": "마리나라 소스",
+    "amount_ko": "1과 1/2컵(360ml)",
+    "note_ko": null,
+    "grams": 360,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후춧가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생시금치",
+    "amount_ko": "225g",
+    "note_ko": null,
+    "grams": 225,
+    "optional": false
+   },
+   {
+    "name_ko": "페코리노 로마노 치즈",
+    "amount_ko": "1/2컵(120ml)",
+    "note_ko": "간 것",
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "펜네 파스타",
+    "amount_ko": "450g",
+    "note_ko": "알덴테로 삶아 물기 뺀 것",
+    "grams": 450,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "큰 냄비에 올리브유를 넣고 센 불로 달궈요.",
+   "마늘을 넣고 막 갈색이 되기 시작할 때까지 약 1분 볶아요(타지 않게 조심해요).",
+   "생크림과 선드라이 토마토를 넣고 끓여요.",
+   "마리나라 소스를 넣어요.",
+   "가끔 저으며 소스가 걸쭉해지고 1/4쯤 졸아들 때까지 끓여요.",
+   "소금, 후추, 마늘 가루로 간해요.",
+   "시금치와 로마노 치즈를 넣고 시금치가 숨이 죽고 치즈가 녹을 때까지만 가열해요.",
+   "파스타와 버무려 뜨겁게 내요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": 60,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "NOODLE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-twicebakedpotatoesi",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "트와이스 베이크드 포테이토",
+  "summary_ko": "구운 감자의 속을 파내 버터, 사워크림, 치즈와 섞어 다시 채워 한 번 더 굽는 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "러셋 감자",
+    "amount_ko": "4개(중간 크기)",
+    "note_ko": null,
+    "grams": 800,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유",
+    "amount_ko": "적당량",
+    "note_ko": "감자 껍질에 바르기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 28,
+    "optional": false
+   },
+   {
+    "name_ko": "우유",
+    "amount_ko": "1/2컵(120ml)",
+    "note_ko": "또는 그보다 적게",
+    "grams": 120,
+    "optional": false
+   },
+   {
+    "name_ko": "사워크림",
+    "amount_ko": "1/2컵(120ml)",
+    "note_ko": null,
+    "grams": 115,
+    "optional": false
+   },
+   {
+    "name_ko": "체다 치즈",
+    "amount_ko": "115g",
+    "note_ko": "간 것",
+    "grams": 115,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1/2작은술",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "후춧가루",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "파프리카",
+    "amount_ko": "1개",
+    "note_ko": "다진 것",
+    "grams": 150,
+    "optional": true
+   },
+   {
+    "name_ko": "쪽파",
+    "amount_ko": "적당량",
+    "note_ko": "다진 것",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "베이컨",
+    "amount_ko": "적당량",
+    "note_ko": "다진 것",
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "오븐을 200°C로 예열해요.",
+   "감자 껍질에 식용유를 발라 바삭하게 해요.",
+   "감자를 1시간 익을 때까지 구워요.",
+   "조심해서 오븐에서 꺼내 10분 식혀요.",
+   "감자를 세로로 반으로 잘라 작은 숟가락으로 속을 파내고 껍질만 남겨요.",
+   "파낸 감자 속을 포크로 부드럽게 으깨요.",
+   "나머지 재료를 넣고 잘 섞어요. 속이 완전히 질기보다 약간 되직한 게 좋아요. 우유 양을 그에 맞춰 조절해요.",
+   "혼합물을 빈 감자 껍질에 숟가락으로(또는 짤주머니로) 채워요.",
+   "원하면 파프리카, 파, 베이컨을 위에 올려요.",
+   "오븐을 브로일(상단 직화)로 올려요.",
+   "10~15분, 점점이 갈색이 되고 바삭해질 때까지 구워요."
+  ],
+  "tips_ko": [],
+  "servings": 5,
+  "minutes": 90,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-venisonitalianstyle",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "이탈리아식 사슴고기 요리",
+  "summary_ko": "사슴 등심을 우유에 재워 냄새를 잡고 버터에 지진 뒤 레몬, 케이퍼 소스를 곁들이는 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "사슴 등심",
+    "amount_ko": "570g",
+    "note_ko": null,
+    "grams": 570,
+    "optional": false
+   },
+   {
+    "name_ko": "우유",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": null,
+    "grams": 480,
+    "optional": false
+   },
+   {
+    "name_ko": "중력분",
+    "amount_ko": "1/2컵(120ml)",
+    "note_ko": null,
+    "grams": 65,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1/2작은술",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "후춧가루",
+    "amount_ko": "1/2작은술",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "1/4컵(약 57g)",
+    "note_ko": "지지는 용",
+    "grams": 57,
+    "optional": false
+   },
+   {
+    "name_ko": "드라이 화이트 와인",
+    "amount_ko": "3/4컵(180ml)",
+    "note_ko": null,
+    "grams": 180,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "1/4컵(약 57g)",
+    "note_ko": "소스용",
+    "grams": 57,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬즙",
+    "amount_ko": "2와 1/2큰술(약 38ml)",
+    "note_ko": null,
+    "grams": 38,
+    "optional": false
+   },
+   {
+    "name_ko": "케이퍼",
+    "amount_ko": "3큰술",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "파슬리",
+    "amount_ko": "1/4컵(60ml)",
+    "note_ko": "잘게 썬 것",
+    "grams": 15,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "등심을 결 반대로 6mm 이하 두께로 썰거나 왁스 페이퍼 두 장 사이에서 납작하게 두드려요.",
+   "얕은 접시에 우유 1컵과 함께 담아요.",
+   "접시를 덮어 냉장고에 최대 3시간 두고 우유는 버려요.",
+   "남은 우유를 부어 냉장고 밖에서 1시간 둬요.",
+   "우유를 버리고 고기 조각의 물기를 닦아요.",
+   "밀가루, 소금, 후추를 섞어 사슴고기 조각에 골고루 묻혀요.",
+   "큰 팬에 버터를 중불로 녹여 사슴고기를 양면 갈색으로 지져요.",
+   "와인을 넣고 2분 더 끓여요.",
+   "고기를 구멍 뚫린 국자로 데운 접시에 옮겨요.",
+   "팬에 남은 버터, 레몬즙, 케이퍼, 파슬리를 넣고 중불에서 2분, 팬 바닥과 옆을 계속 긁으며 익혀요.",
+   "고기 위에 소스를 얹어 내요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": 90,
+  "country": "IT",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-albanianfriedmeatballs",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "알바니아식 튀긴 미트볼(쾨프테 페르구아라)",
+  "summary_ko": "간 고기에 페타 치즈와 허브를 섞어 밀가루를 입혀 튀긴 알바니아 미트볼이에요.",
+  "ingredients": [
+   {
+    "name_ko": "묵은 빵",
+    "amount_ko": "1장",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "간 고기",
+    "amount_ko": "450g",
+    "note_ko": null,
+    "grams": 450,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1개(작은 것)",
+    "note_ko": "곱게 간 것",
+    "grams": 80,
+    "optional": false
+   },
+   {
+    "name_ko": "페타 치즈",
+    "amount_ko": "2큰술",
+    "note_ko": "다진 것",
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "빵가루",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유 또는 녹인 버터",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 27,
+    "optional": false
+   },
+   {
+    "name_ko": "파슬리",
+    "amount_ko": "1큰술",
+    "note_ko": "다진 것",
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후춧가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "민트",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "오레가노",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 125,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유(올리브유 권장)",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": "튀김용",
+    "grams": 220,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "빵을 물에 적셔 세게 짜서 물기를 빼요.",
+   "불린 빵, 간 고기, 빵가루, 기름 또는 녹인 버터, 양파, 치즈, 파슬리, 소금, 후추, 민트를 잘 섞어요.",
+   "반죽을 두께 2.5cm 정도 납작하게 빚고 소금, 후추, 오레가노를 뿌려요.",
+   "밀가루를 묻혀 뜨거운 기름에 튀겨요.",
+   "감자튀김이나 으깬 감자와 함께 뜨겁게 내요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": null,
+  "country": "AL",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-acorncrustedsalmon",
+  "skip": true,
+  "skipReason": "조리 단계가 빠져 있음(익히는 방법 없음), 도토리 손질 안전 설명 없음",
+  "title_ko": null,
+  "summary_ko": null,
+  "ingredients": [],
+  "steps": [],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": null,
+  "level": null,
+  "category": null,
+  "course": null,
+  "adultOnly": false
+ }
+]

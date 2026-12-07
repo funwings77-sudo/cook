@@ -135,7 +135,37 @@ function Pane({ i }: { i: IngredientInfo }) {
         {cmp.loading ? <Skeleton className="mt-3 h-32" /> : cmp.error ? <div className="mt-3"><ErrorState compact error={cmp.error} onRetry={cmp.reload} /></div>
           : <Compare data={cmp.data} />}
       </section>
+      <Packaged slug={i.slug} />
     </div>
+  );
+}
+
+/** 시판 가공식품(Open Food Facts, ODbL) — 연결된 제품이 없으면 영역을 숨긴다 */
+function Packaged({ slug }: { slug: string }) {
+  const q = useAsync(() => api.ingredients.packaged(slug), [slug]);
+  const d = q.data;
+  if (q.loading || q.error || !d || !d.items.length) return null;
+  return (
+    <section className="rounded-[18px] glass p-5">
+      <h2 className="text-lg font-extrabold">{t("시판 제품 성분")}</h2>
+      <p className="mt-1 text-[14px] text-muted">{t("가게에서 파는 제품의 100g당 영양과 알레르기 표시예요. 제품마다 달라요.")}</p>
+      <ul className="mt-3 divide-y divide-line">
+        {d.items.map((p) => (
+          <li key={p.barcode} className="py-2">
+            <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer" className="block min-h-12">
+              <span className="block text-[15px] font-semibold">{p.brand ? `${p.brand} · ` : ""}{p.name}</span>
+              <span className="block text-[13px] text-muted">
+                {[p.quantity, p.per100g?.kcal !== undefined ? `100g ${Math.round(p.per100g.kcal)}kcal` : null,
+                  p.per100g?.sodiumMg !== undefined ? t("나트륨 {mg}mg", { mg: Math.round(p.per100g.sodiumMg) }) : null].filter(Boolean).join(" · ")}
+              </span>
+              {p.allergens.length > 0 && <span className="block text-[13px] font-semibold text-tomato">{t("알레르기: {list}", { list: p.allergens.map((a) => allergenLabel[a] ?? a).join(", ") })}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+      {d.total > d.items.length && <p className="mt-2 text-[13px] text-muted">{t("모두 {n}개 중 일부예요.", { n: d.total })}</p>}
+      <p className="mt-3 text-[12px] text-muted">{t("출처: {source}", { source: d.attribution })} · <a href={d.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">openfoodfacts.org</a></p>
+    </section>
   );
 }
 

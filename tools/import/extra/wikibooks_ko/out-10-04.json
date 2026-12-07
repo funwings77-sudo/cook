@@ -1,0 +1,1161 @@
+[
+ {
+  "id": "WB-thairedcurrypaste",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "태국 레드 커리 페이스트",
+  "summary_ko": "붉은 고추, 레몬그라스, 마늘, 새우 페이스트 등을 갈아 만드는 매콤한 태국식 커리 페이스트예요.",
+  "ingredients": [
+   {
+    "name_ko": "작은 붉은 태국 고추",
+    "amount_ko": "12개",
+    "note_ko": "다져서",
+    "grams": 40,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬그라스",
+    "amount_ko": "1대",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "3쪽",
+    "note_ko": "눌러 으깬 것",
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "작은 것 1개",
+    "note_ko": null,
+    "grams": 80,
+    "optional": false
+   },
+   {
+    "name_ko": "생강",
+    "amount_ko": "1큰술",
+    "note_ko": "갈아서",
+    "grams": 8,
+    "optional": false
+   },
+   {
+    "name_ko": "신선한 고수",
+    "amount_ko": "2큰술",
+    "note_ko": "잎과 줄기를 다져서",
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "커민가루",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "트라시(새우 페이스트)",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 27,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "붉은 고추, 마늘, 레몬그라스, 양파를 절구에 갈아요.",
+   "기름을 뺀 나머지 재료를 넣고 계속 갈아 흐르는 페이스트로 만들어요.",
+   "기름을 섞어요. 밀폐용기에 담아 냉장고에서 최대 1개월 보관해요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "TH",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-thinwaffles",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "얇은 와플",
+  "summary_ko": "바로 먹거나 와플 케이크를 만드는 데 쓸 수 있는 얇은 와플이에요.",
+  "ingredients": [
+   {
+    "name_ko": "달걀",
+    "amount_ko": "6개",
+    "note_ko": null,
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "1컵(약 200g)",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "중력분",
+    "amount_ko": "1컵(약 120g)",
+    "note_ko": null,
+    "grams": 120,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "200g",
+    "note_ko": "녹여서",
+    "grams": 200,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "믹싱 볼에 달걀을 깨 넣고 설탕을 넣어요.",
+   "밀가루를 달걀 혼합물에 조금씩 저어 넣고, 녹인 버터도 조금씩 섞어요.",
+   "와플 기계를 사용 설명서대로 달궈요.",
+   "반죽을 국자로 떠서 와플 기계에 표면을 겨우 덮을 만큼 붓고 뚜껑을 덮어요. 중간 갈색이 될 때까지 약 2분 구워요. 꺼내요.",
+   "남은 반죽으로 같은 방법을 반복해요.",
+   "와플을 그대로 내거나 와플 케이크를 만들어요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NL",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-todmunthaifishcakes",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "텃만(태국식 생선 튀김 완자)",
+  "summary_ko": "태국 길거리에서 파는 인기 간식으로, 생선살에 레드 커리 페이스트와 껍질콩을 섞어 지져요. 집에서는 전채로 좋아요.",
+  "ingredients": [
+   {
+    "name_ko": "식용유",
+    "amount_ko": "1/2컵(120ml)",
+    "note_ko": "튀김용",
+    "grams": 108,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 12,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1/2작은술",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "껍질콩",
+    "amount_ko": "120g",
+    "note_ko": "1.3cm로 썰어서",
+    "grams": 120,
+    "optional": false
+   },
+   {
+    "name_ko": "간 생선 또는 생선 페이스트(쁠라 꿋)",
+    "amount_ko": "360g",
+    "note_ko": null,
+    "grams": 360,
+    "optional": false
+   },
+   {
+    "name_ko": "레드 커리 페이스트",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "카피르 라임잎",
+    "amount_ko": "3장",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "라임잎을 겹쳐 튜브 모양으로 말고 가늘게 썰어요.",
+   "껍질콩을 1.3cm 정도로 잘게 썰어요.",
+   "생선을 곱게 다져요.",
+   "껍질콩과 라임잎을 뺀 모든 재료를 볼에 섞어요.",
+   "부드러워질 때까지 저어요.",
+   "껍질콩과 라임잎을 넣고 다시 저어요.",
+   "프라이팬에 기름을 넣고 중간 온도로 달궈요.",
+   "반죽을 한 숟가락 팬에 떨어뜨려 살짝 납작하게 눌러요. 아랫면이 익으면 뒤집어요.",
+   "양면이 다 익으면 키친타월에 올려 기름을 빼요. 남은 반죽도 같은 방법으로 반복해요."
+  ],
+  "tips_ko": [
+   "신선한 카피르 라임잎이 없으면 마른 잎은 쓰지 말고 아예 빼는 게 나아요.",
+   "생선 대신 닭고기를 써도 돼요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "TH",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-tofusaltado",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "두부 살타도",
+  "summary_ko": "페루식 로모 살타도를 두부로 바꾼 볶음 요리예요. 튀긴 감자 위에 올려 허브를 뿌려 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "단단한 두부",
+    "amount_ko": "400g",
+    "note_ko": null,
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "기름에 절인 바삭 고추",
+    "amount_ko": "3작은술",
+    "note_ko": null,
+    "grams": 12,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유",
+    "amount_ko": "6큰술(90ml)",
+    "note_ko": null,
+    "grams": 81,
+    "optional": false
+   },
+   {
+    "name_ko": "간장",
+    "amount_ko": "6큰술(90ml)",
+    "note_ko": null,
+    "grams": 95,
+    "optional": false
+   },
+   {
+    "name_ko": "붉은 양파",
+    "amount_ko": "2개",
+    "note_ko": null,
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "붉은 파프리카",
+    "amount_ko": "2개",
+    "note_ko": null,
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "4쪽",
+    "note_ko": "다지거나 으깨서",
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "고수가루",
+    "amount_ko": "2작은술",
+    "note_ko": null,
+    "grams": 4,
+    "optional": false
+   },
+   {
+    "name_ko": "커민가루",
+    "amount_ko": "2작은술",
+    "note_ko": null,
+    "grams": 4,
+    "optional": false
+   },
+   {
+    "name_ko": "쌀식초 또는 화이트와인 식초",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "500g",
+    "note_ko": null,
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "감자",
+    "amount_ko": "500g",
+    "note_ko": null,
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "신선한 민트",
+    "amount_ko": "30g",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "신선한 고수",
+    "amount_ko": "30g",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "보관 용기에 간장 2큰술과 바삭 고추 2작은술을 섞어요. 두부를 깍둑썰기해 넣고 잘 섞어 재워요.",
+   "감자를 1cm 크기로 작게 깍둑썰기해요. 프라이팬에 식용유를 달궈 감자를 넣고 15~20분 튀기듯 볶아요. 불에서 내려 키친타월에 올려 기름을 빼고 식혀요.",
+   "감자를 익히는 동안 붉은 양파를 썰고 파프리카를 큰 덩어리로 썰어요.",
+   "같은 팬에 두부를 10분 볶아 꺼내서 키친타월에 기름을 빼요.",
+   "토마토를 8등분해 씨를 빼요.",
+   "같은 팬에 붉은 양파를 5분쯤 볶아요. 파프리카를 넣고 양파와 함께 3분쯤 볶아요.",
+   "토마토, 마늘, 향신료, 식초, 남은 간장과 바삭 고추, 물 5큰술을 넣고 5분 익혀요.",
+   "민트와 신선한 고수를 함께 다져요.",
+   "두부를 다시 팬에 넣고 고수와 민트 혼합물 약 40g을 넣어 버무려요.",
+   "튀긴 감자 위에 두부 혼합물을 올리고 신선한 허브를 뿌려 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "PE",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-tortelliniinsweetpotatosauce",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "고구마 소스 토르텔리니",
+  "summary_ko": "고구마를 으깨 마늘 버터와 우유로 소스를 만들어 토르텔리니와 버무린 간단한 파스타예요.",
+  "ingredients": [
+   {
+    "name_ko": "고구마",
+    "amount_ko": "큰 것 1개",
+    "note_ko": null,
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "냉동 토르텔리니",
+    "amount_ko": "1봉지(454g)",
+    "note_ko": null,
+    "grams": 454,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 14,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "2쪽",
+    "note_ko": "다져서",
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "우유",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": "걸쭉한 소스가 될 만큼",
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "소금, 후추",
+    "amount_ko": "약간",
+    "note_ko": "입맛에 맞게",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "고구마를 껍질째 오븐이나 전자레인지로 부드럽게 익혀 식혀요.",
+   "토르텔리니를 포장지 설명대로 삶아 물기를 빼고 냄비에 다시 담아요.",
+   "그동안 작은 프라이팬에 버터를 녹이고 마늘을 넣어 약불에서 약 1분, 노릇해질 때까지 볶은 뒤 불에서 내려요.",
+   "고구마 껍질을 벗겨 작은 볼에 곱게 으깨요. 마늘과 버터, 걸쭉한 소스가 될 만큼 우유를 넣어요. 소금과 후추로 간해요.",
+   "소스를 냄비의 파스타와 섞어 소스가 데워질 때까지만 가열해요."
+  ],
+  "tips_ko": [
+   "시금치 라비올리를 써도 돼요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "IT",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "NOODLE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-tortillaespaola",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "토르티야 에스파뇰라(스페인식 오믈렛)",
+  "summary_ko": "튀긴 감자와 양파를 달걀에 섞어 부친, 키슈와 비슷한 스페인 요리예요. 피자처럼 토핑을 올려 먹을 수 있어요.",
+  "ingredients": [
+   {
+    "name_ko": "다진 마늘",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유 또는 올리브오일",
+    "amount_ko": "약 1/4컵 + 2큰술(약 90ml)",
+    "note_ko": null,
+    "grams": 80,
+    "optional": false
+   },
+   {
+    "name_ko": "감자",
+    "amount_ko": "중간 6개",
+    "note_ko": "깍둑썰기 또는 슬라이스",
+    "grams": 900,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1개",
+    "note_ko": "굵게 다져서",
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "6개",
+    "note_ko": null,
+    "grams": 300,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "25cm 프라이팬에 마늘과 기름을 소량 넣고 마늘이 갈색이 될 때까지 가열해요.",
+   "남은 기름을 넣고 약 200°C로 달궈요.",
+   "감자를 깍둑썰기 또는 슬라이스하고 양파는 굵게 다져 뜨거운 기름에 넣고 갈색이 될 때까지 튀겨요.",
+   "감자, 양파, 마늘을 건지고 기름은 약 2큰술만 남겨 둬요.",
+   "다른 볼에 달걀을 풀어요.",
+   "감자, 양파, 마늘을 푼 달걀에 넣고 15분쯤 둬요.",
+   "남긴 기름 2큰술을 처음 25cm 프라이팬에 넣고 약중불에 올려요.",
+   "달걀·감자·양파·마늘 혼합물을 팬에 넣고 부쳐요. 토르티야 가장자리를 들어 올려 익지 않은 달걀이 아래로 흘러 익도록 해요.",
+   "다 익으면 피자처럼 살사, 사워크림, 치즈 가루, 차이브 등 원하는 토핑을 올려 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "ES",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-treslechescakeii",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "트레스 레체스 케이크 2",
+  "summary_ko": "시판 케익 믹스를 구워 세 가지 우유 혼합물을 부어 적신 쉬운 케이크예요.",
+  "ingredients": [
+   {
+    "name_ko": "화이트 케이크 믹스",
+    "amount_ko": "1상자",
+    "note_ko": "푸딩이 들어 있는 것이 좋아요",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "가당연유",
+    "amount_ko": "1캔",
+    "note_ko": null,
+    "grams": 397,
+    "optional": false
+   },
+   {
+    "name_ko": "무가당 연유(에바포레이티드 밀크)",
+    "amount_ko": "1캔",
+    "note_ko": null,
+    "grams": 354,
+    "optional": false
+   },
+   {
+    "name_ko": "생크림 또는 하프 앤 하프",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "쿨휩(휘핑 토핑)",
+    "amount_ko": "1통",
+    "note_ko": null,
+    "grams": 226,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "케이크 믹스를 설명서대로 준비해 기름 바른 베이킹 접시나 케이크 팬에 담아 설명서대로 구워요.",
+   "케이크를 굽는 동안 가당연유, 무가당 연유, 생크림을 잘 섞어 우유 혼합물을 만들어요.",
+   "케이크가 다 구워지면 오븐에서 꺼내 포크로 윗면 전체에 구멍을 내요.",
+   "우유 혼합물을 모두 케이크 위에 부어요.",
+   "덮어서 냉장고에서 8시간 또는 하룻밤 둬요.",
+   "먹기 직전에 쿨휩이나 손님 취향에 맞는 것을 발라요."
+  ],
+  "tips_ko": [
+   "일반 케이크 프로스팅도 쓸 수 있지만 아주 달아져요. 쿨휩이 알맞게 달아요.",
+   "케이크 2개를 만들 수도 있어요. 우유 혼합물에 적신 뒤 첫 번째 층 위에 원하는 속을 얹고 두 번째 층을 올려 우유 혼합물을 적셔요. 우유가 옆과 바닥으로 새지 않도록 조심해요. 이후 쿨휩 등을 발라요.",
+   "우유 혼합물에 리큐르를 향으로 넣을 수 있어요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "MX",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-vetkoeksouthafricanfrieddough",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "페트쿡(남아프리카 튀김빵)",
+  "summary_ko": "남아프리카의 튀김 반죽으로, 짭짤하게도 달게도 먹어요. 이 레시피는 도넛 같은 단 버전이에요.",
+  "ingredients": [
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "5컵(약 600g)",
+    "note_ko": null,
+    "grams": 600,
+    "optional": false
+   },
+   {
+    "name_ko": "인스턴트 드라이 이스트",
+    "amount_ko": "1봉(약 7g)",
+    "note_ko": null,
+    "grams": 7,
+    "optional": false
+   },
+   {
+    "name_ko": "따뜻한 물",
+    "amount_ko": "750ml",
+    "note_ko": null,
+    "grams": 750,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "1컵(약 200g)",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "튀김용 식용유",
+    "amount_ko": "750ml",
+    "note_ko": null,
+    "grams": 675,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "큰 볼에 밀가루, 소금, 설탕, 이스트를 섞어요.",
+   "물을 넣고 반죽이 될 때까지 섞어요.",
+   "반죽을 약 10분 치대요.",
+   "기름 바른 볼에 반죽을 넣고 단단히 덮어 1~2시간 발효해요.",
+   "냄비에 기름을 175~190°C로 달궈요.",
+   "반죽을 공 모양으로 빚어 뜨거운 기름에 넣어요. 냄비에 너무 많이 넣거나 온도가 많이 떨어지지 않게 해요.",
+   "반죽 공을 계속 뒤집어 전체가 노릇해지고 속까지 익을 때까지 튀겨요.",
+   "차거나 따뜻한 음료와 함께 뜨겁게 또는 차게 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "ZA",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-wiejskapolishporkandvealsausage",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "비에이스카(폴란드식 돼지고기·송아지고기 소시지)",
+  "summary_ko": "미국에서 가장 흔한 폴란드식 소시지(키엘바사)예요. 고기를 갈아 향신료와 섞어 케이싱에 채워 훈제하거나 오븐에 익혀요.",
+  "ingredients": [
+   {
+    "name_ko": "기름기 적은 뼈 없는 돼지고기",
+    "amount_ko": "680g",
+    "note_ko": null,
+    "grams": 680,
+    "optional": false
+   },
+   {
+    "name_ko": "뼈 없는 송아지고기",
+    "amount_ko": "225g",
+    "note_ko": "송아지고기가 없으면 돼지고기 450g을 더해요",
+    "grams": 225,
+    "optional": true
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "후춧가루",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "마조람",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "2~3쪽",
+    "note_ko": "으깨서",
+    "grams": 12,
+    "optional": false
+   },
+   {
+    "name_ko": "겨자씨",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "부순 얼음",
+    "amount_ko": "1/4컵(60ml)",
+    "note_ko": null,
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "소시지 케이싱",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "고기를 작은 덩어리로 썰어 양념, 얼음과 함께 갈아 잘 섞어요.",
+   "고기 혼합물을 케이싱에 채워요. 손으로 만들 때는 깨끗이 씻은 케이싱 한쪽 끝에서 약 7.5cm 지점을 묶고, 열린 쪽을 밑이 넓은 깔때기 주둥이에 끼워 케이싱 대부분을 주둥이에 올려요. 숟가락으로 깔때기에 고기를 넣고 손가락으로 밀어 케이싱에 채워요.",
+   "끝을 묶고 단단한 면에서 소시지를 살살 굴려 속이 고르게 퍼지게 해요.",
+   "설명서에 따라 야외 훈연기에서 훈연해요. 또는 소시지를 캐서롤에 담고 물을 덮어 175°C에서 물이 졸아들 때까지 1시간 30분~2시간 구워요."
+  ],
+  "tips_ko": [
+   "얼음은 돼지고기 지방을 단단하게 유지해 주는데, 소시지의 질감에 아주 중요해요.",
+   "송아지고기를 넣지 않으면 돼지고기 450g을 더 넣어요."
+  ],
+  "servings": null,
+  "minutes": 180,
+  "country": "PL",
+  "level": "CHALLENGE",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-yellowcurrypaste",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "옐로 커리 페이스트",
+  "summary_ko": "고수씨, 커민, 레몬그라스, 강황 등을 갈아 만드는 태국식 노란 커리 페이스트예요. 냉장 1개월 보관해요.",
+  "ingredients": [
+   {
+    "name_ko": "고수씨",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "커민씨",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬그라스",
+    "amount_ko": "3대",
+    "note_ko": "다져서",
+    "grams": 45,
+    "optional": false
+   },
+   {
+    "name_ko": "생강",
+    "amount_ko": "1큰술",
+    "note_ko": "갈아서",
+    "grams": 8,
+    "optional": false
+   },
+   {
+    "name_ko": "붉은 고추",
+    "amount_ko": "6개",
+    "note_ko": "씨를 빼 다져서",
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "3쪽",
+    "note_ko": "으깨서",
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "샬롯",
+    "amount_ko": "1개",
+    "note_ko": "다져서",
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "강황가루",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 7,
+    "optional": false
+   },
+   {
+    "name_ko": "트라시(새우 페이스트)",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "커민씨와 고수씨를 팬에 3~4분 볶아 따로 둬요.",
+   "레몬그라스와 생강을 절구에 갈고 고추와 소금을 넣어 4분 갈아요.",
+   "마늘과 샬롯을 넣고 계속 갈아요.",
+   "볶은 커민과 고수씨, 강황을 넣어요.",
+   "트라시를 넣고 흐르는 페이스트가 될 때까지 갈아요.",
+   "밀폐용기에 담아 냉장 보관해요(1개월)."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "TH",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-yoghurtbread",
+  "skip": true,
+  "skipReason": "다른 레시피(팽 오 르뱅)의 마무리 단계를 참조해야 하는 스타터 레시피"
+ },
+ {
+  "id": "WB-zambianfishstew",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "잠비아 생선 스튜",
+  "summary_ko": "토마토 베이스 소스에 흰살생선과 향신료를 넣어 끓인 잠비아의 대표 스튜예요. 은시마나 밥과 함께 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "식용유",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 27,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1개",
+    "note_ko": "곱게 다져서",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "2쪽",
+    "note_ko": "다져서",
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "1개",
+    "note_ko": "깍둑썰기",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "초록 파프리카",
+    "amount_ko": "1개",
+    "note_ko": "깍둑썰기",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "붉은 파프리카",
+    "amount_ko": "1개",
+    "note_ko": "깍둑썰기",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "매운 고추",
+    "amount_ko": "1개",
+    "note_ko": "다져서",
+    "grams": 10,
+    "optional": true
+   },
+   {
+    "name_ko": "생선(틸라피아, 메기 또는 단단한 흰살생선)",
+    "amount_ko": "450g",
+    "note_ko": "토막 내서",
+    "grams": 450,
+    "optional": false
+   },
+   {
+    "name_ko": "생선 육수",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": "물로 대체 가능",
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "카옌페퍼",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "파프리카가루",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "커민가루",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "고수가루",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "큰 냄비에 식용유를 두르고 중불로 달궈요.",
+   "다진 양파와 마늘을 넣고 양파가 부드럽고 투명해질 때까지 볶아요.",
+   "깍둑썬 토마토와 초록·붉은 파프리카를 넣고 채소가 부드러워질 때까지 익혀요.",
+   "생선 육수(또는 물)를 붓고 끓어오르게 해요.",
+   "생선 토막을 조심스럽게 넣고 국물에 잠기게 해요.",
+   "카옌페퍼, 파프리카가루, 커민, 고수, 소금으로 간하고 잘 저어 양념을 퍼뜨려요.",
+   "뚜껑을 덮고 15~20분, 생선이 완전히 익어 포크로 쉽게 부서질 때까지 뭉근히 끓여요.",
+   "맛을 보고 소금이나 향신료를 더해 간을 맞춰요.",
+   "불에서 내려 몇 분 두었다가 내요."
+  ],
+  "tips_ko": [
+   "옥수수 죽인 은시마나 밥과 함께 내요.",
+   "오크라나 시금치 같은 다른 채소를 더해도 좋아요.",
+   "더 맵게 하려면 매운 고추를 늘리거나 고춧가루를 더해요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "ZM",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-bleskiverdanishsphericalpancakes",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "에블레스키버(덴마크식 동그란 팬케이크)",
+  "summary_ko": "에블레스키버 전용 팬(반구형 홈이 있는 주철 팬)에 구워 동그랗게 만드는 덴마크 전통 팬케이크예요. 가루 설탕과 라즈베리 잼을 곁들이고 글뢰그와 함께 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "달걀흰자",
+    "amount_ko": "2개",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "중력분",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": null,
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "베이킹파우더",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": null,
+    "grams": 8,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 12,
+    "optional": false
+   },
+   {
+    "name_ko": "베이킹소다",
+    "amount_ko": "1/2작은술(5ml)",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1/2작은술(5ml)",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "4큰술(60ml)",
+    "note_ko": "녹여서",
+    "grams": 57,
+    "optional": false
+   },
+   {
+    "name_ko": "버터밀크",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": null,
+    "grams": 480,
+    "optional": false
+   },
+   {
+    "name_ko": "튀김용 식용유",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 216,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "달걀흰자를 단단하게 휘핑해요.",
+   "밀가루, 베이킹파우더, 소금, 베이킹소다, 설탕, 녹인 버터, 버터밀크를 한꺼번에 넣고 매끈해질 때까지 저어요. 마지막에 달걀흰자를 살살 섞어 넣어요.",
+   "에블레스키버 팬의 홈마다 식용유 약 1큰술(15ml)을 넣고 뜨거워질 때까지 달궈요. 홈마다 반죽 약 2큰술(30ml)을 부어요.",
+   "가장자리에 거품이 생기면 바로 뒤집어요. 먼저 반만 돌려서 팬 위로 튀어나온 구워진 껍질이 시드니 오페라 하우스처럼 보이게 한 뒤, 잠시 후 나머지 90°를 돌리면 완벽한 공 모양이 돼요. 덴마크에서는 긴 뜨개바늘을 쓰는데 포크로도 돼요.",
+   "공 모양을 계속 돌려가며 타지 않게 익혀요."
+  ],
+  "tips_ko": [
+   "제대로 만들려면 에블레스키버 전용 팬이 필요해요.",
+   "전통적으로는 사과 조각이나 사과 소스를 안에 넣었으나 현대 덴마크식에는 보통 넣지 않아요.",
+   "에블레스키버 자체는 달지 않고, 전통적으로 슈거파우더를 뿌리고 라즈베리나 딸기잼을 곁들여 글뢰그와 함께 내요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "DK",
+  "level": "MEDIUM",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-bhunakhichuribengaliriceandlentils",
+  "skip": true,
+  "skipReason": "조리 순서가 중간에 끊겨 따라 할 수 없음"
+ },
+ {
+  "id": "WB-khaopadgaithaichickenfriedrice",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "카오 팟 까이(태국식 닭고기 볶음밥)",
+  "summary_ko": "태국 중부 길거리 노점 방식의 닭고기 볶음밥이에요. 계량이 정확하지 않은 레시피라 컵은 '한 줌' 정도로 보면 돼요.",
+  "ingredients": [
+   {
+    "name_ko": "땅콩유",
+    "amount_ko": "약 4큰술(60ml)",
+    "note_ko": null,
+    "grams": 54,
+    "optional": false
+   },
+   {
+    "name_ko": "닭가슴살",
+    "amount_ko": "큰 것 1개",
+    "note_ko": "얇게 채 썰어서",
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "2개",
+    "note_ko": "풀지 않은 채로",
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "하룻밤 냉장한 태국 재스민 쌀밥",
+    "amount_ko": "4컵(900g)",
+    "note_ko": null,
+    "grams": 900,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1/2개",
+    "note_ko": "채 썰어서",
+    "grams": 75,
+    "optional": false
+   },
+   {
+    "name_ko": "로마 토마토",
+    "amount_ko": "3/4개",
+    "note_ko": "채 썰어서",
+    "grams": 80,
+    "optional": false
+   },
+   {
+    "name_ko": "쪽파",
+    "amount_ko": "2대",
+    "note_ko": "얇게 썰어서",
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "고수",
+    "amount_ko": "3/4컵(180g)",
+    "note_ko": "곱게 다져서",
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "태국 피시소스(남플라)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "간장",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕(가능하면 팜슈거)",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 12,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "다져서 튀긴 마늘",
+    "amount_ko": "2쪽 분량",
+    "note_ko": null,
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "식초",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "모든 재료를 손질해 작은 그릇에 담아 불 옆에 둬요.",
+   "웍에 땅콩유 약 4큰술을 넣고 센 불로 켜요.",
+   "기름에서 연기가 나기 직전에 닭고기 채를 넣고 웍 숟가락이나 주걱으로 힘차게 볶아요.",
+   "닭고기가 갈색이 나기 시작하면 웍 옆으로 밀어 올리고 달걀을 웍에 깨 넣어요.",
+   "달걀을 조금 저어요. 거의 스크램블이 되면 닭고기를 섞고 30초 더 저어요.",
+   "달걀과 닭고기를 옆으로 밀고 기름을 더 넣은 뒤 토마토와 양파를 넣어요. 5분쯤 볶아요. 덜 익은 듯 보여도 마지막에는 괜찮아요.",
+   "찬 쌀밥을 넣고 모두 섞어요.",
+   "불을 약하게 줄이고 피시소스와 간장을 몇 번 둘러 입맛에 맞게 간해요.",
+   "설탕, 소금, 식초 약간, 원하면 칠리소스를 넣어요. 마지막에 튀긴 마늘을 올려요. 모두 섞고 불을 꺼요.",
+   "큰 접시에 상추 위에 곁들임 채소를 올리고 그 옆에 볶음밥을 담아요.",
+   "곁들임과 함께 볶음밥을 먹어요."
+  ],
+  "tips_ko": [],
+  "servings": 3,
+  "minutes": 40,
+  "country": "TH",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "RICE",
+  "adultOnly": false
+ }
+]

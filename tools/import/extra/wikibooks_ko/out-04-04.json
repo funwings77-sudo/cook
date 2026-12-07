@@ -1,0 +1,1177 @@
+[
+ {
+  "id": "WB-herbalicedtea",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "허브 아이스티",
+  "summary_ko": "로즈힙 티에 꿀, 오렌지, 라임, 레몬을 더한 시원한 허브 아이스티예요.",
+  "ingredients": [
+   {
+    "name_ko": "로즈힙 티",
+    "amount_ko": "750ml",
+    "note_ko": null,
+    "grams": 750,
+    "optional": false
+   },
+   {
+    "name_ko": "꿀",
+    "amount_ko": "3큰술",
+    "note_ko": null,
+    "grams": 63,
+    "optional": false
+   },
+   {
+    "name_ko": "오렌지",
+    "amount_ko": "2개",
+    "note_ko": "즙 내기",
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "오렌지 플라워 추출물",
+    "amount_ko": "5방울",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "라임",
+    "amount_ko": "1개",
+    "note_ko": "조각내기",
+    "grams": 70,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬",
+    "amount_ko": "1개",
+    "note_ko": "조각내기",
+    "grams": 80,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "로즈힙 티에 꿀을 넣어 달게 하고 차갑게 식혀요.",
+   "오렌지 주스와 오렌지 플라워 추출물을 넣어요.",
+   "큰 잔 4개에 라임과 레몬을 나눠 담고 차를 부어요.",
+   "얼음처럼 차갑게 내요."
+  ],
+  "tips_ko": [
+   "로즈힙 티 대신 민트 티, 베리 티 등 다른 허브차를 써도 돼요. 이때는 오렌지 플라워 추출물을 빼고 민트나 생과일을 넣어요.",
+   "꿀 대신 인공 감미료를 써도 돼요."
+  ],
+  "servings": 4,
+  "minutes": null,
+  "country": null,
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DRINK",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-hildarolls",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "힐다 롤(힐다브뢰첸)",
+  "summary_ko": "잼을 샌드한 독일식 샌드위치 쿠키로, 링처 쿠키와 비슷해요.",
+  "ingredients": [
+   {
+    "name_ko": "중력분",
+    "amount_ko": "300g",
+    "note_ko": "체 치기",
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "110g",
+    "note_ko": null,
+    "grams": 110,
+    "optional": false
+   },
+   {
+    "name_ko": "바닐라 슈거",
+    "amount_ko": "1봉",
+    "note_ko": null,
+    "grams": 8,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "150g",
+    "note_ko": null,
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "슈거파우더",
+    "amount_ko": "125g",
+    "note_ko": null,
+    "grams": 125,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "잼",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 40,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "밀가루, 버터, 설탕, 바닐라 슈거, 달걀을 치대 반죽을 만들어요. 한동안 냉장해요.",
+   "반죽을 약 2.5mm 두께로 밀어요.",
+   "반죽을 동그란 쿠키 모양으로 잘라요. 절반은 가운데에 작은 모양을 뚫어요. 이것이 윗면이 돼요.",
+   "기름 바른 팬에 올려 150°C에서 약 20분 구워요. 식혀요.",
+   "슈거파우더와 물을 섞어 매끈한 아이싱을 만들어요. 윗면 쿠키를 조심해서 담가 한쪽 면에 입혀요.",
+   "아랫면 쿠키에 잼을 발라요. 아이싱한 구멍 쿠키를 얹어요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": 35,
+  "country": "DE",
+  "level": "MEDIUM",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-homemadeapplesauce",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "수제 애플소스",
+  "summary_ko": "믹서 없이 감자 으깨기로 만드는 사과 소스로, 하누카 때 라트케와 함께 먹기 좋아요.",
+  "ingredients": [
+   {
+    "name_ko": "사과",
+    "amount_ko": "1.3kg(약 8컵)",
+    "note_ko": "껍질과 속을 제거해 썰기",
+    "grams": 1300,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "½컵(120ml)",
+    "note_ko": null,
+    "grams": 120,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "6큰술",
+    "note_ko": null,
+    "grams": 75,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕 대체제",
+    "amount_ko": "6큰술",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬즙",
+    "amount_ko": "레몬 1개 분량(약 1큰술)",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "계피가루 또는 애플 파이 스파이스",
+    "amount_ko": "½작은술",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "큰 코팅 냄비에 썬 사과를 넣어요. 물, 설탕, 설탕 대체제, 레몬즙을 넣고 저어요.",
+   "끓으면 뚜껑을 덮고 중약불로 줄여요.",
+   "사과가 부드러워질 때까지 약 10분 익혀요.",
+   "감자 으깨기로 익은 사과를 곱게 으깨요.",
+   "계피가루나 애플 파이 스파이스를 넣고 저어요.",
+   "따뜻하게 또는 차갑게 내요."
+  ],
+  "tips_ko": [
+   "좋아하는 품종의 사과를 쓰세요."
+  ],
+  "servings": 8,
+  "minutes": 60,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-honeypepperedsalmon",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "허니 페퍼 연어",
+  "summary_ko": "꿀, 디종 머스터드, 카이엔 페퍼에 재워 오븐에 구운 연어예요.",
+  "ingredients": [
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "¼컵(60ml)",
+    "note_ko": null,
+    "grams": 55,
+    "optional": false
+   },
+   {
+    "name_ko": "꿀",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 21,
+    "optional": false
+   },
+   {
+    "name_ko": "디종 머스터드",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "3쪽",
+    "note_ko": "다지기",
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "카이엔 페퍼",
+    "amount_ko": "2작은술",
+    "note_ko": null,
+    "grams": 4,
+    "optional": false
+   },
+   {
+    "name_ko": "고수 가루",
+    "amount_ko": "½작은술",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬즙",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "연어 필레(가운데 부분)",
+    "amount_ko": "4쪽(각 170g)",
+    "note_ko": null,
+    "grams": 680,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "얕은 접시에 기름, 꿀, 머스터드, 마늘, 카이엔, 고수, 레몬즙, 소금을 넣고 잘 섞어요.",
+   "연어를 넣고 상온에서 30분 재워요.",
+   "오븐을 175°C로 예열해요.",
+   "베이킹 접시에 기름을 발라요.",
+   "연어를 양념에서 꺼내 준비한 접시에 담아요.",
+   "10~12분, 원하는 익힘 정도가 될 때까지 구워요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": 60,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-indianmangochillipowderandcumincondimentchhundo",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "인도식 망고 춘도(고춧가루·커민 망고 절임)",
+  "summary_ko": "인도 구자라트 지방에서 로티와 사브지에 곁들여 먹는 달고 매콤한 망고 절임이에요.",
+  "ingredients": [
+   {
+    "name_ko": "망고",
+    "amount_ko": "1kg",
+    "note_ko": "씨를 빼고 껍질 벗겨 곱게 갈기",
+    "grams": 1000,
+    "optional": false
+   },
+   {
+    "name_ko": "붉은 고춧가루",
+    "amount_ko": "2작은술",
+    "note_ko": null,
+    "grams": 4,
+    "optional": false
+   },
+   {
+    "name_ko": "커민 가루",
+    "amount_ko": "2작은술",
+    "note_ko": null,
+    "grams": 4,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "25g(4작은술)",
+    "note_ko": null,
+    "grams": 25,
+    "optional": false
+   },
+   {
+    "name_ko": "강황 가루",
+    "amount_ko": "2작은술",
+    "note_ko": null,
+    "grams": 4,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "600g",
+    "note_ko": null,
+    "grams": 600,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "망고 껍질을 벗겨 곱게 갈아요.",
+   "간 망고에 나머지 재료를 골고루 섞어요.",
+   "얕고 입구가 넓은 병에 펴 담고 얇은 천으로 덮어요.",
+   "햇볕에 5일 두고, 하루 세 번 저어요. 시럽이 한 가닥 실처럼 늘어날 때까지 해요."
+  ],
+  "tips_ko": [
+   "기본 레시피예요. 더 맵게 하려면 섞을 때 붉은 고춧가루를 더 넣어요.",
+   "유리병에 담아 상온 보관할 수 있어요."
+  ],
+  "servings": null,
+  "minutes": 7200,
+  "country": "IN",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "PRESERVE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-italianmarinatedchicken",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "이탈리안 마리네이드 치킨",
+  "summary_ko": "닭 육수와 이탈리안 허브로 재워 구운 가벼운 닭가슴살 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "닭 육수",
+    "amount_ko": "1¾컵(420ml)",
+    "note_ko": null,
+    "grams": 420,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토 통조림",
+    "amount_ko": "1큰술",
+    "note_ko": "물기 빼기",
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "간 파르메산 치즈",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "이탈리안 시즈닝",
+    "amount_ko": "½작은술",
+    "note_ko": "부수기",
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘가루",
+    "amount_ko": "¼작은술",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "껍질 없는 뼈 없는 닭가슴살",
+    "amount_ko": "6쪽(반쪽 기준)",
+    "note_ko": null,
+    "grams": 800,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "얕은 비금속 접시에 육수, 토마토, 치즈, 이탈리안 시즈닝, 마늘가루를 섞어요. 이 혼합물의 절반은 따로 둬요.",
+   "남은 마리네이드에 닭고기를 넣고 뒤집어 묻혀요.",
+   "덮어서 냉장고에 30분 둬요.",
+   "닭고기를 육수 혼합물에서 꺼내요. 마리네이드는 버려요.",
+   "닭고기를 그릴이나 브로일러에 15분, 익을 때까지 구워요. 따로 둔 육수 혼합물을 자주 바르며 뒤집어요."
+  ],
+  "tips_ko": [],
+  "servings": 2,
+  "minutes": 60,
+  "country": "IT",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-kasnockenaustriancheesedumplings",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "카스노켄(오스트리아식 치즈 덤플링)",
+  "summary_ko": "슈페츨과 비슷한 작은 덤플링에 녹인 치즈와 볶은 양파를 올린 오스트리아 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "물",
+    "amount_ko": "250ml",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "2개",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "중력분",
+    "amount_ko": "1컵(300g)",
+    "note_ko": null,
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "¼컵(70g)",
+    "note_ko": null,
+    "grams": 70,
+    "optional": false
+   },
+   {
+    "name_ko": "치즈",
+    "amount_ko": "지방이 많은 것 120g + 저지방 120g 또는 핀츠가우어 비어케제 250g",
+    "note_ko": "간 것",
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "큰 것 1개",
+    "note_ko": "링 모양으로 썰기",
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "차이브",
+    "amount_ko": "1단",
+    "note_ko": "곱게 다지기",
+    "grams": 20,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "밀가루, 달걀, 물, 소금을 조심해서 섞어 너무 되지도 묽지도 않은 반죽을 만들어요.",
+   "반죽을 덤플링 전용 누르개로 끓는 소금물에 눌러 넣어요.",
+   "작은 덤플링을 약 3분 삶은 뒤 건져 찬물에 헹궈요.",
+   "팬에 버터를 녹이고 덤플링을 넣어 소금, 후추로 간해요.",
+   "간 치즈를 조금씩 넣고 힘차게 저어요.",
+   "치즈가 모두 녹으면 다른 팬에 버터를 데워 양파 링을 넣고 노릇하게 볶아요.",
+   "덤플링 위에 양파 링과 차이브를 올려요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": 25,
+  "country": "AT",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-kesraalgeriansemolinaflatbread",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "케스라(알제리 세몰리나 플랫브레드)",
+  "summary_ko": "고운 세몰리나로 만드는 알제리 빵으로 아그룸, 프티르라고도 불러요.",
+  "ingredients": [
+   {
+    "name_ko": "고운 세몰리나",
+    "amount_ko": "450g",
+    "note_ko": null,
+    "grams": 450,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 18,
+    "optional": false
+   },
+   {
+    "name_ko": "따뜻한 물",
+    "amount_ko": "240g",
+    "note_ko": null,
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "해바라기유",
+    "amount_ko": "30g",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "믹싱 볼에 세몰리나와 소금을 섞어요.",
+   "기름을 넣고 모래 같은 질감이 되도록 섞어요.",
+   "물을 조금씩 넣으며 약 10분 반죽해요. 반죽이 잘 뭉쳐 볼 가장자리와 손에 더는 붙지 않으면 돼요.",
+   "볼을 랩으로 덮어 최소 30분 휴지해요.",
+   "반죽을 약 190g씩 작게 나눠요(보통 4개).",
+   "밀대로 둥근 모양을 유지하며 밀어요.",
+   "케스라 전체를 포크로 살살 찔러요.",
+   "그리들이나 프라이팬에서 양면을 각각 4~5분 구워요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": 40,
+  "country": "DZ",
+  "level": "MEDIUM",
+  "category": "BAKING",
+  "course": "BREAD",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-lancashireparkin",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "랭커셔 파킨",
+  "summary_ko": "영국 맨체스터 일부에서 11월 5일에 먹는 전통 생강 케이크로, 단단하게 구운 뒤 며칠 두어 촉촉하게 해요.",
+  "ingredients": [
+   {
+    "name_ko": "자가팽창 밀가루",
+    "amount_ko": "340g",
+    "note_ko": null,
+    "grams": 340,
+    "optional": false
+   },
+   {
+    "name_ko": "오트밀",
+    "amount_ko": "340g",
+    "note_ko": null,
+    "grams": 340,
+    "optional": false
+   },
+   {
+    "name_ko": "백설탕(캐스터 슈거)",
+    "amount_ko": "220g",
+    "note_ko": null,
+    "grams": 220,
+    "optional": false
+   },
+   {
+    "name_ko": "생강가루",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "베이킹소다",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 5,
+    "optional": true
+   },
+   {
+    "name_ko": "골든 시럽",
+    "amount_ko": "1통(440g)",
+    "note_ko": null,
+    "grams": 440,
+    "optional": false
+   },
+   {
+    "name_ko": "단단한 마가린",
+    "amount_ko": "220g",
+    "note_ko": null,
+    "grams": 220,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "오븐을 150°C로 예열해요.",
+   "골든 시럽 통을 뜨거운 물 볼에 담가 데워요.",
+   "모든 마른 재료를 섞어요.",
+   "골든 시럽을 냄비에 쏟아 끓이지 않고 살살 데워요. 통을 젓가락 두 개로 냄비 위에 걸쳐 둘 수 있어요.",
+   "시럽에 마가린을 녹여요.",
+   "마가린 포장지로 30cm 정사각 팬(28×33cm도 가능)에 기름을 바르고 종이 포일을 깔아요.",
+   "뜨거운 시럽과 지방을 마른 재료에 넣어요. 꼼꼼하지만 빠르게 저어요.",
+   "반죽을 팬에 펴요. 예열한 오븐 맨 아래 칸에서 2시간 구워요.",
+   "오븐에서 꺼내 팬에서 식힘망으로 덩어리를 빼요. 1시간 뒤 4등분해 밀폐 용기에 48시간 보관하면 알맞은 식감이 돼요. 따뜻할 때 먹을 수 있지만 최소 하룻밤 보관하면 더 좋아요.",
+   "길쭉하게 잘라 각 4분의 1에서 8~12조각을 만들어요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": 135,
+  "country": "GB",
+  "level": "MEDIUM",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-lebenmiddleeasternsourmilk",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "레벤(중동식 발효 우유)",
+  "summary_ko": "요거트를 넣어 하룻밤 두어 만드는 중동·북아프리카의 신맛 나는 발효 우유 음료예요.",
+  "ingredients": [
+   {
+    "name_ko": "균질 전지우유",
+    "amount_ko": "1갤런(약 3.8L)",
+    "note_ko": null,
+    "grams": 3800,
+    "optional": false
+   },
+   {
+    "name_ko": "플레인 요거트",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "하프앤하프 크림",
+    "amount_ko": "1쿼트(약 950ml)",
+    "note_ko": null,
+    "grams": 950,
+    "optional": true
+   },
+   {
+    "name_ko": "구연산",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 5,
+    "optional": true
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 4,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "큰 냄비에 우유를 넣고 거품이 날 때까지 끓여요.",
+   "불을 끄고 우유가 상온으로 식을 때까지 기다려요.",
+   "요거트와 하프앤하프를 넣고 저어요.",
+   "더 시게 하려면 혼합물을 끓이면서 구연산을 거품이 일 때까지 함께 넣어요. 더 달게 하려면 끓이면서 설탕을 거품이 일 때까지 함께 넣어요. 설탕과 구연산을 함께 넣으면 맛이 나빠지니 권하지 않아요.",
+   "잘 저어 수건을 덮고 상온에서 하룻밤 둬요.",
+   "덮개를 열고 저은 뒤 먹어요.",
+   "보관하려면 일반 유제품처럼 냉장해요."
+  ],
+  "tips_ko": [
+   "완성된 레벤을 오래 뚜껑 없이 두면 맛이 나빠지고 너무 시어져요.",
+   "설탕이나 구연산을 넣은 뒤 다시 끓이는 과정을 빼면 완성품에서 결정이 씹혀요.",
+   "금속, 스테인리스, 유리 용기에 보관하는 것이 좋아요. 나무 용기는 얼룩이 지고 나무 조각이 섞일 수 있어요."
+  ],
+  "servings": null,
+  "minutes": 1440,
+  "country": "LB",
+  "level": "MEDIUM",
+  "category": "FERMENTATION",
+  "course": "DRINK",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-lemonmeringuepiebritish",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "레몬 머랭 파이(영국식)",
+  "summary_ko": "젤 같은 미국식과 달리 끈적하고 진한 속이 특징인 영국식 레몬 머랭 파이예요.",
+  "ingredients": [
+   {
+    "name_ko": "다이제스티브 비스킷",
+    "amount_ko": "8개",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "2큰술",
+    "note_ko": "녹이기",
+    "grams": 28,
+    "optional": false
+   },
+   {
+    "name_ko": "가당 연유",
+    "amount_ko": "1통(300ml)",
+    "note_ko": null,
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬",
+    "amount_ko": "1~2개",
+    "note_ko": "제스트와 즙",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀노른자",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": 18,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀흰자",
+    "amount_ko": "3개",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "백설탕(캐스터 슈거)",
+    "amount_ko": "6큰술",
+    "note_ko": null,
+    "grams": 75,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "다이제스티브 비스킷을 밀대 끝으로 빻아 부스러기로 만들어요.",
+   "부스러기에 녹인 버터를 뭉쳐질 만큼 넣고 잘 섞어요. 지름 25cm, 깊이 2.5cm 파이 접시 바닥에 눌러 깔아요. 숟가락 끝으로 꾹꾹 눌러 바닥을 만들어요.",
+   "가당 연유와 달걀노른자를 살살 섞어요. 레몬 제스트와 즙을 맛을 보며 넣어요. 많이 넣을수록 좋지만 너무 많으면 식감이 망가지니 조심해요. 너무 오래 젓지 마세요.",
+   "필링을 파이 접시에 부어 비스킷 층을 덮어요.",
+   "달걀흰자를 거품이 날 때까지 휘핑해요. 설탕을 조금씩 넣으며 단단한 뿔이 설 때까지 휘핑해요.",
+   "머랭을 파이 접시에 얹고 가장자리까지 덮어요.",
+   "약간 낮은 온도의 오븐(약 160°C)에서 약 45분, 머랭이 연한 황금색이 될 때까지 구워요. 머랭을 익히고 속은 반쯤만 익히는 것이 목표예요.",
+   "오븐에서 꺼내 식힌 뒤 냉장고에서 2시간 굳혀요.",
+   "맛있게 먹어요."
+  ],
+  "tips_ko": [
+   "레몬 머랭 파이는 두 종류가 있어요. 흔한 것은 가운데에 레몬 '젤'이 있고 단단한 페이스트리 바닥이에요. 위 레시피는 훨씬 끈적해요.",
+   "이전 버전은 노른자 3개를 썼지만 꼭 필요하지 않아요.",
+   "속을 만들 때는 반드시 레몬보다 달걀을 먼저 섞어야 해요. 레몬의 산이 노른자 단백질을 걸쭉하게 만들기 때문이에요."
+  ],
+  "servings": 4,
+  "minutes": null,
+  "country": "GB",
+  "level": "CHALLENGE",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-madeleines",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "마들렌",
+  "summary_ko": "조개 모양 틀에 구워내는 프랑스의 작은 케이크예요.",
+  "ingredients": [
+   {
+    "name_ko": "달걀",
+    "amount_ko": "4개",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "100g",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "중력분",
+    "amount_ko": "100g",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "베이킹파우더",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 4,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬 제스트",
+    "amount_ko": "레몬 1개 분량",
+    "note_ko": "간 것",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "녹인 버터",
+    "amount_ko": "75g",
+    "note_ko": null,
+    "grams": 75,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "믹싱 볼에 달걀, 설탕, 소금을 거품이 날 때까지 휘핑해요.",
+   "밀가루, 베이킹파우더, 레몬 제스트를 섞어 달걀 혼합물에 접어 넣어요. 녹인 버터를 접어 넣어요.",
+   "반죽을 기름 바른 마들렌 틀에 나눠 담아요. 오븐에서 부풀어 틀을 채울 것을 고려해요.",
+   "예열한 180°C 오븐에서 12~15분, 케이크가 탄력 있고 갈색이 되지 않을 때까지 구워요.",
+   "식힌 뒤 틀에서 빼요.",
+   "갓 구운 것을 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": 30,
+  "country": "FR",
+  "level": "MEDIUM",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-mafrumbillahmlibyanbakedmeatandpotatoes",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "마프룸 빌 라흠(리비아식 고기 감자 구이)",
+  "summary_ko": "양념한 고기를 감자 슬라이스로 싸서 토마토 소스를 얹어 구운 리비아의 전통 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "감자",
+    "amount_ko": "4개",
+    "note_ko": "껍질 벗겨 두껍게 슬라이스",
+    "grams": 600,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 28,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1개",
+    "note_ko": "곱게 다지기",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "3쪽",
+    "note_ko": "다지기",
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "다진 소고기 또는 양고기",
+    "amount_ko": "500g",
+    "note_ko": null,
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "커민 가루",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "파프리카 가루",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "카이엔 페퍼",
+    "amount_ko": "½작은술",
+    "note_ko": "취향껏",
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "으깬 토마토 통조림",
+    "amount_ko": "400g",
+    "note_ko": null,
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "파슬리 또는 고수",
+    "amount_ko": "약간",
+    "note_ko": "다져서 장식용",
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "큰 냄비에 물을 끓여 감자 슬라이스를 약 5분, 약간 부드러워질 때까지 삶아요. 물기를 빼고 따로 둬요.",
+   "팬에 올리브유를 중불로 데워요. 다진 양파와 마늘을 투명하고 향이 날 때까지 볶아요.",
+   "다진 소고기나 양고기를 넣고 갈색이 되도록 익혀요. 나무 주걱으로 풀어 가며 익혀요.",
+   "커민, 파프리카, 카이엔, 소금, 후추를 넣고 1분 더 볶아 향신료를 볶아요.",
+   "팬을 불에서 내려 따로 둬요.",
+   "오븐을 180°C로 예열해요.",
+   "삶은 감자 슬라이스 한 장을 손바닥으로 납작하게 눌러요. 가운데에 익힌 고기를 한 숟가락 올리고 옆을 접어 속을 싸요. 나머지도 반복해요.",
+   "속을 채운 감자를 베이킹 접시에 한 층으로 담아요.",
+   "따로 볼에 으깬 토마토에 소금, 후추와 남은 향신료를 섞어요. 토마토 소스를 감자 위에 부어 잘 덮어요.",
+   "베이킹 접시를 알루미늄 포일로 덮어 예열한 오븐에서 45분 구워요.",
+   "포일을 벗기고 10~15분 더 구워 감자가 완전히 익고 윗면이 노릇해지게 해요.",
+   "내기 전에 파슬리나 고수로 장식해요."
+  ],
+  "tips_ko": [
+   "샐러드나 바삭한 빵과 함께 메인 요리로 내요.",
+   "남은 것은 냉장했다가 데워 먹어요.",
+   "카이엔 페퍼 양으로 맵기를 조절해요.",
+   "굽기 전에 간 치즈를 올리면 풍미가 더해져요.",
+   "채식 버전은 고기 대신 애호박, 가지, 파프리카 등 양념해 익힌 채소를 써요."
+  ],
+  "servings": 5,
+  "minutes": 60,
+  "country": "LY",
+  "level": "MEDIUM",
+  "category": "BAKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-manxsmokedsalmon",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "맥스 훈제 연어",
+  "summary_ko": "맨섬에서 즐겨 먹는 키퍼(훈제 청어)를 크림과 갈아 훈제 연어로 싼 차가운 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "키퍼(훈제 청어)",
+    "amount_ko": "450g",
+    "note_ko": null,
+    "grams": 450,
+    "optional": false
+   },
+   {
+    "name_ko": "훈제 연어",
+    "amount_ko": "450g",
+    "note_ko": "슬라이스",
+    "grams": 450,
+    "optional": false
+   },
+   {
+    "name_ko": "생크림",
+    "amount_ko": "500~600ml",
+    "note_ko": null,
+    "grams": 550,
+    "optional": false
+   },
+   {
+    "name_ko": "차이브",
+    "amount_ko": "20g",
+    "note_ko": "다지기",
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "오이",
+    "amount_ko": "¼~½개",
+    "note_ko": "얇게 썰기",
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "½개",
+    "note_ko": "씨 제거 후 껍질 벗겨 슬라이스",
+    "grams": 60,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "키퍼를 소금물에 삶아요.",
+   "오븐 팬에 포일을 깔고 훈제 연어를 4개의 링 모양으로 깔아요(슬라이스가 가장자리 밖으로 늘어져도 돼요).",
+   "키퍼가 다 삶아지면 찬물에 3~5분 식혀요. 필레를 뜨고 껍질을 벗겨 믹서에 넣어요.",
+   "생크림을 조금씩 넣으며 갈아요.",
+   "차이브를 섞어요.",
+   "혼합물을 링에 채우고 흔들어 공기를 빼요.",
+   "연어 슬라이스를 접어 덮고 링을 뒤집어요. 랩을 씌워 냉장해요.",
+   "접시마다 가운데에 오이 슬라이스 6장쯤 놓아요.",
+   "냉장고에서 꺼내 팬에서 빼서 오이 위에 뒤집어 올려요.",
+   "위에 오이 줄기와 토마토를 더 올려 내요."
+  ],
+  "tips_ko": [],
+  "servings": 6,
+  "minutes": 60,
+  "country": "IM",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-maplebeans",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "메이플 빈",
+  "summary_ko": "퀘벡과 온타리오에서 흔한 메이플 시럽 베이크드 빈이에요.",
+  "ingredients": [
+   {
+    "name_ko": "작은 마른 흰 콩",
+    "amount_ko": "625ml(2½컵)",
+    "note_ko": null,
+    "grams": 480,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "2L",
+    "note_ko": null,
+    "grams": 2000,
+    "optional": false
+   },
+   {
+    "name_ko": "달콤한 양파",
+    "amount_ko": "큰 것 1개",
+    "note_ko": "곱게 다지기",
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "메이플 시럽",
+    "amount_ko": "250ml(1컵)",
+    "note_ko": null,
+    "grams": 330,
+    "optional": false
+   },
+   {
+    "name_ko": "흑설탕",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 28,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 28,
+    "optional": false
+   },
+   {
+    "name_ko": "머스터드 가루",
+    "amount_ko": "½작은술",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "½작은술",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "사이드 베이컨 또는 베이컨 기름",
+    "amount_ko": "6장 또는 60ml",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "콩을 씻어 물과 함께 냄비에 넣어요. 뚜껑을 덮고 끓이며 자주 살펴요.",
+   "물이 끓으면 5분을 재고 불에서 내려요. 뚜껑을 덮고 1시간 둬요.",
+   "1시간 뒤 콩과 물을 다시 불에 올려 뚜껑을 덮은 채로 45분 뭉근히 끓여요.",
+   "콩과 물을 체에 걸러요. 국물은 나중에 쓰려고 볼에 받아 둬요.",
+   "양파, 소금, 머스터드, 메이플 시럽을 섞어요. 콩 국물 625ml를 넣고 잘 섞어요.",
+   "베이컨을 잘게 썰어 로스팅 팬이나 캐서롤에 넣고 콩을 덮고 위에서 국물 혼합물을 부어요.",
+   "뚜껑을 덮어 165°C에서 3시간 구워요. 2시간 30분쯤에 콩 국물 125ml를 더해요.",
+   "버터를 녹여 흑설탕과 섞어 구운 콩 위에 부어요. 뚜껑 없이 국물이 보이지 않을 때까지 구워요."
+  ],
+  "tips_ko": [
+   "메이플 시럽 대신 꿀이나 당밀을 써도 돼요. 메이플은 단맛만큼 풍미 때문에 써요.",
+   "버터 대신 마가린이나 식용유도 돼요. 전통적으로는 버터를 썼어요.",
+   "햄과 단 콘브레드와 함께 먹는 경우가 많아요."
+  ],
+  "servings": null,
+  "minutes": 420,
+  "country": "CA",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "SIDE",
+  "adultOnly": false
+ }
+]

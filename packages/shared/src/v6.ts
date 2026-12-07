@@ -8,7 +8,8 @@ export type CookingMethod = "BOIL" | "STIR_FRY" | "STEAM" | "GRILL" | "FRY" | "O
 
 /** 레시피 출처. 공개 레시피에만 있다(크리에이터 레시피는 없음). */
 export interface RecipeSource {
-  kind: "PUBLIC_DATA" | "PUBLIC_DOMAIN" | "SOTDAM"; // 공공데이터 · 퍼블릭 도메인 · 솥담 작성(공공 자료의 팁·사실을 바탕으로 솥담이 쓴 레시피)
+  // 공공데이터 · 퍼블릭 도메인 · 자유 라이선스(CC BY-SA 등 — 화면에 라이선스를 꼭 보여 준다) · 솥담 작성(공공 자료의 팁·사실을 바탕으로 솥담이 쓴 레시피)
+  kind: "PUBLIC_DATA" | "PUBLIC_DOMAIN" | "OPEN_LICENSE" | "SOTDAM";
   name: string; // 예: "식품의약품안전처 조리식품의 레시피 DB", "based.cooking"
   license: string;
   url: string;
@@ -37,7 +38,7 @@ export interface RecipeCredit {
 /** GET /master/public-import — 마스터 콘솔 '공개 레시피 가져오기' 현황 */
 export interface PublicImportStatus {
   sources: {
-    key: "MFDS" | "BASED" | "DANMUNZ";
+    key: string; // MFDS · BASED · DANMUNZ · KFI · MAFF · RDA · MAFRA · USDA · WIKIBOOKS …
     kind: RecipeSource["kind"];
     name: string;
     license: string;
@@ -59,4 +60,24 @@ export interface PublicImportStatus {
   };
   candidates: { name: string; count: number; sampleRecipeIds: number[]; nowMatched: boolean }[]; // 새 재료 후보 상위 100(자동 추가 안 함)
   candidateTotal: number;
+}
+
+/** 요리 모드 '두 언어로 보기·읽어 주기': 단계·준비물을 한 언어로. steps·needs는 본문과 같은 순서·같은 수(needs가 비면 그 단계 준비물은 짝이 없음) */
+export interface RecipeText {
+  lang: string;
+  source: "CONTENT" | "AI"; // CONTENT: 저장된 한국어 본문 · AI: AI 번역(화면에 'AI 번역' 표시)
+  title: string;
+  steps: { text: string; needs: string[] }[];
+}
+
+/** 요리 나라 → 그 나라 말(화면 언어 12개 안에서). 모르면 원문 언어, 그것도 없으면 한국어 */
+const COUNTRY_LANG: Record<string, string> = {
+  KR: "ko", KP: "ko", JP: "ja", CN: "zh", TW: "zh", HK: "zh", SG: "zh",
+  US: "en", GB: "en", IE: "en", AU: "en", NZ: "en", CA: "en", ZA: "en",
+  IT: "it", SM: "it", FR: "fr", BE: "fr", MC: "fr", DE: "de", AT: "de", CH: "de",
+  ES: "es", MX: "es", AR: "es", CO: "es", PE: "es", CL: "es", VE: "es", CU: "es", EC: "es", GT: "es", BO: "es", UY: "es", PY: "es", DO: "es", PR: "es", SV: "es", HN: "es", NI: "es", CR: "es", PA: "es",
+  PT: "pt", BR: "pt", AO: "pt", MZ: "pt", RU: "ru", BY: "ru", KZ: "ru", TR: "tr", TH: "th",
+};
+export function countryLanguage(country: string | null | undefined, originalLanguage?: string | null): string {
+  return COUNTRY_LANG[(country ?? "").toUpperCase()] ?? originalLanguage ?? "ko";
 }

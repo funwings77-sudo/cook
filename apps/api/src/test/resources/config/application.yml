@@ -2,3 +2,4 @@
 sotdam:
   import:
     public-recipes: false
+    food-products: false

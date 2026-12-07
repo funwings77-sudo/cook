@@ -1,0 +1,147 @@
+package com.sotdam.api.recipe;
+
+import static com.sotdam.api.ai.ClaudeClient.arr;
+import static com.sotdam.api.ai.ClaudeClient.obj;
+import static com.sotdam.api.ai.ClaudeClient.str;
+
+import com.sotdam.api.ai.ClaudeClient;
+import com.sotdam.api.common.ApiException;
+import com.sotdam.api.common.Json;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.ArrayList;
+import java.util.HexFormat;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.JsonNode;
+
+/**
+ * 요리 모드 '두 언어로 보기·읽어 주기'(2026-12-07 사용자 요청: "원언어 및 선택한 언어 노출, 음성도 요리 국가 언어·선택한 언어로").
+ * 레시피 본문은 한국어로 저장돼 있으니, 한국어는 그대로 주고 다른 언어는 AI로 옮겨 recipe_texts 에 둔다(한 번 만들면 다시 쓴다).
+ * 원문이 있는 번역 레시피(일본어·영어)는 원문을 함께 넘겨 원래 말맛을 살린다. 단계 수·준비물 수는 한국어와 꼭 같아야 한다(화면에서 짝을 맞춘다).
+ */
+@Service
+public class RecipeTextService {
+    private static final Logger log = LoggerFactory.getLogger(RecipeTextService.class);
+    /** 화면 언어(packages/shared i18n LOCALES)와 같은 목록 */
+    static final Map<String, String> LANGS = Map.ofEntries(Map.entry("ko", "Korean"), Map.entry("en", "English"), Map.entry("ja", "Japanese"),
+            Map.entry("zh", "Simplified Chinese"), Map.entry("es", "Spanish"), Map.entry("fr", "French"), Map.entry("it", "Italian"),
+            Map.entry("de", "German"), Map.entry("pt", "Brazilian Portuguese"), Map.entry("ru", "Russian"), Map.entry("tr", "Turkish"), Map.entry("th", "Thai"));
+    /** 새로 만드는 번역은 서버 전체에서 1분에 이만큼까지(같은 레시피·언어는 저장본을 쓰니 비용이 쌓이지 않는다) */
+    static final int NEW_PER_MINUTE = 30;
+    private static final Map<String, Object> SCHEMA = obj(Map.of("title", str(),
+            "steps", arr(obj(Map.of("text", str(), "needs", arr(str()))))));
+
+    public record StepText(String text, List<String> needs) {}
+    /** source: CONTENT(저장된 한국어 본문) · AI(AI 번역 — 화면에 표시) */
+    public record Text(String lang, String source, String title, List<StepText> steps) {}
+
+    private final RecipeService recipes;
+    private final RecipeText.Repo texts;
+    private final ClaudeClient claude;
+    private long windowStart = 0;
+    private int madeInWindow = 0;
+
+    public RecipeTextService(RecipeService recipes, RecipeText.Repo texts, ClaudeClient claude) {
+        this.recipes = recipes;
+        this.texts = texts;
+        this.claude = claude;
+    }
+
+    public Text text(String idOrSlug, String lang, Long viewerId) {
+        if (lang == null || !LANGS.containsKey(lang)) throw ApiException.invalid("지원하지 않는 언어예요");
+        RecipeDtos.RecipeDetail d = recipes.detail(idOrSlug, viewerId); // 볼 수 있는지(공개·성인·구독) 여기서 확인
+        List<StepText> ko = d.steps().stream().map(s -> new StepText(s.text(), s.needs() == null ? List.of() : s.needs())).toList();
+        if ("ko".equals(lang)) return new Text("ko", "CONTENT", d.title(), ko);
+        if (d.locked()) throw ApiException.planRequired(); // 미리 보기 단계만 옮겨 두면 저장본이 반쪽이 된다
+        String hash = hash(d.title(), ko);
+        Optional<RecipeText> saved = texts.findByRecipeIdAndLang(d.id(), lang);
+        if (saved.isPresent() && hash.equals(saved.get().getContentHash())) return read(saved.get());
+        if (!claude.enabled()) throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "AI_UNAVAILABLE", "지금은 다른 언어로 볼 수 없어요");
+        if (!takeSlot()) throw ApiException.limit("잠시 뒤에 다시 해 봐요");
+        Text made = translate(d, ko, lang).orElseThrow(() ->
+                new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "AI_UNAVAILABLE", "번역을 만들지 못했어요. 잠시 뒤에 다시 해 봐요"));
+        RecipeText row = saved.orElseGet(RecipeText::new);
+        row.setRecipeId(d.id());
+        row.setLang(lang);
+        row.setContentHash(hash);
+        row.setBodyJson(Json.write(made));
+        row.setCreatedAt(java.time.Instant.now());
+        try {
+            texts.save(row);
+        } catch (DataIntegrityViolationException e) { // 같은 때 두 사람이 만들면 먼저 저장된 것을 쓴다
+            log.debug("recipe text race {} {}", d.id(), lang);
+        }
+        return made;
+    }
+
+    private synchronized boolean takeSlot() {
+        long now = System.currentTimeMillis();
+        if (now - windowStart > 60_000) { windowStart = now; madeInWindow = 0; }
+        if (madeInWindow >= NEW_PER_MINUTE) return false;
+        madeInWindow++;
+        return true;
+    }
+
+    private Optional<Text> translate(RecipeDtos.RecipeDetail d, List<StepText> ko, String lang) {
+        String name = LANGS.get(lang);
+        Map<String, Object> input = new LinkedHashMap<>();
+        input.put("title", d.title());
+        input.put("steps", ko);
+        RecipeDtos.Original o = d.original();
+        if (o != null && o.steps() != null && !o.steps().isEmpty()) {
+            input.put("originalLanguage", o.language());
+            input.put("originalTitle", o.title());
+            input.put("originalSteps", o.steps());
+            input.put("originalIngredients", o.ingredients());
+        }
+        String system = "You translate one Korean home-cooking recipe into " + name + " for a cooking app's step-by-step mode. "
+                + "Return exactly the same number of steps in the same order, and for each step exactly the same number of `needs` items in the same order "
+                + "(needs are the ingredients/tools that step uses; translate each one as a short noun). Keep numbers, temperatures, times and units as given. "
+                + "Write short, natural, friendly instructions a beginner can follow aloud. Do not add or drop information. "
+                + (o != null ? "The recipe was translated into Korean from an original in '" + o.language() + "'; when the target language is that original language, "
+                + "follow the original wording and dish/ingredient names closely. " : "")
+                + "Translate the title as the dish name commonly used in " + name + ".";
+        int maxTokens = Math.min(8000, 600 + 250 * ko.size());
+        Optional<JsonNode> out = claude.text(system, Json.write(input), SCHEMA, maxTokens);
+        if (out.isEmpty()) return Optional.empty();
+        JsonNode steps = out.get().path("steps");
+        if (!steps.isArray() || steps.size() != ko.size()) {
+            log.warn("recipe text: 단계 수가 달라 버림 recipe={} lang={} {}≠{}", d.id(), lang, steps.size(), ko.size());
+            return Optional.empty();
+        }
+        List<StepText> list = new ArrayList<>();
+        for (int i = 0; i < ko.size(); i++) {
+            JsonNode s = steps.get(i);
+            List<String> needs = new ArrayList<>();
+            s.path("needs").forEach(n -> needs.add(n.asText("").trim()));
+            if (needs.size() != ko.get(i).needs().size()) needs.clear(); // 짝이 안 맞으면 준비물은 한국어만 보여 준다
+            String t = s.path("text").asText("").trim();
+            if (t.isEmpty()) return Optional.empty();
+            list.add(new StepText(t, needs));
+        }
+        String title = out.get().path("title").asText("").trim();
+        return Optional.of(new Text(lang, "AI", title.isEmpty() ? d.title() : title, list));
+    }
+
+    private static Text read(RecipeText row) {
+        return Json.MAPPER.readValue(row.getBodyJson(), new TypeReference<Text>() {});
+    }
+
+    static String hash(String title, List<StepText> steps) {
+        try {
+            byte[] h = MessageDigest.getInstance("SHA-256").digest(Json.write(Map.of("t", title, "s", steps)).getBytes(StandardCharsets.UTF_8));
+            return HexFormat.of().formatHex(h);
+        } catch (Exception e) {
+            throw new IllegalStateException(e);
+        }
+    }
+}

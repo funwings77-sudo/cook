@@ -420,6 +420,7 @@ function RecipeBody({ recipe: r, onChanged }: { recipe: RecipeDetail; onChanged:
           <span className="font-bold text-fg">{t("출처")}</span> · {source.attribution ?? source.name}
           {source.translated && " · " + (source.kind === "PUBLIC_DOMAIN" ? t("퍼블릭 도메인 레시피를 솥담이 번역했어요") : t("원문을 솥담이 우리말로 옮기고 정리했어요"))}
           {source.url && <> · <a href={source.url} target="_blank" rel="noreferrer noopener" className="font-semibold underline">{t("출처 보기 ↗")}</a></>}
+          {source.kind === "OPEN_LICENSE" && <> · {t("라이선스: {license}", { license: source.license })} · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noreferrer noopener" className="font-semibold underline">CC BY-SA 4.0</a></>}
         </p>
       )}
 

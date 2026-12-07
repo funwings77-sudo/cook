@@ -1,0 +1,376 @@
+[
+ {
+  "id": "US-skillet-catfish",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "팬 구이 메기",
+  "summary_ko": "매콤한 옥수수가루 양념을 입혀 팬에서 노릇하게 구운 메기 요리예요. 대구나 틸라피아로 바꿔도 맛있어요.",
+  "ingredients": [
+   {
+    "name_ko": "옥수수가루(콘밀)",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 18,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 오레가노",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "카이엔 페퍼",
+    "amount_ko": "1/2작은술(2.5ml)",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 타임",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "파프리카가루",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1/2작은술(2.5ml)",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "1/2작은술(2.5ml)",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "메기 필레",
+    "amount_ko": "4장(장당 113g)",
+    "note_ko": null,
+    "grams": 452,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": null,
+    "grams": 9,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬 또는 라임",
+    "amount_ko": "1개",
+    "note_ko": "4등분",
+    "grams": 80,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "양념을 만들어요. 접시에 옥수수가루, 오레가노, 카이엔 페퍼, 타임, 파프리카, 소금, 후추를 담아 잘 섞어요.",
+   "메기 양면에 양념을 묻혀요.",
+   "프라이팬을 불에 올리고 센 불로 켜요.",
+   "팬이 달궈지면 기름을 둘러요. 생선을 넣고 면마다 약 4분씩, 갈색이 나고 속까지 익을 때까지 구워요.",
+   "레몬이나 라임 웨지를 곁들여 바로 내요."
+  ],
+  "tips_ko": [
+   "메기 대신 대구나 틸라피아를 써도 돼요."
+  ],
+  "servings": 4,
+  "minutes": 20,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "US-smothered-greens",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "스머더드 그린즈",
+  "summary_ko": "겨자잎이나 콜라드 같은 잎채소를 훈제 칠면조 육수에 푹 익힌 요리로, 채소가 많이 나는 서늘한 계절에 특히 좋아요.",
+  "ingredients": [
+   {
+    "name_ko": "겨자잎(또는 순무잎, 콜라드, 케일 혼합)",
+    "amount_ko": "14컵(3.36L)",
+    "note_ko": "약 907g",
+    "grams": 907,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "3컵(720ml)",
+    "note_ko": null,
+    "grams": 720,
+    "optional": false
+   },
+   {
+    "name_ko": "훈제 칠면조 가슴살",
+    "amount_ko": "113g",
+    "note_ko": "껍질 제거",
+    "grams": 113,
+    "optional": false
+   },
+   {
+    "name_ko": "매운 고추",
+    "amount_ko": "3작은술(15ml)",
+    "note_ko": "신선한 것 다지기",
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "카이엔 페퍼",
+    "amount_ko": "1/4작은술(1.25ml)",
+    "note_ko": null,
+    "grams": 0.5,
+    "optional": false
+   },
+   {
+    "name_ko": "정향가루",
+    "amount_ko": "1/4작은술(1.25ml)",
+    "note_ko": null,
+    "grams": 0.5,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "2쪽",
+    "note_ko": "으깨기",
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 타임",
+    "amount_ko": "1/2작은술(2.5ml)",
+    "note_ko": null,
+    "grams": 0.5,
+    "optional": false
+   },
+   {
+    "name_ko": "실파",
+    "amount_ko": "1대",
+    "note_ko": "다지기",
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "생강가루",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1/4컵(60ml)",
+    "note_ko": "다지기",
+    "grams": 40,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "잎채소를 깨끗이 씻고 줄기를 제거해요.",
+   "잎을 한입 크기로 뜯거나 썰어요.",
+   "칠면조 육수를 만들어요. 잎채소를 뺀 모든 재료를 큰 냄비에 넣고 끓여요.",
+   "칠면조 육수에 잎채소를 넣고 부드러워질 때까지 20~30분 익혀요."
+  ],
+  "tips_ko": [],
+  "servings": 5,
+  "minutes": 40,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "US-soft-chicken-taco",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "소프트 치킨 타코",
+  "summary_ko": "양념한 닭 가슴살과 구운 채소를 부드러운 토르티야에 싸 신선한 토마토 살사를 곁들이는 타코예요.",
+  "ingredients": [
+   {
+    "name_ko": "닭 가슴살",
+    "amount_ko": "2개",
+    "note_ko": "해동, 껍질과 뼈 제거",
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유",
+    "amount_ko": "1/2작은술(2.5ml)",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": "잘게 다지기",
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1/4작은술(1.25ml)",
+    "note_ko": null,
+    "grams": 1.5,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "1/4작은술(1.25ml)",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "타코 시즈닝 또는 칠리파우더",
+    "amount_ko": "2/3큰술(10ml)",
+    "note_ko": "선택",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "초록 피망",
+    "amount_ko": "1개",
+    "note_ko": "슬라이스",
+    "grams": 120,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "중간 크기 1개",
+    "note_ko": "슬라이스",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "소프트 토르티야",
+    "amount_ko": "4장",
+    "note_ko": "지름 15cm",
+    "grams": 120,
+    "optional": false
+   },
+   {
+    "name_ko": "로메인 상추",
+    "amount_ko": "1/4통",
+    "note_ko": "얇게 썰기",
+    "grams": 80,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "1/4컵(60ml)",
+    "note_ko": "깍둑썰기",
+    "grams": 40,
+    "optional": false
+   },
+   {
+    "name_ko": "신선한 토마토 살사",
+    "amount_ko": "적당량",
+    "note_ko": "타코마다 올릴 만큼",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "파슬리 또는 고수",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": "다지기",
+    "grams": 3,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "큰 볼에 닭고기, 식용유, 마늘, 소금, 후추를 섞어요.",
+   "타코 시즈닝이나 칠리파우더를 쓸 경우 함께 넣어요.",
+   "볼에 랩을 씌워 냉장고에 약 30분 둬요.",
+   "닭고기를 재우는 동안 피망과 양파를 중불에서 약 12분 익혀요.",
+   "닭고기를 중불에서 한 면당 10~15분씩 익혀요.",
+   "닭고기를 접시에 옮겨 5분 식힌 뒤 길게 채 썰어요.",
+   "타코를 만들 때는 토르티야에 닭고기를 먼저 올려요. 다음으로 피망과 양파를 올려요. 그 위에 상추, 토마토, 살사를 올려요. 파슬리나 고수를 쓸 경우 함께 올려요."
+  ],
+  "tips_ko": [
+   "닭고기의 안전한 내부 온도는 식품용 온도계로 쟀을 때 최소 75°C예요."
+  ],
+  "servings": 4,
+  "minutes": 60,
+  "country": "MX",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "US-southern-banana-pudding",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "서던 바나나 푸딩",
+  "summary_ko": "바닐라 웨이퍼와 바나나, 바닐라 푸딩, 휘핑토핑을 층층이 쌓아 차갑게 굳힌 미국 남부식 디저트예요.",
+  "ingredients": [
+   {
+    "name_ko": "무지방 우유",
+    "amount_ko": "3 3/4컵(900ml)",
+    "note_ko": "나눠 쓰기",
+    "grams": 900,
+    "optional": false
+   },
+   {
+    "name_ko": "인스턴트 바닐라 푸딩 믹스",
+    "amount_ko": "2상자(상자당 96g)",
+    "note_ko": null,
+    "grams": 192,
+    "optional": false
+   },
+   {
+    "name_ko": "라이트 냉동 휘핑토핑",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "바닐라 웨이퍼",
+    "amount_ko": "32개",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "바나나",
+    "amount_ko": "중간 크기 2개",
+    "note_ko": "슬라이스",
+    "grams": 240,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "우유 3 1/2컵(840ml)에 푸딩 믹스를 섞어요. 거품기로 2분 저어 잘 섞고 5분 둬요.",
+   "푸딩 혼합물에 휘핑토핑 1컵(240ml)을 가볍게 섞어요.",
+   "2리터 서빙 볼 바닥과 옆면에 웨이퍼를 한 층 깔아요. 남은 우유 2큰술(30ml)을 웨이퍼 위에 뿌려요. 바나나 슬라이스를 한 층 올리고 푸딩의 1/3을 얹어요.",
+   "같은 방법으로 층을 반복하되 웨이퍼 층마다 남은 우유를 뿌리고 푸딩으로 끝내요. 남은 휘핑토핑을 푸딩 위에 펴 발라요.",
+   "먹기 전에 최소 3시간 냉장해요."
+  ],
+  "tips_ko": [],
+  "servings": 10,
+  "minutes": 200,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ }
+]

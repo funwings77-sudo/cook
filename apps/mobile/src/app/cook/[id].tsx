@@ -6,7 +6,7 @@ import * as Speech from "expo-speech";
 import { StatusBar } from "expo-status-bar";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { color, safetyLabel, t, type RecipeDetail, type SafetyTag } from "@sotdam/shared";
+import { LOCALES, color, countryLanguage, getLocale, intlLocale, isAppLocale, safetyLabel, t, type RecipeDetail, type RecipeText, type SafetyTag } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { track } from "@/lib/events";
 import { haptic } from "@/lib/haptics";
@@ -125,12 +125,33 @@ function CookMode({ r }: { r: RecipeDetail }) {
     return () => sub.remove();
   }, [confirmExit, finished]);
 
-  const speak = (text: string) => {
+  const speak = (text: string, lang = "ko") => {
     Speech.stop();
     setSpeaking(true);
     const end = () => setSpeaking(false);
-    Speech.speak(text, { language: "ko-KR", rate: 0.95, onDone: end, onStopped: end, onError: end });
+    Speech.speak(text, { language: isAppLocale(lang) ? intlLocale(lang) : "ko-KR", rate: 0.95, onDone: end, onStopped: end, onError: end });
   };
+
+  // 두 언어로 보기(2026-12-07 사용자 요청): 고른 화면 언어 + 요리 나라 말. 한국어는 본문 그대로, 다른 말은 서버의 AI 번역(저장본)
+  const uiLang = getLocale();
+  const homeLang = countryLanguage(r.country, r.original?.language);
+  const [texts, setTexts] = useState<Record<string, RecipeText | "error">>({});
+  useEffect(() => {
+    if (r.locked) return;
+    for (const l of new Set([uiLang, homeLang])) {
+      if (l === "ko") continue;
+      api.recipes.text(r.id, l).then((x) => setTexts((m) => ({ ...m, [l]: x })), () => setTexts((m) => ({ ...m, [l]: "error" })));
+    }
+  }, [r.id, r.locked, uiLang, homeLang]);
+  const stepIn = (l: string, i: number): { text: string; needs: string[] } | undefined => {
+    const st = r.steps[i];
+    if (!st) return undefined;
+    if (l === "ko") return { text: st.text, needs: st.needs };
+    const tx = texts[l];
+    return tx && tx !== "error" ? tx.steps[i] : undefined;
+  };
+  const langName = (l: string) => LOCALES.find((x) => x.code === l)?.name ?? l;
+  const voiceLang = usePrefs((p) => p.cookVoiceLang ?? "ui");
   const stopSpeaking = () => {
     Speech.stop();
     setSpeaking(false);
@@ -178,7 +199,7 @@ function CookMode({ r }: { r: RecipeDetail }) {
     if (c === "prev") return step > 0 ? go(step - 1) : undefined;
     if (c === "timer") return startTimer();
     if (c === "stop") return stopSpeaking();
-    if (c === "read" && s) return speak(stepSpeech());
+    if (c === "read" && s) return speakStep();
   };
   const { listening } = useVoiceCommands(voiceOn, speaking, onVoice);
   const toggleVoice = async () => {
@@ -192,24 +213,39 @@ function CookMode({ r }: { r: RecipeDetail }) {
   const safety = useMemo(() => (s ? s.safety.map((tm) => safetyLabel[tm]) : []), [s]);
 
   // 읽을 말: 단계 번호 · 주의 · 할 일 · 준비할 것 · 타이머 · 마지막 단계
-  const stepSpeech = () => {
-    if (!s) return "";
+  // 읽는 언어: 요리 나라 말을 고르면 그 말의 단계 글·준비물만, 아니면 화면 언어로(번역이 아직 없으면 한국어 본문)
+  const stepSpeech = (): [string, string] => {
+    if (!s) return ["", "ko"];
+    if (voiceLang === "home" && homeLang !== uiLang) {
+      const h = stepIn(homeLang, step);
+      if (h) return [[h.text, h.needs.join(", ")].filter(Boolean).join(". "), homeLang];
+    }
+    const u = stepIn(uiLang, step);
+    const lang = u ? uiLang : "ko";
+    const txt = u ?? { text: s.text, needs: s.needs };
+    if (lang !== "ko") {
+      const parts = [t("{n}단계. {text}", { n: step + 1, text: txt.text })];
+      if (txt.needs.length) parts.push(t("준비할 것은 {needs}이에요.", { needs: txt.needs.join(", ") }));
+      if (step === total - 1) parts.push(t("마지막 단계예요."));
+      return [parts.join(" "), lang];
+    }
     const parts = [`${step + 1}단계.`];
     if (safety.length) parts.push(`${safety.join(". ")}.`);
     parts.push(s.text);
     if (s.needs.length) parts.push(`준비할 것은 ${s.needs.join(", ")}이에요.`);
     if (s.timerSeconds) parts.push(`${s.timerLabel || "타이머"} ${formatDur(s.timerSeconds)}. 타이머 버튼을 누르거나 타이머라고 말하면 시작해요.`);
     if (step === total - 1) parts.push("마지막 단계예요.");
-    return parts.join(" ");
+    return [parts.join(" "), "ko"];
   };
+  const speakStep = () => { const [txt, lang] = stepSpeech(); speak(txt, lang); };
   // 자동 읽기: 단계가 바뀌면(보호자 확인이 끝난 뒤) 소리 내어 읽는다. 읽는 동안 음성 명령은 잠시 쉰다.
   const autoRead = usePrefs((p) => !!p.autoRead);
   useEffect(() => {
     if (!autoRead || finished || !s || needsGuard) return;
-    const tm = setTimeout(() => speak(stepSpeech()), 350);
+    const tm = setTimeout(speakStep, 350);
     return () => clearTimeout(tm);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoRead, step, needsGuard, finished]);
+  }, [autoRead, step, needsGuard, finished, voiceLang]);
   const toggleAutoRead = () => {
     if (autoRead) stopSpeaking();
     setPrefs({ autoRead: !autoRead });
@@ -224,6 +260,11 @@ function CookMode({ r }: { r: RecipeDetail }) {
     );
   }
   if (!s) return null;
+  // 크게: 화면 언어(번역이 아직 없으면 한국어 본문) · 작게: 요리 나라 말(화면 언어와 다를 때)
+  const uiText = stepIn(uiLang, step);
+  const primary = uiText ? { lang: uiLang, ...uiText } : { lang: "ko", text: s.text, needs: s.needs };
+  const homeText = homeLang !== primary.lang ? stepIn(homeLang, step) : undefined;
+  const secondary = homeText ? { lang: homeLang, ...homeText } : undefined;
 
   return (
     <View style={[styles.root, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 12 }]}>
@@ -311,8 +352,23 @@ function CookMode({ r }: { r: RecipeDetail }) {
             </View>
             <FadeIn key={step}>
               <Text variant="cookStep" color={color.cookText} accessibilityRole="header">
-                {s.text}
+                {primary.text}
               </Text>
+              {secondary ? (
+                <View style={styles.second}>
+                  <Text variant="caption" color={color.cookMuted}>
+                    {langName(secondary.lang)}{secondary.lang === homeLang ? " · " + t("요리 나라 말") : ""}
+                  </Text>
+                  <Text variant="bodyBold" color={color.cookMuted}>{secondary.text}</Text>
+                </View>
+              ) : null}
+              {(uiLang !== "ko" || homeLang !== "ko") && !r.locked ? (
+                <Text variant="caption" color={color.cookMuted} style={{ marginTop: space.unit }}>
+                  {[uiLang, homeLang].some((l) => texts[l] === "error") ? t("다른 언어 글을 불러오지 못해 한국어로 보여 드려요.")
+                    : [uiLang, homeLang].some((l) => l !== "ko" && !texts[l]) ? t("다른 언어 글을 준비하는 중이에요…")
+                    : t("한국어가 아닌 글은 AI 번역이에요.")}
+                </Text>
+              ) : null}
             </FadeIn>
 
             {s.needs.length ? (
@@ -321,8 +377,25 @@ function CookMode({ r }: { r: RecipeDetail }) {
                   {t("이 단계에 필요한 것")}
                 </Text>
                 <Text variant="bodyBold" color={color.cookText}>
-                  {s.needs.join(" · ")}
+                  {s.needs.map((n, i) => primary.needs[i] ?? n).join(" · ")}
                 </Text>
+                {secondary && secondary.needs.length === s.needs.length ? (
+                  <Text variant="caption" color={color.cookMuted}>{secondary.needs.join(" · ")}</Text>
+                ) : null}
+              </View>
+            ) : null}
+
+            {homeLang !== uiLang ? (
+              <View style={styles.voiceLangs} accessibilityRole="radiogroup" accessibilityLabel={t("읽는 언어")}>
+                <Text variant="caption" color={color.cookMuted}>{t("읽는 언어")}</Text>
+                {([["ui", uiLang], ["home", homeLang]] as const).map(([k, l]) => (
+                  <Pressable key={k} onPress={() => setPrefs({ cookVoiceLang: k })} accessibilityRole="radio" accessibilityState={{ checked: voiceLang === k }}
+                    style={[styles.langChip, voiceLang === k && { backgroundColor: color.cookText }]}>
+                    <Text variant="caption" color={voiceLang === k ? color.cookBg : color.cookText}>
+                      {langName(l)}{k === "home" ? " · " + t("요리 나라 말") : ""}
+                    </Text>
+                  </Pressable>
+                ))}
               </View>
             ) : null}
 
@@ -333,7 +406,7 @@ function CookMode({ r }: { r: RecipeDetail }) {
               <SecondaryButton
                 label={speaking ? t("그만 읽기") : t("읽어 주기")}
                 icon={speaking ? "stop-circle-outline" : "volume-high-outline"}
-                onPress={() => (speaking ? stopSpeaking() : speak(stepSpeech()))}
+                onPress={() => (speaking ? stopSpeaking() : speakStep())}
                 style={styles.tool} fg={color.cookText}
               />
             </View>
@@ -418,6 +491,9 @@ const styles = StyleSheet.create({
   guard: { gap: 16, paddingTop: 12 },
   needs: { borderWidth: 1, borderColor: color.cookLine, borderRadius: radius.card, padding: 16, gap: 4 },
   tools: { gap: 10 },
+  second: { marginTop: 10, borderLeftWidth: 4, borderLeftColor: color.cookLine, paddingLeft: 12, gap: 2 },
+  voiceLangs: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
+  langChip: { minHeight: 40, justifyContent: "center", paddingHorizontal: 14, borderRadius: 20, backgroundColor: color.cookCard },
   tool: { backgroundColor: "transparent", borderWidth: 1, borderColor: color.cookLine, alignSelf: "flex-start" },
   voiceHint: { paddingHorizontal: space.screenX, paddingTop: 4 },
   handle: { alignItems: "center", gap: 6, minHeight: 48, justifyContent: "center" },

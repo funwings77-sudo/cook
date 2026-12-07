@@ -1,0 +1,157 @@
+[
+{"id":"WB-queenofpuddings","skip":false,"skipReason":null,"title_ko":"퀸 오브 푸딩스(영국식 빵 푸딩)","summary_ko":"빵가루로 만든 커스터드 푸딩에 잼을 바르고 부드러운 머랭을 얹어 구운 영국의 인기 디저트예요.","ingredients":[
+{"name_ko":"우유","amount_ko":"480ml(2컵)","note_ko":null,"grams":480,"optional":false},
+{"name_ko":"설탕","amount_ko":"85g(½컵)","note_ko":null,"grams":85,"optional":false},
+{"name_ko":"레몬 껍질","amount_ko":"레몬 1개 분량","note_ko":"갈기","grams":null,"optional":false},
+{"name_ko":"버터","amount_ko":"55g(4큰술)","note_ko":null,"grams":55,"optional":false},
+{"name_ko":"생빵가루","amount_ko":"170g(약 4컵)","note_ko":"갓 간 것","grams":170,"optional":false},
+{"name_ko":"달걀","amount_ko":"4개","note_ko":"흰자와 노른자 분리","grams":200,"optional":false},
+{"name_ko":"라즈베리잼(또는 원하는 잼)","amount_ko":"4큰술","note_ko":null,"grams":80,"optional":false},
+{"name_ko":"바닐라 설탕","amount_ko":"2큰술","note_ko":null,"grams":25,"optional":false}
+],"steps":["우유, 설탕, 레몬 껍질, 버터를 끓기 직전까지 데워요.","빵가루 위에 붓고 10분쯤 살짝 식혀요.","달걀노른자를 풀어 빵가루와 우유 혼합물에 섞어요.","180°C 오븐에서 35분 구워요.","오븐에서 꺼내 10분 식혀요.","푸딩 표면이 깨지지 않게 조심하며 데운 잼을 위에 펴 발라요.","달걀흰자에 바닐라 설탕과 레몬즙 몇 방울을 넣고 부드러운 뿔이 설 때까지 휘핑해요.","머랭을 푸딩 위에 펴 바르고 오븐에 다시 넣어 15분, 머랭이 갈색이 될 때까지 구워요.","그대로 또는 크렘 앙글레즈와 함께 내요."],"tips_ko":[],"servings":4,"minutes":80,"country":"GB","level":"MEDIUM","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-redcrossfudge","skip":false,"skipReason":null,"title_ko":"레드 크로스 퍼지","summary_ko":"결정이 생기지 않고 실패가 없는 쉬운 초콜릿 퍼지예요. 마시멜로와 호두가 들어가요.","ingredients":[
+{"name_ko":"설탕","amount_ko":"1kg(4½컵)","note_ko":null,"grams":1000,"optional":false},
+{"name_ko":"버터","amount_ko":"230g","note_ko":null,"grams":230,"optional":false},
+{"name_ko":"무가당 연유(에바포레이티드 밀크)","amount_ko":"375ml(1½컵)","note_ko":null,"grams":375,"optional":false},
+{"name_ko":"바닐라 익스트랙","amount_ko":"1큰술","note_ko":null,"grams":15,"optional":false},
+{"name_ko":"미니 마시멜로","amount_ko":"120g(2컵)","note_ko":null,"grams":120,"optional":false},
+{"name_ko":"초코칩(진짜 초콜릿)","amount_ko":"340g","note_ko":null,"grams":340,"optional":false},
+{"name_ko":"호두","amount_ko":"120g(2컵)","note_ko":"다지기","grams":120,"optional":false}
+],"steps":["냄비에 설탕, 버터, 연유, 바닐라를 넣고 팔팔 끓여요.","중불에서 계속 저으며 11분 끓여요.","마시멜로, 초코칩, 호두를 넣고 잘 섞어요.","버터를 바른 팬에 붓고 식혀요.","녹아 붙지 않을 만큼 굳되 바스러지기 전에 정사각형으로 잘라요.","밀폐 용기에 보관해요."],"tips_ko":["버터 대신 마가린을 쓰면 퍼지가 기름져요. 모조 바닐라는 향에 영향을 줘요.","바닐라나 버터스카치 같은 다른 종류의 칩도 잘 어울려요."],"servings":80,"minutes":20,"country":null,"level":"EASY","category":"COOKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-rhubarbcrumblei","skip":false,"skipReason":null,"title_ko":"루바브 크럼블","summary_ko":"새콤한 루바브에 바삭한 밀가루 크럼블을 얹어 구운 전통 영국 디저트예요. 보통 커스터드와 함께 먹어요.","ingredients":[
+{"name_ko":"루바브","amount_ko":"400g","note_ko":"약 1.5cm 길이로 썰기(크기가 일정하지 않아도 돼요)","grams":400,"optional":false},
+{"name_ko":"연한 흑설탕","amount_ko":"15g(2큰술)","note_ko":null,"grams":15,"optional":false},
+{"name_ko":"버터 또는 마가린","amount_ko":"75g","note_ko":"조각으로 자르기","grams":75,"optional":false},
+{"name_ko":"박력분","amount_ko":"100g","note_ko":null,"grams":100,"optional":false},
+{"name_ko":"통밀가루","amount_ko":"50g","note_ko":null,"grams":50,"optional":false},
+{"name_ko":"설탕","amount_ko":"50g","note_ko":null,"grams":50,"optional":false},
+{"name_ko":"계피 가루","amount_ko":"1꼬집","note_ko":null,"grams":null,"optional":true}
+],"steps":["오븐을 200°C(팬 오븐은 180°C)로 예열해요.","루바브를 헹궈 물기를 빼고 깊은 내열 접시에 담아요. 연한 흑설탕을 넣고 잠깐 섞어요.","믹싱 볼에 두 가지 밀가루를 담고 버터를 넣어요. 손바닥이 아닌 손가락 끝으로 빵가루처럼 될 때까지 버터를 밀가루에 비벼 섞어요.","여기에 설탕과 계피를 뿌려 잠깐 섞어요.","크럼블 혼합물을 과일 위에 고르게 한 층으로 뿌려요. 가볍고 바삭하게 하려면 윗면을 누르지 마세요.","뚜껑 없이 오븐에 35~45분, 바삭하고 약간 갈색이 될 때까지 구워요.","커스터드와 함께 내요."],"tips_ko":[],"servings":4,"minutes":75,"country":"GB","level":"EASY","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-rhubarbandcustardbreadpudding","skip":false,"skipReason":null,"title_ko":"루바브 커스터드 브레드 푸딩","summary_ko":"시럽에 졸인 루바브와 커스터드를 식빵에 붓고 구운 영국식 디저트예요.","ingredients":[
+{"name_ko":"물","amount_ko":"125ml(½컵)","note_ko":null,"grams":125,"optional":false},
+{"name_ko":"설탕(슈퍼파인)","amount_ko":"150g(⅔컵) + 1큰술","note_ko":"시럽용 60g, 커스터드용 나머지, 윗면용 1큰술","grams":162,"optional":false},
+{"name_ko":"루바브","amount_ko":"400g","note_ko":"3~4cm 길이로 썰기","grams":400,"optional":false},
+{"name_ko":"우유","amount_ko":"625ml(2½컵)","note_ko":null,"grams":625,"optional":false},
+{"name_ko":"생크림","amount_ko":"100ml","note_ko":"곁들일 것은 따로(선택)","grams":100,"optional":false},
+{"name_ko":"바닐라 익스트랙","amount_ko":"1작은술","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"커스터드 파우더","amount_ko":"4큰술","note_ko":null,"grams":40,"optional":false},
+{"name_ko":"달걀","amount_ko":"2개","note_ko":null,"grams":100,"optional":false},
+{"name_ko":"버터","amount_ko":"80g","note_ko":null,"grams":80,"optional":false},
+{"name_ko":"두툼한 흰 식빵","amount_ko":"10장","note_ko":"가장자리를 떼고 삼각형으로 자르기","grams":300,"optional":false},
+{"name_ko":"슈거 파우더","amount_ko":"2작은술","note_ko":"마무리용","grams":8,"optional":false}
+],"steps":["오븐을 160°C로 예열해요.","큰 팬에 물과 설탕 ¼컵(60g)을 중불로 가열해 시럽이 끓어오르게 해요.","루바브를 넣고 가끔 뒤집으며 3분 끓여요.","불에서 내려 따로 두어 시럽에 푹 배게 해요.","냄비에 우유, 생크림, 바닐라를 약불로 작은 거품이 올라올 때까지 데워요.","그동안 내열 볼에 남은 설탕(1큰술은 남겨두기), 커스터드 파우더, 달걀을 섞어요.","뜨거운 우유를 달걀 혼합물에 조금씩 부으며 거품기로 저어 섞어요.","30×20cm의 깊은 베이킹 팬에 기름을 바르고, 식빵에 버터를 발라요.","식빵을 서로 약간 겹쳐 팬에 깔아요. 위에 루바브를 펴 놓고, 루바브 시럽은 따로 남겨 두어요.","커스터드를 부어 식빵이 잠기게 하고 20분 담가 둬요.","30분, 빵이 부풀 때까지 구워요.","설탕 1큰술을 뿌려요.","오븐을 180°C로 올리고 5분 더 구워 노릇하게 해요.","슈거 파우더를 뿌리고 원하면 루바브 시럽과 생크림을 곁들여 내요."],"tips_ko":[],"servings":8,"minutes":60,"country":"GB","level":"MEDIUM","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-richbrownies","skip":false,"skipReason":null,"title_ko":"리치 브라우니","summary_ko":"케이크 같지만 더 촉촉하고 묵직하며, 폭신하거나 질척하지 않은 진한 브라우니예요.","ingredients":[
+{"name_ko":"무가당 베이킹 초콜릿","amount_ko":"110g","note_ko":null,"grams":110,"optional":false},
+{"name_ko":"고형 지방(마가린, 버터, 쇼트닝, 라드 등)","amount_ko":"160g(⅔컵)","note_ko":null,"grams":160,"optional":false},
+{"name_ko":"설탕","amount_ko":"450g(2컵)","note_ko":"베이킹용","grams":450,"optional":false},
+{"name_ko":"달걀","amount_ko":"4개","note_ko":null,"grams":200,"optional":false},
+{"name_ko":"바닐라 익스트랙","amount_ko":"1작은술","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"밀가루","amount_ko":"300g(1¼컵)","note_ko":null,"grams":300,"optional":false},
+{"name_ko":"베이킹파우더","amount_ko":"1작은술","note_ko":null,"grams":4,"optional":false},
+{"name_ko":"소금","amount_ko":"1작은술","note_ko":null,"grams":6,"optional":false},
+{"name_ko":"견과류","amount_ko":"240ml(1컵)","note_ko":"굵게 다지기, 1cm 크기의 호두가 좋아요","grams":120,"optional":false}
+],"steps":["오븐을 175°C로 예열해요.","초콜릿과 마가린을 이중냄비에서(또는 약불의 냄비에서 조심스럽게) 자주 저으며 녹여요.","불에서 내려요.","설탕, 달걀, 바닐라를 섞어요.","견과류를 뺀 마른 재료를 서로 섞은 뒤 젖은 혼합물에 섞어요.","견과류를 섞어요.","30×20cm 팬 하나에, 또는 20×20cm 팬 두 개에 펴 담아요.","30분, 브라우니가 팬 가장자리에서 떨어질 때까지 구워요."],"tips_ko":["고형 지방 대신 식용유 3큰술을 써도 잘 돼요. 라드를 쓸 때는 ⅓컵 정도가 적당해요.","코코아 가루로 작은 팬 하나를 채우는 다른 브라우니 레시피와 달리, 이 레시피는 베이킹 초콜릿을 쓰고 작은 팬 둘 또는 큰 팬 하나를 채워요."],"servings":8,"minutes":30,"country":"US","level":"MEDIUM","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-risottobasic","skip":false,"skipReason":null,"title_ko":"리조또(기본)","summary_ko":"양파를 볶은 쌀에 와인과 육수를 조금씩 부어 가며 익히는 이탈리아 북부의 대표 쌀 요리예요.","ingredients":[
+{"name_ko":"리조또용 쌀","amount_ko":"400g","note_ko":null,"grams":400,"optional":false},
+{"name_ko":"양파","amount_ko":"1개","note_ko":"곱게 다지기","grams":150,"optional":false},
+{"name_ko":"드라이 화이트 와인","amount_ko":"1잔(약 150ml)","note_ko":null,"grams":150,"optional":false},
+{"name_ko":"버터","amount_ko":"25g","note_ko":"좋은 풍미의 버터가 좋아요","grams":25,"optional":false},
+{"name_ko":"육수","amount_ko":"약 1L","note_ko":"필요한 양보다 넉넉히 준비하세요","grams":1000,"optional":false},
+{"name_ko":"소금, 후추","amount_ko":"약간","note_ko":null,"grams":null,"optional":false}
+],"steps":["버터나 올리브유에 양파를 중불로 갈색이 나지 않게 아주 부드럽게 볶아요. 이탈리아에서는 이것을 소프리토라고 해요.","쌀을 넣고 투명해질 때까지 볶아요(오래 걸리지 않아요). 소금과 후추를 넣어요.","와인을 넣어요. 팬이 뜨거우면 알코올이 더 빨리 날아가요(극적인 효과도 있어요). 쌀이나 소프리토가 타지 않도록 주의해요.","와인이 졸아들면 남은 액체가 쌀에서 나온 전분을 흡수해 걸쭉해져요. 거의 없어지면 육수를 조금 넣어요. 육수를 너무 많이 넣지 마세요. 쌀이 육수에 잠기면 안 돼요. 계속 저으며 육수가 졸아들 때마다 더 넣어요. 15~20분쯤 걸려요.","쌀이 다 익었는지 맛을 봐요. 쌀은 부드럽되 낱알이 씹히는 식감이 남아 있어야 해요. 묽게 할지 되직하게 할지는 취향이에요. 접시에 담았을 때 천천히 퍼져야 해요. 그대로 있으면 육수가 더 필요하고, 물이 흘러나오면 조금 더 졸여야 해요.","다 되면 1분쯤 두어요.","버터를 작은 조각씩 넣으며 힘차게 저어요. 맛을 보며 버터 양을 맞춰요. 소금과 후추로 간해요. 이 단계를 만테카투라라고 해요.","바로 내요."],"tips_ko":["재료는 처음(소프리토 단계에서 쌀과 함께 익힐 것)이나 마지막 만테카투라(허브처럼 오래 익히면 향이 날아가는 것)에만 넣으세요. 감자나 브로콜리처럼 익히는 시간이 정해진 재료는 미리 데쳤다가 맨 마지막에 넣는 게 좋고, 육수 맛을 입히려면 육수에 데치세요. 버섯처럼 시간이 중요하지 않은 재료는 중간에 넣어도 돼요.","다른 재료를 너무 많이 넣는 것이 흔한 실수예요. 주인공은 쌀이고 다른 재료는 아주 조금이면 충분해요.","육수는 시작하기 전에 끓기 직전의 온도로 데워 두세요. 표면이 살짝 움직이는 정도가 좋아요. 크고 두꺼운 냄비가 리조또에 가장 좋아요.","육수 맛이 곧 리조또의 맛이 돼요. 통조림 육수가 고형 육수나 가루보다 낫고, 직접 만든 육수가 가장 좋아요. 졸아들면 짜지니 너무 진하거나 짜지 않게 하고, 맑은 육수여야 질감이 거칠지 않아요.","마라텔리, 아르보리오, 카르나롤리, 비알로네 나노처럼 전분이 많은 통통한 중립종 쌀을 쓰세요.","리조또는 먹고 남기면 보관하기 어렵지만, 수프나 육수를 더해 되살려 먹을 수는 있어요."],"servings":4,"minutes":40,"country":"IT","level":"EASY","category":"COOKING","course":"RICE","adultOnly":false},
+{"id":"WB-roastedporkwithpotatoesandonionsschweinsbraten","skip":false,"skipReason":null,"title_ko":"슈바인스브라텐(오스트리아식 돼지고기 구이와 감자, 양파)","summary_ko":"맥주를 끼얹어 겉을 바삭하게 구운 오스트리아·바이에른식 돼지고기 로스트예요. 감자, 크네델, 양배추 요리와 곁들여요.","ingredients":[
+{"name_ko":"라거 맥주","amount_ko":"355ml(1병)","note_ko":null,"grams":355,"optional":false},
+{"name_ko":"돼지고기(덩어리)","amount_ko":"1.5kg","note_ko":null,"grams":1500,"optional":false},
+{"name_ko":"감자","amount_ko":"중간 크기 8개","note_ko":null,"grams":1200,"optional":false},
+{"name_ko":"캐러웨이 씨","amount_ko":"2큰술","note_ko":null,"grams":12,"optional":false},
+{"name_ko":"소금","amount_ko":"1꼬집","note_ko":"취향껏","grams":null,"optional":false},
+{"name_ko":"갓 간 후추","amount_ko":"1꼬집","note_ko":"취향껏","grams":null,"optional":false},
+{"name_ko":"마늘","amount_ko":"1쪽","note_ko":"으깨기","grams":5,"optional":false},
+{"name_ko":"양파","amount_ko":"중간 크기 2개","note_ko":null,"grams":300,"optional":false}
+],"steps":["오븐을 170~190°C로 예열해요.","고기를 잘 씻어 종이 타월로 물기를 닦아요. 위를 바삭하게 하려면 기름 쪽에 약 2.5cm 크기의 다이아몬드 모양 칼집을 내요.","소금, 후추, 마늘을 고기에 골고루 문질러요.","로스팅 팬에 물을 2cm 깊이로 채우고 고기를 기름 쪽이 아래로 가게 놓아요. 캐러웨이 씨를 뿌리고 양파 링을 올려요.","껍질을 벗겨 씻은 감자를 고기 옆에 놓아요. 이제 220°C 오븐에서 고기를 약 1시간 구워요.","감자가 부드러워지면 꺼내 포일로 덮어 둬요. 고기는 기름 쪽이 위로 가게 뒤집고, 캐러웨이 씨와 얇게 썬 양파를 다시 뿌려요.","30~45분 더 구우면서 팬의 육즙이나 맥주를 자주 끼얹어요. 액체가 부족하면 물을 더해도 돼요. 한 번에 소량만 끼얹어요. 구움이 끝날 무렵 바삭한 껍질에 차가운 맥주를 한 번 더 발라요. 이렇게 하면 껍질이 바삭해져요.","고기에서 육즙만 나오고(핏물이 없고) 껍질이 갈색에 바삭해지면 다 된 거예요.","팬에 맥주와 뜨거운 물을 붓고 눌어붙은 부분을 긁어내며 소금, 후추로 간해 맛있는 소스를 만들어요. 고기를 얇게 썰어 그레이비, 감자, 빵 경단과 함께 접시에 담아요."],"tips_ko":["이상적인 로스트 그레이비는 갈색이고 투명해요. 밀가루나 옥수수 전분으로 걸쭉하게 하지 마세요. 브라텔 애호가들에게는 큰 금기예요.","고기가 거의 다 익었을 때 맥주를 조금 부으면 그레이비에 좋은 향이 나요."],"servings":6,"minutes":120,"country":"AT","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-sachertorte","skip":false,"skipReason":null,"title_ko":"자허 토르테","summary_ko":"1832년 빈에서 만들어진 유명한 초콜릿 케이크예요. 살구잼과 다크 초콜릿 글레이즈를 바르며, 보통 휘핑크림과 함께 먹어요.","ingredients":[
+{"name_ko":"달걀","amount_ko":"6개","note_ko":"흰자와 노른자 분리","grams":300,"optional":false},
+{"name_ko":"설탕","amount_ko":"120ml(½컵)","note_ko":null,"grams":100,"optional":false},
+{"name_ko":"밀가루","amount_ko":"240ml(1컵)","note_ko":null,"grams":125,"optional":false},
+{"name_ko":"슈거 파우더","amount_ko":"240ml(1컵)","note_ko":null,"grams":120,"optional":false},
+{"name_ko":"버터","amount_ko":"135ml(9큰술)","note_ko":null,"grams":128,"optional":false},
+{"name_ko":"바닐라 익스트랙","amount_ko":"4ml(1작은술)","note_ko":null,"grams":4,"optional":false},
+{"name_ko":"다크 초콜릿","amount_ko":"130g","note_ko":null,"grams":130,"optional":false}
+],"steps":["지름 22cm 팬에 버터를 바르고 바닥에 유산지를 깔아요. 오븐을 165°C로 예열해요.","초콜릿을 전자레인지에 녹이고 꺼내 자주 저으며 식혀요.","믹서로 버터를 휘핑한 뒤 저속에서 슈거 파우더를 넣어요. 다시 고속으로 2분 더 휘핑하고 노른자를 하나씩 넣어 섞은 뒤 초콜릿과 바닐라를 넣어요.","볼에 달걀흰자와 설탕을 휘핑해요. 이 중 ¼을 초콜릿 반죽에 섞고 나머지를 살살 섞어요.","밀가루 절반을 체 쳐 넣고 살살 섞은 뒤 나머지 밀가루도 같은 방법으로 섞어요.","반죽을 팬에 고르게 펴 약 45분 구워요.","10분 식힌 뒤 팬에서 꺼내요.","취향대로 글레이즈를 바르고 장식해요."],"tips_ko":["살구잼 120ml로 케이크 윗면이나 두 층 사이(긴 칼로 케이크를 반으로 가르기)에 발라요.","프로스팅 예: 다크 초콜릿 260g과 버터 60g을 약불에서 녹여 조금 식힌 뒤 주걱으로 케이크에 펴 발라요."],"servings":8,"minutes":75,"country":"AT","level":"MEDIUM","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-salmonspaghetti","skip":false,"skipReason":null,"title_ko":"연어 스파게티","summary_ko":"연어, 딜, 홀스래디시를 넣은 크림 소스 스파게티예요. 딜이 연어의 진한 맛을 부드럽게 잡아줘요.","ingredients":[
+{"name_ko":"올리브유","amount_ko":"1큰술","note_ko":null,"grams":14,"optional":false},
+{"name_ko":"양파","amount_ko":"작은 것 1개","note_ko":"다지기","grams":80,"optional":false},
+{"name_ko":"훈제 또는 생 연어","amount_ko":"250g","note_ko":"잘게 썰기","grams":250,"optional":false},
+{"name_ko":"화이트 와인","amount_ko":"125ml(½컵)","note_ko":null,"grams":125,"optional":false},
+{"name_ko":"생크림","amount_ko":"250ml(1컵)","note_ko":null,"grams":250,"optional":false},
+{"name_ko":"크렘 프레슈","amount_ko":"1큰술","note_ko":null,"grams":15,"optional":false},
+{"name_ko":"생 딜","amount_ko":"1큰술","note_ko":"다지기","grams":3,"optional":false},
+{"name_ko":"홀스래디시","amount_ko":"1작은술","note_ko":"갓 갈기","grams":5,"optional":false},
+{"name_ko":"갓 간 후추","amount_ko":"1꼬집","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"1꼬집","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"스파게티","amount_ko":"250g","note_ko":null,"grams":250,"optional":false}
+],"steps":["큰 팬에 기름을 달구고 양파를 약 2분, 투명해질 때까지 살살 볶아요.","연어를 넣고 3분 더 익혀요.","화이트 와인을 넣어요. 너무 많이 넣으면 와인 맛이 두드러지니 조심해요.","약 1분 기다린 뒤 생크림을 넣고, 크렘 프레슈를 풀고 홀스래디시를 섞어요.","소스가 걸쭉해지고 연어 맛이 우러날 때까지 졸여요. 딜을 마지막에 넣고 후추와 소금으로 간해요. 훈제 연어는 이미 짜므로 소금을 아주 조심해서 넣어요.","스파게티를 접시 두 개에 담고 소스를 얹어요. 레몬 슬라이스와 딜 잎으로 장식하고 바로 내요. 화이트 와인을 곁들이면 좋아요."],"tips_ko":[],"servings":2,"minutes":30,"country":null,"level":"EASY","category":"COOKING","course":"NOODLE","adultOnly":false},
+{"id":"WB-saltedfishfriedrice","skip":false,"skipReason":null,"title_ko":"염장 생선 볶음밥","summary_ko":"짭짤한 염장 생선과 닭고기, 숙주를 넣고 볶은 볶음밥이에요.","ingredients":[
+{"name_ko":"식용유","amount_ko":"2큰술(30ml)","note_ko":null,"grams":27,"optional":false},
+{"name_ko":"마늘","amount_ko":"20g","note_ko":"다지기","grams":20,"optional":false},
+{"name_ko":"붉은 고추","amount_ko":"10g","note_ko":"다지기","grams":10,"optional":false},
+{"name_ko":"쪽파","amount_ko":"20g","note_ko":"다지기","grams":20,"optional":false},
+{"name_ko":"염장 생선","amount_ko":"100g","note_ko":null,"grams":100,"optional":false},
+{"name_ko":"닭고기","amount_ko":"100g","note_ko":"찢기","grams":100,"optional":false},
+{"name_ko":"숙주","amount_ko":"75g","note_ko":null,"grams":75,"optional":false},
+{"name_ko":"재스민 쌀밥","amount_ko":"500g","note_ko":"지은 것","grams":500,"optional":false},
+{"name_ko":"소금","amount_ko":"1큰술","note_ko":null,"grams":18,"optional":false},
+{"name_ko":"피시 소스","amount_ko":"1큰술(15ml)","note_ko":null,"grams":16,"optional":false},
+{"name_ko":"후추","amount_ko":"2큰술","note_ko":null,"grams":12,"optional":false}
+],"steps":["코팅 팬에 기름을 달궈요. 마늘, 고추, 쪽파를 넣고 향이 날 때까지 1분 볶아요.","염장 생선과 닭고기를 넣고 닭고기와 생선의 색이 변할 때까지 저어요.","밥과 숙주를 넣고 소금, 후추, 피시 소스를 넣어요."],"tips_ko":[],"servings":5,"minutes":15,"country":null,"level":"EASY","category":"COOKING","course":"RICE","adultOnly":false},
+{"id":"WB-scheiterhaufenaustrianbreadpudding","skip":false,"skipReason":null,"title_ko":"샤이터하우펜(오스트리아식 빵 푸딩)","summary_ko":"우유와 달걀에 적신 빵과 사과, 복숭아를 겹겹이 쌓아 구운 오스트리아·남독일의 전통 디저트예요.","ingredients":[
+{"name_ko":"묵은 흰 빵","amount_ko":"500g","note_ko":null,"grams":500,"optional":false},
+{"name_ko":"사과","amount_ko":"2개","note_ko":null,"grams":300,"optional":false},
+{"name_ko":"복숭아","amount_ko":"2개","note_ko":null,"grams":300,"optional":false},
+{"name_ko":"설탕","amount_ko":"4큰술(60g)","note_ko":null,"grams":60,"optional":false},
+{"name_ko":"계피 가루","amount_ko":"1꼬집","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"우유","amount_ko":"500ml(2컵)","note_ko":null,"grams":500,"optional":false},
+{"name_ko":"달걀","amount_ko":"4개","note_ko":null,"grams":200,"optional":false},
+{"name_ko":"럼","amount_ko":"20ml(4작은술)","note_ko":"또는 럼 향 몇 방울","grams":20,"optional":false},
+{"name_ko":"버터","amount_ko":"1큰술","note_ko":null,"grams":14,"optional":false}
+],"steps":["사과와 복숭아를 씻어요. 원하면 껍질을 벗겨요. 약 1cm 두께로 썰어요.","빵을 과일과 비슷한 크기로 썰어요.","볼에 우유와 달걀을 넣고 잘 섞어요. 빵 슬라이스를 이 혼합물에 몇 초 담가 적셔요. 묵은 빵이면 더 오래 걸려요.","컵이나 작은 그릇에 설탕과 계피를 섞어요.","내열 접시에 기름을 바르고 빵과 과일을 번갈아 겹겹이 쌓아요. 한 층마다 설탕과 계피 혼합물을 조금씩 뿌려요. 가장 좋은 결과를 위해서는 빵으로 시작해 빵으로 끝내요. 사과 층과 복숭아 층을 나눌지 섞을지는 취향대로 해요.","버터를 조금씩 얹고 180°C 오븐에서 45분 구워요.","맛있게 드세요."],"tips_ko":["이 레시피는 지침일 뿐이라 취향에 맞춰 바꿔도 돼요. 옛날에는 있는 재료로 만들었기 때문에 정해진 레시피가 하나만 있는 것은 아니에요.","묵은 빵이든 신선한 빵이든 어떤 흰 빵도 쓸 수 있지만, 아주 부드럽게 하려면 식빵 같은 토스트용 빵이 가장 좋아요. 빵을 버터에 먼저 구운 다음 쌓는 변형도 있어요(이 경우 우유·달걀·럼 혼합물을 층 위에 부어요).","전통 오스트리아 레시피는 사과만 쓰지만, 자두 등 제철 과일은 무엇이든 써도 좋아요. 위 레시피는 여름 변형이에요.","아몬드나 헤이즐넛 같은 견과류를 넣으면 독특한 맛이 나요. 오스트리아 요리에서는 사과와 건포도를 함께 쓰기도 해요."],"servings":6,"minutes":60,"country":"AT","level":"EASY","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-semmelknoedelbavarianbreaddumplings","skip":false,"skipReason":null,"title_ko":"젬멜크뇌델(바이에른식 빵 경단)","summary_ko":"흰 빵 롤과 양파, 파슬리를 달걀·우유로 반죽해 동그랗게 빚어 삶은 바이에른식 경단이에요.","ingredients":[
+{"name_ko":"식용유","amount_ko":"5큰술(75ml)","note_ko":null,"grams":68,"optional":false},
+{"name_ko":"양파","amount_ko":"2개","note_ko":"다지기","grams":300,"optional":false},
+{"name_ko":"흰 빵 롤","amount_ko":"10개","note_ko":"작게 깍둑썰기","grams":500,"optional":false},
+{"name_ko":"달걀","amount_ko":"4개","note_ko":null,"grams":200,"optional":false},
+{"name_ko":"우유","amount_ko":"약 3컵(720ml)","note_ko":null,"grams":720,"optional":false},
+{"name_ko":"파슬리","amount_ko":"1단","note_ko":"씻어서 다지기","grams":30,"optional":false},
+{"name_ko":"밀가루","amount_ko":"약 7큰술","note_ko":null,"grams":55,"optional":false},
+{"name_ko":"소금","amount_ko":"1큰술","note_ko":null,"grams":18,"optional":false},
+{"name_ko":"흰 후추","amount_ko":"1꼬집","note_ko":null,"grams":null,"optional":false}
+],"steps":["팬에 기름을 달구고 다진 양파를 투명해질 때까지 볶아 불에서 내려요.","깍둑 썬 빵과 볶은 양파를 섞어요.","달걀과 우유를 섞어 빵과 양파 위에 붓고 섞어 반죽을 만들어요.","반죽에 파슬리와 밀가루를 섞어요. 소금과 후추로 간해요.","반죽을 테니스공 크기의 공 모양으로 빚어요.","경단을 소금물에 삶아요. 약 2분 뒤 불을 줄이고 10~15분 더 끓여요."],"tips_ko":[],"servings":4,"minutes":40,"country":"DE","level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-simplebiryani","skip":false,"skipReason":null,"title_ko":"간단 비리야니","summary_ko":"팬 하나로 만드는 간단한 닭고기 비리야니예요. 전통 레시피보다 재료가 훨씬 적어요.","ingredients":[
+{"name_ko":"바스마티 쌀","amount_ko":"300g","note_ko":"따뜻한 물에 30분 불리기","grams":300,"optional":false},
+{"name_ko":"닭고기","amount_ko":"600g","note_ko":"조각으로 썰기","grams":600,"optional":false},
+{"name_ko":"양파","amount_ko":"큰 것 1개","note_ko":"다지기","grams":200,"optional":false},
+{"name_ko":"버터","amount_ko":"30g","note_ko":null,"grams":30,"optional":false},
+{"name_ko":"월계수 잎","amount_ko":"1장","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"강황 가루","amount_ko":"1작은술","note_ko":null,"grams":3,"optional":false},
+{"name_ko":"카다멈 꼬투리","amount_ko":"3개","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"계피 스틱","amount_ko":"1개","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"카레 페이스트","amount_ko":"4큰술","note_ko":null,"grams":60,"optional":false},
+{"name_ko":"건포도","amount_ko":"100g","note_ko":null,"grams":100,"optional":false},
+{"name_ko":"닭 육수","amount_ko":"850ml","note_ko":null,"grams":850,"optional":false},
+{"name_ko":"고수","amount_ko":"2큰술","note_ko":null,"grams":6,"optional":false}
+],"steps":["쌀을 맑은 물이 나올 때까지 찬물에 씻어요.","버터에 양파, 카다멈, 월계수 잎, 계피를 10분 볶아요.","닭고기, 강황, 카레 페이스트를 넣고 5분 익혀요.","쌀과 건포도를 넣고 닭 육수를 부어요.","뚜껑을 꼭 덮고 끓여요.","불을 약하게 줄여 5분 익혀요.","불에서 내려 10분 두어 남은 수분을 쌀이 흡수하게 해요.","고수의 절반을 섞고 나머지는 위에 뿌려 내요."],"tips_ko":["다진 고추를 넣으면 조금 더 매워져요.","고수와 함께 구운 견과류를 뿌리면 바삭한 식감을 더할 수 있어요."],"servings":4,"minutes":40,"country":"IN","level":"EASY","category":"COOKING","course":"RICE","adultOnly":false},
+{"id":"WB-simplechocolatecheesepie","skip":false,"skipReason":null,"title_ko":"간단 초콜릿 치즈 파이","summary_ko":"크림치즈, 코코아, 휘핑 토핑을 섞어 그레이엄 크러스트에 채워 차갑게 굳히는 간단한 디저트예요.","ingredients":[
+{"name_ko":"크림치즈","amount_ko":"225g","note_ko":null,"grams":225,"optional":false},
+{"name_ko":"무가당 코코아 가루","amount_ko":"60ml(¼컵)","note_ko":null,"grams":20,"optional":false},
+{"name_ko":"슈거 파우더","amount_ko":"60g(¼컵)","note_ko":null,"grams":60,"optional":false},
+{"name_ko":"식물성 휘핑 토핑","amount_ko":"225g","note_ko":null,"grams":225,"optional":false},
+{"name_ko":"시판 그레이엄 크래커 파이 크러스트","amount_ko":"1개","note_ko":null,"grams":null,"optional":false}
+],"steps":["크림치즈를 녹여 살짝 식힌 뒤 믹싱 볼에 옮겨요.","코코아 가루와 슈거 파우더를 섞어요.","휘핑 토핑을 살살 섞어요.","혼합물을 시판 크러스트에 부어요.","덮어서 냉장고나 냉동실에 넣고 단단해질 때까지 둬요.","꺼내서 내요."],"tips_ko":["블루베리나 체리 같은 신선한 과일을 곁들이면 좋아요.","녹인 캐러멜을 위에 뿌리면 좋아요.","코코아 대신 퍼지나 녹인 초콜릿 바를 써도 돼요."],"servings":8,"minutes":10,"country":"US","level":"EASY","category":"COOKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-soccaitalianchickpeaflatbread","skip":false,"skipReason":null,"title_ko":"소카(이탈리아식 병아리콩 납작빵)","summary_ko":"병아리콩 가루 반죽을 아주 뜨거운 오븐에서 얇게 구운 납작빵으로, 이탈리아에서는 파리나타라고도 해요.","ingredients":[
+{"name_ko":"병아리콩 가루","amount_ko":"300g(2컵)","note_ko":null,"grams":300,"optional":false},
+{"name_ko":"물","amount_ko":"500ml(2컵)","note_ko":null,"grams":500,"optional":false},
+{"name_ko":"올리브유","amount_ko":"2큰술(30ml)","note_ko":null,"grams":27,"optional":false},
+{"name_ko":"소금","amount_ko":"1작은술","note_ko":null,"grams":6,"optional":false},
+{"name_ko":"후추","amount_ko":"취향껏(분쇄기로 2~3번 갈기)","note_ko":null,"grams":null,"optional":false}
+],"steps":["오븐을 최대한 높은 온도로 달궈요. 전통적으로는 약 300°C이고, 오븐이 낼 수 있는 가장 가까운 온도로 해요. 무쇠 팬을 쓴다면 처음부터 오븐에 넣어 반죽을 부을 때 뜨겁게 해두어요.","모든 재료를 덩어리가 없도록 거품기로 잘 섞어요. 아주 묽고 붓기 쉬운 반죽이 돼요.","오븐이 달궈지면 뜨거운 팬이나 오븐 철판에 반죽을 조금 붓고 오븐에 넣어요. 300°C에서 8~9분, 250°C에서는 13~15분 구워요. 지름 50cm 철판이나 팬이면 반죽 절반씩 구워요. 반죽이 철판이나 팬에 아주 얇게 덮여야 해요.","오븐에서 꺼내 삼각형 모양으로 잘라 뜨겁게 내요.","나머지 반죽도 같은 방법으로 구워요."],"tips_ko":[],"servings":8,"minutes":30,"country":"IT","level":"EASY","category":"BAKING","course":"BREAD","adultOnly":false}
+]

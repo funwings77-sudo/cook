@@ -1,0 +1,176 @@
+[
+{"id":"WB-cheesychickenpasta","skip":false,"skipReason":null,"title_ko":"치즈 치킨 파스타","summary_ko":"크림치즈, 모짜렐라, 체다에 호이신 소스로 맛을 낸 15분 치즈 크림 파스타예요.","ingredients":[
+{"name_ko":"건조 파스타","amount_ko":"85g(¾컵)","note_ko":"원하는 모양","grams":85,"optional":false},
+{"name_ko":"크림치즈","amount_ko":"75g(¼컵)","note_ko":null,"grams":75,"optional":false},
+{"name_ko":"모짜렐라 치즈","amount_ko":"75g(¾컵)","note_ko":"갈아서","grams":75,"optional":false},
+{"name_ko":"체다 치즈","amount_ko":"75g(¾컵)","note_ko":"갈아서","grams":75,"optional":false},
+{"name_ko":"호이신 소스","amount_ko":"2½~3½큰술","note_ko":"입맛에 맞게","grams":45,"optional":false},
+{"name_ko":"익힌 닭고기","amount_ko":"125g(1컵)","note_ko":"잘게 썰기","grams":125,"optional":false},
+{"name_ko":"휘핑용 생크림","amount_ko":"125ml(½컵)","note_ko":null,"grams":125,"optional":false}
+],"steps":["냄비에 물을 끓여요. 파스타를 넣고 10분쯤, 부드러워질 때까지 삶아요.","물기가 남지 않게 파스타를 건져서 다시 냄비에 담아요.","생크림, 치즈, 닭고기, 호이신 소스를 파스타에 넣어요.","몇 분간 가열해 전체를 따뜻하게 데워요.","접시에 담아 내요."],"tips_ko":[],"servings":2,"minutes":15,"country":null,"level":"EASY","category":"COOKING","course":"NOODLE","adultOnly":false},
+{"id":"WB-chesspie","skip":false,"skipReason":null,"title_ko":"체스 파이","summary_ko":"설탕, 버터, 달걀을 끓여 파이 크러스트에 부어 구운 미국 남부식 커스터드 파이예요.","ingredients":[
+{"name_ko":"설탕","amount_ko":"600g(2½컵)","note_ko":null,"grams":600,"optional":false},
+{"name_ko":"달걀","amount_ko":"3개","note_ko":null,"grams":150,"optional":false},
+{"name_ko":"식초","amount_ko":"1큰술(15ml)","note_ko":null,"grams":15,"optional":false},
+{"name_ko":"바닐라 익스트랙","amount_ko":"1작은술(5ml)","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"버터","amount_ko":"113g(1스틱)","note_ko":null,"grams":113,"optional":false},
+{"name_ko":"파이 크러스트(시판)","amount_ko":"지름 22cm 1개","note_ko":null,"grams":null,"optional":false}
+],"steps":["오븐을 190°C로 예열해요.","소스팬에 설탕, 버터, 식초를 넣고 끓여요.","볼에 달걀을 풀어요.","소스팬의 내용물을 달걀에 조금씩 휘저으며 섞은 뒤 바닐라를 넣어요.","반죽을 파이 크러스트에 부어요.","190°C 오븐에서 35분 구워요.","식혀요."],"tips_ko":[],"servings":8,"minutes":35,"country":"US","level":"EASY","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-chickenbarbecuesauce","skip":false,"skipReason":null,"title_ko":"치킨 바비큐 소스","summary_ko":"토마토 베이스의 소스로, 구운 닭 날개·다리·가슴살의 양념이나 바비큐 소스로 쓰기 좋아요. 채식용 대체육에도 잘 어울려요.","ingredients":[
+{"name_ko":"땅콩기름","amount_ko":"2큰술(30ml)","note_ko":null,"grams":27,"optional":false},
+{"name_ko":"호두기름","amount_ko":"1작은술(5ml)","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"순한 칠리소스","amount_ko":"2큰술(30ml)","note_ko":"케첩보다 조금 매운 정도","grams":32,"optional":false},
+{"name_ko":"우스터소스","amount_ko":"1작은술(5ml)","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"데리야키 소스","amount_ko":"1작은술(5ml)","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"탄두리 가루","amount_ko":"2작은술(10ml)","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"백후추 가루","amount_ko":"2ml","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"허브 소금","amount_ko":"2ml","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"말린 피리피리 고추","amount_ko":"작은 것 1개","note_ko":"부수기","grams":null,"optional":false}
+],"steps":["작은 볼에 모든 재료를 섞어요.","솔로 좋아하는 닭 부위(또는 채식 대체육)에 소스를 두껍게 발라요.","불이나 숯불 또는 오븐에서 닭을 구워요."],"tips_ko":["양념으로 쓸 때는 닭을 소스에 30분~몇 시간 재워두세요.","남은 소스는 굽는 동안 솔로 덧발라도 돼요.","재료 대체: 호두기름은 참기름, 칠리소스는 케첩이나 토마토 퓌레, 우스터소스는 HP 소스, 데리야키 소스는 간장, 허브 소금은 소금, 피리피리는 다른 매운 고추로 바꿀 수 있어요.","생닭이 닿은 소스는 반드시 충분히 가열하세요. 불에서 닭을 내리기 직전에 소스를 더 바르거나, 생닭에 닿은 솔로 찍은 소스를 익히지 않고 쓰지 마세요."],"servings":2,"minutes":5,"country":"SE","level":"EASY","category":"COOKING","course":"SAUCE","adultOnly":false},
+{"id":"WB-chickenpotpiei","skip":false,"skipReason":null,"title_ko":"치킨 팟 파이","summary_ko":"통조림 수프와 채소, 닭고기를 파이 크러스트에 채워 구운 간단한 미국식 파이예요.","ingredients":[
+{"name_ko":"크림 오브 치킨 수프(통조림)","amount_ko":"1캔","note_ko":null,"grams":300,"optional":false},
+{"name_ko":"크림 오브 머쉬룸 수프(통조림)","amount_ko":"1캔","note_ko":null,"grams":300,"optional":false},
+{"name_ko":"믹스 채소(통조림)","amount_ko":"1캔","note_ko":null,"grams":400,"optional":false},
+{"name_ko":"닭고기 덩어리(통조림)","amount_ko":"1캔","note_ko":null,"grams":350,"optional":false},
+{"name_ko":"냉동 파이 크러스트","amount_ko":"2개","note_ko":"해동","grams":null,"optional":false}
+],"steps":["큰 볼에 수프, 채소, 닭고기를 섞어요.","파이 크러스트 한 장에 섞은 내용물을 부어요.","나머지 크러스트로 덮고 가장자리를 눌러 붙여요.","윗면에 작은 칼집을 여러 개 내요.","190°C 오븐에서 30~40분, 노릇해질 때까지 구워요."],"tips_ko":[],"servings":5,"minutes":50,"country":"US","level":"EASY","category":"BAKING","course":"MAIN","adultOnly":false},
+{"id":"WB-chocolatemacaroonsnobake","skip":false,"skipReason":null,"title_ko":"초콜릿 마카룬(노베이크)","summary_ko":"오븐 없이 만드는 코코아, 귀리, 코코넛 쿠키예요.","ingredients":[
+{"name_ko":"설탕","amount_ko":"480g(2컵)","note_ko":null,"grams":480,"optional":false},
+{"name_ko":"마가린 또는 버터","amount_ko":"120g(½컵)","note_ko":null,"grams":120,"optional":false},
+{"name_ko":"우유","amount_ko":"240ml(1컵)","note_ko":null,"grams":240,"optional":false},
+{"name_ko":"바닐라 익스트랙","amount_ko":"5ml(1작은술)","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"코코아 가루","amount_ko":"60g(½컵)","note_ko":null,"grams":60,"optional":false},
+{"name_ko":"오트밀","amount_ko":"300g(3컵)","note_ko":null,"grams":300,"optional":false},
+{"name_ko":"코코넛","amount_ko":"75g(1컵)","note_ko":null,"grams":75,"optional":false}
+],"steps":["이중냄비의 아래쪽 냄비를 불에 올려 데워요.","그 위에 큰 금속 볼을 얹고 마가린(버터)을 녹여요.","설탕을 넣고 녹을 때까지 거품기로 저어요.","우유를 넣고 저어 섞어요.","코코아 가루의 덩어리를 풀어 넣고 저어 섞어요.","불에서 내려 작업대로 가져가요.","고무 주걱으로 코코넛과 오트밀을 마른 부분이 없도록 잘 섞어요.","팬 위에 한 숟갈씩 올려 굳혀요."],"tips_ko":["마카룬이 너무 부서지면 너무 오래 가열한 거예요."],"servings":20,"minutes":20,"country":"US","level":"EASY","category":"COOKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-chocolatemousse","skip":false,"skipReason":null,"title_ko":"초콜릿 무스","summary_ko":"녹인 초콜릿에 달걀노른자, 흰자 머랭, 휘핑크림을 섞어 차갑게 굳힌 프랑스식 디저트예요.","ingredients":[
+{"name_ko":"다크 초콜릿(비터스위트)","amount_ko":"200g","note_ko":"잘게 다지기","grams":200,"optional":false},
+{"name_ko":"달걀","amount_ko":"3개","note_ko":null,"grams":150,"optional":false},
+{"name_ko":"생크림","amount_ko":"250ml(1컵)","note_ko":null,"grams":250,"optional":false},
+{"name_ko":"설탕","amount_ko":"40g","note_ko":null,"grams":40,"optional":false},
+{"name_ko":"뜨거운 물","amount_ko":"30ml(2큰술)","note_ko":null,"grams":30,"optional":false}
+],"steps":["초콜릿을 중탕으로 녹여요.","달걀을 흰자와 노른자로 나눠요.","달걀흰자와 생크림을 각각 아주 단단하게 휘핑해서 냉장고에 넣어요.","볼에 노른자와 뜨거운 물을 담아요. 수돗물의 가장 뜨거운 온도, 약 50~60°C면 충분해요. 믹서를 천천히 돌리며 설탕을 넣고, 속도를 올려 되직하고 연한 노란색이 될 때까지 휘핑해요.","녹인 초콜릿을 노른자 혼합물에 넣어 섞어요. 초콜릿은 손가락을 넣어도 아프지 않을 만큼 식힌 것이어야 해요. 바로 섞지 않으면 노른자가 익어 초콜릿 스크램블 에그가 되니 주의해요.","이제부터는 믹서 대신 거품기로, 흰자 휘핑을 세 번에 나눠 초콜릿 혼합물에 섞고 이어서 휘핑크림을 섞어요.","완성된 무스는 연한 갈색에 아주 폭신해요. 아직 부드러울 때 개별 그릇에 나눠 담아 냉장고에서 4~6시간 식혀요. 다 되면 꽤 단단해져요."],"tips_ko":["가장 순수한 레시피는 다크 초콜릿 200g에 달걀 6개만 쓰고 크림과 설탕은 넣지 않아요.","노른자만 하나 더 넣으면 무스가 더 단단해지지만 그만큼 더 빨리 작업해야 해요.","물 대신 코냑, 쿠앵트로, 깔루아, 트리플 섹 같은 술을 30ml 전부 또는 일부 넣을 수 있어요. 이 경우 아이나 임산부에게는 맞지 않아요.","커피를 물 대신 써도 좋아요. 아몬드 가루, 아몬드 버터, 오렌지 껍질로 향을 더할 수도 있어요(달걀 6개당 1큰술).","24시간 안에 먹는 것이 가장 좋고 냉장해도 오래 두지 마세요."],"servings":4,"minutes":30,"country":"FR","level":"EASY","category":"COOKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-ciabatta","skip":false,"skipReason":null,"title_ko":"치아바타","summary_ko":"밀가루와 이스트로 만드는 이탈리아의 납작하고 길쭉한 흰 빵이에요. 샌드위치 빵으로 인기가 많아요.","ingredients":[
+{"name_ko":"밀가루","amount_ko":"350g","note_ko":"체 치기","grams":350,"optional":false},
+{"name_ko":"미지근한 물","amount_ko":"280g","note_ko":null,"grams":280,"optional":false},
+{"name_ko":"소금","amount_ko":"1작은술","note_ko":null,"grams":6,"optional":false},
+{"name_ko":"올리브유","amount_ko":"38g","note_ko":null,"grams":38,"optional":true},
+{"name_ko":"인스턴트 드라이 이스트","amount_ko":"1작은술","note_ko":null,"grams":3,"optional":false}
+],"steps":["미지근한 물에 소금과 이스트를 녹여요.","체 친 밀가루와 올리브유를 넣고 섞어요.","질감이 고르고 한 덩어리가 될 때까지 잘 섞은 뒤, 덮어서 따뜻한 곳에서 45분 쉬게 해요.","반죽을 꺼내 네 귀퉁이를 늘려 접으면서 다시 반죽해요. 달라붙지 않도록 작업대에 밀가루를 뿌려요. 덮어서 약 30분 두면 반죽이 부풀어요.","반죽을 사방으로 늘려 접는 과정을 반복해 공기 구멍이 생기게 해요(구우면 빵이 가볍고 폭신해져요). 덮어서 30분 쉬게 해요.","같은 과정을 한 번 더 하고 덮어서 30분 안정시켜요.","반죽을 베이킹 시트에 올리고 같은 크기로 잘라 길쭉한 작은 빵 모양으로 만들어요.","예열한 오븐에서 220°C로 18분 구워요."],"tips_ko":["오븐에 넣기 전에 분무기로 반죽에 물을 뿌리면 윗면이 바삭해져요.","일부 치아바타 반죽은 작업 전에 18~24시간 발효시키고, 물·맥아·소금을 더해 다시 쉬게 한 뒤 사용해요."],"servings":4,"minutes":155,"country":"IT","level":"MEDIUM","category":"BAKING","course":"BREAD","adultOnly":false},
+{"id":"WB-coleslawi","skip":false,"skipReason":null,"title_ko":"코울슬로","summary_ko":"양배추와 적양파를 마요네즈 드레싱에 버무린 간단한 샐러드예요.","ingredients":[
+{"name_ko":"마요네즈","amount_ko":"4큰술(또는 올리브유 200ml)","note_ko":null,"grams":60,"optional":false},
+{"name_ko":"사과식초","amount_ko":"50~100ml(¼~½컵)","note_ko":null,"grams":75,"optional":true},
+{"name_ko":"양배추","amount_ko":"1통","note_ko":null,"grams":900,"optional":false},
+{"name_ko":"적양파","amount_ko":"중간 크기 1개","note_ko":"얇게 썰기","grams":150,"optional":false}
+],"steps":["사과식초를 넣을 경우 마요네즈에 넣고 잘 섞어요.","양배추를 원하는 굵기로 채 썰거나 다져요.","큰 볼에 양배추와 양파, 마요네즈를 섞어요.","맛이 어우러지도록 최소 20분, 가능하면 두어 시간 두어요."],"tips_ko":["흰 양배추 대신 사보이 양배추를 써도 돼요.","당근 채나 다진 견과류(아몬드, 호두 등)를 더할 수 있어요.","드레싱에 설탕을 2큰술까지 넣어 달게 만들어도 돼요.","후추나 셀러리 씨앗 같은 향신료를 넣으면 맛이 살아나요."],"servings":6,"minutes":10,"country":null,"level":"EASY","category":"COOKING","course":"SALAD","adultOnly":false},
+{"id":"WB-corndogs","skip":false,"skipReason":null,"title_ko":"콘도그","summary_ko":"핫도그에 옥수수 가루 반죽을 입혀 튀긴 미국식 간식이에요.","ingredients":[
+{"name_ko":"옥수수 가루(콘밀)","amount_ko":"160g(⅔컵)","note_ko":null,"grams":160,"optional":false},
+{"name_ko":"밀가루","amount_ko":"60g(⅓컵)","note_ko":"반죽용, 입히는 용도로 조금 더 필요","grams":60,"optional":false},
+{"name_ko":"소금","amount_ko":"1작은술","note_ko":null,"grams":6,"optional":false},
+{"name_ko":"우유","amount_ko":"120ml(½컵)","note_ko":null,"grams":120,"optional":false},
+{"name_ko":"달걀","amount_ko":"1개","note_ko":"풀기","grams":50,"optional":false},
+{"name_ko":"식용유","amount_ko":"2큰술(30ml)","note_ko":null,"grams":27,"optional":false},
+{"name_ko":"핫도그 소시지","amount_ko":"8~10개","note_ko":null,"grams":450,"optional":false}
+],"steps":["튀김기를 190°C로 예열해요.","옥수수 가루, 밀가루, 소금을 섞어요. 우유, 달걀, 식용유를 넣고 잘 섞어요.","핫도그 소시지 한쪽 끝에 나무 꼬치를 꽂아요.","밀가루를 입히고, 이어서 옥수수 가루 반죽을 입혀요.","뜨거운 기름에 몇 개씩 넣고 노릇해질 때까지 튀겨요."],"tips_ko":["박람회처럼 머스터드를 곁들여 먹어요."],"servings":8,"minutes":30,"country":"US","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-crabfriedrice","skip":false,"skipReason":null,"title_ko":"게살 볶음밥","summary_ko":"게살과 숙주, 고추를 넣고 피시 소스로 간해 볶은 동남아식 볶음밥이에요.","ingredients":[
+{"name_ko":"올리브유","amount_ko":"5큰술(75ml)","note_ko":null,"grams":68,"optional":false},
+{"name_ko":"마늘","amount_ko":"2쪽","note_ko":"다지기","grams":10,"optional":false},
+{"name_ko":"적양파(샬롯)","amount_ko":"2쪽","note_ko":"슬라이스","grams":40,"optional":false},
+{"name_ko":"숙주","amount_ko":"150g","note_ko":"뜨거운 물에 담가둔 것","grams":150,"optional":false},
+{"name_ko":"붉은 고추","amount_ko":"큰 것 2개","note_ko":"잘게 썰기","grams":30,"optional":false},
+{"name_ko":"게살(통조림)","amount_ko":"200g(2캔)","note_ko":"물기 빼기","grams":200,"optional":false},
+{"name_ko":"쪽파","amount_ko":"3대","note_ko":"1cm 길이로 썰기","grams":30,"optional":false},
+{"name_ko":"밥","amount_ko":"500g(1접시)","note_ko":"지은 것","grams":500,"optional":false},
+{"name_ko":"피시 소스","amount_ko":"2큰술(30ml)","note_ko":null,"grams":30,"optional":false},
+{"name_ko":"소금","amount_ko":"1큰술","note_ko":null,"grams":18,"optional":false},
+{"name_ko":"후추","amount_ko":"1큰술","note_ko":null,"grams":6,"optional":false}
+],"steps":["올리브유 5큰술에 게살을 넣고 1분 볶아요. 불에서 내려 따로 둬요.","남은 기름을 달궈 마늘, 적양파, 쪽파, 붉은 고추를 넣고 향이 날 때까지 1분 볶아요.","볶은 게살과 숙주를 넣고 게살 색이 변할 때까지 저어요.","밥, 피시 소스, 소금, 후추를 넣고 잘 섞일 때까지 볶아요.","뜨거울 때 내요."],"tips_ko":[],"servings":5,"minutes":20,"country":"TH","level":"EASY","category":"COOKING","course":"RICE","adultOnly":false},
+{"id":"WB-crmeanglaise","skip":false,"skipReason":null,"title_ko":"크렘 앙글레즈(커스터드 소스)","summary_ko":"우유와 달걀노른자로 만드는 부드러운 커스터드 소스예요. 디저트에 곁들이거나 아이스크림의 바탕으로 쓰여요.","ingredients":[
+{"name_ko":"우유","amount_ko":"315ml(1⅓컵)","note_ko":null,"grams":315,"optional":false},
+{"name_ko":"달걀노른자","amount_ko":"4개","note_ko":null,"grams":70,"optional":false},
+{"name_ko":"설탕","amount_ko":"85g","note_ko":null,"grams":85,"optional":false},
+{"name_ko":"향료(바닐라 빈 또는 바닐라 익스트랙 1작은술)","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["중간 크기 냄비에 우유와 향료를 넣고 끓기 직전까지 데워요. 바닐라 빈을 쓰면 세로로 갈라 우유에 넣어요. 우유가 끓기 전에 빈 속의 씨를 긁어내고 껍질은 버려요.","그동안 달걀노른자와 설탕을 연한 노란색이 될 때까지 충분히 저어요.","우유가 끓기 직전이 되면 불에서 내려 절반쯤을 달걀 혼합물에 천천히 부으며 계속 저어요. 이 혼합물을 남은 우유가 있는 냄비에 다시 붓고 계속 저으면서 불에 올려요.","중불에서 계속 저으며 잠깐 익혀요. 냄비 가장자리와 모서리를 자주 긁어 주고, 끓이지 마세요.","주걱을 담갔다 꺼내 묻은 소스를 손가락으로 훑어 보세요. 손가락 자국이 그대로 남을 만큼 되직하면 다 된 거예요.","불에서 내려 금속 체에 걸러 다른 볼에 담아요. 2분간 더 저으며 식혀요.","빨리 식히려면 얼음 담은 큰 볼에 올려 저으며 식히세요. 시간이 있으면 냉동실에서 가끔 저으며 식혀도 돼요. 이렇게 하지 않으면 윗면에 막이 생겨요."],"tips_ko":["신선한 과일에 얹어 먹는 것이 대표적이에요. 과일에 맞춰 향을 바꿔 보세요(딸기와 바나나에는 민트).","초콜릿 버전: 잘게 다진 초콜릿 ½컵을 넣고 녹을 때까지 저은 뒤 걸러요.","커피 버전: 으깬 에스프레소 원두 2큰술을 처음 우유 단계에서 넣고, 거른 뒤 원두는 버려요.","허브나 향신료 버전: 로즈마리, 민트, 라벤더 같은 허브나 계피, 정향, 카다멈 1큰술을 처음 우유 단계에서 넣고 거를 때 건져요.","과일 버전: 다 익힌 소스를 걸러내기 전에 과일 퓌레 2큰술을 섞어요."],"servings":10,"minutes":15,"country":"FR","level":"MEDIUM","category":"COOKING","course":"SAUCE","adultOnly":false},
+{"id":"WB-currychickenii","skip":false,"skipReason":null,"title_ko":"치킨 카레","summary_ko":"양파를 볶고 닭다리살에 마살라 가루를 넣어 졸인 인도식 닭 카레예요.","ingredients":[
+{"name_ko":"올리브유(또는 식물성 기름)","amount_ko":"2큰술(30ml)","note_ko":null,"grams":27,"optional":false},
+{"name_ko":"양파","amount_ko":"큰 것 1개","note_ko":"다지기","grams":250,"optional":false},
+{"name_ko":"닭다리살","amount_ko":"8조각","note_ko":"먹기 좋게 썰기","grams":800,"optional":false},
+{"name_ko":"소금","amount_ko":"1작은술","note_ko":null,"grams":6,"optional":false},
+{"name_ko":"마늘","amount_ko":"1쪽","note_ko":"으깨기","grams":5,"optional":false},
+{"name_ko":"생강","amount_ko":"작은 조각 1개","note_ko":"으깨기","grams":10,"optional":false},
+{"name_ko":"버터 치킨 마살라 가루","amount_ko":"2~3큰술","note_ko":null,"grams":20,"optional":false},
+{"name_ko":"물","amount_ko":"1½컵(360ml)","note_ko":null,"grams":360,"optional":false}
+],"steps":["중강불에 올린 냄비에 기름과 다진 양파를 넣고 연한 갈색이 될 때까지 볶아요.","닭고기와 소금을 넣고 중간중간 저으며 3~5분 둬요.","으깬 생강과 마늘을 넣고 2분 저어요. 마살라 가루를 넣고 2분 더 익혀요.","물을 붓고 5분 끓여요.","약불로 줄여 15분쯤, 국물이 졸아들 때까지 익혀요."],"tips_ko":["으깬 마늘 대신 마늘 가루 1작은술을 써도 돼요."],"servings":4,"minutes":45,"country":"IN","level":"MEDIUM","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-curryfriedrice","skip":false,"skipReason":null,"title_ko":"카레 볶음밥","summary_ko":"소고기와 닭고기, 숙주를 카레 가루와 함께 바스마티 쌀밥에 볶은 요리예요.","ingredients":[
+{"name_ko":"식용유","amount_ko":"3큰술(45ml)","note_ko":null,"grams":41,"optional":false},
+{"name_ko":"참기름","amount_ko":"2큰술(30ml)","note_ko":null,"grams":27,"optional":false},
+{"name_ko":"마늘","amount_ko":"2쪽","note_ko":"으깨서 다지기","grams":10,"optional":false},
+{"name_ko":"쪽파","amount_ko":"2대","note_ko":"2cm 길이로 썰기","grams":20,"optional":false},
+{"name_ko":"샤브샤브용 소고기(얇게 썬 것)","amount_ko":"200g","note_ko":null,"grams":200,"optional":false},
+{"name_ko":"숙주","amount_ko":"100g","note_ko":"뜨거운 물에 담가둔 것","grams":100,"optional":false},
+{"name_ko":"닭고기","amount_ko":"200g","note_ko":"깍둑썰기","grams":200,"optional":false},
+{"name_ko":"바스마티 쌀밥","amount_ko":"600g(1컵 분량)","note_ko":"지은 것","grams":600,"optional":false},
+{"name_ko":"고춧가루","amount_ko":"10g","note_ko":null,"grams":10,"optional":false},
+{"name_ko":"카레 가루","amount_ko":"20g","note_ko":null,"grams":20,"optional":false},
+{"name_ko":"국간장(연한 간장)","amount_ko":"2큰술(30ml)","note_ko":null,"grams":32,"optional":false},
+{"name_ko":"소금","amount_ko":"1큰술","note_ko":null,"grams":18,"optional":false},
+{"name_ko":"후추","amount_ko":"1큰술","note_ko":null,"grams":6,"optional":false}
+],"steps":["코팅 팬에 식용유와 참기름을 달궈요. 마늘과 쪽파를 넣고 향이 날 때까지 볶아요.","소고기와 닭고기를 넣고 저으며 1분, 노릇해질 때까지 익혀요.","숙주, 바스마티 쌀밥, 고춧가루, 카레 가루를 넣어요.","간장, 소금, 후추를 넣고 고루 섞일 때까지 볶아요."],"tips_ko":[],"servings":5,"minutes":40,"country":null,"level":"EASY","category":"COOKING","course":"RICE","adultOnly":false},
+{"id":"WB-dinuguanporkbloodstew","skip":false,"skipReason":null,"title_ko":"디누구안(필리핀 돼지 피 스튜)","summary_ko":"돼지 피와 고기를 식초와 함께 끓인 필리핀 전통 스튜예요. 진한 초콜릿 빛이라 '초콜릿 고기'라고도 하며, 보통 밥이나 푸토(찐 쌀 머핀)와 함께 먹어요.","ingredients":[
+{"name_ko":"돼지 목살(기름 포함, 뼈 없는 것)","amount_ko":"700g(3컵)","note_ko":"1.3cm 크기로 깍둑썰기","grams":700,"optional":false},
+{"name_ko":"라드(또는 땅콩기름)","amount_ko":"3큰술","note_ko":null,"grams":40,"optional":false},
+{"name_ko":"식초 물","amount_ko":"식초 ½컵(120ml) + 물 1컵(240ml) + 소금 1큰술","note_ko":"섞어서","grams":360,"optional":false},
+{"name_ko":"양파","amount_ko":"중간 크기 1개","note_ko":"껍질 벗겨 슬라이스","grams":150,"optional":false},
+{"name_ko":"돼지 피","amount_ko":"360ml(1½컵)","note_ko":"베트남·필리핀·서유럽 식료품점에서 구입","grams":360,"optional":false},
+{"name_ko":"마늘","amount_ko":"3쪽","note_ko":"으깨기","grams":15,"optional":false},
+{"name_ko":"할라피뇨","amount_ko":"2개","note_ko":"씨 빼고 다지기","grams":30,"optional":false}
+],"steps":["뚜껑 있는 큰 냄비에 돼지고기를 담고 식초 물을 부어요. 끓으면 불을 줄여요.","뚜껑을 덮고 1시간쯤, 고기가 부드러워질 때까지 끓여요. 국물이 마르지 않게 하고 필요하면 물을 더해요.","팬을 달궈 라드(또는 기름)를 넣어요.","기름이 충분히 달궈지면 양파와 마늘을 양파가 투명해질 때까지 볶아요. 불에서 내려요.","기름, 마늘, 양파를 고기 냄비에 넣고 5분 더 끓여요.","돼지 피를 푸드 프로세서에 갈아요.","피를 저으면서 고기에 조금씩 넣어요. 끓여요.","다진 고추를 넣고 뚜껑을 연 채로 원하는 농도가 될 때까지 소스를 졸여요. 뚜껑을 덮어 뜨겁게 내요."],"tips_ko":[],"servings":10,"minutes":120,"country":"PH","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-duckfriedrice","skip":false,"skipReason":null,"title_ko":"오리고기 볶음밥","summary_ko":"오리고기와 숙주, 고추를 넣고 버터와 참기름에 볶은 볶음밥이에요.","ingredients":[
+{"name_ko":"버터","amount_ko":"3큰술","note_ko":null,"grams":42,"optional":false},
+{"name_ko":"참기름","amount_ko":"2큰술(30ml)","note_ko":null,"grams":27,"optional":false},
+{"name_ko":"마늘","amount_ko":"3쪽","note_ko":"다지기","grams":15,"optional":false},
+{"name_ko":"붉은 고추","amount_ko":"2개","note_ko":"1cm 두께로 썰기","grams":30,"optional":false},
+{"name_ko":"풋고추","amount_ko":"2개","note_ko":"1cm 두께로 썰기","grams":30,"optional":false},
+{"name_ko":"쪽파(흰 부분만)","amount_ko":"3대","note_ko":"얇게 썰기","grams":20,"optional":false},
+{"name_ko":"숙주","amount_ko":"200g","note_ko":"뜨거운 물에 담가둔 것","grams":200,"optional":false},
+{"name_ko":"생 파슬리","amount_ko":"25g","note_ko":null,"grams":25,"optional":false},
+{"name_ko":"오리고기","amount_ko":"적당량","note_ko":"1cm 두께로 썰기","grams":null,"optional":false},
+{"name_ko":"밥","amount_ko":"600g","note_ko":"지은 것","grams":600,"optional":false},
+{"name_ko":"국간장(연한 간장)","amount_ko":"2큰술(30ml)","note_ko":null,"grams":32,"optional":false},
+{"name_ko":"하바네로","amount_ko":"1큰술","note_ko":"다진 것","grams":10,"optional":false},
+{"name_ko":"후추","amount_ko":"1큰술","note_ko":null,"grams":6,"optional":false},
+{"name_ko":"소금","amount_ko":"1½큰술","note_ko":null,"grams":27,"optional":false}
+],"steps":["코팅 팬에 버터와 참기름을 넣고 중강불로 달궈요. 마늘, 고추, 쪽파를 넣고 15초간 향이 날 때까지 볶아요.","오리고기, 숙주, 파슬리를 넣고 오리고기 색이 변할 때까지 저어요.","밥을 넣고, 간장, 하바네로, 후추, 소금을 차례로 넣고 고루 섞일 때까지 볶아요.","뜨거울 때 내요."],"tips_ko":[],"servings":5,"minutes":20,"country":null,"level":"EASY","category":"COOKING","course":"RICE","adultOnly":false},
+{"id":"WB-easyweddingsoup","skip":false,"skipReason":null,"title_ko":"간단 웨딩 수프","summary_ko":"이탈리안 웨딩 수프를 육수, 시금치, 소시지, 작은 파스타 네 가지만으로 간단히 만든 수프예요.","ingredients":[
+{"name_ko":"닭 육수","amount_ko":"6컵(1.4L)","note_ko":"고형 육수로 만들어도 돼요","grams":1440,"optional":false},
+{"name_ko":"물","amount_ko":"2컵(480ml)","note_ko":null,"grams":480,"optional":false},
+{"name_ko":"냉동 시금치","amount_ko":"280g(10oz 1봉지)","note_ko":null,"grams":280,"optional":false},
+{"name_ko":"매콤한 닭 소시지","amount_ko":"340g","note_ko":"익힌 것","grams":340,"optional":false},
+{"name_ko":"아치니 디 페페(작은 구슬 모양 파스타)","amount_ko":"3큰술","note_ko":null,"grams":40,"optional":false}
+],"steps":["큰 냄비에 육수와 물을 끓여요.","냉동 시금치를 넣어요.","소시지를 작게 썰어요.","소시지와 파스타를 수프에 넣어요.","다시 끓으면 10분 끓여요."],"tips_ko":["매콤한 소시지가 은은한 풍미를 더해 따로 양념하지 않아도 돼요. 소시지 종류를 바꾸면 수프 맛이 크게 달라져요.","직접 만든 닭 육수를 쓰면 소금이 필요할 수 있어요. 고형 육수는 이미 많이 짜요."],"servings":8,"minutes":20,"country":"US","level":"EASY","category":"COOKING","course":"SOUP","adultOnly":false},
+{"id":"WB-eggrice","skip":false,"skipReason":null,"title_ko":"에그 라이스(인도식 달걀밥)","summary_ko":"밥에 양파, 풋고추, 생강, 마늘, 향신료와 달걀을 넣어 볶은 인도식 볶음밥이에요.","ingredients":[
+{"name_ko":"쌀","amount_ko":"250g(2컵)","note_ko":"씻지 않은 생쌀","grams":250,"optional":false},
+{"name_ko":"양파","amount_ko":"작은 것 1개(골프공보다 약간 큰 크기)","note_ko":"다지기","grams":60,"optional":false},
+{"name_ko":"풋고추","amount_ko":"중간 크기 2개","note_ko":"다지기","grams":30,"optional":false},
+{"name_ko":"생강 페이스트","amount_ko":"1작은술","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"마늘 페이스트","amount_ko":"1작은술","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"향신료 가루(계피 스틱 ½ : 카다멈 3개 : 정향 6개 비율)","amount_ko":"¼작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"소금","amount_ko":"1작은술","note_ko":null,"grams":6,"optional":false},
+{"name_ko":"달걀","amount_ko":"2개","note_ko":"풀기","grams":100,"optional":false}
+],"steps":["밥을 지어 따로 둬요.","팬에 양파와 풋고추를 중불에서 함께 부드럽게 볶아요.","생강과 마늘 페이스트를 넣어요.","밥을 넣고 전체를 잘 섞어요.","소금과 향신료 가루를 넣어요.","푼 달걀을 넣고 저어요.","전체가 잘 섞일 때까지 익혀요."],"tips_ko":[],"servings":2,"minutes":30,"country":"IN","level":"MEDIUM","category":"COOKING","course":"RICE","adultOnly":false},
+{"id":"WB-espressobrownies","skip":true,"skipReason":"조리 순서에 버터·코코아·에스프레소 가루 사용 단계가 빠짐","title_ko":null,"summary_ko":null,"ingredients":[],"steps":[],"tips_ko":[],"servings":null,"minutes":null,"country":null,"level":null,"category":null,"course":null,"adultOnly":false},
+{"id":"WB-etonmess","skip":false,"skipReason":null,"title_ko":"이튼 메스","summary_ko":"딸기, 머랭 조각, 크림을 섞어 내는 영국식 디저트예요. 이튼 칼리지 시상식 피크닉에서 먹는 전통이 있어요.","ingredients":[
+{"name_ko":"머랭","amount_ko":"중간 크기 4개","note_ko":null,"grams":80,"optional":false},
+{"name_ko":"더블 크림(생크림)","amount_ko":"280ml","note_ko":null,"grams":280,"optional":false},
+{"name_ko":"슈거 파우더","amount_ko":"50g","note_ko":null,"grams":50,"optional":false},
+{"name_ko":"바닐라 에센스","amount_ko":"10ml(1큰술)","note_ko":null,"grams":10,"optional":false},
+{"name_ko":"그릭 요거트","amount_ko":"150ml","note_ko":null,"grams":150,"optional":false},
+{"name_ko":"딸기","amount_ko":"500g","note_ko":null,"grams":500,"optional":false}
+],"steps":["딸기를 씻어 꼭지를 따고 반으로 잘라요.","머랭을 너무 작지 않게 부숴서 볼에 담아요.","볼에 생크림, 바닐라 에센스, 슈거 파우더를 넣고 적당히 단단하게 휘핑해요.","휘핑크림, 요거트, 딸기, 머랭을 섞어요. 머랭이 너무 잘게 부서지지 않게 주의해요.","그릇에 담아 내요."],"tips_ko":[],"servings":4,"minutes":10,"country":"GB","level":"EASY","category":"COOKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-ergonsalsa","skip":false,"skipReason":null,"title_ko":"에아르곤 살사(저염 핫소스)","summary_ko":"생 할라피뇨, 마늘, 식초, 토마토 페이스트를 섞은 저염 핫소스예요. 브로콜리, 당근, 셀러리 같은 채소와 잘 어울려요.","ingredients":[
+{"name_ko":"생 할라피뇨","amount_ko":"4개","note_ko":null,"grams":60,"optional":false},
+{"name_ko":"증류 식초(흰 식초)","amount_ko":"4큰술(60ml)","note_ko":null,"grams":60,"optional":false},
+{"name_ko":"다진 마늘","amount_ko":"4큰술","note_ko":null,"grams":40,"optional":false},
+{"name_ko":"무가염 토마토 페이스트","amount_ko":"340g(12oz 1캔)","note_ko":null,"grams":340,"optional":false}
+],"steps":["할라피뇨를 가로로 얇게 썰어 작은 용기에 담아요.","마늘, 식초, 토마토 페이스트를 넣어요.","저어서 내요."],"tips_ko":["더 맵게 하려면 할라피뇨 4개 대신 세라노 고추 4개를 쓰세요.","하바네로 버전은 다진 하바네로 2개를 쓰고 토마토 페이스트를 340g에서 510g으로 늘려요. 조심하세요.","시금치, 고수, 후추, 다진 양파 등을 더해 입맛대로 바꿀 수 있어요.","고추, 식초, 마늘을 미리 섞어 밀폐 용기에 담아 냉장고에서 며칠 보관할 수 있어요. 완성한 소스는 닫은 용기에 담아 일주일에서 열흘 정도 냉장 보관해요.","고추를 다진 뒤에는 눈, 코, 입을 만지지 않도록 조심하고 손을 깨끗이 씻어요. 통증이 아주 심할 수 있어요."],"servings":4,"minutes":5,"country":null,"level":"EASY","category":"COOKING","course":"SAUCE","adultOnly":false}
+]

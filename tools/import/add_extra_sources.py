@@ -7,6 +7,8 @@
 - eat_school_meals.csv     aT 학교급식전자조달시스템 「공공급식 요리별 요리방법 및 1인당 제공량」 64건 — 이용허락범위 제한 없음
                            (재료·순서가 없는 팁 자료라 레시피로 만들지 않고, 같은 이름의 레시피에 '급식 팁'·1인 제공량·급식 메뉴 테마를 붙인다)
 - maff_ko.json             일본 농림수산성 「うちの郷土料理」 한국어 정리본 — 公共データ利用規約 第1.0版(PDL1.0), 출처·가공 표시
+- mafra_recipe.json        농림수산식품교육문화정보원 레시피 기본·재료·과정정보(fetch_mafra_recipe.py) — 이용허락범위 제한 없음.
+                           이미 있는 레시피와 이름이 같으면 뺀다.
 결과: public-recipes.json 의 sources·summary·recipes 에 KFI·MAFF 를 넣고(다시 돌려도 같은 결과), 급식 팁을 붙인다.
 사진은 쓰지 않는다(일본 자료 사진은 제3자 권리가 섞여 있음).
 """
@@ -41,6 +43,17 @@ MAFF = OrderedDict([("key", "MAFF"), ("kind", "PUBLIC_DATA"), ("name", "農林�
 RDA = OrderedDict([("key", "RDA"), ("kind", "PUBLIC_DATA"), ("name", "농촌진흥청 국립식량과학원 농식품 이달의 식재료"),
                    ("url", "https://www.data.go.kr/data/15168024/openapi.do"), ("license", "공공데이터 이용허락범위 제한 없음(출처 표시)"),
                    ("attribution", "농촌진흥청 국립식량과학원 「농식품 이달의 식재료」 오픈API(레시피·사진), 공공데이터포털(data.go.kr/data/15168024)")])
+MAFRA = OrderedDict([("key", "MAFRA"), ("kind", "PUBLIC_DATA"), ("name", "농림수산식품교육문화정보원 레시피 기본·재료·과정정보"),
+                     ("url", "https://www.data.go.kr/data/15057205/openapi.do"), ("license", "공공데이터 이용허락범위 제한 없음(출처 표시)"),
+                     ("attribution", "농림수산식품교육문화정보원 「레시피 기본정보·재료정보·과정정보」 오픈API, 농식품 공공데이터 포털(data.mafra.go.kr) / 공공데이터포털(data.go.kr/data/15057205·15058981·15056535)")])
+WIKIBOOKS = OrderedDict([("key", "WIKIBOOKS"), ("kind", "OPEN_LICENSE"), ("name", "Wikibooks Cookbook"),
+                         ("url", "https://en.wikibooks.org/wiki/Cookbook:Table_of_Contents"),
+                         ("license", "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요"),
+                         ("attribution", "Wikibooks Cookbook 기여자(en.wikibooks.org), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)")])
+USDA = OrderedDict([("key", "USDA"), ("kind", "PUBLIC_DOMAIN"), ("name", "USDA MyPlate Kitchen"),
+                    ("url", "https://www.myplate.gov/myplate-kitchen/recipes"),
+                    ("license", "미국 연방정부 저작물 — 퍼블릭 도메인(17 U.S.C. §105)"),
+                    ("attribution", "미국 농무부(USDA) MyPlate Kitchen 레시피(myplate.gov, 2026-01 폐쇄 — Internet Archive 보관본)를 솥담이 한국어로 옮김. USDA가 솥담을 보증하지 않아요.")])
 MAFF_PREF_KO = {
     "hokkaido": "홋카이도", "aomori": "아오모리현", "iwate": "이와테현", "miyagi": "미야기현", "akita": "아키타현", "yamagata": "야마가타현",
     "fukushima": "후쿠시마현", "ibaraki": "이바라키현", "tochigi": "도치기현", "gunma": "군마현", "saitama": "사이타마현", "chiba": "지바현",
@@ -381,10 +394,269 @@ def rda_records(existing_titles: set[str]) -> tuple[list[dict], int]:
     return recs, dup
 
 
+MAFRA_COUNTRY = {"한식": "KR", "중국": "CN", "일본": "JP", "이탈리아": "IT"}  # 서양·퓨전·동남아시아는 나라를 정할 수 없어 ZZ(기타)
+MAFRA_COURSE = {"밥": "RICE", "국": "SOUP", "찌개/전골/스튜": "SOUP", "떡/한과": "DESSERT", "양념장": "SAUCE", "빵/과자": "BREAD", "음료": "DRINK"}
+MAFRA_MAIN = {"만두/면류", "도시락/간식", "양식", "그라탕/리조또", "샌드위치/햄버거", "피자"}  # 제목으로 못 정하면 MAIN
+MAFRA_LEVEL = {"초보환영": "EASY", "보통": "MEDIUM", "어려움": "CHALLENGE"}
+
+
+def mafra_records(existing_titles: set[str]) -> tuple[list[dict], int, int]:
+    """농식품 공공데이터 포털 레시피 3종(fetch_mafra_recipe.py → extra/mafra_recipe.json). 같은 이름이 이미 있으면 뺀다."""
+    path = os.path.join(EXTRA, "mafra_recipe.json")
+    if not os.path.isfile(path):
+        return [], 0, 0
+    data = json.load(open(path, encoding="utf-8"))["recipes"]
+    recs, dup, skip = [], 0, 0
+    for d in data:
+        b = d["basic"]
+        rid = int(b["RECIPE_ID"])
+        title = re.sub(r"\s+", " ", b.get("RECIPE_NM_KO") or "").strip()
+        if not title:
+            skip += 1
+            continue
+        if norm(title) in existing_titles:
+            dup += 1
+            continue
+        existing_titles.add(norm(title))
+        ings = []
+        for i in d["ingredients"]:
+            name = re.sub(r"\s+", " ", i.get("IRDNT_NM") or "").strip()
+            if not name or len(name) > 40 or name.count("(") != name.count(")"):
+                continue
+            amt = re.sub(r"\s+", " ", i.get("IRDNT_CPCTY") or "").strip()
+            g = P.grams_of(name, amt) if amt else None
+            ings.append({"name": name, "amount": amt or None, "grams": g if g is None or g < 20000 else None, "note": None,
+                         "group": (i.get("IRDNT_TY_NM") or "").strip() or None})
+        steps, tips = [], []
+        for s in d["steps"]:
+            text = P.clean_step(s.get("COOKING_DC"))
+            if not text:
+                continue
+            step = {"text": text[:1800]}
+            tm = P.step_timer(text)
+            if tm:
+                step["timerSeconds"] = tm
+            steps.append(step)
+            tip = P.clean_step(s.get("STEP_TIP"))
+            if tip:
+                tips.append(("팁: " + tip)[:300])
+        if not ings or not steps:
+            skip += 1
+            continue
+        ty = (b.get("TY_NM") or "").strip()
+        guess = P.course_other(title)
+        course = MAFRA_COURSE.get(ty) or ("MAIN" if ty in MAFRA_MAIN and guess == "SIDE" else guess)
+        method = P.method_from_text(" ".join(s["text"] for s in steps))
+        tm = re.fullmatch(r"\s*(\d+)\s*분\s*", b.get("COOKING_TIME") or "")
+        minutes = int(tm.group(1)) if tm and 0 < int(tm.group(1)) <= 24 * 60 else None
+        sv = re.fullmatch(r"\s*(\d+)\s*인분\s*", b.get("QNT") or "")
+        servings = int(sv.group(1)) if sv and 0 < int(sv.group(1)) <= 50 else None
+        kc = re.fullmatch(r"\s*(\d+)\s*kcal\s*", (b.get("CALORIE") or "").lower())
+        kcal = int(kc.group(1)) if kc and 0 < int(kc.group(1)) < 5000 else None
+        if b.get("PC_NM"):
+            tips.append(f"원문 예상 재료비: {b['PC_NM'].strip()}")
+        if servings is None:
+            tips.append("원문에 몇 인분인지 적혀 있지 않아 2인분으로 두었어요.")
+        est = minutes is None
+        if est:
+            minutes = P.estimate_minutes(method, steps, len(ings))
+        summary = re.sub(r"\s+", " ", b.get("SUMRY") or "").strip() or None
+        rec = OrderedDict([
+            ("originalId", f"KR-MAFRA-{rid:04d}"), ("sourceKey", "MAFRA"), ("title", title), ("summary", summary),
+            ("country", MAFRA_COUNTRY.get((b.get("NATION_NM") or "").strip(), "ZZ")), ("category", P.category_of(title)), ("course", course),
+            ("cookingMethod", method), ("level", MAFRA_LEVEL.get((b.get("LEVEL_NM") or "").strip()) or P.level_of(len(ings), len(steps), minutes, method)),
+            ("minutes", minutes), ("minutesEstimated", est), ("servings", servings or 2), ("officialKcal", kcal), ("adultOnly", False), ("cover", None),
+            ("ingredients", ings), ("steps", steps), ("tips", tips[:8]), ("region", None), ("themes", []),
+        ])
+        recs.append(finish(rec, MAFRA, url="https://www.data.go.kr/data/15057205/openapi.do"))
+    return recs, dup, skip
+
+
+def load_ko(folder: str) -> dict:
+    """번역 결과 폴더(out-*.json, TRANSLATION_SPEC.md 모양) → id별"""
+    out = {}
+    path = os.path.join(EXTRA, folder)
+    if not os.path.isdir(path):
+        return out
+    for f in sorted(os.listdir(path)):
+        if f.startswith("out-") and f.endswith(".json"):
+            for t in json.load(open(os.path.join(path, f), encoding="utf-8")):
+                if isinstance(t, dict) and t.get("id"):
+                    out[str(t["id"])] = t
+    return out
+
+
+PLAIN = [(re.compile(r"증류\s*(?:흰\s*|백\s*)?식초"), "흰 식초"), (re.compile(r"증류수"), "정제수")]
+
+
+def plain_words(rec: dict) -> None:
+    """'distilled vinegar/water' 직역(증류 식초·증류수)은 우리말로 흔히 쓰는 이름으로 — 서버 안전 규칙('증류' = 집에서 술 내리기)과도 겹치지 않게"""
+    def fix(s):
+        if not isinstance(s, str):
+            return s
+        for pat, rep in PLAIN:
+            s = pat.sub(rep, s)
+        return s
+    rec["title"], rec["summary"] = fix(rec["title"]), fix(rec.get("summary"))
+    for i in rec["ingredients"]:
+        i["name"], i["note"], i["amount"] = fix(i["name"]), fix(i.get("note")), fix(i.get("amount"))
+    for s in rec["steps"]:
+        s["text"] = fix(s["text"])
+    rec["tips"] = [fix(t) for t in rec.get("tips") or []]
+
+
+def translated(src: dict, tr: dict, meta: dict, original_id: str, url: str, attribution: str | None = None) -> tuple[dict | None, str | None]:
+    """영어 원문 + 번역 → 공개 레시피 한 건(prepare_public_recipes.world_record 규칙 그대로)"""
+    if tr.get("skip"):
+        return None, "TRANSLATOR_SKIP"
+    r = {"recipe_id": original_id, "title": src["title"], "servings": str(src.get("servings") or ""), "cuisine": "",
+         "ingredients_raw": "\n".join(src["ingredients"]), "steps": [{"order": i, "text": s} for i, s in enumerate(src["steps"], 1)]}
+    rec, why = P.world_record(r, tr, dict(meta, language="en"))
+    if rec is None:
+        return None, why
+    rec.pop("_image", None)
+    plain_words(rec)
+    original = rec.pop("_original")
+    rec["tips"] = rec["tips"][:6]
+    rec["region"], rec["themes"] = None, []
+    rec["original"] = original
+    m = dict(meta)
+    if attribution:
+        m["attribution"] = attribution
+    return finish(rec, m, original_language="en", url=url), None
+
+
+def wikibooks_records(existing: set[str]) -> tuple[list[dict], OrderedDict]:
+    path = os.path.join(EXTRA, "wikibooks.json")
+    if not os.path.isfile(path):
+        return [], OrderedDict()
+    src = json.load(open(path, encoding="utf-8"))["recipes"]
+    ko = load_ko("wikibooks_ko")
+    recs, why = [], OrderedDict()
+    for s in src:
+        t = ko.get(s["id"])
+        if t is None:
+            why["NOT_TRANSLATED"] = why.get("NOT_TRANSLATED", 0) + 1
+            continue
+        attribution = (f"Wikibooks Cookbook 「{s['title']}」 기여자(편집 기록: {s['history']}), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)")
+        rec, w = translated(s, t, WIKIBOOKS, "WB-" + s["id"][3:], s["url"], attribution)
+        if rec and norm(rec["title"]) in existing:
+            rec, w = None, "DUPLICATE_TITLE"
+        if rec is None:
+            why[w] = why.get(w, 0) + 1
+            continue
+        existing.add(norm(rec["title"]))
+        recs.append(rec)
+    return recs, why
+
+
+USDA_FEDERAL = re.compile(r"(?i)\b(usda|u\.s\. department of agriculture|food and nutrition service|fns|cnpp|myplate|snap-ed connection|"
+                          r"team nutrition|what'?s cooking|mixing bowl|food distribution program|fdpir|child nutrition|"
+                          r"national institutes of health|nih|nhlbi|cdc|centers for disease control|fruits? & veggies more matters|"
+                          r"food and drug administration|fda|dietary guidelines|department of health and human services|hhs)\b")
+USDA_NONFED = re.compile(r"(?i)\b(university|extension|college|state of|department of health(?! and human)|county|inc\.?|llc|"
+                         r"association|council|foundation|commission|board|farms?|company|corporation|kitchen\b(?! myplate)|"
+                         r"partners?|partnership|created by|member of|sponsored|submitted by|contributed by|network|newsletter|healthcare|hospital|goya)")
+
+
+def usda_federal(source: str | None) -> bool:
+    """'Source:' 줄이 연방기관만 가리킬 때만(주·대학·민간 파트너가 만든 레시피는 권리가 달라 뺀다)"""
+    s = source or ""
+    return bool(USDA_FEDERAL.search(s)) and not USDA_NONFED.search(s)
+
+
+def serving_ko(text: str) -> str:
+    """USDA 1인분 표기 → 우리말. '1/4 of recipe (467g)' → '전체의 1/4(467g)'. 다른 말이 섞이면 원문을 그대로 붙인다"""
+    t = (text or "").strip()
+    if not re.search(r"[A-Za-z/]", t):
+        return ""  # '1'처럼 숫자만이면 알릴 것이 없다
+    frac = re.search(r"(\d+/\d+)\s+(?:of\s+)?(?:the\s+)?recipe", t, re.I)
+    grams = re.search(r"\((\d+(?:\.\d+)?)\s*g\)", t)
+    rest = re.sub(r"\(?\d+(?:\.\d+)?\s*g\)?|(\d+/\d+)\s+(?:of\s+)?(?:the\s+)?recipe|[\s,()]", "", t, flags=re.I)
+    if frac and not rest:
+        return f"전체의 {frac.group(1)}" + (f"({grams.group(1)}g)" if grams else "")
+    if frac:
+        return f"전체의 {frac.group(1)}" + (f"({grams.group(1)}g)" if grams else "") + f" — 원문: {t}"
+    return f"원문: {t}"
+
+
+def usda_records(existing: set[str]) -> tuple[list[dict], OrderedDict]:
+    path = os.path.join(EXTRA, "usda_myplate.json")
+    if not os.path.isfile(path):
+        return [], OrderedDict()
+    src = json.load(open(path, encoding="utf-8"))["recipes"]
+    ko = load_ko("usda_ko")
+    recs, why = [], OrderedDict()
+    for s in src:
+        if not usda_federal(s.get("source")):
+            why["NON_FEDERAL_SOURCE"] = why.get("NON_FEDERAL_SOURCE", 0) + 1
+            continue
+        t = ko.get("US-" + s["slug"])
+        if t is None:
+            why["NOT_TRANSLATED"] = why.get("NOT_TRANSLATED", 0) + 1
+            continue
+        serv = re.search(r"\d+", (s.get("details") or {}).get("Makes") or "")
+        src2 = {"title": s["title"], "servings": serv.group(0) if serv else "", "ingredients": [i["text"] + (f" ({i['note']})" if i.get("note") else "") for i in s["ingredients"]],
+                "steps": s["steps"]}
+        att = USDA["attribution"] + (f" 원 출처 표기: {s['source'].replace(chr(10), ' / ')}" if s.get("source") else "")
+        rec, w = translated(src2, t, USDA, "US-USDA-" + s["slug"], s["url"], att)
+        if rec and norm(rec["title"]) in existing:
+            rec, w = None, "DUPLICATE_TITLE"
+        if rec is None:
+            why[w] = why.get(w, 0) + 1
+            continue
+        n = s.get("nutrition") or {}
+        def num(k):
+            m = re.match(r"\s*([\d.]+)", n.get(k) or "")
+            return float(m.group(1)) if m else None
+        kcal = num("total_calories")
+        if kcal and 0 < kcal < 5000:
+            rec["officialKcal"] = int(round(kcal))
+            rec["officialNutrition"] = OrderedDict([("kcal", int(round(kcal))), ("carbs", num("carbohydrates")), ("protein", num("protein")),
+                                                     ("fat", num("total_fat")), ("sodiumMg", int(round(num("sodium"))) if num("sodium") is not None else None)])
+            if s.get("servingSize"):
+                if serving_ko(s["servingSize"]):
+                    rec["tips"] = (rec["tips"] + [f"USDA 1인분 기준: {serving_ko(s['servingSize'])}"])[:7]
+            rec.pop("hash", None)
+            rec["hash"] = P.content_hash(rec)
+        existing.add(norm(rec["title"]))
+        recs.append(rec)
+    return recs, why
+
+
+MFDS_NA_TIP = "저감 조리 팁(식약처): "
+MFDS_TAG = "식약처 분류 태그: "
+
+
+def enrich_mfds(recipes: list[dict]) -> int:
+    """식약처 레시피(KR-MFDS-<RCP_SEQ>)에 COOKRCP01 의 1인분 공식 영양·저감 조리 팁·해시태그를 붙인다(fetch_mfds_cookrcp01.py 결과가 있을 때만).
+    다시 돌려도 같은 결과가 되게, 예전에 붙인 팁을 먼저 지운다."""
+    path = os.path.join(EXTRA, "mfds_cookrcp01.json")
+    if not os.path.isfile(path):
+        return 0
+    by = {r["seq"]: r for r in json.load(open(path, encoding="utf-8"))["recipes"]}
+    n = 0
+    for rec in recipes:
+        m = re.fullmatch(r"KR-MFDS-(\d+)", rec["originalId"]) if rec["sourceKey"] == "MFDS" else None
+        if not m or int(m.group(1)) not in by:
+            continue
+        s = by[int(m.group(1))]
+        rec["tips"] = [t for t in rec.get("tips") or [] if not (t.startswith(MFDS_NA_TIP) or t.startswith(MFDS_TAG))]
+        if s.get("naTip"):
+            rec["tips"].append(MFDS_NA_TIP + re.sub(r"\s+", " ", s["naTip"])[:300])
+        if s.get("hashtag"):
+            rec["tips"].append(MFDS_TAG + s["hashtag"][:60])
+        if s.get("kcal") and 0 < s["kcal"] < 5000:
+            rec["officialNutrition"] = OrderedDict([("kcal", int(round(s["kcal"]))), ("carbs", s.get("carbs")), ("protein", s.get("protein")),
+                                                     ("fat", s.get("fat")), ("sodiumMg", int(round(s["sodiumMg"])) if s.get("sodiumMg") is not None else None)])
+        n += 1
+    return n
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     doc = json.load(open(OUT, encoding="utf-8"), object_pairs_hook=OrderedDict)
-    keep = [r for r in doc["recipes"] if r["sourceKey"] not in ("KFI", "MAFF", "SOTDAM_SCHOOL", "WIKIM", "RDA")]
+    keep = [r for r in doc["recipes"] if r["sourceKey"] not in ("KFI", "MAFF", "SOTDAM_SCHOOL", "WIKIM", "RDA", "MAFRA", "USDA", "WIKIBOOKS")]
     kfi, maff = kfi_records(), maff_records()
     school = authored_records("sotdam_school.json", SOTDAM_SCHOOL, "KR-SOTDAM-SCHOOL-", ["SCHOOL"])
     wikim_src = {str(x["seq"]): x for x in json.load(open(os.path.join(EXTRA, "wikim_kimchi_facts.json"), encoding="utf-8"))}         if os.path.isfile(os.path.join(EXTRA, "wikim_kimchi_facts.json")) else {}
@@ -393,13 +665,23 @@ def main() -> int:
                               region_of=lambda d: kr_region((wikim_src.get(str(d["key"])) or {}).get("region")))
     titles = {norm(r["title"]) for r in keep + kfi + school + kimchi if r.get("country") == "KR"}
     rda, rda_dup = rda_records(titles)
-    recipes = keep + kfi + maff + school + kimchi + rda
-    matched, missing = apply_school(recipes)
+    # 농식품 포털 레시피는 한식이 아닌 것도 있어 모든 기존 레시피 이름과 겹치는지 본다
+    all_titles = {norm(r["title"]) for r in keep + kfi + maff + school + kimchi + rda}
+    mafra, mafra_dup, mafra_skip = mafra_records(all_titles)
+    # 급식 팁은 농식품 포털 레시피를 넣기 전 목록에만 붙인다(이름이 같은 새 레시피로 기존 팁이 옮겨 가지 않게)
+    matched, missing = apply_school(keep + kfi + maff + school + kimchi + rda)
+    # 영어 원문을 옮긴 레시피(USDA 먼저 — 퍼블릭 도메인이라 같은 이름이면 USDA를 남긴다). 이름 겹침은 모든 레시피 기준
+    taken = {norm(r["title"]) for r in keep + kfi + maff + school + kimchi + rda + mafra}
+    usda, usda_why = usda_records(taken)
+    wiki, wiki_why = wikibooks_records(taken)
+    recipes = keep + kfi + maff + school + kimchi + rda + mafra + usda + wiki
+    mfds_enriched = enrich_mfds(recipes)
     for r in recipes:  # 급식 팁이 바뀐 레시피의 해시 다시
         r.pop("hash", None)
         r["hash"] = P.content_hash(r)
     recipes.sort(key=lambda r: r["originalId"])
-    doc["sources"] = [s for s in doc["sources"] if s["key"] not in ("KFI", "MAFF", "EAT", "SOTDAM_SCHOOL", "WIKIM", "RDA")] + [KFI, MAFF, EAT, SOTDAM_SCHOOL, WIKIM, RDA]
+    doc["sources"] = [s for s in doc["sources"] if s["key"] not in ("KFI", "MAFF", "EAT", "SOTDAM_SCHOOL", "WIKIM", "RDA", "MAFRA", "USDA", "WIKIBOOKS")] + [KFI, MAFF, EAT, SOTDAM_SCHOOL, WIKIM, RDA] \
+        + ([MAFRA] if mafra else []) + ([USDA] if usda else []) + ([WIKIBOOKS] if wiki else [])
     if school:
         doc["summary"]["SOTDAM_SCHOOL"] = OrderedDict([("input", len(school)), ("kept", len(school)), ("droppedDuplicates", 0), ("skipped", OrderedDict())])
     if kimchi:
@@ -413,6 +695,15 @@ def main() -> int:
                                          ("skipped", OrderedDict([("NO_MATCHING_RECIPE", len(missing))]) if missing else OrderedDict())])
     if rda:
         doc["summary"]["RDA"] = OrderedDict([("input", len(rda) + rda_dup), ("kept", len(rda)), ("droppedDuplicates", rda_dup), ("skipped", OrderedDict())])
+    doc["summary"].pop("MAFRA", None)
+    if mafra:
+        doc["summary"]["MAFRA"] = OrderedDict([("input", len(mafra) + mafra_dup + mafra_skip), ("kept", len(mafra)), ("droppedDuplicates", mafra_dup),
+                                               ("skipped", OrderedDict([("NO_INGREDIENTS_OR_STEPS", mafra_skip)]) if mafra_skip else OrderedDict())])
+    for key, got, why in (("USDA", usda, usda_why), ("WIKIBOOKS", wiki, wiki_why)):
+        doc["summary"].pop(key, None)
+        if got:
+            doc["summary"][key] = OrderedDict([("input", len(got) + sum(why.values())), ("kept", len(got)),
+                                               ("droppedDuplicates", why.pop("DUPLICATE_TITLE", 0)), ("skipped", why)])
     doc["recipes"] = recipes
     head = {k: v for k, v in doc.items() if k != "recipes"}
     body = json.dumps(head, ensure_ascii=False, indent=1)[:-2]
@@ -421,6 +712,8 @@ def main() -> int:
     open(OUT, "w", encoding="utf-8", newline="\n").write(text)
     print(f"KFI {len(kfi)} · MAFF {len(maff)} · 솥담 급식 {len(school)} · 김치 {len(kimchi)} · 급식 팁 붙임 {matched} · 맞는 레시피 없음 {len(missing)}: {', '.join(missing)}")
     print(f"농진청 이달의 식재료 {len(rda)} (같은 이름이라 뺌 {rda_dup})")
+    print(f"농식품 포털 레시피 {len(mafra)} (같은 이름이라 뺌 {mafra_dup} · 재료·과정 없음 {mafra_skip})")
+    print(f"USDA {len(usda)} {dict(usda_why)} · Wikibooks {len(wiki)} {dict(wiki_why)} · 식약처 영양·팁 보강 {mfds_enriched}")
     print(f"합계 {len(recipes)}")
     return 0
 

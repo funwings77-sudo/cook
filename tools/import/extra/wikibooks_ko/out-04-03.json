@@ -1,0 +1,1426 @@
+[
+ {
+  "id": "WB-chocolatefudge",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "초콜릿 퍼지",
+  "summary_ko": "미국에서 특히 연휴철에 즐겨 만드는 진한 전통 초콜릿 캔디예요.",
+  "ingredients": [
+   {
+    "name_ko": "설탕",
+    "amount_ko": "2½컵(550g)",
+    "note_ko": null,
+    "grams": 550,
+    "optional": false
+   },
+   {
+    "name_ko": "마가린 또는 버터",
+    "amount_ko": "½컵(125g)",
+    "note_ko": null,
+    "grams": 125,
+    "optional": false
+   },
+   {
+    "name_ko": "무가당 연유(에바포레이티드 밀크)",
+    "amount_ko": "⅔컵(160ml)",
+    "note_ko": null,
+    "grams": 160,
+    "optional": false
+   },
+   {
+    "name_ko": "마시멜로 크림",
+    "amount_ko": "1병(200g)",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "세미스위트 초콜릿 칩",
+    "amount_ko": "2컵(160g)",
+    "note_ko": null,
+    "grams": 160,
+    "optional": false
+   },
+   {
+    "name_ko": "호두",
+    "amount_ko": "¾컵(75g)",
+    "note_ko": "다지기",
+    "grams": 75,
+    "optional": false
+   },
+   {
+    "name_ko": "바닐라",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "23cm 정사각 팬이나 33×23cm 팬에 포일을 가장자리 밖으로 늘어지게 깔고 포일에 버터를 발라요.",
+   "큰 냄비에 설탕, 마가린, 연유를 넣고 중불에서 계속 저으며 끓여요.",
+   "5분 동안 계속 저은 뒤 불에서 내려요.",
+   "마시멜로 크림과 초콜릿 칩을 넣고 매끈해질 때까지 섞어요. 호두와 바닐라를 넣고 섞어요.",
+   "버터 바른 포일 팬에 부어 상온으로 식혀요.",
+   "퍼지에 36~48칸으로 칼금을 내요. 단단해질 때까지 냉장해요.",
+   "포일을 들어 올려 팬에서 꺼내고 옆의 포일을 벗겨요. 큰 칼로 칼금을 따라 잘라요. 냉장 보관해요."
+  ],
+  "tips_ko": [],
+  "servings": 40,
+  "minutes": 45,
+  "country": "US",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-chocolatejalapenotruffles",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "초콜릿 할라피뇨 트러플",
+  "summary_ko": "진한 초콜릿 가나슈에 구운 할라피뇨를 넣어 달콤함과 매운맛이 어우러지는 트러플이에요.",
+  "ingredients": [
+   {
+    "name_ko": "인스턴트 커피 가루",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "끓는 물",
+    "amount_ko": "¼컵(60ml)",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "고급 세미스위트 초콜릿",
+    "amount_ko": "280g",
+    "note_ko": "작은 조각 또는 칩",
+    "grams": 280,
+    "optional": false
+   },
+   {
+    "name_ko": "고급 무염 버터",
+    "amount_ko": "10큰술(140g)",
+    "note_ko": "차갑게, 작게 썰기",
+    "grams": 140,
+    "optional": false
+   },
+   {
+    "name_ko": "할라피뇨",
+    "amount_ko": "2~3개",
+    "note_ko": "구워 껍질과 씨를 제거하고 곱게 다지기(고무장갑 착용)",
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "무가당 코코아 가루",
+    "amount_ko": "½컵(120ml)",
+    "note_ko": "접시에 체 쳐 두기",
+    "grams": 45,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "1쿼트(약 1리터) 금속 볼에 커피를 물에 녹여요.",
+   "초콜릿을 넣고 약하게 끓는 물 냄비 위에 올려요.",
+   "초콜릿이 완전히 부드러워지되 뜨겁지 않을 때 불에서 내려 매끈해질 때까지 저어요.",
+   "차가운 버터를 한 조각씩 넣으며 휘저어요. 앞의 조각이 거의 흡수되면 다음 조각을 넣어요.",
+   "핸드 믹서로 크림처럼 될 때까지 약 10분 저어요.",
+   "몇 분 더 저어 식혀요. 스탠드 믹서의 휘퍼로 해도 돼요.",
+   "할라피뇨 절반을 넣고 맛을 봐요. 취향에 맞게 더 넣어요. 시간이 지나면 매운맛이 더 강해지니 단맛과 매운맛의 균형을 맞춰요.",
+   "작고 깊은 용기에 긁어 담고 표면에 랩을 붙여요. 완전히 굳도록 하룻밤 냉장해요.",
+   "작은 공 모양으로 떠서 코코아 가루에 굴려요.",
+   "낼 때까지 냉장 보관해요."
+  ],
+  "tips_ko": [
+   "다진 피스타치오, 아몬드, 마카다미아에 굴려도 좋아요."
+  ],
+  "servings": 36,
+  "minutes": 60,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-chunkyguacamole",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "청키 과카몰리",
+  "summary_ko": "으깨지 않고 깍둑 썰어 만든 아보카도에 신선한 살사를 버무린 간단한 과카몰리예요.",
+  "ingredients": [
+   {
+    "name_ko": "잘 익은 아보카도",
+    "amount_ko": "3개",
+    "note_ko": "껍질 벗겨 깍둑썰기",
+    "grams": 450,
+    "optional": false
+   },
+   {
+    "name_ko": "라임즙",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "살사 프레스카",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 240,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "아보카도 껍질을 벗겨 깍둑썰기해요.",
+   "아보카도에 라임즙을 뿌려요.",
+   "살사 프레스카를 넣고 버무려요."
+  ],
+  "tips_ko": [
+   "바로 내지 않을 때는 그릇에 아보카도 씨를 넣고 랩으로 꼭 싸서 냉장하면 갈변을 막아요."
+  ],
+  "servings": 6,
+  "minutes": 30,
+  "country": "MX",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-churriindianyogurtherbsauce",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "추리(인도식 요거트 허브 소스)",
+  "summary_ko": "민트, 고수, 생강, 청양고추를 갈아 요거트와 버터밀크에 섞은 인도식 소스예요.",
+  "ingredients": [
+   {
+    "name_ko": "커민 씨",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "민트",
+    "amount_ko": "10g",
+    "note_ko": "다지기",
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "고수잎",
+    "amount_ko": "15g",
+    "note_ko": "다지기",
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "생강",
+    "amount_ko": "2cm",
+    "note_ko": "다지기",
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "청고추",
+    "amount_ko": "2개",
+    "note_ko": "다지기",
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "플레인 요거트",
+    "amount_ko": "300ml",
+    "note_ko": null,
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "버터밀크",
+    "amount_ko": "300ml",
+    "note_ko": null,
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1개",
+    "note_ko": "다지기",
+    "grams": 150,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "팬을 중불에 올려 커민 씨를 향이 날 때까지 볶아요. 타지 않게 해요.",
+   "볶은 커민 씨를 절구에 갈아요.",
+   "민트, 고수잎, 생강, 청고추를 갈아 페이스트로 만들어요.",
+   "요거트, 버터밀크, 소금을 넣고 골고루 섞어요.",
+   "양파와 간 커민을 넣어요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": 15,
+  "country": "IN",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-coconutriceindonesian",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "코코넛 라이스(인도네시아식)",
+  "summary_ko": "코코넛 밀크, 샬롯, 생강, 판단 잎을 넣어 지은 향긋한 인도네시아식 밥이에요.",
+  "ingredients": [
+   {
+    "name_ko": "장립종 쌀",
+    "amount_ko": "300g",
+    "note_ko": "씻어서 물기 빼기",
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "코코넛 밀크",
+    "amount_ko": "400ml",
+    "note_ko": null,
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "붉은 샬롯",
+    "amount_ko": "2개",
+    "note_ko": null,
+    "grams": 40,
+    "optional": false
+   },
+   {
+    "name_ko": "생강",
+    "amount_ko": "2쪽",
+    "note_ko": null,
+    "grams": 8,
+    "optional": false
+   },
+   {
+    "name_ko": "호로파 씨",
+    "amount_ko": "아주 조금",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "판단 잎",
+    "amount_ko": "2장",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "쌀을 씻어 물기를 빼요.",
+   "팬이나 냄비에 모든 재료를 넣어요. 쌀이 코코넛 밀크에 2cm쯤 잠겨야 해요.",
+   "뚜껑을 덮고 중약불에서 국물이 모두 흡수될 때까지 익혀요.",
+   "판단 잎을 건져요.",
+   "남은 코코넛 밀크를 밥 위에 부어요.",
+   "상온에서 15분 뜸 들인 뒤 내요."
+  ],
+  "tips_ko": [
+   "코코넛 밀크 농도에 따라 코코넛 밀크 200ml와 물 200ml를 써도 돼요. 쌀 300g 대신 350g을 쓸 수도 있어요."
+  ],
+  "servings": 4,
+  "minutes": 40,
+  "country": "ID",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "RICE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-cornchowderi",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "콘 차우더 I",
+  "summary_ko": "옥수수, 감자, 셀러리를 넣은 부드러운 크림 수프예요.",
+  "ingredients": [
+   {
+    "name_ko": "버터 또는 마가린",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 28,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": "다지기",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "셀러리",
+    "amount_ko": "½컵(120ml)",
+    "note_ko": "다지기",
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "감자",
+    "amount_ko": "1½컵(360ml)",
+    "note_ko": "껍질 벗겨 1.3cm 깍둑썰기",
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "옥수수",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": "생 또는 냉동",
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "1½컵(360ml)",
+    "note_ko": null,
+    "grams": 360,
+    "optional": false
+   },
+   {
+    "name_ko": "치킨 부용 큐브",
+    "amount_ko": "2개",
+    "note_ko": null,
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "타임",
+    "amount_ko": "¼작은술",
+    "note_ko": null,
+    "grams": 0.5,
+    "optional": false
+   },
+   {
+    "name_ko": "우유",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "가벼운 생크림(라이트 크림)",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "중간 냄비에 버터를 녹이고 양파와 셀러리를 넣어 부드러워질 때까지 볶아요.",
+   "감자, 옥수수, 소금, 후추, 물, 부용 큐브, 타임을 넣어요.",
+   "뚜껑을 덮고 15분, 감자와 옥수수가 부드러워질 때까지 약하게 끓여요.",
+   "우유와 크림을 넣어요.",
+   "데워 내요."
+  ],
+  "tips_ko": [
+   "야외에서 만들 때는 연유나 분유를 대신 써도 돼요. 파프리카나 후추를 넣으면 더 매콤해요."
+  ],
+  "servings": 6,
+  "minutes": 60,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-creamycornstarchscrambledeggs",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "크리미 전분 스크램블 에그",
+  "summary_ko": "옥수수 전분이나 감자 전분을 넣어 아주 부드럽고 크리미하게 만드는 스크램블 에그예요.",
+  "ingredients": [
+   {
+    "name_ko": "달걀",
+    "amount_ko": "3개 (큰 것)",
+    "note_ko": null,
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "무염 버터",
+    "amount_ko": "3큰술",
+    "note_ko": null,
+    "grams": 42,
+    "optional": false
+   },
+   {
+    "name_ko": "전지우유",
+    "amount_ko": "1½큰술",
+    "note_ko": null,
+    "grams": 22,
+    "optional": false
+   },
+   {
+    "name_ko": "옥수수 전분 또는 감자 전분",
+    "amount_ko": "1¾큰술",
+    "note_ko": null,
+    "grams": 16,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "약간",
+    "note_ko": "마무리용",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "컵에 우유와 전분을 덩어리 없이 풀어요.",
+   "전분 푼 것을 달걀에 넣고 매끈해질 때까지 풀어요. 소금으로 간해요.",
+   "코팅 팬을 센 불에서 뜨겁게 달군 뒤 버터를 넣어요. 바로 지글지글해야 해요.",
+   "버터가 녹아 거품이 나되 갈색이 되기 전에 푼 달걀을 넣어요. 저으며 말고 달걀 가장자리가 거품이 올라올 때까지(약 3초) 기다려요.",
+   "팬을 불에서 내려요. 1초에 한 바퀴씩 원을 그리며 11~12초 저어요. 달걀이 버터를 다 흡수하지만 일부는 덜 익은 상태여야 해요. 완전히 익을 때까지 기다리지 마세요.",
+   "접시에 옮겨요.",
+   "후추로 간해 내요."
+  ],
+  "tips_ko": [
+   "스크램블할 달걀이 3개 늘 때마다 젓는 시간을 5초 더하되, 한 번에 6개 이상은 만들지 마세요."
+  ],
+  "servings": 1,
+  "minutes": 5,
+  "country": "US",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-creamymustardvinaigrette",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "크리미 머스터드 비네그레트",
+  "summary_ko": "기본 비네그레트보다 훨씬 걸쭉해서 말린 크랜베리와 파프리카 같은 샐러드에 잘 어울려요.",
+  "ingredients": [
+   {
+    "name_ko": "디종 머스터드",
+    "amount_ko": "6큰술",
+    "note_ko": null,
+    "grams": 90,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "5큰술",
+    "note_ko": null,
+    "grams": 70,
+    "optional": false
+   },
+   {
+    "name_ko": "화이트 와인 식초 또는 사과 식초",
+    "amount_ko": "2작은술",
+    "note_ko": null,
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "꿀",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 21,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "약간",
+    "note_ko": "갓 간 것",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "기름을 뺀 모든 재료를 잘 섞어요.",
+   "기름을 천천히 넣으며 완전히 섞어요.",
+   "소금과 후추로 간해요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": 10,
+  "country": "FR",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-cubanpicadillo",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "쿠바식 피카디요",
+  "summary_ko": "다진 소고기에 토마토 소스, 건포도, 올리브를 넣고 끓여 밥과 함께 먹는 쿠바 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "다진 소고기",
+    "amount_ko": "900g",
+    "note_ko": null,
+    "grams": 900,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "¼컵(60ml)",
+    "note_ko": "나눠서 사용",
+    "grams": 55,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": "깍둑썰기(스위트 양파)",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "청피망",
+    "amount_ko": "1개",
+    "note_ko": "깍둑썰기",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "1큰술",
+    "note_ko": "다지기",
+    "grams": 9,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토 소스 통조림",
+    "amount_ko": "1캔(425g)",
+    "note_ko": null,
+    "grams": 425,
+    "optional": false
+   },
+   {
+    "name_ko": "커민 가루",
+    "amount_ko": "2작은술",
+    "note_ko": null,
+    "grams": 4,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 오레가노",
+    "amount_ko": "2작은술",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "건포도",
+    "amount_ko": "½컵(120ml)",
+    "note_ko": null,
+    "grams": 75,
+    "optional": false
+   },
+   {
+    "name_ko": "피미엔토 속 채운 그린 올리브",
+    "amount_ko": "½컵(120ml)",
+    "note_ko": "다지기",
+    "grams": 75,
+    "optional": false
+   },
+   {
+    "name_ko": "레드 와인 식초",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "약간",
+    "note_ko": "갓 간 것",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "큰 팬에 올리브유 2큰술로 소고기를 센 불에서 갈색이 되도록 익혀요. 기름을 따라내고 따로 둬요.",
+   "같은 팬에 남은 기름으로 양파, 피망, 마늘을 가볍게 볶아요.",
+   "토마토 소스, 커민, 오레가노를 넣고 끓여요.",
+   "불을 줄이고 가끔 저으며 20분, 걸쭉해질 때까지 끓여요.",
+   "소고기, 건포도, 올리브를 넣고 소금, 후추로 간해요.",
+   "다시 끓여 10분 뭉근히 끓여요. 밥과 볶은 잘 익은 플랜틴 슬라이스, 블랙빈과 함께 내요."
+  ],
+  "tips_ko": [
+   "두 배로 만들어 절반을 최대 3개월 냉동할 수 있어요. 전자레인지로 해동해요.",
+   "텍스마티 쌀(미국 장립종과 인도 바스마티의 교배종)을 쓰면 폭신한 밥이 돼요."
+  ],
+  "servings": 7,
+  "minutes": 60,
+  "country": "CU",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-dirtpudding",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "더트 푸딩",
+  "summary_ko": "푸딩과 오레오 쿠키로 흙처럼 만드는 간단한 미국식 디저트예요.",
+  "ingredients": [
+   {
+    "name_ko": "차가운 우유",
+    "amount_ko": "3½컵(840ml)",
+    "note_ko": null,
+    "grams": 840,
+    "optional": false
+   },
+   {
+    "name_ko": "바닐라 인스턴트 푸딩 믹스",
+    "amount_ko": "2팩(4인분 크기)",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "냉동 휘핑 토핑",
+    "amount_ko": "1통(320g)",
+    "note_ko": "해동",
+    "grams": 320,
+    "optional": false
+   },
+   {
+    "name_ko": "초콜릿 샌드위치 쿠키(오레오 등)",
+    "amount_ko": "1팩(450g)",
+    "note_ko": null,
+    "grams": 450,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "쿠키를 지퍼백에 넣고 밀대로 부수거나 푸드프로세서로 갈아요.",
+   "포장지 안내대로 우유로 푸딩을 만들어 5분 둬요.",
+   "푸딩에 휘핑 토핑 3컵(720ml)과 부순 쿠키 절반을 섞거나, 부순 쿠키와 푸딩/휘핑 토핑을 번갈아 켜켜이 쌓아요.",
+   "원하는 그릇에 담아요.",
+   "위에 남은 부순 쿠키를 뿌려요. 1시간 냉장해요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": 60,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-easyonionchicken",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "간단 어니언 치킨",
+  "summary_ko": "바삭한 프렌치 프라이드 어니언 튀김 옷을 입혀 오븐에 구운 닭가슴살이에요.",
+  "ingredients": [
+   {
+    "name_ko": "프렌치 프라이드 어니언(통조림)",
+    "amount_ko": "1~1½컵(240~360ml)",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "1개",
+    "note_ko": "풀기",
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "뼈 없는 껍질 없는 닭가슴살",
+    "amount_ko": "4쪽(450~680g)",
+    "note_ko": null,
+    "grams": 550,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "오븐을 200°C로 예열해요.",
+   "프렌치 프라이드 어니언을 부숴요.",
+   "중간 크기의 넓은 볼에 푼 달걀을 담아요.",
+   "닭가슴살을 반으로 갈라요.",
+   "닭가슴살을 달걀물에 담가요.",
+   "닭가슴살을 부순 어니언에 굴려 묻혀요.",
+   "기름 스프레이를 뿌린 팬에 올려요.",
+   "20~25분, 닭고기가 익을 때까지 구워요."
+  ],
+  "tips_ko": [
+   "어니언은 냉동 지퍼백에 넣고 밀대로 부수면 쉬워요. 그 봉지로 닭고기에 그대로 묻히면 돼요.",
+   "익히지 않은 닭고기는 항상 살모넬라에 오염되었다고 생각하세요. 조리 마지막에 만지고 30초간 손을 씻으세요."
+  ],
+  "servings": 4,
+  "minutes": 60,
+  "country": "US",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-eggwithcabbageandturkishsausage",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "양배추와 터키 소시지 달걀 요리",
+  "summary_ko": "수죽(터키 소시지)과 매콤한 양배추에 달걀을 익혀 밥과 함께 먹는 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "양배추",
+    "amount_ko": "1~2컵(240~480ml)",
+    "note_ko": "다지기",
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "2~3개",
+    "note_ko": null,
+    "grams": 125,
+    "optional": false
+   },
+   {
+    "name_ko": "붉은 고추 페이스트(고추장 등)",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 18,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "1~2큰술",
+    "note_ko": null,
+    "grams": 21,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "약 30~60ml",
+    "note_ko": null,
+    "grams": 45,
+    "optional": false
+   },
+   {
+    "name_ko": "땅콩버터",
+    "amount_ko": "큰 1큰술",
+    "note_ko": "수소화 기름 없는 것 권장",
+    "grams": 16,
+    "optional": false
+   },
+   {
+    "name_ko": "수죽(터키 소시지)",
+    "amount_ko": "8~10장",
+    "note_ko": "슬라이스",
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "타바스코",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "파슬리 또는 고수",
+    "amount_ko": "약간",
+    "note_ko": "곱게 다지기",
+    "grams": 3,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "뚜껑이 있는 중간 크기 냄비에 올리브유를 데워요.",
+   "슬라이스 수죽을 넣고 빠르게 갈색이 되게 익혀요.",
+   "다진 양배추와 붉은 고추 페이스트를 섞어요.",
+   "물과 땅콩버터를 섞어요.",
+   "뚜껑을 덮고 양배추를 얼마나 바삭하게 할지에 따라 5~10분 익혀요.",
+   "달걀 2~3개를 냄비에 깨 넣어요. 뚜껑을 덮고 달걀이 익을 때까지 익혀요.",
+   "밥이나 고기와 함께 내요. 원하면 타바스코와 다진 허브로 장식해요."
+  ],
+  "tips_ko": [
+   "붉은 고추 페이스트에 이미 소금기가 있으면 소금을 따로 넣지 않아도 돼요."
+  ],
+  "servings": 2,
+  "minutes": 25,
+  "country": "TR",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-egyptiangrilledpigeonfattahmeshaltet",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "이집트식 비둘기 구이(파타 메샬테트)",
+  "summary_ko": "커민, 고수 등 향신료에 재운 비둘기를 구워 내는 이집트의 전통 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "커민 가루",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "고수 가루",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "파프리카 가루",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "계피가루",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "4쪽",
+    "note_ko": "다지기",
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬즙",
+    "amount_ko": "레몬 1개 분량",
+    "note_ko": null,
+    "grams": 40,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 28,
+    "optional": false
+   },
+   {
+    "name_ko": "비둘기",
+    "amount_ko": "4마리",
+    "note_ko": "손질해 내장 제거",
+    "grams": 1000,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "믹싱 볼에 커민, 고수, 파프리카, 계피, 후추, 소금, 다진 마늘, 레몬즙, 올리브유를 넣고 잘 섞어 양념을 만들어요.",
+   "손질한 비둘기를 양념에 넣고 골고루 묻혀요. 양념을 문질러 속까지 간이 배게 해요.",
+   "볼에 랩을 씌워 냉장고에서 최소 2시간 또는 하룻밤 재워요.",
+   "그릴이나 바비큐를 중강불로 예열해요.",
+   "비둘기를 양념에서 꺼내 남은 양념을 털어내요. 양념은 바르기용으로 따로 둬요.",
+   "비둘기를 그릴에 올려 면마다 6~8분, 속까지 익고 노릇해질 때까지 구워요. 가끔 남겨둔 양념을 발라요. 속 온도가 74°C가 될 때까지 완전히 익혀요.",
+   "익으면 서빙 접시에 옮겨 몇 분 둔 뒤 내요.",
+   "뜨겁게 메인 요리로 내요. 신선한 허브를 올리고 밥이나 빵 같은 이집트 전통 곁들임과 함께 먹어요."
+  ],
+  "tips_ko": [
+   "비둘기는 믿을 수 있는 곳에서 구입해 재우기 전에 깨끗이 손질하세요."
+  ],
+  "servings": 4,
+  "minutes": 150,
+  "country": "EG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-flakypiecrust",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "바삭한 파이 크러스트",
+  "summary_ko": "23cm 덮개 있는 파이 한 판에 쓸 수 있는 겹이 바삭한 파이 반죽이에요.",
+  "ingredients": [
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "310g(2½컵)",
+    "note_ko": null,
+    "grams": 310,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "6g(1작은술)",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "4g(1작은술)",
+    "note_ko": null,
+    "grams": 4,
+    "optional": true
+   },
+   {
+    "name_ko": "차가운 버터",
+    "amount_ko": "225g(1컵)",
+    "note_ko": null,
+    "grams": 225,
+    "optional": false
+   },
+   {
+    "name_ko": "차가운 물",
+    "amount_ko": "95ml",
+    "note_ko": null,
+    "grams": 95,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "깊은 볼에 밀가루, 소금, 설탕을 섞어요.",
+   "버터를 작게 썰어 밀가루 혼합물에 넣어요.",
+   "페이스트리 블렌더나 버터 나이프 2개로 버터를 완두콩 크기 조각이 될 때까지 밀가루에 잘라 섞어요.",
+   "차가운 물을 넣고 고무 주걱 날로 밀가루·버터 혼합물에 자르듯 섞어 골고루 촉촉해져 눌렀을 때 뭉쳐질 때까지 해요.",
+   "손으로 반죽을 공 모양으로 만들며 흩어진 밀가루를 치대 넣어요. 버터가 녹지 않게 최대한 빨리 해요.",
+   "반죽을 10~20분 냉장해요.",
+   "반죽을 똑같이 반으로 나눠요.",
+   "밀가루를 가볍게 뿌린 도마에서 각각 23cm 파이 접시를 덮고 가장자리가 2cm쯤 남을 크기로 밀어요."
+  ],
+  "tips_ko": [
+   "비건 크러스트는 버터 대신 마가린 같은 단단한 비건 지방을 써요.",
+   "전통 크러스트는 버터보다 포화도가 낮은 라드를 쓰면 가장 바삭해요.",
+   "윗면에 색을 내려면 우유 대신 가볍게 푼 달걀흰자를 발라요.",
+   "파이 두 개를 동시에 구울 때는 15분과 45분에 파이를 180도 돌려 오븐 벽 가까이의 크러스트가 타지 않게 해요."
+  ],
+  "servings": 4,
+  "minutes": 90,
+  "country": "US",
+  "level": "MEDIUM",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-foolsgoldloaf",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "풀스 골드 로프",
+  "summary_ko": "프랑스 빵 한 덩이에 마가린, 베이컨, 땅콩버터, 젤리를 채운 독특한 샌드위치로, 엘비스 프레슬리가 좋아한 것으로 유명해요.",
+  "ingredients": [
+   {
+    "name_ko": "마가린",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 28,
+    "optional": false
+   },
+   {
+    "name_ko": "프랑스 빵(흰 빵)",
+    "amount_ko": "1덩이",
+    "note_ko": null,
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "베이컨",
+    "amount_ko": "450g",
+    "note_ko": "슬라이스",
+    "grams": 450,
+    "optional": false
+   },
+   {
+    "name_ko": "부드러운 땅콩버터",
+    "amount_ko": "1병",
+    "note_ko": null,
+    "grams": 340,
+    "optional": false
+   },
+   {
+    "name_ko": "포도 젤리 또는 잼",
+    "amount_ko": "1병",
+    "note_ko": null,
+    "grams": 340,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "오븐을 180°C로 예열해요. 빵 사방에 마가린을 듬뿍 발라 베이킹 시트에 올려 오븐에 넣어요.",
+   "그동안 베이컨을 기름을 조금 두르고 바삭하게 구워 키친타월에 기름을 충분히 빼요.",
+   "빵이 고르게 갈색이 되면 약 15분 뒤에 오븐에서 꺼내요.",
+   "빵을 길게 갈라 속을 파내요. 원하는 만큼 벽에 빵을 남겨요.",
+   "빵 속에 땅콩버터를 두껍게 바르고 포도 젤리를 두껍게 올려요. 둘 다 아주 많이 써요.",
+   "베이컨을 속에 깔거나 원하면 땅콩버터와 젤리 사이에 조각내 겹쳐요. 빵을 닫고 썰어 먹어요."
+  ],
+  "tips_ko": [],
+  "servings": 9,
+  "minutes": 30,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-fritopienobake",
+  "skip": true,
+  "skipReason": "다른 레시피(프리토 파이 칠리) 참조만 있고 칠리 재료·순서가 없음"
+ },
+ {
+  "id": "WB-fruitycheesedogs",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "프루티 치즈 도그",
+  "summary_ko": "핫도그 소시지에 녹인 치즈와 부순 시리얼을 올린 간단한 간식이에요.",
+  "ingredients": [
+   {
+    "name_ko": "점보 핫도그 소시지",
+    "amount_ko": "2개",
+    "note_ko": null,
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "치즈(모차렐라·체다·스위스 등 잘 녹고 너무 크리미하지 않은 것)",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "부순 프루트 시리얼(프루트 루프 등)",
+    "amount_ko": "⅛컵(30ml)",
+    "note_ko": null,
+    "grams": 10,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "핫도그 소시지를 원하는 방법으로 익혀요. 원래는 스토브 팬을 썼지만 토스터 오븐도 돼요.",
+   "소시지가 익어 갈라지면 불에서 내려요.",
+   "치즈를 오븐이나 전자레인지(전자레인지가 가장 좋아요)에 녹여요. 녹인 치즈를 소시지에 부어요.",
+   "부순 프루트 시리얼을 치즈 위에 뿌리고 식혀요."
+  ],
+  "tips_ko": [
+   "소시지를 접시에서 서로 가까이 놓으면 흘러내린 시리얼이 사이에 잡혀요."
+  ],
+  "servings": 2,
+  "minutes": 10,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-fudgefrosting",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "퍼지 프로스팅",
+  "summary_ko": "뜨거울 때 바르면 식으면서 굳는 진하고 기름지지 않은 초콜릿 프로스팅이에요.",
+  "ingredients": [
+   {
+    "name_ko": "슈거파우더",
+    "amount_ko": "5컵(625g)",
+    "note_ko": null,
+    "grams": 625,
+    "optional": false
+   },
+   {
+    "name_ko": "무가당 베이킹 초콜릿",
+    "amount_ko": "85g",
+    "note_ko": null,
+    "grams": 85,
+    "optional": false
+   },
+   {
+    "name_ko": "마가린",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 28,
+    "optional": false
+   },
+   {
+    "name_ko": "바닐라 익스트랙트",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "옥수수 시럽",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 7,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "초콜릿과 마가린을 중탕이나 약불의 냄비에서 조심해서 함께 녹여요.",
+   "바닐라와 옥수수 시럽을 섞고 혼합물을 약간 뜨겁게 유지해요.",
+   "설탕을 넣고 계속 약간 뜨겁게 유지해요. 적힌 양을 다 쓰지 않을 수도 있어요. 원하는 농도가 될 때까지 설탕을 더해요.",
+   "뜨거울 때 케이크나 브라우니에 발라요. 혼합물이 굳어요."
+  ],
+  "tips_ko": [
+   "뜨거울 때도 바르기 어려우면 우유를 아주 조금만 넣어요. 꼭 필요한 만큼만 쓰세요.",
+   "김이 나는 뜨거운 케이크는 수분이 프로스팅 아래 고일 수 있고, 찬 케이크는 프로스팅이 너무 빨리 굳을 수 있어요. 따뜻한 케이크에 바르세요."
+  ],
+  "servings": null,
+  "minutes": 15,
+  "country": "US",
+  "level": "MEDIUM",
+  "category": "BAKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-gravlax",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "그라블락스(소금·설탕에 절인 연어)",
+  "summary_ko": "소금과 설탕에 절인 스칸디나비아의 연어 요리로, 파티 음식으로 좋아요.",
+  "ingredients": [
+   {
+    "name_ko": "신선한 연어 필레",
+    "amount_ko": "800g",
+    "note_ko": "두께 2~5cm",
+    "grams": 800,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 36,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": 25,
+    "optional": false
+   },
+   {
+    "name_ko": "주니퍼 베리",
+    "amount_ko": "3큰술",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "진",
+    "amount_ko": "300ml",
+    "note_ko": "생략 가능",
+    "grams": 300,
+    "optional": true
+   },
+   {
+    "name_ko": "백후추",
+    "amount_ko": "1작은술",
+    "note_ko": "통후추 또는 부순 것",
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "생 딜",
+    "amount_ko": "20~40g",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "연어 필레를 같은 크기로 두 조각으로 잘라요(손님이 많으면 필레 2개를 써도 돼요). 기생충을 없애려면 -18°C 이하에서 최소 4일 냉동해요.",
+   "냉동 후 꺼내 해동해요. 냉장고에서 하룻밤 두는 것이 좋아요. 다음 단계에서는 완전히 해동하지 않아도 돼요.",
+   "소금과 설탕을 섞어요. 연어 껍질이 아래로 가게 작업대에 놓고 소금·설탕 믹스를 문질러 바른 뒤 주니퍼 베리와 후추를 올려요. 마지막에 딜로 덮어요.",
+   "연어 한 조각을 다른 조각 위에 살과 살이 맞닿게 겹쳐 양쪽 껍질이 바깥으로 가게 해서 비닐봉지에 넣어요. 남은 재료와 진을 봉지에 함께 넣어요.",
+   "봉지를 밀봉해 냉장고에 넣어요. 4일간 하루에 한 번, 가능하면 두 번 봉지를 뒤집으며 재료에 절여요.",
+   "4일 뒤 연어를 먹을 수 있어요. 바로 먹지 않을 경우(며칠은 보관돼요) 처음 봉지에 생긴 짠 국물을 버리고 새 비닐봉지나 병에 옮겨요. 처음 봉지에 두면 먹을 때 너무 짤 수 있어요.",
+   "날카로운 칼로 연어를 비스듬히 얇게 썰어요. 썰면서 남은 뼈도 제거해요. 연어 조각이 클수록 각도가 크고 단면이 넓어져 썰린 조각이 보기 좋아요.",
+   "메인 요리로는 감자 스튜, 삶은 감자, 그라블락스 소스와 함께 내거나 샐러드에 넣어요. 애피타이저로는 크리스프브레드나 토스트에 올려요. 디종 머스터드를 더한 감자 스튜도 잘 어울려요."
+  ],
+  "tips_ko": [
+   "연어는 머리 쪽 두꺼운 부분을 쓰세요. 꼬리 쪽은 충분히 두껍지 않아요.",
+   "진은 레몬이나 라임즙(세비체처럼)으로 대체할 수 있어요.",
+   "연어를 얇게 썬 뒤 절이면 시간을 크게 줄여 4시간 정도 절인 뒤에도 먹을 수 있지만, 이 경우 빨리 먹어야 해요."
+  ],
+  "servings": 5,
+  "minutes": 5760,
+  "country": "SE",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-halibutcheekstirfry",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "넙치 볼살 볶음",
+  "summary_ko": "넙치(할리벗) 볼살을 간단한 채소와 함께 볶아 만든 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "땅콩기름",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 14,
+    "optional": false
+   },
+   {
+    "name_ko": "넙치 볼살",
+    "amount_ko": "450g",
+    "note_ko": null,
+    "grams": 450,
+    "optional": false
+   },
+   {
+    "name_ko": "당근",
+    "amount_ko": "2큰술",
+    "note_ko": "다지기",
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "셀러리",
+    "amount_ko": "2큰술",
+    "note_ko": "다지기",
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "생강",
+    "amount_ko": "1큰술",
+    "note_ko": "다지기",
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "1큰술",
+    "note_ko": "다지기",
+    "grams": 9,
+    "optional": false
+   },
+   {
+    "name_ko": "쪽파",
+    "amount_ko": "2큰술",
+    "note_ko": "다지기",
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "저염 간장",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "생선 육수",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "웍이나 팬에 중강불로 기름을 둘러요.",
+   "넙치 볼살을 넣고 갈색이 되기 시작할 때까지 기름에서 굴려요.",
+   "당근과 셀러리를 넣고 저어요.",
+   "생강과 마늘을 넣고 계속 저어요.",
+   "간장과 생선 육수를 넣고 저어 끓여요.",
+   "쪽파로 장식해요.",
+   "내서 먹어요."
+  ],
+  "tips_ko": [
+   "원하는 채소를 아무거나 써도 돼요(냉동도 괜찮아요).",
+   "밥과 함께 내고 신선한 고수, 쪽파, 채 썬 적양배추로 장식해도 좋아요.",
+   "고춧가루 플레이크를 넣으면 더 매워요."
+  ],
+  "servings": 5,
+  "minutes": 20,
+  "country": "US",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ }
+]

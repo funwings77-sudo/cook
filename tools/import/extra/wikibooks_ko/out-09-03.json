@@ -1,0 +1,1426 @@
+[
+ {
+  "id": "WB-grilledporkloin",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "그릴 돼지 등심",
+  "summary_ko": "머스터드와 식초를 바르고 바비큐 럽을 입혀 구운 돼지 등심이에요.",
+  "ingredients": [
+   {
+    "name_ko": "디종 머스터드",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "사과 식초",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "뼈 없는 돼지 등심 덩어리",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": 900,
+    "optional": false
+   },
+   {
+    "name_ko": "바비큐 럽",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "머스터드와 식초를 섞어 돼지고기 전체에 문질러 발라요.",
+   "바비큐 럽을 고르게 입혀요.",
+   "예열한 그릴에서 자주 뒤집으며 속온도가 63°C가 될 때까지 구워요.",
+   "꺼내 10분 두었다가 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-grilledsteak",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "그릴 스테이크",
+  "summary_ko": "허브와 소금으로 간해 굽는 등심 스테이크예요.",
+  "ingredients": [
+   {
+    "name_ko": "소고기 등심 스테이크",
+    "amount_ko": "2장",
+    "note_ko": null,
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "소금 또는 시즈닝 솔트",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘 가루",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마저럼",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고수 가루",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "타임",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "세이버리",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "바질",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "스테이크가 얼었다면 조리 약 1시간 전에 해동해요.",
+   "그릴을 바비큐에 맞게 예열해요(약한 불이 좋아요).",
+   "그릴이 달궈지는 동안 마늘 가루와 고수 가루를 뺀 나머지를 스테이크에 뿌려요. 마늘 가루와 고수 가루는 살짝 털어 뿌려요.",
+   "스테이크의 한쪽 면을 먼저 7~10분 구운 뒤 뒤집어 같은 시간 구워요.",
+   "원하는 익힘 정도까지 구워요. 미디엄이면 처음 14분 뒤 약 5분 더 구워요(불 세기에 따라 달라요). 속온도는 최소 63°C여야 하고, 3분 두었다가 내요."
+  ],
+  "tips_ko": [],
+  "servings": 2,
+  "minutes": 30,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-gudeggreenjackfruitstew",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "구뎅(어린 잭프루트 조림)",
+  "summary_ko": "야자설탕과 향신료로 갈색이 되도록 졸이는 자바섬 족자카르타식 달콤한 요리로, 밥과 함께 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "어린 잭프루트",
+    "amount_ko": "250g",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "샬롯",
+    "amount_ko": "5개",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "캔들넛(쿠쿠이넛)",
+    "amount_ko": "10개",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "10쪽",
+    "note_ko": null,
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "인도네시아 월계수 잎(살람)",
+    "amount_ko": "4장",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "갈랑갈",
+    "amount_ko": "5cm",
+    "note_ko": "으깨기",
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "고수씨",
+    "amount_ko": "2½작은술(12g)",
+    "note_ko": null,
+    "grams": 12,
+    "optional": false
+   },
+   {
+    "name_ko": "커민",
+    "amount_ko": "1¼작은술(6g)",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "코코넛 설탕",
+    "amount_ko": "¼컵(62ml)",
+    "note_ko": null,
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "코코넛 밀크",
+    "amount_ko": "2컵(500ml)",
+    "note_ko": null,
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "타마린드",
+    "amount_ko": "2작은술(30g)",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "닭고기",
+    "amount_ko": "1kg",
+    "note_ko": "뼈째 작게 자른 것",
+    "grams": 1000,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "잭프루트를 2.5cm 두께로 썰어 씻어요.",
+   "잭프루트를 물에 부드러워질 때까지 삶아 건져요.",
+   "샬롯, 캔들넛, 마늘, 살람 잎, 갈랑갈을 향이 날 때까지 함께 갈아요. 닭고기를 넣고 버무려요.",
+   "닭고기를 색이 변할 때까지 볶아요. 물 4컵과 코코넛 설탕을 넣고 끓여요.",
+   "잭프루트를 넣고 닭고기와 채소가 부드러워질 때까지 졸여요.",
+   "다 되기 5분 전에 코코넛 밀크를 넣고 다시 끓여요.",
+   "밥과 함께 뜨겁게 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "ID",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-gurudinigeriancoconutbiscuit",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "구루디(나이지리아 코코넛 비스킷)",
+  "summary_ko": "곱게 간 코코넛, 카사바 전분, 설탕으로 만드는 나이지리아 비스킷이에요.",
+  "ingredients": [
+   {
+    "name_ko": "생코코넛",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "65g",
+    "note_ko": null,
+    "grams": 65,
+    "optional": false
+   },
+   {
+    "name_ko": "카사바 전분",
+    "amount_ko": "80g",
+    "note_ko": null,
+    "grams": 80,
+    "optional": false
+   },
+   {
+    "name_ko": "육두구",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": "반죽용",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "코코넛을 조심히 깨서 껍데기에서 과육을 분리해요. 강판이나 푸드프로세서로 갈아요.",
+   "간 코코넛, 설탕, 카사바 전분, 육두구를 섞어요. 물을 넣어가며 반죽을 공 모양으로 뭉쳐요.",
+   "반죽을 얇게 밀어요. 정사각형 비스킷으로 잘라 버터를 바른 베이킹 팬에 옮겨요.",
+   "150°C에서 약 20~25분, 황금빛으로 바삭해질 때까지 구워요.",
+   "오븐에서 꺼내 식혀요."
+  ],
+  "tips_ko": [
+   "카사바 전분이 없으면 감자 전분이나 옥수수 전분으로 대신해요.",
+   "미리 간 코코넛을 써도 돼요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-halvawheatbased",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "할바(밀가루 베이스)",
+  "summary_ko": "버터에 볶은 밀가루에 설탕 시럽을 넣어 만드는 쫀득한 디저트예요.",
+  "ingredients": [
+   {
+    "name_ko": "중력분",
+    "amount_ko": "1컵(약 125g)",
+    "note_ko": null,
+    "grams": 125,
+    "optional": false
+   },
+   {
+    "name_ko": "버터 또는 마가린",
+    "amount_ko": "1컵(227g)",
+    "note_ko": null,
+    "grams": 227,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "1¼컵(250g)",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "5컵(1.2L)",
+    "note_ko": null,
+    "grams": 1200,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "냄비에 마가린을 아주 약하게 데워요. 밀가루를 넣고 약불~중불에서 40분, 황금빛 갈색이 될 때까지 볶아요.",
+   "밀가루가 연한 황금색이 되면 다른 냄비에 설탕과 물을 넣고 약하게 끓여 시럽을 만들어요.",
+   "시럽을 밀가루 냄비에 붓고 20분 졸여요.",
+   "나무 숟가락으로 할바를 조금씩 떠 공 모양으로 빚어 접시에 담아요.",
+   "따뜻하게 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": 70,
+  "country": "TR",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-hamsaucemodern",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "햄 소스(현대식)",
+  "summary_ko": "햄을 넣어 파스타나 밥에 얹는, 빠르고 간단한 이탈리아식 소스(살사 디 프로슈토)예요.",
+  "ingredients": [
+   {
+    "name_ko": "햄 또는 프로슈토",
+    "amount_ko": "85~115g",
+    "note_ko": "가늘게 썰기",
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토 퓨레",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "28g",
+    "note_ko": null,
+    "grams": 28,
+    "optional": false
+   },
+   {
+    "name_ko": "채소 또는 고기 육수",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": null,
+    "grams": 480,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "작은 냄비에 버터를 녹이고 햄 가닥을 살짝 볶아요.",
+   "토마토 퓨레를 넣고 저어요.",
+   "육수를 넣고 약 5분 끓여요.",
+   "밥 위에 얹거나 파스타에 버무려 내요."
+  ],
+  "tips_ko": [
+   "베이크 햄 글레이즈와는 달리, 햄을 넣어 만든 독립된 소스예요."
+  ],
+  "servings": null,
+  "minutes": 15,
+  "country": "IT",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-hasudealbaniancornstarchpudding",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "하수데(알바니아 옥수수 전분 푸딩)",
+  "summary_ko": "버터에 볶은 옥수수 전분에 시럽을 부어 먹는 알바니아 디저트예요.",
+  "ingredients": [
+   {
+    "name_ko": "옥수수 전분",
+    "amount_ko": "1¼컵(300g)",
+    "note_ko": null,
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "6~7큰술",
+    "note_ko": null,
+    "grams": 90,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "1컵(240g)",
+    "note_ko": null,
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": null,
+    "grams": 480,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "냄비에 버터를 중강불로 녹이고 옥수수 전분을 조금씩 섞어 넣어요.",
+   "전분을 다 넣으면 노란색이 될 때까지 익혀요. 설탕을 조금 넣어 단맛을 내요.",
+   "따로 남은 설탕과 물로 시럽을 만들어요.",
+   "다 익으면 숟가락이나 플라스틱 틀로 모양을 만들고 위에 시럽을 부어요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "AL",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-hazelnutmeringue",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "헤이즐넛 머랭",
+  "summary_ko": "작은 머랭 쿠키로도, 파블로바 같은 디저트의 큰 원형 바닥으로도 쓸 수 있는 머랭이에요.",
+  "ingredients": [
+   {
+    "name_ko": "달걀흰자",
+    "amount_ko": "500g",
+    "note_ko": null,
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "슈퍼파인 설탕",
+    "amount_ko": "500g",
+    "note_ko": null,
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "슈거파우더",
+    "amount_ko": "500g",
+    "note_ko": null,
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "껍질 벗긴 헤이즐넛",
+    "amount_ko": "500g",
+    "note_ko": "곱게 다지기",
+    "grams": 500,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "달걀흰자를 부드러운 뿔이 설 때까지 휘핑해요.",
+   "슈퍼파인 설탕을 조금씩 넣으며 단단한 뿔이 설 때까지 계속 휘핑해요.",
+   "슈거파우더와 견과류를 거품이 꺼지지 않게 조심히 접어 섞어요.",
+   "팬에 유산지를 깔고, 접시나 케이크 틀로 원하는 지름의 원을 연필로 그려요.",
+   "지름 약 1.3cm 둥근 깍지를 끼운 짤주머니로 원 가운데부터 가장자리로 나선형으로 짜서 두께 약 1.3cm의 원판을 만들어요.",
+   "120°C에서 바삭하고 아주 연한 갈색이 될 때까지 1시간 30분~2시간 구워요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": 120,
+  "country": "FR",
+  "level": "MEDIUM",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-homemadeketchup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "수제 케첩",
+  "summary_ko": "잘 익은 토마토를 향신료와 식초로 3시간 졸여 병조림하는 케첩이에요.",
+  "ingredients": [
+   {
+    "name_ko": "잘 익은 토마토",
+    "amount_ko": "약 7.5L(8쿼트)",
+    "note_ko": null,
+    "grams": 7500,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "½컵(120g)",
+    "note_ko": null,
+    "grams": 120,
+    "optional": false
+   },
+   {
+    "name_ko": "머스터드 가루",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 12,
+    "optional": false
+   },
+   {
+    "name_ko": "올스파이스 가루",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "사과 식초",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": null,
+    "grams": 480,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": null,
+    "grams": 54,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "정향 가루",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "토마토를 데쳐서 굵은 체에 눌러 내려 씨와 껍질을 제거하고 식혀요.",
+   "토마토 과육 3.8L를 계량해 나머지 재료와 섞어요. 약불에서 3시간 천천히 끓여요.",
+   "뜨거운 케첩을 뜨겁게 소독한 약 470ml 병에 담아 밀봉해요. 끓는 물 중탕에서 15분 처리해요."
+  ],
+  "tips_ko": [
+   "병조림할 때 고도 300~1,800m에서는 끓이는 시간을 5분 더하고, 1,800m 이상에서는 5분 더해요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "US",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "PRESERVE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-homemadetomatopaste",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "수제 토마토 페이스트",
+  "summary_ko": "토마토 과육을 몇 시간 약불로 졸여 만드는 토마토 페이스트로, 병조림으로 보관해요.",
+  "ingredients": [
+   {
+    "name_ko": "토마토 과육",
+    "amount_ko": "4L",
+    "note_ko": null,
+    "grams": 4000,
+    "optional": false
+   },
+   {
+    "name_ko": "달콤한 붉은 파프리카",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": "다지기",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1½작은술(7.5ml)",
+    "note_ko": null,
+    "grams": 9,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "넓고 큰 냄비에 재료를 넣고 뚜껑을 덮은 채 약불에서 1시간 익혀요.",
+   "혼합물을 푸드밀에 여러 번, 가장 굵은 망부터 가장 고운 망까지 순서대로 통과시켜요. 고운 체에 한 번에 누르는 것보다 빨라요.",
+   "냄비를 다시 불에 올리고 뚜껑 없이 아주 약한 불에서 3시간 이상 아주 되직해질 때까지 졸여요. 타지 않게 자주 저어요. 열 분산판이나 트리벳을 쓰고, 중탕 냄비를 쓰면 타지 않지만 더 오래 걸려요.",
+   "새 소독한 약 240ml 병조림 병에 윗부분 6mm를 남기고 담아요. 새 뚜껑을 덮고 너무 세지 않게 꼭 닫아요. 끓는 물에서 45분 처리해요. 집게로 꺼내 뒤집은 오븐 선반 위에서 12시간 식혀요. 뚜껑 가운데를 검지로 눌러 밀봉을 확인해요. 안쪽 뚜껑이 움직이지 않으면 바깥 링을 제거해요. 서늘하고 건조하고 어두운 곳에 보관해요."
+  ],
+  "tips_ko": [
+   "병은 항상 이가 빠지거나 금이 갔는지 잘 확인하고, 있으면 버려요."
+  ],
+  "servings": null,
+  "minutes": 1005,
+  "country": null,
+  "level": "CHALLENGE",
+  "category": "COOKING",
+  "course": "PRESERVE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-homemadewheattortillas",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "수제 밀 토르티야",
+  "summary_ko": "밀가루로 만드는 멕시코·중앙아메리카의 납작한 빵이에요.",
+  "ingredients": [
+   {
+    "name_ko": "중력분",
+    "amount_ko": "4컵(950ml)",
+    "note_ko": null,
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": null,
+    "grams": 12,
+    "optional": false
+   },
+   {
+    "name_ko": "라드 또는 식물성 쇼트닝",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 27,
+    "optional": false
+   },
+   {
+    "name_ko": "따뜻한 물",
+    "amount_ko": "1½컵(360ml)",
+    "note_ko": "더 필요할 수도 있음",
+    "grams": 360,
+    "optional": false
+   },
+   {
+    "name_ko": "베이킹파우더",
+    "amount_ko": "4작은술(20ml)",
+    "note_ko": "더 두껍고 쫀득하게 만들 때",
+    "grams": 16,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "큰 볼에 밀가루, 소금, 베이킹파우더를 섞어요.",
+   "페이스트리 블렌더, 포크 또는 손으로 라드나 쇼트닝을 조금씩 완전히 섞어요.",
+   "부드럽지만 끈적이지 않은 반죽이 되도록 따뜻한 물을 넣어요.",
+   "밀가루를 살짝 뿌린 작업대에서 5분 치대요.",
+   "반죽을 ¼컵(약 90g)씩 나눠 공 모양으로 빚어요.",
+   "각 공을 지름 15cm, 두께 0.3cm의 납작한 원으로 밀어요. 토르티야 프레스를 써도 돼요.",
+   "큰 두꺼운 팬을 중강불로 달궈요.",
+   "토르티야를 기름 없는(또는 아주 살짝 기름 바른) 뜨거운 팬에 한 장씩 놓고 한쪽 면에 군데군데 갈색이 될 때까지 굽고 뒤집어 반대쪽도 구워요(한 면에 약 1분).",
+   "팬에서 꺼내 천 수건에 싸서 따뜻하게 둬요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "MX",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "BREAD",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-hominybread",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "호미니 브레드",
+  "summary_ko": "익힌 호미니 그리츠와 옥수수가루로 굽는 빵으로, 따뜻할 때 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "익힌 호미니 그리츠",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": null,
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "옥수수가루",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "베이킹파우더",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 12,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1작은술보다 약간 적게",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 28,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "2개",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "우유",
+    "amount_ko": "1½컵(360ml)",
+    "note_ko": null,
+    "grams": 360,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": null,
+    "grams": 38,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "오븐을 175°C로 예열해요.",
+   "큰 볼에 그리츠, 옥수수가루, 베이킹파우더, 소금, 버터, 설탕을 섞어요.",
+   "다른 볼에 달걀 2개를 잘 풀고 우유를 넣어 완전히 섞어요.",
+   "달걀과 우유 섞은 것을 마른 재료에 넣어요.",
+   "큰 베이킹 그릇이나 식빵 틀 2개에 기름을 바르고 반죽을 부어요.",
+   "예열한 오븐에서 35분, 노릇해지고 칼을 꽂았을 때 묻어나지 않을 때까지 구워요."
+  ],
+  "tips_ko": [
+   "아침에 버터나 꿀을 곁들여 따뜻하게 먹는 게 가장 좋아요."
+  ],
+  "servings": null,
+  "minutes": 45,
+  "country": "US",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "BREAD",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-honeymustardsaladdressing",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "허니 머스터드 샐러드 드레싱",
+  "summary_ko": "여러 변형이 가능한 기본 허니 머스터드 드레싱이에요.",
+  "ingredients": [
+   {
+    "name_ko": "디종 스타일 머스터드",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "꿀",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 42,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬즙",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": null,
+    "grams": 45,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "½작은술",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "갓 간 후추",
+    "amount_ko": "½작은술",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "홍화씨유",
+    "amount_ko": "¾컵(180ml)",
+    "note_ko": null,
+    "grams": 165,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "머스터드, 꿀, 레몬즙, 소금, 후추를 섞어요.",
+   "홍화씨유를 조금씩 넣으며 휘저어 크리미한 드레싱을 만들어요."
+  ],
+  "tips_ko": [
+   "조리대에서 볼에 휘저을 때는 볼 밑에 수건을 깔면 돌아가지 않아요."
+  ],
+  "servings": null,
+  "minutes": 15,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-hotmilkcake",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "핫 밀크 케이크",
+  "summary_ko": "뜨거운 우유와 버터를 넣어 굽는 전통 2단 케이크로, 모카 아이싱을 입히기도 해요.",
+  "ingredients": [
+   {
+    "name_ko": "전유",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "½컵(113g)",
+    "note_ko": null,
+    "grams": 113,
+    "optional": false
+   },
+   {
+    "name_ko": "바닐라 추출물",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "박력분",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": "또는 옥수수 전분 4큰술에 중력분을 합해 2컵",
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "베이킹파우더",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": null,
+    "grams": 8,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "큰 것 4개",
+    "note_ko": null,
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": null,
+    "grams": 400,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "굽기 1시간 전에 달걀과 버터를 냉장고에서 꺼내 실온으로 둬요.",
+   "우유와 버터를 함께 데워 버터를 녹여요. 따뜻할 정도로만 식힌 뒤 바닐라를 넣어요.",
+   "밀가루를 체 친다면 계량한 뒤에 체 쳐요. 마른 재료를 섞어요.",
+   "큰 볼에 달걀을 연하고 레몬색이 될 때까지 휘핑해요. 5~10분 걸릴 수 있어요.",
+   "설탕을 천천히 넣으며 잘 휘저어요.",
+   "마른 재료를 넣어요.",
+   "우유 섞은 것을 아주 천천히 넣고, 끝에는 손으로 접어 섞어요.",
+   "반죽을 기름 바르고 밀가루 묻힌 23cm 원형 케이크 틀 2개에 나눠 담아요.",
+   "175°C에서 약 30분 구워요.",
+   "식힘망에서 10분 식혀요(필요하면 가장자리에 칼을 먼저 둘러요). 뒤집어 완전히 식혀요.",
+   "모카 아이싱, 다른 아이싱 또는 딸기로 마무리해요."
+  ],
+  "tips_ko": [
+   "이 케이크는 쉽지 않아서 몇 번 부풀지 않는 실패를 각오해야 해요. 달걀을 아주 잘 휘핑하는 게 중요해요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "US",
+  "level": "MEDIUM",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-hotpeppersauce",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "핫 페퍼 소스",
+  "summary_ko": "하바네로로 만드는 카리브식 매운 소스로, 소스·마리네이드·스튜에 쓰거나 고기·생선·밥에 조금 뿌려요.",
+  "ingredients": [
+   {
+    "name_ko": "하바네로",
+    "amount_ko": "16개",
+    "note_ko": "씨째 통으로",
+    "grams": 160,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "28g",
+    "note_ko": null,
+    "grams": 28,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "1쪽",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": null,
+    "grams": 8,
+    "optional": false
+   },
+   {
+    "name_ko": "화이트 몰트 식초(또는 화이트 와인 식초)",
+    "amount_ko": "4큰술(60ml)",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "재료를 모두 원하는 질감으로 갈아요.",
+   "끓인 뒤 15~20분 졸여요.",
+   "익은 소스를 예열한 병조림 병에 담아 밀봉해요.",
+   "병을 서늘하고 어두운 곳에 최소 한 달 두어 맛이 들게 해요."
+  ],
+  "tips_ko": [
+   "하바네로나 스카치 보닛은 초록, 노랑, 빨강 등 숙성도가 다양해서 같은 색의 고추만 고르면 소스 색을 조절할 수 있어요. 바나나나 망고 같은 과일을 넣기도 해요.",
+   "포블라노, 할라페뇨, 치폴레 등 다른 고추를 섞어도 인기가 있어요. 비율을 바꿔 다양한 소스를 만들어 보세요.",
+   "고추를 만질 때는 항상 장갑을 끼고 눈을 만지지 마세요. 고추는 자극물이라 눈에 조금만 들어가도 매우 아파요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "JM",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-huevosrancheros",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "우에보스 란체로스",
+  "summary_ko": "토르티야에 달걀 프라이와 란체로 소스를 얹은 멕시코 시골 아침 식사예요.",
+  "ingredients": [
+   {
+    "name_ko": "식용유",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": null,
+    "grams": 40,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "중간 크기 1개",
+    "note_ko": "다지기",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "1쪽",
+    "note_ko": "다지기",
+    "grams": 5,
+    "optional": true
+   },
+   {
+    "name_ko": "고추",
+    "amount_ko": "취향껏",
+    "note_ko": "다지기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "칠리 파우더",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "플럼 토마토",
+    "amount_ko": "4개",
+    "note_ko": "껍질·씨 제거하고 다지기",
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "옥수수 토르티야",
+    "amount_ko": "2장",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "2개",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "½작은술",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고수 또는 파슬리",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": "곱게 다지기",
+    "grams": 3,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "란체로 소스를 만들어요. 팬에 기름 1큰술을 중강불로 달궈 양파와 (원하면) 마늘을 갈색이 되지 않게 부드러워질 때까지(4~5분) 볶아요.",
+   "토마토, 고추, 칠리 파우더, 소금, 후추 약간을 넣고 불을 줄여 약 10분, 소스가 걸쭉해지기 시작할 때까지 끓여요.",
+   "고수나 파슬리를 넣고 불을 끈 뒤 뚜껑을 덮어 소스를 따뜻하게 둬요.",
+   "다른 팬에 기름 1큰술로 토르티야를 가볍게 튀기듯 구워 꺼내 기름을 빼요.",
+   "필요하면 두 번째 팬에 기름을 더하고 달걀을 서니사이드업으로 구워요. 달걀을 토르티야에 올리고 란체로 소스를 끼얹어요."
+  ],
+  "tips_ko": [
+   "아보카도 슬라이스, 간 몬터레이 잭 치즈, 리프라이드 빈, 감자 튀김을 곁들여도 좋아요.",
+   "달걀 프라이 대신 스크램블해도 돼요.",
+   "간단하게는 달걀을 스크램블해 살사를 원하는 만큼 곁들여요."
+  ],
+  "servings": 2,
+  "minutes": 30,
+  "country": "MX",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-hyderabadifriedbreadwithsyrupandnutsdoublekameetha",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "하이데라바드식 튀긴 빵 시럽 디저트(더블 카 미타)",
+  "summary_ko": "튀긴 빵에 우유 시럽을 부어 견과류로 장식하는 하이데라바드의 인기 디저트예요.",
+  "ingredients": [
+   {
+    "name_ko": "식빵",
+    "amount_ko": "1덩이",
+    "note_ko": null,
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "우유",
+    "amount_ko": "1L",
+    "note_ko": null,
+    "grams": 1000,
+    "optional": false
+   },
+   {
+    "name_ko": "코아(졸인 우유)",
+    "amount_ko": "250g",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "500g",
+    "note_ko": null,
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "아몬드",
+    "amount_ko": "100g",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "캐슈너트",
+    "amount_ko": "100g",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "피스타치오",
+    "amount_ko": "100g",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "건포도",
+    "amount_ko": "100g",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "기(정제 버터)",
+    "amount_ko": "250g",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "카르다몸",
+    "amount_ko": "10g",
+    "note_ko": null,
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "500ml",
+    "note_ko": null,
+    "grams": 500,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "식빵 가장자리를 잘라내고 한 장을 네 조각으로 잘라요.",
+   "기에 노릇하게 튀겨요.",
+   "설탕에 물 500ml를 넣어 시럽을 만들어요. 시럽에 우유를 넣고 걸쭉해질 때까지 끓여요.",
+   "카르다몸 씨를 가루로 갈아요.",
+   "걸쭉해진 우유에 카르다몸 가루와 코아를 넣고 잘 저어요.",
+   "튀긴 빵을 평평한 쟁반에 늘어놓고, 아직 뜨거울 때 시럽을 부어요. 건포도와 견과류로 장식해요.",
+   "냉장했다가 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "IN",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-ivoriangrilledchicken",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "코트디부아르식 그릴 치킨",
+  "summary_ko": "마늘과 칠리, 머스터드에 재운 매콤한 구운 닭 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "마늘",
+    "amount_ko": "10쪽",
+    "note_ko": "퓌레",
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "후추 가루",
+    "amount_ko": "2꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "칠리 가루",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": "또는 붉은 하바네로 생칠리 20개를 간 것",
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "디종 머스터드",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": null,
+    "grams": 45,
+    "optional": false
+   },
+   {
+    "name_ko": "치킨 부이용 큐브",
+    "amount_ko": "2개",
+    "note_ko": "으깨기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "닭",
+    "amount_ko": "4마리",
+    "note_ko": "통닭",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "마늘, 후추, 칠리 가루, 머스터드, 부이용 큐브를 섞어 닭 위에 붓고 잘 주물러요. 그릴을 준비하는 동안 약 20분 둬요.",
+   "닭을 그릴에 올려 각 조각이 황금빛 갈색이 될 때까지 자주 뒤집으며 구워요.",
+   "원하는 만큼 익으면 코트디부아르식 토마토 소스나 샐러드 같은 곁들임과 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "CI",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-jailhousechili",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "감옥 칠리(제일하우스 칠리)",
+  "summary_ko": "텍사스 교도소에서 내던 칠리를 현대식으로 옮긴 요리예요. 아래는 대량 분량이에요.",
+  "ingredients": [
+   {
+    "name_ko": "굵게 간 소고기",
+    "amount_ko": "11kg",
+    "note_ko": null,
+    "grams": 11000,
+    "optional": false
+   },
+   {
+    "name_ko": "커민",
+    "amount_ko": "225g",
+    "note_ko": null,
+    "grams": 225,
+    "optional": false
+   },
+   {
+    "name_ko": "칠리 파우더",
+    "amount_ko": "110g",
+    "note_ko": null,
+    "grams": 110,
+    "optional": false
+   },
+   {
+    "name_ko": "파프리카 가루",
+    "amount_ko": "55g",
+    "note_ko": null,
+    "grams": 55,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 붉은 고추",
+    "amount_ko": "2줌",
+    "note_ko": "으깨기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "225g",
+    "note_ko": "곱게 다지기",
+    "grams": 225,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "소고기를 식용유(라드 말고)에 살짝 갈색이 되도록 구워요. 구운 고기와 고추를 큰 냄비에 넣고 고기가 타지 않을 정도로 물을 넣어요. 끓으면 불을 줄이고 뚜껑을 덮어 약 30분 끓여요.",
+   "냄비를 불에서 내려 향신료와 마늘을 넣어요. 다시 불에 올려 끓으면 불을 줄이고 90분 더 끓여요. 뚜껑을 되도록 열지 않아요. 필요하면 저어요. 너무 많이 저으면 고기가 부서져요. 심하게 눌을 것 같으면 물을 조금만 더 넣어요.",
+   "불에서 내려 기름을 전부 또는 대부분 걷어내요. 뜨겁게 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": 150,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-kanompiakpoonthaicoconutandpandanpudding",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "카놈 피악 푼(태국 코코넛 판단 푸딩)",
+  "summary_ko": "코코넛, 쌀가루, 판단으로 만든 걸쭉한 태국 디저트예요.",
+  "ingredients": [
+   {
+    "name_ko": "쌀가루",
+    "amount_ko": "80g",
+    "note_ko": null,
+    "grams": 80,
+    "optional": false
+   },
+   {
+    "name_ko": "애로루트 전분",
+    "amount_ko": "40g",
+    "note_ko": null,
+    "grams": 40,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "200g",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "석회수(포화 수산화칼슘 용액)",
+    "amount_ko": "600ml",
+    "note_ko": null,
+    "grams": 600,
+    "optional": false
+   },
+   {
+    "name_ko": "판단 즙",
+    "amount_ko": "200ml",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "코코넛 밀크",
+    "amount_ko": "200ml",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "간 코코넛 과육",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 80,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "쌀가루, 애로루트, 석회수를 섞어요. 설탕, 물, 판단 즙, 코코넛 밀크, 소금을 넣어 설탕이 녹을 때까지 저어요. 이 혼합물을 놋쇠 팬이나 냄비에 걸러 건더기를 걸러내요.",
+   "팬을 약불에 올려요. 바닥에 눌지 않도록 약불에서 계속 저어요.",
+   "윤기가 나고 걸쭉해질 때까지 30~40분 익혀요.",
+   "기름 바른 틀에 부어요. 윗면을 매끈하게 정리하고 식을 때까지 둬요.",
+   "식으면 칼로 원하는 모양으로 잘라 간 코코넛과 함께 내요."
+  ],
+  "tips_ko": [
+   "냄비가 연기가 날 정도로 뜨거워지면 불을 조금 줄이고 반죽을 빠르게 저어요."
+  ],
+  "servings": null,
+  "minutes": 60,
+  "country": "TH",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ }
+]
