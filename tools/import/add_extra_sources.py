@@ -691,6 +691,23 @@ def enrich_mfds(recipes: list[dict]) -> int:
 COMMONS_DIR = os.path.join(P.OUT_IMG, "commons")  # fetch_commons_covers.py 가 만든 참고 사진 사본
 
 
+def commons_author(a: str | None) -> str | None:
+    """위키미디어 저작자 칸 정리: 안내문에서 이름만, 틀 찌꺼기·빈 값은 None"""
+    a = (a or "").strip()
+    m = re.match(r"No machine-readable author provided\.\s*(.+?)\s+assumed", a)
+    if m:
+        a = m.group(1)
+    a = re.sub(r"~\w*wiki$", "", a).strip()
+    if "{{{" in a or not a or a.lower() in ("unknown", "unknown author", "anonymous"):
+        return None
+    if len(a) > 40 and " from " in a:  # Flickr: '사진가 from 장소' — 이름만
+        a = a.split(" from ", 1)[0].strip()
+    a = a.split(" Camera location", 1)[0].strip()
+    if len(a) > 40:  # 'Kolforn ( Kolforn ) 부탁 글…' · '원 업로더 (옮긴 이…)' — 앞 이름만
+        a = re.split(r"\s+\(|\.\s", a)[0].strip()
+    return a[:80]
+
+
 def apply_commons(recipes: list[dict]) -> int:
     """사진 없는 레시피에 위키미디어 공용 '참고 사진'(같은 요리의 자유 라이선스 사진)과 저작자·라이선스를 붙인다.
     다시 돌려도 같은 결과가 되게, 예전에 붙인 참고 사진을 먼저 뗀다. 출처 자체 사진이 있으면 건드리지 않는다."""
@@ -704,8 +721,11 @@ def apply_commons(recipes: list[dict]) -> int:
         c = found.get(rec["originalId"])
         if rec.get("cover") or not c or not os.path.isfile(os.path.join(COMMONS_DIR, c["file"])):
             continue
+        author = commons_author(c.get("author"))
+        if not author and not re.match(r"(?i)public domain|cc0", c["license"]):  # 저작자 표시가 필요한데 저작자를 모르면 쓰지 않는다
+            continue
         rec["cover"] = "/seed/public/commons/" + c["file"]
-        rec["coverCredit"] = OrderedDict([("author", c.get("author")), ("license", c["license"]), ("licenseUrl", c.get("licenseUrl")),
+        rec["coverCredit"] = OrderedDict([("author", author or "작자 미상"), ("license", c["license"]), ("licenseUrl", c.get("licenseUrl")),
                                           ("sourceUrl", c["sourceUrl"]), ("site", "Wikimedia Commons")])
         n += 1
     return n

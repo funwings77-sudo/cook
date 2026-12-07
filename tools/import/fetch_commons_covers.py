@@ -94,6 +94,26 @@ def related(query: str, found: str) -> bool:
     return bool(ft) and len(qt & ft) / len(ft) >= 0.5
 
 
+ROMAN = re.compile(r"\s+(i{1,3}|iv|v|vi{1,3})$", re.I)
+
+
+def close(query: str, page: str) -> bool:
+    """문서 이름이 요리 이름을 거의 그대로 담을 때만 — '참치찌개'에 '찌개', '곤드레나물밥'에 '밥' 같은 상위 개념 사진은 쓰지 않는다"""
+    q0, f0 = ROMAN.sub("", strip(query)), ROMAN.sub("", strip(page))
+    q, f = norm(q0), norm(f0)
+    if not q or not f:
+        return False
+    if q == f:
+        return True
+    if q in f:
+        return len(q) / len(f) >= 0.8
+    if f in q:
+        return len(f) / len(q) >= 0.75
+    qt, ft = tokens(q0), tokens(f0)
+    inter = len(qt & ft)
+    return bool(qt) and bool(ft) and inter / len(qt) >= 0.75 and inter / len(ft) >= 0.6
+
+
 def exact(lang: str, titles: list[str], cache: dict) -> dict:
     todo = sorted({t for t in titles if t and f"x:{lang}:{t}" not in cache})
     for i in range(0, len(todo), 50):
@@ -246,7 +266,7 @@ def main() -> None:
     for oid, cs in cand.items():
         for lang, name in cs:
             hit = cache.get(f"x:{lang}:{name}")
-            if hit and (norm(hit["page"]) == norm(name) or related(name, hit["page"])) and not BAD_FILE.search(hit["image"])                     and is_food(lang, hit["page"], cache):
+            if hit and close(name, hit["page"]) and not BAD_FILE.search(hit["image"])                     and is_food(lang, hit["page"], cache):
                 pick[oid] = dict(hit, lang=lang, query=name, how="exact")
                 break
     # ② 넓게: 위키백과 검색(요리 이름과 겹치는 결과만)
@@ -262,7 +282,7 @@ def main() -> None:
                 continue
             tried.add((lang, q))
             hit = search(lang, q, cache)
-            if hit and not BAD_FILE.search(hit["image"]):
+            if hit and close(q, hit["page"]) and not BAD_FILE.search(hit["image"]):
                 pick[oid] = dict(hit, lang=lang, query=q, how="search")
                 break
         if n % 100 == 0:
