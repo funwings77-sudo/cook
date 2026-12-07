@@ -19,8 +19,9 @@ public final class RecipeDtos {
         public Ingredient withSlug(String slug) { return new Ingredient(name, household, grams, note, sponsoredProductId, slug, role); }
     }
 
+    /** imageUrl: 단계 사진(공개 레시피 출처 사진의 사본 — 없으면 null) */
     public record Step(int order, String text, List<String> needs, Integer timerSeconds, String timerLabel,
-                       List<String> safety, String loopVideoUrl) {}
+                       List<String> safety, String loopVideoUrl, String imageUrl) {}
 
     public record Nutrition(int kcal, double carbs, double protein, double fat, int sodiumMg, String source) {}
 

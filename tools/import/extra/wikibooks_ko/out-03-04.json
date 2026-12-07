@@ -1,0 +1,1446 @@
+[
+ {
+  "id": "WB-creamymushroompasta",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "크림 버섯 파스타",
+  "summary_ko": "양송이와 마늘을 볶아 생크림과 파르메산 소스에 파스타를 버무린 1인분 파스타예요.",
+  "ingredients": [
+   {
+    "name_ko": "건면 파스타(통밀 링귀네 추천)",
+    "amount_ko": "75g(약 2/3컵)",
+    "note_ko": "1인분",
+    "grams": 75,
+    "optional": false
+   },
+   {
+    "name_ko": "무염버터",
+    "amount_ko": "1큰술(15g)",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "2쪽",
+    "note_ko": "다져서",
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "양송이버섯",
+    "amount_ko": "230g",
+    "note_ko": "꼭지를 제거",
+    "grams": 230,
+    "optional": false
+   },
+   {
+    "name_ko": "드라이 화이트와인",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "생크림",
+    "amount_ko": "1/4컵(60ml)",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "저염 닭 뼈 육수",
+    "amount_ko": "1/4컵(60ml)",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": "입맛에 맞게",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "파르메산 치즈",
+    "amount_ko": "1/4컵(30g)",
+    "note_ko": "갈아서",
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "약간",
+    "note_ko": "갓 갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "파슬리",
+    "amount_ko": "약간",
+    "note_ko": "다져서, 고명으로",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "큰 냄비에 소금 넣은 끓는 물로 파스타를 8~9분(또는 포장 설명대로) 알 덴테로 삶아 물기를 빼요.",
+   "그동안 큰 팬에 버터를 중강불로 녹여요. 다진 마늘을 넣고 약 30초, 향이 날 때까지 볶아요.",
+   "버섯을 갓 부분이 위로 가게 팬에 놓아요. 3~5분, 버섯이 줄어들 때까지 가끔 뒤집개로 옮겨 가며 익혀요.",
+   "화이트와인을 넣고 와인과 버섯에서 나온 물이 졸아들 때까지 약 3분 더 익혀요.",
+   "생크림과 닭 뼈 육수를 붓고 소금을 넉넉히 한 꼬집 넣어요. 중불로 바꿔 국물이 살짝 걸쭉해질 때까지 익히며 버섯을 몇 번 뒤집어요.",
+   "파르메산 치즈를 버섯 위에 뿌리고 치즈가 녹을 때까지 부드럽게 저어요. 맛을 보고 필요하면 소금을 더해요.",
+   "삶은 파스타를 팬에 넣고 버섯 소스와 잘 버무려 접시에 담아요.",
+   "후추를 갈아 뿌리고 파슬리를 올려요. 원하면 파르메산을 더 갈아 올려요."
+  ],
+  "tips_ko": [],
+  "servings": 1,
+  "minutes": 20,
+  "country": "IT",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "NOODLE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-fabesconalmejasspanishbeanswithclams",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "파베스 콘 알메하스(스페인 콩 조개 스튜)",
+  "summary_ko": "흰 강낭콩과 신선한 조개로 끓이는 스페인 아스투리아스 지방의 가벼운 스튜예요.",
+  "ingredients": [
+   {
+    "name_ko": "말린 흰 강낭콩(네이비·그레이트 노던·카넬리니 등)",
+    "amount_ko": "450g(1lb)",
+    "note_ko": null,
+    "grams": 450,
+    "optional": false
+   },
+   {
+    "name_ko": "살아 있는 작은 조개(littleneck)",
+    "amount_ko": "24개",
+    "note_ko": null,
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "3쪽",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "월계수 잎",
+    "amount_ko": "2장",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "엑스트라 버진 올리브유",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": null,
+    "grams": 40,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1/2개(약 110g)",
+    "note_ko": null,
+    "grams": 110,
+    "optional": false
+   },
+   {
+    "name_ko": "사프란 또는 노란 식용 색소",
+    "amount_ko": "한 꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "단맛 파프리카 가루(훈제 아님)",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 7,
+    "optional": false
+   },
+   {
+    "name_ko": "파슬리",
+    "amount_ko": "1/4컵(60ml)",
+    "note_ko": "다져서",
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "바삭한 빵",
+    "amount_ko": "큰 것 1덩이",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": "필요한 만큼",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "콩을 헹궈 하룻밤 불려요.",
+   "조개를 문질러 씻고 헹궈요.",
+   "콩의 물기를 빼고 팬에 양파, 마늘, 파슬리 두 꼬집, 월계수 잎, 올리브유와 함께 넣어요.",
+   "재료가 겨우 잠길 만큼 물을 붓고 센 불에서 끓여요.",
+   "끓으면 불을 약하게 줄이고 거품을 걷어 내요. 뚜껑을 느슨히 덮고 익을 때까지 약 90분 끓여요. 가끔 물을 보충해 물이 재료 높이 아래로 내려가지 않게 해요.",
+   "콩이 거의 익으면 다른 팬에 조개와 물 약 2.5cm를 넣어요. 뚜껑을 덮고 중불에서 가끔 흔들어 조개가 열리도록 해요. 1분마다 확인하며 열린 조개는 따로 그릇에 옮겨요. 10분을 넘지 않아요. 조개를 다 꺼내면 팬에 조개 육수가 남는데, 다음 단계에 쓰니 보관해요.",
+   "육수에 모래나 조개껍데기가 많이 섞였으면 천에 걸러요.",
+   "끓고 있는 콩에 조개 육수, 사프란(또는 식용 색소), 남은 파슬리, 파프리카 가루, 입맛에 맞게 소금을 넣어요.",
+   "뚜껑을 덮고 5~10분 끓여요.",
+   "콩과 국물을 그릇에 나눠 담고 조개 6개씩 올려요.",
+   "바삭한 빵을 곁들여 내요."
+  ],
+  "tips_ko": [
+   "조개를 다룰 때는 안전 수칙을 지켜요(열리지 않은 조개는 먹지 않아요)."
+  ],
+  "servings": 4,
+  "minutes": 90,
+  "country": "ES",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-latinoscramble",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "라티노 스크램블",
+  "summary_ko": "양파, 토마토, 햄, 옥수수를 넣은 콜롬비아식 달걀 스크램블 아침 식사예요.",
+  "ingredients": [
+   {
+    "name_ko": "달걀",
+    "amount_ko": "6개",
+    "note_ko": null,
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "큰 것 1개",
+    "note_ko": "곱게 다져서",
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "큰 것 1개",
+    "note_ko": "깍둑썰기",
+    "grams": 180,
+    "optional": false
+   },
+   {
+    "name_ko": "햄",
+    "amount_ko": "6장",
+    "note_ko": "다져서",
+    "grams": 120,
+    "optional": false
+   },
+   {
+    "name_ko": "모차렐라 치즈",
+    "amount_ko": "100g",
+    "note_ko": "갈아서",
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "1큰술(15g)",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "타바스코 소스",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "케첩",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 17,
+    "optional": false
+   },
+   {
+    "name_ko": "스위트콘",
+    "amount_ko": "425g(15oz)",
+    "note_ko": null,
+    "grams": 425,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "중간 크기 프라이팬에 버터를 중불로 녹여요.",
+   "다진 양파를 넣고 갈색이 되기 시작할 때까지 볶아요.",
+   "햄과 스위트콘을 넣고 5분 볶아요.",
+   "토마토, 소금, 후추를 넣어요. 전통은 아니지만 달걀 하나당 타바스코 한 방울을 넣어도 돼요.",
+   "달걀을 케첩과 함께 풀어 팬에 붓고 바로 모차렐라 치즈를 넣어요.",
+   "원하는 달걀 상태가 될 때까지 익혀요."
+  ],
+  "tips_ko": [
+   "흰 쌀밥과 삶은 감자 깍둑썰기를 넣어도 돼요(전형적인 칼렌타오 느낌이 나요).",
+   "흰 치즈를 얹은 옥수수 아레파, 커피, 오렌지 주스와 함께 먹으면 좋아요."
+  ],
+  "servings": 6,
+  "minutes": 10,
+  "country": "CO",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-microwavelemonpuddings",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "전자레인지 레몬 푸딩",
+  "summary_ko": "레몬 커드 위에 레몬 반죽을 얹어 전자레인지로 쪄 내는 푸딩이에요.",
+  "ingredients": [
+   {
+    "name_ko": "레몬 커드(시판 또는 직접 만든 것)",
+    "amount_ko": "6큰술(90ml)",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "끓는 물",
+    "amount_ko": "4작은술(20ml)",
+    "note_ko": null,
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "마가린",
+    "amount_ko": "1/3컵(80g)",
+    "note_ko": null,
+    "grams": 80,
+    "optional": false
+   },
+   {
+    "name_ko": "슈퍼파인 설탕",
+    "amount_ko": "1/3컵(75g)",
+    "note_ko": null,
+    "grams": 75,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬",
+    "amount_ko": "1개",
+    "note_ko": "제스트",
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬즙",
+    "amount_ko": "1/2개분",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "셀프라이징 밀가루",
+    "amount_ko": "1/2컵(65g)",
+    "note_ko": null,
+    "grams": 65,
+    "optional": false
+   },
+   {
+    "name_ko": "슈거 파우더",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 8,
+    "optional": false
+   },
+   {
+    "name_ko": "라즈베리",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "크렘 프레슈",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "전자레인지용 150ml 라메킨 4개에 기름을 발라요.",
+   "볼에 레몬 커드와 끓는 물을 섞어요.",
+   "이것을 라메킨에 나눠 담아요.",
+   "다른 볼에 마가린과 설탕을 섞어요.",
+   "달걀과 레몬 제스트를 넣고 저어요.",
+   "밀가루를 넣고 접듯이 섞은 뒤 레몬즙을 섞어요.",
+   "반죽을 라메킨에 나눠 담고 윗면을 평평하게 해요.",
+   "라메킨을 접시에 올려 전자레인지에 4분 돌린 뒤 1분 둬요.",
+   "슈거 파우더를 뿌려 내고 원하면 라즈베리와 크렘 프레슈를 곁들여요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": 15,
+  "country": "GB",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-onionsoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "프렌치 어니언 수프",
+  "summary_ko": "양파를 볶아 소고기 육수에 끓이고 빵과 그뤼예르 치즈를 얹어 구운 프랑스 수프예요.",
+  "ingredients": [
+   {
+    "name_ko": "다진 양파",
+    "amount_ko": "3컵(720ml)",
+    "note_ko": "수북이",
+    "grams": 450,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "약 2큰술(약 25g)",
+    "note_ko": "한 덩이",
+    "grams": 25,
+    "optional": false
+   },
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 8,
+    "optional": false
+   },
+   {
+    "name_ko": "소고기 육수",
+    "amount_ko": "1.5L(약 5와 1/4컵)",
+    "note_ko": "닭 또는 채소 육수도 가능",
+    "grams": 1500,
+    "optional": false
+   },
+   {
+    "name_ko": "부케 가르니(월계수, 타임, 에르브 드 프로방스)",
+    "amount_ko": "1묶음",
+    "note_ko": "묶거나 면포 주머니에 담아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "하루 지난 바게트",
+    "amount_ko": "1인당 1쪽",
+    "note_ko": "신선하면 미리 토스트",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "레드 포트 와인",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": "드라이 화이트 와인 3/4컵이나 맥주로 대체 가능",
+    "grams": 45,
+    "optional": false
+   },
+   {
+    "name_ko": "그뤼예르 치즈",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": "갈아서",
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "육두구",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "큰 냄비에 버터를 녹이고 양파를 넣어 중불에서 연한 황금색으로 투명해질 때까지 볶아요. 진한 캐러멜색이 되지 않게 해요.",
+   "양파에 밀가루를 넣고 3~4분 부드럽게 저어요. 밀가루가 버터에 흡수되어 사라진 것처럼 보이면 수프에 알맞은 약간의 농도가 생겨요. 바닥에 눌어붙은 진갈색 부분도 긁어 넣어요. 풍미를 더해 줘요.",
+   "소고기 육수의 2/3를 양파에 붓고 잘 섞어요. 부케 가르니를 넣고 저으며 끓여요.",
+   "소금, 후추, 육두구를 조금 넣어 간해요. 나머지 육수를 넣고 10~15분 약하게 끓여요.",
+   "빵이 신선하면 이때 약불에서 토스트해요.",
+   "불에서 내려 부케 가르니를 건져요. 포트 와인 3큰술을 넣고 잘 저어요. 화이트 와인이나 맥주를 썼다면 포트 와인은 넣지 않아요.",
+   "수프를 오븐용 도자기나 유리 그릇 6개에 나눠 담아요. 그릇마다 빵 한 쪽을 눌러 얹고 그뤼예르 치즈를 듬뿍 뿌려요. 브로일러 약한 불에서 10분, 치즈가 녹아 갈색이 될 때까지 구워요.",
+   "아주 뜨겁게 내요."
+  ],
+  "tips_ko": [
+   "육수 대신 맹물을 써도 되지만 맛이 덜해요.",
+   "밀가루를 버터에 섞은 뒤 육수 전에 화이트 와인이나 맥주 3/4컵(180ml)으로 더 갈색을 낼 수 있어요. 이때는 포트 와인을 넣지 않아요.",
+   "오베르뉴에서는 양치기와 소몰이꾼이 전통적으로 먹던 음식이에요."
+  ],
+  "servings": 5,
+  "minutes": 45,
+  "country": "FR",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-simpleitaliansausagespaghettidinner",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "간단 이탈리안 소시지 스파게티",
+  "summary_ko": "이탈리안 소시지와 토마토 소스로 만드는 간편한 스파게티 저녁이에요.",
+  "ingredients": [
+   {
+    "name_ko": "통밀 가는 스파게티",
+    "amount_ko": "230g(8oz)",
+    "note_ko": null,
+    "grams": 230,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "작은 것 1개",
+    "note_ko": null,
+    "grams": 80,
+    "optional": false
+   },
+   {
+    "name_ko": "이탈리안 소시지(순한 맛 또는 매운 맛)",
+    "amount_ko": "230g(1/2lb)",
+    "note_ko": null,
+    "grams": 230,
+    "optional": false
+   },
+   {
+    "name_ko": "레드 또는 드라이 화이트와인",
+    "amount_ko": "1/2컵(120ml)",
+    "note_ko": null,
+    "grams": 120,
+    "optional": false
+   },
+   {
+    "name_ko": "무염 다이스드 토마토 통조림",
+    "amount_ko": "800g(28oz 2캔)",
+    "note_ko": null,
+    "grams": 1600,
+    "optional": false
+   },
+   {
+    "name_ko": "무염 토마토 페이스트",
+    "amount_ko": "170g(6oz 1캔)",
+    "note_ko": null,
+    "grams": 170,
+    "optional": false
+   },
+   {
+    "name_ko": "다진 마늘",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 4,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 이탈리안 시즈닝",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "파르메산 치즈",
+    "amount_ko": "1/4컵(60ml)",
+    "note_ko": "갈아서",
+    "grams": 25,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "포장 설명대로 파스타를 삶아요.",
+   "그동안 4.5쿼트(약 4L) 냄비나 더치 오븐에 기름을 중강불로 달궈요.",
+   "양파 껍질을 벗겨 곱게 썰며 썰자마자 팬에 넣어요.",
+   "필요하면 소시지 껍질을 제거해 팬에 부스러뜨려 넣어요. 소시지를 풀어 가며 속까지 익고 양파가 부드러워질 때까지 약 5분 볶아요.",
+   "와인을 붓고 바닥에 눌어붙은 것을 저으며 떼어 내요.",
+   "토마토 통조림(국물째), 토마토 페이스트, 마늘, 설탕, 이탈리안 시즈닝을 넣어요.",
+   "섞은 뒤 중약불로 줄여요.",
+   "파르메산 치즈를 넣고 파스타가 다 익을 때까지 끓여요.",
+   "소스를 삶은 파스타와 함께 내요."
+  ],
+  "tips_ko": [
+   "작은 양파 대신 다진 양파 1/2컵(120ml)을 써도 돼요.",
+   "필요하면 치즈를 넣은 뒤 약불에서 30분까지 졸여도 돼요."
+  ],
+  "servings": 4,
+  "minutes": 60,
+  "country": "IT",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "NOODLE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-spaghettiwithclams",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "봉골레 스파게티",
+  "summary_ko": "살아 있는 조개와 토마토, 마늘로 만드는 나폴리식 스파게티예요.",
+  "ingredients": [
+   {
+    "name_ko": "물",
+    "amount_ko": "4L",
+    "note_ko": null,
+    "grams": 4000,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건조 스파게티",
+    "amount_ko": "450g",
+    "note_ko": null,
+    "grams": 450,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "20g",
+    "note_ko": "다져서",
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "살아 있는 조개",
+    "amount_ko": "1kg",
+    "note_ko": null,
+    "grams": 1000,
+    "optional": false
+   },
+   {
+    "name_ko": "플럼 토마토",
+    "amount_ko": "225g",
+    "note_ko": "깍둑썰기",
+    "grams": 225,
+    "optional": false
+   },
+   {
+    "name_ko": "통조림 조개살",
+    "amount_ko": "225g",
+    "note_ko": "껍질 제거, 잘 헹궈서",
+    "grams": 225,
+    "optional": true
+   },
+   {
+    "name_ko": "병조림 조개 육수",
+    "amount_ko": "120ml",
+    "note_ko": null,
+    "grams": 120,
+    "optional": true
+   },
+   {
+    "name_ko": "파슬리",
+    "amount_ko": "한 줌",
+    "note_ko": "다져서",
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "페페론치노 또는 후추",
+    "amount_ko": "약간",
+    "note_ko": "입맛에 맞게",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "큰 냄비에 물을 끓이고 소금 1큰술을 넣어요.",
+   "물이 끓으면 스파게티를 넣고 알 덴테가 될 때까지 7~8분 삶아요.",
+   "크고 넓은 팬 바닥이 겨우 덮일 만큼 올리브유를 부어 달궈요.",
+   "마늘과 페페론치노를 넣고 황금빛 갈색이 될 때까지 약 1분 볶아요. 마늘이 타지 않게 조심해요.",
+   "살아 있는 조개와 깍둑썰기한 토마토를 넣어요.",
+   "팬에 뚜껑을 덮고 약 8분 익혀요. 1분에 한 번 정도 흔들어 조개가 열리게 해요. 열리지 않는 것은 버려요.",
+   "스파게티를 건져 조개와 토마토 팬에 넣고 불을 약하게 줄여요.",
+   "통조림 조개살과 조개 육수를 넣어요.",
+   "소금(페페론치노를 안 쓰면 후추도)으로 간하고 면에 토마토와 기름이 고루 묻을 때까지 버무려요. 원하면 올리브유를 1큰술 더 넣어요.",
+   "다진 파슬리를 뿌려요.",
+   "뜨겁게 내요."
+  ],
+  "tips_ko": [
+   "치즈를 넣고 싶은 마음을 참아요. 이 요리는 가벼운 여름 요리를 위한 거예요.",
+   "토마토를 빼면 하얀 봉골레(알레 봉골레 인 비앙코)가 돼요."
+  ],
+  "servings": 6,
+  "minutes": 30,
+  "country": "IT",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "NOODLE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-tunameltfishcakes",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "참치 멜트 피시케이크",
+  "summary_ko": "참치와 리코타 치즈를 섞어 구운 오븐 참치볼로 따뜻하게도 차갑게도 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "올리브유에 담긴 참치",
+    "amount_ko": "200g",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "리코타 치즈",
+    "amount_ko": "200g",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "2개",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "케이퍼",
+    "amount_ko": "50g",
+    "note_ko": null,
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "빵가루",
+    "amount_ko": "100g",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "파르메산 치즈",
+    "amount_ko": "50g",
+    "note_ko": "갈아서",
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "파슬리 또는 바질",
+    "amount_ko": "1큰술",
+    "note_ko": "다져서",
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "시작 전에 오븐을 180°C로 예열해요.",
+   "볼에 달걀을 풀고 물기를 뺀 참치와 리코타를 잘 섞어요.",
+   "소금과 후추를 조금, 레몬 제스트, 바질이나 파슬리, 파르메산, 빵가루 절반을 넣어요.",
+   "오븐용 그릇에 올리브유를 조금 둘러요.",
+   "재료를 잘 섞어 숟가락 두 개로 중간 크기 공 모양을 빚어 나머지 빵가루를 입히고 그릇에 놓아요.",
+   "오븐에서 25~30분 구워 따뜻하거나 차갑게, 레몬즙을 뿌리고 그린 샐러드와 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": 45,
+  "country": "IT",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-zuppatoscana",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "주파 토스카나",
+  "summary_ko": "이탈리안 소시지, 베이컨, 감자, 케일을 넣은 크림 수프예요.",
+  "ingredients": [
+   {
+    "name_ko": "매운 이탈리안 소시지",
+    "amount_ko": "450g(1lb)",
+    "note_ko": "부숴서",
+    "grams": 450,
+    "optional": false
+   },
+   {
+    "name_ko": "훈제 베이컨",
+    "amount_ko": "230g(1/2lb)",
+    "note_ko": "다져서",
+    "grams": 230,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "1쿼트(950ml)",
+    "note_ko": null,
+    "grams": 950,
+    "optional": false
+   },
+   {
+    "name_ko": "치킨 육수 통조림",
+    "amount_ko": "820g(29oz 2캔)",
+    "note_ko": null,
+    "grams": 1640,
+    "optional": false
+   },
+   {
+    "name_ko": "러셋 감자",
+    "amount_ko": "큰 것 2개",
+    "note_ko": "깍둑썰기",
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "2쪽",
+    "note_ko": "으깨서",
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "중간 크기 1개",
+    "note_ko": "다져서",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "케일 또는 근대",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": "다져서",
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "생크림",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": "입맛에 맞게",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "약간",
+    "note_ko": "입맛에 맞게",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "프라이팬에 소시지를 중강불로 작은 조각으로 부수며 갈색이 되도록 볶아요. 기름을 빼고 따로 둬요.",
+   "같은 팬에 베이컨을 중강불로 갈색이 되도록 볶아요. 기름을 빼고 따로 둬요.",
+   "냄비에 물, 육수, 감자, 마늘, 양파를 넣고 센 불에서 감자가 부드러워질 때까지 끓여요.",
+   "소시지와 베이컨을 냄비에 넣고 10분 끓여요.",
+   "케일(또는 근대)과 생크림을 넣어요. 소금과 후추로 간하고 충분히 데워요."
+  ],
+  "tips_ko": [
+   "저탄수화물 버전은 감자 대신 콜리플라워를 쓸 수 있어요.",
+   "돼지고기 소시지 대신 순한 맛과 매운 맛 칠면조 소시지를 반반 써도 돼요.",
+   "가끔 펜넬을 넣기도 해요."
+  ],
+  "servings": 12,
+  "minutes": 35,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-agnolottipastasoupagnolottiinbrodo",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "아뇰로티 인 브로도(아뇰로티 수프)",
+  "summary_ko": "작은 라비올리 아뇰로티를 닭 육수에 삶아 크림을 더한 간단한 이탈리아 파스타 수프예요.",
+  "ingredients": [
+   {
+    "name_ko": "아뇰로티 또는 작은 라비올리 파스타",
+    "amount_ko": "250g",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "닭 육수(통조림 또는 직접 만든 것)",
+    "amount_ko": "500ml",
+    "note_ko": "또는 물 500ml와 좋은 치킨 스톡 큐브 2개",
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "라이트 크림",
+    "amount_ko": "1/2컵(120ml)",
+    "note_ko": null,
+    "grams": 120,
+    "optional": false
+   },
+   {
+    "name_ko": "후춧가루",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "이탈리안 파슬리",
+    "amount_ko": "한 줌",
+    "note_ko": "다져서",
+    "grams": 8,
+    "optional": false
+   },
+   {
+    "name_ko": "스위트 셰리",
+    "amount_ko": "약간",
+    "note_ko": "양은 취향껏",
+    "grams": 5,
+    "optional": true
+   },
+   {
+    "name_ko": "파르메산 치즈(파르미지아노 레지아노)",
+    "amount_ko": "적당량",
+    "note_ko": "갓 갈아서, 고명으로",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "닭 육수를 팔팔 끓여요. 물과 스톡 큐브를 쓴다면 물을 끓여 큐브를 넣어 녹여요.",
+   "아뇰로티를 넣고 포장 설명대로 익혀요.",
+   "익히기가 끝나기 2분 전에 크림, 갓 간 후추, 다진 파슬리를 넣고 불을 줄여요.",
+   "내기 직전에 셰리를 약간 넣어요. 아이들에게 줄 때는 아이들 몫을 먼저 담고 어른 몫에만 셰리를 넣어요.",
+   "몇 분 두어 맛이 어우러지게 한 뒤 파르메산을 뿌려 내요."
+  ],
+  "tips_ko": [],
+  "servings": 2,
+  "minutes": 15,
+  "country": "IT",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-apricotchickensalad",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "살구 치킨 샐러드",
+  "summary_ko": "닭고기에 사과, 말린 살구, 요거트를 섞은 1인분 건강 샐러드예요.",
+  "ingredients": [
+   {
+    "name_ko": "익힌 닭고기",
+    "amount_ko": "작은 닭다리 2개 분량",
+    "note_ko": "찢어서",
+    "grams": 120,
+    "optional": false
+   },
+   {
+    "name_ko": "셀러리",
+    "amount_ko": "1대",
+    "note_ko": "다져서",
+    "grams": 40,
+    "optional": false
+   },
+   {
+    "name_ko": "사과",
+    "amount_ko": "중간 크기 1개",
+    "note_ko": "곱게 다져서",
+    "grams": 180,
+    "optional": false
+   },
+   {
+    "name_ko": "꿀",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 21,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 살구",
+    "amount_ko": "3개",
+    "note_ko": "다져서",
+    "grams": 25,
+    "optional": false
+   },
+   {
+    "name_ko": "물기 뺀 플레인 요거트",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "매운 파프리카 가루",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "찢은 닭고기, 살구, 사과, 셀러리를 섞어요.",
+   "요거트, 꿀, 매운 파프리카 가루와 원하는 다른 양념을 넣어요.",
+   "잘 섞어요."
+  ],
+  "tips_ko": [],
+  "servings": 1,
+  "minutes": 15,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SALAD",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-babaganoush",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "바바 가누쉬",
+  "summary_ko": "구운 가지에 타히니와 레몬을 섞어 만든 훈제 향의 중동식 딥이에요.",
+  "ingredients": [
+   {
+    "name_ko": "중대형 가지",
+    "amount_ko": "1개(450~680g)",
+    "note_ko": "어떤 종류든",
+    "grams": 550,
+    "optional": false
+   },
+   {
+    "name_ko": "생 타히니",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "라임 또는 레몬즙",
+    "amount_ko": "1개분",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "1쪽",
+    "note_ko": "으깨서",
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": null,
+    "grams": 40,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1/2작은술",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "파프리카 또는 카옌 페퍼",
+    "amount_ko": "약간",
+    "note_ko": "고명으로",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "가지를 구워요. 방법은 여러 가지지만 속살은 완전히 익고 껍질은 타서 쉽게 벗겨져야 해요. 가지를 찔러 브로일러 아래 몇 cm에 놓고 껍질이 까맣게 타는 대로 3~4분마다 돌리며 구우면 좋아요. 아래에 팬을 두어 나오는 즙을 받아 버려요.",
+   "가지 껍질을 벗겨요. 탄 부분이 조금 남아도 괜찮아요.",
+   "가지 속살을 곱게 다지거나 나머지 재료와 함께 갈아요. 매끄러운 농도가 돼야 해요. 올리브유를 조금 남겨 위에 뿌려요. 파프리카나 카옌 페퍼를 뿌려요."
+  ],
+  "tips_ko": [
+   "피타 빵, 난, 바삭한 납작빵과 함께 먹어요."
+  ],
+  "servings": 10,
+  "minutes": 15,
+  "country": "LB",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-basiclasagna",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "기본 라자냐",
+  "summary_ko": "달걀 거품과 치즈 혼합물을 토마토 소스, 라자냐 면과 겹겹이 쌓아 구운 라자냐예요.",
+  "ingredients": [
+   {
+    "name_ko": "달걀",
+    "amount_ko": "6개",
+    "note_ko": "흰자와 노른자 분리",
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "리코타 치즈 또는 간 모차렐라 또는 간 체더 치즈",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "흰 후춧가루",
+    "amount_ko": "1/4작은술",
+    "note_ko": "갓 갈아서",
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "생크림",
+    "amount_ko": "1/2컵(120ml)",
+    "note_ko": null,
+    "grams": 120,
+    "optional": false
+   },
+   {
+    "name_ko": "삶은 라자냐 면",
+    "amount_ko": "약 1000g",
+    "note_ko": null,
+    "grams": 1000,
+    "optional": false
+   },
+   {
+    "name_ko": "이탈리안 토마토 소스",
+    "amount_ko": "1과 1/2컵(360ml)",
+    "note_ko": null,
+    "grams": 360,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "아주 깨끗한 큰 스테인리스 볼에 달걀흰자를 단단한 뿔이 서도록 휘핑해 한쪽에 둬요.",
+   "노른자, 치즈, 소금, 후추, 생크림을 섞어요.",
+   "흰자 거품을 치즈 혼합물에 부드럽게 접듯이 섞어요.",
+   "로스팅 팬 바닥에 삶은 면의 절반을 깔아요. 토마토 소스를 한 겹, 그 위에 치즈 혼합물 한 겹을 올려요. 두 번째 면·소스·치즈 층도 반복해요. 맨 위는 치즈 층이 돼야 해요.",
+   "알루미늄 포일로 덮어 190°C에서 15분 구워요. 포일을 벗기고 20분 더 구워요.",
+   "오븐에서 꺼내 10분 둔 뒤 내요."
+  ],
+  "tips_ko": [],
+  "servings": 6,
+  "minutes": 60,
+  "country": "IT",
+  "level": "MEDIUM",
+  "category": "BAKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-beefstewii",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "비프 스튜 II",
+  "summary_ko": "밀가루를 묻힌 소고기와 채소를 육수에 끓인 든든한 스튜예요.",
+  "ingredients": [
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "60g",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": "입맛에 맞게",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "약간",
+    "note_ko": "입맛에 맞게",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘 가루",
+    "amount_ko": "약간",
+    "note_ko": "입맛에 맞게",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "50ml(3큰술)",
+    "note_ko": null,
+    "grams": 45,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "중간 크기 1개",
+    "note_ko": "껍질 벗겨 다져서",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "스튜용 소고기",
+    "amount_ko": "500g",
+    "note_ko": "지방과 힘줄을 제거해 깍둑썰기",
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "소고기 육수",
+    "amount_ko": "1L",
+    "note_ko": null,
+    "grams": 1000,
+    "optional": false
+   },
+   {
+    "name_ko": "감자",
+    "amount_ko": "200~250g",
+    "note_ko": "깍둑썰기",
+    "grams": 225,
+    "optional": false
+   },
+   {
+    "name_ko": "냉동 당근",
+    "amount_ko": "100~125g",
+    "note_ko": "슬라이스",
+    "grams": 110,
+    "optional": false
+   },
+   {
+    "name_ko": "냉동 버섯",
+    "amount_ko": "100~125g",
+    "note_ko": "슬라이스",
+    "grams": 110,
+    "optional": false
+   },
+   {
+    "name_ko": "다이스드 토마토 통조림",
+    "amount_ko": "400g(14oz 1캔)",
+    "note_ko": null,
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "마저럼",
+    "amount_ko": "약간",
+    "note_ko": "입맛에 맞게",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "월계수 잎",
+    "amount_ko": "큰 것 1장 또는 작은 것 2장",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "작은 볼에 밀가루, 소금, 후추, 마늘 가루를 섞어요.",
+   "큰 냄비를 가열한 뒤 올리브유와 다진 양파를 넣어요.",
+   "소고기에 밀가루 혼합물을 묻혀 냄비에 넣어요. 남은 밀가루 혼합물은 따로 두고, 소고기의 모든 면을 갈색이 되도록 익혀요.",
+   "육수를 붓고 남은 밀가루 혼합물, 감자, 당근, 버섯, 토마토, 마저럼, 월계수 잎을 넣어요.",
+   "끓으면 불을 가장 약하게 줄이고 뚜껑을 덮어 소고기와 감자가 부드러워질 때까지 1시간 이상 끓여요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": 90,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-boiledcucumberandgratedcoconutpachadi",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오이 코코넛 파차디",
+  "summary_ko": "삶은 오이에 코코넛 페이스트와 향신료 기름을 섞은 인도 케랄라식 곁들임 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "오이(짙은 초록과 노란 껍질의 큰 종류)",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "간 코코넛",
+    "amount_ko": "1/2컵(120ml)",
+    "note_ko": null,
+    "grams": 40,
+    "optional": false
+   },
+   {
+    "name_ko": "커민씨",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "겨자씨",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 붉은 고추",
+    "amount_ko": "1~2개",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 14,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": "입맛에 맞게",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "오이 껍질을 벗겨요. 세로로 반으로 잘라 가운데 씨 부분을 제거해 씨는 버려요.",
+   "오이를 갈거나 아주 작게 썰어요.",
+   "오이를 전자레인지에서 4~5분 익혀요.",
+   "그동안 간 코코넛과 커민씨로 곱게 페이스트를 만들어요.",
+   "깊은 팬(카다이)에 기름을 달궈요. 겨자씨와 붉은 고추를 넣고 톡톡 튀게 해요.",
+   "익힌 오이, 코코넛 페이스트, 소금을 넣고 잘 섞어요. 약불에서 익히는데 끓이지 말고 데우기만 해요.",
+   "혼합물이 끓기 시작하면 불에서 내려 내요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": 7,
+  "country": "IN",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ }
+]

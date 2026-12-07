@@ -1,0 +1,1207 @@
+[
+ {
+  "id": "US-homestyle-biscuits",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "홈스타일 비스킷",
+  "summary_ko": "가볍고 결이 살아 있는 비스킷이에요. 명절 식사나 가족 모임에 잘 어울려요.",
+  "ingredients": [
+   {
+    "name_ko": "중력분",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "베이킹파우더",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": null,
+    "grams": 8,
+    "optional": false
+   },
+   {
+    "name_ko": "베이킹소다",
+    "amount_ko": "1/4작은술(1.25ml)",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1/4작은술(1.25ml)",
+    "note_ko": null,
+    "grams": 1.5,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 25,
+    "optional": false
+   },
+   {
+    "name_ko": "버터밀크",
+    "amount_ko": "2/3컵(160ml)",
+    "note_ko": "저지방",
+    "grams": 165,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유",
+    "amount_ko": "3 1/3큰술(50ml)",
+    "note_ko": null,
+    "grams": 45,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "오븐을 230°C로 예열해요.",
+   "중간 크기 볼에 밀가루, 베이킹파우더, 베이킹소다, 소금, 설탕을 섞어요.",
+   "작은 볼에 버터밀크와 기름을 섞어요. 밀가루 혼합물에 붓고 고루 섞일 때까지 저어요.",
+   "밀가루를 살짝 뿌린 작업대에서 반죽을 10~12번 가볍게 치대요. 반죽을 약 1.3cm(1/2인치) 두께로 밀거나 손으로 펴요.",
+   "지름 5cm(2인치) 비스킷 커터나 쿠키 커터로 찍어요. 자를 때마다 커터에 밀가루를 묻혀요. 기름칠하지 않은 오븐 팬에 옮겨요.",
+   "12분 동안, 노릇해질 때까지 구워요. 따뜻할 때 먹어요."
+  ],
+  "tips_ko": [],
+  "servings": 15,
+  "minutes": 25,
+  "country": "US",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "BREAD",
+  "adultOnly": false
+ },
+ {
+  "id": "US-hot-n-spicy-seasoning",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "핫 앤 스파이시 시즈닝",
+  "summary_ko": "나트륨은 줄이고 매콤함은 살린 향신료 시즈닝이에요.",
+  "ingredients": [
+   {
+    "name_ko": "백후추(가루)",
+    "amount_ko": "1 1/2작은술(7.5ml)",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "카이엔 페퍼",
+    "amount_ko": "1/2작은술(2.5ml)",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "1/2작은술(2.5ml)",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "양파 가루",
+    "amount_ko": "1/2작은술(2.5ml)",
+    "note_ko": null,
+    "grams": 1.5,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘 가루",
+    "amount_ko": "1 1/4작은술(6ml)",
+    "note_ko": null,
+    "grams": 4,
+    "optional": false
+   },
+   {
+    "name_ko": "바질(말린 것)",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "타임(말린 것)",
+    "amount_ko": "1 1/2큰술(22.5ml)",
+    "note_ko": null,
+    "grams": 4,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "재료를 모두 섞어요.",
+   "밀폐 용기에 담아 보관해요."
+  ],
+  "tips_ko": [],
+  "servings": 32,
+  "minutes": 5,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "US-huevos-motulenos",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "우에보스 모툴레뇨스",
+  "summary_ko": "시간이 조금 여유로울 때 즐기는 특별한 멕시코식 아침 식사예요.",
+  "ingredients": [
+   {
+    "name_ko": "핀토빈(말린 것)",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 190,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "6컵(1.44L)",
+    "note_ko": "콩 불리기·삶기용",
+    "grams": 1440,
+    "optional": false
+   },
+   {
+    "name_ko": "옥수수 토르티야",
+    "amount_ko": "8장",
+    "note_ko": "작은 것",
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "완두콩 통조림",
+    "amount_ko": "1캔(약 425g)",
+    "note_ko": "저염, 물기 빼기",
+    "grams": 425,
+    "optional": false
+   },
+   {
+    "name_ko": "햄",
+    "amount_ko": "1/2컵(120ml)",
+    "note_ko": "익힌 것, 깍둑썰기(약 85g)",
+    "grams": 85,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀흰자",
+    "amount_ko": "4개",
+    "note_ko": null,
+    "grams": 130,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": null,
+    "grams": 9,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토 살사",
+    "amount_ko": "적당량",
+    "note_ko": "토르티야 한 장당 2큰술(30ml)",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "핀토빈을 물 3컵(720ml)에 담가 냉장고에서 하룻밤 불려요. 물을 버려요. 새 물 3컵(720ml)에 콩이 부드러워질 때까지 삶아요. 물을 따라 버리고 콩을 으깨 페이스트로 만들어요.",
+   "오븐을 175°C로 예열해요.",
+   "토르티야를 오븐 팬에 놓고 1~2분 구워요. 팬을 꺼내 토르티야를 식혀요.",
+   "각 토르티야에 으깬 콩 1/4컵(60ml)을 펴 발라요. 완두콩 물기를 빼고 콩 위에 1/4컵(60ml)씩 올려요. 그 위에 다진 햄 2큰술(30ml)을 올려요.",
+   "토르티야를 오븐에 넣고 약 8분 구워요.",
+   "믹싱볼에 달걀흰자와 식용유를 섞어요.",
+   "코팅 팬에 중불로 달걀흰자가 굳을 때까지 익혀요. 8조각으로 잘라요.",
+   "구운 토르티야를 접시에 놓아요. 햄과 으깬 콩 위에 달걀 한 조각을 덮어요.",
+   "토르티야마다 살사 2큰술(30ml)을 올려요. 한 사람에 토르티야 두 장씩 내요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": null,
+  "country": "MX",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "US-jamaican-jerk-chicken",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "자메이칸 저크 치킨",
+  "summary_ko": "매콤하고 고소한 향신료와 향미 채소를 듬뿍 넣은 닭 요리예요. 밥과 신선한 샐러드를 곁들여 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "계핏가루",
+    "amount_ko": "1/2작은술(2.5ml)",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "올스파이스(가루)",
+    "amount_ko": "1 1/2작은술(7.5ml)",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "후추(가루)",
+    "amount_ko": "1 1/2작은술(7.5ml)",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "매운 고추",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": "다지기",
+    "grams": 8,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 매운 고추",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": "굵게 으깬 것",
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "오레가노",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": "으깬 것",
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "타임",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1/2작은술(2.5ml)",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "6쪽",
+    "note_ko": "곱게 다지기",
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": "곱게 갈거나 다지기",
+    "grams": 160,
+    "optional": false
+   },
+   {
+    "name_ko": "식초",
+    "amount_ko": "1/4컵(60ml)",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "황설탕",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": "9작은술",
+    "grams": 40,
+    "optional": false
+   },
+   {
+    "name_ko": "닭고기",
+    "amount_ko": "8조각",
+    "note_ko": "껍질 없이, 닭다리 4개와 가슴살 4개",
+    "grams": 1200,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "큰 볼에 닭고기를 뺀 모든 재료를 섞어요. 양념을 닭고기에 문질러 발라 냉장고에서 6시간 이상 재워요.",
+   "오븐을 175°C로 예열해요.",
+   "논스틱 팬이나 기름을 살짝 바른 베이킹 팬에 닭고기를 고르게 간격을 두고 놓아요.",
+   "알루미늄 포일을 덮고 40분 구워요. 포일을 벗기고 30~40분 더, 포크로 살이 뼈에서 쉽게 떨어질 때까지 구워요."
+  ],
+  "tips_ko": [],
+  "servings": 10,
+  "minutes": 90,
+  "country": "JM",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "US-kale-salad-yogurt-dressing",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "케일 샐러드와 요거트 드레싱",
+  "summary_ko": "케일을 먼저 주물러 섬유질을 부드럽게 만들어 더 연하고 맛있게 먹는 샐러드예요.",
+  "ingredients": [
+   {
+    "name_ko": "케일",
+    "amount_ko": "4컵(960ml, 1단)",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": "다른 기름도 가능, 나눠서 사용",
+    "grams": 27,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬",
+    "amount_ko": "1개",
+    "note_ko": "제스트와 즙을 내고 제스트는 드레싱용으로 보관",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "라임",
+    "amount_ko": "1개",
+    "note_ko": "제스트와 즙을 내고 제스트는 드레싱용으로 보관",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "그릭 요거트",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": "무가당, 무지방",
+    "grams": 245,
+    "optional": false
+   },
+   {
+    "name_ko": "소금·후추",
+    "amount_ko": "약간",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "호박씨(페피타)",
+    "amount_ko": "1/2컵(120ml)",
+    "note_ko": "구운 것",
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "고수",
+    "amount_ko": "1/2컵(120ml)",
+    "note_ko": "줄기째 다지거나 뜯기",
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "할라피뇨",
+    "amount_ko": "1개",
+    "note_ko": "씨 빼고 깍둑썰기",
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "케일을 씻어 물기를 말려요. 줄기를 떼고 한입 크기로 뜯어요.",
+   "케일에 소금, 후추, 올리브유 1큰술, 레몬즙, 라임즙을 넣어 간해요.",
+   "손으로 케일의 잎이 살짝 숨이 죽을 때까지 주물러요.",
+   "드레싱을 만들어요. 작은 볼에 요거트를 담고 소금과 후추를 넣어요.",
+   "레몬 제스트와 라임 제스트, 남은 기름 1큰술을 넣어요.",
+   "고수와 할라피뇨를 넣어 섞어요. 할라피뇨는 원하면 넣어요.",
+   "주무른 케일을 숟가락으로 요거트 드레싱에 버무려요.",
+   "위에 호박씨를 뿌려요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": 20,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SALAD",
+  "adultOnly": false
+ },
+ {
+  "id": "US-lemon-potatoes",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "레몬 감자구이",
+  "summary_ko": "감자를 레몬즙, 마늘, 기름 양념에 버무려 노릇하게 구운 요리예요. 남은 양념을 발라 따뜻하게 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "감자",
+    "amount_ko": "3개(중간 크기)",
+    "note_ko": "껍질 벗겨 2.5cm 크기로 썰기",
+    "grams": 450,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬즙",
+    "amount_ko": "1/4컵(60ml)",
+    "note_ko": "레몬 1개 분량",
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "1쪽",
+    "note_ko": "다지기",
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "기름",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": "올리브유·카놀라유·식용유 중 선택",
+    "grams": 27,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "오븐을 190°C로 예열해요.",
+   "레몬즙 1/4컵(60ml), 다진 마늘 1쪽, 기름 2큰술을 섞어요.",
+   "감자는 껍질을 벗기고 2.5cm(1인치) 크기로 썰어요.",
+   "캐서롤 접시나 작은 베이킹 팬에 기름 1과 1/2큰술과 레몬즙 섞은 것을 부어 바닥을 코팅해요.",
+   "감자를 팬에 넣고 기름과 레몬즙 섞은 것을 고루 묻혀요.",
+   "감자가 부드러워질 때까지 약 30분 구워요.",
+   "오븐에서 꺼낸 뒤 남은 기름과 레몬즙을 구운 감자에 발라요. 따뜻할 때 먹어요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": 45,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "US-lentil-barley-soup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "렌틸콩 보리 수프",
+  "summary_ko": "렌틸콩, 토마토, 쌀보리(펄 보리)를 큰 냄비에 푹 끓인 든든한 수프예요. 미리 만들어 두면 식사 준비가 빠르고 설거지도 간단해요.",
+  "ingredients": [
+   {
+    "name_ko": "렌틸콩(말린 것)",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": "씻기",
+    "grams": 380,
+    "optional": false
+   },
+   {
+    "name_ko": "쪽파",
+    "amount_ko": "4대",
+    "note_ko": null,
+    "grams": 40,
+    "optional": false
+   },
+   {
+    "name_ko": "당근",
+    "amount_ko": "5개",
+    "note_ko": "썰기",
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "오레가노(말린 것)",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "펄 보리",
+    "amount_ko": "1/2컵(120ml)",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "12컵(2.88L)",
+    "note_ko": null,
+    "grams": 2880,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토 홀 통조림",
+    "amount_ko": "1캔(411g)",
+    "note_ko": "저염, 굵게 다지기",
+    "grams": 411,
+    "optional": false
+   },
+   {
+    "name_ko": "레드와인 식초",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1/2작은술(2.5ml)",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "큰 수프 냄비에 렌틸콩, 쪽파, 당근, 셀러리, 오레가노, 보리, 물을 넣고 끓여요.",
+   "불을 약하게 줄이고 뚜껑을 열고 1시간 끓여요.",
+   "토마토를 넣고 약 45분 더 끓여요. 먹기 직전에 식초를 넣어요."
+  ],
+  "tips_ko": [],
+  "servings": 6,
+  "minutes": 120,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "US-lentil-minestrone",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "렌틸콩 미네스트로네",
+  "summary_ko": "당근, 셀러리, 고구마, 애호박, 토마토 등 채소가 가득하고 렌틸콩이 든든한 수프예요. 배고픈 가족에게 좋은 한 끼가 돼요.",
+  "ingredients": [
+   {
+    "name_ko": "올리브유 또는 식용유",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 14,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1개",
+    "note_ko": "다지기",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "2쪽",
+    "note_ko": "다지기",
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "당근",
+    "amount_ko": "3개",
+    "note_ko": "0.6cm(1/4인치) 크기로 깍둑썰기",
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "셀러리",
+    "amount_ko": "1대",
+    "note_ko": "0.6cm(1/4인치) 크기로 깍둑썰기",
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "고구마",
+    "amount_ko": "1개",
+    "note_ko": "껍질 벗겨 0.6cm(1/4인치) 크기로 깍둑썰기",
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "애호박",
+    "amount_ko": "1개",
+    "note_ko": "0.6cm(1/4인치) 크기로 깍둑썰기, 냉동 애호박 1컵(240ml)도 가능",
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토 다이스 통조림",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": "무염, 생토마토도 가능",
+    "grams": 400,
+    "optional": false
+   },
+   {
+    "name_ko": "렌틸콩",
+    "amount_ko": "1/2컵(120ml)",
+    "note_ko": "갈색 또는 붉은 렌틸",
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "8컵(1.92L)",
+    "note_ko": null,
+    "grams": 1920,
+    "optional": false
+   },
+   {
+    "name_ko": "저염 치킨 부이용 큐브",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "케일",
+    "amount_ko": "4컵(960ml)",
+    "note_ko": "다지기",
+    "grams": 200,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "수프 냄비를 중강불에 올려요. 냄비가 달궈지면 기름을 넣어요. 양파와 마늘을 넣고 약 7분, 노릇해질 때까지 볶아요.",
+   "당근, 셀러리, 고구마, 애호박을 넣고 약 10분, 살짝 부드러워질 때까지 볶아요.",
+   "토마토, 렌틸콩, 물, 치킨 부이용 큐브를 넣고 센 불에서 끓여요. 불을 약하게 줄이고 뚜껑을 덮어 40분 끓여요.",
+   "케일을 넣고 20분 더 끓여요. 바로 먹거나 뚜껑을 덮어 냉장고에 최대 3일 보관해요."
+  ],
+  "tips_ko": [
+   "뚜껑을 덮어 냉장 보관하면 최대 3일까지 두고 먹을 수 있어요."
+  ],
+  "servings": 6,
+  "minutes": 90,
+  "country": "IT",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "US-mango-shake",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "망고 쉐이크",
+  "summary_ko": "바나나, 망고, 우유를 갈아 만든 과일 향 가득한 시원한 음료예요.",
+  "ingredients": [
+   {
+    "name_ko": "저지방 우유(1%)",
+    "amount_ko": "2컵(480ml)",
+    "note_ko": null,
+    "grams": 480,
+    "optional": false
+   },
+   {
+    "name_ko": "망고",
+    "amount_ko": "1개",
+    "note_ko": "씨 제거, 신선한 것. 냉동 망고 주스 4큰술(60ml)로 대체 가능",
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "바나나",
+    "amount_ko": "1개(중간 크기)",
+    "note_ko": null,
+    "grams": 120,
+    "optional": false
+   },
+   {
+    "name_ko": "얼음",
+    "amount_ko": "2개",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "모든 재료를 믹서에 넣어요.",
+   "거품이 생길 때까지 갈아요.",
+   "바로 먹어요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": 5,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DRINK",
+  "adultOnly": false
+ },
+ {
+  "id": "US-mediterranean-chicken-and-white-bean-salad",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "지중해식 닭고기 흰강낭콩 샐러드",
+  "summary_ko": "익힌 닭고기, 흰강낭콩, 오이, 양파에 레몬즙, 기름, 양념을 뿌린 상큼한 샐러드예요.",
+  "ingredients": [
+   {
+    "name_ko": "익힌 닭가슴살",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": "껍질 없이 1.3cm(1/2인치) 크기로 깍둑썰기",
+    "grams": 140,
+    "optional": false
+   },
+   {
+    "name_ko": "저염 흰강낭콩 통조림",
+    "amount_ko": "1캔(439g)",
+    "note_ko": "체에 밭쳐 찬물에 헹구기",
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "오이",
+    "amount_ko": "1개",
+    "note_ko": "껍질 벗겨 1.3cm(1/2인치) 크기로 깍둑썰기",
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "양파(붉은 양파 또는 흰 양파)",
+    "amount_ko": "1/4개",
+    "note_ko": "1.3cm(1/2인치) 크기로 썰기",
+    "grams": 40,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 27,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬즙",
+    "amount_ko": "1/4컵(60ml)",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 바질 또는 파슬리",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1/4작은술(1.25ml)",
+    "note_ko": null,
+    "grams": 1.5,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "1/4작은술(1.25ml)",
+    "note_ko": null,
+    "grams": 0.6,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "모든 재료를 볼에 담고 살살 버무려요.",
+   "바로 먹거나 뚜껑을 덮어 냉장고에 최대 2일 보관해요."
+  ],
+  "tips_ko": [
+   "닭고기 대신 물에 담긴 참치 통조림(140g) 2캔을 넣어도 돼요.",
+   "흰강낭콩 대신 그레이트 노던빈, 병아리콩, 카넬리니빈, 네이비빈을 써도 돼요.",
+   "다진 생토마토 1/2컵(120ml)을 넣어도 좋아요."
+  ],
+  "servings": 4,
+  "minutes": 15,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SALAD",
+  "adultOnly": false
+ },
+ {
+  "id": "US-mock-southern-sweet-potato-pie",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "모크 서던 고구마 파이",
+  "summary_ko": "고구마 맛이 가득한 파이로, 명절 식탁에 잘 어울려요.",
+  "ingredients": [
+   {
+    "name_ko": "중력분",
+    "amount_ko": "1 1/4컵(300ml)",
+    "note_ko": "파이 반죽용",
+    "grams": 155,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "1/4작은술(1.25ml)",
+    "note_ko": "파이 반죽용",
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "저지방 우유(무지방)",
+    "amount_ko": "1/3컵(80ml)",
+    "note_ko": "파이 반죽용",
+    "grams": 80,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": "파이 반죽용",
+    "grams": 27,
+    "optional": false
+   },
+   {
+    "name_ko": "백설탕",
+    "amount_ko": "1/4컵(60ml)",
+    "note_ko": null,
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "황설탕",
+    "amount_ko": "1/4컵(60ml)",
+    "note_ko": "꾹꾹 눌러 담기",
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1/2작은술(2.5ml)",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "육두구(넛메그)",
+    "amount_ko": "1/4작은술(1.25ml)",
+    "note_ko": null,
+    "grams": 0.6,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "3개(큰 것)",
+    "note_ko": "풀기",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "무지방 무가당 연유(에바포레이티드 밀크)",
+    "amount_ko": "1/4컵(60ml)",
+    "note_ko": null,
+    "grams": 63,
+    "optional": false
+   },
+   {
+    "name_ko": "바닐라 익스트랙",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "익힌 고구마",
+    "amount_ko": "3컵(720ml)",
+    "note_ko": "껍질 벗겨 으깨기",
+    "grams": 700,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "오븐을 175°C로 예열해요.",
+   "볼에 밀가루와 설탕을 섞어요.",
+   "우유와 기름을 밀가루 혼합물에 넣어요.",
+   "포크로 잘 섞은 다음 손으로 매끈한 공 모양 반죽으로 만들어요.",
+   "30cm(12인치) 정사각형 왁스 페이퍼 두 장 사이에 반죽을 놓고 짧고 빠르게 밀어 종이 가장자리까지 펴요.",
+   "위쪽 종이를 떼어내고 반죽을 뒤집어 파이 접시에 깔아요.",
+   "설탕, 소금, 향신료, 달걀을 섞어요.",
+   "우유와 바닐라를 넣고 저어요.",
+   "고구마를 넣고 잘 섞어요.",
+   "섞은 속을 파이 껍질에 부어요.",
+   "예열한 오븐에서 60분, 파이 껍질이 노릇해질 때까지 구워요.",
+   "식힌 다음 16조각으로 잘라요."
+  ],
+  "tips_ko": [],
+  "servings": 16,
+  "minutes": 90,
+  "country": "US",
+  "level": "MEDIUM",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "US-mousse-la-banana",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "바나나 무스",
+  "summary_ko": "부드럽고 달콤하며 지방은 적고 풍미는 진한 과일 디저트예요.",
+  "ingredients": [
+   {
+    "name_ko": "저지방 우유(1%)",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "4작은술(20ml)",
+    "note_ko": null,
+    "grams": 16,
+    "optional": false
+   },
+   {
+    "name_ko": "바닐라",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "바나나",
+    "amount_ko": "1개(중간 크기)",
+    "note_ko": "4등분",
+    "grams": 120,
+    "optional": false
+   },
+   {
+    "name_ko": "저지방 플레인 요거트",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 245,
+    "optional": false
+   },
+   {
+    "name_ko": "바나나 슬라이스",
+    "amount_ko": "8장",
+    "note_ko": "0.6cm(1/4인치) 두께, 고명용",
+    "grams": 30,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "우유, 설탕, 바닐라, 바나나를 믹서에 넣고 가장 센 속도로 15초 동안 매끈하게 갈아요.",
+   "작은 볼에 붓고 요거트를 넣어 가볍게 섞어요. 차갑게 식혀요. 디저트 그릇 4개에 나눠 담고 먹기 직전에 바나나 슬라이스를 두 장씩 올려요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": 10,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "US-mouth-watering-oven-fried-fish",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오븐에 튀기듯 구운 생선",
+  "summary_ko": "매콤하고 고소한 오븐 구이 생선이에요. 제철 채소와 좋아하는 과일을 곁들여 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "대구 필레",
+    "amount_ko": "2파운드(908g)",
+    "note_ko": "다른 흰살 생선도 가능",
+    "grams": 908,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬즙",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": "생것",
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "버터밀크",
+    "amount_ko": "1/4컵(60ml)",
+    "note_ko": "저지방 1%",
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": "생것, 다지기",
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "핫소스",
+    "amount_ko": "2대시",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "백후추(가루)",
+    "amount_ko": "1/4작은술(1.25ml)",
+    "note_ko": null,
+    "grams": 0.6,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1/4작은술(1.25ml)",
+    "note_ko": null,
+    "grams": 1.5,
+    "optional": false
+   },
+   {
+    "name_ko": "양파 가루",
+    "amount_ko": "1/4작은술(1.25ml)",
+    "note_ko": null,
+    "grams": 0.6,
+    "optional": false
+   },
+   {
+    "name_ko": "콘플레이크",
+    "amount_ko": "1/2컵(120ml)",
+    "note_ko": "부순 것, 빵가루로 대체 가능",
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 14,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬",
+    "amount_ko": "1개",
+    "note_ko": "웨지로 썰기",
+    "grams": 100,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "오븐을 245°C로 예열해요.",
+   "생선을 씻어요. 필레에 레몬즙을 바르고 물기를 닦아요.",
+   "중간 크기 볼에 버터밀크, 마늘, 핫소스를 섞어요.",
+   "후추, 소금, 양파 가루를 부순 콘플레이크와 섞어 접시에 담아요.",
+   "필레를 버터밀크 섞은 것에 잠깐 담갔다가 꺼내요. 양념한 빵가루를 양쪽에 입혀요. 코팅이 붙도록 잠깐 두어요.",
+   "기름을 살짝 바른 얕은 베이킹 접시에 생선을 놓아요.",
+   "오븐 가운데 칸에서 뒤집지 않고 20분 구워요.",
+   "6조각으로 잘라 레몬 웨지와 함께 내요."
+  ],
+  "tips_ko": [
+   "후추는 백후추 대신 흑후추를 써도 돼요.",
+   "원하면 파슬리를 고명으로 올려도 좋아요."
+  ],
+  "servings": 6,
+  "minutes": 35,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "US-new-orleans-red-beans",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "뉴올리언스 레드빈",
+  "summary_ko": "뉴올리언스식으로 끓인 팥 같은 붉은 강낭콩 요리예요. 원하면 핫소스로 매콤하게 간해요.",
+  "ingredients": [
+   {
+    "name_ko": "붉은 강낭콩(말린 것)",
+    "amount_ko": "1파운드(454g)",
+    "note_ko": null,
+    "grams": 454,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "8컵(약 1.9L)",
+    "note_ko": "2쿼트",
+    "grams": 1920,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "1 1/2컵(360ml)",
+    "note_ko": "다지기",
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "셀러리",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": "다지기",
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "월계수잎",
+    "amount_ko": "4장",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "청피망",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": "다지기",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": "다지기",
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "생파슬리",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": "다지기",
+    "grams": 8,
+    "optional": false
+   },
+   {
+    "name_ko": "타임(말린 것)",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": "으깬 것",
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": "굵게 간 것",
+    "grams": 2,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "콩을 골라 상한 것을 빼내고 깨끗이 헹궈요.",
+   "큰 냄비에 콩, 물, 양파, 셀러리, 월계수잎을 넣고 끓여요. 불을 줄이고 뚜껑을 덮어 약불에서 약 1시간 30분, 콩이 부드러워질 때까지 끓여요. 저은 다음 콩을 냄비 벽에 대고 으깨요.",
+   "청피망, 마늘, 파슬리, 타임, 소금, 후추를 넣어요. 뚜껑을 열고 약불에서 약 30분, 크리미해질 때까지 끓여요. 월계수잎을 건져요.",
+   "원하면 뜨거운 현미밥과 함께 내요."
+  ],
+  "tips_ko": [
+   "원하면 핫소스로 매콤하게 간해요."
+  ],
+  "servings": 8,
+  "minutes": 135,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ }
+]

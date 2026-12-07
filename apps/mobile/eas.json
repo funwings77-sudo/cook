@@ -34,7 +34,7 @@
       "distribution": "internal",
       "env": {
         "APP_VARIANT": "preview",
-        "EXPO_PUBLIC_API_URL": "https://sotdam.kr/api/v1"
+        "EXPO_PUBLIC_API_URL": "https://sotdam.34-64-68-184.sslip.io/api/v1"
       },
       "android": {
         "buildType": "apk"
@@ -52,7 +52,7 @@
       "extends": "preview",
       "env": {
         "APP_VARIANT": "preview",
-        "EXPO_PUBLIC_API_URL": "https://incentives-grows-rendering-species.trycloudflare.com/api/v1"
+        "EXPO_PUBLIC_API_URL": "https://sotdam.34-64-68-184.sslip.io/api/v1"
       },
       "android": {
         "buildType": "apk"

@@ -9,7 +9,7 @@ import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { glass, usePalette } from "@/ui/theme";
 
-const recipeKindLabel: Record<RecipeCredit["kind"], string> = localized({ PUBLIC_DATA: "공공데이터", PUBLIC_DOMAIN: "퍼블릭 도메인", SOTDAM: "솥담 작성" });
+const recipeKindLabel: Record<RecipeCredit["kind"], string> = localized({ PUBLIC_DATA: "공공데이터", PUBLIC_DOMAIN: "퍼블릭 도메인", OPEN_LICENSE: "자유 라이선스(CC BY-SA)", SOTDAM: "솥담 작성" });
 const kindLabel: Record<ImageCredit["kind"], string> = localized({ RECIPE: "레시피", CLASS: "클래스", GUIDE: "가이드", PRODUCT: "마켓 상품" });
 
 const open = (url: string | null) => {

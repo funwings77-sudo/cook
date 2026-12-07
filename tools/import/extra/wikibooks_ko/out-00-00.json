@@ -1,0 +1,175 @@
+[
+{"id":"WB-adultmacaroniandcheese","skip":false,"skipReason":null,"title_ko":"어른용 마카로니 치즈","summary_ko":"체다 대신 폰티나, 마스카르포네, 그뤼예르, 크림치즈, 스위스 치즈를 넣어 어른 입맛에 맞춘 마카로니 치즈예요.","ingredients":[
+{"name_ko":"엘보 마카로니","amount_ko":"227g(½파운드)","note_ko":null,"grams":227,"optional":false},
+{"name_ko":"생크림","amount_ko":"170g","note_ko":null,"grams":170,"optional":false},
+{"name_ko":"굵은 소금","amount_ko":"½작은술(2.5ml)","note_ko":"삶는 물에 넣을 소금은 따로","grams":3,"optional":false},
+{"name_ko":"폰티나 치즈","amount_ko":"½컵(60g)","note_ko":"갈아서","grams":60,"optional":false},
+{"name_ko":"그뤼예르 치즈","amount_ko":"½컵(60g)","note_ko":"갈아서","grams":60,"optional":false},
+{"name_ko":"마스카르포네 치즈","amount_ko":"150g","note_ko":null,"grams":150,"optional":false},
+{"name_ko":"크림치즈","amount_ko":"150g","note_ko":null,"grams":150,"optional":false},
+{"name_ko":"스위스 치즈","amount_ko":"얇은 것 4장","note_ko":"가늘게 채 썰기","grams":null,"optional":false},
+{"name_ko":"무염 버터","amount_ko":"150g","note_ko":"나눠서 사용","grams":150,"optional":false},
+{"name_ko":"중력분","amount_ko":"2큰술(30ml)","note_ko":null,"grams":16,"optional":false},
+{"name_ko":"타바스코 소스","amount_ko":"1작은술(5ml)","note_ko":null,"grams":5,"optional":false}
+],"steps":["약 3.8L의 끓는 소금물에 마카로니를 알덴테로 삶아요.","체에 밭쳐 찬물에 헹궈요.","파스타를 삶는 동안 두꺼운 소스팬에 버터 2큰술을 중불로 녹여요.","거품이 가라앉으면 밀가루를 넣고 계속 저으며 연한 노란빛이 날 때까지 볶아요.","버터를 뺀 나머지 재료를 넣어요. 치즈가 녹아 소스가 매끈해지면 버터 1큰술을 넣고 녹을 때까지 계속 저어요.","남은 버터도 같은 방식으로 한 번에 1큰술씩 모두 넣어요.","삶은 마카로니를 조심스럽게 섞어 따뜻하게 내요."],"tips_ko":[],"servings":4,"minutes":30,"country":"US","level":"MEDIUM","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-ambrosiafruitsalad","skip":false,"skipReason":null,"title_ko":"앰브로시아 과일 샐러드","summary_ko":"귤, 파인애플, 포도, 마시멜로를 휘핑크림과 사워크림으로 버무린 미국식 달콤한 샐러드예요. 가족 모임에 곁들이는 전통 요리로 알려져 있어요.","ingredients":[
+{"name_ko":"귤(통조림)","amount_ko":"4컵(960ml)","note_ko":"물기 빼기","grams":700,"optional":false},
+{"name_ko":"파인애플(통조림)","amount_ko":"2캔","note_ko":"물기 빼기","grams":null,"optional":false},
+{"name_ko":"포도","amount_ko":"2컵(480ml)","note_ko":null,"grams":300,"optional":false},
+{"name_ko":"휘핑크림","amount_ko":"3컵(720ml)","note_ko":null,"grams":360,"optional":false},
+{"name_ko":"사워크림","amount_ko":"1컵(240ml)","note_ko":null,"grams":240,"optional":false},
+{"name_ko":"미니 마시멜로","amount_ko":"6~8컵(1.4~1.9L)","note_ko":null,"grams":350,"optional":false}
+],"steps":["큰 볼에 귤, 파인애플, 포도를 섞어요.","휘핑크림, 사워크림, 마시멜로를 넣고 살살 버무려요.","냉장고에서 1시간 이상 차게 식혀요.","먹기 전에 한 번 더 저어서 내요."],"tips_ko":[],"servings":8,"minutes":65,"country":"US","level":"EASY","category":"COOKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-anzacbiscuitsi","skip":false,"skipReason":null,"title_ko":"안작 비스킷","summary_ko":"귀리와 코코넛, 골든 시럽으로 만드는 호주·뉴질랜드의 전통 비스킷이에요. 쫀득하고 바삭하며 오래 보관할 수 있어요.","ingredients":[
+{"name_ko":"박력분(베이킹파우더 없는 것)","amount_ko":"2컵(480ml)","note_ko":null,"grams":250,"optional":false},
+{"name_ko":"설탕(백설탕 또는 흑설탕)","amount_ko":"1컵(240ml)","note_ko":null,"grams":200,"optional":false},
+{"name_ko":"롤드 오트","amount_ko":"2컵(480ml)","note_ko":"인스턴트 오트도 가능","grams":180,"optional":false},
+{"name_ko":"코코넛 플레이크","amount_ko":"1컵(240ml)","note_ko":"건조","grams":80,"optional":false},
+{"name_ko":"골든 시럽","amount_ko":"4큰술(60ml)","note_ko":"콘 시럽이나 꿀로 대체 가능","grams":80,"optional":false},
+{"name_ko":"버터","amount_ko":"225g","note_ko":"마가린도 가능","grams":225,"optional":false},
+{"name_ko":"베이킹소다","amount_ko":"1작은술(5ml)","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"물","amount_ko":"2큰술(30ml)","note_ko":null,"grams":30,"optional":false}
+],"steps":["볼에 밀가루, 설탕, 오트, 코코넛을 섞어요.","냄비에 시럽과 버터를 녹이고, 베이킹소다와 물을 넣어요.","젖은 재료와 마른 재료를 섞어요. 필요하면 물을 조금 더해요.","반죽을 작게 나눠 동그랗게 빚은 뒤 오븐 팬에 올려 납작하게 눌러요.","150°C 오븐에서 20분쯤, 노릇해질 때까지 구워요."],"tips_ko":["흰 설탕 대신 흑설탕을 쓰면 색과 풍미가 더 진해져요.","코코넛을 빼고 시럽과 오트를 더 넣어도 돼요.","베이킹소다와 물은 빼지 마세요. 바삭함과 색을 내줘요."],"servings":25,"minutes":35,"country":"AU","level":"EASY","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-applejelly","skip":false,"skipReason":null,"title_ko":"사과 젤리","summary_ko":"사과를 졸여 체에 내린 뒤 젤라틴으로 굳힌 영국식 젤리 디저트예요.","ingredients":[
+{"name_ko":"사과","amount_ko":"450g(약 4개)","note_ko":"껍질 벗겨 얇게 썰기","grams":450,"optional":false},
+{"name_ko":"설탕(캐스터 슈거)","amount_ko":"85g(⅓컵)","note_ko":null,"grams":85,"optional":false},
+{"name_ko":"물","amount_ko":"240ml(1컵)","note_ko":null,"grams":240,"optional":false},
+{"name_ko":"레몬","amount_ko":"1개","note_ko":"껍질은 갈고 즙은 짜기","grams":null,"optional":false},
+{"name_ko":"물(젤라틴 불리기용)","amount_ko":"2큰술(30ml)","note_ko":null,"grams":30,"optional":false},
+{"name_ko":"판 젤라틴","amount_ko":"14g","note_ko":null,"grams":14,"optional":false}
+],"steps":["사과 껍질을 벗겨 얇게 썰어요. 냄비에 설탕, 물 240ml, 레몬즙, 레몬 껍질과 함께 넣어요.","부드러워질 때까지 뭉근히 끓인 뒤 고운 체에 내려요.","젤라틴을 물 2큰술에 불려요. 불린 젤라틴을 녹여 걸러서 사과 혼합물에 섞고, 준비한 틀에 부어요.","냉장고에서 몇 시간 차게 굳혀요."],"tips_ko":[],"servings":6,"minutes":60,"country":"GB","level":"EASY","category":"COOKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-austriannapkindumplingserviettenkndel","skip":false,"skipReason":null,"title_ko":"제르비에텐크뇌델(오스트리아 냅킨 빵 경단)","summary_ko":"묵은 빵을 우유와 달걀에 불려 천에 말아 삶은 오스트리아식 빵 경단이에요. 오리·돼지고기구이나 굴라시처럼 진한 소스 요리에 곁들여요.","ingredients":[
+{"name_ko":"묵은 바게트 또는 이탈리안 빵","amount_ko":"250g","note_ko":"크루통 크기로 깍둑썰기","grams":250,"optional":false},
+{"name_ko":"달걀","amount_ko":"2개","note_ko":null,"grams":100,"optional":false},
+{"name_ko":"우유","amount_ko":"300ml","note_ko":"가능하면 전유","grams":300,"optional":false},
+{"name_ko":"버터","amount_ko":"4큰술(60g)","note_ko":null,"grams":60,"optional":false},
+{"name_ko":"양파","amount_ko":"60g(중간 크기 1개)","note_ko":"잘게 다지기","grams":60,"optional":false},
+{"name_ko":"소금","amount_ko":"2작은술","note_ko":null,"grams":10,"optional":false},
+{"name_ko":"이탈리안 파슬리","amount_ko":"½~1단","note_ko":"다지기","grams":null,"optional":false}
+],"steps":["우유, 달걀, 소금을 섞어요. 큰 볼에 빵과 파슬리를 담고 섞은 액체를 부어 빵에 골고루 묻혀요. 그대로 두어요.","양파를 다져 버터에 볶아요. 달걀이 익지 않을 만큼 식힌 뒤 빵 혼합물에 넣고 잘 섞어요.","1시간 동안 두면서 중간에 한두 번 섞어요. 빵이 액체를 최대한 머금도록 하는 것이 중요해요. 빵이 며칠 지난 것이면 특히 꼭 해주세요.","면포나 행주, 천 냅킨을 물에 적셔요. 윗면에 녹인 버터를 바르면 풍미가 좋아지지만 꼭 필요하진 않아요. 천을 완전히 펴서 가운데에 빵 반죽을 올려요.","반죽을 지름 약 6cm의 통나무 모양으로 만들어요. 천으로 단단히 말고 양 끝을 끈으로 묶어요. 가운데가 쭈글해지면 가운데도 끈으로 묶어요.","큰 냄비에 물을 끓이고 소금을 넣어요. 경단을 천천히 넣고 40분 삶아요.","집게나 포크 두 개로 건져 도마에 올려요. 끈을 자르고 천을 풀어 벗겨요.","한쪽 끝에서부터 1cm 두께로 썰어요. 식지 않도록 먹을 만큼만 썰어 내요."],"tips_ko":["버터 양을 줄이거나 향이 약한 식용유로 바꿔도 돼요.","천의 물기를 흡수해 주니 나무 도마를 쓰는 게 좋아요."],"servings":6,"minutes":100,"country":"AT","level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-baconcheeseomelet","skip":false,"skipReason":null,"title_ko":"베이컨 치즈 오믈렛","summary_ko":"바삭한 베이컨과 녹은 치즈를 넣어 반으로 접은 오믈렛이에요.","ingredients":[
+{"name_ko":"달걀","amount_ko":"3개","note_ko":null,"grams":150,"optional":false},
+{"name_ko":"익힌 베이컨","amount_ko":"2장(중간 크기)","note_ko":null,"grams":30,"optional":false},
+{"name_ko":"슬라이스 치즈(아메리칸 치즈)","amount_ko":"2장","note_ko":null,"grams":40,"optional":false},
+{"name_ko":"버터","amount_ko":"1큰술","note_ko":null,"grams":14,"optional":false}
+],"steps":["베이컨을 2.5cm 길이로 자르거나 찢어요.","치즈를 2.5cm 너비의 띠 모양으로 잘라요.","팬에 버터를 센 불로 녹이고, 팬 전체에 고르게 묻혀요.","버터가 반쯤 녹으면 불을 중불로 줄여요.","달걀을 색이 고르게 풀어요.","달걀을 붓고 팬을 돌려 전체에 얇게 퍼뜨려요.","가장자리가 두꺼워질 때까지 팬을 돌리다가, 뒤집개로 익은 가장자리를 들어 올려 가운데 덜 익은 달걀물이 아래로 흘러 들어가 익게 해요. 달걀물이 대부분 익을 때까지 팬을 돌리고 뒤집개를 옮겨가며 반복해요.","오믈렛 가운데 한쪽에 치즈를 올려요.","치즈 위에 베이컨을 올려요.","재료가 없는 쪽을 조심스럽게 접어 반달 모양으로 만들어요.","약불로 낮춰 치즈가 녹을 때까지 둬요."],"tips_ko":["원문은 이 분량으로 2인분이 된다고 하며, 채소나 샐러드와 잘 어울려요."],"servings":1,"minutes":10,"country":"US","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-bananachipmuffins","skip":false,"skipReason":null,"title_ko":"바나나 초코칩 머핀","summary_ko":"케이크처럼 부드럽고 바나나 맛이 진한 머핀이에요.","ingredients":[
+{"name_ko":"중력분","amount_ko":"250g(1¾컵)","note_ko":null,"grams":250,"optional":false},
+{"name_ko":"설탕","amount_ko":"110g(½컵)","note_ko":null,"grams":110,"optional":false},
+{"name_ko":"베이킹파우더","amount_ko":"1큰술","note_ko":null,"grams":12,"optional":false},
+{"name_ko":"세미스위트 초코칩","amount_ko":"40g(½컵)","note_ko":null,"grams":40,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":"원문 재료 목록에는 없지만 조리 순서에 나와요","grams":null,"optional":false},
+{"name_ko":"달걀","amount_ko":"1개","note_ko":null,"grams":50,"optional":false},
+{"name_ko":"식용유","amount_ko":"60ml(¼컵)","note_ko":null,"grams":55,"optional":false},
+{"name_ko":"우유","amount_ko":"60ml(¼컵)","note_ko":null,"grams":60,"optional":false},
+{"name_ko":"잘 익은 바나나","amount_ko":"250g(약 3개, 1컵)","note_ko":"으깨기","grams":250,"optional":false}
+],"steps":["볼에 밀가루, 설탕, 베이킹파우더, 소금, 초코칩을 담고 가운데를 우묵하게 만들어요.","작은 볼에 달걀을 거품이 일 때까지 풀어요. 식용유, 우유, 으깬 바나나를 섞어요.","밀가루 가운데 우묵한 곳에 붓고, 촉촉해질 정도로만 저어요. 반죽에 덩어리가 있어도 괜찮아요.","기름칠한 머핀 틀에 ¾ 정도 채워 205°C 오븐에서 15~20분 구워요."],"tips_ko":["따뜻할 때 먹으면 가장 맛있어요."],"servings":12,"minutes":30,"country":"US","level":"EASY","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-bananachocolatebreadpudding","skip":false,"skipReason":null,"title_ko":"바나나 초콜릿 브레드 푸딩","summary_ko":"빵과 바나나, 초코칩을 켜켜이 쌓아 달걀 크림을 부어 구운 영국식 디저트예요. 스파이스 럼이 들어가요.","ingredients":[
+{"name_ko":"세미스위트 초코칩","amount_ko":"20g(¼컵)","note_ko":null,"grams":20,"optional":false},
+{"name_ko":"스파이스 럼","amount_ko":"80ml(⅓컵)","note_ko":null,"grams":80,"optional":false},
+{"name_ko":"달걀","amount_ko":"4개","note_ko":null,"grams":200,"optional":false},
+{"name_ko":"휘핑용 생크림","amount_ko":"450ml(2컵)","note_ko":null,"grams":450,"optional":false},
+{"name_ko":"바닐라 익스트랙","amount_ko":"1작은술","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"설탕","amount_ko":"75g(⅓컵)","note_ko":null,"grams":75,"optional":false},
+{"name_ko":"바게트 또는 시지 않은 흰 빵","amount_ko":"450g(1덩이)","note_ko":"전통적으로는 묵은 빵을 써요","grams":450,"optional":false},
+{"name_ko":"버터","amount_ko":"2큰술","note_ko":null,"grams":28,"optional":false},
+{"name_ko":"바나나","amount_ko":"3개","note_ko":null,"grams":360,"optional":false}
+],"steps":["작은 그릇에 초코칩과 럼 2큰술을 넣고 나중에 쓸 때까지 불려요.","볼에 달걀, 생크림, 바닐라 익스트랙, 남은 럼, 설탕 3큰술을 넣고 잘 섞어요.","빵을 썰어 껍질을 떼고 길쭉한 조각으로 잘라 세 몫으로 나눠요.","식빵 틀(로프 팬)에 버터를 발라요.","바나나는 껍질을 벗겨 가로로 반, 다시 세로로 반 잘라요.","중불의 팬에 버터를 녹이고 바나나와 남은 설탕을 넣어요. 2분 익힌 뒤 뒤집어 반대쪽도 2분 익혀요.","틀 바닥을 빵 조각 ⅓로 덮어요.","그 위에 바나나 절반을 펼쳐요.","바나나 위에 초코칩 절반을 뿌려요.","빵 조각을 한 층 더 올려요.","달걀 혼합물 절반을 붓고 1분간 스며들게 둬요.","남은 바나나, 초코칩, 빵 조각을 차례로 올리고 나머지 달걀 혼합물을 부어요.","틀을 약 15분 두는 동안 오븐을 175°C로 예열해요.","50분 구운 뒤 10~15분 식혀요.","럼 소스, 휘핑크림, 바닐라 아이스크림을 곁들여 내요."],"tips_ko":[],"servings":6,"minutes":90,"country":"GB","level":"EASY","category":"BAKING","course":"DESSERT","adultOnly":true},
+{"id":"WB-bananacreamcrunchpie","skip":false,"skipReason":null,"title_ko":"바나나 크림 크런치 파이","summary_ko":"바나나 푸딩 크림과 바나나 슬라이스, 토피 초콜릿을 초코 크래커 크러스트에 채워 차게 굳힌 노베이크 파이예요.","ingredients":[
+{"name_ko":"바나나 크림맛 푸딩 믹스","amount_ko":"95g(1봉지)","note_ko":null,"grams":95,"optional":false},
+{"name_ko":"우유","amount_ko":"1컵(240ml)","note_ko":null,"grams":240,"optional":false},
+{"name_ko":"커피 리큐르","amount_ko":"5큰술(75ml)","note_ko":"나눠서 사용","grams":null,"optional":true},
+{"name_ko":"냉동 휘핑 토핑","amount_ko":"225g(1통)","note_ko":null,"grams":225,"optional":false},
+{"name_ko":"바나나","amount_ko":"2개","note_ko":"슬라이스","grams":240,"optional":false},
+{"name_ko":"초콜릿 그레이엄 크래커 파이 크러스트","amount_ko":"170g(1개)","note_ko":null,"grams":170,"optional":false},
+{"name_ko":"토피 캔디바","amount_ko":"40g짜리 3개","note_ko":"잘게 다지기","grams":120,"optional":false}
+],"steps":["중간 크기 볼에 푸딩 믹스, 우유, 리큐르 4큰술을 섞어요.","거품기로 매끈해질 때까지 저어요.","휘핑 토핑 1컵을 푸딩 혼합물에 살살 섞어요.","바나나 슬라이스를 남은 리큐르 1큰술과 버무려 크러스트에 깔아요.","다진 캔디 절반을 뿌려요.","그 위에 푸딩 혼합물을 떠 올려요.","덮어서 냉장고에서 1시간 30분 동안 굳혀요.","내기 직전에 남은 휘핑 토핑을 파이 위에 올려요.","남은 다진 캔디를 뿌려요."],"tips_ko":["리큐르는 선택 재료예요."],"servings":6,"minutes":120,"country":"US","level":"EASY","category":"COOKING","course":"DESSERT","adultOnly":true},
+{"id":"WB-barbecuesaucekansascitystyle","skip":false,"skipReason":null,"title_ko":"바비큐 소스(캔자스시티 스타일)","summary_ko":"케첩을 바탕으로 달고 새콤하며 훈연 향이 나는 미국식 바비큐 소스예요. 설탕이 많아 고기를 다 익힐 무렵이나 익힌 뒤에 바르는 것이 좋아요.","ingredients":[
+{"name_ko":"케첩","amount_ko":"235ml(1컵)","note_ko":null,"grams":250,"optional":false},
+{"name_ko":"우스터소스","amount_ko":"90ml(6큰술)","note_ko":null,"grams":95,"optional":false},
+{"name_ko":"버터","amount_ko":"60ml(4큰술)","note_ko":"마가린도 가능","grams":56,"optional":false},
+{"name_ko":"식초(흰 식초)","amount_ko":"45ml(3큰술)","note_ko":null,"grams":45,"optional":false},
+{"name_ko":"프렙 머스터드","amount_ko":"15ml(1큰술)","note_ko":null,"grams":15,"optional":false},
+{"name_ko":"양파","amount_ko":"45ml(3큰술)","note_ko":"곱게 다지기","grams":30,"optional":false},
+{"name_ko":"리퀴드 스모크(히코리)","amount_ko":"20ml(4작은술)","note_ko":null,"grams":20,"optional":false},
+{"name_ko":"루이지애나식 레드 페퍼 소스","amount_ko":"1ml(¼작은술)","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"흑설탕","amount_ko":"120ml(½컵)","note_ko":null,"grams":100,"optional":false},
+{"name_ko":"설탕","amount_ko":"15ml(1큰술)","note_ko":null,"grams":12,"optional":false},
+{"name_ko":"소금","amount_ko":"5ml(1작은술)","note_ko":null,"grams":6,"optional":false}
+],"steps":["모든 재료를 소스팬에 담아요.","잘 섞어요.","약불에서 가끔 저어가며 20분 뭉근히 끓여요."],"tips_ko":["시판 바비큐 소스와 맛이 매우 비슷해요.","냉장 보관하세요.","설탕이 많아 타기 쉬우니 고기를 다 익힐 때쯤이나 익힌 뒤에 바르세요."],"servings":8,"minutes":20,"country":"US","level":"EASY","category":"COOKING","course":"SAUCE","adultOnly":false},
+{"id":"WB-basicflapjacks","skip":false,"skipReason":null,"title_ko":"기본 플랩잭(오트 바)","summary_ko":"귀리, 버터, 흑설탕, 골든 시럽으로 만드는 영국식 오트 바예요. 도시락 간식으로 좋아요.","ingredients":[
+{"name_ko":"연한 흑설탕","amount_ko":"110g(½컵)","note_ko":null,"grams":110,"optional":false},
+{"name_ko":"버터","amount_ko":"175g","note_ko":null,"grams":175,"optional":false},
+{"name_ko":"골든 시럽","amount_ko":"1디저트스푼(약 10ml)","note_ko":null,"grams":14,"optional":false},
+{"name_ko":"롤드 오트","amount_ko":"175g","note_ko":null,"grams":175,"optional":false}
+],"steps":["오븐을 150°C로 예열해요.","중간 크기 소스팬에 설탕, 버터, 골든 시럽을 넣고 버터가 녹을 때까지 가열해요.","불에서 내려 오트를 섞어요.","가로세로 19cm 정사각 틀에 기름을 얇게 바르고 반죽을 눌러 평평하게 펴요.","오븐 가운데 칸에서 40분 구워요.","구운 뒤 틀 안에서 10~15분 식힌 다음 직사각형으로 잘라요.","완전히 식은 뒤 틀에서 꺼내고, 밀폐 용기에 보관해요."],"tips_ko":["휘핑크림을 곁들이거나 녹인 초콜릿에 찍어 먹어도 좋아요."],"servings":10,"minutes":60,"country":"GB","level":"EASY","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-beercanchicken","skip":false,"skipReason":null,"title_ko":"비어캔 치킨","summary_ko":"맥주 캔을 닭 속에 꽂아 세워서 구운 통닭구이예요. 속까지 촉촉하게 익어요.","ingredients":[
+{"name_ko":"스파이스 럽","amount_ko":"1회분","note_ko":"좋아하는 배합 사용","grams":null,"optional":false},
+{"name_ko":"월계수 잎","amount_ko":"2장","note_ko":"부수기","grams":null,"optional":false},
+{"name_ko":"맥주","amount_ko":"1캔(약 355ml)","note_ko":null,"grams":355,"optional":false},
+{"name_ko":"통닭","amount_ko":"1.5~2kg","note_ko":"손질된 것","grams":1750,"optional":false}
+],"steps":["닭 전체에 구멍을 내서 굽는 동안 기름이 빠지게 해요.","닭 안팎과 껍질 아래 손이 닿는 곳까지 스파이스 럽을 꼼꼼히 문질러요.","닭을 따로 둬요.","오븐의 윗단 선반을 빼요.","오븐을 180°C로 예열해요.","예열이 끝나면 맥주를 넉넉히 한 모금 마셔서 약 250~300ml만 남겨요.","월계수 잎을 부숴 맥주 캔 안에 넣어요.","맥주 캔을 닭 속에 단단히 꽂아요.","닭을 얕은 내열 팬에 세워 놓아요.","닭을 세운 채 1시간~1시간 30분, 가장 두꺼운 부분이 73°C가 될 때까지 구워요.","오븐에서 꺼낼 때도 세운 상태로 유지해요.","맥주 캔을 빼기 전에 세운 채로 15분 쉬게 해요."],"tips_ko":["일회용 받침 팬을 쓰면 뒷정리도 쉽고 야외 그릴에서 불꽃이 튀는 것도 줄어요.","숯불 그릴에서 중불로 굽는 것이 가장 맛있어요."],"servings":4,"minutes":90,"country":"US","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-blackpepperedchickenspaghetti","skip":false,"skipReason":null,"title_ko":"블랙페퍼 치킨 스파게티","summary_ko":"후추를 듬뿍 넣은 크림 소스에 닭고기와 파프리카를 볶아 스파게티와 버무린 요리예요.","ingredients":[
+{"name_ko":"스파게티 면","amount_ko":"800g(1봉지)","note_ko":null,"grams":800,"optional":false},
+{"name_ko":"물","amount_ko":"1L","note_ko":null,"grams":1000,"optional":false},
+{"name_ko":"식용유","amount_ko":"5큰술(75ml)","note_ko":"나눠서 사용","grams":68,"optional":false},
+{"name_ko":"마늘","amount_ko":"6쪽","note_ko":"으깨서 다지기","grams":30,"optional":false},
+{"name_ko":"초록 파프리카","amount_ko":"1개","note_ko":"8조각으로 썰기","grams":150,"optional":false},
+{"name_ko":"빨강 파프리카","amount_ko":"1개","note_ko":"8조각으로 썰기","grams":150,"optional":false},
+{"name_ko":"양파","amount_ko":"큰 것 1개","note_ko":"다지기","grams":200,"optional":false},
+{"name_ko":"생크림","amount_ko":"100ml","note_ko":null,"grams":100,"optional":false},
+{"name_ko":"닭 안심 또는 가슴살","amount_ko":"6조각","note_ko":"2cm 크기로 썰기","grams":600,"optional":false},
+{"name_ko":"후추","amount_ko":"25g","note_ko":null,"grams":25,"optional":false},
+{"name_ko":"소금","amount_ko":"2큰술","note_ko":null,"grams":36,"optional":false},
+{"name_ko":"파슬리","amount_ko":"2큰술","note_ko":null,"grams":6,"optional":false}
+],"steps":["냄비에 물을 끓여요. 스파게티와 식용유 2큰술을 넣고 10분 삶아요. 면수를 조금 남기고 면을 건져요.","닭고기를 소금물에 색이 변할 때까지 삶아 건져요.","코팅 팬에 남은 기름을 두르고 마늘, 파프리카, 양파를 볶아요.","건진 닭고기, 생크림, 후추, 소금, 파슬리를 넣고 잘 섞일 때까지 저어요.","스파게티를 넣고 고루 버무려요.","뜨거울 때 내요."],"tips_ko":[],"servings":5,"minutes":60,"country":null,"level":"MEDIUM","category":"COOKING","course":"NOODLE","adultOnly":false},
+{"id":"WB-blackberrymush","skip":false,"skipReason":null,"title_ko":"블랙베리 머시(블랙베리 콩포트)","summary_ko":"블랙베리를 설탕과 함께 으깨 졸인 달콤한 소스예요. 아이스크림에 올리거나 잼처럼 먹어요.","ingredients":[
+{"name_ko":"블랙베리","amount_ko":"100g(1컵)","note_ko":null,"grams":100,"optional":false},
+{"name_ko":"설탕","amount_ko":"80g(⅓컵)","note_ko":null,"grams":80,"optional":false},
+{"name_ko":"물","amount_ko":"240ml(1컵)","note_ko":null,"grams":240,"optional":false},
+{"name_ko":"옥수수 전분","amount_ko":"20g","note_ko":null,"grams":20,"optional":false}
+],"steps":["냄비에 과일을 담아요.","설탕, 옥수수 전분, 물을 넣고 으깨서 걸쭉한 상태로 만들어요.","뚜껑을 열고 끓이거나 졸여 수분을 줄여요.","따뜻하게 아이스크림에 얹거나, 차게 식혀 잼처럼 먹어요."],"tips_ko":["라즈베리, 자두, 블루베리, 복숭아도 같은 방법으로 조리할 수 있어요."],"servings":4,"minutes":15,"country":null,"level":"EASY","category":"COOKING","course":"SAUCE","adultOnly":false},
+{"id":"WB-buckeyes","skip":false,"skipReason":null,"title_ko":"벅아이(땅콩버터 초콜릿 볼)","summary_ko":"땅콩버터 반죽을 동그랗게 빚어 초콜릿에 담근 미국식 간식이에요. 벅아이 나무 열매를 닮아서 이런 이름이 붙었어요.","ingredients":[
+{"name_ko":"땅콩버터","amount_ko":"320g(1컵)","note_ko":null,"grams":320,"optional":false},
+{"name_ko":"버터","amount_ko":"2큰술","note_ko":"녹이기","grams":28,"optional":false},
+{"name_ko":"바닐라 익스트랙","amount_ko":"1작은술","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"슈거 파우더","amount_ko":"375g(3컵)","note_ko":null,"grams":375,"optional":false},
+{"name_ko":"세미스위트 초코칩","amount_ko":"100g(작은 봉지 1개)","note_ko":null,"grams":100,"optional":false},
+{"name_ko":"이쑤시개","amount_ko":"25개","note_ko":null,"grams":null,"optional":false}
+],"steps":["볼에 땅콩버터, 녹인 버터, 바닐라, 슈거 파우더를 섞어요.","반죽을 지름 2.5cm 크기의 공 모양으로 빚어요.","공마다 이쑤시개를 꽂아요.","냉장고나 냉동실에 1시간 넣어둬요.","세미스위트 초코칩을 중탕으로 녹여요.","윗부분에 작은 동그라미가 드러나도록 공을 녹인 초콜릿에 담가요.","유산지 위에 올리고 이쑤시개를 빼요.","냉장고나 냉동실에서 굳혀요."],"tips_ko":[],"servings":25,"minutes":70,"country":"US","level":"EASY","category":"COOKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-buuzmongolianmeatdumplings","skip":true,"skipReason":"조리 순서 빠짐(찌는 단계 없음)","title_ko":null,"summary_ko":null,"ingredients":[],"steps":[],"tips_ko":[],"servings":null,"minutes":null,"country":null,"level":null,"category":null,"course":null,"adultOnly":false},
+{"id":"WB-cabbagesalad","skip":false,"skipReason":null,"title_ko":"양배추 샐러드","summary_ko":"얇게 썬 양배추를 기름과 식초 드레싱에 버무려 하룻밤 재운 간단한 샐러드로, 피자와 잘 어울려요.","ingredients":[
+{"name_ko":"양배추","amount_ko":"500g(½통)","note_ko":null,"grams":500,"optional":false},
+{"name_ko":"유채유(카놀라유)","amount_ko":"100ml","note_ko":null,"grams":92,"optional":false},
+{"name_ko":"식초(흰 식초)","amount_ko":"2큰술(30ml)","note_ko":null,"grams":30,"optional":false},
+{"name_ko":"소금","amount_ko":"1꼬집","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"굵게 간 후추","amount_ko":"1꼬집","note_ko":null,"grams":null,"optional":false}
+],"steps":["양배추를 1~2mm 두께로 얇게 썰어요.","기름, 식초, 소금, 후추로 드레싱을 만들어 양배추와 버무려요.","샐러드를 냉장고에 하룻밤 두어요."],"tips_ko":[],"servings":8,"minutes":5,"country":null,"level":"EASY","category":"COOKING","course":"SALAD","adultOnly":false},
+{"id":"WB-cajunredbeansandrice","skip":false,"skipReason":null,"title_ko":"케이준 레드빈 라이스","summary_ko":"햄 호크와 붉은 강낭콩을 오래 끓여 밥 위에 올려 먹는 미국 루이지애나식 요리예요.","ingredients":[
+{"name_ko":"마른 붉은 강낭콩","amount_ko":"454g(1파운드)","note_ko":null,"grams":454,"optional":false},
+{"name_ko":"햄 호크(돼지 뒷다리 훈제 정강이)","amount_ko":"큰 것 6개(1.5~2kg)","note_ko":null,"grams":1750,"optional":false},
+{"name_ko":"셀러리","amount_ko":"2컵(480ml)","note_ko":"곱게 다지기","grams":200,"optional":false},
+{"name_ko":"양파","amount_ko":"2컵(480ml, 약 1개)","note_ko":"곱게 다지기","grams":300,"optional":false},
+{"name_ko":"파프리카(피망)","amount_ko":"2컵(480ml, 약 1개)","note_ko":"곱게 다지기","grams":300,"optional":false},
+{"name_ko":"월계수 잎","amount_ko":"5장","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"케이준 시즈닝(Seafood Magic 등)","amount_ko":"3큰술","note_ko":null,"grams":30,"optional":false},
+{"name_ko":"타바스코 소스(핫소스)","amount_ko":"1큰술(15ml)","note_ko":null,"grams":15,"optional":false},
+{"name_ko":"밥","amount_ko":"4컵(960ml)","note_ko":"지은 것","grams":700,"optional":false}
+],"steps":["콩이 잠기게 물을 붓고 하룻밤 불린 뒤 물을 따라내요.","큰 냄비에 햄 호크, 셀러리, 양파, 파프리카, 월계수 잎, 시즈닝, 물 10컵(2.4L)을 넣어요. 뚜껑을 덮고 끓여요.","끓기 시작하고 1시간쯤 지나 고기가 포크로 쉽게 찔릴 만큼 부드러워질 때까지 가끔 저으며 뭉근히 끓여요.","햄 호크를 건져 따로 두고, 냄비 위의 기름을 걷어 버려요.","국물을 상당량 덜어내고 불린 콩을 넣은 뒤, 콩이 겨우 잠길 만큼만 국물을 다시 부어요. 콩이 풀어지기 시작하고 국물이 크리미해질 때까지 45분쯤 자주 저으며 뭉근히 끓여요. 콩이 잠기도록 필요하면 국물을 다시 더해요. 콩이 눌어붙기 시작하면 젓지 말고, 눌은 부분을 긁지 말고 다른 냄비로 옮겨요.","햄 호크를 넣고 45분 더 끓인 뒤 바로 내요.","데운 접시 한쪽에 1인분당 밥 ¾컵을 쌓고, 반대쪽에 햄 호크를 놓고, 가운데에 1인분당 콩 1컵을 담아요."],"tips_ko":[],"servings":6,"minutes":240,"country":"US","level":"MEDIUM","category":"COOKING","course":"RICE","adultOnly":false},
+{"id":"WB-calzone","skip":false,"skipReason":null,"title_ko":"칼초네","summary_ko":"치즈와 고기 토핑을 피자 반죽으로 감싸 구운 이탈리아식 접은 피자예요.","ingredients":[
+{"name_ko":"리코타 치즈","amount_ko":"1컵(240ml)","note_ko":null,"grams":240,"optional":false},
+{"name_ko":"모짜렐라 치즈","amount_ko":"1컵(240ml)","note_ko":"슈레드","grams":110,"optional":false},
+{"name_ko":"토핑(햄, 베이컨, 살라미, 페퍼로니, 소시지 중 원하는 것)","amount_ko":"115g","note_ko":null,"grams":115,"optional":true},
+{"name_ko":"오레가노","amount_ko":"2작은술(10ml)","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"시판 피자 도우","amount_ko":"1봉지","note_ko":null,"grams":400,"optional":false}
+],"steps":["오븐을 200°C로 예열해요.","리코타, 모짜렐라, 토핑, 오레가노를 섞어요.","피자 도우를 유산지 두 장 사이에 놓고 밀어 펴요.","도우 한쪽 가운데에 치즈 혼합물을 떠 올려요.","도우 가장자리에 물을 살짝 묻혀요. 도우를 반으로 접고 가장자리를 포크로 눌러 붙여요.","10~12분, 노릇해질 때까지 구워요.","마리나라 소스를 곁들여 내요."],"tips_ko":[],"servings":4,"minutes":45,"country":"IT","level":"EASY","category":"BAKING","course":"MAIN","adultOnly":false},
+{"id":"WB-cauliflowercheese","skip":false,"skipReason":null,"title_ko":"콜리플라워 치즈(콜리플라워 그라탱)","summary_ko":"데친 콜리플라워에 치즈를 넣은 화이트 소스를 얹어 구운 영국식 요리로, 구운 고기 요리 등에 곁들이기 좋아요.","ingredients":[
+{"name_ko":"콜리플라워","amount_ko":"큰 것 1통","note_ko":null,"grams":800,"optional":false},
+{"name_ko":"화이트 소스(베샤멜)","amount_ko":"300ml(1¼컵)","note_ko":null,"grams":300,"optional":false},
+{"name_ko":"파르메산 치즈","amount_ko":"100g","note_ko":null,"grams":100,"optional":false},
+{"name_ko":"무염 버터","amount_ko":"30g","note_ko":null,"grams":30,"optional":false},
+{"name_ko":"빵가루","amount_ko":"1큰술","note_ko":null,"grams":6,"optional":false},
+{"name_ko":"소금","amount_ko":"1큰술","note_ko":null,"grams":18,"optional":false},
+{"name_ko":"후추","amount_ko":"1큰술","note_ko":null,"grams":6,"optional":false}
+],"steps":["콜리플라워를 작은 송이로 잘라 꽃 부분이 아래로 가게 소금물에 담가 1시간 둬요.","물기를 빼고 소금 넣은 끓는 물에 뚜껑을 열고 삶아요. 칼로 자주 찔러 보며 익은 정도를 확인해요. 칼이 부드럽게 들어가되 아직 약간 단단한 느낌이어야 해요.","오븐을 200°C(팬 오븐은 180°C)로 예열해요.","삶은 콜리플라워의 물기를 빼고 원하는 접시에 담아요. 화이트 소스에 파르메산 치즈 ⅔를 섞어 콜리플라워 위에 부어요. 빵가루와 남은 치즈를 뿌려요.","오븐에서 20분쯤, 노릇해질 때까지 구워요.","바로 내요."],"tips_ko":[],"servings":null,"minutes":60,"country":"GB","level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false}
+]

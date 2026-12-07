@@ -285,7 +285,7 @@ public class DataSeeder implements ApplicationRunner {
     private static Ingredient ing(String name, String household, Double grams) { return new Ingredient(name, household, grams, null, null); }
 
     private static Step step(String text, List<String> needs, Integer timer, String label, String... safety) {
-        return new Step(0, text, needs, timer, label, List.of(safety), null);
+        return new Step(0, text, needs, timer, label, List.of(safety), null, null);
     }
 
     private Recipe recipe(User creator, String slug, String title, String country, String category, String level, int minutes, int servings,
@@ -296,7 +296,7 @@ public class DataSeeder implements ApplicationRunner {
         r.setDifficulty(level); r.setTotalMinutes(minutes); r.setServings(servings); r.setAccessType(access); r.setPriceKrw(price);
         r.setVerified(verified); r.setSummary(summary); r.setIngredients(new ArrayList<>(ings));
         List<Step> numbered = new ArrayList<>();
-        for (int i = 0; i < steps.size(); i++) { Step s = steps.get(i); numbered.add(new Step(i + 1, s.text(), s.needs(), s.timerSeconds(), s.timerLabel(), s.safety(), null)); }
+        for (int i = 0; i < steps.size(); i++) { Step s = steps.get(i); numbered.add(new Step(i + 1, s.text(), s.needs(), s.timerSeconds(), s.timerLabel(), s.safety(), null, null)); }
         r.setSteps(numbered);
         r.setAdvanced(advanced); r.setNutrition(nutrition);
         r.setAdultOnly(numbered.stream().anyMatch(s -> s.safety().contains("ALCOHOL")));

@@ -608,6 +608,11 @@ function RecipeBody({ r, fromCache, paid, reload }: { r: RecipeDetail; fromCache
                         {src.kind === "PUBLIC_DOMAIN" ? t("퍼블릭 도메인 레시피를 솥담이 번역했어요.") : t("원문을 솥담이 우리말로 옮기고 정리했어요.")}
                       </Text>
                     ) : null}
+                    {src.kind === "OPEN_LICENSE" ? (
+                      <Text variant="caption" color={p.muted}>
+                        {t("라이선스: {license}", { license: src.license })}
+                      </Text>
+                    ) : null}
                   </>
                 ) : null}
                 {otherSources.length ? (

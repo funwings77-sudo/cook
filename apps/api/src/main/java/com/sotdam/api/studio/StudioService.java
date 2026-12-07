@@ -199,7 +199,7 @@ public class StudioService {
             for (int i = 0; i < in.steps().size(); i++) {
                 var s = in.steps().get(i);
                 steps.add(new RecipeDtos.Step(i + 1, s.text(), s.needs() == null ? List.of() : s.needs(), s.timerSeconds(), s.timerLabel(),
-                        s.safety() == null ? List.of() : s.safety(), s.loopVideoUrl()));
+                        s.safety() == null ? List.of() : s.safety(), s.loopVideoUrl(), null));
             }
             r.setSteps(steps);
         }

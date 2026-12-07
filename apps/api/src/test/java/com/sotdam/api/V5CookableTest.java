@@ -71,7 +71,7 @@ class V5CookableTest {
         r.setTotalMinutes(20); r.setServings(2); r.setAccessType("FREE"); r.setStatus("PUBLISHED"); r.setAdultOnly(adult);
         r.setCreatorId(users.findAll().get(0).getId());
         r.setIngredients(new ArrayList<>(ings));
-        r.setSteps(new ArrayList<>(List.of(new RecipeDtos.Step(1, "재료를 손질해요.", List.of(), null, null, List.of(), null))));
+        r.setSteps(new ArrayList<>(List.of(new RecipeDtos.Step(1, "재료를 손질해요.", List.of(), null, null, List.of(), null, null))));
         return recipes.save(r).getId();
     }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { intlLocale, t } from "@sotdam/shared";
+import { intlLocale, isAppLocale, t } from "@sotdam/shared";
 
 /** 화면 꺼짐 막기(Screen Wake Lock API). 지원하지 않으면 조용히 넘어간다. */
 export function useWakeLock(active: boolean): boolean {
@@ -121,16 +121,26 @@ export function useVoiceCommands(onCommand: (c: VoiceCommand) => void) {
 }
 
 /** 단계 문장을 소리 내어 읽어 준다(지원할 때만). 읽는 동안 음성 명령은 잠시 쉰다. */
-export function speak(text: string) {
+export function speak(text: string, lang?: string) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = /[가-힣]/.test(text) ? "ko-KR" : intlLocale(); u.rate = 0.95; // 레시피 본문(한국어)이 섞이면 한국어 목소리로
+  // lang을 주면 그 말로(요리 모드 '읽는 언어'), 없으면 글에 한글이 있으면 한국어 목소리, 아니면 화면 언어
+  u.lang = lang && isAppLocale(lang) ? intlLocale(lang) : /[가-힣]/.test(text) ? "ko-KR" : intlLocale(); u.rate = 0.95;
+  const voice = window.speechSynthesis.getVoices().find((v) => v.lang.replace("_", "-").toLowerCase().startsWith(u.lang.slice(0, 2).toLowerCase()));
+  if (voice) u.voice = voice;
   u.onstart = () => emitSpeaking(true);
   u.onend = () => emitSpeaking(false);
   u.onerror = () => emitSpeaking(false);
   emitSpeaking(true);
   window.speechSynthesis.speak(u);
+}
+
+/** 이 기기에 그 말 목소리가 있는지(목록을 아직 못 받았으면 true — 브라우저가 알아서 고른다) */
+export function hasVoice(lang: string): boolean {
+  if (typeof window === "undefined" || !("speechSynthesis" in window) || !isAppLocale(lang)) return false;
+  const all = window.speechSynthesis.getVoices();
+  return all.length === 0 || all.some((v) => v.lang.replace("_", "-").toLowerCase().startsWith(lang));
 }
 
 /** 읽기를 멈춘다. */

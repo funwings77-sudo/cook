@@ -68,6 +68,7 @@ sotdam:
     demo-accounts: false
   import:
     public-recipes: ${SOTDAM_IMPORT_PUBLIC:true}
+    food-products: ${SOTDAM_IMPORT_FOOD_PRODUCTS:true}
   backup:
     token: ${SOTDAM_BACKUP_TOKEN}
     dir: ${SOTDAM_BACKUP_DIR:/srv/sotdam-data/backups}

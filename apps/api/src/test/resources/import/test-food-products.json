@@ -1,0 +1,11 @@
+{
+ "format": 1,
+ "source": {"name": "Open Food Facts", "url": "https://world.openfoodfacts.org/", "license": "Open Database License(ODbL) 1.0", "attribution": "제품 정보: Open Food Facts 기여자(openfoodfacts.org), ODbL 1.0", "fetchedAt": "2026-12-07"},
+ "count": 3,
+ "linked": 2,
+ "products": [
+  {"barcode":"8801007000011","name":"시험 진간장","nameEn":"Test soy sauce","brand":"시험식품","quantity":"500 ml","netGrams":500.0,"categories":["en:condiments","en:soy-sauces"],"ingredientsText":"탈지대두, 소맥, 정제염","allergens":["SOY","WHEAT"],"traces":[],"allergenTags":["gluten","soybeans"],"per100g":{"kcal":60.0,"carbs":7.0,"protein":7.5,"fat":0.0,"sodiumMg":5800.0},"nutriscore":"e","nova":3,"ingredientSlug":"soy-sauce","linkedBy":"category","lastModified":"2026-10-01"},
+  {"barcode":"8801115114031","name":"시험 우유","brand":"시험유업","quantity":"200 ml","netGrams":200.0,"categories":["en:dairies","en:milks"],"ingredientsText":"원유 100%","allergens":["MILK"],"traces":[],"allergenTags":["milk"],"per100g":{"kcal":65.0,"carbs":4.8,"protein":3.2,"fat":3.6,"sodiumMg":50.0},"nutriscore":null,"nova":1,"ingredientSlug":"milk","linkedBy":"name","lastModified":"2026-09-01"},
+  {"barcode":"0860006940416","name":"시험 영양제","categories":["en:dietary-supplements"],"allergens":[],"traces":[],"allergenTags":[],"per100g":null,"ingredientSlug":null,"linkedBy":null,"lastModified":null}
+ ]
+}

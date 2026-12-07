@@ -1,0 +1,313 @@
+[
+ {
+  "id": "WB-meduvadasouthindiansavorylentildonut",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "메두 바다(남인도식 렌틸콩 도넛)",
+  "summary_ko": "우라드 달 반죽으로 도넛 모양으로 튀기는 남인도식 짭짤한 간식이에요. 이들리와 함께 자주 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "껍질 벗긴 검은 녹두(우라드 달)",
+    "amount_ko": "240g(1컵)",
+    "note_ko": null,
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": "입맛에 맞게",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "아위(아사페티다)",
+    "amount_ko": "¼작은술",
+    "note_ko": null,
+    "grams": 0.5,
+    "optional": false
+   },
+   {
+    "name_ko": "커리잎",
+    "amount_ko": "8~10장",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "커민가루",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "통후추",
+    "amount_ko": "1작은술",
+    "note_ko": "으깬 것",
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "튀김용 기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "우라드 달을 씻어 6시간 불린 뒤 곱게 갈아 반죽을 만들어요.",
+   "반죽에 소금, 아위, 커리잎, 커민가루, 으깬 후추를 넣고 잘 섞어요.",
+   "카다이(인도식 웍)에 기름을 달궈요.",
+   "손바닥에 물을 묻히고 반죽을 떠요.",
+   "동그랗게 빚고 가운데에 엄지로 구멍을 내 도넛 모양으로 만들어요.",
+   "중간 정도로 뜨거운 기름에 황금갈색이 되고 바삭해질 때까지 튀겨요.",
+   "삼바르와 코코넛 처트니를 곁들여 뜨겁게 내요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": null,
+  "country": "IN",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-miniherbbaguettes",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "미니 허브 바게트",
+  "summary_ko": "오레가노, 로즈마리, 타임을 넣은 작은 바게트예요.",
+  "ingredients": [
+   {
+    "name_ko": "강력분",
+    "amount_ko": "275g",
+    "note_ko": null,
+    "grams": 275,
+    "optional": false
+   },
+   {
+    "name_ko": "인스턴트 이스트",
+    "amount_ko": "2작은술",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "오레가노 가루",
+    "amount_ko": "½작은술",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "로즈마리 가루",
+    "amount_ko": "½작은술",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "타임",
+    "amount_ko": "½작은술",
+    "note_ko": null,
+    "grams": 1,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "175ml",
+    "note_ko": null,
+    "grams": 175,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "밀가루, 이스트, 소금, 오레가노 가루, 로즈마리 가루, 타임을 섞어요.",
+   "물을 밀가루에 조금씩 섞으며 탄력이 생길 때까지 치대요. 30분 두어요.",
+   "반죽을 100g씩 나눠 떼어 10분 쉬게 해요. 길쭉한 빵 모양으로 빚어요. 남은 반죽도 같은 방법으로 해요.",
+   "밀가루를 뿌린 베이킹 시트에 옮겨요. 날카로운 칼로 윗면에 칼집을 내요. 50분, 폭신하게 부풀 때까지 발효해요.",
+   "빵에 물을 뿌려요. 200°C 오븐에서 25분, 속까지 익을 때까지 구워요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": 142,
+  "country": "FR",
+  "level": "MEDIUM",
+  "category": "BAKING",
+  "course": "BREAD",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-pastawithvegetables",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "채소 파스타",
+  "summary_ko": "스파게티와 토마토, 오이를 한 냄비에 삶아 소스에 버무리는 간단한 파스타예요.",
+  "ingredients": [
+   {
+    "name_ko": "소금",
+    "amount_ko": "¼작은술",
+    "note_ko": null,
+    "grams": 1.5,
+    "optional": false
+   },
+   {
+    "name_ko": "스파게티(건면)",
+    "amount_ko": "150g",
+    "note_ko": null,
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "중간 크기 2개",
+    "note_ko": "썬 것",
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "오이",
+    "amount_ko": "중간 크기 1개",
+    "note_ko": "썬 것",
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "중간 크기 ½개",
+    "note_ko": "썬 것",
+    "grams": 75,
+    "optional": false
+   },
+   {
+    "name_ko": "버터 또는 식용유",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": 14,
+    "optional": false
+   },
+   {
+    "name_ko": "파스타 소스 또는 케첩",
+    "amount_ko": "3~5큰술",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "물 2리터에 소금을 넣고 끓여요.",
+   "끓는 물에 스파게티를 넣고 4분 삶아요.",
+   "썬 토마토와 오이를 끓는 파스타에 넣고 5분 더 삶아요.",
+   "물을 따라 버리고 버터나 기름을 넣은 뒤 썬 양파를 섞어요.",
+   "소스나 케첩을 섞어 내요."
+  ],
+  "tips_ko": [],
+  "servings": 2,
+  "minutes": null,
+  "country": null,
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "NOODLE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-porkbraisedwithgarlicandonionsofindonesiababikecap",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "바비 케캅(인도네시아식 마늘 양파 돼지고기 조림)",
+  "summary_ko": "양파와 마늘, 간장으로 돼지고기를 푹 익히는 인도네시아 전통 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "돼지고기",
+    "amount_ko": "1kg",
+    "note_ko": "2.5cm 크기로 깍둑썬 것",
+    "grams": 1000,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "큰 것 5개",
+    "note_ko": "다진 것",
+    "grams": 1000,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "5쪽",
+    "note_ko": "다진 것",
+    "grams": 25,
+    "optional": false
+   },
+   {
+    "name_ko": "간장",
+    "amount_ko": "4작은술",
+    "note_ko": null,
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "생강",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후춧가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "돼지고기를 2.5cm 크기로 깍둑썰어요.",
+   "팬에 양파, 마늘, 생강을 넣고 약 200°C로 익혀요.",
+   "돼지고기를 넣고 간장, 후추(원하면 고추도)와 섞어요.",
+   "3~4분 뒤 불을 약 120°C로 줄이고 뚜껑을 덮어 1시간 익혀요.",
+   "맛있는 밥과 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": 6,
+  "minutes": null,
+  "country": "ID",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-yamcasserole",
+  "skip": true,
+  "skipReason": "프랄린 토핑 재료 없음",
+  "title_ko": null,
+  "summary_ko": null,
+  "ingredients": null,
+  "steps": null,
+  "tips_ko": null,
+  "servings": null,
+  "minutes": null,
+  "country": null,
+  "level": null,
+  "category": null,
+  "course": null,
+  "adultOnly": null
+ }
+]

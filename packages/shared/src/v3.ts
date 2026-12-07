@@ -218,6 +218,15 @@ export interface CampaignReport {
 // ───────── 마켓 가격 비교 ─────────
 export interface PriceCompare { ingredient: IngredientInfo | null; products: (import("./types").Product & { unitPricePer100gKrw?: number })[] }
 
+// ───────── 가공식품(시판 제품) — Open Food Facts(ODbL 1.0). 화면에 출처·라이선스를 꼭 보여 준다 ─────────
+export interface FoodProduct {
+  barcode: string; name: string; nameEn?: string; brand?: string; quantity?: string; netGrams?: number; categories: string[];
+  ingredientsText?: string; allergens: Allergen[]; traces: Allergen[]; allergenTags: string[];
+  per100g?: { kcal?: number; carbs?: number; sugars?: number; protein?: number; fat?: number; saturatedFat?: number; fiber?: number; sodiumMg?: number };
+  nutriscore?: "a" | "b" | "c" | "d" | "e"; nova?: 1 | 2 | 3 | 4; ingredientSlug?: string; sourceUrl: string; sourceModified?: string;
+}
+export interface FoodProductPage { items: FoodProduct[]; total: number; attribution: string; license: string; sourceUrl: string }
+
 // ───────── 사진 출처(시드 사진의 자유 라이선스 표기) ─────────
 export interface ImageCredit {
   kind: "RECIPE" | "CLASS" | "GUIDE" | "PRODUCT"; // v5 PRODUCT: 마켓 시드 상품

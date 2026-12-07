@@ -1,0 +1,1225 @@
+[
+ {
+  "id": "WB-coconutriceindian",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "코코넛 라이스(인도식)",
+  "summary_ko": "고슬고슬한 밥에 볶은 코코넛과 향신료를 섞어 만드는 인도식 볶음밥이에요.",
+  "ingredients": [
+   {
+    "name_ko": "식용유",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": null,
+    "grams": 9,
+    "optional": false
+   },
+   {
+    "name_ko": "블랙 머스터드 씨",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "코코넛",
+    "amount_ko": "½컵(120ml)",
+    "note_ko": "생·냉동 간 코코넛 또는 말린 코코넛 플레이크",
+    "grams": 40,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 붉은 고추",
+    "amount_ko": "2개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "커리 잎",
+    "amount_ko": "7~10장",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "차나 달(병아리콩 쪼갠 것)",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 4,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "캐슈너트",
+    "amount_ko": "몇 알",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "흰쌀밥(장립종)",
+    "amount_ko": "5~7컵",
+    "note_ko": "익혀서 식힌 고슬고슬한 밥",
+    "grams": 900,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "뚜껑 있는 팬에 기름과 머스터드 씨를 넣고 달궈요.",
+   "머스터드 씨가 다 튀면 밥을 뺀 모든 재료를 넣고 기름에 노릇하게 살짝 볶아요.",
+   "볶은 양념을 익힌 밥에 넣고 잘 섞어서 내요."
+  ],
+  "tips_ko": [],
+  "servings": 5,
+  "minutes": null,
+  "country": "IN",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "RICE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-coquitoscoconutmacaroons",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "코키토스(코코넛 마카롱)",
+  "summary_ko": "달걀과 코코넛으로 만드는 쫀득한 코코넛 마카롱이에요.",
+  "ingredients": [
+   {
+    "name_ko": "달걀",
+    "amount_ko": "큰 것 4개",
+    "note_ko": null,
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "코코넛 가루(데시케이티드)",
+    "amount_ko": "250g",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "200g",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "바닐라 추출물",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": "필요하면",
+    "grams": 30,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "오븐을 180°C로 예열해요.",
+   "볼에 재료를 모두 넣고 섞어요.",
+   "반죽이 너무 되직해 큰 깍지로 짤 수 없으면 물을 넣어요. 짤 수 있는 농도가 될 때까지 한 큰술씩 더해요. 달걀이 아주 크면 물이 필요 없을 수도 있어요.",
+   "유산지를 깐 팬에 반죽을 동그랗게 짜 놓아요.",
+   "중간~높은 온도의 오븐에서 30분 또는 다 익을 때까지 구워요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "PR",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-cornbreadlombardy",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "옥수수 빵(롬바르디아식)",
+  "summary_ko": "밀보다 옥수수가루가 흔했던 이탈리아 롬바르디아 산악 지방의 전통 빵으로, 현지에서는 '판 잘드(노란 빵)'라고 불러요.",
+  "ingredients": [
+   {
+    "name_ko": "고운 옥수수가루",
+    "amount_ko": "250g",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "300g",
+    "note_ko": null,
+    "grams": 300,
+    "optional": false
+   },
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "250g",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "단단한 사워도우 스타터",
+    "amount_ko": "150g",
+    "note_ko": null,
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "8g(1작은술)",
+    "note_ko": null,
+    "grams": 8,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "물 200g을 끓여 볼에 담은 옥수수가루에 붓고 포크로 잘 섞은 뒤 실온으로 식혀요.",
+   "사워도우, 밀가루, 소금, 남은 물을 넣고 매끄러워질 때까지 반죽해요. 수건을 덮어 약 8시간 부풀려요.",
+   "반죽을 몇 번 접은 뒤 둥근 빵 모양으로 빚어 유산지를 깐 팬에 놓아요. 표면에 칼집을 두어 번 내고 1시간 더 부풀려요.",
+   "오븐을 240°C로 예열하고, 빵에 물을 뿌린 뒤 10분 구워요. 온도를 160°C로 낮춰 30분 더 구워요.",
+   "오븐에서 꺼내 식힘망에서 식혀요."
+  ],
+  "tips_ko": [
+   "사워도우 스타터는 스타터 1 : 밀가루 1 : 물 0.5 비율로 먹이를 주고, 8~12시간 전에 마지막으로 먹인 것을 써요.",
+   "밀가루 대신 전통적으로 메밀가루를 쓰기도 해요. 더 묵직한 빵이 돼요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "IT",
+  "level": "MEDIUM",
+  "category": "BAKING",
+  "course": "BREAD",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-cornishfairing",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "콘월 페어링(향신료 비스킷)",
+  "summary_ko": "생강과 계피 등 향신료가 톡 쏘는 콘월의 전통 비스킷이에요.",
+  "ingredients": [
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "110g",
+    "note_ko": null,
+    "grams": 110,
+    "optional": false
+   },
+   {
+    "name_ko": "버터 또는 마가린",
+    "amount_ko": "60g",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "슈퍼파인 설탕",
+    "amount_ko": "60g",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "베이킹파우더",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": "수북이 말고 평평하게",
+    "grams": 4,
+    "optional": false
+   },
+   {
+    "name_ko": "골든 시럽",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": null,
+    "grams": 14,
+    "optional": false
+   },
+   {
+    "name_ko": "생강 가루",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "믹스드 스파이스",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "계피가루",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "오븐을 180°C로 예열해요.",
+   "볼에 밀가루를 체 쳐 넣고 버터를 손끝으로 비벼 섞어요.",
+   "설탕, 베이킹파우더, 향신료를 체 쳐 넣고 잘 섞어요.",
+   "시럽을 넣고 반죽이 될 때까지 저어요.",
+   "반죽을 호두 크기의 작은 공으로 빚어요.",
+   "베이킹 팬에 놓고 15분 구워요.",
+   "식힘망에서 몇 분 식힌 뒤 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "GB",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-cornmealpancakesarepa",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "아레파(옥수수가루 팬케이크)",
+  "summary_ko": "베네수엘라와 콜롬비아에서 빵 대신 먹는 옥수수 반죽 팬케이크예요.",
+  "ingredients": [
+   {
+    "name_ko": "아레파용 옥수수가루(마사렌)",
+    "amount_ko": "2.4컵(500g)",
+    "note_ko": null,
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1.2작은술",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "흰 치즈",
+    "amount_ko": "0.6컵(140g)",
+    "note_ko": "갈기",
+    "grams": 140,
+    "optional": false
+   },
+   {
+    "name_ko": "차가운 물",
+    "amount_ko": "2.4컵(500g)",
+    "note_ko": "모자라면 더",
+    "grams": 500,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "큰 볼에 옥수수가루, 소금, 치즈를 휘저어 섞어요. 단단하고 약간 촉촉한 반죽이 되도록 물을 넣어 저어요.",
+   "반죽을 덮어 5분 두어요.",
+   "반죽을 10등분해 공 모양으로 빚고 살짝 납작하게 눌러요.",
+   "오븐을 180°C로 예열해요.",
+   "그리들에 기름을 아주 살짝 바르고 중불로 달궈요. 아레파를 한 면에 약 5분씩 황금빛 껍질이 생길 때까지 구워요.",
+   "베이킹 팬에 옮겨 20~25분 굽되, 구우면서 여러 번 뒤집어요.",
+   "치즈, 햄, 검은콩을 곁들여 바로 내요."
+  ],
+  "tips_ko": [],
+  "servings": 10,
+  "minutes": null,
+  "country": "VE",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "BREAD",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-creamcheesemints",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "크림치즈 민트",
+  "summary_ko": "크림치즈와 슈거파우더로 만드는 박하향 한입 사탕이에요.",
+  "ingredients": [
+   {
+    "name_ko": "크림치즈",
+    "amount_ko": "125g",
+    "note_ko": "말랑하게",
+    "grams": 125,
+    "optional": false
+   },
+   {
+    "name_ko": "슈거파우더",
+    "amount_ko": "3½컵(875ml)",
+    "note_ko": null,
+    "grams": 420,
+    "optional": false
+   },
+   {
+    "name_ko": "페퍼민트 향료",
+    "amount_ko": "⅛작은술(0.5ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "¾컵(175ml)",
+    "note_ko": "굴리는 용",
+    "grams": 150,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "큰 볼에 크림치즈, 슈거파우더, 페퍼민트 향료를 넣고 섞어요.",
+   "반죽을 작은 공으로 빚어요.",
+   "공을 설탕 그릇에 굴려요.",
+   "컵 바닥으로 눌러 납작하게 만들어요.",
+   "차게 식혀요. 밀폐 용기에 보관해요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-crispychicken",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "크리스피 치킨",
+  "summary_ko": "드레싱에 재운 닭다리를 빵가루를 입혀 오븐에 굽는 바삭한 치킨이에요.",
+  "ingredients": [
+   {
+    "name_ko": "뼈 있는 닭다리",
+    "amount_ko": "4개",
+    "note_ko": null,
+    "grams": 800,
+    "optional": false
+   },
+   {
+    "name_ko": "이탈리안 드레싱",
+    "amount_ko": "⅓컵(80ml)",
+    "note_ko": null,
+    "grams": 80,
+    "optional": false
+   },
+   {
+    "name_ko": "빵가루",
+    "amount_ko": "1½~2컵",
+    "note_ko": null,
+    "grams": 150,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "주방 가위로 닭다리의 껍질과 지방을 떼어내요.",
+   "닭다리를 이탈리안 드레싱과 함께 용기에 담고 뚜껑을 닫아 흔들어 고루 묻혀요.",
+   "시간이 있다면 더 맛있도록 재워 둬요.",
+   "닭을 재우는 동안 중간 볼에 빵가루를 담아요.",
+   "재운 닭다리를 하나씩 볼에 넣고 빵가루를 입혀요. 필요하면 빵가루를 더 넣어요.",
+   "빵가루를 입힌 닭을 쿠키 시트나 베이킹 팬에 놓아요.",
+   "오븐 가운데 칸에서 175°C로 45~55분, 빵가루가 갈색이 될 때까지 구워요."
+  ],
+  "tips_ko": [
+   "설거지가 쉽도록 닭과 팬 사이에 유산지를 깔아요."
+  ],
+  "servings": 4,
+  "minutes": 75,
+  "country": "US",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-cubansandwichii",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "쿠반 샌드위치 II",
+  "summary_ko": "쿠바빵에 햄, 로스트 포크, 살라미, 치즈를 넣어 눌러 구운 샌드위치예요.",
+  "ingredients": [
+   {
+    "name_ko": "쿠바빵",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "머스터드",
+    "amount_ko": "28g",
+    "note_ko": null,
+    "grams": 28,
+    "optional": false
+   },
+   {
+    "name_ko": "딜 피클",
+    "amount_ko": "4개",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "삶은 햄 또는 버지니아 햄",
+    "amount_ko": "5장",
+    "note_ko": null,
+    "grams": 100,
+    "optional": false
+   },
+   {
+    "name_ko": "로스트 포크",
+    "amount_ko": "2장",
+    "note_ko": null,
+    "grams": 60,
+    "optional": false
+   },
+   {
+    "name_ko": "제노아 살라미",
+    "amount_ko": "2장",
+    "note_ko": null,
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "스위스 치즈",
+    "amount_ko": "1장",
+    "note_ko": null,
+    "grams": 25,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "28g",
+    "note_ko": null,
+    "grams": 28,
+    "optional": false
+   },
+   {
+    "name_ko": "햄 크로케타",
+    "amount_ko": "2개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "쿠바빵을 원하는 길이(보통 약 18cm)로 잘라 가운데를 갈라 열어요.",
+   "빵 윗면에 머스터드를 고르게 바르고 피클 4개를 올려요.",
+   "피클 위에 스위스 치즈 1장을 올려요.",
+   "햄을 원하는 두께로 썰어요. 한 장에 약 42g이 권장 크기이고 얇을수록 좋아요.",
+   "햄을 반으로 접어 아랫빵에 고르게 올려요. 그 위에 로스트 포크와 살라미를 올려요.",
+   "두 쪽을 맞붙여요.",
+   "샌드위치 그릴이 있으면 거기에, 없으면 와플 메이커에 올려요. 뚜껑을 닫아 눌러 구워요.",
+   "빵 윗면이 황금빛으로 바삭해질 때까지 그릴에 둬요. 약 4~6분 걸려요.",
+   "바삭해지고 치즈가 녹으면 조심히 꺼내 모서리에서 모서리로 대각선으로 썰어요."
+  ],
+  "tips_ko": [
+   "전자레인지로 데우지 마세요."
+  ],
+  "servings": null,
+  "minutes": 10,
+  "country": "CU",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-cucumberbitsinyogurt",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오이 요거트",
+  "summary_ko": "잘게 썬 오이를 플레인 요거트에 섞는 간단한 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "오이",
+    "amount_ko": "중간 크기 1개",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "플레인 요거트",
+    "amount_ko": "1통",
+    "note_ko": null,
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "오이를 잘게 썰어요.",
+   "요거트에 썬 오이를 섞어요.",
+   "소금으로 간해요."
+  ],
+  "tips_ko": [],
+  "servings": 1,
+  "minutes": 5,
+  "country": "IN",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-custardcreams",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "커스터드 크림 비스킷",
+  "summary_ko": "커스터드를 샌드한 영국식 샌드위치 비스킷이에요.",
+  "ingredients": [
+   {
+    "name_ko": "박력분",
+    "amount_ko": "200g",
+    "note_ko": "덧가루용 별도",
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "베이킹소다",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "무염버터",
+    "amount_ko": "80g",
+    "note_ko": null,
+    "grams": 80,
+    "optional": false
+   },
+   {
+    "name_ko": "슈퍼파인 설탕",
+    "amount_ko": "125g",
+    "note_ko": null,
+    "grams": 125,
+    "optional": false
+   },
+   {
+    "name_ko": "바닐라 추출물",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "되직한 커스터드(페이스트리 크림 등)",
+    "amount_ko": "180g",
+    "note_ko": null,
+    "grams": 180,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "볼에 밀가루, 베이킹소다, 소금을 섞어요.",
+   "다른 볼에 버터, 설탕, 바닐라를 부드럽고 폭신해질 때까지 휘저어요.",
+   "달걀을 넣고 섞어요.",
+   "마른 재료를 젖은 재료에 넣고 접듯이 섞어 반죽으로 뭉쳐요.",
+   "밀가루를 뿌린 작업대에서 2분간 매끄럽게 치대요.",
+   "납작한 원반 모양으로 빚어 랩으로 싸서 30분 냉장해요.",
+   "오븐을 190°C로 예열해요.",
+   "베이킹 팬 2개에 유산지를 깔아요.",
+   "반죽을 5mm 두께로 밀어요.",
+   "쿠키 커터로 24개의 원형으로 찍어내요.",
+   "준비한 팬에 옮겨요.",
+   "10~12분, 잘 익도록 구워요.",
+   "식힘망에 올려 완전히 식혀요.",
+   "비스킷 한 장에 커스터드 1큰술을 올리고 다른 한 장으로 덮어 샌드해요.",
+   "남은 비스킷과 커스터드로 같은 방법을 반복해요.",
+   "맛있게 먹어요."
+  ],
+  "tips_ko": [
+   "반죽이 너무 질면 밀가루 1큰술을 섞어요."
+  ],
+  "servings": 12,
+  "minutes": 35,
+  "country": "GB",
+  "level": "MEDIUM",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-cypriotsalad",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "키프로스 샐러드",
+  "summary_ko": "키프로스에서 대부분의 음식과 함께 내는 전통 샐러드(호리아티키 샐러드)예요.",
+  "ingredients": [
+   {
+    "name_ko": "토마토",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "오이",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": 200,
+    "optional": false
+   },
+   {
+    "name_ko": "양상추",
+    "amount_ko": "3장",
+    "note_ko": null,
+    "grams": 40,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "작은 것 1개",
+    "note_ko": null,
+    "grams": 80,
+    "optional": false
+   },
+   {
+    "name_ko": "페타 치즈",
+    "amount_ko": "1큰술",
+    "note_ko": "작게 썰기",
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "블랙 올리브",
+    "amount_ko": "5~6알",
+    "note_ko": null,
+    "grams": 20,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "3큰술(45ml)",
+    "note_ko": null,
+    "grams": 40,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬즙",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "채소를 먹기 좋게 썰어요.",
+   "볼에 담고 양파, 페타 치즈, 올리브로 장식해요. 원하는 대로 꾸며도 좋아요.",
+   "내기 전에 올리브유와 레몬즙을 넣고 흔들어 섞어요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": 10,
+  "country": "CY",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SALAD",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-daigakuimojapanesecandiedsweetpotato",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "다이가쿠이모(일본식 맛탕)",
+  "summary_ko": "튀긴 고구마에 달콤한 시럽을 입힌 일본식 맛탕이에요.",
+  "ingredients": [
+   {
+    "name_ko": "일본 고구마",
+    "amount_ko": "450g",
+    "note_ko": null,
+    "grams": 454,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "⅓컵(65g)",
+    "note_ko": null,
+    "grams": 65,
+    "optional": false
+   },
+   {
+    "name_ko": "간장",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "참깨",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 3,
+    "optional": false
+   },
+   {
+    "name_ko": "튀김용 식용유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "고구마를 한입 크기로 썰어요.",
+   "기름을 175°C로 달궈 고구마를 갈색이 될 때까지 튀겨요.",
+   "냄비에 물, 설탕, 간장을 섞어 약불에 올려요.",
+   "액체가 끈끈해지면 불에서 내리고 튀긴 고구마를 넣어요. 끈끈한 시럽을 재빨리 입혀요.",
+   "시럽을 입힌 고구마 위에 깨를 뿌려요."
+  ],
+  "tips_ko": [],
+  "servings": 4,
+  "minutes": null,
+  "country": "JP",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-damperaustraliancampfirebread",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "댐퍼(호주 모닥불 빵)",
+  "summary_ko": "호주 부시맨들이 캠핑할 때 모닥불 옆에서 만드는 빵이에요.",
+  "ingredients": [
+   {
+    "name_ko": "자가팽창 밀가루(셀프 라이징)",
+    "amount_ko": "큰 컵 1컵",
+    "note_ko": "약 150g",
+    "grams": 150,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "넉넉히 1꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "¼컵보다 약간 적게",
+    "note_ko": "더 넣으면 낡은 장화처럼 질겨져요",
+    "grams": 55,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "밀가루에 소금을 넣어요.",
+   "물을 넣고 섞어 둥근 빵 모양으로 빚어요.",
+   "모닥불 근처에 약 30cm 깊이로 구덩이를 파고, 뜨거운 숯과 재를 삽으로 2번 퍼서 채워요.",
+   "기름칠한 캠프 오븐(뚜껑 있는 전통 주철 냄비)에 반죽을 넣어요.",
+   "구덩이에서 최대 40분 익혀요. 덜 익으면 납작하고 고무 같아져요.",
+   "처음에는 먹기 힘들 수도 있어요. 계속 시도하면 곧 능숙해져요."
+  ],
+  "tips_ko": [
+   "바비큐 그릴에서 기름칠한 알루미늄 포일에 반죽을 싸서 구워도 돼요. 구우면 부피가 ⅓~½ 늘어나니 여유 공간을 두세요.",
+   "야외가 아니라면 기름칠한 오븐 팬에 반죽을 놓고 중간 온도 오븐에서 30~40분 구워요."
+  ],
+  "servings": 3,
+  "minutes": 50,
+  "country": "AU",
+  "level": "MEDIUM",
+  "category": "BAKING",
+  "course": "BREAD",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-dogbiscuits",
+  "skip": true,
+  "skipReason": "강아지 간식이라 사람이 먹는 요리가 아님"
+ },
+ {
+  "id": "WB-dumkaqimahspicedmincedmeat",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "둠 카 키마(향신료 다진 고기 요리)",
+  "summary_ko": "양파·향신료로 재운 다진 고기에 숯 연기를 입혀 만드는 남아시아식 키마예요.",
+  "ingredients": [
+   {
+    "name_ko": "식용유",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": 220,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "중간 크기 3개",
+    "note_ko": "껍질 벗겨 얇게 썰기",
+    "grams": 450,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 붉은 고추",
+    "amount_ko": "7~8개",
+    "note_ko": "통째로",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "다진 살코기(소고기 또는 양고기)",
+    "amount_ko": "1kg",
+    "note_ko": null,
+    "grams": 1000,
+    "optional": false
+   },
+   {
+    "name_ko": "생강 페이스트",
+    "amount_ko": "1큰술(15ml)",
+    "note_ko": null,
+    "grams": 15,
+    "optional": false
+   },
+   {
+    "name_ko": "가람 마살라",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 2,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1½작은술",
+    "note_ko": null,
+    "grams": 8,
+    "optional": false
+   },
+   {
+    "name_ko": "요거트",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "덜 익은 풋파파야 간 것",
+    "amount_ko": "2큰술(30ml)",
+    "note_ko": null,
+    "grams": 30,
+    "optional": false
+   },
+   {
+    "name_ko": "숯",
+    "amount_ko": "1조각",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생 고수",
+    "amount_ko": "2큰술",
+    "note_ko": "다지기",
+    "grams": 5,
+    "optional": false
+   },
+   {
+    "name_ko": "청양고추",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": "잘게 다지기",
+    "grams": 5,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "두꺼운 바닥의 냄비에 기름을 달궈 양파를 넣고 자주 저으며 8~10분, 연한 황금색이 될 때까지 볶아요.",
+   "양파를 기름에서 건지고 통고추를 잠깐만 볶아요. 오래 두면 타요.",
+   "기름은 따로 두고, 양파와 통고추를 물 없이 다지기나 푸드프로세서에 넣어 곱게 갈아요.",
+   "다진 고기를 깨끗이 씻어 물기를 꼭 짜요.",
+   "볼에 고기를 담고 양파 페이스트, 생강 페이스트, 소금, 가람 마살라, 요거트를 넣어요. 손으로 몇 분간 매끄러워질 때까지 치대요.",
+   "뚜껑을 덮어 실온에서 3~4시간, 또는 냉장고에서 하룻밤 재워요. 조리 1시간 전에 간 파파야를 섞어요.",
+   "숯을 중불에 올려 빨갛게 달고 흰 재가 덮일 때까지 기다려요.",
+   "그동안 고기 반죽을 금속 팬에 담고 가운데를 우묵하게 파요. 거기에 작은 알루미늄 포일을 놓고 달군 숯을 올린 뒤 기름 2~3방울을 떨어뜨려요. 바로 꽉 맞는 뚜껑을 덮고 20~25분 두어요.",
+   "따로 둔 기름에서 ½컵을 덜어 두꺼운 바닥의 팬에 다시 달궈요. 숯은 버리고 고기를 약불에서 4~5분 볶아요. 꽉 맞는 뚜껑을 덮고 15~20분, 남는 수분이 모두 없어질 때까지 익혀요.",
+   "그릇에 담고 양파링, 청양고추, 고수 잎으로 장식해요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "IN",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-duonosgiralithuanianryedrink",
+  "skip": true,
+  "skipReason": "발효 음료(저알코올 크바스) 만들기"
+ },
+ {
+  "id": "WB-eastfrisiantea",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "동프리지아 차",
+  "summary_ko": "찻잔에 얼음설탕과 크림을 넣어 젓지 않고 층별로 맛을 즐기는 독일 동프리슬란트식 홍차예요.",
+  "ingredients": [
+   {
+    "name_ko": "끓는 물(가능하면 연수)",
+    "amount_ko": "1인당 500ml 이상",
+    "note_ko": null,
+    "grams": 500,
+    "optional": false
+   },
+   {
+    "name_ko": "찻잎(홍차)",
+    "amount_ko": "물 1L당 2큰술(30ml)",
+    "note_ko": "주전자용으로 1작은술 추가",
+    "grams": 10,
+    "optional": false
+   },
+   {
+    "name_ko": "얼음설탕(클룬체스)",
+    "amount_ko": "1인당 1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "크림",
+    "amount_ko": "1인분당 1작은술(5ml)",
+    "note_ko": null,
+    "grams": 5,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "찻주전자를 끓는 물로 헹궈 데운 뒤 물을 버리고 찻잎을 넣어요.",
+   "끓는점에서 약간 식힌 물을 주전자의 절반까지 채워요.",
+   "뚜껑을 덮고 3~4분 우려요.",
+   "나머지 물을 부어요.",
+   "잔마다 얼음설탕을 한 개씩 넣어요.",
+   "차를 거름망에 걸러 잔에 따라요. 뜨거운 차에 닿으면 얼음설탕이 탁탁 소리를 내요.",
+   "크림 스푼(작은 국자 모양)이나 티스푼으로 크림을 한 스푼 조심히 띄워 '구름'처럼 만들어요. 차를 젓지 않아요."
+  ],
+  "tips_ko": [
+   "아삼이나 실론 같은 진한 홍차를 써요.",
+   "젓지 않고 위쪽 순한 홍차, 가운데 크림이 섞인 차, 바닥 설탕으로 달아진 차의 맛을 차례로 즐겨요. 같은 얼음설탕으로 다음 잔도 마실 수 있어요. 동프리슬란트에서는 손님이 세 잔 미만 마시면 예의가 아니라고 해요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "DE",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DRINK",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-easychili",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "간단 칠리",
+  "summary_ko": "캔 재료로 쉽게 만드는 텍사스식 칠리예요.",
+  "ingredients": [
+   {
+    "name_ko": "붉은 강낭콩(레드 키드니빈) 통조림",
+    "amount_ko": "850g",
+    "note_ko": "중간~진한 색",
+    "grams": 850,
+    "optional": false
+   },
+   {
+    "name_ko": "으깬 토마토 통조림",
+    "amount_ko": "850g",
+    "note_ko": null,
+    "grams": 850,
+    "optional": false
+   },
+   {
+    "name_ko": "익힌 다진 소고기·칠면조 또는 채식 대체육",
+    "amount_ko": "225~450g",
+    "note_ko": null,
+    "grams": 340,
+    "optional": false
+   },
+   {
+    "name_ko": "칠리 파우더",
+    "amount_ko": "2작은술(10ml)",
+    "note_ko": "칠리 맛 강낭콩을 쓰면 생략",
+    "grams": 4,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "냄비에 재료를 모두 넣고 중불에서 15분 끓여요.",
+   "강낭콩 맛을 보며 다 됐는지 확인해요.",
+   "크래커, 간 치즈, 좋아하는 향신료를 곁들여 내요."
+  ],
+  "tips_ko": [
+   "말린 콩을 쓸 때는 12시간 넘게 불린 뒤 미리 익혀야 해요. 말린 강낭콩은 최소 20분 이상 세게 끓여야 해요(슬로우 쿠커로는 부족). 그렇지 않으면 구토·설사를 일으키는 독성 성분이 남아요. 그 뒤 약불에서 60~90분 더 끓여야 부드러워져요. 통조림 콩은 이미 익혀 있어 이런 준비가 필요 없어요."
+  ],
+  "servings": null,
+  "minutes": 15,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-easynachos",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "간단 나초",
+  "summary_ko": "토르티야 칩에 치즈를 얹어 녹여 먹는 간단한 나초예요.",
+  "ingredients": [
+   {
+    "name_ko": "토르티야 칩",
+    "amount_ko": "360g",
+    "note_ko": null,
+    "grams": 360,
+    "optional": false
+   },
+   {
+    "name_ko": "체더 치즈",
+    "amount_ko": "450g",
+    "note_ko": "갈기",
+    "grams": 450,
+    "optional": false
+   },
+   {
+    "name_ko": "통조림 청고추",
+    "amount_ko": "⅓컵(80ml)",
+    "note_ko": "껍질 벗긴 것, 다지기",
+    "grams": 50,
+    "optional": true
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "½컵(약 120ml)",
+    "note_ko": "다지기",
+    "grams": 70,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "오븐을 200°C로 예열해요. 쿠키 시트에 토르티야 칩을 깔아요.",
+   "치즈, 고추, 양파를 섞어 칩 위에 뿌려요.",
+   "약 2분, 치즈가 녹을 때까지 구워요.",
+   "뜨겁게 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": 10,
+  "country": "MX",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-eggnoodlesii",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "달걀 국수 II",
+  "summary_ko": "달걀노른자와 달걀로 반죽해 직접 썰어 만드는 수제 국수예요.",
+  "ingredients": [
+   {
+    "name_ko": "달걀노른자",
+    "amount_ko": "3개",
+    "note_ko": null,
+    "grams": 55,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": 50,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "1작은술(5ml)",
+    "note_ko": null,
+    "grams": 6,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "80ml(¼컵)",
+    "note_ko": null,
+    "grams": 80,
+    "optional": false
+   },
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "2컵(580ml)",
+    "note_ko": null,
+    "grams": 250,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "1~2작은술(5~10ml)",
+    "note_ko": "삶는 물에 넣기",
+    "grams": 5,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "볼에 노른자, 달걀, 소금, 후추를 풀어 섞어요.",
+   "물을 넣어 젓고 밀가루를 넣어요.",
+   "공 모양으로 치대요.",
+   "밀가루를 뿌린 작업대에서 2~4mm 두께로 밀어요.",
+   "폭 6mm로 썰어 국수를 만들어요.",
+   "냄비에 물을 끓이고 올리브유를 넣어요.",
+   "끓는 물에 국수를 넣어 익을 때까지 삶아요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": null,
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "NOODLE",
+  "adultOnly": false
+ }
+]

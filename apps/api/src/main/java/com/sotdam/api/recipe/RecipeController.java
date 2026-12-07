@@ -15,13 +15,16 @@ public class RecipeController {
     private final SavedRecipe.Repo saved;
     private final RecipeRepository recipes;
     private final RecipeMapper mapper;
+    private final RecipeTextService textService;
 
-    public RecipeController(RecipeService service, EngagementService engagement, SavedRecipe.Repo saved, RecipeRepository recipes, RecipeMapper mapper) {
+    public RecipeController(RecipeService service, EngagementService engagement, SavedRecipe.Repo saved, RecipeRepository recipes, RecipeMapper mapper,
+                            RecipeTextService textService) {
         this.service = service;
         this.engagement = engagement;
         this.saved = saved;
         this.recipes = recipes;
         this.mapper = mapper;
+        this.textService = textService;
     }
 
     @GetMapping("/recipes")
@@ -53,6 +56,12 @@ public class RecipeController {
     @GetMapping("/recipes/{idOrSlug}")
     public RecipeDtos.RecipeDetail detail(@PathVariable String idOrSlug) {
         return service.detail(idOrSlug, CurrentUser.idOptional().orElse(null));
+    }
+
+    /** 요리 모드: 단계·준비물을 고른 언어로(한국어는 본문 그대로, 다른 언어는 AI 번역 — 한 번 만들면 저장본) */
+    @GetMapping("/recipes/{idOrSlug}/text")
+    public RecipeTextService.Text text(@PathVariable String idOrSlug, @RequestParam String lang) {
+        return textService.text(idOrSlug, lang, CurrentUser.idOptional().orElse(null));
     }
 
     @GetMapping("/recipes/{idOrSlug}/similar")
