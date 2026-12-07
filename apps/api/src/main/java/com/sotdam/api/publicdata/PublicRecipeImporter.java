@@ -245,7 +245,8 @@ public class PublicRecipeImporter {
         for (PublicRecipeFile.StepIn s : it.steps()) {
             if (s == null || s.text() == null || s.text().isBlank()) continue;
             Integer timer = s.timerSeconds() != null && s.timerSeconds() > 0 && s.timerSeconds() <= 48 * 3600 ? s.timerSeconds() : null;
-            steps.add(new RecipeDtos.Step(order++, s.text().trim(), List.of(), timer, null, safety(s.text(), it), null));
+            String img = s.image() != null && s.image().startsWith("/seed/public/") && !s.image().contains("..") ? filesBase + s.image() : null;
+            steps.add(new RecipeDtos.Step(order++, s.text().trim(), List.of(), timer, null, safety(s.text(), it), null, img));
         }
         r.setSteps(steps);
         r.setTips(it.tips() == null ? new ArrayList<>() : new ArrayList<>(it.tips().stream().filter(t -> t != null && !t.isBlank()).toList()));

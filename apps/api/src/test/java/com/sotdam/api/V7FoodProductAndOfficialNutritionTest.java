@@ -137,4 +137,31 @@ class V7FoodProductAndOfficialNutritionTest {
         Recipe again = recipes.findById(r.getId()).orElseThrow();
         assertThat(again.getNutrition() == null || !again.getNutrition().source().startsWith("출처 공식값: ")).isTrue();
     }
+
+    @Test @Order(6)
+    void 단계_사진은_서버_안_경로만_주소로_바꾸고_바깥_주소는_버린다() throws Exception {
+        ObjectNode doc = (ObjectNode) Json.MAPPER.readTree(new ClassPathResource("import/test-public-recipes.json").getContentAsString(StandardCharsets.UTF_8));
+        ArrayNode all = (ArrayNode) doc.get("recipes");
+        ObjectNode one = (ObjectNode) all.get(0).deepCopy();
+        one.put("originalId", "KR-MFDS-test-step-images");
+        ArrayNode steps = (ArrayNode) one.get("steps");
+        assertThat(steps.size()).isGreaterThanOrEqualTo(3);
+        ((ObjectNode) steps.get(0)).put("image", "/seed/public/kr-steps/90001-1.webp");
+        ((ObjectNode) steps.get(1)).put("image", "https://example.com/x.png");
+        ((ObjectNode) steps.get(2)).put("image", "/seed/public/../secret.webp");
+        one.put("hash", "step-images-1");
+        all.removeAll();
+        all.add(one);
+        Path tmp = Files.createTempFile("pub", ".json");
+        Files.writeString(tmp, Json.write(doc));
+        recipeImporter.run(new FileSystemResource(tmp));
+        Recipe r = recipes.findAll().stream().filter(x -> "KR-MFDS-test-step-images".equals(x.getSourceOriginalId())).findFirst().orElseThrow();
+        assertThat(r.getSteps().get(0).imageUrl()).endsWith("/seed/public/kr-steps/90001-1.webp").startsWith("http");
+        assertThat(r.getSteps().get(1).imageUrl()).isNull();
+        assertThat(r.getSteps().get(2).imageUrl()).isNull();
+        JsonNode d = get("/recipes/" + r.getId());
+        if (!d.path("locked").asBoolean()) {
+            assertThat(d.get("steps").get(0).get("imageUrl").asText()).endsWith("/seed/public/kr-steps/90001-1.webp");
+        }
+    }
 }

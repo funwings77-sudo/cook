@@ -4,8 +4,9 @@ python -I tools/import/fetch_mfds_cookrcp01.py
 then: python -I tools/import/add_extra_sources.py   (KR-MFDS-<RCP_SEQ> 레시피에 공식 영양·저감 조리 팁·해시태그를 붙인다)
 
 - 인증키: 식품안전나라(foodsafetykorea.go.kr) 인증키를 환경 변수 SOTDAM_FOODSAFETY_KEY 에서만 읽는다(화면·파일에 남기지 않음).
-- 이용허락범위 제한 없음(data.go.kr/data/15060073). 사진 주소는 저장하지 않는다.
-- 결과: tools/import/extra/mfds_cookrcp01.json  {recipes:[{seq, name, kcal, carbs, protein, fat, sodiumMg, weight, hashtag, naTip}]}
+- 이용허락범위 제한 없음(data.go.kr/data/15060073).
+- 결과: tools/import/extra/mfds_cookrcp01.json  {recipes:[{seq, name, kcal, carbs, protein, fat, sodiumMg, weight, hashtag, naTip,
+  parts, mainImage, steps:[{text, image}]}]}  — 사진은 주소만(사본은 fetch_mfds_step_images.py 가 만든다)
 """
 import json
 import os
@@ -74,7 +75,11 @@ def main() -> None:
         out.append({"seq": int(r["RCP_SEQ"]), "name": (r.get("RCP_NM") or "").strip(), "kcal": num(r.get("INFO_ENG")), "carbs": num(r.get("INFO_CAR")),
                     "protein": num(r.get("INFO_PRO")), "fat": num(r.get("INFO_FAT")), "sodiumMg": num(r.get("INFO_NA")),
                     "weight": (r.get("INFO_WGT") or "").strip() or None, "hashtag": (r.get("HASH_TAG") or "").strip() or None,
-                    "naTip": (r.get("RCP_NA_TIP") or "").strip() or None})
+                    "naTip": (r.get("RCP_NA_TIP") or "").strip() or None,
+                    "parts": (r.get("RCP_PARTS_DTLS") or "").strip() or None,
+                    "mainImage": (r.get("ATT_FILE_NO_MK") or r.get("ATT_FILE_NO_MAIN") or "").strip() or None,
+                    "steps": [{"text": (r.get(f"MANUAL{i:02d}") or "").strip(), "image": (r.get(f"MANUAL_IMG{i:02d}") or "").strip() or None}
+                              for i in range(1, 21) if (r.get(f"MANUAL{i:02d}") or "").strip() or (r.get(f"MANUAL_IMG{i:02d}") or "").strip()]})
     out.sort(key=lambda x: x["seq"])
     json.dump({"recipes": out}, open(OUT, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
     print("done", len(out), "->", OUT)

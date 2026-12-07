@@ -624,6 +624,37 @@ def usda_records(existing: set[str]) -> tuple[list[dict], OrderedDict]:
     return recs, why
 
 
+MFDS_STEP_DIR = os.path.join(P.OUT_IMG, "kr-steps")  # fetch_mfds_step_images.py 가 만든 단계 사진 사본
+
+
+def step_key(t: str) -> str:
+    """단계 글 비교용: 앞 번호·공백·문장부호를 빼고 본다"""
+    t = P.clean_step(t)
+    t = re.sub(r"^\s*\d+\s*[.)]\s*", "", t)
+    return re.sub(r"[\s.,·()\[\]'\"!?~:;\-]+", "", t)
+
+
+def mfds_step_images(rec: dict, src: dict) -> int:
+    """원본 단계 글과 맞는 cook 단계에만 사진을 붙인다(글이 안 맞는 단계는 사진 없이). 붙인 수를 돌려준다."""
+    for st in rec["steps"]:
+        st.pop("image", None)
+    if not os.path.isdir(MFDS_STEP_DIR):
+        return 0
+    api = [(step_key(x.get("text") or ""), k) for k, x in enumerate(src.get("steps") or [], 1) if x.get("image")]
+    by_key = {}
+    for key, k in api:
+        if key:
+            by_key.setdefault(key, k)
+    n = 0
+    for st in rec["steps"]:
+        k = by_key.get(step_key(st["text"]))
+        name = f"{src['seq']}-{k}.webp" if k else None
+        if name and os.path.isfile(os.path.join(MFDS_STEP_DIR, name)):
+            st["image"] = "/seed/public/kr-steps/" + name
+            n += 1
+    return n
+
+
 MFDS_NA_TIP = "저감 조리 팁(식약처): "
 MFDS_TAG = "식약처 분류 태그: "
 
@@ -646,8 +677,12 @@ def enrich_mfds(recipes: list[dict]) -> int:
             rec["tips"].append(MFDS_NA_TIP + re.sub(r"\s+", " ", s["naTip"])[:300])
         if s.get("hashtag"):
             rec["tips"].append(MFDS_TAG + s["hashtag"][:60])
+        mfds_step_images(rec, s)
         if s.get("kcal") and 0 < s["kcal"] < 5000:
-            rec["officialNutrition"] = OrderedDict([("kcal", int(round(s["kcal"]))), ("carbs", s.get("carbs")), ("protein", s.get("protein")),
+            kcal = int(round(s["kcal"]))
+            if rec.get("officialKcal") is not None and abs(rec["officialKcal"] - s["kcal"]) <= 1:
+                kcal = rec["officialKcal"]  # 이미 들어간 공식 열량(소수점 버림)과 반올림 차이만 나면 그대로 둔다
+            rec["officialNutrition"] = OrderedDict([("kcal", kcal), ("carbs", s.get("carbs")), ("protein", s.get("protein")),
                                                      ("fat", s.get("fat")), ("sodiumMg", int(round(s["sodiumMg"])) if s.get("sodiumMg") is not None else None)])
         n += 1
     return n

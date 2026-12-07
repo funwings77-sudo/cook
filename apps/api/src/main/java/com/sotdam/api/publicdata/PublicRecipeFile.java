@@ -44,7 +44,8 @@ public record PublicRecipeFile(Integer format, List<SourceMeta> sources, Map<Str
     public record Ing(String name, String amount, Double grams, String note, String group, String role) {}
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public record StepIn(String text, Integer timerSeconds) {}
+    /** image: 서버 안 사진 경로(/seed/public/...) — 있을 때만 */
+    public record StepIn(String text, Integer timerSeconds, String image) {}
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Source(String kind, String name, String url, String license, String attribution, String originalId, String originalLanguage) {}
