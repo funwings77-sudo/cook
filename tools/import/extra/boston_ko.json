@@ -1,0 +1,6143 @@
+[
+ {
+  "id": "boston-brown-bread",
+  "title_en": "Boston Brown Bread",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "보스턴 브라운 브레드(당밀 찐빵)",
+  "summary_ko": "호밀가루·옥수수가루·통밀가루에 당밀을 넣고 틀에 담아 오래 쪄 내는 촉촉한 갈색 빵이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "BREAD",
+  "category": "COOKING",
+  "cookingMethod": "STEAM",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "호밀가루",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "옥수수가루",
+    "amount": "1컵",
+    "note": "굵게 간 것",
+    "group": null
+   },
+   {
+    "name": "통밀가루(그레이엄 가루)",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "베이킹소다",
+    "amount": "3/4큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "당밀",
+    "amount": "3/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "사워밀크(우유에 식초를 조금 넣어 10분 둔 것)",
+    "amount": "2컵",
+    "note": "또는 우유나 물 1과 3/4컵",
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "조금",
+    "note": "틀과 뚜껑에 바르는 용",
+    "group": null
+   }
+  ],
+  "steps": [
+   "호밀가루, 옥수수가루, 통밀가루, 베이킹소다, 소금을 섞어 체에 쳐요.",
+   "당밀과 사워밀크를 넣고 고루 섞일 때까지 저어요.",
+   "버터를 넉넉히 바른 틀에 반죽을 담아요. 틀은 3분의 2 이상 채우지 않아요.",
+   "뚜껑 안쪽에도 버터를 바르고 덮은 뒤 끈으로 단단히 묶어요.",
+   "큰 솥에 받침을 놓고 틀을 올린 다음, 끓는 물을 틀 높이의 절반까지 부어요.",
+   "솥뚜껑을 꼭 닫고 3시간 30분 동안 쪄요. 물이 줄면 끓는 물을 보충해요."
+  ],
+  "tips": [
+   "뚜껑을 묶어 두지 않으면 빵이 부풀면서 뚜껑을 밀어 올릴 수 있어요.",
+   "멜론 모양 틀이나 작은 원통형 깡통에 찌면 모양이 예쁘고, 큰 양철 통으로도 충분해요."
+  ],
+  "original": {
+   "ingredients": [
+    "1 cup rye meal",
+    "1 cup granulated corn meal",
+    "1 cup Graham flour",
+    "¾ tablespoon soda",
+    "1 teaspoon salt",
+    "¾ cup molasses",
+    "2 cups sour milk, or 1¾ cups sweet milk or water"
+   ],
+   "steps": [
+    "Mix and sift dry ingredients, add molasses and milk, stir until well mixed, turn into a well-buttered mould, and steam three and one-half hours. The cover should be buttered before being placed on mould, and then tied down with string; otherwise the bread in rising might force off cover. Mould should never be filled more than two-thirds full. A melon mould or one-pound baking-powder boxes make the most attractive-shaped loaves, but a five-pound lard pail answers the purpose. For steaming, place mould on a trivet in kettle containing boiling water, allowing water to come half-way up around mould, cover closely, and steam, adding, as needed, more boiling water."
+   ]
+  }
+ },
+ {
+  "id": "parker-house-rolls",
+  "title_en": "Parker House Rolls",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "파커 하우스 롤(반 접은 버터 롤빵)",
+  "summary_ko": "반죽을 둥글게 찍어 버터를 바르고 반으로 접어 굽는 부드러운 롤빵이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "BREAD",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "데운 우유",
+    "amount": "2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "3큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "생이스트",
+    "amount": "1개(약 18g) 또는 드라이이스트 2와 1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "미지근한 물",
+    "amount": "1/4컵",
+    "note": "이스트를 녹이는 용",
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "약 5와 1/2컵",
+    "note": "처음 3컵 + 치댈 때 약 2와 1/2컵",
+    "group": null
+   },
+   {
+    "name": "녹인 버터",
+    "amount": "조금",
+    "note": "바르는 용",
+    "group": null
+   }
+  ],
+  "steps": [
+   "데운 우유에 버터, 설탕, 소금을 넣어요.",
+   "미지근하게 식으면 미지근한 물에 녹인 이스트와 밀가루 3컵을 넣어요.",
+   "힘껏 저어 섞은 뒤 덮어서 부풀 때까지 발효해요.",
+   "반죽을 눌러 가스를 빼고, 치댈 수 있을 만큼 밀가루(약 2와 1/2컵)를 더 넣어요.",
+   "다시 부풀 때까지 발효해요.",
+   "밀가루를 살짝 뿌린 작업대에 반죽을 꺼내 치댄 뒤, 두드려 펴고 약 0.8cm 두께로 밀어요.",
+   "밀가루를 묻힌 원형 커터로 찍어 내요.",
+   "밀가루를 묻힌 테이블 나이프 손잡이로 각 조각 가운데를 눌러 접는 선을 내요.",
+   "한쪽 절반에 녹인 버터를 바르고 반으로 접어 가장자리를 눌러 붙여요.",
+   "기름 바른 팬에 2.5cm 간격으로 놓고 덮어서 다시 부풀려요.",
+   "220°C(뜨거운 오븐)에서 12~15분 구워요."
+  ],
+  "tips": [
+   "굽는 동안 롤이 부풀며 살짝 벌어지는데, 너무 서둘러 부풀리면 모양이 흐트러지기 쉬워요.",
+   "반죽을 작게 떼어 둥글게 빚어 15분 부풀린 뒤, 나무 주걱 손잡이로 가운데를 밀어 아래쪽 가장자리에 버터를 바르고 접어 굽는 방법도 있어요."
+  ],
+  "original": {
+   "ingredients": [
+    "2 cups scalded milk",
+    "3 tablespoons butter",
+    "2 tablespoons sugar",
+    "1 teaspoon salt",
+    "1 yeast cake dissolved in",
+    "¼ cup lukewarm water",
+    "Flour"
+   ],
+   "steps": [
+    "Add butter, sugar, and salt to milk; when lukewarm, add dissolved yeast cake and three cups of flour. Beat thoroughly, cover, and let rise until light; cut down, and add enough flour to knead (it will take about two and one-half cups). Let rise again, toss on slightly floured board, knead, pat, and roll out to one-third inch thickness. Shape with biscuit-cutter, first dipped in flour. Dip the handle of a case knife in flour, and with it make a crease through the middle of each piece; brush over one-half of each piece with melted butter, fold, and press edges together. Place in greased pan, one inch apart, cover, let rise, and bake in hot oven twelve to fifteen minutes. As rolls rise they will part slightly, and if hastened in rising are apt to lose their shape.",
+    "Parker House Rolls may be shaped by cutting or tearing off small pieces of dough, and shaping round like a biscuit; place in rows on floured board, cover, and let rise fifteen minutes. With handle of large wooden spoon, or toy rolling-pin, roll through centre of each biscuit, brush edge of lower halves with melted butter, fold, press lightly, place in buttered pan one inch apart, cover, let rise, and bake."
+   ]
+  }
+ },
+ {
+  "id": "baking-powder-biscuit-i",
+  "title_en": "Baking Powder Biscuit I",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "베이킹파우더 비스킷",
+  "summary_ko": "버터와 라드를 비벼 넣은 반죽을 찍어 뜨거운 오븐에 빠르게 구워 내는 미국식 비스킷이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "BREAD",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "밀가루",
+    "amount": "2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "베이킹파우더",
+    "amount": "4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "라드",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "우유와 물",
+    "amount": "3/4컵",
+    "note": "반씩 섞은 것",
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "조금",
+    "note": "팬에 바르는 용",
+    "group": null
+   }
+  ],
+  "steps": [
+   "밀가루, 베이킹파우더, 소금을 섞어 두 번 체에 쳐요.",
+   "버터와 라드를 넣고 손끝으로 비벼 섞어요.",
+   "우유와 물을 조금씩 넣으며 칼로 섞어 부드러운 반죽을 만들어요.",
+   "밀가루를 뿌린 작업대에 올려 가볍게 두드리고 1.3cm 두께로 밀어요.",
+   "비스킷 커터로 찍어 버터 바른 팬에 놓아요.",
+   "220°C(뜨거운 오븐)에서 12~15분 구워요."
+  ],
+  "tips": [
+   "밀가루마다 물을 먹는 양이 달라 액체 양을 정확히 정할 수 없으니 반죽 상태를 보며 넣어요.",
+   "너무 낮은 온도에서 구우면 부풀기 전에 가스가 빠져나가요.",
+   "빵용 밀가루(강력분)를 쓰면 더 잘된다는 사람도 많아요."
+  ],
+  "original": {
+   "ingredients": [
+    "2 cups flour",
+    "4 teaspoons baking powder",
+    "1 teaspoon salt",
+    "1 tablespoon lard",
+    "¾ cup milk and water in equal parts",
+    "1 tablespoon butter"
+   ],
+   "steps": [
+    "Mix dry ingredients, and sift twice.",
+    "Work in butter and lard with tips of fingers; add gradually the liquid, mixing with knife to a soft dough. It is impossible to determine the exact amount of liquid, owing to differences in flour. Toss on a floured board, pat and roll lightly to one-half inch in thickness. Shape with a biscuit-cutter. Place on buttered pan, and bake in hot oven twelve to fifteen minutes. If baked in too slow an oven, the gas will escape before it has done its work. Many obtain better results by using bread flour."
+   ]
+  }
+ },
+ {
+  "id": "golden-corn-cake",
+  "title_en": "Golden Corn Cake",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "골든 콘 케이크(노란 옥수수빵)",
+  "summary_ko": "옥수수가루와 밀가루를 섞어 얕은 팬에 구워 내는 달콤한 옥수수빵이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "BREAD",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "옥수수가루",
+    "amount": "3/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "1과 1/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "1/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "베이킹파우더",
+    "amount": "5작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "우유",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀",
+    "amount": "1개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "녹인 버터",
+    "amount": "1~2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "조금",
+    "note": "팬에 바르는 용",
+    "group": null
+   }
+  ],
+  "steps": [
+   "가루 재료를 모두 섞어 체에 쳐요.",
+   "우유, 잘 푼 달걀, 녹인 버터를 넣어 섞어요.",
+   "버터 바른 얕은 팬에 붓고 220°C(뜨거운 오븐)에서 20분 구워요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "¾ cup corn meal",
+    "1¼ cups flour",
+    "¼ cup sugar",
+    "5 teaspoons baking powder",
+    "½ teaspoon salt",
+    "1 cup milk",
+    "1 egg",
+    "1 or 2 tablespoons melted butter"
+   ],
+   "steps": [
+    "Mix and sift dry ingredients. Add milk, egg well beaten, and butter; bake in shallowed buttered pan in hot oven twenty minutes."
+   ]
+  }
+ },
+ {
+  "id": "susies-spider-corn-cake",
+  "title_en": "Susie’s Spider Corn Cake",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "수지의 프라이팬 옥수수빵(스파이더 콘 케이크)",
+  "summary_ko": "사워밀크로 갠 옥수수가루 반죽을 버터 바른 무쇠 프라이팬째 오븐에 구워 내는 옥수수빵이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "BREAD",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "옥수수가루",
+    "amount": "1과 1/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "사워밀크(우유에 식초를 조금 넣어 10분 둔 것)",
+    "amount": "2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "베이킹소다",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀",
+    "amount": "2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "2큰술",
+    "note": "팬에 바르는 용",
+    "group": null
+   }
+  ],
+  "steps": [
+   "베이킹소다, 소금, 옥수수가루를 섞어요.",
+   "잘 푼 달걀과 사워밀크를 조금씩 넣으며 섞어요.",
+   "오븐에 넣을 수 있는 무쇠 프라이팬을 달군 뒤 바닥과 옆면에 버터를 발라요.",
+   "반죽을 붓고 220°C(뜨거운 오븐) 가운데 칸에서 20분 구워요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1¼ cups corn meal",
+    "2 cups sour milk",
+    "1 teaspoon soda",
+    "1 teaspoon salt",
+    "2 eggs",
+    "2 tablespoons butter"
+   ],
+   "steps": [
+    "Mix soda, salt, and corn meal; gradually add eggs well beaten and milk. Heat frying-pan, grease sides and bottom of pan with butter, turn in the mixture, place on middle grate in hot oven, and cook twenty minutes."
+   ]
+  }
+ },
+ {
+  "id": "pop-overs",
+  "title_en": "Pop-overs",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "팝오버(속이 빈 달걀빵)",
+  "summary_ko": "묽은 달걀 반죽을 뜨겁게 달군 틀에 부어 높이 부풀려 굽는, 속이 빈 빵이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "BREAD",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "밀가루",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "우유",
+    "amount": "7/8컵",
+    "note": "1컵에서 2큰술 뺀 양",
+    "group": null
+   },
+   {
+    "name": "달걀",
+    "amount": "2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "녹인 버터",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "조금",
+    "note": "틀에 바르는 용",
+    "group": null
+   }
+  ],
+  "steps": [
+   "소금과 밀가루를 섞어요.",
+   "우유를 조금씩 넣어 매끄러운 반죽을 만들어요.",
+   "거품이 나도록 푼 달걀과 녹인 버터를 넣고 거품기로 2분 세게 저어요.",
+   "버터 바른 무쇠 머핀틀을 오븐에서 지글거릴 만큼 뜨겁게 달궈요.",
+   "반죽을 붓고 220°C(뜨거운 오븐)에서 30~35분 구워요."
+  ],
+  "tips": [
+   "작고 둥근 무쇠 틀이 가장 잘 부풀어요.",
+   "버터 바른 도자기 컵에 구우면 바닥이 반들반들하게 구워져요."
+  ],
+  "original": {
+   "ingredients": [
+    "1 cup flour",
+    "¼ teaspoon salt",
+    "⅞ cup milk",
+    "2 eggs",
+    "½ teaspoon melted butter"
+   ],
+   "steps": [
+    "Mix salt and flour; add milk gradually, in order to obtain a smooth batter. Add egg, beaten until light, and butter; beat two minutes,—using Dover egg-beater,—turn into hissing hot buttered iron gem pans, and bake thirty to thirty-five minutes in a hot oven. They may be baked in buttered earthen cups, when the bottom will have a glazed appearance. Small round iron gem pans are best for Pop-overs."
+   ]
+  }
+ },
+ {
+  "id": "berry-muffins-ii",
+  "title_en": "Berry Muffins II",
+  "skip": true,
+  "skipReason": "원문 발췌에 굽는 방법(틀·온도·시간)이 빠져 있어 완전한 레시피가 아님",
+  "title_ko": null,
+  "summary_ko": null,
+  "servings": null,
+  "course": null,
+  "category": null,
+  "cookingMethod": null,
+  "adultOnly": false,
+  "ingredients": [],
+  "steps": [],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "¼ cup butter",
+    "⅓ cup sugar",
+    "1 egg",
+    "2⅔ cups flour",
+    "4 teaspoons baking powder",
+    "½ teaspoon salt",
+    "1 cup milk",
+    "1 cup berries"
+   ],
+   "steps": [
+    "Cream the butter; add gradually sugar and egg well beaten; mix and sift flour, baking powder, and salt, reserving one-fourth cup flour to be mixed with berries and added last; the remainder alternately with milk."
+   ]
+  }
+ },
+ {
+  "id": "sour-milk-griddle-cakes",
+  "title_en": "Sour Milk Griddle-cakes",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "사워밀크 팬케이크(그리들 케이크)",
+  "summary_ko": "사워밀크와 베이킹소다로 부풀린 반죽을 번철에 구워 버터와 메이플시럽을 곁들이는 팬케이크다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "BREAD",
+  "category": "COOKING",
+  "cookingMethod": "GRILL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "밀가루",
+    "amount": "2와 1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "사워밀크(우유에 식초를 조금 넣어 10분 둔 것)",
+    "amount": "2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "베이킹소다",
+    "amount": "1과 1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀",
+    "amount": "1개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "기름",
+    "amount": "조금",
+    "note": "번철에 바르는 용",
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "적당량",
+    "note": "곁들임",
+    "group": null
+   },
+   {
+    "name": "메이플시럽",
+    "amount": "적당량",
+    "note": "곁들임",
+    "group": null
+   }
+  ],
+  "steps": [
+   "밀가루, 소금, 베이킹소다를 섞어 체에 쳐요.",
+   "사워밀크와 잘 푼 달걀을 넣어 섞어요.",
+   "기름을 바른 뜨거운 번철(팬)에 반죽을 한 숟가락씩 떠 놓아요.",
+   "부풀어 오르고 기포가 가득하며 가장자리가 익으면 뒤집어 반대쪽도 구워요.",
+   "버터와 메이플시럽을 곁들여 내요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "2½ cups flour",
+    "½ teaspoon salt",
+    "2 cups sour milk",
+    "1¼ teaspoons soda",
+    "1 egg"
+   ],
+   "steps": [
+    "Mix and sift flour, salt, and soda; add sour milk, and egg well beaten. Drop by spoonfuls on a greased hot griddle; cook on one side. When puffed, full of bubbles, and cooked on edges, turn, and cook other side. Serve with butter and maple syrup."
+   ]
+  }
+ },
+ {
+  "id": "buckwheat-cakes",
+  "title_en": "Buckwheat Cakes",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "메밀 팬케이크",
+  "summary_ko": "메밀가루 반죽을 이스트로 하룻밤 발효해 아침에 번철에 구워 내는 팬케이크다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "BREAD",
+  "category": "COOKING",
+  "cookingMethod": "GRILL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "고운 빵가루",
+    "amount": "1/3컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "데운 우유",
+    "amount": "2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "생이스트",
+    "amount": "1/4개(약 4.5g) 또는 드라이이스트 약 1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "미지근한 물",
+    "amount": "1/2컵",
+    "note": "이스트를 녹이는 용",
+    "group": null
+   },
+   {
+    "name": "메밀가루",
+    "amount": "1과 3/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "당밀",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "베이킹소다",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "미지근한 물",
+    "amount": "1/4컵",
+    "note": "베이킹소다를 녹이는 용",
+    "group": null
+   },
+   {
+    "name": "기름",
+    "amount": "조금",
+    "note": "번철에 바르는 용",
+    "group": null
+   }
+  ],
+  "steps": [
+   "빵가루에 데운 우유를 붓고 30분 불려요.",
+   "소금, 미지근한 물에 녹인 이스트, 메밀가루를 넣어 부을 수 있을 만큼 묽은 반죽을 만들어요.",
+   "덮어서 하룻밤 발효해요.",
+   "아침에 잘 저은 뒤 당밀과, 미지근한 물 1/4컵에 녹인 베이킹소다를 넣어요.",
+   "기름 바른 뜨거운 번철에 떠 놓고, 기포가 올라오면 뒤집어 앞뒤로 구워요."
+  ],
+  "tips": [
+   "반죽을 1/2컵 남겨 두면 다음번에 이스트 대신 그 반죽으로 발효시킬 수 있어요."
+  ],
+  "original": {
+   "ingredients": [
+    "⅓ cup fine bread crumbs",
+    "2 cups scalded milk",
+    "½ teaspoon salt",
+    "¼ yeast cake",
+    "½ cup lukewarm water",
+    "1¾ cups buckwheat flour",
+    "1 tablespoon molasses"
+   ],
+   "steps": [
+    "Pour milk over crumbs, and soak thirty minutes; add salt, yeast cake dissolved in lukewarm water, and buckwheat to make a batter thin enough to pour. Let rise over night; in the morning, stir well, add molasses, one-fourth teaspoon soda dissolved in one-fourth cup lukewarm water, and cook same as griddle-cakes. Save enough batter to raise another mixing, instead of using yeast cake; it will require one-half cup."
+   ]
+  }
+ },
+ {
+  "id": "waffles",
+  "title_en": "Waffles",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "와플",
+  "summary_ko": "거품 낸 달걀흰자를 넣어 가볍게 만든 반죽을 달군 와플 틀에 구워 메이플시럽과 내는 와플이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "BREAD",
+  "category": "COOKING",
+  "cookingMethod": "GRILL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "밀가루",
+    "amount": "1과 3/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "베이킹파우더",
+    "amount": "3작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "우유",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀노른자",
+    "amount": "2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀흰자",
+    "amount": "2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "녹인 버터",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "기름",
+    "amount": "조금",
+    "note": "와플 틀에 바르는 용",
+    "group": null
+   },
+   {
+    "name": "메이플시럽",
+    "amount": "적당량",
+    "note": "곁들임",
+    "group": null
+   }
+  ],
+  "steps": [
+   "가루 재료를 섞어 체에 쳐요.",
+   "우유를 조금씩 넣고, 잘 푼 노른자와 녹인 버터를 넣어요.",
+   "흰자를 단단하게 거품 내 섞어요.",
+   "와플 틀을 양면 모두 뜨겁게 달구고 기름을 충분히 발라요.",
+   "칸마다 가운데에 반죽을 1큰술씩 넣고 덮으면 반죽이 퍼져 틀을 채워요.",
+   "틀이 충분히 달궈졌다면 채우고 덮자마자 바로 뒤집어 양면을 구워요.",
+   "메이플시럽을 곁들여 내요."
+  ],
+  "tips": [
+   "새 와플 틀은 기름을 특히 꼼꼼히 발라야 들러붙지 않아요."
+  ],
+  "original": {
+   "ingredients": [
+    "1¾ cups flour",
+    "3 teaspoons baking powder",
+    "½ teaspoon salt",
+    "1 cup milk",
+    "Yolks 2 eggs",
+    "Whites 2 eggs",
+    "1 tablespoon melted butter"
+   ],
+   "steps": [
+    "Mix and sift dry ingredients; add milk gradually, yolks of eggs well beaten, butter, and whites of eggs beaten stiff; cook on a greased hot waffle-iron. Serve with maple syrup.",
+    "A waffle-iron should fit closely on range, be well heated on one side, turned, heated on other side, and thoroughly greased before iron is filled. In filling, put a tablespoonful of mixture in each compartment near centre of iron, cover, and mixture will spread to just fill iron. If sufficiently heated, it should be turned almost as soon as filled and covered. In using a new iron, special care must be taken in greasing, or waffles will stick."
+   ]
+  }
+ },
+ {
+  "id": "doughnuts-i",
+  "title_en": "Doughnuts I",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "도넛(베이킹파우더 도넛)",
+  "summary_ko": "계피와 넛멕 향을 낸 베이킹파우더 반죽을 링 모양으로 찍어 기름에 튀기는 도넛이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "COOKING",
+  "cookingMethod": "FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "설탕",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "2와 1/2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀",
+    "amount": "3개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "우유",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "베이킹파우더",
+    "amount": "4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "계피가루",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "넛멕 간 것",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1과 1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "3과 1/2컵 + 밀 수 있을 만큼 더",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "튀김 기름",
+    "amount": "넉넉히",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "버터를 크림처럼 부드럽게 풀고 설탕 절반을 넣어요.",
+   "달걀을 거품이 나게 푼 뒤 나머지 설탕을 넣고, 두 가지를 합쳐요.",
+   "밀가루 3과 1/2컵에 베이킹파우더, 소금, 계피, 넛멕을 섞어 체에 친 뒤 우유와 함께 넣어요.",
+   "밀어 펼 수 있을 만큼 단단해지도록 밀가루를 더 넣어요.",
+   "반죽의 1/3을 밀가루 뿌린 작업대에 올려 살짝 치대고, 두드려 0.6cm 두께로 밀어요.",
+   "도넛 커터로 찍어 뜨거운 기름에 넣어요.",
+   "도넛이 금방 떠올라 한쪽이 노릇해지면 뒤집어 반대쪽도 튀겨요. 뒤집는 것은 한 번만 해요.",
+   "꼬챙이로 건져 종이에 올려 기름을 빼요.",
+   "자투리 반죽을 남은 반죽의 절반과 합쳐 같은 방법으로 밀고 찍어 튀기고, 나머지도 반복해요."
+  ],
+  "tips": [
+   "기름 온도를 일정하게 지켜요. 너무 차가우면 반죽이 기름을 먹고, 너무 뜨거우면 다 부풀기 전에 겉만 갈색이 돼요."
+  ],
+  "original": {
+   "ingredients": [
+    "1 cup sugar",
+    "2½ tablespoons butter",
+    "3 eggs",
+    "1 cup milk",
+    "4 teaspoons baking powder",
+    "¼ teaspoon cinnamon",
+    "¼ teaspoon grated nutmeg",
+    "1½ teaspoons salt",
+    "Flour to roll"
+   ],
+   "steps": [
+    "Cream the butter, and add one-half sugar. Beat egg until light, add remaining sugar, and combine mixtures. Add three and one-half cups flour, mixed and sifted with baking powder, salt, and spices; then enough more flour to make dough stiff enough to roll. Toss one-third of mixture on floured board, knead slightly, pat, and roll out to one-fourth inch thickness. Shape with a doughnut cutter, fry in deep fat, take up on a skewer, and drain on brown paper. Add trimmings to one-half remaining mixture, roll, shape, and fry as before; repeat. Doughnuts should come quickly to top of fat, brown on one side, then be turned to brown on the other; avoid turning more than once. The fat must be kept at a uniform temperature. If too cold, doughnuts will absorb fat; if too hot, doughnuts will brown before sufficiently risen. See rule for testing fat."
+   ]
+  }
+ },
+ {
+  "id": "crullers",
+  "title_en": "Crullers",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "크룰러(칼집 낸 튀김 과자)",
+  "summary_ko": "얇게 민 반죽에 칼집을 내 기름에 튀긴 뒤 슈거파우더와 계피를 뿌리는 과자다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "COOKING",
+  "cookingMethod": "FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "버터",
+    "amount": "1/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀노른자",
+    "amount": "2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀흰자",
+    "amount": "2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "넛멕 간 것",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "베이킹파우더",
+    "amount": "3과 1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "우유",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "슈거파우더와 계피가루",
+    "amount": "적당량",
+    "note": "뿌리는 용",
+    "group": null
+   },
+   {
+    "name": "튀김 기름",
+    "amount": "넉넉히",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "버터를 크림처럼 풀고 설탕을 조금씩 넣어요.",
+   "잘 푼 노른자를 넣고, 단단하게 거품 낸 흰자를 넣어요.",
+   "밀가루, 넛멕, 베이킹파우더를 섞어 우유와 번갈아 넣어요.",
+   "밀가루 뿌린 작업대에서 얇게 밀어 7.5×5cm 크기로 잘라요.",
+   "조각마다 가로로 2.5cm 길이의 평행한 칼집을 같은 간격으로 4개 내요.",
+   "손가락을 칼집 사이로 넣었다 뺐다 엮듯이 들어 올려 뜨거운 기름에 넣어요.",
+   "도넛처럼 한쪽이 노릇해지면 한 번만 뒤집어 튀기고, 종이에 올려 기름을 빼요.",
+   "슈거파우더와 계피가루를 뿌려 내요."
+  ],
+  "tips": [
+   "기름 온도를 일정하게 지켜요. 너무 차가우면 반죽이 기름을 먹고, 너무 뜨거우면 다 부풀기 전에 겉만 갈색이 돼요."
+  ],
+  "original": {
+   "ingredients": [
+    "¼ cup butter",
+    "1 cup sugar",
+    "Yolks 2 eggs",
+    "Whites 2 eggs",
+    "4 cups flour",
+    "¼ teaspoon grated nutmeg",
+    "3½ teaspoons baking powder",
+    "1 cup milk",
+    "Powdered sugar and cinnamon",
+    "(Doughnuts I) 1 cup sugar",
+    "(Doughnuts I) 2½ tablespoons butter",
+    "(Doughnuts I) 3 eggs",
+    "(Doughnuts I) 1 cup milk",
+    "(Doughnuts I) 4 teaspoons baking powder",
+    "(Doughnuts I) ¼ teaspoon cinnamon",
+    "(Doughnuts I) ¼ teaspoon grated nutmeg",
+    "(Doughnuts I) 1½ teaspoons salt",
+    "(Doughnuts I) Flour to roll"
+   ],
+   "steps": [
+    "Cream the butter, add sugar gradually, yolks of eggs well beaten, and whites of eggs beaten stiff. Mix flour, nutmeg, and baking powder; add alternately with milk to first mixture; toss on floured board, roll thin, and cut in pieces three inches long by two inches wide; make four one-inch parallel gashes crosswise at equal intervals. Take up by running finger in and out of gashes, and lower into deep fat. Fry same as Doughnuts I.",
+    "[Referenced recipe: Doughnuts I] Cream the butter, and add one-half sugar. Beat egg until light, add remaining sugar, and combine mixtures. Add three and one-half cups flour, mixed and sifted with baking powder, salt, and spices; then enough more flour to make dough stiff enough to roll. Toss one-third of mixture on floured board, knead slightly, pat, and roll out to one-fourth inch thickness. Shape with a doughnut cutter, fry in deep fat, take up on a skewer, and drain on brown paper. Add trimmings to one-half remaining mixture, roll, shape, and fry as before; repeat. Doughnuts should come quickly to top of fat, brown on one side, then be turned to brown on the other; avoid turning more than once. The fat must be kept at a uniform temperature. If too cold, doughnuts will absorb fat; if too hot, doughnuts will brown before sufficiently risen. See rule for testing fat."
+   ]
+  }
+ },
+ {
+  "id": "strawberry-short-cake-i",
+  "title_en": "Strawberry Short Cake I",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "딸기 쇼트케이크",
+  "summary_ko": "비스킷 반죽을 둥글게 구워 갈라 버터를 바르고, 데워 으깬 딸기를 사이와 위에 얹는 디저트다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "밀가루",
+    "amount": "2컵",
+    "note": null,
+    "group": "반죽"
+   },
+   {
+    "name": "베이킹파우더",
+    "amount": "4작은술",
+    "note": null,
+    "group": "반죽"
+   },
+   {
+    "name": "소금",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": "반죽"
+   },
+   {
+    "name": "설탕",
+    "amount": "2작은술",
+    "note": null,
+    "group": "반죽"
+   },
+   {
+    "name": "우유",
+    "amount": "3/4컵",
+    "note": null,
+    "group": "반죽"
+   },
+   {
+    "name": "버터",
+    "amount": "1/4컵",
+    "note": null,
+    "group": "반죽"
+   },
+   {
+    "name": "버터",
+    "amount": "조금",
+    "note": "틀과 케이크에 바르는 용",
+    "group": "반죽"
+   },
+   {
+    "name": "딸기",
+    "amount": "적당량",
+    "note": null,
+    "group": "토핑"
+   },
+   {
+    "name": "설탕",
+    "amount": "취향껏",
+    "note": null,
+    "group": "토핑"
+   },
+   {
+    "name": "크림 소스",
+    "amount": "적당량",
+    "note": "원문은 같은 책의 ‘크림 소스 I’을 쓰라고 하나 그 레시피는 실려 있지 않아요",
+    "group": "토핑"
+   }
+  ],
+  "steps": [
+   "밀가루, 베이킹파우더, 소금, 설탕을 섞어 두 번 체에 쳐요.",
+   "버터를 손끝으로 비벼 넣고 우유를 조금씩 넣어 반죽해요.",
+   "밀가루 뿌린 작업대에 올려 둘로 나눠요.",
+   "각각 두드려 밀어 버터 바른 둥근 케이크 틀 2개에 담고 220°C(뜨거운 오븐)에서 12분 구워요.",
+   "구운 케이크를 가로로 갈라 버터를 발라요.",
+   "딸기에 설탕을 넣어 단맛을 맞추고, 약한 불에서 따뜻해질 때까지 데운 뒤 살짝 으깨요.",
+   "케이크 사이와 위에 딸기를 얹고 맨 위를 크림 소스로 덮어요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "2 cups flour",
+    "4 teaspoons baking powder",
+    "½ teaspoon salt",
+    "2 teaspoons sugar",
+    "¾ cup milk",
+    "¼ cup butter"
+   ],
+   "steps": [
+    "Mix dry ingredients, sift twice, work in butter with tips of fingers, and add milk gradually. Toss on floured board, divide in two parts. Pat, roll out, and bake twelve minutes in a hot oven in buttered Washington pie or round layer cake tins. Split, and spread with butter. Sweeten strawberries to taste, place on back of range until warmed, crush slightly, and put between and on top of Short Cakes; cover top with Cream Sauce I."
+   ]
+  }
+ },
+ {
+  "id": "fried-corn-meal-mush-or-fried-hominy",
+  "title_en": "Fried Corn Meal Mush, or Fried Hominy",
+  "skip": true,
+  "skipReason": "옥수수가루·호미니 죽(머시) 만드는 법이 실려 있지 않고 분량 없는 기법 설명에 가까움",
+  "title_ko": null,
+  "summary_ko": null,
+  "servings": null,
+  "course": null,
+  "category": null,
+  "cookingMethod": null,
+  "adultOnly": false,
+  "ingredients": [],
+  "steps": [],
+  "tips": [],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Pack corn meal or hominy mush in greased, one pound baking-powder boxes, or small bread pan, cool, and cover. Cut in thin slices, and sauté; cook slowly, if preferred crisp and dry. Where mushes are cooked to fry, use less water in steaming."
+   ]
+  }
+ },
+ {
+  "id": "baked-macaroni-with-cheese",
+  "title_en": "Baked Macaroni with Cheese",
+  "skip": true,
+  "skipReason": "화이트소스 레시피가 실려 있지 않고 분량도 없어 완전한 레시피가 아님",
+  "title_ko": null,
+  "summary_ko": null,
+  "servings": null,
+  "course": null,
+  "category": null,
+  "cookingMethod": null,
+  "adultOnly": false,
+  "ingredients": [],
+  "steps": [],
+  "tips": [],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Put a layer of boiled macaroni in buttered baking dish, sprinkle with grated cheese; repeat, pour over White Sauce, cover with buttered crumbs, and bake until crumbs are brown."
+   ]
+  }
+ },
+ {
+  "id": "corn-chowder",
+  "title_en": "Corn Chowder",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "콘 차우더(옥수수 감자 우유 수프)",
+  "summary_ko": "돼지비계 기름에 양파를 볶고 감자, 옥수수, 우유를 넣어 끓인 뒤 크래커를 올리는 수프다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SOUP",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "옥수수 통조림",
+    "amount": "1캔",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "감자",
+    "amount": "4컵",
+    "note": "0.6cm 두께로 썬 것",
+    "group": null
+   },
+   {
+    "name": "염장 돼지비계(솔트포크)",
+    "amount": "4cm 크기 1덩이",
+    "note": "원문 ‘1½인치 정육면체’",
+    "group": null
+   },
+   {
+    "name": "양파",
+    "amount": "1개",
+    "note": "채 썬 것",
+    "group": null
+   },
+   {
+    "name": "데운 우유",
+    "amount": "4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "크래커",
+    "amount": "8개",
+    "note": "원문 ‘커먼 크래커’ — 담백한 소다 크래커",
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "3큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금, 후추",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "찬 우유",
+    "amount": "조금",
+    "note": "크래커 적시는 용",
+    "group": null
+   },
+   {
+    "name": "끓는 물",
+    "amount": "2컵",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "돼지비계를 잘게 썰어 약한 불에서 기름을 녹여 내요.",
+   "양파를 넣고 타지 않게 자주 저으며 5분 볶은 뒤, 기름만 걸러 냄비에 담아요.",
+   "감자를 잠길 만큼의 끓는 물에 5분 데쳐 건져요.",
+   "감자를 기름이 든 냄비에 넣고 끓는 물 2컵을 부어 감자가 부드러워질 때까지 익혀요.",
+   "옥수수와 우유를 넣고 끓어오를 때까지 데워요.",
+   "소금과 후추로 간하고 버터를 넣어요.",
+   "크래커를 반으로 갈라 찬 우유에 적셔 넣었다가 건져요.",
+   "차우더를 그릇에 담고 크래커를 위에 올려요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1 can corn",
+    "4 cups potatoes, cut in ¼-inch slices",
+    "1½-inch cube fat salt pork",
+    "1 sliced onion",
+    "4 cups scalded milk",
+    "8 common crackers",
+    "3 tablespoons butter",
+    "Salt and pepper"
+   ],
+   "steps": [
+    "Cut pork in small pieces and try out; add onion and cook five minutes, stirring often that onion may not burn; strain fat into a stewpan. Parboil potatoes five minutes in boiling water to cover; drain, and add potatoes to fat; then add two cups boiling water; cook until potatoes are soft, add corn and milk, then heat to boiling-point. Season with salt and pepper; add butter, and crackers split and soaked in enough cold milk to moisten. Remove crackers, turn chowder into a tureen, and put crackers on top."
+   ]
+  }
+ },
+ {
+  "id": "fish-chowder",
+  "title_en": "Fish Chowder",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "피시 차우더(대구 감자 우유 수프)",
+  "summary_ko": "생선 뼈로 낸 국물에 감자와 흰살생선을 익히고 우유와 크래커를 더한 뉴잉글랜드식 생선 수프다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SOUP",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "대구 또는 해덕",
+    "amount": "1.8kg",
+    "note": "껍질은 벗기고 머리·꼬리는 붙은 것",
+    "group": null
+   },
+   {
+    "name": "감자",
+    "amount": "0.6cm 두께로 썬 것 6컵 또는 2cm 깍둑썬 것 4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "양파",
+    "amount": "1개",
+    "note": "채 썬 것",
+    "group": null
+   },
+   {
+    "name": "염장 돼지비계(솔트포크)",
+    "amount": "4cm 크기 1덩이",
+    "note": "원문 ‘1½인치 정육면체’",
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후추",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "3큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "데운 우유",
+    "amount": "4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "크래커",
+    "amount": "8개",
+    "note": "원문 ‘커먼 크래커’ — 담백한 소다 크래커",
+    "group": null
+   },
+   {
+    "name": "찬 우유",
+    "amount": "조금",
+    "note": "크래커 적시는 용",
+    "group": null
+   },
+   {
+    "name": "찬물",
+    "amount": "2컵",
+    "note": "뼈 국물용",
+    "group": null
+   },
+   {
+    "name": "끓는 물",
+    "amount": "2컵",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "생선 머리와 꼬리를 자르고 등뼈에서 살을 발라 5cm 크기로 썰어 둬요.",
+   "머리, 꼬리, 부순 등뼈를 냄비에 넣고 찬물 2컵을 부어 천천히 끓인 뒤 20분 끓여요.",
+   "돼지비계를 잘게 썰어 기름을 녹여 내고, 양파를 넣어 5분 볶은 뒤 기름만 걸러 큰 냄비에 담아요.",
+   "감자를 잠길 만큼의 끓는 물에 5분 데쳐 건져 기름이 든 냄비에 넣고, 끓는 물 2컵을 부어 5분 끓여요.",
+   "뼈 국물을 걸러 붓고 생선살을 넣은 뒤 뚜껑을 덮어 10분 뭉근히 익혀요.",
+   "우유, 소금, 후추, 버터를 넣고, 반으로 갈라 찬 우유에 적신 크래커를 넣어요."
+  ],
+  "tips": [
+   "크래커를 미리 적시지 않으면 겉은 무르고 속은 마른 채로 남아요.",
+   "크래커 대신 딱딱한 건빵(파일럿 브레드)을 쓰기도 해요."
+  ],
+  "original": {
+   "ingredients": [
+    "4 lb. cod or haddock",
+    "6 cups potatoes cut in ¼-inch slices, or",
+    "4 cups potatoes cut in ¾-inch cubes",
+    "1 sliced onion",
+    "1½-inch cube fat salt pork",
+    "1 tablespoon salt",
+    "⅛ teaspoon pepper",
+    "3 tablespoons butter",
+    "4 cups scalded milk",
+    "8 common crackers"
+   ],
+   "steps": [
+    "Order the fish skinned, but head and tail left on. Cut off head and tail and remove fish from backbone. Cut fish in two-inch pieces and set aside. Put head, tail, and backbone broken in pieces, in stewpan; add two cups cold water and bring slowly to boiling-point; cook twenty minutes. Cut salt pork in small pieces and try out, add onion, and fry five minutes; strain fat into stewpan. Parboil potatoes five minutes in boiling water to cover; drain and add potatoes to fat; then add two cups boiling water and cook five minutes. Add liquor drained from bones, then add the fish; cover, and simmer ten minutes. Add milk, salt, pepper, butter, and crackers split and soaked in enough cold milk to moisten, otherwise they will be soft on the outside, but dry on the inside. Pilot bread is sometimes used in place of common crackers."
+   ]
+  }
+ },
+ {
+  "id": "clam-chowder",
+  "title_en": "Clam Chowder",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "클램 차우더(조개 감자 우유 수프)",
+  "summary_ko": "조갯살과 감자를 켜켜이 익히고 우유를 더한 뒤, 조개 국물을 따로 걸쭉하게 해 마지막에 넣는 수프다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SOUP",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "조갯살(껍데기 깐 것)",
+    "amount": "1쿼트(약 950ml)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "감자",
+    "amount": "4컵",
+    "note": "2cm 깍둑썬 것",
+    "group": null
+   },
+   {
+    "name": "염장 돼지비계(솔트포크)",
+    "amount": "4cm 크기 1덩이",
+    "note": "원문 ‘1½인치 정육면체’",
+    "group": null
+   },
+   {
+    "name": "양파",
+    "amount": "1개",
+    "note": "채 썬 것",
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후추",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "4큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "데운 우유",
+    "amount": "4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "크래커",
+    "amount": "8개",
+    "note": "원문 ‘커먼 크래커’ — 담백한 소다 크래커",
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "적당량",
+    "note": "켜마다 뿌리는 용",
+    "group": null
+   },
+   {
+    "name": "찬물",
+    "amount": "1컵",
+    "note": "조개 씻는 용",
+    "group": null
+   },
+   {
+    "name": "끓는 물",
+    "amount": "2와 1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "찬 우유",
+    "amount": "조금",
+    "note": "크래커 적시는 용",
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "1큰술",
+    "note": null,
+    "group": "조개 국물"
+   },
+   {
+    "name": "밀가루",
+    "amount": "1큰술",
+    "note": null,
+    "group": "조개 국물"
+   }
+  ],
+  "steps": [
+   "찬물 1컵을 부어 가며 조갯살을 씻고 골라낸 뒤 물기를 빼고, 국물은 받아 둬요.",
+   "받아 둔 국물을 끓을 때까지 데운 뒤 걸러 둬요.",
+   "조갯살의 단단한 부분은 곱게 다지고, 부드러운 부분은 따로 둬요.",
+   "돼지비계를 잘게 썰어 기름을 녹여 내고, 양파를 넣어 5분 볶은 뒤 기름만 걸러 냄비에 담아요.",
+   "감자를 잠길 만큼의 끓는 물에 5분 데쳐 건져요.",
+   "냄비 바닥에 감자 절반을 깔고 다진 조개를 올린 뒤 소금, 후추, 밀가루를 넉넉히 뿌려요.",
+   "나머지 감자를 올리고 다시 소금, 후추, 밀가루를 뿌린 뒤 끓는 물 2와 1/2컵을 부어 10분 끓여요.",
+   "우유, 부드러운 조갯살, 버터 4큰술을 넣고 3분 끓인 뒤, 반으로 갈라 찬 우유에 적신 크래커를 넣어요.",
+   "조개 국물을 다시 끓이고, 버터 1큰술과 밀가루 1큰술을 함께 볶은 것으로 걸쭉하게 해요.",
+   "내기 직전에 조개 국물을 차우더에 넣어요."
+  ],
+  "tips": [
+   "조개 국물은 우유를 분리시키기 쉬워서 마지막에 넣어요."
+  ],
+  "original": {
+   "ingredients": [
+    "1 quart clams",
+    "4 cups potatoes cut in ¾-inch cubes",
+    "1½ inch cube fat salt pork",
+    "1 sliced onion",
+    "1 tablespoon salt",
+    "⅛ teaspoon pepper",
+    "4 tablespoons butter",
+    "4 cups scalded milk",
+    "8 common crackers"
+   ],
+   "steps": [
+    "Clean and pick over clams, using one cup cold water, drain, reserve liquor, heat to boiling-point, and strain. Chop finely hard part of clams; cut pork in small pieces and try out; add onion, fry five minutes, and strain into a stewpan. Parboil potatoes five minutes in boiling water to cover; drain, and put a layer in bottom of stewpan, add chopped clams, sprinkle with salt and pepper, and dredge generously with flour; add remaining potatoes, again sprinkle with salt and pepper, dredge with flour, and add two and one-half cups boiling water. Cook ten minutes, add milk, soft part of clams, and butter; boil three minutes, and add crackers split and soaked in enough cold milk to moisten. Reheat clam water to boiling-point, and thicken with one tablespoon butter and flour cooked together. Add to chowder just before serving.",
+    "The clam water has a tendency to cause the milk to separate, hence is added at the last."
+   ]
+  }
+ },
+ {
+  "id": "philadelphia-pepper-pot",
+  "title_en": "Philadelphia Pepper Pot",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "필라델피아 페퍼팟(소 양 감자 수프)",
+  "summary_ko": "버터에 볶은 채소에 육수, 소 양(벌집양), 감자, 통후추를 넣고 한 시간 끓여 크림으로 마무리하는 수프다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SOUP",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "양파",
+    "amount": "1/4컵",
+    "note": "채 썬 것",
+    "group": null
+   },
+   {
+    "name": "셀러리",
+    "amount": "1/4컵",
+    "note": "다진 것",
+    "group": null
+   },
+   {
+    "name": "피망",
+    "amount": "1/4컵",
+    "note": "다진 것",
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "4큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "3과 1/2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "뜨거운 흰 육수",
+    "amount": "5컵",
+    "note": "원문은 같은 책의 ‘White Stock III’ — 맑은 흰 육수를 써요",
+    "group": null
+   },
+   {
+    "name": "벌집양(소 양)",
+    "amount": "225g",
+    "note": "깍둑썬 것",
+    "group": null
+   },
+   {
+    "name": "감자",
+    "amount": "1과 1/2컵",
+    "note": "깍둑썬 것",
+    "group": null
+   },
+   {
+    "name": "통후추",
+    "amount": "1/2작은술",
+    "note": "곱게 빻은 것",
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "3/4큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "진한 생크림",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "양파, 셀러리, 피망을 버터 3큰술에 15분 볶아요.",
+   "밀가루를 넣고 고루 섞일 때까지 저어요.",
+   "크림을 뺀 나머지 재료(육수, 양, 감자, 후추, 소금)를 모두 넣어요.",
+   "뚜껑을 덮고 1시간 끓여요.",
+   "내기 직전에 크림과 남은 버터 1큰술을 넣어요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "Sliced onion, Chopped celery, Chopped green peppers — ¼ cup each",
+    "4 tablespoons butter",
+    "3½ tablespoons flour",
+    "5 cups hot White Stock III",
+    "½ lb. honeycomb tripe, cut in cubes",
+    "1½ cups potato cubes",
+    "½ teaspoon peppercorns, finely pounded",
+    "¾ tablespoon salt",
+    "½ cup heavy cream"
+   ],
+   "steps": [
+    "Cook vegetables in three tablespoons butter fifteen minutes; add flour, and stir until well mixed; then add remaining ingredients except cream. Cover, and let cook one hour. Just before serving, add cream and remaining butter."
+   ]
+  }
+ },
+ {
+  "id": "black-bean-soup",
+  "title_en": "Black Bean Soup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "블랙빈 수프(검은콩 수프)",
+  "summary_ko": "검은콩을 오래 끓여 체에 내리고 향신료로 간한 뒤 삶은 달걀과 레몬 조각 위에 부어 내는 수프다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SOUP",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "검은콩",
+    "amount": "1파인트(약 470ml)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "찬물",
+    "amount": "2쿼트(약 1.9L)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "작은 양파",
+    "amount": "1개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "셀러리",
+    "amount": "2줄기",
+    "note": "또는 셀러리 소금 1/4작은술",
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후추",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "겨자가루",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "카옌페퍼",
+    "amount": "아주 조금",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "3큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "1과 1/2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "완숙 달걀",
+    "amount": "2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "레몬",
+    "amount": "1개",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "콩을 하룻밤 물에 불려요.",
+   "아침에 물을 따라 버리고 찬물 2쿼트를 부어요.",
+   "양파를 썰어 버터 절반으로 5분 볶아 콩에 넣고, 셀러리 줄기도 부러뜨려 넣어요.",
+   "콩이 무를 때까지 3~4시간 뭉근히 끓이고, 물이 줄면 보충해요.",
+   "체에 내려 다시 끓인 뒤, 소금, 후추, 겨자가루, 카옌페퍼를 잘 섞어 넣어요.",
+   "남은 버터와 밀가루를 함께 볶아 넣어 농도를 맞춰요.",
+   "삶은 달걀과 레몬을 얇게 썰어 레몬 씨를 빼고 수프 그릇에 담아요.",
+   "그 위로 수프를 걸러 부어요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1 pint black beans",
+    "2 quarts cold water",
+    "1 small onion",
+    "2 stalks celery, or",
+    "¼ teaspoon celery salt",
+    "½ tablespoon salt",
+    "⅛ teaspoon pepper",
+    "¼ teaspoon mustard",
+    "Few grains cayenne",
+    "3 tablespoons butter",
+    "1½ tablespoons flour",
+    "2 “hard-boiled” eggs",
+    "1 lemon"
+   ],
+   "steps": [
+    "Soak beans over night; in the morning drain and add cold water. Slice onion, and cook five minutes with half the butter, adding to beans, with celery stalks broken in pieces. Simmer three or four hours, or until beans are soft; add more water as water boils away. Rub through a sieve, reheat to the boiling-point, and add salt, pepper, mustard, and cayenne well mixed. Bind with remaining butter and flour cooked together. Cut eggs in thin slices, and lemon in thin slices, removing seeds. Put in tureen, and strain the soup over them."
+   ]
+  }
+ },
+ {
+  "id": "split-pea-soup",
+  "title_en": "Split Pea Soup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "스플릿피 수프(말린 완두콩 수프)",
+  "summary_ko": "말린 쪼갠 완두를 돼지비계, 양파와 함께 오래 끓여 체에 내리고 우유로 농도를 맞춘 수프다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SOUP",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "말린 쪼갠 완두(스플릿피)",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "찬물",
+    "amount": "2와 1/2쿼트(약 2.4L)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "우유",
+    "amount": "1파인트(약 470ml)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "양파",
+    "amount": "1/2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "3큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1과 1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후추",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "염장 돼지비계(솔트포크)",
+    "amount": "5cm 크기 1덩이",
+    "note": "원문 ‘2인치 정육면체’",
+    "group": null
+   }
+  ],
+  "steps": [
+   "완두를 골라 몇 시간 불린 뒤 물을 빼요.",
+   "찬물, 돼지비계, 양파를 넣어요.",
+   "완두가 무를 때까지 3~4시간 뭉근히 끓인 뒤 체에 내려요.",
+   "버터와 밀가루를 함께 볶아 넣고 소금, 후추로 간해요.",
+   "우유로 농도를 맞추고, 필요하면 우유를 더 넣어요."
+  ],
+  "tips": [
+   "햄을 삶은 물을 써도 좋은데, 그때는 소금을 넣지 않아요."
+  ],
+  "original": {
+   "ingredients": [
+    "1 cup dried split peas",
+    "2½ quarts cold water",
+    "1 pint milk",
+    "½ onion",
+    "3 tablespoons butter",
+    "2 tablespoons flour",
+    "1½ teaspoons salt",
+    "⅛ teaspoon pepper",
+    "2–inch cube fat salt pork"
+   ],
+   "steps": [
+    "Pick over peas and soak several hours, drain, add cold water, pork, and onion. Simmer three or four hours, or until soft; rub through a sieve. Add butter and flour cooked together, salt, and pepper. Dilute with milk, adding more if necessary. The water in which a ham has been cooked may be used; in such case omit salt."
+   ]
+  }
+ },
+ {
+  "id": "oyster-stew",
+  "title_en": "Oyster Stew",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오이스터 스튜(굴 우유 수프)",
+  "summary_ko": "굴을 굴 국물에 통통하게 익혀 버터와 데운 우유를 부어 내는 간단한 굴 수프다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SOUP",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "굴(깐 것)",
+    "amount": "1쿼트(약 950ml)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "데운 우유",
+    "amount": "4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "1/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후추",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "찬물",
+    "amount": "3/4컵",
+    "note": "굴 씻는 용",
+    "group": null
+   },
+   {
+    "name": "오이스터 크래커",
+    "amount": "적당량",
+    "note": "곁들임",
+    "group": null
+   }
+  ],
+  "steps": [
+   "굴을 체에 담고 찬물 3/4컵을 부어 씻어요.",
+   "껍데기 조각을 꼼꼼히 골라내고 국물은 받아 둬요.",
+   "국물을 끓을 때까지 데워 두 겹 면포에 걸러요.",
+   "굴을 넣고 통통해지며 가장자리가 오그라들기 시작할 때까지 익혀요.",
+   "굴을 건져 버터, 소금, 후추를 담은 그릇에 넣어요.",
+   "국물을 한 번 더 걸러 데운 우유와 함께 부어요.",
+   "오이스터 크래커를 곁들여 내요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1 quart oysters",
+    "4 cups scalded milk",
+    "¼ cup butter",
+    "½ tablespoon salt",
+    "⅛ teaspoon pepper"
+   ],
+   "steps": [
+    "Clean oysters by placing in a colander and pouring over them three-fourths cup cold water. Carefully pick over oysters, reserve liquor, and heat it to boiling-point; strain through double cheese-cloth, add oysters, and cook until oysters are plump and edges begin to curl. Remove oysters with skimmer, and put in tureen with butter, salt, and pepper. Add oyster liquor strained a second time, and milk. Serve with oyster crackers."
+   ]
+  }
+ },
+ {
+  "id": "cream-of-tomato-soup",
+  "title_en": "Cream of Tomato Soup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "크림 토마토 수프",
+  "summary_ko": "양파 향을 입혀 걸쭉하게 한 우유에 체에 내린 토마토를 합친 크림 수프다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SOUP",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "토마토 통조림",
+    "amount": "1/2캔",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "베이킹소다",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "우유",
+    "amount": "1쿼트(약 950ml)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "양파",
+    "amount": "1조각",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "4큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후추",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "1/3컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "찬물",
+    "amount": "조금",
+    "note": "밀가루 개는 용",
+    "group": null
+   }
+  ],
+  "steps": [
+   "우유에 양파 조각을 넣고 데운 뒤 양파를 건져요.",
+   "밀가루를 찬물에 부을 수 있을 만큼 묽게 멍울 없이 개어 우유에 넣어요.",
+   "처음에는 계속 저어 가며 20분 끓여요.",
+   "토마토에 설탕을 넣고 15분 끓인 뒤 베이킹소다를 넣고 체에 내려요.",
+   "두 가지를 합쳐, 버터, 소금, 후추를 담은 그릇에 걸러 부어요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "½ can tomatoes",
+    "2 teaspoons sugar",
+    "¼ teaspoon soda",
+    "1 quart milk",
+    "1 slice onion",
+    "4 tablespoons flour",
+    "1 teaspoon salt",
+    "⅛ teaspoon pepper",
+    "⅓ cup butter"
+   ],
+   "steps": [
+    "Scald milk with onion, remove onion, and thicken milk with flour diluted with cold water until thin enough to pour, being careful that the mixture is free from lumps; cook twenty minutes, stirring constantly at first. Cook tomatoes with sugar fifteen minutes, add soda, and rub through a sieve; combine mixtures, and strain into tureen over butter, salt, and pepper."
+   ]
+  }
+ },
+ {
+  "id": "fish-balls",
+  "title_en": "Fish Balls",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "피시볼(염장 대구 감자 완자 튀김)",
+  "summary_ko": "염장 대구와 감자를 함께 삶아 으깨고 달걀을 섞어 숟가락으로 떠 튀기는 완자다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "염장 대구",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "감자",
+    "amount": "수북이 2컵",
+    "note": "껍질 벗겨 고른 크기로 썬 것",
+    "group": null
+   },
+   {
+    "name": "달걀",
+    "amount": "1개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "1/2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후추",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "필요하면 조금",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "튀김 기름",
+    "amount": "넉넉히",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "생선을 찬물에 씻어 아주 잘게 찢거나 가위로 잘라요.",
+   "감자를 씻어 껍질을 벗기고 물에 담가 두었다가, 고른 크기로 썰어 계량해요.",
+   "생선과 감자를 잠길 만큼의 끓는 물에 넣고 감자가 부드러워질 때까지 삶아요.",
+   "체에 밭쳐 물을 빼고, 삶던 냄비에 다시 담아 멍울 없이 완전히 으깨요.",
+   "버터, 잘 푼 달걀, 후추를 넣고 포크로 2분 저어요. 맛을 보고 필요하면 소금을 넣어요.",
+   "숟가락으로 떠서 튀김 바구니에 한 번에 6개씩 담아 뜨거운 기름에 1분 튀겨요.",
+   "종이에 올려 기름을 빼요. 한 번 튀길 때마다 기름을 다시 달궈요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1 cup salt codfish",
+    "2 heaping cups potatoes",
+    "1 egg",
+    "½ tablespoon butter",
+    "⅛ teaspoon pepper"
+   ],
+   "steps": [
+    "Wash fish in cold water, and pick in very small pieces, or cut, using scissors. Wash, pare, and soak potatoes, cutting in pieces of uniform size before measuring. Cook fish and potatoes in boiling water to cover until potatoes are soft. Drain through strainer, return to kettle in which they were cooked, mash thoroughly (being sure there are no lumps left in potato), add butter, egg well beaten, and pepper. Beat with a fork two minutes. Add salt if necessary. Take up by spoonfuls, put in frying-basket, and fry one minute in deep fat, allowing six fish balls for each frying; drain on brown paper. Reheat the fat after each frying."
+   ]
+  }
+ },
+ {
+  "id": "creamed-salt-codfish",
+  "title_en": "Creamed Salt Codfish",
+  "skip": true,
+  "skipReason": "주 소스인 ‘화이트소스 I’ 레시피가 실려 있지 않음(대안인 걸쭉한 크림도 분량 없음)",
+  "title_ko": null,
+  "summary_ko": null,
+  "servings": null,
+  "course": null,
+  "category": null,
+  "cookingMethod": null,
+  "adultOnly": false,
+  "ingredients": [],
+  "steps": [],
+  "tips": [],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Pick salt codfish in pieces (there should be three-fourths cup), and soak in lukewarm water, the time depending upon hardness and saltness of the fish. Drain, and add one cup White Sauce I. Add one beaten egg just before sending to table. Garnish with slices of hard-boiled eggs. Creamed Codfish is better made with cream slightly thickened in place of White Sauce."
+   ]
+  }
+ },
+ {
+  "id": "salted-codfish-hash",
+  "title_en": "Salted Codfish Hash",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "염장 대구 해시",
+  "summary_ko": "삶아 으깬 염장 대구와 감자를 돼지비계 기름에 노릇하게 지져 오믈렛처럼 접어 내는 요리다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "STIR_FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "염장 대구",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "감자",
+    "amount": "수북이 2컵",
+    "note": "껍질 벗겨 고른 크기로 썬 것",
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "1/2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후추",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "필요하면 조금",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "염장 돼지비계(솔트포크)",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "생선을 찬물에 씻어 아주 잘게 찢거나 가위로 잘라요.",
+   "감자를 씻어 껍질을 벗기고 고른 크기로 썰어요.",
+   "생선과 감자를 잠길 만큼의 끓는 물에 넣고 감자가 부드러워질 때까지 삶아요.",
+   "물을 빼고 멍울 없이 으깬 뒤 버터와 후추를 넣고, 맛을 보아 필요하면 소금을 넣어요.",
+   "팬에 돼지비계를 넣어 기름을 녹여 내고 건더기는 건져, 생선과 감자를 적실 만큼만 기름을 남겨요.",
+   "생선과 감자를 넣고 뜨거워질 때까지 저어요.",
+   "그대로 두어 아랫면이 노릇하게 익으면 오믈렛처럼 반으로 접어 접시에 뒤집어 담아요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "(Fish Balls) 1 cup salt codfish",
+    "(Fish Balls) 2 heaping cups potatoes",
+    "(Fish Balls) 1 egg",
+    "(Fish Balls) ½ tablespoon butter",
+    "(Fish Balls) ⅛ teaspoon pepper"
+   ],
+   "steps": [
+    "Prepare as for Fish Balls, omitting egg. Try out fat salt pork, remove scraps, leaving enough fat in pan to moisten fish and potatoes. Put in fish and potatoes, stir until heated, then cook until well browned underneath; fold, and turn like an omelet.",
+    "[Referenced recipe: Fish Balls] Wash fish in cold water, and pick in very small pieces, or cut, using scissors. Wash, pare, and soak potatoes, cutting in pieces of uniform size before measuring. Cook fish and potatoes in boiling water to cover until potatoes are soft. Drain through strainer, return to kettle in which they were cooked, mash thoroughly (being sure there are no lumps left in potato), add butter, egg well beaten, and pepper. Beat with a fork two minutes. Add salt if necessary. Take up by spoonfuls, put in frying-basket, and fry one minute in deep fat, allowing six fish balls for each frying; drain on brown paper. Reheat the fat after each frying."
+   ]
+  }
+ },
+ {
+  "id": "scalloped-oysters",
+  "title_en": "Scalloped Oysters",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "스캘럽드 오이스터(굴 크럼 그라탱)",
+  "summary_ko": "버터 섞은 빵가루와 크래커 가루 사이에 굴을 두 켜로 깔아 오븐에 구운 요리다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "굴(깐 것)",
+    "amount": "1파인트(약 470ml)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "굴 국물",
+    "amount": "4큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "우유 또는 크림",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "묵은 빵가루",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "크래커 가루",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "녹인 버터",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후추",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "조금",
+    "note": "그릇에 바르는 용",
+    "group": null
+   }
+  ],
+  "steps": [
+   "빵가루와 크래커 가루를 섞고 녹인 버터를 넣어 버무려요.",
+   "버터 바른 얕은 오븐 그릇에 가루를 얇게 깔고 굴을 덮듯이 올려요.",
+   "소금과 후추를 뿌리고 굴 국물과 크림을 각각 절반씩 부어요.",
+   "같은 방법으로 한 번 더 쌓고, 남은 가루로 위를 덮어요.",
+   "220°C(뜨거운 오븐)에서 30분 구워요."
+  ],
+  "tips": [
+   "굴은 두 켜까지만 쌓아요. 세 켜로 쌓으면 가운데 켜가 덜 익어요.",
+   "켜마다 메이스나 넛멕을 조금 뿌리면 더 좋다는 사람이 많아요.",
+   "크림 대신 셰리주를 써도 돼요."
+  ],
+  "original": {
+   "ingredients": [
+    "1 pint oysters",
+    "4 tablespoons oyster liquor",
+    "2 tablespoons milk or cream",
+    "½ cup stale bread crumbs",
+    "1 cup cracker crumbs",
+    "½ cup melted butter",
+    "Salt",
+    "Pepper"
+   ],
+   "steps": [
+    "Mix bread and cracker crumbs, and stir in butter. Put a thin layer in bottom of a buttered shallow baking-dish, cover with oysters, and sprinkle with salt and pepper; add one-half each oyster liquor and cream. Repeat, and cover top with remaining crumbs. Bake thirty minutes in hot oven. Never allow more than two layers of oysters for Scalloped Oysters; if three layers are used, the middle layer will be underdone, while others are properly cooked. A sprinkling of mace or grated nutmeg to each layer is considered by many an improvement. Sherry wine may be used in place of cream."
+   ]
+  }
+ },
+ {
+  "id": "fried-oysters",
+  "title_en": "Fried Oysters",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "굴튀김",
+  "summary_ko": "굴에 밀가루, 달걀, 빵가루를 입혀 기름에 튀기는 요리다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "굴(굵은 것으로 고른 것)",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금, 후추",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀",
+    "amount": "적당량",
+    "note": "푼 것",
+    "group": null
+   },
+   {
+    "name": "크래커 가루 또는 묵은 빵가루",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "튀김 기름",
+    "amount": "넉넉히",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "파슬리",
+    "amount": "조금",
+    "note": "장식",
+    "group": null
+   }
+  ],
+  "steps": [
+   "굴을 손질해 수건 사이에 넣고 물기를 닦아요.",
+   "소금과 후추로 간해요.",
+   "밀가루, 달걀물, 크래커 가루(또는 빵가루) 순서로 입혀요.",
+   "뜨거운 기름에 튀겨요.",
+   "종이에 올려 기름을 빼고, 접은 냅킨 위에 담아 파슬리로 장식해요."
+  ],
+  "tips": [
+   "원문은 티롤리엔 소스를 곁들여도 되고 없이 내도 된다고 해요."
+  ],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Clean, and dry between towels, selected oysters. Season with salt and pepper, dip in flour, egg, and cracker or stale bread crumbs, and fry in deep fat. Drain on brown paper and serve on a folded napkin. Garnish with parsley and serve with or without Sauce Tyrolienne."
+   ]
+  }
+ },
+ {
+  "id": "steamed-clams",
+  "title_en": "Steamed Clams",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "조개찜(스팀 클램)",
+  "summary_ko": "살아 있는 조개를 물 조금만 넣고 쪄서 녹인 버터에 찍어 먹는 요리다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "STEAM",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "껍데기째 살아 있는 조개",
+    "amount": "4쿼트(약 3.8L)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "뜨거운 물",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "녹인 버터",
+    "amount": "적당량",
+    "note": "곁들임",
+    "group": null
+   },
+   {
+    "name": "레몬즙 또는 식초",
+    "amount": "몇 방울",
+    "note": "선택",
+    "group": null
+   }
+  ],
+  "steps": [
+   "조개를 솔로 문질러 씻고, 물을 여러 번 갈아 가며 깨끗이 헹궈요.",
+   "큰 솥에 조개를 담고 뜨거운 물 1/2컵을 부어요.",
+   "뚜껑을 꼭 닫고 껍데기가 조금 벌어질 때까지 쪄요. 너무 오래 익히지 않아요.",
+   "녹인 버터를 1인분씩 작은 그릇에 담아 곁들여요. 취향에 따라 버터에 레몬즙이나 식초를 몇 방울 넣어요."
+  ],
+  "tips": [
+   "찜용 조개는 껍데기째 사고 반드시 살아 있는 것을 써요.",
+   "버터 그릇에 끓는 물을 조금 부어 두면 버터가 위에 떠서 오래 따뜻해요.",
+   "쪄도 입을 열지 않는 조개는 먹지 말고 버려요."
+  ],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Clams for steaming should be bought in the shell and always be alive. Wash clams thoroughly, scrubbing with a brush, changing the water several times. Put into a large kettle, allowing one-half cup hot water to four quarts clams; cover closely, and steam until shells partially open, care being taken that they are not overdone. Serve with individual dishes of melted butter. Some prefer a few drops of lemon juice or vinegar added to the butter. If a small quantity of boiling water is put into the dishes, the melted butter will float on top and remain hot much longer."
+   ]
+  }
+ },
+ {
+  "id": "lobster-la-newburg",
+  "title_en": "Lobster à la Newburg",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "랍스터 뉴버그(크림 소스 바닷가재)",
+  "summary_ko": "바닷가재 살을 버터에 익히고 셰리주, 브랜디, 크림, 달걀노른자로 걸쭉한 소스를 만든 요리다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "STIR_FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "바닷가재",
+    "amount": "900g",
+    "note": "껍데기에서 살만 발라 써요",
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "1/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "카옌페퍼",
+    "amount": "아주 조금",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "넛멕",
+    "amount": "조금",
+    "note": "갈아서",
+    "group": null
+   },
+   {
+    "name": "셰리주",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "브랜디",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "묽은 크림(라이트 크림)",
+    "amount": "1/3컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀노른자",
+    "amount": "2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "토스트",
+    "amount": "적당량",
+    "note": "곁들임",
+    "group": null
+   }
+  ],
+  "steps": [
+   "바닷가재 살을 껍데기에서 발라 저며 썰어요.",
+   "버터를 녹이고 바닷가재 살을 넣어 3분 익혀요.",
+   "소금, 카옌페퍼, 넛멕, 셰리주, 브랜디를 넣고 1분 더 익혀요.",
+   "크림과 살짝 푼 달걀노른자를 넣고 걸쭉해질 때까지 저어요.",
+   "토스트(또는 구운 퍼프 페이스트리 조각)를 곁들여 내요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "2 lb. lobster",
+    "¼ cup butter",
+    "½ teaspoon salt",
+    "Few grains cayenne",
+    "Slight grating nutmeg",
+    "1 tablespoon Sherry",
+    "1 tablespoon brandy",
+    "⅓ cup thin cream",
+    "Yolks 2 eggs"
+   ],
+   "steps": [
+    "Remove lobster meat from shell and cut in slices. Melt butter, add lobster, and cook three minutes. Add seasonings and wine, cook one minute, then add cream and yolks of eggs slightly beaten. Stir until thickened. Serve with toast or Puff Paste Points."
+   ]
+  }
+ },
+ {
+  "id": "hamburg-steaks",
+  "title_en": "Hamburg Steaks",
+  "skip": true,
+  "skipReason": "성형·조리·서빙을 ‘미트 케이크’와 같이 하라고 하나 그 레시피가 실려 있지 않음",
+  "title_ko": null,
+  "summary_ko": null,
+  "servings": null,
+  "course": null,
+  "category": null,
+  "cookingMethod": null,
+  "adultOnly": false,
+  "ingredients": [],
+  "steps": [],
+  "tips": [],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Chop finely one pound lean raw beef; season highly with salt, pepper, and a few drops onion juice or one-half shallot finely chopped. Shape, cook, and serve as Meat Cakes. A few gratings of nutmeg and one egg slightly beaten may be added."
+   ]
+  }
+ },
+ {
+  "id": "beef-stew-with-dumplings",
+  "title_en": "Beef Stew with Dumplings",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "비프 스튜(소고기 채소 스튜)",
+  "summary_ko": "겉을 지진 소고기를 뼈와 함께 세 시간가량 끓이고 순무, 당근, 감자를 넣어 걸쭉하게 만든 스튜로, 원래는 덤플링을 둘러 낸다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "소 볼기살(뼈째)",
+    "amount": "약 2.3kg",
+    "note": "원문 ‘에이치본(aitchbone)’ 부위",
+    "group": null
+   },
+   {
+    "name": "감자",
+    "amount": "4컵",
+    "note": "0.6cm 두께로 썬 것",
+    "group": null
+   },
+   {
+    "name": "순무",
+    "amount": "2/3컵",
+    "note": "1.3cm 깍둑썬 것",
+    "group": null
+   },
+   {
+    "name": "당근",
+    "amount": "2/3컵",
+    "note": "1.3cm 깍둑썬 것",
+    "group": null
+   },
+   {
+    "name": "작은 양파",
+    "amount": "1/2개",
+    "note": "얇게 썬 것",
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "1/4컵 + 조금",
+    "note": "1/4컵은 국물 농도용, 조금은 고기에 묻히는 용",
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후추",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "고기를 닦고 뼈에서 발라 4cm 크기로 깍둑썰어요. 뼈는 토막 내 둬요.",
+   "고기에 소금, 후추를 뿌리고 밀가루를 묻혀요.",
+   "고기에서 떼어 낸 비계 일부를 잘게 썰어 프라이팬에서 기름을 녹여 내요.",
+   "고기를 넣고 계속 저어 가며 겉면을 빠르게 지져 갈색이 나게 해요.",
+   "고기를 큰 냄비로 옮기고, 프라이팬을 끓는 물로 헹궈 그 물도 냄비에 부어요.",
+   "남은 비계와 뼈를 넣고 끓는 물을 잠기게 부어 5분 끓여요.",
+   "불을 낮춰 고기가 연해질 때까지 약 3시간 뭉근히 익혀요.",
+   "마지막 1시간 동안 당근, 순무, 양파를 소금, 후추와 함께 넣어요.",
+   "감자를 5분 데쳐, 불에서 내리기 15분 전에 넣어요.",
+   "뼈와 큰 비계 덩어리를 건지고 기름을 걷어 내요.",
+   "밀가루 1/4컵을 부을 수 있을 만큼 찬물에 개어 넣고 걸쭉하게 해요.",
+   "깊고 따뜻한 접시에 담아요."
+  ],
+  "tips": [
+   "남은 로스트비프로 만들 때는 이미 익은 고기라 겉을 지질 필요가 없어요.",
+   "남은 그레이비가 있으면 스튜에 넣어요.",
+   "원문은 덤플링을 둘러 내라고 하지만 덤플링 만드는 법은 이 레시피에 실려 있지 않아요."
+  ],
+  "original": {
+   "ingredients": [
+    "Turnip, Carrot — ⅔ cup each, cut in half-inch cubes",
+    "Aitchbone, weighing 5 lbs.",
+    "4 cups potatoes, cut in ¼ inch slices",
+    "½ small onion, cut in thin slices",
+    "¼ cup flour",
+    "Salt",
+    "Pepper"
+   ],
+   "steps": [
+    "Wipe meat, remove from bone, cut in one and one-half inch cubes, sprinkle with salt and pepper, and dredge with flour. Cut some of the fat in small pieces and try out in frying-pan. Add meat and stir constantly, that the surface may be quickly seared; when well browned, put in kettle, and rinse frying-pan with boiling water, that none of the goodness may be lost. Add to meat remaining fat, and bone sawed in pieces; cover with boiling water and boil five minutes, then cook at a lower temperature until meat is tender (time required being about three hours). Add carrot, turnip, and onion, with salt and pepper the last hour of cooking. Parboil potatoes five minutes, and add to stew fifteen minutes before taking from fire. Remove bones, large pieces of fat, and then skim. Thicken with one-fourth cup flour, diluted with enough cold water to pour easily. Pour in deep hot platter, and surround with dumplings. Remnants of roast beef are usually made into a beef stew; the meat having been once cooked, there is no necessity of browning it. If gravy is left, it should be added to the stew."
+   ]
+  }
+ },
+ {
+  "id": "boiled-dinner",
+  "title_en": "Boiled Dinner",
+  "skip": true,
+  "skipReason": "콘드비프 삶는 법이 실려 있지 않고 분량·시간 없는 구성 설명에 가까움",
+  "title_ko": null,
+  "summary_ko": null,
+  "servings": null,
+  "course": null,
+  "category": null,
+  "cookingMethod": null,
+  "adultOnly": false,
+  "ingredients": [],
+  "steps": [],
+  "tips": [],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "A boiled dinner consists of warm impressed corned beef, served with cabbage, beets, turnips, carrots, and potatoes. After removing meat from water, skim off fat and cook vegetables (with exception of beets, which require a long time for cooking) in this water. Carrots require a longer time for cooking than cabbage or turnips. Carrots and turnips, if small, may be cooked whole; if large, cut in pieces. Cabbage and beets are served in separate dishes, other vegetables on same dish with meat."
+   ]
+  }
+ },
+ {
+  "id": "corned-beef-hash",
+  "title_en": "Corned Beef Hash",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "콘드비프 해시",
+  "summary_ko": "익힌 콘드비프와 삶은 감자를 같은 양으로 다져 팬에서 천천히 노릇하게 지진 요리다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "STIR_FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "익힌 콘드비프",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "삶아 식힌 감자",
+    "amount": "고기와 같은 양",
+    "note": "다진 것",
+    "group": null
+   },
+   {
+    "name": "소금, 후추",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "우유 또는 크림",
+    "amount": "조금",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "조금",
+    "note": "팬에 바르는 용",
+    "group": null
+   },
+   {
+    "name": "파슬리",
+    "amount": "1줄기",
+    "note": "장식",
+    "group": null
+   }
+  ],
+  "steps": [
+   "익힌 콘드비프의 껍질과 힘줄을 떼어 내고 고기를 다져요. 비계가 많으면 대부분 버려요.",
+   "다진 고기에 같은 양의 다진 감자를 넣고 소금, 후추로 간해요.",
+   "뜨겁게 달궈 버터를 바른 프라이팬에 넣고, 우유나 크림으로 촉촉하게 적셔 고루 섞일 때까지 저어요.",
+   "고르게 펴서 약한 불에 두고 아랫면이 천천히 노릇해지게 익혀요.",
+   "반으로 접어 뜨거운 접시에 뒤집어 담고, 가운데에 파슬리를 올려요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Remove skin and gristle from cooked corned beef, then chop the meat. When meat is very fat, discard most of the fat. To chopped meat add an equal quantity of cold boiled chopped potatoes. Season with salt and pepper, put into a hot buttered frying-pan, moisten with milk or cream, stir until well mixed, spread evenly, then place on a part of the range where it may slowly brown underneath. Turn, and fold on a hot platter. Garnish with sprig of parsley in the middle."
+   ]
+  }
+ },
+ {
+  "id": "boston-baked-beans",
+  "title_en": "Boston Baked Beans",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "보스턴 베이크드 빈스(당밀 돼지고기 콩조림)",
+  "summary_ko": "흰 강낭콩을 염장 돼지고기, 당밀, 설탕과 함께 콩단지에 담아 오븐에서 6~8시간 천천히 구운 요리다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "흰 강낭콩(네이비빈)",
+    "amount": "1쿼트(약 950ml)",
+    "note": "원문 ‘pea beans’",
+    "group": null
+   },
+   {
+    "name": "염장 돼지고기(솔트포크)",
+    "amount": "340g",
+    "note": "비계가 많고 껍질 붙은 것",
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "당밀",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "3큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "끓는 물",
+    "amount": "1컵 + 콩이 잠길 만큼",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "겨자가루",
+    "amount": "1/2큰술",
+    "note": "선택",
+    "group": null
+   }
+  ],
+  "steps": [
+   "콩을 골라 찬물에 잠기게 붓고 하룻밤 불려요.",
+   "아침에 물을 버리고 새 물을 부어, 끓지 않을 정도로 천천히 데우며 껍질이 터질 때까지 익혀요.",
+   "숟가락 끝에 콩을 몇 알 올려 입으로 불었을 때 껍질이 터지면 다 익은 거예요. 시험한 콩은 버려요.",
+   "콩의 물을 따라 버려요.",
+   "돼지고기 껍질을 끓는 물에 데쳐 긁어 내고, 0.6cm 두께로 한 조각 잘라 콩단지(깊은 오지 냄비) 바닥에 깔아요.",
+   "남은 돼지고기는 껍질 쪽에 1.3cm 간격으로 2.5cm 깊이의 칼집을 내요.",
+   "콩을 냄비에 담고 돼지고기를 콩 속에 묻되 껍질만 위로 드러나게 해요.",
+   "소금, 당밀, 설탕(넣는다면 겨자가루도)을 섞어 끓는 물 1컵에 풀어 콩 위에 붓고, 콩이 잠길 만큼 끓는 물을 더 부어요.",
+   "뚜껑을 덮어 160°C(낮은 온도 오븐)에서 6~8시간 천천히 구워요. 물이 줄면 보충해요.",
+   "마지막 1시간은 뚜껑을 열어 껍질이 갈색으로 바삭해지게 해요."
+  ],
+  "tips": [
+   "살코기가 섞인 돼지고기를 쓰면 소금을 줄여요.",
+   "입구가 좁고 배가 불룩한 오지 콩단지가 좋지만, 다른 깊은 냄비로도 충분히 맛있게 돼요.",
+   "노란 눈 콩(yellow-eyed beans)으로 구워도 맛있어요.",
+   "돼지고기는 완전히 익도록 충분히 구워요."
+  ],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Pick over one quart pea beans, cover with cold water, and soak over night. In morning, drain, cover with fresh water, heat slowly (keeping water below boiling-point), and cook until skins will burst,—which is best determined by taking a few beans on the tip of a spoon and blowing on them, when skins will burst if sufficiently cooked. Beans thus tested must, of course, be thrown away. Drain beans, throwing bean-water out of doors, not in sink. Scald rind of three-fourths pound fat salt pork, scrape, remove one-fourth inch slice and put in bottom of bean-pot. Cut through rind of remaining pork every one-half inch, making cuts one inch deep. Put beans in pot and bury pork in beans, leaving rind exposed. Mix one tablespoon salt, one tablespoon molasses, and three tablespoons sugar; add one cup boiling water, and pour over beans; then add enough more boiling water to cover beans. Cover bean-pot, put in oven, and bake slowly six or eight hours, uncovering the last hour of cooking, that rind may become brown and crisp. Add water as needed. Many feel sure that by adding with seasonings one-half tablespoon mustard, the beans are more easily digested. If pork mixed with lean is preferred, use less salt.",
+    "The fine reputation which Boston Baked Beans have gained has been attributed to the earthen bean-pot with small top and bulging sides in which they are supposed to be cooked. Equally good beans have often been eaten where a five-pound lard pail was substituted for the broken bean-pot.",
+    "Yellow-eyed beans are very good when baked."
+   ]
+  }
+ },
+ {
+  "id": "pork-chops-with-fried-apples",
+  "title_en": "Pork Chops with Fried Apples",
+  "skip": true,
+  "skipReason": "주재료인 ‘포크 찹’ 조리법이 실려 있지 않음(참조 레시피 없음)",
+  "title_ko": null,
+  "summary_ko": null,
+  "servings": null,
+  "course": null,
+  "category": null,
+  "cookingMethod": null,
+  "adultOnly": false,
+  "ingredients": [],
+  "steps": [],
+  "tips": [],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Arrange Pork Chops on a platter, and surround with slices of apples, cut one-half inch thick, fried in the fat remaining in pan."
+   ]
+  }
+ },
+ {
+  "id": "fried-chicken-southern-style",
+  "title_en": "Fried Chicken (Southern Style)",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "남부식 프라이드치킨",
+  "summary_ko": "밀가루를 두껍게 입힌 닭을 돼지비계 기름에 천천히 지져 익히고 크림 섞은 화이트소스를 곁들이는 요리다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "어린 닭",
+    "amount": "2마리",
+    "note": "먹기 좋게 토막 낸 것",
+    "group": null
+   },
+   {
+    "name": "소금, 후추",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "넉넉히",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "염장 돼지비계(솔트포크)",
+    "amount": "450g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "화이트소스",
+    "amount": "적당량",
+    "note": "우유와 크림을 반씩 써서 만든 것 — 만드는 법은 원문에 실려 있지 않아요",
+    "group": null
+   }
+  ],
+  "steps": [
+   "닭을 손질해 토막 내요.",
+   "찬물에 담갔다가 물기만 빼고 닦지는 않아요.",
+   "소금, 후추를 뿌리고 밀가루가 최대한 많이 붙도록 두껍게 입혀요.",
+   "돼지비계를 썰어 기름을 녹여 내요.",
+   "그 기름에 닭을 넣고 약한 불에서 천천히, 속까지 연하게 익고 겉이 갈색이 될 때까지 익혀요.",
+   "우유와 크림을 반씩 써서 만든 화이트소스를 곁들여 내요."
+  ],
+  "tips": [
+   "닭고기는 뼈 가까운 곳까지 핏기 없이 완전히 익혀요(속 온도 74°C 이상)."
+  ],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Clean, singe, and cut in pieces for serving, two young chickens. Plunge in cold water, drain but do not wipe. Sprinkle with salt and pepper, and coat thickly with flour, having as much flour adhere to chicken as possible. Try out one pound fat salt pork cut in pieces, and cook chicken slowly in fat until tender and well browned. Serve with White Sauce made of half milk and half cream."
+   ]
+  }
+ },
+ {
+  "id": "maryland-chicken",
+  "title_en": "Maryland Chicken",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "메릴랜드 치킨(빵가루 입힌 오븐 닭구이)",
+  "summary_ko": "빵가루를 입힌 닭을 오븐에서 버터를 끼얹으며 굽고 크림 소스를 부어 내는 요리다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "닭",
+    "amount": "2마리",
+    "note": "토막 낸 것",
+    "group": null
+   },
+   {
+    "name": "소금, 후추",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀",
+    "amount": "적당량",
+    "note": "푼 것",
+    "group": null
+   },
+   {
+    "name": "빵가루",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "녹인 버터",
+    "amount": "1/3컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "기름",
+    "amount": "넉넉히",
+    "note": "팬에 바르는 용",
+    "group": null
+   },
+   {
+    "name": "크림 소스",
+    "amount": "2컵",
+    "note": "만드는 법은 원문에 실려 있지 않아요",
+    "group": null
+   }
+  ],
+  "steps": [
+   "닭을 손질해 토막 내고 소금, 후추를 뿌려요.",
+   "밀가루, 달걀물, 빵가루 순서로 입혀요.",
+   "기름을 넉넉히 바른 오븐 팬에 놓고 220°C(뜨거운 오븐)에서 30분 구워요.",
+   "굽기 시작하고 5분이 지나면 녹인 버터 1/3컵을 나눠 끼얹어 가며 구워요.",
+   "접시에 담고 크림 소스 2컵을 부어요."
+  ],
+  "tips": [
+   "닭고기는 뼈 가까운 곳까지 핏기 없이 완전히 익혀요(속 온도 74°C 이상)."
+  ],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Dress, clean, and cut up two chickens. Sprinkle with salt and pepper, dip in flour, egg, and crumbs, place in a well-greased dripping-pan, and bake thirty minutes in a hot oven, basting after first five minutes of cooking with one-third cup melted butter. Arrange on platter and pour over two cups Cream Sauce."
+   ]
+  }
+ },
+ {
+  "id": "chicken-fricassee",
+  "title_en": "Chicken Fricassee",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "치킨 프리카세(삶아 지진 닭과 크림 소스)",
+  "summary_ko": "닭을 삶아 연하게 만든 뒤 밀가루를 묻혀 지지고, 삶은 육수로 만든 크림 소스를 둘러 내는 요리다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "노계(묵은 닭)",
+    "amount": "1마리",
+    "note": "토막 낸 것. 어린 닭도 가능",
+    "group": null
+   },
+   {
+    "name": "소금, 후추",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "적당량",
+    "note": "묻히는 용",
+    "group": null
+   },
+   {
+    "name": "버터 또는 돼지비계 기름",
+    "amount": "적당량",
+    "note": "지지는 용",
+    "group": null
+   },
+   {
+    "name": "마른 토스트",
+    "amount": "몇 장",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "3큰술",
+    "note": null,
+    "group": "소스"
+   },
+   {
+    "name": "밀가루",
+    "amount": "4큰술",
+    "note": null,
+    "group": "소스"
+   },
+   {
+    "name": "닭 삶은 육수",
+    "amount": "1과 1/2컵",
+    "note": null,
+    "group": "소스"
+   },
+   {
+    "name": "크림",
+    "amount": "1/2컵",
+    "note": null,
+    "group": "소스"
+   },
+   {
+    "name": "소금, 후추",
+    "amount": "적당량",
+    "note": null,
+    "group": "소스"
+   }
+  ],
+  "steps": [
+   "닭을 손질해 토막 내 냄비에 담고 끓는 물을 잠기게 부어 약한 불에서 연해질 때까지 삶아요.",
+   "반쯤 익었을 때 물에 소금을 넣어요.",
+   "닭을 건져 소금, 후추를 뿌리고 밀가루를 묻혀 버터나 돼지비계 기름에 노릇하게 지져요.",
+   "삶은 육수를 2컵이 될 때까지 졸여 거르고 기름을 걷어 내요.",
+   "버터 3큰술을 녹이고 밀가루 4큰술을 넣은 뒤, 육수 1과 1/2컵을 조금씩 부어 소스를 만들어요.",
+   "내기 직전에 크림 1/2컵을 넣고 소금, 후추로 간해요.",
+   "뜨거운 접시에 마른 토스트를 깔고 닭을 올려요. 날개와 넓적다리는 마주 보게, 가슴살은 가운데, 북채는 넓적다리 아래에서 엇갈리게 놓아요.",
+   "소스를 닭 둘레에 부어요."
+  ],
+  "tips": [
+   "갈색 소스로 하려면 버터와 밀가루를 갈색이 나게 볶다가 육수 2컵을 넣고 소금, 후추로 간해요.",
+   "노계는 오래 삶아야 연해져서 이 방법에 잘 맞아요. 어린 닭이면 삶지 않고 지진 뒤 소스에 넣어 15~20분 뭉근히 익혀요.",
+   "닭고기는 뼈 가까운 곳까지 핏기 없이 완전히 익혀요(속 온도 74°C 이상)."
+  ],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Dress, clean, and cut up a fowl. Put in a kettle, cover with boiling water, and cook slowly until tender, adding salt to water when chicken is about half done. Remove from water, sprinkle with salt and pepper, dredge with flour, and sauté in butter or pork fat. Arrange chicken on pieces of dry toast placed on a hot platter, having wings and second joints opposite each other, breast in centre of platter, and drumsticks crossed just below second joints. Pour around White or Brown Sauce. Reduce stock to two cups, strain, and remove the fat. Melt three tablespoons butter, add four tablespoons flour, and pour on gradually one and one-half cups stock. Just before serving, add one-half cup cream, and salt and pepper to taste; or make a sauce by browning butter and flour and adding two cups stock, then seasoning with salt and pepper.",
+    "Fowls, which are always made tender by long cooking, are frequently utilized in this way. If chickens are employed, they are sautéd without previous boiling, and allowed to simmer fifteen to twenty minutes in the sauce."
+   ]
+  }
+ },
+ {
+  "id": "chicken-pie",
+  "title_en": "Chicken Pie",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "치킨 파이",
+  "summary_ko": "닭을 향채와 함께 삶아 졸인 육수 그레이비와 함께 오븐 그릇에 담고 파이 반죽을 덮어 구운 요리다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "MAIN",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "노계 또는 닭",
+    "amount": "2마리",
+    "note": "토막 낸 것",
+    "group": null
+   },
+   {
+    "name": "양파",
+    "amount": "1/2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "파슬리",
+    "amount": "1줄기",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "월계수잎",
+    "amount": "조금",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후추",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "1/3컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "찬물",
+    "amount": "조금",
+    "note": "밀가루 개는 용",
+    "group": null
+   },
+   {
+    "name": "파이 반죽",
+    "amount": "1판(덮개용) + 자투리",
+    "note": "원문에 반죽 만드는 법은 실려 있지 않아요",
+    "group": null
+   }
+  ],
+  "steps": [
+   "닭을 손질해 토막 내고 양파, 파슬리, 월계수잎과 함께 냄비에 담아요.",
+   "끓는 물을 잠기게 붓고 약한 불에서 연해질 때까지 삶아요. 반쯤 익었을 때 소금과 후추를 넣어요.",
+   "닭을 건지고, 육수는 걸러 기름을 걷은 뒤 4컵이 될 때까지 졸여요.",
+   "밀가루 1/3컵을 찬물에 부을 수 있게 개어 육수에 넣고 걸쭉하게 해요.",
+   "오븐 그릇 가운데에 작은 컵을 엎어 세우고, 큰 뼈를 일부 발라낸 닭을 둘레에 담아요.",
+   "그레이비를 붓고 식혀요.",
+   "김이 빠지도록 칼집 몇 개를 낸 파이 반죽으로 덮고, 가장자리를 물로 적셔 반죽 띠를 그릇 가장자리에 맞게 둘러요.",
+   "180°C(보통 온도 오븐)에서 반죽이 부풀고 갈색이 날 때까지 구워요.",
+   "남은 반죽은 밀어서 마름모꼴로 잘라 따로 굽고, 파이를 데워 낼 때 곁들여요."
+  ],
+  "tips": [
+   "퍼프 페이스트리를 쓸 때는 뚜껑을 따로 굽는 편이 좋아요.",
+   "닭고기는 뼈 가까운 곳까지 핏기 없이 완전히 익혀요(속 온도 74°C 이상)."
+  ],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Dress, clean, and cut up two fowls or chickens. Put in a stewpan with one-half onion, sprig of parsley, and bit of bay leaf; cover with boiling water, and cook slowly until tender. When chicken is half cooked, add one-half tablespoon salt and one-eighth teaspoon pepper. Remove chicken, strain stock, skim off fat, and then cook until reduced to four cups. Thicken stock with one-third cup flour diluted with enough cold water to pour easily. Place a small cup in centre of baking-dish, arrange around it pieces of chicken, removing some of the larger bones; pour over gravy, and cool. Cover with pie-crust in which several incisions have been made, that there may be an outlet for escape of steam and gases. Wet edge of crust and put around a rim, having rim come close to edge. Bake in a moderate oven until crust is well risen and browned. Roll remnants of pastry and cut in diamond-shaped pieces, bake, and serve with pie when reheated. If puff paste is used, it is best to bake top separately."
+   ]
+  }
+ },
+ {
+  "id": "chicken-gumbo",
+  "title_en": "Chicken Gumbo",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "치킨 검보(오크라 닭 스튜)",
+  "summary_ko": "지진 닭에 오크라, 토마토, 양파를 넣어 끓이고 밥을 더한 걸쭉한 스튜다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "닭",
+    "amount": "1마리",
+    "note": "토막 낸 것",
+    "group": null
+   },
+   {
+    "name": "소금, 후추",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "돼지비계 기름",
+    "amount": "적당량",
+    "note": "지지는 용",
+    "group": null
+   },
+   {
+    "name": "양파",
+    "amount": "1/2개",
+    "note": "곱게 다진 것",
+    "group": null
+   },
+   {
+    "name": "오크라",
+    "amount": "4컵",
+    "note": "썬 것",
+    "group": null
+   },
+   {
+    "name": "파슬리",
+    "amount": "1줄기",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "붉은 고추",
+    "amount": "1/4개",
+    "note": "곱게 다진 것",
+    "group": null
+   },
+   {
+    "name": "토마토",
+    "amount": "1과 1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "끓는 물",
+    "amount": "3컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1과 1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밥",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "닭을 손질해 토막 내고 소금, 후추를 뿌린 뒤 밀가루를 묻혀 돼지비계 기름에 지져요.",
+   "닭을 지지고 남은 기름에 다진 양파를 볶아요.",
+   "오크라, 파슬리, 붉은 고추를 넣고 약한 불에서 15분 익혀요.",
+   "닭이 든 냄비에 옮기고 토마토, 끓는 물 3컵, 소금 1과 1/2작은술을 넣어요.",
+   "닭이 연해질 때까지 약한 불에서 익힌 뒤 밥을 넣어요."
+  ],
+  "tips": [
+   "닭고기는 뼈 가까운 곳까지 핏기 없이 완전히 익혀요(속 온도 74°C 이상)."
+  ],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Dress, clean, and cut up a chicken. Sprinkle with salt and pepper, dredge with flour, and sauté in pork fat. Fry one-half finely chopped onion in fat remaining in frying-pan. Add four cups sliced okra, sprig of parsley, and one-fourth red pepper finely chopped, and cook slowly fifteen minutes. Add to chicken, with one and one-half cups tomato, three cups boiling water, and one and one-half teaspoons salt. Cook slowly until chicken is tender, then add one cup boiled rice."
+   ]
+  }
+ },
+ {
+  "id": "chili-con-carni",
+  "title_en": "Chili Con Carni",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "칠리 콘 카르니(붉은 고추 소스 닭조림)",
+  "summary_ko": "지진 닭을 붉은 고추 퓌레, 양파, 마늘과 함께 끓여 걸쭉한 소스로 마무리한 요리다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "어린 닭",
+    "amount": "2마리",
+    "note": "토막 낸 것",
+    "group": null
+   },
+   {
+    "name": "소금, 후추",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "적당량",
+    "note": "지지는 용",
+    "group": null
+   },
+   {
+    "name": "붉은 고추",
+    "amount": "8개",
+    "note": "씨와 심을 뺀 것. 통조림 피멘토로 대신 가능",
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "양파",
+    "amount": "1개",
+    "note": "곱게 다진 것",
+    "group": null
+   },
+   {
+    "name": "마늘",
+    "amount": "2쪽",
+    "note": "곱게 다진 것",
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "3큰술",
+    "note": null,
+    "group": "소스"
+   },
+   {
+    "name": "밀가루",
+    "amount": "3큰술",
+    "note": null,
+    "group": "소스"
+   }
+  ],
+  "steps": [
+   "닭을 손질해 토막 내고 소금, 후추로 간해 버터에 지져요.",
+   "붉은 고추의 씨와 심을 빼고 끓는 물을 잠기게 부어 부드러워질 때까지 삶아요.",
+   "고추를 으깨 체에 내려요.",
+   "고추 퓌레에 소금 1작은술, 양파, 마늘, 닭을 넣고 끓는 물을 잠기게 부어 닭이 연해질 때까지 익혀요.",
+   "닭을 그릇에 옮겨 담아요.",
+   "버터 3큰술과 밀가루 3큰술을 함께 볶아 국물에 넣고 걸쭉하게 해요. 소스는 1과 1/2컵쯤 되게 해요.",
+   "소스를 닭에 부어 내요."
+  ],
+  "tips": [
+   "닭고기는 뼈 가까운 곳까지 핏기 없이 완전히 익혀요(속 온도 74°C 이상)."
+  ],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Clean, singe, and cut in pieces for serving, two young chickens. Season with salt and pepper, and sauté in butter. Remove seeds and veins from eight red peppers, cover with boiling water, and cook until soft; mash, and rub through a sieve. Add one teaspoon salt, one onion finely chopped, two cloves of garlic finely chopped, the chicken, and boiling water to cover. Cook until chicken is tender. Remove to serving dish, and thicken sauce with three tablespoons each butter and flour cooked together; there should be one and one-half cups sauce. Canned pimentoes may be used in place of red peppers."
+   ]
+  }
+ },
+ {
+  "id": "roast-turkey",
+  "title_en": "Roast Turkey",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "로스트 터키(칠면조 통구이)",
+  "summary_ko": "속을 채운 칠면조에 버터와 밀가루를 발라 오븐에서 약 3시간 동안 자주 끼얹으며 구운 요리다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "칠면조",
+    "amount": "4.5kg",
+    "note": "손질한 것",
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "1/3컵",
+    "note": "겉에 바르는 용",
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "1/4컵 + 조금",
+    "note": "1/4컵은 버터와 섞고, 조금은 팬 바닥용",
+    "group": null
+   },
+   {
+    "name": "끓는 물",
+    "amount": "2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "1/2컵",
+    "note": "끼얹는 용",
+    "group": null
+   },
+   {
+    "name": "끓는 물",
+    "amount": "1/2컵",
+    "note": "끼얹는 용",
+    "group": null
+   },
+   {
+    "name": "스터핑(속재료)",
+    "amount": "적당량",
+    "note": "예: 밤 스터핑. 원문은 로스트 치킨용 스터핑의 두 배 분량을 쓰라고 해요",
+    "group": null
+   },
+   {
+    "name": "파슬리 또는 셀러리 잎",
+    "amount": "조금",
+    "note": "장식",
+    "group": null
+   }
+  ],
+  "steps": [
+   "칠면조를 손질해 속을 채우고, 다리와 날개를 몸에 붙여 묶어요.",
+   "팬 안의 랙에 옆으로 눕혀 놓고 겉면 전체에 소금을 문질러요.",
+   "버터 1/3컵을 크림처럼 풀어 밀가루 1/4컵과 섞은 뒤 가슴, 다리, 날개에 발라요.",
+   "팬 바닥에 밀가루를 뿌려요.",
+   "220°C(뜨거운 오븐)에 넣고, 칠면조에 바른 밀가루가 갈색이 나기 시작하면 온도를 낮춰요.",
+   "팬의 기름을 끼얹고 끓는 물 2컵을 팬에 부어요.",
+   "다 익을 때까지(약 3시간) 15분마다 끼얹어요. 처음에는 버터 1/2컵을 끓는 물 1/2컵에 녹인 것을 쓰고, 다 쓰면 팬의 기름을 끼얹어요.",
+   "고르게 갈색이 나도록 자주 돌려 놓아요. 너무 빨리 색이 나면 버터 바른 종이로 덮어요.",
+   "끈과 꼬치를 빼고 파슬리나 셀러리 잎으로 장식해 내요."
+  ],
+  "tips": [
+   "스터핑을 차게 낼 생각이면 푼 달걀 1개를 넣어요.",
+   "칠면조와 속재료 모두 가장 두꺼운 부분이 74°C 이상이 되도록 완전히 익혀요."
+  ],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Dress, clean, stuff, and truss a ten-pound turkey (see pages 242–244). Place on its side on rack in a dripping-pan, rub entire surface with salt, and spread breast, legs, and wings with one-third cup butter, rubbed until creamy and mixed with one-fourth cup flour. Dredge bottom of pan with flour. Place in a hot oven, and when flour on turkey begins to brown, reduce heat, baste with fat in pan, and add two cups boiling water. Continue basting every fifteen minutes until turkey is cooked, which will require about three hours. For basting, use one-half cup butter melted in one-half cup boiling water, and after this is used baste with fat in pan. During cooking turn turkey frequently, that it may brown evenly. If turkey is browning too fast, cover with buttered paper to prevent burning. Remove string and skewers before serving. Garnish with parsley, or celery tips, or curled celery and rings and discs of carrots strung on fine wire.",
+    "For stuffing, use double the quantities given in recipes under Roast Chicken. If stuffing is to be served cold, add one beaten egg. Turkey is often roasted with Chestnut Stuffing, Oyster Stuffing, or Turkey Stuffing (Swedish Style)."
+   ]
+  }
+ },
+ {
+  "id": "chestnut-stuffing",
+  "title_en": "Chestnut Stuffing",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "밤 스터핑(칠면조 속재료)",
+  "summary_ko": "삶아 으깬 밤에 버터, 크림, 크래커 가루를 섞어 만든 칠면조용 속재료다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "밤",
+    "amount": "3컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후추",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "크림",
+    "amount": "1/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "크래커 가루",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "조금",
+    "note": "삶는 물용",
+    "group": null
+   }
+  ],
+  "steps": [
+   "밤의 겉껍질을 벗기고 데쳐 속껍질을 벗겨요.",
+   "끓는 소금물에 부드러워질 때까지 삶아요.",
+   "물을 빼고 감자 으깨는 도구(라이서)로 으깨요.",
+   "버터 절반, 소금, 후추, 크림을 넣어 섞어요.",
+   "남은 버터를 녹여 크래커 가루와 섞은 뒤, 두 가지를 합쳐요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "3 cups French chestnuts",
+    "½ cup butter",
+    "1 teaspoon salt",
+    "⅛ teaspoon pepper",
+    "¼ cup cream",
+    "1 cup cracker crumbs"
+   ],
+   "steps": [
+    "Shell and blanch chestnuts. Cook in boiling salted water until soft. Drain and mash, using a potato ricer. Add one-half the butter, salt, pepper, and cream. Melt remaining butter, mix with cracker crumbs, then combine mixtures."
+   ]
+  }
+ },
+ {
+  "id": "club-sandwiches",
+  "title_en": "Club Sandwiches",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "클럽 샌드위치",
+  "summary_ko": "빵에 구운 베이컨, 차가운 로스트 치킨, 마요네즈를 겹쳐 만든 샌드위치다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "식빵",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "익힌 베이컨",
+    "amount": "얇게 썬 것 적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "차가운 로스트 치킨",
+    "amount": "얇게 썬 것 적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "마요네즈",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "빵 위에 얇게 썬 익힌 베이컨을 올려요.",
+   "그 위를 로스트 치킨 조각으로 덮어요.",
+   "치킨 위에 마요네즈를 발라요.",
+   "빵을 덮어요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Arrange on slices of bread thin slices of cooked bacon; cover with slices of cold roast chicken, and cover chicken with Mayonnaise Dressing. Cover with slices of bread."
+   ]
+  }
+ },
+ {
+  "id": "succotash",
+  "title_en": "Succotash",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "서코태시(옥수수 강낭콩 볶음)",
+  "summary_ko": "삶은 옥수수 알과 같은 양의 삶은 콩을 버터와 소금으로 버무려 데운 곁들이 요리다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "삶은 옥수수",
+    "amount": "적당량",
+    "note": "자루째 삶은 것",
+    "group": null
+   },
+   {
+    "name": "삶아 깐 콩",
+    "amount": "옥수수와 같은 양",
+    "note": "강낭콩 등 생콩",
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "뜨거운 삶은 옥수수에서 칼로 알을 도려내요.",
+   "같은 양의 뜨거운 삶은 콩을 넣어요.",
+   "버터와 소금으로 간해요.",
+   "내기 전에 다시 데워요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Cut hot boiled corn from cob, add equal quantity of hot boiled shelled beans; season with butter and salt; reheat before serving."
+   ]
+  }
+ },
+ {
+  "id": "corn-oysters",
+  "title_en": "Corn Oysters",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "콘 오이스터(옥수수 굴 모양 튀김)",
+  "summary_ko": "생옥수수를 갈아 달걀과 밀가루를 섞고 굴 크기로 떠서 튀기거나 번철에 지진 요리다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "생옥수수 간 것",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀",
+    "amount": "1개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "1/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금, 후추",
+    "amount": "넉넉히",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "튀김 기름 또는 번철용 기름",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "생옥수수를 강판에 갈아요.",
+   "간 옥수수 1컵에 잘 푼 달걀, 밀가루를 넣고 소금, 후추로 넉넉히 간해요.",
+   "숟가락으로 떠서 뜨거운 기름에 튀기거나, 기름을 넉넉히 바른 뜨거운 번철에 지져요.",
+   "큰 굴만 한 크기로 만들어요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Grate raw corn from cobs. To one cup pulp add one well-beaten egg, one-fourth cup flour, and season highly with salt and pepper. Drop by spoonfuls and fry in deep fat, or cook on a hot, well-greased griddle. They should be made about the size of large oysters."
+   ]
+  }
+ },
+ {
+  "id": "corn-fritters",
+  "title_en": "Corn Fritters",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "콘 프리터(옥수수 튀김전)",
+  "summary_ko": "다진 옥수수에 노른자와 거품 낸 흰자를 섞어 라드에 지진 튀김전이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "옥수수 통조림",
+    "amount": "1캔",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "베이킹파우더",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "파프리카가루",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀",
+    "amount": "2개",
+    "note": "노른자와 흰자를 나눈 것",
+    "group": null
+   },
+   {
+    "name": "라드",
+    "amount": "넉넉히",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "옥수수를 다져요.",
+   "밀가루, 베이킹파우더, 소금, 파프리카가루를 섞어 체에 쳐서 넣어요.",
+   "노른자를 걸쭉해질 때까지 풀어 넣어요.",
+   "흰자를 단단하게 거품 내 살살 섞어요.",
+   "프라이팬에 새 라드를 뜨겁게 달구고 반죽을 떠 넣어 익혀요.",
+   "종이에 올려 기름을 빼요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1 can corn",
+    "1 cup flour",
+    "1 teaspoon baking powder",
+    "2 teaspoons salt",
+    "¼ teaspoon paprika",
+    "2 eggs"
+   ],
+   "steps": [
+    "Chop corn, and add dry ingredients mixed and sifted, then add yolks of eggs beaten until thick, and fold in whites of eggs beaten stiff. Cook in a frying-pan in fresh hot lard. Drain on paper."
+   ]
+  }
+ },
+ {
+  "id": "harvard-beets",
+  "title_en": "Harvard Beets",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "하버드 비트(새콤달콤 비트 조림)",
+  "summary_ko": "삶은 비트를 설탕, 옥수수전분, 식초로 만든 새콤달콤한 소스에 담가 버터로 마무리한 요리다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "작은 비트",
+    "amount": "12개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "옥수수전분",
+    "amount": "1/2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "식초",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "비트를 씻어 끓는 물에 부드러워질 때까지 삶은 뒤 껍질을 벗겨요.",
+   "얇게 썰거나 작게 깍둑썰거나, 모양 커터로 찍어요.",
+   "설탕과 옥수수전분을 섞고 식초를 넣어 5분 끓여요.",
+   "비트에 붓고 약한 불가에 30분 두어요.",
+   "내기 직전에 버터를 넣어요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Wash twelve small beets, cook in boiling water until soft, remove skins, and cut beets in thin slices, small cubes, or fancy shapes, using French vegetable cutter. Mix one-half cup sugar and one-half tablespoon corn-starch. Add one-half cup vinegar and let boil five minutes. Pour over beets, and let stand on back of range one-half hour. Just before serving add two tablespoons butter."
+   ]
+  }
+ },
+ {
+  "id": "cole-slaw",
+  "title_en": "Cole-Slaw",
+  "skip": true,
+  "skipReason": "주재료인 ‘크림 샐러드 드레싱’ 레시피가 실려 있지 않음",
+  "title_ko": null,
+  "summary_ko": null,
+  "servings": null,
+  "course": null,
+  "category": null,
+  "cookingMethod": null,
+  "adultOnly": false,
+  "ingredients": [],
+  "steps": [],
+  "tips": [],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Select a small, heavy cabbage, take off outside leaves, and cut in quarters; with a sharp knife slice very thinly. Soak in cold water until crisp, drain, dry between towels, and mix with Cream Salad Dressing."
+   ]
+  }
+ },
+ {
+  "id": "hashed-brown-potatoes",
+  "title_en": "Hashed Brown Potatoes",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "해시 브라운 포테이토",
+  "summary_ko": "다진 삶은 감자를 돼지비계 기름에 볶다가 아랫면을 노릇하게 지져 오믈렛처럼 접어 내는 요리다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "STIR_FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "염장 돼지비계(솔트포크)",
+    "amount": "기름이 1/3컵 나올 만큼",
+    "note": "작게 깍둑썬 것",
+    "group": null
+   },
+   {
+    "name": "삶아 식힌 감자",
+    "amount": "2컵",
+    "note": "곱게 다진 것",
+    "group": null
+   },
+   {
+    "name": "후추",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "필요하면 조금",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "돼지비계를 작게 깍둑썰어 기름을 녹여 내고 건더기는 건져요. 기름은 1/3컵쯤 돼야 해요.",
+   "다진 감자, 후추, 필요하면 소금을 넣어요.",
+   "감자와 기름을 고루 섞어 계속 저으며 3분 볶아요.",
+   "그대로 두어 아랫면을 노릇하게 지져요.",
+   "오믈렛처럼 접어 뜨거운 접시에 뒤집어 담아요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Try out fat salt pork cut in small cubes, remove scraps; there should be about one-third cup of fat. Add two cups cold boiled potatoes finely chopped, one-eighth teaspoon pepper, and salt if needed. Mix potatoes thoroughly with fat; cook three minutes, stirring constantly; let stand to brown underneath. Fold as an omelet and turn on hot platter."
+   ]
+  }
+ },
+ {
+  "id": "obrion-potatoes",
+  "title_en": "O’Brion Potatoes",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오브라이언 포테이토(피멘토 감자볶음)",
+  "summary_ko": "튀긴 감자를 양파 향을 낸 버터에 피멘토와 함께 버무려 파슬리를 뿌린 요리다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "감자",
+    "amount": "3컵",
+    "note": "깍둑썰거나 둥글게 떠낸 것",
+    "group": null
+   },
+   {
+    "name": "튀김 기름",
+    "amount": "넉넉히",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "양파",
+    "amount": "1조각",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "1과 1/2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "통조림 피멘토",
+    "amount": "3개",
+    "note": "작게 썬 것",
+    "group": null
+   },
+   {
+    "name": "파슬리",
+    "amount": "조금",
+    "note": "곱게 다진 것",
+    "group": null
+   }
+  ],
+  "steps": [
+   "감자를 뜨거운 기름에 튀겨 종이에 올려 기름을 빼고 소금을 뿌려요.",
+   "버터 1과 1/2큰술에 양파 조각을 넣고 3분 익힌 뒤 양파를 건져요.",
+   "버터에 피멘토를 넣고 충분히 데워요.",
+   "감자를 넣고 고루 섞일 때까지 저어요.",
+   "그릇에 담고 다진 파슬리를 뿌려요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Fry three cups potato cubes or balls in deep fat, drain on brown paper, and sprinkle with salt. Cook one slice onion in one and one-half tablespoons butter three minutes, remove onion, and add to butter three canned pimentoes cut in small pieces. When thoroughly heated add potatoes; stir until well mixed, turn into serving dish, and sprinkle with finely chopped parsley."
+   ]
+  }
+ },
+ {
+  "id": "shadow-potatoes-saratoga-chips",
+  "title_en": "Shadow Potatoes (Saratoga Chips)",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "섀도 포테이토(사라토가 감자칩)",
+  "summary_ko": "아주 얇게 썬 감자를 물에 담갔다 데친 뒤 기름에 튀겨 소금을 뿌린 감자칩이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "감자",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "튀김 기름",
+    "amount": "넉넉히",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "감자를 씻어 껍질을 벗겨요.",
+   "채칼로 아주 얇게 썰어 찬물 그릇에 바로 넣어요.",
+   "2시간 담가 두면서 물을 두 번 갈아요.",
+   "물을 빼고 끓는 물에 넣어 1분 삶아요.",
+   "다시 건져 찬물에 담가요.",
+   "건져서 수건 사이에 넣어 물기를 닦아요.",
+   "뜨거운 기름에 넣고 건지개로 계속 저어 가며 연한 갈색이 나게 튀겨요.",
+   "종이에 올려 기름을 빼고 소금을 뿌려요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Wash and pare potatoes. Slice thinly (using vegetable slicer) into a bowl of cold water. Let stand two hours, changing water twice. Drain, plunge in a kettle of boiling water, and boil one minute. Drain again, and cover with cold water. Take from water and dry between towels. Fry in deep fat until light brown, keeping in motion with a skimmer. Drain on brown paper and sprinkle with salt."
+   ]
+  }
+ },
+ {
+  "id": "sweet-potatoes-southern-style",
+  "title_en": "Sweet Potatoes, Southern Style",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "남부식 고구마 껍질구이",
+  "summary_ko": "구운 고구마 속을 파내 버터, 크림, 셰리주로 맛을 내고 다시 껍질에 채워 구운 요리다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "중간 크기 고구마",
+    "amount": "6개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "크림",
+    "amount": "적당량",
+    "note": "촉촉해질 만큼",
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "셰리주",
+    "amount": "조금",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "고구마를 오븐에서 속까지 익도록 구워요.",
+   "꺼내서 길이로 반 갈라 속을 파내요.",
+   "속을 으깨 버터와 크림을 넣어 촉촉하게 하고, 소금과 셰리주로 맛을 내요.",
+   "껍질에 다시 채워 220°C(뜨거운 오븐)에서 5분 구워요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Bake six medium-sized sweet potatoes, remove from oven, cut in halves lengthwise, and scoop out inside. Mash, add two tablespoons butter, and cream to moisten. Season with salt and Sherry wine. Refill skins and bake five minutes in a hot oven."
+   ]
+  }
+ },
+ {
+  "id": "glazed-sweet-potatoes",
+  "title_en": "Glazed Sweet Potatoes",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "고구마 글레이즈 구이",
+  "summary_ko": "데친 고구마에 버터 넣은 설탕 시럽을 발라 오븐에서 끼얹으며 구운 요리다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "중간 크기 고구마",
+    "amount": "6개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "조금",
+    "note": "삶는 물용",
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "물",
+    "amount": "4큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "조금",
+    "note": "팬에 바르는 용",
+    "group": null
+   }
+  ],
+  "steps": [
+   "고구마를 씻어 껍질을 벗기고 끓는 소금물에 10분 삶아요.",
+   "물을 빼고 길이로 반 갈라 버터 바른 팬에 놓아요.",
+   "설탕과 물을 3분 끓여 시럽을 만들고 버터를 넣어요.",
+   "고구마에 시럽을 바르고 오븐에서 15분 구워요(온도는 원문에 없어요). 굽는 동안 남은 시럽을 두 번 끼얹어요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Wash and pare six medium-sized potatoes. Cook ten minutes in boiling salted water. Drain, cut in halves lengthwise, and put in a buttered pan. Make a syrup by boiling three minutes one-half cup sugar and four tablespoons water; add one tablespoon butter. Brush potatoes with syrup and bake fifteen minutes, basting twice with remaining syrup."
+   ]
+  }
+ },
+ {
+  "id": "waldorf-salad",
+  "title_en": "Waldorf Salad",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "월도프 샐러드(사과 셀러리 샐러드)",
+  "summary_ko": "잘게 썬 사과와 셀러리를 같은 양으로 섞어 마요네즈로 버무린 샐러드다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SALAD",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "사과",
+    "amount": "적당량",
+    "note": "잘게 썬 것",
+    "group": null
+   },
+   {
+    "name": "셀러리",
+    "amount": "사과와 같은 양",
+    "note": "잘게 썬 것",
+    "group": null
+   },
+   {
+    "name": "마요네즈",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "셀러리",
+    "amount": "조금",
+    "note": "장식용으로 끝을 말린 것",
+    "group": null
+   },
+   {
+    "name": "통조림 피멘토",
+    "amount": "조금",
+    "note": "띠나 모양으로 썬 것, 장식",
+    "group": null
+   },
+   {
+    "name": "빨간 사과 또는 초록 사과",
+    "amount": "인원수만큼",
+    "note": "선택, 그릇용",
+    "group": null
+   },
+   {
+    "name": "양상추 잎",
+    "amount": "몇 장",
+    "note": "선택",
+    "group": null
+   }
+  ],
+  "steps": [
+   "사과와 셀러리를 같은 양으로 섞어요.",
+   "마요네즈로 촉촉하게 버무려요.",
+   "끝을 말린 셀러리와 피멘토 띠로 장식해요."
+  ],
+  "tips": [
+   "사과 윗부분을 잘라 내고 속을 껍질에 조금만 남기고 파내 그릇을 만든 뒤, 샐러드를 채우고 뚜껑을 덮어 양상추 잎 위에 내면 보기 좋아요."
+  ],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Mix equal quantities of finely cut apple and celery, and moisten with Mayonnaise Dressing. Garnish with curled celery and canned pimentoes cut in strips or fancy shapes. An attractive way of serving this salad is to remove tops from red or green apples, scoop out inside pulp, leaving just enough adhering to skin to keep apples in shape. Refill shells thus made with the salad, replace tops, and serve on lettuce leaves."
+   ]
+  }
+ },
+ {
+  "id": "potato-salad-i",
+  "title_en": "Potato Salad I",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "감자 샐러드",
+  "summary_ko": "삶은 감자를 기름과 식초로 버무려 소복이 담고, 달걀흰자·노른자·비트·파슬리로 칸을 나눠 장식한 샐러드다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SALAD",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "삶아 식힌 감자",
+    "amount": "4컵",
+    "note": "1.3cm 깍둑썬 것",
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후추",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "식용유(샐러드유)",
+    "amount": "4큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "식초",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "양파즙 몇 방울 또는 차이브",
+    "amount": "1/2큰술",
+    "note": "선택, 차이브는 잘게 썬 것",
+    "group": null
+   },
+   {
+    "name": "완숙 달걀",
+    "amount": "2개",
+    "note": null,
+    "group": "장식"
+   },
+   {
+    "name": "삶아 식힌 붉은 비트",
+    "amount": "적당량",
+    "note": null,
+    "group": "장식"
+   },
+   {
+    "name": "식초",
+    "amount": "1큰술",
+    "note": "비트용",
+    "group": "장식"
+   },
+   {
+    "name": "파슬리",
+    "amount": "조금",
+    "note": null,
+    "group": "장식"
+   }
+  ],
+  "steps": [
+   "삶아 식힌 감자를 1.3cm 크기로 깍둑썰어요.",
+   "감자 4컵에 소금과 후추를 뿌려요.",
+   "기름을 넣어 고루 버무린 다음 식초를 넣어요. 원하면 양파즙이나 잘게 썬 차이브를 넣어요.",
+   "접시에 소복하게 쌓아요.",
+   "달걀흰자를 다져 쌓은 감자의 4분의 1 면에 올려요.",
+   "비트를 곱게 다져 식초 1큰술에 버무려 15분 둔 뒤, 흰자 옆 면에 올려요.",
+   "남은 면에는 노른자를 다지거나 라이서로 내려 올려요.",
+   "비트와 달걀 사이에 작은 파슬리 가지를 줄지어 놓고, 아랫단에도 파슬리를 둘러요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Cut cold boiled potatoes in one-half inch cubes. Sprinkle four cupfuls with one-half tablespoon salt and one-fourth teaspoon pepper. Add four tablespoons oil and mix thoroughly; then add two tablespoons vinegar. A few drops of onion juice may be added, or one-half tablespoon chives finely cut. Arrange in a mound and garnish with whites and yolks of two “hard-boiled” eggs, cold boiled red beets, and parsley. Chop whites and arrange on one-fourth of the mound; chop beets finely, mix with one tablespoon vinegar, and let stand fifteen minutes; then arrange on fourths of mounds next to whites. Arrange on remaining fourth of mound yolks chopped or forced through a potato ricer. Put small sprigs of parsley in lines dividing beets from eggs; also garnish with parsley at base."
+   ]
+  }
+ },
+ {
+  "id": "chicken-salad-i",
+  "title_en": "Chicken Salad I",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "치킨 샐러드",
+  "summary_ko": "깍둑썬 닭고기를 드레싱에 재우고 같은 양의 셀러리를 섞어 마요네즈 등으로 버무린 샐러드다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "SALAD",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "삶은 닭(노계) 또는 남은 로스트 치킨",
+    "amount": "적당량",
+    "note": "1.3cm 깍둑썬 것",
+    "group": null
+   },
+   {
+    "name": "프렌치드레싱",
+    "amount": "적당량",
+    "note": "원문 ‘French Dressing’ — 기름·식초 드레싱. 만드는 법은 실려 있지 않아요",
+    "group": null
+   },
+   {
+    "name": "셀러리",
+    "amount": "닭고기와 같은 양",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "마요네즈",
+    "amount": "적당량",
+    "note": "또는 크림·오일 드레싱",
+    "group": null
+   },
+   {
+    "name": "완숙 달걀노른자",
+    "amount": "적당량",
+    "note": null,
+    "group": "장식"
+   },
+   {
+    "name": "케이퍼",
+    "amount": "조금",
+    "note": null,
+    "group": "장식"
+   },
+   {
+    "name": "셀러리 잎끝",
+    "amount": "조금",
+    "note": null,
+    "group": "장식"
+   }
+  ],
+  "steps": [
+   "닭고기를 1.3cm 크기로 깍둑썰어 프렌치드레싱에 재워요.",
+   "셀러리를 씻어 겉을 긁어 내고 작게 썰어, 찬물이나 얼음물에 담가 차갑게 한 뒤 물기를 빼고 수건으로 닦아요.",
+   "닭고기에 같은 양의 셀러리를 섞어요.",
+   "내기 직전에 마요네즈로 촉촉하게 버무려요.",
+   "샐러드 접시에 소복이 담고, 라이서로 내린 완숙 노른자, 케이퍼, 셀러리 잎끝으로 장식해요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Cut cold boiled fowl or remnants of roast chicken in one-half inch cubes, and marinate with French Dressing. Add an equal quantity of celery, washed, scraped, cut in small pieces, chilled in cold or ice-water, drained, and dried in a towel. Just before serving moisten with Cream, Oil, or Mayonnaise Dressing. Mound on a salad dish, and garnish with yolks of “hard-boiled” eggs forced through a potato ricer, capers, and celery tips."
+   ]
+  }
+ },
+ {
+  "id": "indian-pudding",
+  "title_en": "Indian Pudding",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "인디언 푸딩(옥수수가루 당밀 푸딩)",
+  "summary_ko": "우유에 옥수수가루를 쑤어 당밀과 생강으로 맛을 내고 낮은 온도의 오븐에서 두 시간 구운 푸딩이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "데운 우유",
+    "amount": "5컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "옥수수가루",
+    "amount": "1/3컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "당밀",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "생강가루",
+    "amount": "1작은술",
+    "note": "생략 가능",
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "조금",
+    "note": "그릇에 바르는 용",
+    "group": null
+   },
+   {
+    "name": "크림",
+    "amount": "적당량",
+    "note": "곁들임",
+    "group": null
+   }
+  ],
+  "steps": [
+   "데운 우유를 옥수수가루에 천천히 부어요.",
+   "이중 냄비(중탕)에서 20분 익혀요.",
+   "당밀, 소금, 생강가루를 넣어요.",
+   "버터 바른 오븐 그릇에 붓고 160°C(낮은 온도 오븐)에서 2시간 구워요.",
+   "크림을 곁들여 내요."
+  ],
+  "tips": [
+   "너무 센 온도에서 빨리 구우면 푸딩 특유의 맑은 유청이 생기지 않아요."
+  ],
+  "original": {
+   "ingredients": [
+    "5 cups scalded milk",
+    "⅓ cup Indian meal",
+    "½ cup molasses",
+    "1 teaspoon salt",
+    "1 teaspoon ginger"
+   ],
+   "steps": [
+    "Pour milk slowly on meal, cook in double boiler twenty minutes, add molasses, salt, and ginger; pour into buttered pudding-dish and bake two hours in slow oven; serve with cream. If baked too rapidly it will not whey. Ginger may be omitted."
+   ]
+  }
+ },
+ {
+  "id": "cottage-pudding",
+  "title_en": "Cottage Pudding",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "코티지 푸딩(소스 곁들인 버터 케이크)",
+  "summary_ko": "간단한 버터 케이크를 구워 달콤한 소스를 곁들여 내는 디저트다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "버터",
+    "amount": "1/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "2/3컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀",
+    "amount": "1개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "우유",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "2와 1/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "베이킹파우더",
+    "amount": "4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "조금",
+    "note": "틀에 바르는 용",
+    "group": null
+   },
+   {
+    "name": "바닐라 소스 또는 하드 소스",
+    "amount": "적당량",
+    "note": "곁들임. 만드는 법은 원문에 실려 있지 않아요",
+    "group": null
+   }
+  ],
+  "steps": [
+   "버터를 크림처럼 풀고 설탕을 조금씩 넣은 뒤 잘 푼 달걀을 넣어요.",
+   "밀가루, 베이킹파우더, 소금을 섞어 체에 쳐요.",
+   "가루와 우유를 번갈아 넣어 섞어요.",
+   "버터 바른 케이크 틀에 붓고 오븐에서 35분 구워요(온도는 원문에 없어요).",
+   "바닐라 소스나 하드 소스를 곁들여 내요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "¼ cup butter",
+    "⅔ cup sugar",
+    "1 egg",
+    "1 cup milk",
+    "2¼ cups flour",
+    "4 teaspoons baking powder",
+    "½ teaspoon salt"
+   ],
+   "steps": [
+    "Cream the butter, add sugar gradually, and egg well beaten; mix and sift flour, baking powder, and salt; add alternately with milk to first mixture; turn into buttered cake pan; bake thirty-five minutes. Serve with Vanilla or Hard Sauce."
+   ]
+  }
+ },
+ {
+  "id": "steamed-blueberry-pudding",
+  "title_en": "Steamed Blueberry Pudding",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "블루베리 찐 푸딩",
+  "summary_ko": "비스킷 반죽에 블루베리를 섞어 틀에 담아 한 시간 반 동안 쪄 낸 푸딩이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "COOKING",
+  "cookingMethod": "STEAM",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "밀가루",
+    "amount": "2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "베이킹파우더",
+    "amount": "4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "우유",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "블루베리",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "조금",
+    "note": "블루베리에 묻히는 용",
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "조금",
+    "note": "틀에 바르는 용",
+    "group": null
+   },
+   {
+    "name": "크리미 소스",
+    "amount": "적당량",
+    "note": "곁들임. 만드는 법은 원문에 실려 있지 않아요",
+    "group": null
+   }
+  ],
+  "steps": [
+   "밀가루, 베이킹파우더, 소금을 섞어 체에 쳐요.",
+   "버터를 손끝으로 비벼 넣어요.",
+   "우유 1컵과 밀가루를 묻힌 블루베리 1컵을 넣어 섞어요.",
+   "버터 바른 틀에 담고 뚜껑을 꼭 덮어요.",
+   "찜기에서 1시간 30분 쪄요.",
+   "크리미 소스를 곁들여 내요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "(Steamed Apple Pudding) 2 cups flour",
+    "(Steamed Apple Pudding) 4 teaspoons baking powder",
+    "(Steamed Apple Pudding) ½ teaspoon salt",
+    "(Steamed Apple Pudding) 2 tablespoons butter",
+    "(Steamed Apple Pudding) ¾ cup milk",
+    "(Steamed Apple Pudding) 4 apples cut in eighths"
+   ],
+   "steps": [
+    "Mix and sift dry ingredients and work in butter same as for Steamed Apple Pudding. Add one cup each of milk, and blueberries rolled in flour; turn into buttered mould and steam one and one-half hours. Serve with Creamy Sauce.",
+    "[Referenced recipe: Steamed Apple Pudding] Mix and sift dry ingredients; work in butter with tips of fingers, add milk gradually, mixing with a knife; toss on floured board, pat and roll out, place apples on middle of dough, and sprinkle with one tablespoon sugar mixed with one-fourth teaspoon each of salt and nutmeg; bring dough around apples and carefully lift into buttered mould or five-pound lard pail; or apples may be sprinkled over dough, and dough rolled like a jelly roll; cover closely, and steam one hour and twenty minutes; serve with Vanilla or Cold Sauce. Twice the number of apples may be sprinkled with sugar and cooked until soft in granite kettle placed on top of range, covered with dough, rolled size to fit in kettle, then kettle covered tightly, and dough steamed fifteen minutes. When turned on dish for serving, apples will be on top."
+   ]
+  }
+ },
+ {
+  "id": "apple-pie-i",
+  "title_en": "Apple Pie I",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "애플파이",
+  "summary_ko": "신맛 나는 사과를 8등분해 넛멕, 레몬, 설탕으로 맛을 내고 위아래 크러스트로 감싸 구운 파이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "신맛 나는 사과",
+    "amount": "4~5개",
+    "note": null,
+    "group": "속"
+   },
+   {
+    "name": "설탕",
+    "amount": "1/3컵",
+    "note": null,
+    "group": "속"
+   },
+   {
+    "name": "넛멕 간 것",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": "속"
+   },
+   {
+    "name": "소금",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": "속"
+   },
+   {
+    "name": "버터",
+    "amount": "1작은술",
+    "note": null,
+    "group": "속"
+   },
+   {
+    "name": "레몬즙",
+    "amount": "1작은술",
+    "note": null,
+    "group": "속"
+   },
+   {
+    "name": "레몬 껍질 간 것",
+    "amount": "조금",
+    "note": null,
+    "group": "속"
+   },
+   {
+    "name": "파이 반죽",
+    "amount": "2장(아래·위)",
+    "note": "원문에 반죽 만드는 법은 실려 있지 않아요",
+    "group": "반죽"
+   }
+  ],
+  "steps": [
+   "파이 접시에 반죽 한 장을 깔아요.",
+   "사과 껍질을 벗기고 심을 빼 8등분해요.",
+   "접시 가장자리에서 1.3cm 안쪽부터 사과를 한 줄 둘러 가운데까지 채우고, 남은 사과를 위에 쌓아요.",
+   "설탕, 넛멕, 소금, 레몬즙, 레몬 껍질을 섞어 사과 위에 뿌리고 버터를 점점이 올려요.",
+   "아래 반죽 가장자리를 물로 적시고 윗 반죽을 덮어 가장자리를 눌러 붙여요.",
+   "180°C(보통 온도 오븐)에서 40~45분 구워요."
+  ],
+  "tips": [
+   "버터, 레몬즙, 레몬 껍질 없이도 맛있는 파이가 돼요.",
+   "넛멕 대신 계피를 써도 돼요.",
+   "말린 사과를 쓸 때는 하룻밤 찬물에 불려 써요."
+  ],
+  "original": {
+   "ingredients": [
+    "4 or 5 sour apples",
+    "⅓ cup sugar",
+    "¼ teaspoon grated nutmeg",
+    "⅛ teaspoon salt",
+    "1 teaspoon butter",
+    "1 teaspoon lemon juice",
+    "Few gratings lemon rind"
+   ],
+   "steps": [
+    "Line pie plate with paste. Pare, core, and cut the apples into eighths, put row around plate one-half inch from edge, and work towards centre until plate is covered; then pile on remainder. Mix sugar, nutmeg, salt, lemon juice, and grated rind, and sprinkle over apples. Dot over with butter. Wet edges of under crust, cover with upper crust, and press edges together.",
+    "Bake forty to forty-five minutes in moderate oven. A very good pie may be made without butter, lemon juice, and grated rind. Cinnamon may be substituted for nutmeg. Evaporated apples may be used in place of fresh fruit. If used, they should be soaked over night in cold water."
+   ]
+  }
+ },
+ {
+  "id": "pumpkin-pie",
+  "title_en": "Pumpkin Pie",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "펌킨파이(늙은호박 파이)",
+  "summary_ko": "쪄서 체에 내린 호박에 흑설탕, 계피, 생강, 달걀, 우유, 크림을 섞어 한 장의 크러스트에 구운 파이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "쪄서 체에 내린 호박",
+    "amount": "1과 1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "흑설탕",
+    "amount": "2/3컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "계피가루",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "생강가루",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀",
+    "amount": "2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "우유",
+    "amount": "1과 1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "크림",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "파이 반죽",
+    "amount": "1장",
+    "note": "원문에 반죽 만드는 법은 실려 있지 않아요",
+    "group": null
+   }
+  ],
+  "steps": [
+   "재료를 적힌 순서대로 넣어 섞어요.",
+   "파이 접시에 반죽을 깔고 가장자리를 세워요.",
+   "호박 반죽을 부어요.",
+   "처음에는 220°C(뜨거운 오븐)에서 구워 가장자리를 굳힌 뒤, 160°C 정도로 온도를 낮춰 가운데가 굳을 때까지 구워요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1½ cups steamed and strained pumpkin",
+    "⅔ cup brown sugar",
+    "1 teaspoon cinnamon",
+    "½ teaspoon ginger",
+    "½ teaspoon salt",
+    "2 eggs",
+    "1½ cups milk",
+    "½ cup cream"
+   ],
+   "steps": [
+    "Mix ingredients in order given and bake in one crust."
+   ]
+  }
+ },
+ {
+  "id": "squash-pie-i",
+  "title_en": "Squash Pie I",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "스쿼시 파이(서양호박 파이)",
+  "summary_ko": "쪄서 체에 내린 서양호박에 향신료, 달걀, 우유를 섞어 커스터드 파이처럼 구운 파이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "쪄서 체에 내린 서양호박(스쿼시)",
+    "amount": "1과 1/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "1/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "계피·생강·넛멕 중 하나",
+    "amount": "1/4작은술",
+    "note": "또는 레몬 익스트랙 1/2작은술",
+    "group": null
+   },
+   {
+    "name": "달걀",
+    "amount": "1개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "우유",
+    "amount": "7/8컵",
+    "note": "1컵에서 2큰술 뺀 양",
+    "group": null
+   },
+   {
+    "name": "파이 반죽",
+    "amount": "1장",
+    "note": "원문에 반죽 만드는 법은 실려 있지 않아요",
+    "group": null
+   }
+  ],
+  "steps": [
+   "설탕, 소금, 향신료(또는 레몬 익스트랙)를 섞어요.",
+   "호박, 살짝 푼 달걀을 넣고 우유를 조금씩 넣어 섞어요.",
+   "파이 접시에 반죽을 깔고 가장자리를 세워요.",
+   "호박 반죽을 부어요.",
+   "처음에는 220°C(뜨거운 오븐)에서 구워 가장자리를 굳힌 뒤, 160°C 정도로 온도를 낮춰 가운데가 굳을 때까지 구워요."
+  ],
+  "tips": [
+   "더 진하게 만들려면 호박 1컵, 우유와 크림 1/2컵씩, 달걀노른자 1개를 더 넣어요."
+  ],
+  "original": {
+   "ingredients": [
+    "1¼ cups steamed and strained squash",
+    "¼ cup sugar",
+    "½ teaspoon salt",
+    "¼ teaspoon cinnamon, ginger, nutmeg, or",
+    "½ teaspoon lemon extract",
+    "1 egg",
+    "⅞ cup milk"
+   ],
+   "steps": [
+    "Mix sugar, salt, and spice or extract, add squash, egg slightly beaten, and milk gradually. Bake in one crust, following directions for Custard Pie. If a richer pie is desired, use one cup squash, one-half cup each of milk and cream, and an additional egg yolk."
+   ]
+  }
+ },
+ {
+  "id": "blueberry-pie",
+  "title_en": "Blueberry Pie",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "블루베리 파이",
+  "summary_ko": "밀가루를 살짝 묻힌 블루베리에 설탕과 소금을 뿌리고 위아래 크러스트로 감싸 구운 파이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "블루베리",
+    "amount": "2와 1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "조금",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "파이 반죽",
+    "amount": "2장(아래·위)",
+    "note": "원문에 반죽 만드는 법은 실려 있지 않아요",
+    "group": null
+   }
+  ],
+  "steps": [
+   "깊은 파이 접시에 반죽 한 장을 깔아요.",
+   "밀가루를 살짝 묻힌 블루베리를 채워요.",
+   "설탕과 소금을 뿌리고 윗 반죽을 덮어요.",
+   "180°C(보통 온도 오븐)에서 45~50분 구워요."
+  ],
+  "tips": [
+   "단맛의 3분의 1은 당밀로, 나머지는 설탕으로 내도 좋아요.",
+   "씨를 뺀 청포도 6알을 잘게 썰어 넣으면 맛이 훨씬 좋아지고, 허클베리로 만들 때 특히 잘 어울려요."
+  ],
+  "original": {
+   "ingredients": [
+    "2½ cups berries",
+    "Flour",
+    "½ cup sugar",
+    "⅛ teaspoon salt"
+   ],
+   "steps": [
+    "Line a deep plate with Plain Paste, fill with berries slightly dredged with flour; sprinkle with sugar and salt, cover, and bake forty-five to fifty minutes in a moderate oven. For sweetening, some prefer to use one-third molasses, the remaining two-thirds to be sugar. Six green grapes (from which seeds have been removed) cut in small pieces much improve the flavor, particularly where huckleberries are used in place of blueberries."
+   ]
+  }
+ },
+ {
+  "id": "cranberry-pie",
+  "title_en": "Cranberry Pie",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "크랜베리 파이",
+  "summary_ko": "설탕과 함께 끓인 크랜베리를 크러스트에 담고 반죽 띠를 엇갈려 얹어 구운 파이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "크랜베리",
+    "amount": "1과 1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "물",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "3/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "파이 반죽",
+    "amount": "1장 + 테두리와 띠용",
+    "note": "원문에 반죽 만드는 법은 실려 있지 않아요",
+    "group": null
+   }
+  ],
+  "steps": [
+   "냄비에 크랜베리, 물, 설탕을 순서대로 넣고 10분 끓인 뒤 식혀요.",
+   "파이 접시에 반죽을 깔고 가장자리에 반죽 테두리를 둘러요.",
+   "크랜베리를 채우고 위에 반죽 띠를 엇갈려 얹어요.",
+   "오븐에서 크러스트가 노릇해질 때까지 구워요(온도와 시간은 원문에 없어요)."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1½ cups cranberries",
+    "½ cup water",
+    "¾ cup sugar"
+   ],
+   "steps": [
+    "Put ingredients in saucepan in order given, and cook ten minutes; cool, and bake in one crust, with a rim, and strips across the top."
+   ]
+  }
+ },
+ {
+  "id": "custard-pie",
+  "title_en": "Custard Pie",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "커스터드 파이",
+  "summary_ko": "달걀, 설탕, 우유를 섞어 크러스트에 붓고 넛멕을 뿌려 처음엔 뜨겁게, 나중엔 낮은 온도로 구운 파이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "달걀",
+    "amount": "2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "3큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "우유",
+    "amount": "1과 1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "넛멕",
+    "amount": "조금",
+    "note": "갈아서",
+    "group": null
+   },
+   {
+    "name": "파이 반죽",
+    "amount": "1장",
+    "note": "원문에 반죽 만드는 법은 실려 있지 않아요",
+    "group": null
+   }
+  ],
+  "steps": [
+   "달걀을 살짝 풀고 설탕, 소금, 우유를 넣어요.",
+   "파이 접시에 반죽을 깔고 주름 잡은 테두리를 세워요.",
+   "달걀물을 체에 걸러 붓고 넛멕을 조금 갈아 뿌려요.",
+   "처음에는 220°C(뜨거운 오븐)에서 구워 가장자리를 굳힌 뒤, 160°C 정도로 온도를 낮춰 가운데가 굳을 때까지 구워요."
+  ],
+  "tips": [
+   "달걀과 우유를 섞은 것은 낮은 온도에서 익혀야 해서, 테두리가 굳으면 온도를 낮춰요."
+  ],
+  "original": {
+   "ingredients": [
+    "2 eggs",
+    "3 tablespoons sugar",
+    "⅛ teaspoon salt",
+    "1½ cups milk",
+    "Few gratings nutmeg"
+   ],
+   "steps": [
+    "Beat eggs slightly, add sugar, salt, and milk. Line plate with paste, and build up a fluted rim. Strain in the mixture and sprinkle with few gratings nutmeg. Bake in quick oven at first to set rim, decrease the heat afterwards, as egg and milk in combination need to be cooked at low temperature."
+   ]
+  }
+ },
+ {
+  "id": "hot-water-gingerbread",
+  "title_en": "Hot Water Gingerbread",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "핫 워터 진저브레드(생강 당밀 케이크)",
+  "summary_ko": "당밀에 끓는 물을 섞고 생강을 넣어 얕은 팬에 구운 부드러운 생강 케이크다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "당밀",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "끓는 물",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "2와 1/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "베이킹소다",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "생강가루",
+    "amount": "1과 1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "녹인 버터",
+    "amount": "4큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "조금",
+    "note": "팬에 바르는 용",
+    "group": null
+   }
+  ],
+  "steps": [
+   "당밀에 끓는 물을 넣어요.",
+   "가루 재료를 섞어 체에 친 뒤 당밀과 합쳐요.",
+   "녹인 버터를 넣고 힘차게 저어요.",
+   "버터 바른 얕은 팬에 붓고 180°C(보통 온도 오븐)에서 25분 구워요."
+  ],
+  "tips": [
+   "닭기름을 녹여 맑게 거른 것을 버터 대신 써도 아주 좋아요."
+  ],
+  "original": {
+   "ingredients": [
+    "1 cup molasses",
+    "½ cup boiling water",
+    "2¼ cups flour",
+    "1 teaspoon soda",
+    "1½ teaspoons ginger",
+    "½ teaspoon salt",
+    "4 tablespoons melted butter"
+   ],
+   "steps": [
+    "Add water to molasses. Mix and sift dry ingredients, combine mixtures, add butter, and beat vigorously. Pour into a buttered shallow pan, and bake twenty-five minutes in a moderate oven. Chicken fat dried out and clarified furnishes an excellent shortening, and may be used in place of butter."
+   ]
+  }
+ },
+ {
+  "id": "molasses-cookies",
+  "title_en": "Molasses Cookies",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "당밀 쿠키",
+  "summary_ko": "끓인 당밀에 쇼트닝과 생강을 넣은 반죽을 차게 식혀 얇게 밀어 찍어 구운 쿠키다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "당밀",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "쇼트닝",
+    "amount": "1/2컵",
+    "note": "버터와 라드를 섞은 것",
+    "group": null
+   },
+   {
+    "name": "빵용 밀가루(강력분)",
+    "amount": "2와 1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "생강가루",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "베이킹소다",
+    "amount": "1큰술",
+    "note": "원문 분량 그대로",
+    "group": null
+   },
+   {
+    "name": "따뜻한 우유",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "조금",
+    "note": "팬에 바르는 용",
+    "group": null
+   }
+  ],
+  "steps": [
+   "당밀을 끓어오를 때까지 데워요.",
+   "쇼트닝, 생강가루, 따뜻한 우유에 녹인 베이킹소다, 소금, 밀가루를 넣어 섞어요.",
+   "반죽을 충분히 차게 식혀요.",
+   "반죽의 4분의 1을 밀가루 뿌린 작업대에 올려 최대한 얇게 밀어요.",
+   "밀가루를 묻힌 작은 원형 커터로 찍어 버터 바른 팬에 촘촘히 놓아요.",
+   "180°C(보통 온도 오븐)에서 구워요(시간은 원문에 없어요).",
+   "자투리는 모아 다음 반죽과 함께 밀어요."
+  ],
+  "tips": [
+   "밀어 펴는 동안 남은 반죽 그릇은 시원한 곳에 둬요. 반죽이 따뜻해지면 밀가루를 더 넣게 되어 쿠키가 바삭하지 않고 딱딱해져요."
+  ],
+  "original": {
+   "ingredients": [
+    "1 cup molasses",
+    "½ cup shortening, butter and lard mixed",
+    "2½ cups bread flour",
+    "1 tablespoon ginger",
+    "1 tablespoon soda",
+    "2 tablespoons warm milk",
+    "1 teaspoon salt",
+    "(Ginger Snaps) 1 cup molasses",
+    "(Ginger Snaps) ½ cup shortening",
+    "(Ginger Snaps) 3¼ cups flour",
+    "(Ginger Snaps) ½ teaspoon soda",
+    "(Ginger Snaps) 1 tablespoon ginger",
+    "(Ginger Snaps) 1½ teaspoons salt"
+   ],
+   "steps": [
+    "Heat molasses to boiling-point, add shortening, ginger, soda dissolved in warm milk, salt, and flour. Proceed as for Ginger Snaps.",
+    "[Referenced recipe: Ginger Snaps] Heat molasses to boiling-point and pour over shortening. Add dry ingredients mixed and sifted. Chill thoroughly. Toss one-fourth of mixture on a floured board and roll as thinly as possible; shape with a small round cutter, first dipped in flour. Place near together on a buttered sheet and bake in a moderate oven. Gather up the trimmings and roll with another portion of dough. During rolling, the bowl containing mixture should be kept in a cool place, or it will be necessary to add more flour to dough, which makes cookies hard rather than crisp and short."
+   ]
+  }
+ },
+ {
+  "id": "hermits",
+  "title_en": "Hermits",
+  "skip": true,
+  "skipReason": "굽는 방법(온도·시간)이 없고 두께를 ‘바닐라 웨이퍼’ 레시피에 기대나 그 레시피가 실려 있지 않음",
+  "title_ko": null,
+  "summary_ko": null,
+  "servings": null,
+  "course": null,
+  "category": null,
+  "cookingMethod": null,
+  "adultOnly": false,
+  "ingredients": [],
+  "steps": [],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "⅓ cup butter",
+    "⅔ cup sugar",
+    "1 egg",
+    "2 tablespoons milk",
+    "1¾ cups flour",
+    "2 teaspoons baking powder",
+    "⅓ cup raisins, stoned and cut in small pieces",
+    "½ teaspoon cinnamon",
+    "¼ teaspoon clove",
+    "¼ teaspoon mace",
+    "¼ teaspoon nutmeg"
+   ],
+   "steps": [
+    "Cream the butter, add sugar gradually, then raisins, egg well beaten, and milk. Mix and sift dry ingredients and add to first mixture. Roll mixture a little thicker than for Vanilla Wafers."
+   ]
+  }
+ },
+ {
+  "id": "brownies",
+  "title_en": "Brownies",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "브라우니",
+  "summary_ko": "설탕, 버터, 달걀, 무가당 초콜릿, 호두를 섞어 작은 정사각 틀에 구워 길게 썬 초콜릿 과자다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "설탕",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "녹인 버터",
+    "amount": "1/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀",
+    "amount": "1개",
+    "note": "풀지 않은 것",
+    "group": null
+   },
+   {
+    "name": "무가당 초콜릿",
+    "amount": "2조각(약 56g)",
+    "note": "녹인 것",
+    "group": null
+   },
+   {
+    "name": "바닐라 익스트랙",
+    "amount": "3/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "호두",
+    "amount": "1/2컵",
+    "note": "잘게 썬 것",
+    "group": null
+   }
+  ],
+  "steps": [
+   "재료를 적힌 순서대로 넣어 섞어요.",
+   "18cm 정사각 틀에 유산지를 깔아요.",
+   "반죽을 고르게 펴 160°C(낮은 온도 오븐)에서 구워요(시간은 원문에 없어요).",
+   "오븐에서 꺼내자마자 틀에서 뒤집어 빼고 종이를 벗긴 뒤, 잘 드는 칼로 길게 썰어요."
+  ],
+  "tips": [
+   "꺼내자마자 하지 않으면 종이가 들러붙어 모양 있게 자를 수 없어요."
+  ],
+  "original": {
+   "ingredients": [
+    "1 cup sugar",
+    "¼ cup melted butter",
+    "1 egg, unbeaten",
+    "2 squares Baker’s chocolate, melted",
+    "¾ teaspoon vanilla",
+    "½ cup flour",
+    "½ cup walnut meats, cut in pieces"
+   ],
+   "steps": [
+    "Mix ingredients in order given. Line a seven-inch square pan with paraffine paper. Spread mixture evenly in pan and bake in a slow oven. As soon as taken from oven turn from pan, remove paper, and cut cake in strips, using a sharp knife. If these directions are not followed paper will cling to cake, and it will be impossible to cut it in shapely pieces."
+   ]
+  }
+ },
+ {
+  "id": "election-cake",
+  "title_en": "Election Cake",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "일렉션 케이크(빵 반죽으로 만든 과일 케이크)",
+  "summary_ko": "발효된 빵 반죽에 버터, 흑설탕, 건포도, 무화과, 향신료를 섞어 한 번 더 부풀려 구운 케이크다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "버터",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "발효된 빵 반죽",
+    "amount": "1컵",
+    "note": "이스트로 부풀린 빵 반죽",
+    "group": null
+   },
+   {
+    "name": "달걀",
+    "amount": "1개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "흑설탕",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "사워밀크(우유에 식초를 조금 넣어 10분 둔 것)",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "건포도",
+    "amount": "2/3컵",
+    "note": "씨를 빼고 썬 것",
+    "group": null
+   },
+   {
+    "name": "말린 무화과",
+    "amount": "8개",
+    "note": "곱게 다진 것",
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "1과 1/4컵",
+    "note": "그중 2큰술은 과일에 묻히는 용",
+    "group": null
+   },
+   {
+    "name": "베이킹소다",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "계피가루",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "정향가루",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "메이스",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "넛멕",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "조금",
+    "note": "틀에 바르는 용",
+    "group": null
+   },
+   {
+    "name": "보일드 밀크 프로스팅",
+    "amount": "적당량",
+    "note": "만드는 법은 원문에 실려 있지 않아요",
+    "group": null
+   }
+  ],
+  "steps": [
+   "빵 반죽에 버터를 손으로 주물러 섞어요.",
+   "잘 푼 달걀, 흑설탕, 사워밀크를 넣어요.",
+   "밀가루 2큰술을 묻힌 건포도와 무화과를 넣어요.",
+   "남은 밀가루를 베이킹소다, 향신료, 소금과 섞어 체에 쳐서 넣어요.",
+   "버터를 넉넉히 바른 식빵 틀에 담고 덮어서 1시간 15분 부풀려요.",
+   "160°C(낮은 온도 오븐)에서 1시간 구워요.",
+   "보일드 밀크 프로스팅을 덮어요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "½ cup butter",
+    "1 cup bread dough",
+    "1 egg",
+    "1 cup brown sugar",
+    "½ cup sour milk",
+    "⅔ cup raisins seeded, and cut in pieces",
+    "8 finely chopped figs",
+    "1¼ cups flour",
+    "½ teaspoon soda",
+    "1 teaspoon cinnamon",
+    "¼ teaspoon clove",
+    "¼ teaspoon mace",
+    "¼ teaspoon nutmeg",
+    "1 teaspoon salt"
+   ],
+   "steps": [
+    "Work butter into dough, using the hand. Add egg well beaten, sugar, milk, fruit dredged with two tablespoons flour, and flour mixed and sifted with remaining ingredients. Put into a well-buttered bread pan, cover, and let rise one and one-fourth hours. Bake one hour in a slow oven. Cover with Boiled Milk Frosting."
+   ]
+  }
+ },
+ {
+  "id": "devils-food-cake-i",
+  "title_en": "Devil’s Food Cake I",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "데블스 푸드 케이크(초콜릿 케이크)",
+  "summary_ko": "노른자와 흰자를 따로 거품 내고 녹인 초콜릿을 섞어 엔젤케이크 틀에 구운 진한 초콜릿 케이크다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "버터",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀노른자",
+    "amount": "4개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "우유",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "2와 1/3컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "베이킹파우더",
+    "amount": "4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀흰자",
+    "amount": "4개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "무가당 초콜릿",
+    "amount": "2조각(약 56g)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "바닐라 익스트랙",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "화이트 마운틴 크림(흰 머랭 프로스팅)",
+    "amount": "적당량",
+    "note": "만드는 법은 원문에 실려 있지 않아요",
+    "group": null
+   }
+  ],
+  "steps": [
+   "버터를 크림처럼 풀고 설탕 절반을 조금씩 넣어요.",
+   "노른자를 걸쭉하고 레몬색이 날 때까지 풀고, 남은 설탕을 조금씩 넣어요.",
+   "두 가지를 합쳐요.",
+   "밀가루와 베이킹파우더를 섞어 체에 친 뒤 우유와 번갈아 넣어요.",
+   "단단하게 거품 낸 흰자, 녹인 초콜릿, 바닐라를 넣어요.",
+   "가운데에 기둥이 있는 엔젤케이크 틀에 담아 45~50분 구워요(온도는 원문에 없어요).",
+   "화이트 마운틴 크림을 덮어요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "½ cup butter",
+    "2 cups sugar",
+    "Yolks 4 eggs",
+    "1 cup milk",
+    "2⅓ cups flour",
+    "4 teaspoons baking powder",
+    "Whites 4 eggs",
+    "2 squares chocolate",
+    "½ teaspoon vanilla"
+   ],
+   "steps": [
+    "Cream the butter, and add gradually one-half the sugar. Beat yolks of eggs until thick and lemon-colored, and add gradually remaining sugar. Combine mixtures, and add alternately milk and flour mixed and sifted with baking powder; then add whites of eggs beaten stiff, chocolate melted, and vanilla. Bake forty-five to fifty minutes in an angel cake pan. Cover with White Mountain Cream (see p. 528)."
+   ]
+  }
+ },
+ {
+  "id": "washington-pie",
+  "title_en": "Washington Pie",
+  "skip": true,
+  "skipReason": "참조로 붙은 ‘크림 파이’가 파이 크러스트에 크림 필링(미포함)을 넣는 다른 레시피라, ‘같은 방법으로 섞어 굽는다’는 반죽 재료·분량을 알 수 없음",
+  "title_ko": null,
+  "summary_ko": null,
+  "servings": null,
+  "course": null,
+  "category": null,
+  "cookingMethod": null,
+  "adultOnly": false,
+  "ingredients": [],
+  "steps": [],
+  "tips": [],
+  "original": {
+   "ingredients": [],
+   "steps": [
+    "Mix and bake same as Cream Pie. Put raspberry jam or jelly between layers and sprinkle top with powdered sugar.",
+    "[Referenced recipe: Cream Pie] Bake three crusts on separate pie plates. Put together with Cream Filling and dust over with powdered sugar. If allowed to stand after filling for any length of time, the pastry will soften."
+   ]
+  }
+ },
+ {
+  "id": "angel-cake",
+  "title_en": "Angel Cake",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "엔젤 케이크",
+  "summary_ko": "달걀흰자 8개를 단단히 거품 내 설탕과 밀가루만 섞어 버터 바르지 않은 틀에 구운 하얀 케이크다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "달걀흰자",
+    "amount": "8개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "주석산(크림 오브 타르타르)",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "3/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "바닐라 익스트랙",
+    "amount": "3/4작은술",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "흰자를 거품이 일 때까지 저어요.",
+   "주석산을 넣고 단단해질 때까지 계속 저은 뒤 설탕을 조금씩 넣어요.",
+   "밀가루와 소금을 섞어 네 번 체에 친 다음 거품에 살살 섞고 바닐라를 넣어요.",
+   "버터를 바르지 않은 엔젤케이크 틀에 담아 45~50분 구워요(온도는 원문에 없어요).",
+   "케이크가 부풀고 갈색이 나기 시작하면 버터 바른 종이로 덮어요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "Whites 8 eggs",
+    "1 teaspoon cream of tartar",
+    "1 cup sugar",
+    "¾ cup flour",
+    "¼ teaspoon salt",
+    "¾ teaspoon vanilla"
+   ],
+   "steps": [
+    "Beat whites of eggs until frothy; add cream of tartar, and continue beating until eggs are stiff; then add sugar gradually. Fold in flour mixed with salt and sifted four times, and add vanilla. Bake forty-five to fifty minutes in an unbuttered angel-cake pan. After cake has risen and begins to brown, cover with a buttered paper."
+   ]
+  }
+ },
+ {
+  "id": "jelly-roll",
+  "title_en": "Jelly Roll",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "젤리 롤(잼 롤케이크)",
+  "summary_ko": "얇게 구운 스펀지 시트에 잼을 발라 뜨거울 때 재빨리 말아 만든 롤케이크다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "달걀",
+    "amount": "3개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "우유",
+    "amount": "1/2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "베이킹파우더",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "녹인 버터",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "잼 또는 젤리",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "슈거파우더",
+    "amount": "조금",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "조금",
+    "note": "팬에 바르는 용",
+    "group": null
+   }
+  ],
+  "steps": [
+   "달걀을 거품이 나게 풀고 설탕을 조금씩 넣은 뒤 우유를 넣어요.",
+   "밀가루, 베이킹파우더, 소금을 섞어 체에 쳐서 넣고 녹인 버터를 넣어요.",
+   "넓은 오븐 팬 바닥에 종이를 깔고 종이와 팬 옆면에 버터를 발라요.",
+   "반죽을 팬 바닥에 고르게 펴요.",
+   "180°C(보통 온도 오븐)에서 12분 구워요.",
+   "꺼내서 슈거파우더를 뿌린 종이 위에 뒤집어 놓고 바닥 종이를 재빨리 벗겨요.",
+   "네 가장자리를 얇게 잘라 내요.",
+   "잘 펴지도록 저어 둔 잼을 바르고 말아요.",
+   "다 말면 종이로 감싸 모양을 잡아요."
+  ],
+  "tips": [
+   "빨리 작업해야 말 때 케이크가 갈라지지 않아요."
+  ],
+  "original": {
+   "ingredients": [
+    "3 eggs",
+    "1 cup sugar",
+    "½ tablespoon milk",
+    "1 teaspoon baking powder",
+    "¼ teaspoon salt",
+    "1 cup flour",
+    "1 tablespoon melted butter"
+   ],
+   "steps": [
+    "Beat egg until light, add sugar gradually, milk, flour mixed and sifted with baking powder and salt, then butter. Line the bottom of a dripping-pan with paper; butter paper and sides of pan. Cover bottom of pan with mixture, and spread evenly. Bake twelve minutes in a moderate oven. Take from oven and turn on a paper sprinkled with powdered sugar. Quickly remove paper, and cut off a thin strip from sides and ends of cake. Spread with jelly or jam which has been beaten to consistency to spread easily, and roll. After cake has been rolled, roll paper around cake that it may better keep in shape. The work must be done quickly, or cake will crack in rolling."
+   ]
+  }
+ },
+ {
+  "id": "baked-alaska",
+  "title_en": "Baked Alaska",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "베이크드 알래스카(머랭 아이스크림 케이크)",
+  "summary_ko": "스펀지케이크 위에 아이스크림을 얹고 머랭으로 덮어 뜨거운 오븐에서 겉만 재빨리 구운 디저트다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "달걀흰자",
+    "amount": "6개",
+    "note": null,
+    "group": "머랭"
+   },
+   {
+    "name": "슈거파우더",
+    "amount": "6큰술",
+    "note": null,
+    "group": "머랭"
+   },
+   {
+    "name": "레몬즙 또는 바닐라 익스트랙",
+    "amount": "레몬즙 1과 1/2큰술 또는 바닐라 3/4작은술",
+    "note": "머랭 I의 비율(흰자 2개당 레몬즙 1/2큰술 또는 바닐라 1/4작은술)대로 늘린 양",
+    "group": "머랭"
+   },
+   {
+    "name": "벽돌형 아이스크림",
+    "amount": "2쿼트(약 1.9L)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "얇은 스펀지케이크",
+    "amount": "1장",
+    "note": "아이스크림보다 사방 1.3cm 넓은 것",
+    "group": null
+   }
+  ],
+  "steps": [
+   "흰자를 단단하게 거품 내고 슈거파우더를 조금씩 넣으며 계속 저은 뒤 레몬즙이나 바닐라를 넣어 머랭을 만들어요.",
+   "나무판에 흰 종이를 깔고 스펀지케이크를 올려요.",
+   "아이스크림을 케이크 위에 엎어 놓아요. 케이크가 아이스크림보다 사방 1.3cm씩 나와 있어야 해요.",
+   "머랭으로 전체를 덮고 매끈하게 펴요.",
+   "판째 오븐 선반에 올려 220°C(뜨거운 오븐)에서 재빨리 노릇하게 구워요.",
+   "종이에서 밀어 아이스크림 접시에 옮겨 담아요."
+  ],
+  "tips": [
+   "나무판, 종이, 케이크, 머랭이 열을 잘 전하지 않아 아이스크림이 녹지 않아요.",
+   "머랭의 달걀흰자가 거의 익지 않으니 살균 달걀을 쓰는 것이 안전해요."
+  ],
+  "original": {
+   "ingredients": [
+    "Whites 6 eggs",
+    "6 tablespoons powdered sugar",
+    "2 quart brick of ice cream",
+    "Thin sheet sponge cake",
+    "(Meringue I) Whites 2 eggs",
+    "(Meringue I) 2 tablespoons powdered sugar",
+    "(Meringue I) ½ tablespoon lemon juice or",
+    "(Meringue I) ¼ teaspoon vanilla"
+   ],
+   "steps": [
+    "Make meringue of eggs and sugar as in Meringue I, cover a board with white paper, lay on sponge cake, turn ice cream on cake (which should extend one-half inch beyond cream), cover with meringue, and spread smoothly. Place on oven grate and brown quickly in hot oven. The board, paper, cake, and meringue are poor conductors of heat, and prevent the cream from melting. Slip from paper on ice cream platter.",
+    "[Referenced recipe: Meringue I] Beat whites until stiff, add sugar gradually and continue beating, then add flavoring."
+   ]
+  }
+ },
+ {
+  "id": "vanilla-ice-cream-i-philadelphia",
+  "title_en": "Vanilla Ice Cream I (Philadelphia)",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "바닐라 아이스크림(필라델피아식)",
+  "summary_ko": "달걀 없이 크림, 설탕, 바닐라만 섞어 얼린 아이스크림이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "묽은 크림(라이트 크림)",
+    "amount": "1쿼트(약 950ml)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "3/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "바닐라 익스트랙",
+    "amount": "1과 1/2큰술",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "크림, 설탕, 바닐라를 섞어 설탕을 녹여요.",
+   "아이스크림 기계(또는 얼음과 소금을 채운 아이스크림 통)에 넣어 얼려요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1 quart thin cream",
+    "¾ cup sugar",
+    "1½ tablespoons vanilla"
+   ],
+   "steps": [
+    "Mix ingredients, and freeze."
+   ]
+  }
+ },
+ {
+  "id": "sugared-popped-corn",
+  "title_en": "Sugared Popped Corn",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "설탕 팝콘",
+  "summary_ko": "버터와 흑설탕으로 끓인 시럽을 팝콘에 부어 알알이 입힌 간식이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "튀긴 팝콘",
+    "amount": "2쿼트(약 1.9L)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "흑설탕",
+    "amount": "2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "물",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "냄비에 버터를 녹이고 흑설탕과 물을 넣어요.",
+   "끓어오르면 16분 끓여요.",
+   "팝콘에 붓고 알알이 설탕이 고루 입혀질 때까지 저어요."
+  ],
+  "tips": [
+   "시럽이 아주 뜨거우니 화상에 주의해요."
+  ],
+  "original": {
+   "ingredients": [
+    "2 quarts popped corn",
+    "2 tablespoons butter",
+    "2 cups brown sugar",
+    "½ cup water"
+   ],
+   "steps": [
+    "Put butter in saucepan, and when melted add sugar and water. Bring to boiling-point, and let boil sixteen minutes. Pour over corn, and stir until every kernel is well coated with sugar."
+   ]
+  }
+ },
+ {
+  "id": "molasses-candy",
+  "title_en": "Molasses Candy",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "당밀 캔디(잡아당겨 만드는 당밀 사탕)",
+  "summary_ko": "당밀과 설탕, 버터를 졸여 식초를 넣고 손으로 잡아당겨 밝은 색이 나게 만든 사탕이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "당밀",
+    "amount": "2컵",
+    "note": "원문 ‘포르토리코 당밀’",
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "2/3컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "3큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "식초",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "조금",
+    "note": "팬과 접시에 바르는 용",
+    "group": null
+   }
+  ],
+  "steps": [
+   "냄비에 버터를 넣고 불에 올려 녹이고, 당밀과 설탕을 넣어요.",
+   "설탕이 녹을 때까지 저어요.",
+   "끓기 시작하면 처음에는 젓지 않아도 되지만, 거의 다 졸았을 때는 계속 저어요.",
+   "조금 떠서 찬물에 떨어뜨렸을 때 바삭하게 부서질 만큼 굳으면 다 된 거예요.",
+   "불에서 내리기 직전에 식초를 넣어요.",
+   "버터를 넉넉히 바른 팬에 부어요.",
+   "만질 수 있을 만큼 식으면 손끝과 엄지 끝으로만 잡아(손안에 꽉 쥐지 않고) 구멍이 송송 나고 밝은 색이 될 때까지 잡아당겨요.",
+   "큰 가위나 잘 드는 칼로 작게 잘라, 버터를 살짝 바른 접시에 놓고 식혀요."
+  ],
+  "tips": [
+   "둥근 바닥의 무쇠 냄비나 구리 냄비가 가장 좋고, 구리 냄비가 없으면 법랑 냄비가 좋아요.",
+   "졸인 시럽은 매우 뜨거우니 잡아당길 때 충분히 식었는지 확인하고 화상에 주의해요."
+  ],
+  "original": {
+   "ingredients": [
+    "2 cups Porto Rico molasses",
+    "⅔ cup sugar",
+    "3 tablespoons butter",
+    "1 tablespoon vinegar"
+   ],
+   "steps": [
+    "An iron kettle with a rounding bottom (Scotch kettle) or copper kettle is best for candy making. If one has no copper kettle, a granite kettle is best for sugar candies.",
+    "Put butter in kettle, place over fire, and when melted, add molasses and sugar. Stir until sugar is dissolved. During the first of the boiling stirring is unnecessary, but when nearly cooked, it should be constantly stirred. Boil until, when tried in cold water, mixture will become brittle. Add vinegar just before taking from fire. Pour into a well buttered pan. When cool enough to handle, pull until porous and light-colored, allowing candy to come in contact with tips of fingers and thumbs, not to be squeezed in the hand. Cut in small pieces, using large shears or a sharp knife, and then arrange on slightly buttered plates to cool."
+   ]
+  }
+ },
+ {
+  "id": "pralines",
+  "title_en": "Pralines",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "프랄린(메이플 피칸 캔디)",
+  "summary_ko": "설탕, 메이플시럽, 크림을 졸여 크림처럼 저은 뒤 피칸이나 히코리넛을 넣어 작게 떠 굳힌 사탕이다. 1910년 패니 파머의 『보스턴 요리학교 요리책』에 실린 레시피다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "슈거파우더",
+    "amount": "1과 7/8컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "메이플시럽",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "크림",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "히코리넛 또는 피칸",
+    "amount": "2컵",
+    "note": "잘게 썬 것",
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "조금",
+    "note": "종이나 틀에 바르는 용",
+    "group": null
+   }
+  ],
+  "steps": [
+   "슈거파우더, 메이플시럽, 크림을 끓여요.",
+   "조금 떠서 찬물에 떨어뜨렸을 때 말랑한 공 모양으로 뭉쳐지면 불에서 내려요.",
+   "크림처럼 될 때까지 저어요.",
+   "견과를 넣어요.",
+   "버터 바른 종이 위에 숟가락 끝으로 조금씩 떠 놓거나, 버터 바른 틀에 부어 굳힌 뒤 잘 드는 칼로 네모나게 잘라요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1⅞ cups powdered sugar",
+    "1 cup maple syrup",
+    "½ cup cream",
+    "2 cups hickory nut or pecan meat, cut in pieces"
+   ],
+   "steps": [
+    "Boil first three ingredients until, when tried in cold water, a soft ball may be formed. Remove from fire, and beat until of a creamy consistency; add nuts, and drop from tip of spoon in small piles on buttered paper, or mixture may be poured into a buttered tin and cut in squares, using a sharp knife."
+   ]
+  }
+ }
+]

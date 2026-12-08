@@ -1,0 +1,4423 @@
+[
+ {
+  "id": "20-minute-chicken-creole",
+  "title_en": "20-Minute Chicken Creole",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "20분 치킨 크리올(미국 남부식 토마토 닭고기 조림)",
+  "summary_ko": "매콤한 토마토소스에 닭가슴살과 채소를 넣어 빠르게 끓여 내는 미국 남부식 요리다. 기름을 따로 넣지 않고 소금도 아주 조금만 쓴다.",
+  "servings": 4,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "뼈와 껍질을 제거한 닭가슴살",
+    "amount": "340g",
+    "note": "가늘게 채 썰기",
+    "group": null
+   },
+   {
+    "name": "통조림 홀토마토",
+    "amount": "1컵",
+    "note": "잘게 썰기",
+    "group": null
+   },
+   {
+    "name": "칠리소스",
+    "amount": "1컵",
+    "note": "가능하면 가장 저염인 제품",
+    "group": null
+   },
+   {
+    "name": "청피망",
+    "amount": "1과 1/2컵",
+    "note": "씻어서 다지기",
+    "group": null
+   },
+   {
+    "name": "셀러리",
+    "amount": "1과 1/2컵",
+    "note": "씻어서 다지기",
+    "group": null
+   },
+   {
+    "name": "양파",
+    "amount": "1/4컵",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "마늘",
+    "amount": "1큰술",
+    "note": "다지기(2~3쪽)",
+    "group": null
+   },
+   {
+    "name": "생바질",
+    "amount": "1큰술",
+    "note": "씻어 물기를 닦고 다지기(말린 바질이면 1작은술)",
+    "group": null
+   },
+   {
+    "name": "생파슬리",
+    "amount": "1큰술",
+    "note": "씻어 물기를 닦고 다지기(말린 파슬리면 1작은술)",
+    "group": null
+   },
+   {
+    "name": "레드 페퍼 플레이크(굵은 고춧가루)",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "식용유 스프레이",
+    "amount": "",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "소테 팬에 식용유 스프레이를 뿌리고 센 불에서 달궈요.",
+   "달군 팬에 닭고기를 넣고 3~5분 저어 가며 익힌 뒤 불을 줄여요.",
+   "토마토(국물째), 칠리소스, 피망, 셀러리, 양파, 마늘, 바질, 파슬리, 레드 페퍼 플레이크, 소금을 넣어요. 센 불에서 끓어오르면 약불로 줄여요.",
+   "뚜껑을 덮고 10분 동안 뭉근히 끓여요."
+  ],
+  "tips": [
+   "밥 위에 얹어 먹으면 맛있어요."
+  ],
+  "original": {
+   "ingredients": [
+    "12 oz boneless, skinless chicken breast, cut into thin strips",
+    "1 C canned whole peeled tomatoes, chopped",
+    "1 C chili sauce (look for lowest sodium version)",
+    "1½ C green bell pepper, rinsed and chopped",
+    "1½ C celery, rinsed and chopped",
+    "¼ C onion, chopped",
+    "1 Tbsp garlic, minced (about 2–3 cloves)",
+    "1 Tbsp fresh basil, rinsed, dried, and chopped (or 1 tsp dried)",
+    "1 Tbsp fresh parsley, rinsed, dried, and chopped (or 1 tsp dried)",
+    "¼ tsp crushed red pepper",
+    "¼ tsp salt",
+    "Cooking spray"
+   ],
+   "steps": [
+    "Spray sauté pan with cooking spray. Preheat over high heat.",
+    "Cook chicken in hot sauté pan, stirring for 3–5 minutes. Reduce heat.",
+    "Add tomatoes with juice, chili sauce, green pepper, celery, onion, garlic, basil, parsley, crushed red pepper, and salt. Bring to boil over high heat, and then reduce heat to simmer.",
+    "Simmer, covered, for 10 minutes."
+   ]
+  }
+ },
+ {
+  "id": "alaska-salmon-salad",
+  "title_en": "Alaska Salmon Salad",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "알래스카 연어 샐러드",
+  "summary_ko": "익힌 연어를 잘게 풀어 쪽파, 셀러리, 무지방 요거트와 버무린 간단한 샐러드다. 반찬이나 샐러드로 먹거나 크래커에 발라 먹는다.",
+  "servings": 6,
+  "course": "SALAD",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "연어 필레",
+    "amount": "1토막(400g)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "쪽파",
+    "amount": "1/3컵",
+    "note": "송송 썰기",
+    "group": null
+   },
+   {
+    "name": "셀러리",
+    "amount": "1/3컵",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "무지방 플레인 요거트",
+    "amount": "1/3컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "레몬즙",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후춧가루",
+    "amount": "기호에 맞게",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "간하지 않은 생연어를 가장 두꺼운 부분이 포크로 쉽게 부서질 때까지 오븐에 구워요. 잘게 풀어 볼에 담고 차갑게 식혀요.",
+   "연어가 차가워지면 나머지 재료를 넣고 섞어요.",
+   "후추로 입맛에 맞게 간해요.",
+   "반찬이나 샐러드로 내거나, 파일럿 브레드(딱딱한 비스킷)나 무염 크래커에 발라 먹어요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1 fillet (14 oz) salmon",
+    "⅓ C chopped green onion",
+    "⅓ C chopped celery",
+    "⅓ C nonfat plain yogurt",
+    "1 Tbsp lemon juice",
+    "Ground black pepper, to taste"
+   ],
+   "steps": [
+    "Bake fresh, unsalted salmon (until it flakes easily with a fork in the thickest part). Flake, place in a bowl, and chill.",
+    "After salmon has chilled, stir in the remaining ingredients.",
+    "Season with black pepper to taste.",
+    "Serve as a side dish or salad, or spread on pilot bread or unsalted crackers."
+   ]
+  }
+ },
+ {
+  "id": "asian-style-steamed-salmon",
+  "title_en": "Asian-Style Steamed Salmon",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "아시아풍 연어찜",
+  "summary_ko": "저염 닭 육수에 표고버섯, 생강, 쪽파를 넣고 연어를 뚜껑 덮어 살짝 익혀 내는 요리다. 평일 저녁에 빠르게 만들 수 있다.",
+  "servings": 4,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "STEAM",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "저염 닭 육수",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "표고버섯 갓",
+    "amount": "1/2컵",
+    "note": "씻어서 썰기(말린 표고로 대체 가능)",
+    "group": null
+   },
+   {
+    "name": "생강",
+    "amount": "2큰술",
+    "note": "다지기(생강가루면 2작은술)",
+    "group": null
+   },
+   {
+    "name": "쪽파",
+    "amount": "1/4컵",
+    "note": "씻어서 송송 썰기",
+    "group": null
+   },
+   {
+    "name": "저염 간장",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "참기름",
+    "amount": "1큰술",
+    "note": "선택",
+    "group": null
+   },
+   {
+    "name": "연어 필레",
+    "amount": "340g",
+    "note": "4토막(각 85g)으로 자르기",
+    "group": null
+   }
+  ],
+  "steps": [
+   "넓고 얕은 큰 소테 팬에 닭 육수, 표고버섯, 생강, 쪽파, 간장, 참기름(선택)을 넣어요. 센 불에서 끓어오르면 불을 줄여 2~3분 뭉근히 끓여요.",
+   "연어를 넣고 꼭 맞는 뚜껑을 덮어요. 약불에서 4~5분, 가장 두꺼운 부분이 포크로 쉽게 부서질 때까지 은근히 익혀요(속 온도 최소 63°C).",
+   "연어 한 토막에 국물 1/4컵을 곁들여 내요."
+  ],
+  "tips": [
+   "밥을 곁들여 보세요."
+  ],
+  "original": {
+   "ingredients": [
+    "1 C low-sodium chicken broth",
+    "½ C shiitake mushroom caps, rinsed and sliced (or substitute dried shiitake mushrooms)",
+    "2 Tbsp fresh ginger, minced (or 2 tsp ground)",
+    "¼ C scallions (green onions), rinsed and chopped",
+    "1 Tbsp lite soy sauce",
+    "1 Tbsp sesame oil (optional)",
+    "12 oz salmon fillet, cut into 4 portions (3 oz each)"
+   ],
+   "steps": [
+    "Combine chicken broth, mushroom caps, ginger, scallions, soy sauce, and sesame oil (optional) in a large, shallow sauté pan. Bring to a boil over high heat, then lower heat and simmer for 2–3 minutes.",
+    "Add salmon fillets, and cover with a tight-fitting lid. Cook gently over low heat for 4–5 minutes or until the salmon flakes easily with a fork in the thickest part (to a minimum internal temperature of 145 °F).",
+    "Serve one piece of salmon with ¼ cup of broth."
+   ]
+  }
+ },
+ {
+  "id": "asparagus-lemon-sauce",
+  "title_en": "Asparagus With Lemon Sauce",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "레몬 소스 아스파라거스",
+  "summary_ko": "찐 아스파라거스에 레몬 껍질과 즙, 마요네즈로 만든 소스를 뿌린 곁들임 요리다. 생선, 관자, 닭고기, 고기 요리와 잘 어울린다.",
+  "servings": 4,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "STEAM",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "아스파라거스(중간 굵기)",
+    "amount": "20대",
+    "note": "씻어서 밑동 다듬기",
+    "group": null
+   },
+   {
+    "name": "레몬",
+    "amount": "1개",
+    "note": "씻어 두기(껍질과 즙 사용)",
+    "group": null
+   },
+   {
+    "name": "저지방 마요네즈",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "말린 파슬리",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후춧가루",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/16작은술",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "뚜껑 있는 4쿼트(약 3.8L) 냄비에 물을 2.5cm 높이로 붓고 찜기를 넣은 뒤 아스파라거스를 올려요. 뚜껑을 덮고 센 불에서 끓어오르면 중불로 줄여요. 날카로운 칼로 쉽게 찔릴 때까지 5~10분 쪄요. 너무 오래 익히지 마세요.",
+   "아스파라거스가 익는 동안 작은 볼에 레몬 껍질을 갈아 넣어요. 레몬을 반으로 잘라 즙을 볼에 짜고, 숟가락 등으로 눌러 남은 즙을 짜낸 뒤 씨를 건져요. 마요네즈, 파슬리, 후추, 소금을 넣고 잘 섞어 두어요.",
+   "아스파라거스가 부드러워지면 냄비를 불에서 내려요. 아스파라거스를 그릇에 담고 레몬 소스를 고루 뿌려(1인분에 약 1과 1/2작은술) 내요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "20 medium asparagus spears, rinsed and trimmed",
+    "1 fresh lemon, rinsed (for peel and juice)",
+    "2 Tbsp reduced-fat mayonnaise",
+    "1 Tbsp dried parsley",
+    "⅛ tsp ground black pepper",
+    "1/16 tsp salt"
+   ],
+   "steps": [
+    "Place 1 inch of water in a 4-quart pot with a lid. Place a steamer basket inside the pot, and add asparagus. Cover and bring to a boil over high heat. Reduce heat to medium. Cook for 5–10 minutes, until asparagus is easily pierced with a sharp knife. Do not overcook.",
+    "While the asparagus cooks, grate the lemon zest into a small bowl. Cut the lemon in half and squeeze the juice into the bowl. Use the back of a spoon to press out extra juice and remove pits. Add mayonnaise, parsley, pepper, and salt. Stir well. Set aside.",
+    "When the asparagus is tender, remove the pot from the heat. Place asparagus spears in a serving bowl. Drizzle the lemon sauce evenly over the asparagus (about 1½ teaspoons per portion) and serve."
+   ]
+  }
+ },
+ {
+  "id": "autumn-salad",
+  "title_en": "Autumn Salad",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "가을 샐러드",
+  "summary_ko": "사과, 말린 크랜베리, 호두, 해바라기씨를 샐러드 채소와 섞어 라즈베리 드레싱으로 버무린 샐러드다. 전채나 곁들임으로 사계절 내내 낼 수 있다.",
+  "servings": 6,
+  "course": "SALAD",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "그래니 스미스 사과(풋사과)",
+    "amount": "1개",
+    "note": "씻어서 껍질째 얇게 썰기",
+    "group": null
+   },
+   {
+    "name": "레몬즙",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "모둠 샐러드 채소",
+    "amount": "1봉지(약 5컵)",
+    "note": "씻어 두기(좋아하는 상추로 대체 가능)",
+    "group": null
+   },
+   {
+    "name": "말린 크랜베리",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "호두",
+    "amount": "1/4컵",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "무염 해바라기씨",
+    "amount": "1/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "저지방 라즈베리 비네그레트 드레싱",
+    "amount": "1/3컵",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "사과 조각에 레몬즙을 뿌려요.",
+   "볼에 채소, 크랜베리, 사과, 호두, 해바라기씨를 섞어요.",
+   "라즈베리 비네그레트 드레싱을 넣고 샐러드가 살짝 덮일 정도로 버무려 내요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1 Granny Smith apple, rinsed and sliced thinly (with skin)",
+    "2 Tbsp lemon juice",
+    "1 bag mixed lettuce greens (or your favorite lettuce) (about 5 C), rinsed",
+    "½ C dried cranberries",
+    "¼ C walnuts, chopped",
+    "¼ C unsalted sunflower seeds",
+    "⅓ C low-fat raspberry vinaigrette dressing"
+   ],
+   "steps": [
+    "Sprinkle lemon juice on the apple slices.",
+    "Mix the lettuce, cranberries, apple, walnuts, and sunflower seeds in a bowl.",
+    "Toss with raspberry vinaigrette dressing, to lightly cover the salad, and serve."
+   ]
+  }
+ },
+ {
+  "id": "baby-spinach-golden-raisins-and",
+  "title_en": "Baby Spinach With Golden Raisins and Pine Nuts",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "골든 건포도와 잣을 곁들인 시금치볶음",
+  "summary_ko": "시금치를 물을 조금씩 넣어 가며 숨이 죽게 익힌 뒤 골든 건포도와 볶은 잣을 곁들인 요리다. 달콤한 건포도와 고소한 잣이 어우러진다.",
+  "servings": 4,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "STIR_FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "잣",
+    "amount": "4큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "시금치",
+    "amount": "2봉지(각 280g)",
+    "note": "씻어 두기",
+    "group": null
+   },
+   {
+    "name": "씨 없는 골든 건포도",
+    "amount": "2/3컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "넛메그 가루",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "중간 크기 코팅 팬에 잣을 넣고 센 불에서 저어 가며 볶아요. 노릇해지며 고소한 냄새가 나면 타기 전에 다른 그릇에 덜어 두어요.",
+   "팬을 다시 중강불에 올리고 물 1/4컵을 부어요. 끓기 시작하면 시금치를 한 줌 넣고 숨이 죽기 시작할 때까지만 저어 가며 익혀요. 익힌 시금치를 팬 한쪽으로 밀고 물 1/4컵과 시금치 한 줌을 더 넣어요. 시금치를 다 익힐 때까지 반복하고, 마지막 한 줌을 넣을 때 건포도도 함께 넣어요.",
+   "넛메그와 소금을 뿌리고, 시금치가 모두 숨이 죽고 건포도가 따뜻해질 때까지 저어 가며 익혀요.",
+   "불에서 내리고 남은 물기를 꼭 짜요. 시금치와 건포도를 1컵씩 그릇에 담고 잣을 올려요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "4 Tbsp pine nuts",
+    "2 bags (10 oz each) leaf spinach, rinsed",
+    "⅔ C golden seedless raisins",
+    "⅛ tsp ground nutmeg",
+    "⅛ tsp salt"
+   ],
+   "steps": [
+    "In a medium nonstick pan over high heat, cook and stir the pine nuts until they begin to brown lightly and smell toasted, but not burnt. Set the pine nuts aside in another dish.",
+    "Return the pan to the burner over medium-high heat. Add ¼ cup water. As it begins to boil, add a small handful of the spinach. Cook and stir just until it begins to wilt. Then push it to the side of the pan, and add another ¼ cup water and handful of spinach. Continue until all the spinach has been cooked, adding the raisins with the last handful of spinach.",
+    "Sprinkle with nutmeg and salt. Cook and stir until all the spinach is wilted and the raisins are warm.",
+    "Remove from heat. Press out excess water. Place 1 cup spinach and raisins in a serving bowl. Top with pine nuts."
+   ]
+  }
+ },
+ {
+  "id": "baked-french-fries",
+  "title_en": "Baked French Fries",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오븐 감자튀김",
+  "summary_ko": "감자를 양념에 버무리고 기름을 조금만 발라 오븐에 구운 감자튀김이다. 튀기지 않아도 바삭하다.",
+  "servings": 5,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "감자(큰 것)",
+    "amount": "4개(900g)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "얼음물",
+    "amount": "8컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "마늘 가루",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "양파 가루",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "백후추",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "올스파이스",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "레드 페퍼 플레이크",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "식용유",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "감자를 문질러 씻고 1.3cm 두께의 길쭉한 막대 모양으로 썰어요. 얼음물에 담가 덮은 뒤 1시간 이상 차게 두어요.",
+   "감자를 건져 물기를 꼼꼼히 닦아요. 오븐을 245°C로 예열해요.",
+   "비닐봉지에 마늘 가루, 양파 가루, 소금, 백후추, 올스파이스, 레드 페퍼 플레이크를 넣어요. 감자를 넣고 흔들어 양념을 골고루 묻혀요.",
+   "얕은 오븐 팬에 감자를 펼쳐 놓고 붓으로 기름을 발라요.",
+   "팬을 알루미늄 포일로 덮고 245°C에서 15분 구워요.",
+   "포일을 벗기고 노릇해질 때까지 15~20분 더 구워요. 중간중간 뒤집어 모든 면을 노릇하게 구워요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "4 large potatoes (2 lbs)",
+    "8 C ice water",
+    "1 tsp garlic powder",
+    "1 tsp onion powder",
+    "¼ tsp salt",
+    "1 tsp white pepper",
+    "¼ tsp allspice",
+    "1 tsp hot pepper flakes",
+    "1 Tbsp vegetable oil"
+   ],
+   "steps": [
+    "Scrub potatoes and cut them into long ½-inch strips. Place the strips in the ice water, cover, and chill for 1 hour or longer.",
+    "Remove potato strips and dry them thoroughly. Preheat oven to 475 °F.",
+    "Place garlic powder, onion powder, salt, white pepper, allspice, and pepper flakes in a plastic bag. Toss the potato strips in the spice mixture.",
+    "Put the potato strips in a shallow baking pan, and brush them with oil.",
+    "Cover the baking pan with aluminum foil, and bake at 475 °F for 15 minutes.",
+    "Remove the foil, and continue baking, uncovered, for an additional 15 to 20 minutes or until golden brown. Turn fries occasionally to brown on all sides."
+   ]
+  }
+ },
+ {
+  "id": "baked-salmon-dijon",
+  "title_en": "Baked Salmon Dijon",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "디종 머스터드 연어 오븐구이",
+  "summary_ko": "연어에 무지방 사워크림, 딜, 디종 머스터드로 만든 소스를 펴 바르고 오븐에 구운 요리다. 만들기 쉬워 온 가족이 즐기기 좋다.",
+  "servings": 6,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "무지방 사워크림",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "말린 딜",
+    "amount": "2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "쪽파",
+    "amount": "3큰술",
+    "note": "씻어서 잘게 송송 썰기",
+    "group": null
+   },
+   {
+    "name": "디종 머스터드",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "레몬즙",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "연어 필레",
+    "amount": "680g",
+    "note": "6토막(각 115g)으로 자르기",
+    "group": null
+   },
+   {
+    "name": "마늘 가루",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후춧가루",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "식용유 스프레이",
+    "amount": "",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "오븐을 200°C로 예열해요.",
+   "작은 볼에 사워크림, 딜, 쪽파, 머스터드, 레몬즙을 넣고 거품기로 섞어요.",
+   "오븐 팬에 식용유 스프레이를 살짝 뿌려요.",
+   "준비한 팬에 연어를 껍질이 아래로 가게 올려요. 마늘 가루와 후추를 뿌린 뒤 소스를 펴 발라요.",
+   "연어 가운데가 불투명해지고 가장 두꺼운 부분이 포크로 쉽게 부서질 때까지 약 20분 구워요(속 온도 최소 63°C).",
+   "바로 내요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1 C fat-free sour cream",
+    "2 tsp dried dill",
+    "3 Tbsp scallions (green onions), rinsed and finely chopped",
+    "2 Tbsp Dijon mustard",
+    "2 Tbsp lemon juice",
+    "1½ lb salmon fillet, cut into 6 portions (4 oz each)",
+    "½ tsp garlic powder",
+    "½ tsp ground black pepper",
+    "Cooking spray"
+   ],
+   "steps": [
+    "Preheat oven to 400 °F.",
+    "Whisk sour cream, dill, scallions, mustard, and lemon juice in a small bowl to blend.",
+    "Lightly coat baking sheet with cooking spray.",
+    "Place salmon, skin side down, on the prepared baking sheet. Sprinkle with garlic powder and pepper, then spread with sauce.",
+    "Bake salmon fillets until each is opaque in the center and flakes easily with a fork in the thickest part, about 20 minutes (to a minimum internal temperature of 145 °F).",
+    "Serve immediately."
+   ]
+  }
+ },
+ {
+  "id": "baked-tilapia-tomatoes",
+  "title_en": "Baked Tilapia With Tomatoes",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "토마토 틸라피아 오븐구이",
+  "summary_ko": "틸라피아 위에 토마토, 올리브, 마늘, 적양파 양념을 얹어 오븐에 구운 생선 요리다. 만들기 쉽고 재료비가 적게 든다.",
+  "servings": 4,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "식용유 스프레이",
+    "amount": "",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "틸라피아 필레",
+    "amount": "4장",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "토마토(중간 크기)",
+    "amount": "4개",
+    "note": "껍질 벗겨 썰기",
+    "group": null
+   },
+   {
+    "name": "올리브유",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "타임",
+    "amount": "1과 1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "씨 뺀 블랙 올리브",
+    "amount": "1/4컵",
+    "note": "잘게 깍둑썰기",
+    "group": null
+   },
+   {
+    "name": "레드 페퍼 플레이크",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "마늘",
+    "amount": "2쪽",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "적양파",
+    "amount": "1/2컵",
+    "note": "잘게 깍둑썰기",
+    "group": null
+   },
+   {
+    "name": "라임즙",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "파슬리, 레몬 조각",
+    "amount": "",
+    "note": "장식용",
+    "group": null
+   }
+  ],
+  "steps": [
+   "오븐을 200°C로 예열해요.",
+   "오븐 그릇에 식용유 스프레이를 뿌려요.",
+   "그릇에 필레를 펼쳐 놓아요. 필레가 겹치지 않을 만큼 큰 그릇을 써요.",
+   "볼에 파슬리와 레몬 조각을 뺀 나머지 재료를 섞어요.",
+   "토마토 양념을 숟가락으로 필레 위에 고루 얹어요.",
+   "뚜껑 없이 15~20분, 생선살이 포크로 쉽게 부서질 때까지 구워요.",
+   "파슬리와 레몬 조각으로 장식해 내요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "Cooking spray",
+    "4 tilapia fillets",
+    "4 medium tomatoes, peeled and chopped",
+    "2 Tbsp olive oil",
+    "1½ tsp thyme",
+    "¼ C pitted black olives, diced",
+    "¼ tsp red pepper flakes",
+    "2 cloves garlic, minced",
+    "½ C red onion, diced",
+    "1 Tbsp lime juice",
+    "Parsley and lemon wedges for garnish"
+   ],
+   "steps": [
+    "Preheat oven to 400 °F.",
+    "Spray baking dish with cooking spray.",
+    "Arrange fillets in the baking dish. The dish should be large enough so the fillets do not overlap.",
+    "Mix remaining ingredients, except parsley and lemon wedges, in a bowl.",
+    "Spoon the tomato mixture evenly over the fillets.",
+    "Bake uncovered 15 to 20 minutes or until the fish flakes easily with a fork.",
+    "Garnish with parsley and a lemon wedge, and serve."
+   ]
+  }
+ },
+ {
+  "id": "braised-cod-leeks",
+  "title_en": "Braised Cod With Leeks",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "대구 리크 조림",
+  "summary_ko": "버터에 리크와 당근을 익히고 감자와 닭 육수를 넣어 끓인 뒤 대구를 올려 익힌 요리다. 간단하지만 정갈한 평일 저녁 메뉴다.",
+  "servings": 4,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "버터",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "리크(서양 대파)",
+    "amount": "2컵",
+    "note": "길게 반 갈라 얇게 썰고 깨끗이 씻기",
+    "group": null
+   },
+   {
+    "name": "당근(중간 크기)",
+    "amount": "3개",
+    "note": "씻어 껍질 벗기고 가늘게 채 썰기",
+    "group": null
+   },
+   {
+    "name": "햇감자(붉은 감자)",
+    "amount": "4개",
+    "note": "씻어서 1.3cm 두께로 둥글게 썰기",
+    "group": null
+   },
+   {
+    "name": "저염 닭 육수",
+    "amount": "2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "생파슬리",
+    "amount": "2큰술",
+    "note": "씻어 물기를 닦고 다지기(말린 파슬리면 2작은술)",
+    "group": null
+   },
+   {
+    "name": "대구 필레",
+    "amount": "340g",
+    "note": "4토막(각 85g)으로 자르기",
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후춧가루",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "큰 소테 팬에 버터를 데워요. 리크와 당근을 넣고 자주 저으며 채소가 부드러워지기 시작할 때까지 3~5분 은근히 익혀요.",
+   "감자, 닭 육수, 파슬리, 소금, 후추를 넣고 센 불에서 끓여요. 불을 줄여 채소가 막 부드러워질 때까지 10~12분 뭉근히 끓여요.",
+   "대구를 넣고 꼭 맞는 뚜껑을 덮어요. 약불에서 5분 더, 생선살이 하얘지고 가장 두꺼운 부분이 포크로 쉽게 부서질 때까지 익혀요(속 온도 최소 63°C).",
+   "대구 한 토막에 국물과 채소 1과 1/2컵을 곁들여 내요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1 Tbsp butter",
+    "2 C leeks, split lengthwise, sliced thin, and rinsed well",
+    "3 medium carrots, rinsed, peeled, and cut into thin sticks",
+    "4 new (red) potatoes, rinsed and sliced into ½-inch thick circles",
+    "2 C low-sodium chicken broth",
+    "2 Tbsp fresh parsley, rinsed, dried, and chopped (or 2 tsp dried)",
+    "12 oz cod fillets, cut into 4 portions (3 oz each)",
+    "½ tsp salt",
+    "¼ tsp ground black pepper"
+   ],
+   "steps": [
+    "Heat butter in a large sauté pan. Add leeks and carrots, and cook gently for 3–5 minutes, stirring often, until the vegetables begin to soften.",
+    "Add potatoes, chicken broth, parsley, and salt and pepper, and bring to a boil over high heat. Reduce heat and simmer gently until the vegetables are just tender, about 10–12 minutes.",
+    "Add cod fillets, and cover with a tight-fitting lid. Continue cooking over low heat for an additional 5 minutes or until the fish is white and flakes easily with a fork in the thickest part (to a minimum internal temperature of 145 °F).",
+    "Serve each cod fillet with 1½ cups broth and vegetables."
+   ]
+  }
+ },
+ {
+  "id": "chicken-and-mushroom-fricassee",
+  "title_en": "Chicken and Mushroom Fricassee",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "닭고기 버섯 프리카세(크림소스 닭찜)",
+  "summary_ko": "버섯과 채소를 볶다가 닭 육수와 닭다리를 넣어 오븐에서 익히고, 무지방 사워크림으로 소스를 걸쭉하게 만든 요리다. 허브와 레몬즙으로 맛을 낸다.",
+  "servings": 4,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "올리브유",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "양송이버섯",
+    "amount": "1팩(280g)",
+    "note": "씻어서 4등분",
+    "group": null
+   },
+   {
+    "name": "리크(서양 대파)",
+    "amount": "1컵",
+    "note": "길게 4등분해 작은 네모로 썰고 깨끗이 씻기",
+    "group": null
+   },
+   {
+    "name": "감자",
+    "amount": "1컵",
+    "note": "껍질 벗겨 깍둑썰기",
+    "group": null
+   },
+   {
+    "name": "셀러리",
+    "amount": "1컵",
+    "note": "씻어서 깍둑썰기",
+    "group": null
+   },
+   {
+    "name": "펄 어니언(꼬마 양파)",
+    "amount": "1컵",
+    "note": "생것 또는 냉동",
+    "group": null
+   },
+   {
+    "name": "저염 닭 육수",
+    "amount": "3컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "껍질 벗긴 닭다리 또는 닭 넓적다리",
+    "amount": "450g",
+    "note": "통다리 4개를 반으로 자르거나 넓적다리 8개",
+    "group": null
+   },
+   {
+    "name": "생허브(파슬리, 차이브 등)",
+    "amount": "각 2큰술",
+    "note": "씻어 물기를 닦고 다지기(말린 허브면 2작은술)",
+    "group": null
+   },
+   {
+    "name": "레몬즙",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "옥수수 전분",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "무지방 사워크림",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후춧가루",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "오븐을 175°C로 예열해요.",
+   "바닥이 두꺼운 중간 크기 로스팅 팬이나 브레이징 팬에 올리브유를 데워요(손잡이가 금속인 큰 소테 팬도 괜찮아요).",
+   "버섯을 넣고 노릇해질 때까지 3~5분 익혀요. 리크, 감자, 셀러리, 펄 어니언을 넣고 채소가 부드러워질 때까지 3~5분 더 익혀요.",
+   "닭 육수를 붓고 끓여요. 닭다리를 넣고 뚜껑을 덮어 예열한 오븐에서 약 20분, 포크로 찔렀을 때 부드러워질 때까지 익혀요(속 온도 최소 74°C).",
+   "닭다리가 익으면 팬에서 꺼내고, 팬을 다시 가스레인지에 올려 국물을 끓여요. 허브와 레몬즙을 넣어요.",
+   "볼에 옥수수 전분과 사워크림을 섞어 팬에 넣어요. 다시 끓어오르면 불에서 내려요.",
+   "소금과 후추로 간하고, 채소와 소스를 1컵씩 닭고기 위에 부어요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1 Tbsp olive oil",
+    "1 carton (10 oz) white button mushrooms, rinsed and quartered",
+    "1 C leeks, split into quarters, then sliced into small squares and rinsed well",
+    "1 C potatoes, peeled and diced",
+    "1 C celery, rinsed and diced",
+    "1 C pearl onions, raw or frozen",
+    "3 C low-sodium chicken broth",
+    "1 lb skinless chicken legs or thighs (4 whole legs, split, or 8 thighs)",
+    "2 Tbsp each fresh herbs (such as parsley and chives), rinsed, dried, and minced (or 2 tsp dried)",
+    "1 Tbsp lemon juice",
+    "1 Tbsp cornstarch",
+    "2 Tbsp fat-free sour cream",
+    "½ tsp salt",
+    "¼ tsp ground black pepper"
+   ],
+   "steps": [
+    "Preheat oven to 350 ºF.",
+    "Heat olive oil in a medium-sized heavy-bottom roasting or braising pan (a large sauté pan with a metal handle will work as well).",
+    "Add mushrooms to pan, and cook until golden brown, about 3–5 minutes. Add leeks, potatoes, celery, and pearl onions, and continue to cook until the vegetables become soft, about 3–5 additional minutes.",
+    "Add chicken broth to the pan, and bring to a boil. Add chicken legs to the pan, cover, and place in the heated oven for about 20 minutes or until the chicken legs are tender when pierced with a fork (to a minimum internal temperature of 165 °F).",
+    "When chicken legs are tender, remove legs from the pan, return the pan to the stovetop, and bring the liquid to a boil. Add herbs and lemon juice.",
+    "In a bowl, mix the cornstarch with the sour cream, and add to the pan. Bring back to a boil and then remove from the heat.",
+    "Season with salt and pepper, and pour 1 cup of vegetables and sauce over chicken."
+   ]
+  }
+ },
+ {
+  "id": "chicken-chile-stew",
+  "title_en": "Chicken Chile Stew",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "닭고기 풋고추 스튜",
+  "summary_ko": "껍질 없는 닭고기를 노릇하게 지진 뒤 구운 풋고추, 셀러리, 토마토, 마늘과 함께 물에 오래 끓인 스튜다.",
+  "servings": 10,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "식용유 스프레이",
+    "amount": "",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "뼈와 껍질을 제거한 닭고기(가슴살 또는 다리살)",
+    "amount": "1.4kg",
+    "note": "깍둑썰기",
+    "group": null
+   },
+   {
+    "name": "셀러리",
+    "amount": "3대",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "토마토(중간 크기)",
+    "amount": "1개",
+    "note": "깍둑썰기",
+    "group": null
+   },
+   {
+    "name": "풋고추(그린 칠리)",
+    "amount": "7개",
+    "note": "구워서 껍질 벗기고 씨 빼서 다지기",
+    "group": null
+   },
+   {
+    "name": "마늘",
+    "amount": "4쪽",
+    "note": "껍질 벗겨 으깨기",
+    "group": null
+   },
+   {
+    "name": "후춧가루",
+    "amount": "기호에 맞게",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "두꺼운 무쇠 팬에 식용유 스프레이를 뿌리고 중불에서 달궈요. 닭고기를 여러 번에 나눠 노릇하게 지지고, 필요하면 스프레이를 더 뿌려요.",
+   "뚜껑 있는 3~4쿼트(약 2.8~3.8L) 캐서롤 냄비에 고기를 담고 나머지 재료를 넣어요.",
+   "팬에 눌어붙은 맛을 녹여 내요. 센 불에서 찬물을 조금 붓고 바닥에 눌어붙은 육즙을 숟가락이나 주걱으로 긁어 물에 녹여요. 이 국물을 캐서롤에 넣어요.",
+   "재료가 겨우 잠길 만큼 물을 붓고 뚜껑을 덮어, 국물이 걸쭉해지고 고기가 아주 부드러워질 때까지 약 1시간 30분 뭉근히 끓여요.",
+   "내기 전에 후추로 입맛에 맞게 간해요."
+  ],
+  "tips": [
+   "껍질 없는 닭고기를 쓰고, 채소와 양념으로 맛을 내며, 물에 천천히 익히기(습식 조리) 때문에 포화지방과 콜레스테롤이 적은 레시피예요."
+  ],
+  "original": {
+   "ingredients": [
+    "Nonstick cooking spray",
+    "3 lb boneless, skinless chicken (breast or leg), cubed",
+    "3 stalks celery, chopped",
+    "1 medium tomato, diced",
+    "7 green chilies, roasted, peeled, seeded, and chopped",
+    "4 cloves garlic, peeled and crushed",
+    "Ground black pepper to taste"
+   ],
+   "steps": [
+    "Spray a heavy iron skillet with cooking spray, and preheat over medium heat. Brown the chicken cubes, in batches, with cooking spray as needed.",
+    "Place the meat in a 3- or 4-quart casserole (with cover), and add the remaining ingredients.",
+    "Deglaze the skillet: On high heat, add some cold water and scrape the hardened juices with a spoon or spatula to dissolve them into the water. Add the sauce to the casserole.",
+    "Add water to barely cover the ingredients. Cover the casserole, and simmer until the stew is thick and the meat is very tender, about 1½ hours.",
+    "Add black pepper to taste before serving."
+   ]
+  }
+ },
+ {
+  "id": "chicken-picadillo",
+  "title_en": "Chicken Picadillo",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "치킨 피카디요(중남미식 닭고기 토마토 조림)",
+  "summary_ko": "양파, 피망, 마늘을 볶고 닭고기와 토마토소스, 레몬즙, 쿠민, 건포도를 넣어 졸인 냄비 하나 요리다. 고수, 케이퍼, 그린 올리브를 얹어 낸다.",
+  "servings": 6,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "올리브유",
+    "amount": "2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "양파(큰 것)",
+    "amount": "1개",
+    "note": "잘게 다지기",
+    "group": null
+   },
+   {
+    "name": "청피망(중간 크기)",
+    "amount": "1개",
+    "note": "씻어서 잘게 다지기",
+    "group": null
+   },
+   {
+    "name": "홍피망(중간 크기)",
+    "amount": "1개",
+    "note": "씻어서 잘게 다지기",
+    "group": null
+   },
+   {
+    "name": "마늘",
+    "amount": "1과 1/2큰술",
+    "note": "으깨기(약 3쪽)",
+    "group": null
+   },
+   {
+    "name": "뼈와 껍질을 제거한 닭가슴살",
+    "amount": "340g",
+    "note": "가늘게 채 썰기",
+    "group": null
+   },
+   {
+    "name": "무염 토마토소스",
+    "amount": "1/3컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "저염 닭 육수",
+    "amount": "1/3컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "레몬즙",
+    "amount": "1/3컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "쿠민 가루",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "월계수 잎",
+    "amount": "2장",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "물",
+    "amount": "1/3컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "씨 없는 골든 건포도",
+    "amount": "1/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "생고수",
+    "amount": "1큰술",
+    "note": "씻어 물기를 닦고 다지기(말린 코리앤더 1작은술로 대체 가능)",
+    "group": "고명"
+   },
+   {
+    "name": "케이퍼",
+    "amount": "1큰술",
+    "note": "물기 빼기",
+    "group": "고명"
+   },
+   {
+    "name": "그린 올리브",
+    "amount": "2큰술",
+    "note": "다지기",
+    "group": "고명"
+   }
+  ],
+  "steps": [
+   "큰 소테 팬에 올리브유를 두르고 중불로 데워요. 양파, 피망, 마늘을 넣고 채소가 부드러워질 때까지 약 5분 볶아요.",
+   "닭고기를 넣고 속까지 분홍빛이 없어질 때까지 5~10분 더 볶아요.",
+   "토마토소스, 닭 육수, 레몬즙, 쿠민, 월계수 잎, 물, 건포도를 넣어요.",
+   "뚜껑을 덮고 불을 줄여 10분 뭉근히 끓여요.",
+   "월계수 잎을 건지고 고수, 케이퍼, 그린 올리브를 얹어 내요."
+  ],
+  "tips": [
+   "현미밥과 검은콩을 곁들여 보세요."
+  ],
+  "original": {
+   "ingredients": [
+    "2 tsp olive oil",
+    "1 large yellow onion, finely chopped",
+    "1 medium green bell pepper, rinsed and finely chopped",
+    "1 medium red bell pepper, rinsed and finely chopped",
+    "1½ Tbsp garlic, mashed (about 3 cloves)",
+    "12 oz boneless, skinless chicken breast, cut into thin strips",
+    "⅓ C no-salt-added tomato sauce",
+    "⅓ C low-sodium chicken broth",
+    "⅓ C lemon juice",
+    "¼ tsp ground cumin",
+    "2 bay leaves",
+    "⅓ C water",
+    "¼ C golden seedless raisins",
+    "For garnish:",
+    "1 Tbsp fresh cilantro, rinsed, dried, and chopped (or substitute 1 tsp dried coriander)",
+    "1 Tbsp capers, drained",
+    "2 Tbsp green olives, chopped"
+   ],
+   "steps": [
+    "Heat olive oil in a large sauté pan over medium heat. Add the onion, bell peppers, and garlic, and sauté until vegetables are soft, about 5 minutes.",
+    "Add the chicken, and stir fry for another 5–10 minutes until chicken is no longer pink inside.",
+    "Add the tomato sauce, chicken broth, lemon juice, cumin, bay leaves, water, and raisins to the vegetables and chicken.",
+    "Cover the pan, and reduce the heat. Simmer for 10 minutes.",
+    "Remove the bay leaves, and garnish with fresh cilantro, capers, and green olives, and serve.",
+    "Recipe Video"
+   ]
+  }
+ },
+ {
+  "id": "chicken-salad",
+  "title_en": "Chicken Salad",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "치킨 샐러드",
+  "summary_ko": "익힌 닭가슴살을 깍둑 썰어 셀러리, 레몬즙, 저지방 마요네즈와 버무린 샐러드다. 남은 닭고기를 활용하기 좋다.",
+  "servings": 5,
+  "course": "SALAD",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "뼈와 껍질을 제거한 닭가슴살",
+    "amount": "3과 1/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "셀러리",
+    "amount": "1/4컵",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "레몬즙",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "양파 가루",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "저지방 마요네즈",
+    "amount": "3큰술",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "닭고기를 오븐에 구워 깍둑 썬 뒤 냉장고에 넣어 차게 해요.",
+   "큰 볼에 나머지 재료를 모두 섞어요. 차가워진 닭고기를 넣고 잘 버무려요."
+  ],
+  "tips": [
+   "나트륨을 줄이려면 소금 1/8작은술을 빼요. 그러면 1인분 나트륨이 120mg이 돼요."
+  ],
+  "original": {
+   "ingredients": [
+    "3¼ C boneless, skinless chicken breast",
+    "¼ C chopped celery",
+    "1 Tbsp lemon juice",
+    "½ tsp onion powder",
+    "⅛ tsp salt",
+    "3 Tbsp reduced-fat mayonnaise"
+   ],
+   "steps": [
+    "Bake chicken, cut into cubes, and refrigerate.",
+    "In a large bowl, combine the rest of the ingredients. Add chilled chicken, and mix well."
+   ]
+  }
+ },
+ {
+  "id": "cold-fusilli-pasta-summer",
+  "title_en": "Cold Fusilli Pasta with Summer Vegetables",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "여름 채소 푸실리 파스타 샐러드",
+  "summary_ko": "통밀 푸실리를 삶아 식힌 뒤 방울토마토, 피망, 주키니, 병아리콩과 함께 올리브유·발사믹 드레싱으로 버무리고 파르메산 치즈를 얹은 차가운 파스타다.",
+  "servings": 4,
+  "course": "NOODLE",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "통밀 푸실리(나선형 파스타)",
+    "amount": "225g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "방울토마토",
+    "amount": "2컵",
+    "note": "씻어서 반으로 자르기",
+    "group": null
+   },
+   {
+    "name": "청피망(큰 것)",
+    "amount": "1개",
+    "note": "씻어서 폭 0.6cm, 길이 5cm로 썰기",
+    "group": null
+   },
+   {
+    "name": "적양파",
+    "amount": "1/2컵",
+    "note": "얇게 썰기",
+    "group": null
+   },
+   {
+    "name": "주키니(중간 크기)",
+    "amount": "1개",
+    "note": "씻어서 곱게 채 치거나 작게 깍둑썰기(약 1컵)",
+    "group": null
+   },
+   {
+    "name": "저염 병아리콩 통조림",
+    "amount": "1캔(440g)",
+    "note": "물기를 빼고 헹구기",
+    "group": null
+   },
+   {
+    "name": "생바질",
+    "amount": "1큰술",
+    "note": "씻어 물기를 닦고 가늘게 채 썰기(말린 바질이면 1작은술)",
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후춧가루",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "엑스트라 버진 올리브유",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "발사믹 식초",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "파르메산 치즈",
+    "amount": "1/2컵",
+    "note": "가늘게 간 것",
+    "group": null
+   }
+  ],
+  "steps": [
+   "4쿼트(약 3.8L) 냄비에 물 3쿼트(약 2.8L)를 붓고 센 불에서 끓여요.",
+   "파스타를 넣고 포장지에 적힌 시간 중 가장 짧은 시간, 약 8~9분 삶아요. 물기를 빼고 찬물에 약 3분 헹궈 식혀요.",
+   "큰 샐러드 볼에 채소와 콩을 모두 담고 바질, 소금, 후추로 간해요.",
+   "식힌 파스타를 넣어요.",
+   "작은 볼에 올리브유와 식초를 넣고 완전히 섞일 때까지 저어요. 채소와 파스타에 붓고 골고루 묻도록 살살 버무려요.",
+   "4등분해 담고 각각 파르메산 치즈를 2큰술씩 얹어요."
+  ],
+  "tips": [
+   "'저염' 표시가 있는 콩을 찾기 어렵다면 영양성분표를 비교해 나트륨이 가장 적은 제품을 고르세요. 헹구면 나트륨을 더 줄일 수 있어요."
+  ],
+  "original": {
+   "ingredients": [
+    "8 oz whole-wheat fusilli (spiral) pasta",
+    "2 C cherry tomatoes, rinsed and halved",
+    "1 large green bell pepper, rinsed and sliced in pieces ¼ inch wide by 2 inches long",
+    "½ C red onion, thinly sliced",
+    "1 medium zucchini, rinsed and shredded finely or sliced into small chunks (about 1 C)",
+    "1 can (15½ oz) low-sodium chickpeas (or garbanzo beans), drained and rinsed",
+    "1 Tbsp fresh basil, rinsed, dried, and cut into thin strips (or 1 tsp dried)",
+    "¼ tsp salt",
+    "⅛ tsp ground black pepper",
+    "1 Tbsp extra virgin olive oil",
+    "2 Tbsp balsamic vinegar",
+    "½ C shredded parmesan cheese"
+   ],
+   "steps": [
+    "In a 4-quart saucepan, bring 3 quarts of water to a boil over high heat.",
+    "Add pasta, and cook according to package directions for the shortest recommended time, about 8–9 minutes. Drain. Rinse pasta under cold running water to cool, about 3 minutes.",
+    "Place all the vegetables and beans in a large salad serving bowl. Season with basil, salt, and pepper.",
+    "Add the cooled pasta.",
+    "Combine olive oil and vinegar in a small bowl. Mix until completely blended. Pour over vegetables and pasta. Mix gently until well coated.",
+    "Divide into four equal portions. Top each with 2 tablespoons shredded parmesan cheese.",
+    "Note: If you can't find beans labeled \"low-sodium,\" compare the Nutrition Facts panels to find the beans with the lowest amount of sodium. Rinsing can help further reduce the sodium level."
+   ]
+  }
+ },
+ {
+  "id": "couscous-carrots-walnuts-and",
+  "title_en": "Couscous With Carrots, Walnuts, and Raisins",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "당근·호두·건포도 쿠스쿠스",
+  "summary_ko": "쿠스쿠스를 올리브유, 호두, 향신료와 함께 볶다가 물, 건포도, 당근을 넣어 불린 곡물 요리다. 달콤하고 고소해 대부분의 메인 요리와 어울린다.",
+  "servings": 4,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "쿠스쿠스",
+    "amount": "1컵",
+    "note": "통밀 쿠스쿠스 추천",
+    "group": null
+   },
+   {
+    "name": "올리브유",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "호두",
+    "amount": "2큰술",
+    "note": "굵게 다지기",
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후추",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "펌킨 파이 스파이스 또는 시나몬 가루",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "물",
+    "amount": "1과 1/3컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "건포도",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "당근",
+    "amount": "1/2컵",
+    "note": "씻어 껍질 벗기고 채 치거나 얇게 썬 뒤 반으로 자르기",
+    "group": null
+   }
+  ],
+  "steps": [
+   "4쿼트(약 3.8L) 냄비에 쿠스쿠스, 올리브유, 호두, 소금, 후추, 향신료를 넣고 중불에서 쿠스쿠스가 노릇해지기 시작할 때까지만 저어 가며 볶아요.",
+   "물을 천천히 붓고 건포도와 당근을 넣어요. 뚜껑을 덮고 센 불에서 끓여요.",
+   "불에서 내리고 10분 동안 그대로 두어요.",
+   "포크로 포슬포슬하게 풀어 바로 내요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1 C couscous (try whole-wheat couscous)",
+    "1 tsp olive oil",
+    "2 Tbsp walnuts, coarsely chopped",
+    "¼ tsp salt",
+    "⅛ tsp black pepper",
+    "½ tsp pumpkin pie spice or cinnamon",
+    "1⅓ C water",
+    "2 Tbsp raisins",
+    "½ C carrots, rinsed, peeled, and shredded or thinly sliced; cut in half"
+   ],
+   "steps": [
+    "In a 4-quart saucepan over medium heat, cook and stir couscous, olive oil, walnuts, salt, pepper, and spice just until couscous begins to brown.",
+    "Slowly add water, then raisins and carrots. Cover. Bring to a boil over high heat.",
+    "Remove from the heat, and let stand for 10 minutes.",
+    "Fluff with a fork. Serve immediately."
+   ]
+  }
+ },
+ {
+  "id": "creamy-squash-soup-shredded-apples",
+  "title_en": "Creamy Squash Soup With Shredded Apples",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "사과채를 올린 버터넛 스쿼시 크림수프",
+  "summary_ko": "냉동 버터넛 스쿼시 퓌레에 볶은 사과와 무지방 무가당 연유를 넣어 끓인 수프다. 그린 샐러드와 통밀빵을 곁들이면 좋다.",
+  "servings": 4,
+  "course": "SOUP",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "냉동 버터넛 스쿼시 퓌레",
+    "amount": "2상자(각 450g)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "사과(중간 크기)",
+    "amount": "2개",
+    "note": "골든 딜리셔스나 갈라 품종 추천",
+    "group": null
+   },
+   {
+    "name": "올리브유",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "펌킨 파이 스파이스",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "무지방 무가당 연유(에바밀크)",
+    "amount": "2캔(각 354ml)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후춧가루",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "냉동 스쿼시를 전자레인지용 그릇에 담고 느슨하게 덮어요. 전자레인지 중간 출력으로 대부분 녹을 때까지 5~10분 해동해요.",
+   "그동안 사과 껍질을 벗겨 강판이나 푸드 프로세서로 채 치거나, 껍질을 벗겨 가늘게 채 썰어요. 1/4컵은 따로 덜어 두어요.",
+   "4쿼트(약 3.8L) 냄비에 올리브유를 넣고 중불로 데워요. 덜어 둔 1/4컵을 뺀 사과를 넣고 부드러워질 때까지 약 5분 저어 가며 익혀요.",
+   "해동한 스쿼시와 펌킨 파이 스파이스를 넣고 저어요.",
+   "연유를 1/2컵씩 넣으며 넣을 때마다 저어요.",
+   "소금과 후추로 간해요.",
+   "센 불에서 저어 가며 끓기 직전까지만 데워요.",
+   "수프를 그릇에 나눠 담고 남겨 둔 사과를 1큰술씩 올려요. 원하면 펌킨 파이 스파이스를 조금 더 뿌려요."
+  ],
+  "tips": [
+   "건더기가 있는 수프를 원하면 냉동 깍둑썰기 버터넛 스쿼시 2봉지(각 400g)를 써 보세요. 또는 생 버터넛 스쿼시를 작게 썰어 전자레인지용 그릇에 담고 물을 2.5cm 높이로 부은 뒤, 포크로 쉽게 찔릴 만큼 부드러워질 때까지 강으로 5~10분 돌려요. 껍질을 벗기고 블렌더에 원하는 농도로 갈아요."
+  ],
+  "original": {
+   "ingredients": [
+    "2 boxes (16 oz each) frozen pureed winter (butternut) squash",
+    "2 medium apples (try Golden Delicious or Gala)",
+    "1 Tbsp olive oil",
+    "½ tsp pumpkin pie spice",
+    "2 cans (12 oz each) fat-free evaporated milk",
+    "¼ tsp salt",
+    "⅛ tsp ground black pepper"
+   ],
+   "steps": [
+    "Place the frozen squash in a microwave-safe dish. Cover loosely. Defrost in the microwave on medium power for 5–10 minutes, until mostly thawed.",
+    "Meanwhile, peel then shred the apples using a grater or food processor, or peel and finely chop apples into thin strips. Set aside ¼ cup.",
+    "Warm oil in a 4-quart saucepan over medium heat. Add all but ¼ cup of the apples. Cook and stir until apples soften, about 5 minutes.",
+    "Stir in thawed squash and pumpkin pie spice.",
+    "Add the evaporated milk about ½ cup at a time, stirring after each addition.",
+    "Season with salt and pepper.",
+    "Cook and stir over high heat just until soup is about to boil.",
+    "Ladle into individual soup bowls. Top each with a tablespoon of the unused apples. Sprinkle with additional pumpkin pie spice, if desired."
+   ]
+  }
+ },
+ {
+  "id": "flavorful-green-beans",
+  "title_en": "Flavorful Green Beans",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "허브 양념 그린빈",
+  "summary_ko": "그린빈을 물에 익힌 뒤 볶은 양파와 마늘, 후추를 넣어 더 익히고 바질과 오레가노로 마무리한 곁들임 요리다.",
+  "servings": 7,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "생 그린빈(껍질콩)",
+    "amount": "900g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "찬물",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "식용유 스프레이",
+    "amount": "",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "양파",
+    "amount": "1/3컵",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "마늘",
+    "amount": "4쪽",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "후춧가루",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "말린 바질",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "말린 오레가노",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "그린빈을 씻고 양 끝을 똑 떼어 다듬어요.",
+   "큰 냄비에 그린빈을 담고 찬물 1/2컵을 부어요.",
+   "중불에서 그린빈을 10분 익혀요.",
+   "소테 팬에 식용유 스프레이를 뿌리고 양파와 마늘을 부드러워지며 아주 살짝 노릇해질 때까지 5분 볶아요.",
+   "볶은 양파와 마늘, 후추를 그린빈에 넣어요. 식용유 스프레이를 뿌리고, 그린빈이 무르지 않으면서 부드러워질 때까지 중불에서 20분 더 익혀요. 가끔 저어 주세요.",
+   "말린 바질과 오레가노를 뿌리고 섞어 내요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "2 lb fresh green beans",
+    "½ C cold water",
+    "Nonstick cooking spray",
+    "⅓ C chopped onions",
+    "4 cloves garlic, chopped",
+    "½ tsp ground black pepper",
+    "½ tsp dried basil",
+    "½ tsp dried oregano"
+   ],
+   "steps": [
+    "Rinse green beans and snap off tips.",
+    "Place green beans in a large pot and add ½ cup of cold water.",
+    "Cook green beans on stovetop over medium heat for 10 minutes.",
+    "Spray a sauté pan with cooking spray, and sauté the chopped onions and garlic for 5 minutes, or until they are tender and very lightly browned.",
+    "Add onions, garlic, and black pepper to green beans. Spray the cooking spray over mixture, and cook on medium heat for another 20 minutes or until green beans are tender, but not soft. Stir occasionally.",
+    "Sprinkle dried basil and oregano over green beans. Mix and serve."
+   ]
+  }
+ },
+ {
+  "id": "fresh-lumpia-lumpiang-sariwa",
+  "title_en": "Fresh Lumpia (Lumpiang Sariwa)",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "룸피앙 사리와(필리핀식 생 춘권)",
+  "summary_ko": "닭고기나 돼지고기, 새우, 채소를 볶아 상추와 함께 춘권 피에 싸고, 볶을 때 나온 국물로 만든 소스와 땅콩을 얹어 먹는 필리핀 전통 요리다.",
+  "servings": 8,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "STIR_FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "올리브유",
+    "amount": "1큰술",
+    "note": null,
+    "group": "속"
+   },
+   {
+    "name": "닭가슴살 간 것 또는 기름기 적은 돼지고기 간 것",
+    "amount": "1/2컵",
+    "note": null,
+    "group": "속"
+   },
+   {
+    "name": "새우",
+    "amount": "1/2컵",
+    "note": "껍질 벗기고 내장 빼기",
+    "group": "속"
+   },
+   {
+    "name": "마늘",
+    "amount": "2쪽",
+    "note": "다지기",
+    "group": "속"
+   },
+   {
+    "name": "양배추",
+    "amount": "1/2컵",
+    "note": "채 썰기",
+    "group": "속"
+   },
+   {
+    "name": "그린빈",
+    "amount": "1/2컵",
+    "note": "채 썰기",
+    "group": "속"
+   },
+   {
+    "name": "당근",
+    "amount": "1/2컵",
+    "note": "채 썰기",
+    "group": "속"
+   },
+   {
+    "name": "셀러리",
+    "amount": "1/4컵",
+    "note": "채 썰기",
+    "group": "속"
+   },
+   {
+    "name": "히카마(멕시코 순무)",
+    "amount": "1/4컵",
+    "note": "채 썰기",
+    "group": "속"
+   },
+   {
+    "name": "저염 닭 육수",
+    "amount": "1/2컵",
+    "note": null,
+    "group": "속"
+   },
+   {
+    "name": "소금",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": "속"
+   },
+   {
+    "name": "후추",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": "속"
+   },
+   {
+    "name": "속을 익히고 거른 국물",
+    "amount": "1컵",
+    "note": null,
+    "group": "룸피아 소스"
+   },
+   {
+    "name": "저염 간장",
+    "amount": "1큰술",
+    "note": null,
+    "group": "룸피아 소스"
+   },
+   {
+    "name": "황설탕",
+    "amount": "1큰술",
+    "note": null,
+    "group": "룸피아 소스"
+   },
+   {
+    "name": "마늘",
+    "amount": "3쪽",
+    "note": "곱게 다지기",
+    "group": "룸피아 소스"
+   },
+   {
+    "name": "옥수수 전분",
+    "amount": "1작은술",
+    "note": null,
+    "group": "룸피아 소스"
+   },
+   {
+    "name": "찬물",
+    "amount": "2큰술",
+    "note": null,
+    "group": "룸피아 소스"
+   },
+   {
+    "name": "베트남 라이스페이퍼 또는 룸피아 피",
+    "amount": "8장",
+    "note": null,
+    "group": "싸기"
+   },
+   {
+    "name": "적상추",
+    "amount": "8장",
+    "note": null,
+    "group": "싸기"
+   },
+   {
+    "name": "볶은 땅콩(기름 없이 구운 것)",
+    "amount": "1/3컵",
+    "note": "다지기",
+    "group": "싸기"
+   }
+  ],
+  "steps": [
+   "속 만들기: 소테 팬에 기름을 데우고 간 고기, 새우, 마늘을 볶아요.",
+   "채소(양배추, 그린빈, 당근, 셀러리, 히카마)를 넣고 살짝 아삭할 정도로 볶아요.",
+   "닭 육수를 붓고 채소가 익을 때까지 계속 익혀요. 소금과 후추로 간해요.",
+   "불에서 내려 체에 받쳐 걸러요. 거른 국물은 룸피아 소스에 쓰도록 남겨 두어요(아래 단계 참고). 고기와 채소 속은 실온으로 식혀요.",
+   "그동안 소스 만들기: 냄비에 속에서 거른 국물 1컵, 간장, 황설탕, 마늘을 섞어 끓여요.",
+   "작은 볼에 옥수수 전분을 찬물 2큰술에 풀어요. 이 전분물을 냄비에 천천히 넣고, 소스가 걸쭉해질 때까지 중불에서 저어요.",
+   "춘권 말기: 피 한 장을 따뜻한 물에 담가 부드럽고 투명해지면 바로 키친타월로 물기를 닦아요.",
+   "접시에 피를 펴고 상추 한 장을 올린 뒤 고기와 채소 속을 2큰술 올려요.",
+   "피의 아래쪽을 속 위로 접고, 한쪽 옆을 속 위로 접은 다음 반대쪽으로 돌돌 말아 속이 빠지지 않게 여며요.",
+   "남은 피와 속으로 같은 방법으로 말아요.",
+   "룸피아 소스를 위에 끼얹고 다진 땅콩을 뿌려 내요."
+  ],
+  "tips": [
+   "히카마는 순무나 큰 무와 비슷하게 생겼어요. 대신 물밤(워터 체스트넛)을 써도 돼요."
+  ],
+  "original": {
+   "ingredients": [
+    "For filling:",
+    "1 Tbsp olive oil",
+    "½ C ground chicken breast or lean pork",
+    "½ C shrimp, peeled and deveined",
+    "2 cloves garlic, chopped",
+    "½ C cabbage, julienned",
+    "½ C green beans, julienned",
+    "½ C carrots, julienned",
+    "¼ C celery, julienned",
+    "¼ C jicama, julienned",
+    "½ C low-sodium chicken broth",
+    "¼ tsp salt",
+    "¼ tsp black pepper",
+    "For lumpia sauce:",
+    "1 C broth from preparing the filling",
+    "1 Tbsp lite soy sauce",
+    "1 Tbsp brown sugar",
+    "3 cloves garlic, minced",
+    "1 tsp cornstarch",
+    "2 Tbsp cold water",
+    "For wrap:",
+    "8 Vietnamese spring-roll wrappers or lumpia wrappers",
+    "8 pieces red leaf lettuce",
+    "⅓ C dry roasted peanuts, chopped"
+   ],
+   "steps": [
+    "Prepare the filling: Heat oil in a sauté pan, and sauté the ground meat with the shrimp and garlic.",
+    "Add the vegetables (cabbage, green beans, carrots, celery, and jicama), and sauté until slightly crisp.",
+    "Add the chicken broth, and continue until vegetables are cooked. Season with salt and black pepper.",
+    "Remove from heat and use a colander to strain; save the broth for use in preparing the lumpia sauce (steps below). Let meat and vegetable mixture cool to room temperature.",
+    "Meanwhile, prepare the sauce: Mix 1 cup of the broth strained from the cooked filling, soy sauce, brown sugar, and garlic together in a saucepan, and bring to a boil.",
+    "In a small bowl, mix the cornstarch in 2 tablespoons of cold water. Slowly add the cornstarch mixture to the broth in the saucepan. Stir over medium heat until sauce thickens.",
+    "To assemble the spring rolls: Soak one spring roll wrapper in warm water until soft and transparent. Dry immediately with a paper towel.",
+    "Place the wrapper on a plate, and lay a piece of lettuce on the wrapper. Put 2 tablespoons of the meat and vegetable mixture on the wrapper.",
+    "Fold bottom of wrapper over filling; wrap one side over filling and roll to the other side (to seal in the filling).",
+    "Repeat with remaining wrappers and filling.",
+    "Serve with lumpia sauce on top. Sprinkle with chopped peanuts."
+   ]
+  }
+ },
+ {
+  "id": "garden-potato-salad",
+  "title_en": "Garden Potato Salad",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "가든 감자 샐러드",
+  "summary_ko": "삶은 감자와 셀러리, 쪽파, 파슬리를 저지방 코티지치즈로 만든 드레싱에 버무린 감자 샐러드다.",
+  "servings": 10,
+  "course": "SALAD",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "감자",
+    "amount": "1.4kg(큰 것 약 6개)",
+    "note": "껍질째 삶아 껍질 벗기고 1.3cm 크기로 깍둑썰기",
+    "group": null
+   },
+   {
+    "name": "셀러리",
+    "amount": "1컵",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "쪽파",
+    "amount": "1/2컵",
+    "note": "송송 썰기",
+    "group": null
+   },
+   {
+    "name": "파슬리",
+    "amount": "2큰술",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "저지방(1%) 코티지치즈",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "저지방(1%) 우유",
+    "amount": "3/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "레몬즙",
+    "amount": "3큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "사과 식초",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "셀러리 씨",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "말린 딜",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "겨자 가루",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "백후추",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "큰 볼에 감자, 셀러리, 쪽파, 파슬리를 담아요.",
+   "그동안 블렌더나 푸드 프로세서에 코티지치즈, 우유, 레몬즙, 식초, 셀러리 씨, 딜, 겨자 가루, 백후추를 넣고 부드럽게 갈아요. 1시간 차게 두어요.",
+   "차가워진 코티지치즈 드레싱을 채소에 붓고 잘 섞어요.",
+   "내기 전 30분 이상 차게 두어요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "3 lb potatoes (about 6 large), boiled in jackets, peeled and cut into ½-inch cubes",
+    "1 C chopped celery",
+    "½ C sliced green onion",
+    "2 Tbsp chopped parsley",
+    "1 C low-fat (1 percent) cottage cheese",
+    "¾ C low-fat (1 percent) milk",
+    "3 Tbsp lemon juice",
+    "2 Tbsp cider vinegar",
+    "½ tsp celery seed",
+    "½ tsp dill weed",
+    "½ tsp dry mustard",
+    "½ tsp white pepper"
+   ],
+   "steps": [
+    "In a large bowl, place potatoes, celery, green onion, and parsley.",
+    "Meanwhile, in a blender or food processor, blend cottage cheese, milk, lemon juice, vinegar, celery seed, dill weed, dry mustard, and white pepper until smooth. Chill for 1 hour.",
+    "Pour chilled cottage cheese mixture over vegetables; mix well.",
+    "Chill for at least 30 minutes before serving."
+   ]
+  }
+ },
+ {
+  "id": "grapesicles",
+  "title_en": "Grapesicles",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "포도 꼬치 아이스바",
+  "summary_ko": "청포도와 적포도를 꼬치에 번갈아 꽂아 얼린 간식이다. 더운 여름날 먹기 좋다.",
+  "servings": 4,
+  "course": "DESSERT",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "씨 없는 청포도",
+    "amount": "48알",
+    "note": "씻어 두기",
+    "group": null
+   },
+   {
+    "name": "씨 없는 적포도",
+    "amount": "48알",
+    "note": "씻어 두기",
+    "group": null
+   },
+   {
+    "name": "나무 꼬치",
+    "amount": "",
+    "note": "15cm 길이",
+    "group": null
+   }
+  ],
+  "steps": [
+   "나무 꼬치마다 포도 6알을 색을 번갈아 가며 꽂아요.",
+   "꼬치를 냉동실에 넣고 30분 또는 얼 때까지 얼려요.",
+   "바로 내요."
+  ],
+  "tips": [
+   "아이들이 포도를 씻고, 얼리고, 꼬치에 꽂는 일을 할 수 있어요.",
+   "꼬치 끝이 날카로우니 어린아이가 먹을 때는 지켜보거나 포도를 꼬치에서 빼 주세요. 3세 미만 아이에게는 질식을 막기 위해 포도를 반으로 잘라 주세요."
+  ],
+  "original": {
+   "ingredients": [
+    "48 green seedless grapes, rinsed",
+    "48 red seedless grapes, rinsed",
+    "6-inch wooden skewers"
+   ],
+   "steps": [
+    "Thread six grapes, alternating grape colors, onto each wooden skewer.",
+    "Place skewers into the freezer for 30 minutes, or until frozen.",
+    "Serve immediately.",
+    "Note: Skewers have sharp edges, so monitor younger children while eating, or take the grapes off the skewers for them. Grapes should be cut in half for children under 3 years old to prevent choking."
+   ]
+  }
+ },
+ {
+  "id": "grilled-tuna-chickpea-and-spinach",
+  "title_en": "Grilled Tuna With Chickpea and Spinach Salad",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "참치 스테이크와 병아리콩 시금치 샐러드",
+  "summary_ko": "마늘, 레몬즙, 오레가노 양념을 바른 참치 스테이크를 그릴이나 브로일러에 구워 병아리콩 시금치 샐러드 위에 올린 요리다.",
+  "servings": 4,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "GRILL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "올리브유 또는 카놀라유",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "마늘",
+    "amount": "1큰술",
+    "note": "다지기(2~3쪽)",
+    "group": null
+   },
+   {
+    "name": "레몬즙",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "오레가노",
+    "amount": "1큰술",
+    "note": "다지기(말린 것이면 1작은술)",
+    "group": null
+   },
+   {
+    "name": "참치 스테이크",
+    "amount": "340g",
+    "note": "4토막(각 85g)으로 자르기",
+    "group": null
+   },
+   {
+    "name": "저염 병아리콩 통조림",
+    "amount": "1/2캔(440g짜리)",
+    "note": "물기를 빼고 헹구기",
+    "group": "샐러드"
+   },
+   {
+    "name": "시금치",
+    "amount": "1/2봉지(280g짜리)",
+    "note": "씻어서 물기 빼기",
+    "group": "샐러드"
+   },
+   {
+    "name": "레몬즙",
+    "amount": "1큰술",
+    "note": null,
+    "group": "샐러드"
+   },
+   {
+    "name": "토마토(중간 크기)",
+    "amount": "1개",
+    "note": "씻어서 웨지 모양으로 썰기",
+    "group": "샐러드"
+   },
+   {
+    "name": "소금",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": "샐러드"
+   },
+   {
+    "name": "후춧가루",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": "샐러드"
+   }
+  ],
+  "steps": [
+   "그릴 팬이나 오븐 브로일러(석쇠를 열원에서 7.5cm 거리에 두고)를 강하게 예열해요.",
+   "기름, 마늘, 레몬즙, 오레가노를 섞어 참치에 발라요. 5~10분 재워요.",
+   "그동안 샐러드 재료를 모두 섞어요. (샐러드는 2시간 전까지 미리 만들어 냉장 보관해도 돼요.)",
+   "참치를 센 불에서 앞뒤로 3~4분씩, 살이 불투명해지고 포크로 쉽게 갈라질 때까지 구워요(속 온도 최소 63°C).",
+   "샐러드 1컵 위에 참치 스테이크 한 토막을 올려 내요."
+  ],
+  "tips": [
+   "파프리카 가루와 쿠민으로 양념한 퀴노아를 곁들여 보세요.",
+   "'저염' 표시가 있는 콩을 찾기 어렵다면 영양성분표를 비교해 나트륨이 가장 적은 제품을 고르세요. 헹구면 나트륨을 더 줄일 수 있어요."
+  ],
+  "original": {
+   "ingredients": [
+    "1 Tbsp olive or canola oil",
+    "1 Tbsp garlic, minced (about 2–3 cloves)",
+    "2 Tbsp lemon juice",
+    "1 Tbsp oregano, minced (or 1 tsp dried)",
+    "12 oz tuna steak, cut into 4 portions (3 oz each)",
+    "For salad:",
+    "½ can (15½ oz) low-sodium chickpeas (or garbanzo beans), drained and rinsed",
+    "½ bag (10 oz) leaf spinach, rinsed and dried",
+    "1 Tbsp lemon juice",
+    "1 medium tomato, rinsed and cut into wedges",
+    "⅛ tsp salt",
+    "⅛ tsp ground black pepper"
+   ],
+   "steps": [
+    "Preheat grill pan or oven broiler (with the rack 3 inches from heat source) on high temperature.",
+    "Combine oil, garlic, lemon juice, and oregano, and brush over tuna steaks. Marinate for 5–10 minutes.",
+    "Meanwhile, combine all salad ingredients. (Salad can be made up to 2 hours in advance and refrigerated.)",
+    "Grill or broil tuna on high heat for 3–4 minutes on each side until the flesh is opaque and separates easily with a fork (to a minimum internal temperature of 145 °F).",
+    "Serve one tuna steak over 1 cup of mixed salad.",
+    "Note: If you can't find beans labeled \"low sodium,\" compare the Nutrition Facts panels to find the beans with the lowest amount of sodium. Rinsing can help further reduce the sodium level."
+   ]
+  }
+ },
+ {
+  "id": "hawaiian-huli-huli-chicken",
+  "title_en": "Hawaiian Huli Huli Chicken",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "후리 후리 치킨(하와이식 양념 꼬치구이)",
+  "summary_ko": "닭가슴살과 파인애플을 꼬치에 번갈아 꿰어 케첩, 간장, 꿀로 만든 소스를 발라 가며 구운 하와이식 요리다.",
+  "servings": 4,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "GRILL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "뼈와 껍질을 제거한 닭가슴살",
+    "amount": "340g",
+    "note": "2.5cm 크기로 24조각 깍둑썰기(큰 가슴살 약 2쪽)",
+    "group": null
+   },
+   {
+    "name": "생파인애플",
+    "amount": "1컵",
+    "note": "24조각으로 깍둑썰기(주스에 담긴 통조림 파인애플로 대체 가능)",
+    "group": null
+   },
+   {
+    "name": "나무 꼬치(15cm)",
+    "amount": "8개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "케첩",
+    "amount": "2큰술",
+    "note": null,
+    "group": "소스"
+   },
+   {
+    "name": "저염 간장",
+    "amount": "2큰술",
+    "note": null,
+    "group": "소스"
+   },
+   {
+    "name": "꿀",
+    "amount": "2큰술",
+    "note": null,
+    "group": "소스"
+   },
+   {
+    "name": "오렌지 주스",
+    "amount": "2작은술",
+    "note": null,
+    "group": "소스"
+   },
+   {
+    "name": "마늘",
+    "amount": "1작은술",
+    "note": "다지기(약 1쪽)",
+    "group": "소스"
+   },
+   {
+    "name": "생강",
+    "amount": "1작은술",
+    "note": "다지기",
+    "group": "소스"
+   }
+  ],
+  "steps": [
+   "브로일러나 그릴을 중강불로 예열해요.",
+   "꼬치마다 닭고기 3조각과 파인애플 3조각을 번갈아 꽂아요.",
+   "소스 재료를 잘 섞어 두 그릇에 나누고, 한 그릇은 나중에 쓰도록 따로 두어요.",
+   "꼬치를 앞뒤로 3~5분씩 구워요. 따로 두지 않은 그릇의 소스를 1~2분마다 닭고기와 파인애플에 발라요. 이 단계가 끝나면 그 소스는 버려요.",
+   "닭고기가 마르지 않도록 굽자마자 175°C 오븐에서 마저 익혀요(속 온도 최소 74°C). 깨끗한 붓이나 숟가락으로 따로 둔 소스를 발라 내요."
+  ],
+  "tips": [
+   "꼬치 끝이 날카로우니 어린아이가 먹을 때는 지켜보거나 닭고기를 꼬치에서 빼 주세요."
+  ],
+  "original": {
+   "ingredients": [
+    "12 oz boneless, skinless chicken breast, cut into 1-inch cubes (24 cubes) (about 2 large breasts)",
+    "1 C fresh pineapple, diced (24 pieces) (or canned pineapple chunks in juice)",
+    "8 6-inch wooden skewers",
+    "For sauce:",
+    "2 Tbsp ketchup",
+    "2 Tbsp lite soy sauce",
+    "2 Tbsp honey",
+    "2 tsp orange juice",
+    "1 tsp garlic, minced (about 1 clove)",
+    "1 tsp ginger, minced"
+   ],
+   "steps": [
+    "Preheat a broiler or grill on medium-high heat.",
+    "Thread three chicken cubes and three pineapple chunks alternately on each skewer.",
+    "Combine ingredients for sauce and mix well; separate into two bowls and set one aside for later.",
+    "Grill skewers for 3–5 minutes on each side. Brush or spoon sauce (from the bowl that wasn’t set aside) onto chicken and pineapple about every other minute. Discard the sauce when done with this step.",
+    "To prevent chicken from drying out, finish cooking skewers in a 350 °F oven immediately after grilling (to a minimum internal temperature of 165 °F). Using a clean brush or spoon, coat with sauce from the set-aside bowl before serving.",
+    "Note: Skewers have sharp edges, so monitor younger children while eating, or take the chicken off the skewers for them.",
+    "Recipe Video"
+   ]
+  }
+ },
+ {
+  "id": "heavenly-chicken-angel-hair-pasta",
+  "title_en": "Heavenly Chicken With Angel Hair Pasta",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "치킨 브로콜리 엔젤헤어 파스타",
+  "summary_ko": "닭가슴살과 브로콜리, 양파를 무염 파스타 소스와 카옌페퍼로 끓여 가는 통밀 엔젤헤어 파스타에 얹은 요리다. 은은하게 매콤하다.",
+  "servings": 4,
+  "course": "NOODLE",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "양파",
+    "amount": "1컵",
+    "note": "잘게 다지기",
+    "group": null
+   },
+   {
+    "name": "마늘",
+    "amount": "1큰술",
+    "note": "다지거나 으깨기(2~3쪽)",
+    "group": null
+   },
+   {
+    "name": "브로콜리 송이",
+    "amount": "4컵(약 450g)",
+    "note": "씻어 두기",
+    "group": null
+   },
+   {
+    "name": "올리브유",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "아주 얇게 썬 닭가슴살",
+    "amount": "225g",
+    "note": "1.3cm 폭으로 썰기",
+    "group": null
+   },
+   {
+    "name": "무염 파스타 소스",
+    "amount": "1병(740g)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "카옌페퍼 가루",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "통밀 엔젤헤어 파스타",
+    "amount": "225g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "식용유 스프레이",
+    "amount": "",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "4쿼트(약 3.8L) 냄비에 물 3쿼트(약 2.8L)를 붓고 센 불에서 끓여요.",
+   "물이 끓는 동안 양파를 다지고, 마늘을 곱게 다지고, 브로콜리를 아주 작은 송이로 잘라 두어요.",
+   "큰 코팅 팬에 올리브유를 아주 뜨겁게 달궈요. 닭고기를 넣고 양면이 살짝 노릇해질 때까지 5~8분 저어 가며 익혀요. 닭고기를 깨끗한 접시에 덜고 덮어 따뜻하게 두어요.",
+   "팬에 식용유 스프레이를 뿌려요. 중불에서 양파를 약 3분 볶아요. 마늘과 브로콜리를 넣고 2분 더 볶아요.",
+   "닭고기를 다시 팬에 넣어요. 파스타 소스 한 병을 다 붓고 카옌페퍼와 소금을 넣어 살살 섞어요. 뚜껑을 덮고 닭고기와 채소가 속까지 데워질 때까지 약 4분 뭉근히 끓여요.",
+   "끓는 물에 파스타를 넣고 포장지에 적힌 시간 중 가장 짧은 시간, 약 2분 삶아 물기를 빼요.",
+   "파스타를 접시 4개에 약 1컵씩 나눠 담아요. 닭고기 소스를 1/4씩 얹어 바로 내요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1 C onion, finely chopped",
+    "1 Tbsp garlic, minced or pressed (about 2–3 cloves)",
+    "4 C broccoli florets, rinsed (about 1 lb)",
+    "1 Tbsp olive oil",
+    "8 oz very thinly sliced chicken breast, cut in ½-inch strips",
+    "1 jar (26 oz) no-salt-added pasta sauce",
+    "¼ tsp ground cayenne pepper",
+    "½ tsp salt",
+    "8 oz whole-wheat angel hair pasta",
+    "Cooking spray"
+   ],
+   "steps": [
+    "In a 4-quart saucepan, bring 3 quarts of water to a boil over high heat.",
+    "While the water heats, chop onion, mince garlic, and cut broccoli into tiny florets. Set aside.",
+    "In a large nonstick pan, heat olive oil until very hot. Add the chicken. Cook and stir until lightly browned on both sides, about 5–8 minutes. Place chicken on a clean plate, and cover to keep warm.",
+    "Coat pan with cooking spray. Over medium heat, cook and stir the onion for about 3 minutes. Add the garlic and broccoli. Cook and stir for 2 more minutes.",
+    "Return the chicken to the pan. Add entire jar of pasta sauce, cayenne pepper, and salt. Gently mix to blend ingredients. Cover. Simmer until chicken and vegetables are warmed through, about 4 minutes.",
+    "Drop pasta into boiling water. Cook according to package directions for the shortest recommended time, about 2 minutes. Drain.",
+    "Divide pasta among four dinner plates (about 1 cup each). Top each with one-fourth of the chicken and sauce mixture. Serve immediately."
+   ]
+  }
+ },
+ {
+  "id": "homemade-turkey-soup",
+  "title_en": "Homemade Turkey Soup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "칠면조 수프",
+  "summary_ko": "명절에 먹고 남은 칠면조 뼈에 양파, 셀러리, 허브를 넣어 국물을 내고 작은 파스타를 넣어 끓인 수프다.",
+  "servings": 16,
+  "course": "SOUP",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "칠면조 뼈",
+    "amount": "1마리분",
+    "note": "살이 2컵 이상 붙어 있는 것",
+    "group": null
+   },
+   {
+    "name": "양파(중간 크기)",
+    "amount": "2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "셀러리",
+    "amount": "3대",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "말린 타임",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "말린 로즈메리",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "말린 세이지",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "말린 바질",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "말린 마조람",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "말린 타라곤",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후춧가루",
+    "amount": "기호에 맞게",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "이탈리아 파스티나 또는 작은 파스타",
+    "amount": "225g",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "6쿼트(약 5.7L) 큰 냄비에 칠면조 뼈를 넣고, 냄비의 3/4 이상 차도록 물을 부어요.",
+   "양파 껍질을 벗겨 큼직하게 썰어 넣어요. 셀러리도 씻어서 썰어 넣어요.",
+   "뚜껑을 덮고 약 2시간 30분 뭉근히 끓여요.",
+   "냄비에서 뼈를 건져요. 수프를 냉장고에 넣어 식혀요(작고 얕은 용기에 나눠 담으면 더 빨리 식어요).",
+   "수프가 식는 동안 뼈에 남은 살을 발라내요. 뼈는 버리고 살은 한입 크기로 썰어요.",
+   "수프가 식으면 위에 뜬 기름을 걷어 내고 다시 냄비에 부어요.",
+   "기름을 걷은 수프에 칠면조 살과 허브, 향신료를 넣어요.",
+   "끓어오르면 파스티나를 넣어요. 약하게 끓는 상태로 약 20분, 파스티나가 익을 때까지 끓여요. 바로 내거나 냉장 보관했다가 다시 데워 먹어요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1 turkey carcass—it should have some meat (at least 2 C) remaining",
+    "2 medium onions",
+    "3 stalks of celery",
+    "1 tsp dried thyme",
+    "½ tsp dried rosemary",
+    "½ tsp dried sage",
+    "1 tsp dried basil",
+    "½ tsp dried marjoram",
+    "½ tsp dried tarragon",
+    "½ tsp salt",
+    "Ground black pepper, to taste",
+    "½ lb Italian pastina or other small pasta"
+   ],
+   "steps": [
+    "Place turkey carcass in a large 6-quart pot. Cover with water, at least ¾ full.",
+    "Peel onions, cut into large pieces, and add to pot. Wash celery stalks, slice, and add to pot as well.",
+    "Simmer, covered, for about 2 ½ hours.",
+    "Remove carcass from pot. Cool soup in the refrigerator (hint: divide soup into smaller, shallower containers for quicker cooling).",
+    "While soup is cooling, remove remaining meat from turkey carcass. Discard bones and cut meat into bite-sized pieces.",
+    "After soup has cooled, skim off fat from top. Return soup to pot.",
+    "Add turkey meat to skimmed soup, along with herbs and spices.",
+    "Bring to a boil and add pastina. Continue cooking on low boil for about 20 minutes, until pastina is done. Serve at once or refrigerate for later reheating."
+   ]
+  }
+ },
+ {
+  "id": "marinated-chicken-adobong-manok",
+  "title_en": "Marinated Chicken (Adobong Manok)",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "아도봉 마녹(필리핀식 간장 식초 닭고기 조림)",
+  "summary_ko": "닭가슴살을 간장, 식초, 후추, 월계수 잎과 함께 뭉근히 조린 뒤 노릇하게 굽고 졸인 소스를 끼얹는 필리핀 요리다.",
+  "servings": 4,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "올리브유",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "생마늘",
+    "amount": "2쪽",
+    "note": "으깨기",
+    "group": null
+   },
+   {
+    "name": "양파(중간 크기)",
+    "amount": "2개",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "뼈와 껍질을 제거한 닭가슴살",
+    "amount": "450g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "저염 간장",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "식초",
+    "amount": "1/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "파프리카 가루",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후춧가루",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "월계수 잎",
+    "amount": "1장",
+    "note": "반으로 자르기",
+    "group": null
+   },
+   {
+    "name": "붉은 토마토(중간 크기)",
+    "amount": "1개",
+    "note": "선택",
+    "group": null
+   }
+  ],
+  "steps": [
+   "프라이팬에 올리브유, 마늘, 다진 양파를 넣어요. 닭고기를 넣고 노릇해질 때까지 함께 볶아요.",
+   "간장, 식초, 파프리카 가루, 후추, 월계수 잎을 넣고 저어 섞어요.",
+   "끓어오르면 45~60분, 닭고기가 익을 때까지 뭉근히 끓여요.",
+   "닭고기를 건지고 팬의 국물은 남겨 두어요. 닭고기를 브로일러 팬에 올려 오븐 브로일러(윗불)로 노릇해질 때까지 구워요. 꺼내서 서빙 그릇에 담아요.",
+   "남은 소스를 뚜껑 없이 끓여 양이 절반 정도로 줄고 걸쭉해질 때까지 졸여요.",
+   "구운 닭고기(아도보) 위에 졸인 소스를 붓고, 원하면 토마토를 웨지 모양으로 썰어 곁들여요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1 tsp olive oil",
+    "2 cloves fresh garlic, crushed",
+    "2 medium onions, chopped",
+    "1 lb boneless, skinless chicken breasts",
+    "2 Tbsp lite soy sauce",
+    "¼ C vinegar",
+    "1 tsp paprika",
+    "2 Tbsp ground black pepper",
+    "1 bay leaf, broken in half",
+    "1 medium red tomato (optional)"
+   ],
+   "steps": [
+    "Combine olive oil, garlic, and chopped onion in a frying pan. Add chicken, and sauté together until chicken has browned.",
+    "Add soy sauce, vinegar, paprika, black pepper, and bay leaf, and stir to mix.",
+    "Bring to a boil. Simmer for 45 to 60 minutes, or until chicken is done.",
+    "Remove the chicken, and save the liquid in the pan. Arrange the chicken on a broiler pan. Broil until the chicken has nicely browned. Remove from the broiler, and place chicken in a serving bowl.",
+    "Boil the sauce in the uncovered pan until its volume is reduced to about half and the sauce is thick.",
+    "Pour the thickened sauce over the broiled adobo (chicken), and garnish with red tomato wedges, if desired."
+   ]
+  }
+ },
+ {
+  "id": "minestrone-soup",
+  "title_en": "Minestrone Soup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "미네스트로네(이탈리아식 채소 수프)",
+  "summary_ko": "강낭콩, 완두콩, 당근, 양배추 등 여러 채소를 토마토와 함께 끓이고 스파게티를 부숴 넣은 이탈리아식 채소 수프다.",
+  "servings": 16,
+  "course": "SOUP",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "올리브유",
+    "amount": "1/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "마늘",
+    "amount": "1쪽",
+    "note": "다지기(또는 마늘 가루 1/8작은술)",
+    "group": null
+   },
+   {
+    "name": "양파",
+    "amount": "1과 1/3컵",
+    "note": "굵게 다지기",
+    "group": null
+   },
+   {
+    "name": "셀러리 줄기와 잎",
+    "amount": "1과 1/2컵",
+    "note": "굵게 다지기",
+    "group": null
+   },
+   {
+    "name": "무염 토마토 페이스트",
+    "amount": "1캔(170g)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "생파슬리",
+    "amount": "1큰술",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "당근",
+    "amount": "1컵",
+    "note": "썰기(생것 또는 냉동)",
+    "group": null
+   },
+   {
+    "name": "양배추",
+    "amount": "4와 3/4컵",
+    "note": "채 썰기",
+    "group": null
+   },
+   {
+    "name": "무염 토마토 통조림",
+    "amount": "1캔(450g)",
+    "note": "잘게 자르기",
+    "group": null
+   },
+   {
+    "name": "저염 붉은 강낭콩 통조림",
+    "amount": "1캔(440g)",
+    "note": "물기를 빼고 헹구기",
+    "group": null
+   },
+   {
+    "name": "냉동 완두콩",
+    "amount": "1과 1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "생 그린빈",
+    "amount": "1과 1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "핫소스",
+    "amount": "약간",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "물",
+    "amount": "11컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "스파게티(마른 면)",
+    "amount": "2컵",
+    "note": "잘게 부수기",
+    "group": null
+   }
+  ],
+  "steps": [
+   "4쿼트(약 3.8L) 냄비에 기름을 데워요.",
+   "마늘, 양파, 셀러리를 넣고 약 5분 볶아요.",
+   "스파게티를 뺀 나머지 재료를 모두 넣고 잘 섞이도록 저어요.",
+   "끓어오르면 불을 줄이고 뚜껑을 덮어, 채소가 부드러워질 때까지 약 45분 뭉근히 끓여요.",
+   "마른 스파게티를 넣고 2~3분만 끓여요. 따뜻하게 내요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "¼ C olive oil",
+    "1 clove garlic, minced, or ⅛ tsp garlic powder",
+    "1⅓ C coarsely chopped onion",
+    "1½ C coarsely chopped celery and leaves",
+    "1 can (6 oz) no-salt-added tomato paste",
+    "1 Tbsp chopped fresh parsley",
+    "1 C sliced carrots, fresh or frozen",
+    "4¾ C shredded cabbage",
+    "1 can (1 lb) no-salt-added tomatoes, cut up",
+    "1 can (15½ oz) low-sodium red kidney beans, drained and rinsed",
+    "1½ C frozen peas",
+    "1½ C fresh green beans",
+    "Dash hot sauce",
+    "11 C water",
+    "2 C spaghetti, finely broken, uncooked"
+   ],
+   "steps": [
+    "Heat oil in a 4-quart saucepan.",
+    "Add garlic, onion, and celery and sauté about 5 minutes.",
+    "Add all remaining ingredients except spaghetti, and stir until ingredients are well mixed.",
+    "Bring to a boil. Reduce heat, cover, and simmer about 45 minutes or until vegetables are tender.",
+    "Add uncooked spaghetti and simmer 2-3 minutes only. Serve warm."
+   ]
+  }
+ },
+ {
+  "id": "mushroom-penne",
+  "title_en": "Mushroom Penne",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "버섯 펜네",
+  "summary_ko": "양송이버섯과 양파, 마늘을 볶아 레드 와인과 닭 육수로 소스를 만들고 통밀 펜네와 함께 졸인 파스타다. 파르메산 치즈를 얹어 낸다.",
+  "servings": 4,
+  "course": "NOODLE",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "통밀 펜네 파스타",
+    "amount": "225g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "올리브유",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "양송이버섯",
+    "amount": "225g",
+    "note": "씻어서 썰기",
+    "group": null
+   },
+   {
+    "name": "양파",
+    "amount": "1/2컵",
+    "note": "얇게 썰기",
+    "group": null
+   },
+   {
+    "name": "마늘",
+    "amount": "1큰술",
+    "note": "다지거나 으깨기(2~3쪽)",
+    "group": null
+   },
+   {
+    "name": "드라이 레드 와인",
+    "amount": "6큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "저염 닭 육수",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후춧가루",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "말린 타임",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "파르메산 치즈",
+    "amount": "4큰술",
+    "note": "가늘게 간 것",
+    "group": null
+   }
+  ],
+  "steps": [
+   "4쿼트(약 3.8L) 냄비에 물 3쿼트(약 2.8L)를 붓고 센 불에서 끓여요.",
+   "물이 데워지고 파스타가 삶아지는 동안, 큰 코팅 팬에 올리브유를 넣고 중불로 데워요.",
+   "파스타를 넣고 포장지에 적힌 시간 중 가장 짧은 시간, 약 8분 삶아요.",
+   "버섯을 한입 크기로 썰어요. 기름 두른 팬에 버섯을 넣고 5분 익혀요.",
+   "그동안 양파를 썰고 마늘을 다져 버섯에 넣어요. 가끔 저으며 3분 익혀요.",
+   "와인을 넣어요. 저어 가며 바닥에 눌은 갈색 부분을 긁어 소스에 섞어요. 닭 육수, 소금, 후추, 타임을 넣고 저어요.",
+   "파스타 물기를 빼고 버섯에 넣어 섞어요. 수분이 모두 흡수될 때까지 약 3분 더 뭉근히 끓여요.",
+   "4등분해(1인분 약 1과 1/4컵) 담고, 각각 파르메산 치즈를 1큰술씩 얹어요."
+  ],
+  "tips": [
+   "신선한 그린 샐러드와 잘 어울려요."
+  ],
+  "original": {
+   "ingredients": [
+    "8 oz whole-wheat penne pasta",
+    "2 Tbsp olive oil",
+    "8 oz white mushrooms, rinsed and sliced",
+    "½ C onion, thinly sliced",
+    "1 Tbsp garlic, minced or pressed (about 2–3 cloves)",
+    "6 Tbsp dry red wine",
+    "1 C low-sodium chicken broth",
+    "¼ tsp salt",
+    "¼ tsp ground black pepper",
+    "1 tsp dried thyme",
+    "4 Tbsp shredded parmesan cheese"
+   ],
+   "steps": [
+    "In a 4-quart saucepan, bring 3 quarts of water to a boil over high heat.",
+    "While water heats and pasta cooks, warm olive oil in a large nonstick pan over medium heat.",
+    "Add pasta, and cook according to package directions for the shortest recommended time, about 8 minutes.",
+    "Chop the mushrooms into bite-sized pieces. Cook the mushrooms in the oil for 5 minutes.",
+    "Meanwhile, slice onion and mince garlic. Add to mushrooms. Cook for 3 minutes, stirring occasionally.",
+    "Add wine. Cook and stir to loosen any flavorful browned bits to mix into the sauce. Stir in chicken broth, salt, pepper, and thyme.",
+    "Drain pasta. Stir into mushroom mixture. Continue simmering mixture until all moisture is absorbed, about 3 minutes.",
+    "Divide into four equal portions (each about 1¼ cups). Top each with 1 tablespoon shredded parmesan cheese."
+   ]
+  }
+ },
+ {
+  "id": "pinto-beans",
+  "title_en": "Pinto Beans",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "핀토콩 조림",
+  "summary_ko": "삶은 핀토콩을 셀러리, 양파, 피망, 토마토, 마늘과 함께 국물이 졸아들 때까지 끓인 콩 요리다. 소금 없이 지은 밥과 함께 낸다.",
+  "servings": 16,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "말린 핀토콩",
+    "amount": "3컵",
+    "note": "삶기",
+    "group": null
+   },
+   {
+    "name": "식용유 스프레이",
+    "amount": "",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "셀러리",
+    "amount": "1/2컵",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "양파",
+    "amount": "1/2컵",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "청피망(큰 것)",
+    "amount": "1개",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "토마토(중간 크기)",
+    "amount": "2개",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "물",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "마늘",
+    "amount": "2쪽",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "후춧가루",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "말린 콩을 포장지 설명대로 부드러워질 때까지 삶아 두어요.",
+   "큰 냄비에 식용유 스프레이를 뿌리고 중불에서 달궈요. 셀러리, 양파, 피망을 넣고 부드러워질 때까지 약 5분 익혀요.",
+   "토마토, 물, 양념을 넣고 끓여요. 콩을 넣고 다시 끓여요.",
+   "뚜껑을 덮고 약불에서 맛이 어우러지고 국물이 졸아들 때까지 약 15분 익혀요. 눌어붙지 않도록 가끔 저어요.",
+   "소금 없이 지은 밥과 함께 내요."
+  ],
+  "tips": [
+   "통조림 콩 대신 말린 콩을, 통조림 토마토 대신 생토마토를 쓰면 나트륨이 줄어요. 어니언 솔트나 갈릭 솔트 대신 생피망, 마늘, 양파로 맛을 내는 것도 나트륨을 줄이는 방법이에요. 다른 요리를 할 때도 이 방법을 기억해 두세요."
+  ],
+  "original": {
+   "ingredients": [
+    "3 C dried pinto beans, cooked",
+    "Nonstick cooking spray",
+    "½ C chopped celery",
+    "½ C chopped onion",
+    "1 large green bell pepper, chopped",
+    "2 medium tomatoes, chopped",
+    "1 C water",
+    "2 garlic cloves, chopped",
+    "⅛ tsp ground black pepper"
+   ],
+   "steps": [
+    "Cook the dried beans as directed on the package, until they are soft. Set aside.",
+    "Spray a large saucepan with nonstick cooking spray, and preheat over medium heat. Cook celery, onion, and green pepper until soft, about 5 minutes.",
+    "Add tomatoes, water, and seasonings to vegetable mixture. Bring to a boil. Add beans, and return to a boil.",
+    "Cover and cook over low heat until flavors are blended and liquid is absorbed away, about 15 minutes. Stir once in a while to prevent from sticking.",
+    "Serve with rice that is cooked without salt."
+   ]
+  }
+ },
+ {
+  "id": "pita-pizzas",
+  "title_en": "Pita Pizzas",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "피타 피자",
+  "summary_ko": "통밀 피타 빵에 토마토소스, 구운 닭가슴살, 브로콜리, 파르메산 치즈를 올려 오븐에 구운 1인용 피자다.",
+  "servings": 4,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "건더기 토마토소스",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "구운 닭가슴살(뼈·껍질 제거)",
+    "amount": "1컵",
+    "note": "깍둑썰기(작은 가슴살 약 2쪽)",
+    "group": null
+   },
+   {
+    "name": "브로콜리",
+    "amount": "1컵",
+    "note": "씻어서 다진 뒤 익히기",
+    "group": null
+   },
+   {
+    "name": "파르메산 치즈 가루",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "생바질",
+    "amount": "1큰술",
+    "note": "씻어 물기를 닦고 다지기(말린 바질이면 1작은술)",
+    "group": null
+   },
+   {
+    "name": "통밀 피타 빵(지름 16.5cm)",
+    "amount": "4장",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "오븐이나 토스터 오븐을 230°C로 예열해요.",
+   "피자 한 판마다 피타에 토마토소스 1/4컵을 펴 바르고 닭고기 1/4컵, 브로콜리 1/4컵, 파르메산 치즈 1/2큰술, 다진 바질 1/4큰술을 올려요.",
+   "코팅된 오븐 팬에 피타를 올리고 노릇해지며 닭고기가 속까지 데워질 때까지 약 5~8분 구워요. 바로 내요."
+  ],
+  "tips": [
+   "재료를 갖춰 두면 큰 아이들은 직접 피타 피자를 만들 수 있어요. 어린아이들도 자기 피자에 토핑을 올리며 도울 수 있어요."
+  ],
+  "original": {
+   "ingredients": [
+    "1 C chunky tomato sauce",
+    "1 C grilled boneless, skinless chicken breast, diced (about 2 small breasts)",
+    "1 C broccoli, rinsed, chopped, and cooked",
+    "2 Tbsp grated parmesan cheese",
+    "1 Tbsp fresh basil, rinsed, dried, and chopped (or 1 tsp dried)",
+    "4 (6½-inch) whole-wheat pitas"
+   ],
+   "steps": [
+    "Preheat oven or toaster oven to 450 °F.",
+    "For each pizza, spread ¼ cup tomato sauce on a pita and top with ¼ cup chicken, ¼ cup broccoli, ½ tablespoon parmesan cheese, and ¼ tablespoon chopped basil.",
+    "Place pitas on a nonstick baking sheet and bake for about 5–8 minutes until golden brown and chicken is heated through. Serve immediately.",
+    "Recipe Video"
+   ]
+  }
+ },
+ {
+  "id": "rainbow-fruit-salad",
+  "title_en": "Rainbow Fruit Salad",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "무지개 과일 샐러드",
+  "summary_ko": "망고, 블루베리, 바나나, 딸기, 포도, 천도복숭아, 키위를 섞고 꿀 오렌지 소스를 부은 과일 샐러드다. 곁들임이나 디저트로 좋다.",
+  "servings": 12,
+  "course": "SALAD",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "망고(큰 것)",
+    "amount": "1개",
+    "note": "껍질 벗겨 깍둑썰기",
+    "group": "샐러드"
+   },
+   {
+    "name": "생블루베리",
+    "amount": "2컵",
+    "note": null,
+    "group": "샐러드"
+   },
+   {
+    "name": "바나나",
+    "amount": "2개",
+    "note": "썰기",
+    "group": "샐러드"
+   },
+   {
+    "name": "생딸기",
+    "amount": "2컵",
+    "note": "반으로 자르기",
+    "group": "샐러드"
+   },
+   {
+    "name": "씨 없는 포도",
+    "amount": "2컵",
+    "note": null,
+    "group": "샐러드"
+   },
+   {
+    "name": "천도복숭아(넥타린)",
+    "amount": "2개",
+    "note": "껍질 벗겨 썰기",
+    "group": "샐러드"
+   },
+   {
+    "name": "키위",
+    "amount": "1개",
+    "note": "껍질 벗겨 썰기",
+    "group": "샐러드"
+   },
+   {
+    "name": "무가당 오렌지 주스",
+    "amount": "1/3컵",
+    "note": null,
+    "group": "꿀 오렌지 소스"
+   },
+   {
+    "name": "레몬즙",
+    "amount": "2큰술",
+    "note": null,
+    "group": "꿀 오렌지 소스"
+   },
+   {
+    "name": "꿀",
+    "amount": "1과 1/2큰술",
+    "note": null,
+    "group": "꿀 오렌지 소스"
+   },
+   {
+    "name": "생강가루",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": "꿀 오렌지 소스"
+   },
+   {
+    "name": "넛메그",
+    "amount": "약간",
+    "note": null,
+    "group": "꿀 오렌지 소스"
+   }
+  ],
+  "steps": [
+   "큰 볼에 과일을 모두 섞어요.",
+   "작은 볼에 꿀 오렌지 소스 재료를 모두 넣고 잘 섞어요.",
+   "내기 직전에 과일 위에 꿀 오렌지 소스를 부어요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "For salad:",
+    "1 large mango, peeled and diced",
+    "2 C fresh blueberries",
+    "2 bananas, sliced",
+    "2 C fresh strawberries, halved",
+    "2 C seedless grapes",
+    "2 nectarines, peeled and sliced",
+    "1 kiwi fruit, peeled and sliced",
+    "For honey orange sauce:",
+    "⅓ C unsweetened orange juice",
+    "2 Tbsp lemon juice",
+    "1½ Tbsp honey",
+    "¼ tsp ground ginger",
+    "Dash nutmeg"
+   ],
+   "steps": [
+    "Mix the fruit together in a large bowl.",
+    "In a small bowl, combine all the ingredients for the honey orange sauce and mix well.",
+    "Just before serving, pour the honey orange sauce over the fruit."
+   ]
+  }
+ },
+ {
+  "id": "roasted-beets-orange-sauce",
+  "title_en": "Roasted Beets with Orange Sauce",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오렌지 소스 비트 구이",
+  "summary_ko": "비트를 올리브유에 버무려 오븐에 구운 뒤 오렌지 껍질과 즙으로 만든 소스에 버무린 곁들임 요리다.",
+  "servings": 4,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "작은 비트",
+    "amount": "680g",
+    "note": "잎을 잘라 내고 껍질 벗겨 4등분",
+    "group": null
+   },
+   {
+    "name": "올리브유",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "오렌지",
+    "amount": "1개",
+    "note": "씻어 두기(껍질과 즙 사용)",
+    "group": null
+   },
+   {
+    "name": "아니스 씨",
+    "amount": "1/2작은술",
+    "note": "선택",
+    "group": null
+   }
+  ],
+  "steps": [
+   "오븐을 230°C로 예열해요. 설거지가 편하도록 오븐 팬에 알루미늄 포일을 깔아요.",
+   "중간 크기 볼에 비트와 올리브유를 넣고 골고루 버무려요.",
+   "오븐 팬에 비트를 한 겹으로 펼쳐요.",
+   "30~40분 구워요. 날카로운 칼로 쉽게 찔리면 다 익은 거예요.",
+   "비트가 구워지는 동안 오렌지 껍질을 갈아 작은 볼에 담아요. 오렌지를 반으로 잘라 즙(약 1/2컵)을 껍질 담은 볼에 짜요. (큰 숟가락으로 속을 눌러 즙을 더 짜내요.) 원하면 아니스 씨를 넣고 따로 두어요.",
+   "비트가 부드러워지면 다시 버무렸던 볼에 담아요. 오렌지즙 소스를 붓고 골고루 버무려 내요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1½ lb small beets, leaves trimmed, each peeled and cut into four chunks",
+    "1 tsp olive oil",
+    "1 orange, rinsed (for peel and juice)",
+    "½ tsp anise seeds (optional)"
+   ],
+   "steps": [
+    "Preheat oven to 450 °F. Cover a baking sheet with aluminum foil for easy cleanup.",
+    "In a medium bowl, toss the beets with the olive oil until well coated.",
+    "Spread beets on baking sheet in a single layer.",
+    "Bake 30–40 minutes. When done, beets should be easily pierced with a sharp knife.",
+    "While beets bake, grate the zest from the orange. Place in a small bowl. Cut the orange in half. Squeeze the juice (about ½ cup) into the bowl with the orange zest. (Use a large spoon to press the inside of the orange to extract more juice.) Add anise seeds (optional). Set aside.",
+    "When the beets are tender, return them to the tossing bowl. Pour the juice mixture over the beets. Mix well to coat, and serve."
+   ]
+  }
+ },
+ {
+  "id": "savory-potato-salad",
+  "title_en": "Savory Potato Salad",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "감자 샐러드",
+  "summary_ko": "삶은 감자에 셀러리, 쪽파, 피망, 삶은 달걀을 넣고 저지방 마요네즈 드레싱으로 버무린 감자 샐러드다.",
+  "servings": 10,
+  "course": "SALAD",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "감자(중간 크기)",
+    "amount": "6개(약 900g)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "셀러리",
+    "amount": "2대",
+    "note": "잘게 다지기",
+    "group": null
+   },
+   {
+    "name": "쪽파",
+    "amount": "2대",
+    "note": "잘게 송송 썰기",
+    "group": null
+   },
+   {
+    "name": "홍피망",
+    "amount": "1/4컵",
+    "note": "굵게 다지기",
+    "group": null
+   },
+   {
+    "name": "청피망",
+    "amount": "1/4컵",
+    "note": "굵게 다지기",
+    "group": null
+   },
+   {
+    "name": "양파",
+    "amount": "1큰술",
+    "note": "잘게 다지기",
+    "group": null
+   },
+   {
+    "name": "달걀",
+    "amount": "1개",
+    "note": "완숙으로 삶아 다지기",
+    "group": null
+   },
+   {
+    "name": "저지방 마요네즈",
+    "amount": "6큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "머스터드",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후춧가루",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "말린 딜",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "감자를 씻어 반으로 자르고 찬물을 담은 냄비에 넣어요. 뚜껑을 덮고 중불에서 25~30분, 부드러워질 때까지 삶아요.",
+   "물기를 빼고 식으면 깍둑 썰어요.",
+   "감자에 채소와 달걀을 넣고 버무려요.",
+   "작은 볼에 마요네즈, 머스터드, 소금, 후추, 딜을 섞어요.",
+   "감자에 드레싱을 붓고 골고루 묻도록 살살 섞어요.",
+   "내기 전에 1시간 이상 차게 두어요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "6 medium potatoes (about 2 lb)",
+    "2 stalks celery, finely chopped",
+    "2 scallions, finely chopped",
+    "¼ C red bell pepper, coarsely chopped",
+    "¼ C green bell pepper, coarsely chopped",
+    "1 Tbsp onion, finely chopped",
+    "1 egg, hard boiled, chopped",
+    "6 Tbsp reduced-fat mayonnaise",
+    "1 tsp mustard",
+    "½ tsp salt",
+    "¼ tsp ground black pepper",
+    "¼ tsp dried dill weed"
+   ],
+   "steps": [
+    "Wash potatoes, cut in half, and place in saucepan of cold water. Cook, covered, over medium heat for 25 to 30 minutes or until tender.",
+    "Drain and dice potatoes when cool.",
+    "Add vegetables and egg to potatoes, and toss.",
+    "In a small bowl, blend together the mayonnaise, mustard, salt, pepper, and dill weed.",
+    "Pour dressing over potato mixture and stir gently to coat evenly.",
+    "Chill for at least 1 hour before serving."
+   ]
+  }
+ },
+ {
+  "id": "strawberry-banana-yogurt-parfait",
+  "title_en": "Strawberry Banana Yogurt Parfait",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "딸기 바나나 요거트 파르페",
+  "summary_ko": "바닐라 요거트, 바나나, 딸기, 그레이엄 크래커 가루를 유리잔에 층층이 담은 디저트다.",
+  "servings": 8,
+  "course": "DESSERT",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "무지방 무가당 바닐라 요거트",
+    "amount": "4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "바나나(큰 것)",
+    "amount": "2개",
+    "note": "썰기(약 2컵)",
+    "group": null
+   },
+   {
+    "name": "생딸기",
+    "amount": "2컵",
+    "note": "썰기(해동한 냉동 딸기도 가능)",
+    "group": null
+   },
+   {
+    "name": "그레이엄 크래커",
+    "amount": "2컵",
+    "note": "부수기",
+    "group": null
+   },
+   {
+    "name": "무지방 휘핑 토핑",
+    "amount": "1/2컵",
+    "note": "선택",
+    "group": null
+   },
+   {
+    "name": "와인 잔 또는 파르페 잔(240ml)",
+    "amount": "4개",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "240ml 와인 잔이나 파르페 잔 바닥에 요거트를 1큰술씩 떠 넣어요. 그 위에 바나나 1큰술, 딸기 1큰술, 그레이엄 크래커 가루 1/4컵을 올려요.",
+   "요거트, 바나나, 딸기, 그레이엄 크래커를 같은 순서로 한 번 더 쌓아요.",
+   "원하면 무지방 휘핑 토핑을 수북하게 1큰술 올려요.",
+   "바로 내거나, 잔마다 랩을 씌워 최대 2시간 냉장했다가 내요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "4 C fat-free, no-sugar-added vanilla yogurt",
+    "2 large bananas, sliced (about 2 C)",
+    "2 C fresh strawberries, sliced (or use thawed frozen fruit)",
+    "2 C crumbled graham crackers",
+    "½ C fat-free whipped topping (optional)",
+    "4 8-oz wine or parfait glasses"
+   ],
+   "steps": [
+    "Spoon 1 tablespoon of yogurt into the bottom of each 8-ounce wine or parfait glass. Top the yogurt with 1 tablespoon sliced bananas, 1 tablespoon sliced strawberries, and ¼ cup graham cracker crumbs.",
+    "Repeat the yogurt, banana, strawberry, and graham cracker layers.",
+    "Top with a rounded tablespoon of fat-free whipped topping, if desired.",
+    "Serve the parfait immediately, or cover each glass with plastic wrap and chill for up to 2 hours before serving."
+   ]
+  }
+ },
+ {
+  "id": "sweet-potato-custard",
+  "title_en": "Sweet Potato Custard",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "고구마 커스터드",
+  "summary_ko": "으깬 고구마와 바나나에 무지방 무가당 연유, 달걀노른자, 황설탕을 섞고 건포도와 시나몬 설탕을 뿌려 오븐에 구운 디저트다.",
+  "servings": 6,
+  "course": "DESSERT",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "식용유 스프레이",
+    "amount": "",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "익혀서 으깬 고구마",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "으깬 바나나",
+    "amount": "1/2컵",
+    "note": "작은 것 약 2개",
+    "group": null
+   },
+   {
+    "name": "무지방 무가당 연유",
+    "amount": "1컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "황설탕",
+    "amount": "2큰술",
+    "note": "꾹꾹 눌러 담기",
+    "group": null
+   },
+   {
+    "name": "달걀노른자",
+    "amount": "2개",
+    "note": "풀어 두기(또는 달걀 대체품 1/3컵, 대체품을 쓰면 콜레스테롤이 낮아짐)",
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "건포도",
+    "amount": "1/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "시나몬 가루",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "오븐을 165°C로 예열해요. 1쿼트(약 1L) 캐서롤 그릇에 식용유 스프레이를 뿌려요.",
+   "중간 크기 볼에 고구마와 바나나를 넣고 섞어요. 연유를 넣고 잘 섞어요.",
+   "황설탕, 달걀노른자, 소금을 넣고 골고루 섞어요.",
+   "고구마 반죽을 캐서롤 그릇에 옮겨 담아요.",
+   "건포도, 설탕, 시나몬을 섞어 고구마 반죽 위에 뿌려요.",
+   "40~45분, 가운데 가까이 칼을 찔러 보아 묻어 나오는 게 없을 때까지 구워요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "Nonstick cooking spray",
+    "1 C mashed cooked sweet potato",
+    "½ C mashed banana (about 2 small)",
+    "1 C evaporated skim milk",
+    "2 Tbsp packed brown sugar",
+    "2 beaten egg yolks (or ⅓ C egg substitute; if using egg substitite, cholesterol will be lower)",
+    "½ tsp salt",
+    "¼ C raisins",
+    "1 Tbsp sugar",
+    "1 tsp ground cinnamon"
+   ],
+   "steps": [
+    "Preheat oven to 325 °F. Spray a 1-quart casserole with nonstick cooking spray.",
+    "In a medium bowl, stir together sweet potato and banana. Add milk, blending well.",
+    "Add brown sugar, egg yolks, and salt, and mix thoroughly.",
+    "Transfer sweet potato mixture to casserole dish.",
+    "Combine raisins, sugar, and cinnamon; sprinkle over the top of the sweet potato mixture.",
+    "Bake for 40 to 45 minutes, or until a knife inserted near the center comes out clean."
+   ]
+  }
+ },
+ {
+  "id": "tropical-fruit-compote",
+  "title_en": "Tropical Fruit Compote",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "열대 과일 콩포트",
+  "summary_ko": "설탕 시럽에 파인애플, 망고, 바나나를 넣어 약불에 살짝 익힌 뒤 식혀 시럽을 끼얹어 내는 디저트다.",
+  "servings": 8,
+  "course": "DESSERT",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "물",
+    "amount": "3/4컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "1/2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "생레몬즙",
+    "amount": "2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "레몬 껍질",
+    "amount": "1조각",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "럼 익스트랙 또는 바닐라 익스트랙",
+    "amount": "1/2작은술",
+    "note": "선택",
+    "group": null
+   },
+   {
+    "name": "파인애플",
+    "amount": "1개",
+    "note": "심을 빼고 껍질 벗겨 8쪽으로 썰기",
+    "group": null
+   },
+   {
+    "name": "망고",
+    "amount": "2개",
+    "note": "껍질 벗기고 씨 빼서 8조각으로 썰기",
+    "group": null
+   },
+   {
+    "name": "바나나",
+    "amount": "3개",
+    "note": "껍질 벗겨 어슷하게 8조각으로 썰기",
+    "group": null
+   },
+   {
+    "name": "생민트 잎",
+    "amount": "",
+    "note": "선택",
+    "group": null
+   }
+  ],
+  "steps": [
+   "냄비에 물 3/4컵, 설탕, 레몬즙, 레몬 껍질(원하면 럼이나 바닐라 익스트랙도)을 넣고 끓여요. 끓으면 불을 줄이고 과일을 넣어 아주 약한 불에서 5분 익혀요.",
+   "시럽을 컵에 따라 두어요. 레몬 껍질을 건지고 익힌 과일을 2시간 식혀요.",
+   "그릇에 과일을 담고 시럽을 몇 작은술 끼얹어 내요. 원하면 민트 잎으로 장식해요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "¾ C water",
+    "½ C sugar",
+    "2 tsp fresh lemon juice",
+    "1 piece lemon peel",
+    "½ tsp rum or vanilla extract (optional)",
+    "1 pineapple, cored and peeled, cut into 8 slices",
+    "2 mangos, peeled and pitted, cut into 8 pieces",
+    "3 bananas, peeled, cut into 8 diagonal pieces",
+    "Fresh mint leaves (optional)"
+   ],
+   "steps": [
+    "In a saucepan combine ¾ cup of water with the sugar, lemon juice, and lemon peel (and rum or vanilla extract if desired). Bring to a boil, then reduce the heat and add the fruit. Cook at a very low heat for 5 minutes.",
+    "Pour the syrup into a cup and set aside. Remove the lemon peel and cool the cooked fruit for 2 hours.",
+    "To serve the compote, arrange the fruit in a serving dish and pour a few teaspoons of syrup over the fruit. Garnish with mint leaves (if desired)."
+   ]
+  }
+ },
+ {
+  "id": "turkey-and-beef-meatballs-whole",
+  "title_en": "Turkey and Beef Meatballs with Whole-Wheat Spaghetti",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "칠면조·소고기 미트볼 통밀 스파게티",
+  "summary_ko": "칠면조와 소고기로 각각 미트볼을 빚어 오븐에 굽고, 통밀 스파게티와 토마토소스에 곁들인 요리다.",
+  "servings": 4,
+  "course": "NOODLE",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "통밀 스파게티(마른 면)",
+    "amount": "225g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "건더기 토마토소스",
+    "amount": "2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "생바질",
+    "amount": "1큰술",
+    "note": "씻어 물기를 닦고 다지기(말린 바질이면 1작은술)",
+    "group": null
+   },
+   {
+    "name": "파르메산 치즈 가루",
+    "amount": "4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "살코기 99% 칠면조 간 고기",
+    "amount": "170g",
+    "note": null,
+    "group": "칠면조 미트볼"
+   },
+   {
+    "name": "통밀 빵가루",
+    "amount": "1/4컵",
+    "note": null,
+    "group": "칠면조 미트볼"
+   },
+   {
+    "name": "무지방 무가당 연유",
+    "amount": "2큰술",
+    "note": null,
+    "group": "칠면조 미트볼"
+   },
+   {
+    "name": "파르메산 치즈 가루",
+    "amount": "1큰술",
+    "note": null,
+    "group": "칠면조 미트볼"
+   },
+   {
+    "name": "생 차이브",
+    "amount": "1/2큰술",
+    "note": "씻어 물기를 닦고 다지기(말린 것이면 1작은술)",
+    "group": "칠면조 미트볼"
+   },
+   {
+    "name": "생파슬리",
+    "amount": "1/2큰술",
+    "note": "씻어 물기를 닦고 다지기(말린 것이면 1작은술)",
+    "group": "칠면조 미트볼"
+   },
+   {
+    "name": "살코기 93% 소고기 간 고기",
+    "amount": "170g",
+    "note": null,
+    "group": "소고기 미트볼"
+   },
+   {
+    "name": "통밀 빵가루",
+    "amount": "1/4컵",
+    "note": null,
+    "group": "소고기 미트볼"
+   },
+   {
+    "name": "무지방 무가당 연유",
+    "amount": "2큰술",
+    "note": null,
+    "group": "소고기 미트볼"
+   },
+   {
+    "name": "파르메산 치즈 가루",
+    "amount": "1큰술",
+    "note": null,
+    "group": "소고기 미트볼"
+   },
+   {
+    "name": "생 차이브",
+    "amount": "1/2큰술",
+    "note": "씻어 물기를 닦고 다지기(말린 것이면 1작은술)",
+    "group": "소고기 미트볼"
+   },
+   {
+    "name": "생파슬리",
+    "amount": "1/2큰술",
+    "note": "씻어 물기를 닦고 다지기(말린 것이면 1작은술)",
+    "group": "소고기 미트볼"
+   }
+  ],
+  "steps": [
+   "오븐을 200°C로 예열해요.",
+   "4쿼트(약 3.8L) 냄비에 물 3쿼트(약 2.8L)를 붓고 센 불에서 끓여요.",
+   "파스타를 넣고 포장지 설명대로 삶아 물기를 빼요.",
+   "그동안 칠면조 미트볼 재료와 소고기 미트볼 재료를 각각 다른 볼에 넣고 잘 섞어요. 칠면조 반죽을 1과 1/2큰술씩 떠서 손으로 동그랗게 빚어 코팅된 오븐 팬에 올려요. 이를 반복하고 소고기 반죽도 같은 방법으로 빚어, 칠면조 미트볼 8개와 소고기 미트볼 8개를 만들어요.",
+   "코팅된 오븐 팬에서 미트볼을 10분 구워요(속 온도 최소 74°C).",
+   "필요하면 소스를 데워요.",
+   "1인분에 미트볼 4개, 뜨거운 파스타 3/4컵, 소스 1/2컵, 치즈 1작은술, 바질 한 꼬집을 담아 내요."
+  ],
+  "tips": [
+   "큰 아이들은 미트볼 빚기를 도울 수 있어요. 생고기를 만진 뒤에는 모두 손을 씻고, 조리 도구와 작업대를 소독제로 깨끗이 닦으세요."
+  ],
+  "original": {
+   "ingredients": [
+    "8 oz dry whole-wheat spaghetti",
+    "2 C chunky tomato sauce",
+    "1 Tbsp fresh basil, rinsed, dried, and chopped (or 1 tsp dried)",
+    "4 tsp grated parmesan cheese",
+    "For turkey meatballs:",
+    "6 oz 99 percent lean ground turkey",
+    "¼ C whole-wheat breadcrumbs",
+    "2 Tbsp fat-free evaporated milk",
+    "1 Tbsp grated parmesan cheese",
+    "½ Tbsp fresh chives, rinsed, dried, and chopped (or 1 tsp dried)",
+    "½ Tbsp fresh parsley, rinsed, dried, and chopped (or 1 tsp dried)",
+    "For beef meatballs:",
+    "6 oz 93 percent lean ground beef",
+    "¼ C whole-wheat breadcrumbs",
+    "2 Tbsp fat-free evaporated milk",
+    "1 Tbsp grated parmesan cheese",
+    "½ Tbsp fresh chives, rinsed, dried, and chopped (or 1 tsp dried)",
+    "½ Tbsp fresh parsley, rinsed, dried, and chopped (or 1 tsp dried)"
+   ],
+   "steps": [
+    "Preheat oven to 400 ºF.",
+    "In a 4-quart saucepan, bring 3 quarts of water to a boil over high heat.",
+    "Add pasta, and cook according to package directions. Drain.",
+    "Meanwhile, combine ingredients for the turkey and beef meatballs in separate bowls, and mix well. Measure 1½ tablespoons of turkey mixture and roll in hand to form a ball; then place the meatball on a nonstick baking sheet. Repeat, and follow same instruction for beef mixture, until eight turkey and eight beef meatballs are made.",
+    "Bake meatballs on a nonstick baking sheet for 10 minutes (to a minimal internal temperature of 165 °F).",
+    "Warm sauce, if necessary.",
+    "Serve four meatballs, ¾ cup hot pasta, ½ cup sauce, 1 teaspoon cheese, and a pinch of basil per portion.",
+    "Recipe Video"
+   ]
+  }
+ },
+ {
+  "id": "turkey-bolognese-shell-pasta",
+  "title_en": "Turkey Bolognese With Shell Pasta",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "칠면조 볼로네제 셸 파스타",
+  "summary_ko": "칠면조 간 고기에 아니스 씨를 넣어 이탈리아 소시지 같은 풍미를 내고, 채소와 토마토 페이스트, 레드 와인에 불린 포르치니 버섯을 더해 조개 모양 파스타와 버무린 요리다.",
+  "servings": 4,
+  "course": "NOODLE",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "드라이 레드 와인",
+    "amount": "1과 1/2컵",
+    "note": "선택",
+    "group": null
+   },
+   {
+    "name": "말린 포르치니 버섯",
+    "amount": "14g",
+    "note": "선택",
+    "group": null
+   },
+   {
+    "name": "양파",
+    "amount": "1컵",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "셀러리",
+    "amount": "1/2컵",
+    "note": "씻어서 다지기",
+    "group": null
+   },
+   {
+    "name": "당근",
+    "amount": "1컵",
+    "note": "씻어서 얇게 썰거나 채 치기",
+    "group": null
+   },
+   {
+    "name": "마늘",
+    "amount": "1큰술",
+    "note": "으깨거나 곱게 다지기(2~3쪽)",
+    "group": null
+   },
+   {
+    "name": "올리브유",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "살코기 99% 칠면조 간 고기",
+    "amount": "340g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "아니스 씨",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "중간 크기 셸 파스타(조개 모양)",
+    "amount": "225g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "무염 토마토 페이스트",
+    "amount": "4큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "파르메산 치즈",
+    "amount": "1/2컵",
+    "note": "가늘게 간 것",
+    "group": null
+   }
+  ],
+  "steps": [
+   "선택 단계: 중간 크기 냄비에 와인을 끓여요. 버섯을 잘게 부숴 와인에 넣고 저어요. 뚜껑을 덮고 불을 줄여 20분 뭉근히 끓여요.",
+   "양파, 셀러리, 당근, 마늘을 잘게 다져요. 또는 굵게 썰어 푸드 프로세서에 넣고 모든 채소가 잘게 다져질 때까지 끊어 가며 갈아요.",
+   "4쿼트(약 3.8L) 냄비에 물 3쿼트(약 2.8L)를 붓고 센 불에서 끓여요.",
+   "물이 데워지는 동안 큰 코팅 팬에 올리브유를 넣고 중강불로 데워요. 칠면조 고기를 부숴 넣고 아니스 씨와 소금을 뿌려요. 가끔 저으며 5~10분 노릇하게 익혀요.",
+   "그동안 물이 끓으면 파스타를 넣어요. 포장지에 적힌 시간 중 가장 짧은 시간, 약 10~12분 삶아요.",
+   "익고 있는 칠면조 고기에 채소를 넣어요. 중불로 줄이고 채소가 갈색이 되지 않고 부드러워질 때까지 10분 저어 가며 익혀요. 토마토 페이스트를 넣고 5~10분 더 뭉근히 끓여요. (선택 재료를 쓰면 7단계로, 아니면 8단계로 넘어가요.)",
+   "선택 단계: 파스타와 칠면조 소스가 익는 동안 버섯을 체에 걸러, 흡수되지 않은 와인은 칠면조 소스에 바로 부어요. 버섯을 도마에 올려 잘게 다지거나 푸드 프로세서에 한두 번 갈아 더 잘게 다져요. 버섯을 칠면조 소스에 넣고 맛이 어우러지도록 10~15분 뭉근히 끓여요.",
+   "파스타 물기를 빼고 칠면조 소스에 넣어 잘 섞어요(익힌 칠면조의 속 온도는 최소 74°C여야 해요).",
+   "파스타를 접시 4개에 고루(1인분 약 2컵) 나눠 담고 파르메산 치즈를 2큰술씩 얹어요."
+  ],
+  "tips": [
+   "얇게 썬 생토마토와 오이에 발사믹 식초를 곁들여 내 보세요."
+  ],
+  "original": {
+   "ingredients": [
+    "1½ C dry red wine (optional)",
+    "½ oz dried porcini mushrooms (optional)",
+    "1 C onion, chopped",
+    "½ C celery, rinsed and chopped",
+    "1 C carrots, rinsed and thinly sliced or shredded",
+    "1 Tbsp garlic, pressed or finely chopped (about 2–3 cloves)",
+    "1 Tbsp olive oil",
+    "12 oz 99 percent lean ground turkey",
+    "1 tsp anise seed",
+    "¼ tsp salt",
+    "8 oz medium shell pasta",
+    "4 Tbsp no-salt-added tomato paste",
+    "½ C shredded parmesan cheese"
+   ],
+   "steps": [
+    "Optional step: Bring the wine to a boil in a medium saucepan. Break up the mushrooms, then stir them into the wine. Cover, reduce heat, and simmer for 20 minutes.",
+    "Finely chop the onion, celery, carrots, and garlic. Or you can coarsely chop them, place them in a food processor, and pulse until all vegetables are finely chopped.",
+    "In a 4-quart saucepan, bring 3 quarts of water to a boil over high heat.",
+    "While the water is heating up, warm the olive oil in a large nonstick pan over medium-high heat. Crumble in the ground turkey. Sprinkle with anise seed and salt. Cook for 5–10 minutes to brown, stirring occasionally.",
+    "Meanwhile, when the water comes to a boil, add pasta to boiling water. Cook according to package directions for the shortest recommended time, about 10–12 minutes.",
+    "Add vegetables to cooking turkey. Reduce heat to medium. Cook and stir 10 minutes until all vegetables are soft, but not browned. And tomato paste, and simmer for an additional 5–10 minutes. (Continue to optional step 7 if including the optional ingredients; otherwise, skip to step 8.)",
+    "Optional step: While the pasta and turkey mixture cooks, strain mushrooms, draining unabsorbed wine directly into the turkey mixture. Place mushrooms on a cutting board and chop finely, or place in food processor and pulse once or twice to more finely chop mushrooms. Stir mushrooms into turkey mixture. Simmer for 10–15 minutes to blend flavors.",
+    "Drain pasta. Add pasta to turkey mixture (the minimum internal temperature of cooked turkey should be 165 °F). Stir to blend well.",
+    "Divide pasta mixture evenly (about 2 cups each) among four dinner plates. Top each with 2 tablespoons of shredded parmesan cheese."
+   ]
+  }
+ },
+ {
+  "id": "turkey-club-burger",
+  "title_en": "Turkey Club Burger",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "칠면조 클럽 버거",
+  "summary_ko": "칠면조 간 고기에 쪽파와 달걀을 섞어 패티를 굽고, 마요네즈 머스터드 스프레드와 시금치, 구운 포토벨로 버섯을 통밀 번에 끼운 버거다.",
+  "servings": 4,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "GRILL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "무지방 99% 칠면조 간 고기",
+    "amount": "340g",
+    "note": null,
+    "group": "칠면조 패티"
+   },
+   {
+    "name": "쪽파",
+    "amount": "1/2컵",
+    "note": "씻어서 송송 썰기",
+    "group": "칠면조 패티"
+   },
+   {
+    "name": "후춧가루",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": "칠면조 패티"
+   },
+   {
+    "name": "달걀(큰 것)",
+    "amount": "1개",
+    "note": null,
+    "group": "칠면조 패티"
+   },
+   {
+    "name": "올리브유",
+    "amount": "1큰술",
+    "note": null,
+    "group": "칠면조 패티"
+   },
+   {
+    "name": "라이트 마요네즈",
+    "amount": "2큰술",
+    "note": null,
+    "group": "스프레드"
+   },
+   {
+    "name": "디종 머스터드",
+    "amount": "1큰술",
+    "note": null,
+    "group": "스프레드"
+   },
+   {
+    "name": "시금치 또는 루콜라",
+    "amount": "115g",
+    "note": "씻어서 물기 빼기",
+    "group": "토핑"
+   },
+   {
+    "name": "포토벨로 버섯",
+    "amount": "115g",
+    "note": "씻어서 굽고 썰기(선택)",
+    "group": "토핑"
+   },
+   {
+    "name": "통밀 햄버거 번",
+    "amount": "4개",
+    "note": null,
+    "group": "토핑"
+   }
+  ],
+  "steps": [
+   "오븐 브로일러를 강하게(석쇠를 열원에서 7.5cm 거리에 두고) 예열하거나 그릴을 중강불로 예열해요.",
+   "칠면조 고기, 쪽파, 후추, 달걀을 넣고 잘 섞어요. 1.3~2cm 두께로 패티를 빚고 올리브유를 살짝 발라요.",
+   "패티를 앞뒤로 약 7~9분씩 브로일러나 그릴에 구워요(속 온도 최소 71°C).",
+   "마요네즈와 머스터드를 섞어 스프레드를 만들어요.",
+   "번마다 스프레드 3/4큰술, 시금치나 루콜라 28g, 구운 포토벨로 버섯 몇 조각(선택), 패티 한 장을 올려 완성해요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "For turkey burger:",
+    "12 oz 99 percent fat-free ground turkey",
+    "½ C scallions (green onions), rinsed and sliced",
+    "¼ tsp ground black pepper",
+    "1 large egg",
+    "1 Tbsp olive oil",
+    "For spread:",
+    "2 Tbsp light mayonnaise",
+    "1 Tbsp Dijon mustard",
+    "For toppings:",
+    "4 oz spinach or arugula, rinsed and dried",
+    "4 oz portabella mushroom, rinsed, grilled or broiled, and sliced (optional)",
+    "4 whole-wheat hamburger buns"
+   ],
+   "steps": [
+    "Preheat oven broiler on high temperature (with the rack 3 inches from heat source) or grill on medium-high heat.",
+    "To prepare burgers, combine ground turkey, scallions, pepper, and egg, and mix well. Form into ½- to ¾-inch thick patties, and coat each lightly with olive oil.",
+    "Broil or grill burgers for about 7–9 minutes on each side (to a minimum internal temperature of 160 °F).",
+    "Combine mayonnaise and mustard to make a spread.",
+    "Assemble ¾ tablespoon spread, 1 ounce spinach or arugula, several slices of grilled portabella mushroom (optional), and one burger on each bun."
+   ]
+  }
+ },
+ {
+  "id": "tuscan-beans-tomatoes-and-oregano",
+  "title_en": "Tuscan Beans With Tomatoes and Oregano",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "토스카나식 병아리콩 토마토 샐러드",
+  "summary_ko": "병아리콩과 방울토마토를 올리브유, 발사믹 식초, 오레가노 드레싱에 버무려 로메인 잎 위에 담은 차가운 샐러드다.",
+  "servings": 4,
+  "course": "SALAD",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "저염 병아리콩 통조림",
+    "amount": "1캔(440g)",
+    "note": "물기를 빼고 헹구기",
+    "group": null
+   },
+   {
+    "name": "방울토마토",
+    "amount": "2컵",
+    "note": "씻어서 반으로 자르기",
+    "group": null
+   },
+   {
+    "name": "올리브유",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "발사믹 식초",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "생오레가노",
+    "amount": "2큰술",
+    "note": "다지기(말린 것이면 1작은술)",
+    "group": null
+   },
+   {
+    "name": "후춧가루",
+    "amount": "1/8작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "무염 시즈닝 믹스",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "로메인 속잎",
+    "amount": "4장",
+    "note": "씻어서 물기 빼기",
+    "group": null
+   }
+  ],
+  "steps": [
+   "큰 샐러드 볼에 콩과 토마토를 담아요.",
+   "작은 볼에 올리브유, 식초, 오레가노, 후추, 무염 시즈닝 믹스를 넣어요. 거품기로 기름과 식초가 더 이상 분리되지 않고 걸쭉한 소스가 될 때까지 저어요.",
+   "콩과 토마토에 드레싱을 붓고 골고루 묻도록 살살 섞어요.",
+   "샐러드 그릇 4개에 로메인 잎을 한 장씩 깔아요.",
+   "잎마다 콩 샐러드를 1/4씩 올려 내요."
+  ],
+  "tips": [
+   "신선한 그린 샐러드와 드레싱을 찍어 먹을 바게트 같은 빵을 곁들여 보세요.",
+   "'저염' 표시가 있는 콩을 찾기 어렵다면 영양성분표를 비교해 나트륨이 가장 적은 제품을 고르세요. 헹구면 나트륨을 더 줄일 수 있어요."
+  ],
+  "original": {
+   "ingredients": [
+    "1 can (15½ oz) low-sodium chickpeas (or garbanzo beans), drained and rinsed",
+    "2 C cherry tomatoes, rinsed and halved",
+    "1 Tbsp olive oil",
+    "1 tsp balsamic vinegar",
+    "2 Tbsp fresh oregano, minced (or 1 teaspoon dried)",
+    "⅛ tsp ground black pepper",
+    "½ tsp salt-free seasoning blend",
+    "4 whole inner leaves of romaine lettuce, rinsed and dried"
+   ],
+   "steps": [
+    "In a large salad bowl, combine beans and tomatoes.",
+    "In a small bowl, combine olive oil, vinegar, oregano, pepper, and salt-free seasoning blend. Using a wire whisk, beat the ingredients until they blend into one thick sauce at the point where the oil and vinegar no longer separate.",
+    "Pour the dressing over the beans and tomatoes, and mix gently to coat.",
+    "Line four salad bowls with one romaine lettuce leaf each.",
+    "Top each leaf with one-fourth of the bean mixture, and serve.",
+    "Note: If you can't find beans labeled “low sodium,” compare the Nutrition Facts panels to find the beans with the lowest amount of sodium. Rinsing can help further reduce the sodium level."
+   ]
+  }
+ },
+ {
+  "id": "vietnamese-fresh-spring-rolls-goi",
+  "title_en": "Vietnamese Fresh Spring Rolls (Gỏi Cuốn)",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "고이꾸온(베트남식 월남쌈)",
+  "summary_ko": "당근, 숙주, 오이, 쪽파, 고수, 민트를 라이스페이퍼에 싸서 바로 먹는 산뜻한 채소 월남쌈이다. 전채로 좋다.",
+  "servings": 8,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "당근",
+    "amount": "1컵",
+    "note": "가늘고 길게 채 썰기",
+    "group": null
+   },
+   {
+    "name": "숙주",
+    "amount": "2컵",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "오이",
+    "amount": "2컵",
+    "note": "씨를 빼고 가늘고 길게 채 썰기",
+    "group": null
+   },
+   {
+    "name": "쪽파",
+    "amount": "1컵",
+    "note": "잘게 다지기",
+    "group": null
+   },
+   {
+    "name": "생고수",
+    "amount": "1/2컵",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "생민트",
+    "amount": "1/4컵",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "라이스페이퍼",
+    "amount": "8장",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "큰 볼에 처음 여섯 가지 재료를 넣고 버무려요.",
+   "라이스페이퍼 한 장을 따뜻한 물에 부드러워질 때까지(1~2분) 담갔다가 물기를 털어요.",
+   "채소 속을 라이스페이퍼 가운데에서 살짝 비껴 올리고, 양옆을 안으로 접어 속이 빠지지 않게 하면서 춘권처럼 말아요.",
+   "남은 채소 속과 라이스페이퍼로 같은 방법으로 말아요.",
+   "다 말면 바로 내요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "1 C carrots, cut into long, thin strips",
+    "2 C bean sprouts",
+    "2 C cucumber, seeded and cut into long, thin strips",
+    "1 C minced scallions",
+    "½ C chopped fresh cilantro",
+    "¼ C chopped fresh mint",
+    "8 rice paper wrappers"
+   ],
+   "steps": [
+    "Toss first six ingredients in a large bowl.",
+    "Soak one rice paper wrapper in warm water until soft (1 to 2 minutes). Shake off excess water.",
+    "Place vegetable filling off-center on rice paper, and fold like an egg roll (tuck in the sides to keep the filling inside).",
+    "Repeat with remaining vegetable filling and rice paper wrappers.",
+    "Once you have assembled all of the spring rolls, serve immediately."
+   ]
+  }
+ },
+ {
+  "id": "wiki-fast-rice",
+  "title_en": "Wiki (Fast) Rice",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "위키 라이스(하와이식 간단 볶음밥)",
+  "summary_ko": "'위키'는 하와이어로 '빠르다'는 뜻으로, 현미밥과 채소, 물밤을 마늘, 생강과 함께 볶아 간장과 참기름으로 마무리하는 간단한 볶음밥이다.",
+  "servings": 4,
+  "course": "RICE",
+  "category": "COOKING",
+  "cookingMethod": "STIR_FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "생마늘",
+    "amount": "1큰술",
+    "note": "다지기(약 3쪽, 말린 것이면 1작은술)",
+    "group": null
+   },
+   {
+    "name": "생강",
+    "amount": "1작은술",
+    "note": "다지기(말린 것이면 1/4작은술)",
+    "group": null
+   },
+   {
+    "name": "쪽파",
+    "amount": "1큰술",
+    "note": "씻어서 잘게 다지기",
+    "group": null
+   },
+   {
+    "name": "올리브유 또는 카놀라유",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "슬라이스 물밤 통조림",
+    "amount": "1/2컵",
+    "note": "물기 빼기",
+    "group": null
+   },
+   {
+    "name": "익힌 모둠 채소",
+    "amount": "2컵",
+    "note": "또는 냉동 볶음용 채소 1/2봉지, 남은 채소 활용 가능",
+    "group": null
+   },
+   {
+    "name": "익힌 현미밥",
+    "amount": "2컵",
+    "note": "남은 밥 활용 가능",
+    "group": null
+   },
+   {
+    "name": "저염 간장",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "참기름",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "큰 웍이나 소테 팬에 카놀라유를 넣고 중불로 데워요. 마늘, 생강, 쪽파를 넣고 향이 날 때까지 약 1분 볶아요.",
+   "물밤을 넣고 부드러워지기 시작할 때까지 1~2분 더 볶아요.",
+   "채소를 넣고 속까지 데워질 때까지 2~3분(냉동 채소는 최대 5분) 볶아요.",
+   "밥을 넣고 뜨거워질 때까지 3~5분 더 볶아요.",
+   "간장과 참기름을 넣고 잘 섞어 내요."
+  ],
+  "tips": [
+   "남은 찬밥으로 만들면 가장 맛있어요."
+  ],
+  "original": {
+   "ingredients": [
+    "1 Tbsp fresh garlic, minced (about 3 cloves) (or 1 tsp dried)",
+    "1 tsp fresh ginger, minced (or ¼ tsp dried)",
+    "1 Tbsp scallions (green onions), rinsed and minced",
+    "1 Tbsp olive or canola oil",
+    "½ C canned sliced water chestnuts, drained",
+    "2 C cooked mixed vegetables (or ½ bag frozen stir-fry vegetable mix) (Leftover Friendly)",
+    "2 C cooked brown rice (Leftover Friendly)",
+    "1 Tbsp lite soy sauce",
+    "1 tsp sesame oil"
+   ],
+   "steps": [
+    "Heat canola oil in a large wok or sauté pan over medium heat. Add garlic, ginger, and scallions, and cook until fragrant, about 1 minute.",
+    "Add water chestnuts, and continue to cook until they begin to soften, another 1–2 minutes.",
+    "Add vegetables, and toss until heated through, about 2–3 minutes (or up to 5 minutes for frozen vegetables).",
+    "Add rice, and continue to cook until hot, about 3–5 minutes.",
+    "Add soy sauce and sesame oil. Toss well, and serve.",
+    "Recipe Video"
+   ]
+  }
+ },
+ {
+  "id": "zucchini-medley",
+  "title_en": "Zucchini Medley",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "주키니 채소 모둠",
+  "summary_ko": "주키니, 양파, 토마토, 버섯을 전자레인지로 익히고 저지방 체다 치즈를 녹여 올린 곁들임 채소 요리다.",
+  "servings": 4,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "주키니",
+    "amount": "3컵",
+    "note": "큼직하게 썰기",
+    "group": null
+   },
+   {
+    "name": "양파(작은 것)",
+    "amount": "1개",
+    "note": "썰기",
+    "group": null
+   },
+   {
+    "name": "토마토(중간 크기)",
+    "amount": "1개",
+    "note": "깍둑썰기",
+    "group": null
+   },
+   {
+    "name": "버섯",
+    "amount": "1/2컵",
+    "note": "다지기",
+    "group": null
+   },
+   {
+    "name": "말린 바질",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "저지방 체다 치즈",
+    "amount": "1/2컵(57g)",
+    "note": "가늘게 간 것",
+    "group": null
+   }
+  ],
+  "steps": [
+   "치즈를 뺀 모든 재료를 2쿼트(약 1.9L) 전자레인지용 캐서롤 그릇에 담아요.",
+   "전자레인지 강으로 7~10분, 채소가 포크로 쉽게 찔릴 때까지 익혀요.",
+   "치즈를 넣고 강으로 30초 더 돌려요.",
+   "2~3분 두었다가 내요."
+  ],
+  "tips": [],
+  "original": {
+   "ingredients": [
+    "3 C zucchini chunks",
+    "1 small yellow onion, sliced",
+    "1 medium tomato, diced",
+    "½ C chopped mushroom",
+    "½ tsp dried basil",
+    "½ C (2 oz) low-fat cheddar cheese, shredded"
+   ],
+   "steps": [
+    "Place all ingredients except the cheese in a microwave-safe 2-quart casserole dish.",
+    "Microwave on high for 7 to 10 minutes, or until vegetables are fork tender.",
+    "Add the cheese, and microwave on high for 30 seconds.",
+    "Let stand for 2 to 3 minutes before serving."
+   ]
+  }
+ }
+]
