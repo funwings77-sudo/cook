@@ -83,7 +83,7 @@ export default function Search() {
   const query: (RecipeQuery & RecipeQueryV3) | null = useMemo(() => {
     const base: RecipeQuery & RecipeQueryV3 = { q: q || undefined, size: 30, ...filters };
     if (mode === "have") return pantry.length ? { ...base, have: pantry } : null;
-    if (mode === "country") return country ? { ...base, country } : q ? base : null;
+    if (mode === "country") return country ? { ...base, country } : base; // 전체: 모든 나라
     if (mode === "time") return maxMinutes ? { ...base, maxMinutes } : q ? base : null;
     if (mode === "theme") return theme ? { ...base, theme } : q ? base : null;
     return q || filterCount ? base : null;
