@@ -20,7 +20,7 @@ export function SponsorBadge({ sponsor, className = "", overlay }: { sponsor?: S
   if (!sponsor) return null;
   return (
     <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-bold ${overlay ? "on-photo" : "border border-line text-fg"} ${className}`}>
-      {sponsor.label ?? t("광고")} · {t("{brand} 협찬", { brand: sponsor.brand })}
+      {t("광고")} · {t("{brand} 협찬", { brand: sponsor.brand === "브랜드" ? t("브랜드") : sponsor.brand })}
     </span>
   );
 }

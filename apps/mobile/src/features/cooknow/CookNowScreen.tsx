@@ -308,7 +308,7 @@ export function CookNowScreen({ back }: { back?: boolean }) {
               return (
                 <Chip
                   key={n}
-                  label={n}
+                  label={t(n)}
                   check
                   selected={on}
                   onPress={() => {

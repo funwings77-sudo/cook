@@ -121,7 +121,8 @@ public class LearningService {
         s.setPhotoFileId(fileId); s.setNote(note == null || note.isBlank() ? null : note.trim()); s.setStatus("PENDING"); s.setCreatedAt(Instant.now());
         submissions.save(s);
         String student = users.findById(uid).map(User::getDisplayName).orElse("수강생");
-        notifications.notify(c.getCreatorId(), "ASSIGNMENT_SUBMITTED", "새 과제가 들어왔어요", student + " · " + c.getTitle() + " · " + l.getTitle(), "/studio/submissions");
+        notifications.notify(c.getCreatorId(), "ASSIGNMENT_SUBMITTED", "새 과제가 들어왔어요", null, "{student} · {course} · {lesson}",
+                NotificationService.p("student", student, "course", c.getTitle(), "lesson", l.getTitle()), "/studio/submissions");
         return view(s, c, l);
     }
 
@@ -149,8 +150,8 @@ public class LearningService {
         s.setScore(score); s.setFeedback(feedback.trim()); s.setStatus(passed ? "PASSED" : "RETRY"); s.setGradedAt(Instant.now());
         ClassCourse c = courses.findById(s.getClassId()).orElse(null);
         ClassLesson l = lessons.findById(s.getLessonId()).orElse(null);
-        notifications.notify(s.getUserId(), "ASSIGNMENT_GRADED", passed ? "과제를 통과했어요" : "과제를 다시 해 볼까요?",
-                (l == null ? "과제" : l.getTitle()) + " · " + score + "점 · " + feedback.trim(), "/classes/" + s.getClassId());
+        notifications.notify(s.getUserId(), "ASSIGNMENT_GRADED", passed ? "과제를 통과했어요" : "과제를 다시 해 볼까요?", null,
+                "{lesson} · {score}점 · {feedback}", NotificationService.p("lesson", l == null ? "과제" : l.getTitle(), "score", score, "feedback", feedback.trim()), "/classes/" + s.getClassId());
         return view(s, c, l);
     }
 
@@ -175,7 +176,7 @@ public class LearningService {
         cert.setCode(newCode()); cert.setUserId(uid); cert.setClassId(classId);
         cert.setLessons(all.size()); cert.setMinutes(all.stream().mapToInt(ClassLesson::getMinutes).sum());
         certificates.save(cert);
-        notifications.notify(uid, "CERTIFICATE_ISSUED", "수료 확인서가 나왔어요", c.getTitle() + " · 확인 코드 " + cert.getCode(), "/certificates/" + cert.getCode());
+        notifications.notify(uid, "CERTIFICATE_ISSUED", "수료 확인서가 나왔어요", null, "{title} · 확인 코드 {code}", NotificationService.p("title", c.getTitle(), "code", cert.getCode()), "/certificates/" + cert.getCode());
         return view(cert);
     }
 

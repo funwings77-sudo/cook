@@ -208,8 +208,8 @@ public class BrewRecipeController {
 
         b.setClones(b.getClones() + 1);
         if (!b.getAuthorId().equals(uid))
-            notifications.notify(b.getAuthorId(), "BREW_RECIPE_CLONED", "내 양조 레시피를 누가 따라 빚어요",
-                    "'" + b.getName() + "' 레시피가 새 배치로 복사됐어요(지금까지 " + b.getClones() + "번)", "/brew-recipes/" + b.getId());
+            notifications.notify(b.getAuthorId(), "BREW_RECIPE_CLONED", "내 양조 레시피를 누가 따라 빚어요", null,
+                    "'{name}' 레시피가 새 배치로 복사됐어요(지금까지 {count}번)", NotificationService.p("name", b.getName(), "count", b.getClones()), "/brew-recipes/" + b.getId());
         return BatchController.view(fb);
     }
 

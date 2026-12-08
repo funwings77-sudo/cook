@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { categoryLabel, countryName, levelLabel, type Category, type Level, type RecipeCard, t, tk } from "@sotdam/shared";
+import { categoryLabel, countryName, ingredientName, levelLabel, nextActionText, solarTermText, type Category, type Level, type RecipeCard, t, tk } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useOnline } from "@/lib/network";
 import { savedCards, useLatestProgress, useSavedMap } from "@/lib/offline";
@@ -261,7 +261,7 @@ export default function Home() {
             </Text>
             {batch.nextAction ? (
               <Text variant="caption" color={p.muted} numberOfLines={1}>
-                {t("다음: {text}", { text: batch.nextAction.text })}
+                {t("다음: {text}", { text: nextActionText(batch.nextAction) })}
               </Text>
             ) : null}
           </View>
@@ -298,13 +298,13 @@ export default function Home() {
           <SectionHead title={t("{month}월 제철", { month })} action={t("더보기")} onAction={() => router.push("/seasonal")} />
           {term ? (
             <Text variant="body" color={p.muted}>
-              {term.name} · {term.description}
+              {solarTermText(term).name} · {solarTermText(term).description}
             </Text>
           ) : null}
           {seasonal.data?.ingredients.length ? (
             <View style={styles.wrap}>
               {seasonal.data.ingredients.slice(0, 6).map((i) => (
-                <Chip key={i.slug} label={i.name} onPress={() => router.push({ pathname: "/ingredients/[slug]", params: { slug: i.slug } })} />
+                <Chip key={i.slug} label={ingredientName(i)} onPress={() => router.push({ pathname: "/ingredients/[slug]", params: { slug: i.slug } })} />
               ))}
             </View>
           ) : null}

@@ -50,10 +50,8 @@ const isWord = (c) => !!c && /[\w$.]/.test(c);
 for (const f of files) {
   const src = readFileSync(f, "utf8");
   // t("…") · tk("…") 호출
-  for (let i = src.indexOf("t("); i !== -1; i = src.indexOf("t(", i + 2)) {
-    const isTk = src[i - 1] === "k" && !isWord(src[i - 2]);
-    if (!isTk && isWord(src[i - 1])) continue;
-    let j = i + 2;
+  for (const call of src.matchAll(/(?<![\w$.])tk?\(/g)) {
+    let j = call.index + call[0].length;
     while (/\s/.test(src[j] ?? "")) j++;
     if (!`"'\``.includes(src[j] ?? "x")) continue;
     const s = readString(src, j);

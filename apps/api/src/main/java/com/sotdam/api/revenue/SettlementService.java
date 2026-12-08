@@ -156,8 +156,8 @@ public class SettlementService {
             Statement s = buildStatement(payee, ym, prev, p);
             statements.save(s);
             count++;
-            notifications.notify(payee, "STATEMENT_READY", ym + " 정산서가 나왔어요",
-                    "CARRIED".equals(s.getStatus()) ? "이번 달 지급액이 " + s.getPayable() + "원이라 다음 달로 이월돼요" : "지급 예정 " + s.getPayable() + "원", "/studio/earnings");
+            notifications.notify(payee, "STATEMENT_READY", "{ym} 정산서가 나왔어요", com.sotdam.api.notify.NotificationService.p("ym", ym),
+                    "CARRIED".equals(s.getStatus()) ? "이번 달 지급액이 {amount}원이라 다음 달로 이월돼요" : "지급 예정 {amount}원", com.sotdam.api.notify.NotificationService.p("amount", s.getPayable()), "/studio/earnings");
             if (!"CARRIED".equals(s.getStatus())) totalPayable += s.getPayable();
         }
         summary.put("statements", count);
@@ -214,7 +214,7 @@ public class SettlementService {
                 .credit("WITHHOLDING_PAYABLE", s.getWithholdingTax()).post();
         s.setStatus("PAID");
         s.setPaidAt(Instant.now());
-        notifications.notify(s.getPayeeId(), "PAYOUT_PAID", s.getYm() + " 정산금을 보냈어요", s.getPayable() + "원 · 등록한 계좌로 지급했어요", "/studio/earnings");
+        notifications.notify(s.getPayeeId(), "PAYOUT_PAID", "{ym} 정산금을 보냈어요", com.sotdam.api.notify.NotificationService.p("ym", s.getYm()), "{amount}원 · 등록한 계좌로 지급했어요", com.sotdam.api.notify.NotificationService.p("amount", s.getPayable()), "/studio/earnings");
     }
 
     public static List<Line> linesOf(Statement s) {

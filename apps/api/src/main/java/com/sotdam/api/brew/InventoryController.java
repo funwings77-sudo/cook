@@ -218,8 +218,9 @@ public class InventoryController {
         if (i.low()) {
             if (!i.isLowNotified()) {
                 i.setLowNotified(true);
-                notifications.notify(i.getUserId(), "INVENTORY_LOW", "재료가 얼마 남지 않았어요",
-                        i.getName() + "이(가) " + fmt(i.getQty()) + i.getUnit() + " 남았어요(알림 기준 " + fmt(i.getLowAt()) + i.getUnit() + ")", "/inventory");
+                notifications.notify(i.getUserId(), "INVENTORY_LOW", "재료가 얼마 남지 않았어요", null,
+                        "{name}이(가) {qty}{unit} 남았어요(알림 기준 {lowAt}{unit})",
+                        NotificationService.p("name", i.getName(), "qty", fmt(i.getQty()), "unit", i.getUnit(), "lowAt", fmt(i.getLowAt())), "/inventory");
             }
         } else if (i.isLowNotified()) {
             i.setLowNotified(false);
@@ -239,9 +240,12 @@ public class InventoryController {
             list.sort(Comparator.comparing(InventoryItem::getBestBefore));
             InventoryItem first = list.getFirst();
             long days = java.time.temporal.ChronoUnit.DAYS.between(today, first.getBestBefore());
-            String when = days < 0 ? "기한이 지났어요" : days == 0 ? "오늘까지예요" : days + "일 남았어요";
-            String body = first.getName() + " " + when + (list.size() > 1 ? " 외 " + (list.size() - 1) + "개 재료의 유통기한이 다가와요" : "");
-            notifications.notify(e.getKey(), "INVENTORY_EXPIRING", "유통기한이 다가오는 재료가 있어요", body, "/inventory");
+            // 틀은 화면 언어로 바꿔 보여 줄 열쇠라 통째로 고른다(packages/shared/src/notificationTemplates.ts와 같음)
+            String bodyKey = list.size() > 1
+                    ? (days < 0 ? "{name} 기한이 지났어요 외 {more}개 재료의 유통기한이 다가와요" : days == 0 ? "{name} 오늘까지예요 외 {more}개 재료의 유통기한이 다가와요" : "{name} {days}일 남았어요 외 {more}개 재료의 유통기한이 다가와요")
+                    : (days < 0 ? "{name} 기한이 지났어요" : days == 0 ? "{name} 오늘까지예요" : "{name} {days}일 남았어요");
+            notifications.notify(e.getKey(), "INVENTORY_EXPIRING", "유통기한이 다가오는 재료가 있어요", null,
+                    bodyKey, NotificationService.p("name", first.getName(), "days", days, "more", list.size() - 1), "/inventory");
             list.forEach(i -> i.setExpiryNotifiedOn(today));
         }
         return byUser.size();

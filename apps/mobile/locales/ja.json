@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "料理の写真を撮るときや商品のバーコードを読み取るときだけカメラを使います。",
+    "NSPhotoLibraryUsageDescription": "完成した料理の写真を選ぶときだけ写真ライブラリを開きます。",
+    "NSMicrophoneUsageDescription": "調理モードで「次へ」「タイマー」などの言葉を聞き取るときだけマイクを使います。",
+    "NSSpeechRecognitionUsageDescription": "調理モードで手を使わずに声で次のステップへ進めるよう、音声を文字に変換します。"
+  }
+}

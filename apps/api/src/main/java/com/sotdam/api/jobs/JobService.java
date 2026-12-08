@@ -103,7 +103,7 @@ public class JobService {
         a.setCertificateCodes(String.join(",", codes));
         applications.save(a);
         String who = users.findById(uid).map(User::getDisplayName).orElse("지원자");
-        notifications.notify(j.getStudioId(), "JOB_APPLICATION", "새 지원자가 있어요", who + " · " + j.getTitle(), "/studio/jobs/" + j.getId());
+        notifications.notify(j.getStudioId(), "JOB_APPLICATION", "새 지원자가 있어요", null, "{who} · {title}", NotificationService.p("who", who, "title", j.getTitle()), "/studio/jobs/" + j.getId());
         return view(a, j);
     }
 
@@ -175,7 +175,7 @@ public class JobService {
         Job j = owned(a.getJobId(), uid);
         if (!status.equals(a.getStatus())) {
             a.setStatus(status);
-            notifications.notify(a.getUserId(), "APPLICATION_STATUS", "지원 상태가 바뀌었어요", j.getTitle() + " · " + statusName(status), "/me/applications");
+            notifications.notify(a.getUserId(), "APPLICATION_STATUS", "지원 상태가 바뀌었어요", null, "{title} · {status}", NotificationService.p("title", j.getTitle(), "status", statusName(status)), "/me/applications");
         }
         return view(a, j);
     }

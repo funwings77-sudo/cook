@@ -73,7 +73,7 @@ export function DoughPreset() {
       {rows.length ? (
         <ResultCard title={t("반죽 전체 약 {g}g", { g: Math.round(total) })} summary={t("가정용 오븐 기준의 일반적인 배합이에요.")}>
           {rows.map((r) => (
-            <Line key={r.name} k={r.name} v={`${r.grams}g`} />
+            <Line key={r.name} k={t(r.name)} v={`${r.grams}g`} />
           ))}
         </ResultCard>
       ) : null}
@@ -287,9 +287,9 @@ export function StyleTable() {
       <View style={{ gap: 10 }}>
         {rows.map((s) => (
           <View key={s.code} style={[styles.notice, { borderColor: p.line, gap: 4 }]}>
-            <Text variant="bodyBold">{s.name}</Text>
+            <Text variant="bodyBold">{t(s.name)}</Text>
             <Text variant="caption" color={p.muted}>
-              {batchKindLabel[s.kind]} · {s.description}
+              {batchKindLabel[s.kind]} · {t(s.description)}
             </Text>
             {s.og[1] !== 0 ? (
               <>

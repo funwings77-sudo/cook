@@ -4,7 +4,7 @@ import { FlashList } from "@shopify/flash-list";
 import { useFocusEffect } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { intlLocale, t } from "@sotdam/shared";
+import { intlLocale, notificationBody, notificationTitle, t } from "@sotdam/shared";
 import type { AppNotification } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { refreshUnread, setUnread } from "@/lib/inbox";
@@ -94,7 +94,7 @@ export default function Inbox() {
 
   const renderItem = useCallback(
     ({ item }: { item: AppNotification }) => (
-      <Pressable onPress={() => open(item)} accessibilityRole="button" accessibilityLabel={`${item.read ? "" : `${t("안 읽음")}, `}${item.title}, ${item.body}`} style={[styles.row, glass(p), !item.read && { backgroundColor: p.glassStrong }]}>
+      <Pressable onPress={() => open(item)} accessibilityRole="button" accessibilityLabel={`${item.read ? "" : `${t("안 읽음")}, `}${notificationTitle(item)}, ${notificationBody(item)}`} style={[styles.row, glass(p), !item.read && { backgroundColor: p.glassStrong }]}>
         <Ionicons name={ICON[item.type] ?? "notifications-outline"} size={22} color={p.text} />
         <View style={{ flex: 1, gap: 2 }}>
           {isV4Notification(item.type) ? (
@@ -102,9 +102,9 @@ export default function Inbox() {
               {v4NotificationLabel[item.type]}
             </Text>
           ) : null}
-          <Text variant={item.read ? "body" : "bodyBold"}>{item.title}</Text>
+          <Text variant={item.read ? "body" : "bodyBold"}>{notificationTitle(item)}</Text>
           <Text variant="caption" color={p.muted} numberOfLines={2}>
-            {item.body}
+            {notificationBody(item)}
           </Text>
           <Text variant="caption" color={p.muted}>
             {new Date(item.createdAt).toLocaleString(intlLocale(), { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" })}

@@ -1,6 +1,6 @@
 "use client";
 
-import { t } from "@sotdam/shared";
+import { getLocale, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAsync } from "@/lib/hooks";
 import { errorKind } from "@/lib/errors";
@@ -33,7 +33,7 @@ export function CertificateClient({ code }: { code: string }) {
                 <dt className="text-muted">{t("강의")}</dt><dd className="font-semibold">{t("{n}강", { n: c.lessons })} · {minutesText(c.minutes)}</dd>
                 <dt className="text-muted">{t("확인 코드")}</dt><dd className="font-mono font-semibold">{c.code}</dd>
               </dl>
-              <p className="mt-6 text-[13px] text-muted">{c.notice || t("솥담 수료 확인서이며 국가·민간 공인 자격이 아니에요.")}</p>
+              <p className="mt-6 text-[13px] text-muted">{(getLocale() === "ko" && c.notice) || t("솥담 수료 확인서이며 국가·민간 공인 자격이 아니에요.")}</p>
             </article>
             <p className="mt-3 text-center text-[13px] text-muted">{t("이 페이지 주소로 누구나 확인할 수 있어요.")}</p>
             <div className="mt-4 flex justify-center print:hidden">

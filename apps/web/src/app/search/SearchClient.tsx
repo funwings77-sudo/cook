@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Allergen, Category, CookingMethod, Course, Diet, Level, RecipeCard, RecipeQueryV3 } from "@sotdam/shared";
-import { categoryLabel, levelLabel, countryName, t, localized, themeLabel, themeEmoji, type RecipeTheme } from "@sotdam/shared";
+import { categoryLabel, levelLabel, countryName, intlLocale, regionLabel, t, localized, themeLabel, themeEmoji, type RecipeTheme } from "@sotdam/shared";
 import type { RecipeQuery } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -204,11 +204,11 @@ export function SearchClient() {
       {mode === "country" && (
         <div className="no-scrollbar -mx-[18px] mt-4 flex gap-2 overflow-x-auto px-[18px]">
           <Chip selected={!ctry} onClick={() => { setCtry(null); setRegion(null); }}>
-            {t("전체")}{countries.data && <span className="text-[13px] opacity-70">{countryTotal.toLocaleString()}</span>}
+            {t("전체")}{countries.data && <span className="text-[13px] opacity-70">{countryTotal.toLocaleString(intlLocale())}</span>}
           </Chip>
           {countryList.map((c) => (
             <Chip key={c} selected={ctry === c} onClick={() => { setCtry(ctry === c ? null : c); setRegion(null); }}>
-              <span aria-hidden>{flag(c)}</span>{country(c)}{countryCount.has(c) && <span className="text-[13px] opacity-70">{countryCount.get(c)!.toLocaleString()}</span>}
+              <span aria-hidden>{flag(c)}</span>{country(c)}{countryCount.has(c) && <span className="text-[13px] opacity-70">{countryCount.get(c)!.toLocaleString(intlLocale())}</span>}
             </Chip>
           ))}
         </div>
@@ -224,7 +224,7 @@ export function SearchClient() {
                 <Chip selected={!region} onClick={() => setRegion(null)}>{t("모든 지역")}</Chip>
                 {regions.data.map((r) => (
                   <Chip key={r.region} selected={region === r.region} onClick={() => setRegion(region === r.region ? null : r.region)}>
-                    {r.region} <span className="text-[13px] opacity-70">{r.count}</span>
+                    {regionLabel(r.region)} <span className="text-[13px] opacity-70">{r.count}</span>
                   </Chip>
                 ))}
               </div>

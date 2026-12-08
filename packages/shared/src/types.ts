@@ -145,7 +145,7 @@ export interface FermentBatch {
   recipeId?: number;
   startedAt: string;
   day: number; // N일째
-  nextAction?: { at: string; text: string };
+  nextAction?: { at: string; text: string; code?: string | null }; // code: 서버가 만든 문장이면 고정 열쇠(FEED)
   timeline: { at: string; text: string; done: boolean }[];
   logs: { at: string; tempC?: number; gravity?: number; ph?: number; note?: string; photoUrl?: string; kind?: "LOG" | "FEED" }[];
   status: "ACTIVE" | "DONE";
@@ -171,6 +171,11 @@ export interface BatchStats {
   trendText: string; // 쉬운 말 한 줄
   lastTempC?: number;
   tempWarning?: string; // 권장 온도 범위를 벗어났을 때
+  trendCode?: "NO_DATA_NONE" | "NO_DATA_ONE" | "ACTIVE" | "SLOWING" | "STALLED" | "STABLE" | string; // trendText의 열쇠
+  pointsPerDay?: number | null; // ACTIVE일 때 하루 비중 감소 폭(포인트)
+  tempWarningCode?: "TOO_COLD" | "TOO_HOT" | string | null; // tempWarning의 열쇠
+  tempMin?: number | null; // 권장 온도 범위
+  tempMax?: number | null;
 }
 
 // ───────── 구독·결제 ─────────
@@ -309,7 +314,8 @@ export interface StorePurchaseRequest {
 }
 
 // ───────── 알림 · 업로드 · 요리 기록 ─────────
-export interface DeviceRegistration { token: string; platform: "IOS" | "ANDROID" | "WEB"; provider: "EXPO" }
+/** locale: 기기의 화면 언어(getLocale()) — 한국어가 아니면 서버가 푸시를 그 말의 짧은 안내로 보낸다 */
+export interface DeviceRegistration { token: string; platform: "IOS" | "ANDROID" | "WEB"; provider: "EXPO"; locale?: string }
 export type NotificationType =
   | "RECIPE_APPROVED" | "RECIPE_REJECTED" | "STATEMENT_READY" | "PAYOUT_PAID"
   | "ORDER_PAID" | "BOOKING_CONFIRMED" | "PAYMENT_CANCELED" | "SUBSCRIPTION_RENEWED" | "SUBSCRIPTION_RENEWAL_FAILED"
@@ -321,7 +327,14 @@ export type NotificationType =
   // v4
   | "LIVE_STARTING" | "LIVE_CANCELED" | "LIVE_REPLAY" | "COUPON_EXPIRING" | "SPONSOR_APPLICATION" | "SPONSOR_STATUS"
   | "TESTER_APPLICATION" | "TESTER_SELECTED" | "PRODUCT_REVIEWED" | "MAGAZINE_ISSUE" | "INVENTORY_LOW" | "INVENTORY_EXPIRING" | "BREW_RECIPE_CLONED";
-export interface AppNotification { id: number; type: NotificationType; title: string; body: string; link?: string; read: boolean; createdAt: string }
+/**
+ * title·body: 서버가 한국어로 채운 문장. titleKey·bodyKey(+params): 한국어 원문 틀과 값 — 있으면 t(틀, 값)으로 화면 언어에 맞춰
+ * 보여 준다(notificationText). 옛 알림·자유 문장은 없음(null).
+ */
+export interface AppNotification {
+  id: number; type: NotificationType; title: string; body: string; link?: string; read: boolean; createdAt: string;
+  titleKey?: string | null; titleParams?: Record<string, string> | null; bodyKey?: string | null; bodyParams?: Record<string, string> | null;
+}
 
 export type UploadPurpose = "RECIPE_COVER" | "RECIPE_STEP" | "COOK_PHOTO" | "AVATAR" | "PRODUCT" | "EXPERIENCE" | "CLASS_COVER" | "CAMPAIGN" | "LESSON_VIDEO"
   | "COOK_VIDEO" | "COMMUNITY" | "BATCH_PHOTO" | "ASSIGNMENT" | "IMPORT_IMAGE" | "GUIDE" // v3

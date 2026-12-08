@@ -169,7 +169,7 @@ export interface Drink {
   flavors: FlavorTag[]; // 이 음료와 잘 맞는 음식 맛
   guideSlug?: string; // 직접 빚는 법 가이드
 }
-export interface Pairing { drink: Drink; reason: string; score: number } // 점수 0~100
+export interface Pairing { drink: Drink; reason: string; score: number; flavors?: FlavorTag[] } // 점수 0~100, flavors: reason에 든 맛 code
 export interface RecipePairings { flavors: FlavorTag[]; drinks: Pairing[]; products: Product[] } // 미성년·비로그인은 무알코올만
 export interface DrinkPairings { drink: Drink; recipes: RecipeCard[] }
 

@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { localeMeta } from "@/lib/serverLocale";
 import { Screen } from "@/components/ui";
 import { PageHead } from "@/components/v3ui";
 import { t, tk } from "@sotdam/shared";
 
-export const metadata: Metadata = { title: "담금주·발효 안전 수칙" };
+export async function generateMetadata(): Promise<Metadata> {
+  return localeMeta({ title: tk("담금주·발효 안전 수칙") });
+}
 
 const rules = [
   tk("식약처가 먹어도 된다고 알려 준 원료만 써요. 백선피·만병초·초오·자리공 같은 독성 원료는 절대 쓰지 않아요."),

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { IngredientInfo, PriceCompare } from "@sotdam/shared";
-import { t, won } from "@sotdam/shared";
+import { ingredientName, nutritionSourceLabel, t, won } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAsync } from "@/lib/hooks";
 import { allergenLabel, dietLabel, ingredientGroupLabel, langLabel } from "@/lib/labels";
@@ -40,7 +40,7 @@ function Main({ i }: { i: IngredientInfo }) {
   return (
     <article>
       <p className="text-[14px] font-semibold text-muted">{t("재료 사전")} · {ingredientGroupLabel[i.group] ?? i.group}</p>
-      <h1 className="font-serif text-[30px] font-bold leading-tight">{i.name}</h1>
+      <h1 className="font-serif text-[30px] font-bold leading-tight">{ingredientName(i)}</h1>
       {(i.diets.length > 0 || i.allergens.length > 0) && (
         <div className="mt-3 flex flex-wrap gap-2">
           {i.diets.map((d) => <span key={d} className="rounded-full bg-tile-sage px-3 py-1 text-[13px] font-bold">{dietLabel[d]}</span>)}
@@ -90,8 +90,8 @@ function Main({ i }: { i: IngredientInfo }) {
           <p className="mt-2 text-[13px] text-muted">{t("찾기에서 이 이름으로 써도 {name}(으)로 찾아 줘요.", { name: i.name })}</p>
         </>
       )}
-      <p className="mt-8 text-[13px] text-muted">{t("출처: {source}", { source: i.source })}</p>
-      <Link href={`/search?q=${encodeURIComponent(i.name)}`} className="mt-4 inline-flex min-h-12 items-center rounded-[18px] bg-stone px-5 font-bold">{t("{name}(으)로 만드는 레시피 찾기", { name: i.name })}</Link>
+      <p className="mt-8 text-[13px] text-muted">{t("출처: {source}", { source: nutritionSourceLabel(i.source) })}</p>
+      <Link href={`/search?q=${encodeURIComponent(i.name)}`} className="mt-4 inline-flex min-h-12 items-center rounded-[18px] bg-stone px-5 font-bold">{t("{name}(으)로 만드는 레시피 찾기", { name: ingredientName(i) })}</Link>
     </article>
   );
 }
@@ -125,7 +125,7 @@ function Pane({ i }: { i: IngredientInfo }) {
             <dt className="text-muted">{t("나트륨")}</dt><dd className="font-bold">{i.per100g.sodiumMg}mg</dd>
           </dl>
         ) : <p className="mt-2 text-[15px] text-muted">{t("영양 정보를 준비하고 있어요.")}</p>}
-        <p className="mt-2 text-[13px] text-muted">{t("근사값이에요. 출처: {source}", { source: i.source })}</p>
+        <p className="mt-2 text-[13px] text-muted">{t("근사값이에요. 출처: {source}", { source: nutritionSourceLabel(i.source) })}</p>
       </section>
       <section className="rounded-[18px] glass p-5">
         <h2 className="text-lg font-extrabold">{t("마켓 100g당 가격")}</h2>

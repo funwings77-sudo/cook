@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { FlavorTag, IngredientGuide, RecipeDetail, RecipeGuides } from "@sotdam/shared";
-import { won, t } from "@sotdam/shared";
+import { pairingReason, won, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
@@ -123,7 +123,7 @@ export function PairingsPanel({ recipe }: { recipe: RecipeDetail }) {
       </div>
       {flavors.length > 0 && <FlavorChips flavors={flavors} className="mt-1" />}
       <ul className="mt-3 divide-y divide-line rounded-[18px] glass">
-        {drinks.map(({ drink, reason, score }) => (
+        {drinks.map(({ drink, reason, score, flavors: why }) => (
           <li key={drink.slug}>
             <Link href={`/drinks/${encodeURIComponent(drink.slug)}`} className="flex min-h-16 items-center gap-3 px-4 py-3">
               <span aria-hidden className="text-2xl">{drink.alcoholic ? "🍶" : "🍵"}</span>
@@ -132,7 +132,7 @@ export function PairingsPanel({ recipe }: { recipe: RecipeDetail }) {
                   {drink.alcoholic && adult && drink.abvRange && <span className="ml-2 text-[13px] font-semibold text-muted">{t("도수 {abv}", { abv: drink.abvRange })}</span>}
                   {!drink.alcoholic && <span className="ml-2 text-[13px] font-semibold text-muted">{t("무알코올")}</span>}
                 </span>
-                <span className="block text-[14px] text-muted">{reason}</span>
+                <span className="block text-[14px] text-muted">{pairingReason({ reason, flavors: why }, (f) => flavorLabel[f as FlavorTag])}</span>
               </span>
               <span className="shrink-0 text-right text-[13px] text-muted"><span className="block text-[15px] font-extrabold text-fg">{score}</span>{t("어울림")}</span>
             </Link>

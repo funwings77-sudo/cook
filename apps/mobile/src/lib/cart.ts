@@ -1,5 +1,9 @@
 import type { Product } from "@sotdam/shared";
+import { tk } from "@sotdam/shared";
 import { createPersistedStore, useStore } from "./store";
+
+/** 판매자 정보가 없을 때 쓰는 이름(저장은 한국어, 화면에서 t()) */
+export const MARKET_SELLER = tk("솥담 마켓");
 
 /** 장바구니(실물 상품). 기기에 저장되고, 주문 때 마지막으로 담은 레시피를 기여 레시피로 보낸다. */
 export type CartItem = {
@@ -50,7 +54,7 @@ export function addCartLines(lines: { productId: number; title: string; priceKrw
     for (const x of lines) {
       const i = next.findIndex((c) => c.productId === x.productId);
       if (i >= 0) next[i] = { ...next[i], qty: Math.max(next[i].qty, x.qty), addedAt: new Date().toISOString() };
-      else next.push({ productId: x.productId, title: x.title, imageUrl: x.imageUrl ?? "", priceKrw: x.priceKrw, seller: x.seller ?? "솥담 마켓", qty: Math.max(1, x.qty), stock: 99, addedAt: new Date().toISOString() });
+      else next.push({ productId: x.productId, title: x.title, imageUrl: x.imageUrl ?? "", priceKrw: x.priceKrw, seller: x.seller ?? MARKET_SELLER, qty: Math.max(1, x.qty), stock: 99, addedAt: new Date().toISOString() });
     }
     return next;
   });

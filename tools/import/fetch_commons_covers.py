@@ -114,6 +114,66 @@ def close(query: str, page: str) -> bool:
     return bool(qt) and bool(ft) and inter / len(qt) >= 0.75 and inter / len(ft) >= 0.6
 
 
+# 비슷한 요리로 쓰기엔 너무 넓은 문서(재료·음식 종류 이름) — 이런 문서의 사진은 다른 요리처럼 보인다
+TOO_BROAD = {norm(x) for x in (
+    "떡 밥 국 찌개 죽 나물 김치 장아찌 전 볶음 조림 구이 찜 탕 면 국수 빵 케이크 쿠키 파스타 소스 수프 샐러드 반찬 한식 요리 음식 쌀 콩 두부 "
+    "餅 豆 飯 ご飯 汁 鍋 寿司 漬物 麺 菓子 和菓子 パン 料理 郷土料理 米 味噌 豆腐 野菜 "
+    "pasta pudding soup sauce bread cake rice noodle noodles salad stew pie cookie biscuit curry tea coffee sandwich pizza porridge "
+    "dumpling dumplings omelette casserole pancake dessert snack meat fish chicken beef pork egg cheese vegetable fruit "
+    "tomato potato beans bean cuisine food dish drink cocktail smoothie juice sausage burger hamburger steak muffin pastry candy jam").split()}
+DISH_CAT = {
+    "ko": re.compile(r"요리|음식|떡|과자|빵|김치|반찬|소스|디저트|후식|국수|죽|수프|샐러드|케이크|찌개|전골|탕|만두|간식|음료"),
+    "ja": re.compile(r"料理|菓子|麺|寿司|鍋|汁物|漬物|郷土食|餅|丼|粥|スープ|デザート|惣菜|飲料"),
+    "en": re.compile(r"(?i)cuisine|dishes|soups|sauces|desserts|breads|cakes|cookies|biscuits|pastries|condiments|beverages|\bdrinks|salads|"
+                     r"snacks|stews|noodles|pasta|confectioner|porridge|dumplings|\bpies\b|sandwiches|puddings|curries|street food|baked goods"),
+}
+
+
+INGREDIENT_CAT = re.compile(r"(?i)vegetables|legumes|crops|plants|fruits|nuts|edible|cultivars|species|genus|flora|채소|식물|과일|작물|野菜|植物|果物|作物")
+
+
+def similar_ok(lang: str, name: str, hit: dict, cache: dict) -> bool:
+    """요리 이름과 겹치는 '요리' 문서(재료·넓은 종류 이름이 아닌)일 때만 비슷한 요리로 쓴다"""
+    page = hit["page"]
+    p = norm(strip(page))
+    if len(p) < 2 or p in TOO_BROAD or BAD_FILE.search(hit["image"]):
+        return False
+    # 문서 이름이 요리 이름의 '끝'과 같을 때만(열무비빔밥 → 비빔밥, Chicken Fajita → Fajita) — 콩나물잡채 → 콩나물 같은 재료 문서는 뺀다
+    if re.search(r"(?i)cuisine|料理$|요리$", page):
+        return False
+    q = re.sub(r"\d+$", "", norm(ROMAN.sub("", strip(name))))
+    p = norm(ROMAN.sub("", strip(page)))
+    q, p = re.sub(r"(?<=[a-z])e?s$", "", q), re.sub(r"(?<=[a-z])e?s$", "", p)
+    if not q.endswith(p) or q == p:
+        return False
+    cats = cache.get(f"c:{lang}:{page}") or []
+    if any(INGREDIENT_CAT.search(c) for c in cats):  # 재료(채소·콩·작물) 문서
+        return False
+    return any(DISH_CAT[lang].search(c) for c in cats)
+
+
+def commons_category(query: str, cache: dict):
+    """위키미디어 공용에서 요리 이름과 거의 같은 분류(Category:…)를 찾아 그 안의 첫 사진"""
+    key = f"k:{query}"
+    if key not in cache:
+        hit = None
+        j = api("commons", list="search", srsearch=query, srnamespace=14, srlimit=5)
+        for r in j.get("query", {}).get("search", []):
+            cat = r["title"]
+            if not close(query, cat.split(":", 1)[-1]):
+                continue
+            m = api("commons", list="categorymembers", cmtitle=cat, cmtype="file", cmlimit=30)
+            files = [x["title"].split(":", 1)[-1] for x in m.get("query", {}).get("categorymembers", [])]
+            files = [f for f in files if re.search(r"(?i)\.(jpe?g|png|webp)$", f) and not BAD_FILE.search(f)]
+            files.sort(key=lambda f: 0 if re.search(r"(?i)\.jpe?g$", f) else 1)
+            if files:
+                hit = {"page": cat, "image": files[0]}
+            break
+        cache[key] = hit
+        save_cache(cache)
+    return cache[key]
+
+
 def exact(lang: str, titles: list[str], cache: dict) -> dict:
     todo = sorted({t for t in titles if t and f"x:{lang}:{t}" not in cache})
     for i in range(0, len(todo), 50):
@@ -293,6 +353,40 @@ def main() -> None:
     before = len(pick)
     pick = {oid: p for oid, p in pick.items() if is_food(p["lang"], p["page"], cache)}
     print("food pages", len(pick), "of", before, flush=True)
+    for p in pick.values():
+        p["match"] = "SAME"
+    # ③ 비슷한 요리: 이미 찾은 문서 중 요리 이름과 겹치는(같지는 않은) 요리 문서 — 화면에 '비슷한 요리 사진'과 그 요리 이름을 함께 보인다
+    sim_hits = {}
+    for oid, cs in cand.items():
+        if oid in pick:
+            continue
+        for lang, name in cs:
+            h = cache.get(f"x:{lang}:{name}") or cache.get(f"s:{lang}:{strip(name)}")
+            if h:
+                sim_hits[oid] = (lang, name, h)
+                break
+    for lang in ("ko", "ja", "en"):
+        categories(lang, sorted({h["page"] for l, n, h in sim_hits.values() if l == lang}), cache)
+    n_sim = 0
+    for oid, (lang, name, h) in sim_hits.items():
+        if similar_ok(lang, name, h, cache):
+            pick[oid] = dict(h, lang=lang, query=name, how="similar", match="SIMILAR")
+            n_sim += 1
+    print("similar", n_sim, flush=True)
+    # ④ 위키미디어 공용의 요리 분류(Category:요리 이름)에 든 사진 — --categories 일 때만(요청이 많아 오래 걸린다)
+    if "--categories" in sys.argv:
+        miss = [oid for oid in cand if oid not in pick]
+        print("commons categories for", len(miss), flush=True)
+        for n, oid in enumerate(miss, 1):
+            cs = cand[oid]
+            order = [c for c in cs if c[0] != "ko"] + [c for c in cs if c[0] == "ko"]
+            q = strip(order[0][1]) if order else ""
+            if len(norm(q)) >= 2:
+                h = commons_category(q, cache)
+                if h:
+                    pick[oid] = dict(h, lang="commons", query=q, how="category", match="SAME")
+            if n % 200 == 0:
+                print("category", n, "/", len(miss), "picked", len(pick), flush=True)
     # 라이선스 확인
     infos = file_info(sorted({p["image"] for p in pick.values()}), cache)
     out, rejected = {}, {}
@@ -303,6 +397,7 @@ def main() -> None:
             continue
         name = hashlib.sha1(p["image"].encode("utf-8")).hexdigest()[:16]
         out[oid] = {"file": name + ".webp", "commonsFile": p["image"], "wikiPage": f"{p['lang']}:{p['page']}", "how": p["how"],
+                    "match": p["match"], "dish": strip(p["page"]).replace("Category:", "") if p["match"] == "SIMILAR" else None,
                     "author": info["author"], "license": info["license"], "licenseUrl": info["licenseUrl"], "sourceUrl": info["page"],
                     "thumb": info["thumb"]}
     print("license ok", len(out), "rejected", rejected, flush=True)

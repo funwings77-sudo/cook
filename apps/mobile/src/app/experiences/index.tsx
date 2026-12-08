@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { FlashList } from "@shopify/flash-list";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { t, won, type Experience } from "@sotdam/shared";
+import { regionLabel, t, won, type Experience } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { minutesLabel } from "@/lib/recipes";
 import { useIsAdult } from "@/lib/session";
@@ -34,7 +34,7 @@ export default function Experiences() {
             {item.title}
           </Text>
           <Text variant="caption" color={p.muted}>
-            {item.region} · {minutesLabel(item.minutes)}
+            {regionLabel(item.region)} · {minutesLabel(item.minutes)}
           </Text>
           <Text variant="caption">{t("1명 {amount}", { amount: won(item.priceKrw) })}</Text>
         </View>

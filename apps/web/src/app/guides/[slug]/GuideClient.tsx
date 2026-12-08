@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { Guide } from "@sotdam/shared";
-import { t } from "@sotdam/shared";
+import { regionLabel, serverWord, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAsync } from "@/lib/hooks";
 import { errorKind } from "@/lib/errors";
@@ -33,7 +33,7 @@ function Body({ g }: { g: Guide }) {
       {g.coverUrl && <div className="aspect-[16/9] overflow-hidden rounded-[18px]"><Cover src={g.coverUrl} alt={g.title} /></div>}
       <div className="mt-4 flex flex-wrap gap-2">
         <Tag>{guideTypeLabel[g.type]}</Tag>
-        {g.region && <Tag>{g.region}</Tag>}
+        {g.region && <Tag>{regionLabel(g.region)}</Tag>}
         <Tag>{t("{time} 읽기", { time: minutesText(g.minutes) })}</Tag>
       </div>
       <h1 className="mt-3 font-serif text-[30px] font-bold leading-tight">{g.title}</h1>
@@ -67,7 +67,7 @@ function Body({ g }: { g: Guide }) {
       {g.sources.length > 0 && (
         <div className="mt-8 text-[13px] text-muted">
           <p className="font-bold">{t("출처")}</p>
-          <ul className="mt-1 list-disc pl-5">{g.sources.map((s, i) => <li key={i}>{s}</li>)}</ul>
+          <ul className="mt-1 list-disc pl-5">{g.sources.map((s, i) => <li key={i}>{serverWord(s)}</li>)}</ul>
         </div>
       )}
       <p className="mt-3 text-[13px] text-muted">{t("{date} 고침", { date: dateText(g.updatedAt) })}</p>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import type { MealSlot, Product, RecipeDetail, SafetyTag } from "@sotdam/shared";
-import { safetyLabel, scaleGrams, won, t, themeLabel, themeEmoji } from "@sotdam/shared";
+import { safetyLabel, scaleGrams, serverWord, won, t, themeLabel, themeEmoji, coverLabel, coverNote, regionLabel, getLocale, intlLocale, withRecipeText } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { errorKind, errorMessage, type ErrorKind } from "@/lib/errors";
@@ -86,7 +86,13 @@ function matchesPantry(name: string, pantry: string[]) {
   return pantry.some((p) => p && (name.includes(p) || p.includes(name)));
 }
 
-function RecipeBody({ recipe: r, onChanged }: { recipe: RecipeDetail; onChanged: () => void }) {
+function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChanged: () => void }) {
+  // 화면 언어가 한국어가 아니면 레시피 내용(제목·설명·재료·단계·팁·크리에이터 이름)도 그 언어로(AI 번역, 한 번 만들면 서버가 다시 쓴다)
+  const loc = getLocale();
+  const wantText = loc !== "ko" && !base.locked;
+  const tr = useAsync(() => api.recipes.text(base.id, loc), [base.id, loc], wantText);
+  const [showOriginal, setShowOriginal] = useState(false);
+  const r = wantText && !showOriginal ? withRecipeText(base, tr.data) : base;
   const router = useRouter();
   const { user, token } = useAuth();
   const [servings, setServings] = useState(r.servings);
@@ -220,7 +226,7 @@ function RecipeBody({ recipe: r, onChanged }: { recipe: RecipeDetail; onChanged:
           <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-[12px] font-bold">
             {r.sponsor && <SponsorBadge sponsor={r.sponsor} overlay />}
             {r.verified && <span className="on-photo inline-flex min-h-7 items-center gap-1 rounded-full px-2.5"><ShieldIcon size={13} /> {t("전문가 검수")}</span>}
-            {source?.coverCredit && <span className="on-photo inline-flex min-h-7 items-center rounded-full px-2.5" title={t("같은 요리의 참고 사진이에요")}>{t("참고 사진")}</span>}
+            {source?.coverCredit && <span className="on-photo inline-flex min-h-7 items-center rounded-full px-2.5">{coverLabel(source.coverCredit, t)}</span>}
             {r.access !== "FREE" && <span className="on-photo inline-flex min-h-7 items-center gap-1 rounded-full px-2.5"><LockIcon size={13} /> {r.access === "PAID" && r.priceKrw ? t("단품 {price}", { price: won(r.priceKrw) }) : t("구독 레시피")}</span>}
           </div>
           <TimePill minutes={r.minutes} className="shrink-0" />
@@ -228,16 +234,28 @@ function RecipeBody({ recipe: r, onChanged }: { recipe: RecipeDetail; onChanged:
       </header>
 
       <div className="px-[18px]">
-      <h1 className="mt-4 text-[26px] font-extrabold leading-tight tracking-[-0.02em]">{r.title}</h1>
+      {wantText && (
+        <p className="mt-3 flex flex-wrap items-center gap-x-2 text-[13px] text-muted" aria-live="polite">
+          {tr.loading ? t("레시피를 이 언어로 옮기는 중이에요…")
+            : tr.data?.source === "AI" ? <>
+                <span className="rounded-full border px-2 py-0.5 font-bold">{showOriginal ? t("원문(한국어)") : t("AI 번역")}</span>
+                <button type="button" className="min-h-8 font-semibold underline" onClick={() => setShowOriginal((v) => !v)}>
+                  {showOriginal ? t("번역으로 보기") : t("원문 보기")}
+                </button>
+              </>
+            : t("지금은 이 언어로 옮기지 못해 한국어로 보여요")}
+        </p>
+      )}
+      <h1 className="mt-4 text-[26px] font-extrabold leading-tight tracking-[-0.02em]" lang={r === base ? "ko" : loc}>{r.title}</h1>
       <p className="mt-1 text-[14px] text-muted">
-        {o?.title ? <span lang={o.language}>{o.title}</span> : <><span aria-hidden>{flag(r.country)}</span> {country(r.country)}{r.region ? ` · ${r.region}` : ""}</>}
+        {o?.title ? <span lang={o.language}>{o.title}</span> : <><span aria-hidden>{flag(r.country)}</span> {country(r.country)}{r.region ? ` · ${regionLabel(r.region)}` : ""}</>}
         {" · "}{t("{n}인분", { n: r.servings })}
       </p>
       {(r.themes?.length || r.region) ? (
         <div className="mt-2 flex flex-wrap gap-2" aria-label={t("테마")}>
           {r.region && (
             <Link href={`/search?mode=country&country=${r.country}&region=${encodeURIComponent(r.region)}`} className="glass rounded-full border px-3 py-1 text-[13px] font-semibold">
-              📍 {t("{region} 향토 레시피", { region: r.region })}
+              📍 {t("{region} 향토 레시피", { region: regionLabel(r.region) })}
             </Link>
           )}
           {r.themes?.filter((x) => x !== "LOCAL").map((x) => (
@@ -271,7 +289,7 @@ function RecipeBody({ recipe: r, onChanged }: { recipe: RecipeDetail; onChanged:
           <span className="surface2 flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full text-[13px] font-bold">
             {r.creator.avatarUrl ? <Cover src={r.creator.avatarUrl} alt="" iconSize={14} food={false} /> : r.creator.displayName.slice(0, 1)}
           </span>
-          <span className="truncate">{r.creator.displayName}{r.creator.verified ? " ✓" : ""}</span>
+          <span className="truncate">{serverWord(r.creator.displayName)}{r.creator.verified ? " ✓" : ""}</span>
           <ChevronRight size={16} className="text-muted" />
         </Link>
       )}
@@ -424,7 +442,7 @@ function RecipeBody({ recipe: r, onChanged }: { recipe: RecipeDetail; onChanged:
           {source.kind === "OPEN_LICENSE" && <> · {t("라이선스: {license}", { license: source.license })} · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noreferrer noopener" className="font-semibold underline">CC BY-SA 4.0</a></>}
           {source.coverCredit && (
             <span className="mt-1.5 block">
-              <span className="font-bold text-fg">{t("참고 사진")}</span> · {t("같은 요리의 참고 사진이에요")} · {source.coverCredit.author} · {source.coverCredit.licenseUrl
+              <span className="font-bold text-fg">{coverLabel(source.coverCredit, t)}</span> · {coverNote(source.coverCredit, t)} · {source.coverCredit.author} · {source.coverCredit.licenseUrl
                 ? <a href={source.coverCredit.licenseUrl} target="_blank" rel="noreferrer noopener" className="underline">{source.coverCredit.license}</a>
                 : source.coverCredit.license} · <a href={source.coverCredit.sourceUrl} target="_blank" rel="noreferrer noopener" className="font-semibold underline">{source.coverCredit.site} ↗</a>
             </span>
@@ -478,7 +496,7 @@ function RecipeBody({ recipe: r, onChanged }: { recipe: RecipeDetail; onChanged:
             {r.creator.avatarUrl ? <Cover src={r.creator.avatarUrl} alt="" iconSize={18} /> : r.creator.displayName.slice(0, 1)}
           </span>
           <div className="flex-1">
-            <p className="font-bold">{r.creator.displayName}</p>
+            <p className="font-bold">{serverWord(r.creator.displayName)}</p>
             <p className="text-[13px] text-muted">{t("맛있었다면 응원을 보내 봐요.")}</p>
           </div>
           <SecondaryButton onClick={() => setTipOpen(true)}>{t("응원하기")}</SecondaryButton>
@@ -586,10 +604,9 @@ function useDoneAt(minutes: number) {
 function PlanSheet({ open, onClose, recipe, servings, onToast }: { open: boolean; onClose: () => void; recipe: RecipeDetail; servings: number; onToast: (t: string) => void }) {
   const days = useMemo(() => {
     const pad = (n: number) => String(n).padStart(2, "0");
-    const wd = [t("일"), t("월"), t("화"), t("수"), t("목"), t("금"), t("토")];
     return Array.from({ length: 7 }, (_, i) => {
       const d = new Date(); d.setDate(d.getDate() + i);
-      return { v: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, label: i === 0 ? t("오늘") : i === 1 ? t("내일") : `${d.getMonth() + 1}/${d.getDate()} ${wd[d.getDay()]}` };
+      return { v: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, label: i === 0 ? t("오늘") : i === 1 ? t("내일") : d.toLocaleDateString(intlLocale(), { month: "numeric", day: "numeric", weekday: "short" }) };
     });
   }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
   const [date, setDate] = useState<string | null>(null);

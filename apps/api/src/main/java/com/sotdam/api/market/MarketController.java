@@ -258,8 +258,8 @@ public class MarketController {
         p.setReviewStatus(ok ? "APPROVED" : "REJECTED");
         p.setReviewNote(note);
         p.setActive(ok);
-        notifications.notify(p.getSellerId(), "PRODUCT_REVIEWED", ok ? "상품이 입점 심사를 통과했어요" : "상품 입점 심사 결과를 확인해 주세요",
-                "'" + p.getTitle() + "'" + (ok ? " · 이제 마켓에 보여요" : " · " + note), "/studio/products");
+        notifications.notify(p.getSellerId(), "PRODUCT_REVIEWED", ok ? "상품이 입점 심사를 통과했어요" : "상품 입점 심사 결과를 확인해 주세요", null,
+                ok ? "'{title}' · 이제 마켓에 보여요" : "'{title}' · {note}", NotificationService.p("title", p.getTitle(), "note", note), "/studio/products");
         return view(p);
     }
 }

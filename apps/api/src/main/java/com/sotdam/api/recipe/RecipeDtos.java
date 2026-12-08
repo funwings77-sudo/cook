@@ -53,7 +53,9 @@ public final class RecipeDtos {
     }
 
     /** 대표 사진이 '참고 사진'(같은 요리의 자유 라이선스 사진)일 때 저작자·라이선스·원본 주소 — 화면에 함께 보여 준다 */
-    public record CoverCredit(String author, String license, String licenseUrl, String sourceUrl, String site) {}
+    public record CoverCredit(String author, String license, String licenseUrl, String sourceUrl, String site,
+                              // SAME = 같은 요리 사진 · SIMILAR = 비슷한 요리(dish) 사진 · AI = AI로 만든 이미지
+                              String match, String dish) {}
 
     /** v6: 번역 레시피의 원문('원문 보기') */
     public record Original(String language, String title, List<String> ingredients, List<String> steps) {}

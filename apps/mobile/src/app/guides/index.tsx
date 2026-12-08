@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { t } from "@sotdam/shared";
+import { regionLabel, t } from "@sotdam/shared";
 import type { GuideType } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { GUIDE_TYPES, guideTypeLabel } from "@/lib/labels";
@@ -64,7 +64,7 @@ export default function Guides() {
                 <View style={{ flex: 1, gap: 2 }}>
                   <Text variant="caption" color={p.muted}>
                     {guideTypeLabel[g.type]}
-                    {g.region ? ` · ${g.region}` : ""} · {t("{n}분", { n: g.minutes })}
+                    {g.region ? ` · ${regionLabel(g.region)}` : ""} · {t("{n}분", { n: g.minutes })}
                   </Text>
                   <Text variant="bodyBold">{g.title}</Text>
                   <Text variant="caption" color={p.muted} numberOfLines={2}>

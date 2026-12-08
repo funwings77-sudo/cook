@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Employment, Job, JobRole } from "@sotdam/shared";
-import { t } from "@sotdam/shared";
+import { regionLabel, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useDebounced } from "@/lib/hooks";
 import { dateText } from "@/lib/format";
@@ -77,7 +77,7 @@ export function JobsClient() {
                         {j.appliedByMe && <span className="text-olive dark:text-ok">✓ {t("지원함")}</span>}
                       </p>
                       <p className="mt-2 font-serif text-[18px] font-bold leading-snug">{j.title}</p>
-                      <p className="text-[14px] text-muted">{j.studio.name} · {j.region} · {j.salaryText}{j.closesAt ? ` · ${t("{date} 마감", { date: dateText(j.closesAt) })}` : ""}</p>
+                      <p className="text-[14px] text-muted">{j.studio.name} · {regionLabel(j.region)} · {j.salaryText}{j.closesAt ? ` · ${t("{date} 마감", { date: dateText(j.closesAt) })}` : ""}</p>
                     </Link>
                   </li>
                 ))}

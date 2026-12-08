@@ -5,18 +5,24 @@ import { Providers } from "./providers";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { SITE_URL } from "@/lib/config";
-import { t } from "@sotdam/shared";
+import { t, tk } from "@sotdam/shared";
+import { serverI18n, serverLocale } from "@/lib/serverLocale";
+import { brandName, ogLocale, TITLE_SEP } from "@/lib/localeShared";
 
 const sans = Noto_Sans_KR({ subsets: ["latin"], weight: ["400", "500", "700", "800"], variable: "--font-noto-sans", display: "swap" });
 const serif = Noto_Serif_KR({ subsets: ["latin"], weight: ["700"], variable: "--font-noto-serif", display: "swap" });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: { default: "솥담 — 세계 레시피를 우리 집 부엌에서", template: "%s | 솥담" },
-  description: "나라별 집밥부터 파인다이닝, 빵과 과자, 발효와 전통주 빚기까지. 초등학생도 혼자 끝까지 만들 수 있게 한 단계씩 알려 줘요.",
-  applicationName: "솥담",
-  openGraph: { type: "website", siteName: "솥담", locale: "ko_KR" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale, st } = await serverI18n();
+  const brand = brandName(locale);
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: `${brand} — ${st(tk("세계 레시피를 우리 집 부엌에서"))}`, template: `%s${TITLE_SEP}${brand}` },
+    description: st(tk("나라별 집밥부터 파인다이닝, 빵과 과자, 발효와 전통주 빚기까지. 초등학생도 혼자 끝까지 만들 수 있게 한 단계씩 알려 줘요.")),
+    applicationName: brand,
+    openGraph: { type: "website", siteName: brand, locale: ogLocale(locale) },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#1a1411",
@@ -24,9 +30,11 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // 탭 제목·<html lang> 은 고른 언어(쿠키)로 — 본문은 브라우저에서 LocaleGate 가 바꾼다
+  const locale = await serverLocale();
   return (
-    <html lang="ko" className={`${sans.variable} ${serif.variable}`}>
+    <html lang={locale} className={`${sans.variable} ${serif.variable}`}>
       <body className="min-h-dvh">
         {/* 자바스크립트 없이도 사진이 보이게(서서히 나타나기는 스크립트가 켠다) */}
         <noscript><style>{".photo-in{opacity:1}"}</style></noscript>

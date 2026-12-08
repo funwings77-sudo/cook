@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { AppNotification, NotificationType } from "@sotdam/shared";
-import { t } from "@sotdam/shared";
+import { notificationBody, notificationTitle, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { errorMessage } from "@/lib/errors";
@@ -97,8 +97,8 @@ export function NotificationsClient() {
                     <button type="button" onClick={() => open(n)} className="flex min-h-16 w-full items-start gap-3 px-4 py-4 text-left">
                       <span aria-hidden className="text-2xl leading-none">{emoji[n.type] ?? "🔔"}</span>
                       <span className="flex-1">
-                        <span className={`block ${n.read ? "font-semibold text-muted" : "font-extrabold"}`}>{n.title}</span>
-                        <span className="block text-[15px] text-muted">{n.body}</span>
+                        <span className={`block ${n.read ? "font-semibold text-muted" : "font-extrabold"}`}>{notificationTitle(n)}</span>
+                        <span className="block text-[15px] text-muted">{notificationBody(n)}</span>
                         <span className="block text-[13px] text-muted">{dateTimeText(n.createdAt)}</span>
                       </span>
                       {!n.read && <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-sage" aria-label={t("안 읽음")} />}

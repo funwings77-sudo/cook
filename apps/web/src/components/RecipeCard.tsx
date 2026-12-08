@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { AdSlot, RecipeCard as Card } from "@sotdam/shared";
-import { won, t } from "@sotdam/shared";
+import { serverWord, won, t } from "@sotdam/shared";
 import { Cover } from "./Cover";
 import { country, flag, level, minutesText } from "@/lib/format";
 import { api } from "@/lib/api";
@@ -161,7 +161,7 @@ export function AdCardView({ ad, onClick }: { ad: AdSlot; onClick: (ad: AdSlot) 
       </span>
       <span className="block px-3 pb-3 pt-2.5">
         <span className="block truncate text-[15px] font-bold leading-snug">{ad.title}</span>
-        <span className="mt-1 block truncate text-[13px] text-muted">{t("광고")} · {ad.advertiser}</span>
+        <span className="mt-1 block truncate text-[13px] text-muted">{t("광고")} · {serverWord(ad.advertiser)}</span>
       </span>
     </button>
   );

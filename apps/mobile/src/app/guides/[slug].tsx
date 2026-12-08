@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
 import * as WebBrowser from "expo-web-browser";
 import { Ionicons } from "@expo/vector-icons";
-import { t } from "@sotdam/shared";
+import { regionLabel, serverWord, t } from "@sotdam/shared";
 import { api, errorKind } from "@/lib/api";
 import { guideTypeLabel } from "@/lib/labels";
 import { visibleCards } from "@/lib/recipes";
@@ -46,7 +46,7 @@ export default function GuideDetail() {
   }
   const folk = g.type === "FOLK_DRINK";
   return (
-    <Screen back title={t("가이드")} headline={{ soft: `${guideTypeLabel[g.type]}${g.region ? ` · ${g.region}` : ""} · ${t("{n}분", { n: g.minutes })}`, strong: g.title }}>
+    <Screen back title={t("가이드")} headline={{ soft: `${guideTypeLabel[g.type]}${g.region ? ` · ${regionLabel(g.region)}` : ""} · ${t("{n}분", { n: g.minutes })}`, strong: g.title }}>
       {g.coverUrl ? <Cover uri={g.coverUrl} style={{ width: "100%", aspectRatio: 1.6 }} rounded={radius.card} /> : null}
       <Text variant="body" color={p.muted}>
         {g.summary}
@@ -84,7 +84,7 @@ export default function GuideDetail() {
       ) : null}
       {g.sources.length ? (
         <Text variant="caption" color={p.muted}>
-          {t("참고: {sources}", { sources: g.sources.join(" · ") })}
+          {t("참고: {sources}", { sources: g.sources.map((s) => serverWord(s)).join(" · ") })}
         </Text>
       ) : null}
     </Screen>

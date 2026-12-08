@@ -383,7 +383,9 @@ public class PublicRecipeImporter {
         String lu = c.licenseUrl();
         String licUrl = lu != null && (lu.startsWith("https://creativecommons.org/") || lu.startsWith("http://creativecommons.org/")
                 || lu.startsWith("https://commons.wikimedia.org/") || lu.startsWith("https://en.wikipedia.org/")) ? lu.replaceFirst("^http:", "https:") : null;
+        String match = "SIMILAR".equals(c.match()) ? "SIMILAR" : "SAME";
         return new RecipeDtos.CoverCredit(cut(c.author() == null || c.author().isBlank() ? "작자 미상" : c.author().trim(), 200), cut(c.license().trim(), 60),
-                licUrl, cut(c.sourceUrl(), 300), "Wikimedia Commons");
+                licUrl, cut(c.sourceUrl(), 300), "Wikimedia Commons", match,
+                "SIMILAR".equals(match) && c.dish() != null && !c.dish().isBlank() ? cut(c.dish().trim(), 80) : null);
     }
 }

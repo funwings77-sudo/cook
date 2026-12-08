@@ -11,7 +11,7 @@ import { FeedGrid } from "@/components/FeedGrid";
 import { GuideCardView } from "@/components/GuideCardView";
 import { PageHead } from "@/components/v3ui";
 import { useAuth } from "@/lib/auth";
-import { t } from "@sotdam/shared";
+import { ingredientName, solarTermText, t } from "@sotdam/shared";
 import { GuideList } from "@/app/recipes/[slug]/RecipeV4";
 
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
@@ -43,9 +43,9 @@ export function SeasonalClient() {
                 {f.solarTerms.map((term) => (
                   <article key={term.name} className="rounded-[18px] glass p-5">
                     <p className="text-[13px] font-semibold text-muted">{dateText(term.date)}</p>
-                    <h3 className="font-serif text-[22px] font-bold">{term.name}{term.hanja && <span className="ml-2 text-[15px] font-normal text-muted">{term.hanja}</span>}</h3>
-                    <p className="mt-2 text-[15px]">{term.description}</p>
-                    {term.foods.length > 0 && <p className="mt-3 text-[14px] text-muted">{t("이때 먹던 음식")} · {term.foods.join(", ")}</p>}
+                    <h3 className="font-serif text-[22px] font-bold">{solarTermText(term).name}{term.hanja && <span className="ml-2 text-[15px] font-normal text-muted">{term.hanja}</span>}</h3>
+                    <p className="mt-2 text-[15px]">{solarTermText(term).description}</p>
+                    {term.foods.length > 0 && <p className="mt-3 text-[14px] text-muted">{t("이때 먹던 음식")} · {solarTermText(term).foods.join(", ")}</p>}
                   </article>
                 ))}
               </div>
@@ -55,7 +55,7 @@ export function SeasonalClient() {
             {!f.ingredients.length ? <p className="text-muted">{t("이달의 제철 재료를 준비하고 있어요.")}</p> : (
               <div className="flex flex-wrap gap-2">
                 {f.ingredients.map((i) => (
-                  <Link key={i.slug} href={`/ingredients/${encodeURIComponent(i.slug)}`} className="inline-flex min-h-12 items-center rounded-full glass px-4 text-[15px] font-semibold">{i.name}</Link>
+                  <Link key={i.slug} href={`/ingredients/${encodeURIComponent(i.slug)}`} className="inline-flex min-h-12 items-center rounded-full glass px-4 text-[15px] font-semibold">{ingredientName(i)}</Link>
                 ))}
               </div>
             )}

@@ -189,6 +189,7 @@ class V7FoodProductAndOfficialNutritionTest {
         assertThat(g.getCoverCredit()).isNotNull();
         assertThat(g.getCoverCredit().license()).isEqualTo("CC BY-SA 4.0");
         assertThat(g.getCoverCredit().site()).isEqualTo("Wikimedia Commons");
+        assertThat(g.getCoverCredit().match()).isEqualTo("SAME");
         assertThat(b.getCoverCredit()).isNull();
         JsonNode d = get("/recipes/" + g.getId());
         assertThat(d.get("source").get("coverCredit").get("sourceUrl").asText()).isEqualTo("https://commons.wikimedia.org/wiki/File:Gat-gimchi.jpg");

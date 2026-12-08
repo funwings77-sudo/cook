@@ -4,7 +4,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Switch, TextInput, View } fro
 import { FlashList } from "@shopify/flash-list";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { countryName, won, type RecipeCard, type Allergen, type Course, type Diet, type RecipeQuery, type RecipeQueryV3, type RecipeTheme, t, localized, themeLabel, themeEmoji } from "@sotdam/shared";
+import { countryName, intlLocale, regionLabel, won, type RecipeCard, type Allergen, type Course, type Diet, type RecipeQuery, type RecipeQueryV3, type RecipeTheme, t, localized, themeLabel, themeEmoji } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { usePantry } from "@/lib/offline";
 import { ALLERGENS, allergenLabel, COOKING_METHODS, cookingMethodLabel, COURSES, courseLabel, DIETS, dietLabel } from "@/lib/labels";
@@ -222,7 +222,7 @@ export default function Search() {
             filters.source ? t("{source}만", { source: sourceLabel[filters.source] }) : "",
             filters.sort === "KCAL_ASC" ? t("열량 낮은 순") : "",
             filters.servings ? t("{n}인분 기준", { n: filters.servings }) : "",
-            filters.region ? t("{region} 향토", { region: filters.region }) : "",
+            filters.region ? t("{region} 향토", { region: regionLabel(filters.region) }) : "",
             filters.sponsored === false ? t("협찬 레시피 빼고") : "",
           ]
             .filter(Boolean)
@@ -243,12 +243,12 @@ export default function Search() {
       {mode === "country" ? (
         <View style={styles.wrap}>
           <Chip
-            label={countries.data ? `${t("전체")} ${countries.data.reduce((n, x) => n + x.count, 0).toLocaleString()}` : t("전체")}
+            label={countries.data ? `${t("전체")} ${countries.data.reduce((n, x) => n + x.count, 0).toLocaleString(intlLocale())}` : t("전체")}
             selected={!country}
             onPress={() => { setCountry(undefined); setFilters((f) => ({ ...f, region: undefined })); }}
           />
           {countryList.map(({ country: c, count }) => (
-            <Chip key={c} label={`${countryName[c] ?? t("기타")}${count >= 0 ? ` ${count.toLocaleString()}` : ""}`} selected={country === c} onPress={() => { setCountry(country === c ? undefined : c); setFilters((f) => ({ ...f, region: undefined })); }} />
+            <Chip key={c} label={`${countryName[c] ?? t("기타")}${count >= 0 ? ` ${count.toLocaleString(intlLocale())}` : ""}`} selected={country === c} onPress={() => { setCountry(country === c ? undefined : c); setFilters((f) => ({ ...f, region: undefined })); }} />
           ))}
         </View>
       ) : null}
@@ -259,7 +259,7 @@ export default function Search() {
             {regions.data.map((r) => (
               <Chip
                 key={r.region}
-                label={`${r.region} ${r.count}`}
+                label={`${regionLabel(r.region)} ${r.count}`}
                 selected={filters.region === r.region}
                 onPress={() => setFilters((f) => ({ ...f, region: f.region === r.region ? undefined : r.region }))}
               />

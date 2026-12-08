@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { ApiClientError, type Allergen, type Diet, type PublicUser, t } from "@sotdam/shared";
-import { won } from "@sotdam/shared";
+import { getLocale, won } from "@sotdam/shared";
 import { errorKind, errorMessage } from "@/lib/errors";
 import { allergenLabel, badgeLabel, dietLabel } from "@/lib/labels";
 import { ArrowRight } from "./Icons";
@@ -78,7 +78,7 @@ export function ActionError({ error, planReason, limitText, className = "" }: { 
   if (k === "limit") {
     return (
       <p role="alert" className={`text-[15px] font-semibold ${className}`}>
-        {limitText ?? (error instanceof ApiClientError && error.body?.message) ?? t("쓸 수 있는 횟수를 다 썼어요.")} <Link href="/pricing" className="underline">{t("요금제 보기")}</Link>
+        {limitText ?? ((getLocale() === "ko" && error instanceof ApiClientError && error.body?.message) || t("쓸 수 있는 횟수를 다 썼어요."))} <Link href="/pricing" className="underline">{t("요금제 보기")}</Link>
       </p>
     );
   }

@@ -7,6 +7,7 @@ import {
   COOKABLE_MATCH,
   COOKABLE_WEIGHTS,
   intlLocale,
+  cookableReason,
   localized,
   t,
   tk,
@@ -238,7 +239,7 @@ const CookRow = memo(function CookRow({ c }: { c: CookableRecipe }) {
         </Text>
       ) : null}
       <Text variant="caption" color={p.text}>
-        {c.reason}
+        {cookableReason(c)}
       </Text>
       <View style={styles.badges}>
         {c.usesExpiring.length ? <Badge label={t("곧 기한 · {names}", { names: c.usesExpiring.join(", ") })} tone="warn" /> : null}
@@ -402,7 +403,7 @@ function HowWePicked() {
             {t("맞춤 % = 무게×맞춤 정도의 합 ÷ 무게의 합. 곧 기한인 재료를 쓰면 5점 더해요(최대 100).")}
           </Text>
           <Text variant="body" color={p.muted}>
-            {t("주재료가 하나라도 없으면 ‘지금 바로’에 넣지 않아요. 기본 양념은 {names}이에요.", { names: BASIC_SEASONINGS.join("·") })}
+            {t("주재료가 하나라도 없으면 ‘지금 바로’에 넣지 않아요. 기본 양념은 {names}이에요.", { names: BASIC_SEASONINGS.map((s) => t(s)).join("·") })}
           </Text>
           <Text variant="caption" color={p.muted}>
             {t("값은 시장 평균으로 계산한 추정이에요.")}

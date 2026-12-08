@@ -4,7 +4,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import {
   abvFromGravity, bakersFormula, brinePercent, bulkFermentHours, changeHydration, HOUSEHOLD_ML, hydrationEasy, hydrometerCorrection,
   multiStageBrew, nutrientSchedule, potentialAbv, saltForBrine, scaleFormula, starterFeed, sugarBreak, sugarDropRatio, sugarForAbv, toGrams,
-  t, waterTempForDDT,
+  t, tk, waterTempForDDT,
 } from "@sotdam/shared";
 import { TOOLS, type ToolKey } from "@/features/tools";
 import { DoughPreset, MashPh, Priming, StyleTable, Sulfite, Water } from "@/features/ToolsV4";
@@ -119,10 +119,10 @@ const safe = <T,>(f: () => T): T | Error => {
 
 type Row = { name: string; grams: string };
 const DEFAULT_DOUGH: Row[] = [
-  { name: "강력분", grams: "500" },
-  { name: "물", grams: "350" },
-  { name: "소금", grams: "10" },
-  { name: "스타터", grams: "100" },
+  { name: tk("강력분"), grams: "500" },
+  { name: tk("물"), grams: "350" },
+  { name: tk("소금"), grams: "10" },
+  { name: tk("스타터"), grams: "100" },
 ];
 function Items({ rows, setRows }: { rows: Row[]; setRows: (r: Row[]) => void }) {
   return (
@@ -130,7 +130,7 @@ function Items({ rows, setRows }: { rows: Row[]; setRows: (r: Row[]) => void }) 
       {rows.map((r, i) => (
         <View key={i} style={styles.itemRow}>
           <View style={{ flex: 1.4 }}>
-            <Field value={r.name} onChangeText={(v) => setRows(rows.map((x, k) => (k === i ? { ...x, name: v } : x)))} placeholder={t("재료")} accessibilityLabel={t("{n}번째 재료", { n: i + 1 })} />
+            <Field value={t(r.name)} onChangeText={(v) => setRows(rows.map((x, k) => (k === i ? { ...x, name: v } : x)))} placeholder={t("재료")} accessibilityLabel={t("{n}번째 재료", { n: i + 1 })} />
           </View>
           <View style={{ flex: 1 }}>
             <Field value={r.grams} onChangeText={(v) => setRows(rows.map((x, k) => (k === i ? { ...x, grams: v.replace(/[^0-9.]/g, "") } : x)))} placeholder="g" keyboardType="decimal-pad" accessibilityLabel={t("{n}번째 재료 그램", { n: i + 1 })} />
@@ -150,7 +150,7 @@ function ItemsResult({ title, summary, items }: { title: string; summary?: strin
       {items.map((x) => (
         <View key={x.name} style={styles.kv}>
           <Text variant="body" style={{ flex: 1 }}>
-            {x.name}
+            {t(x.name)}
           </Text>
           <Text variant="bodyBold">{x.grams}g</Text>
           {x.pct !== undefined ? (
@@ -172,7 +172,7 @@ function Bakers() {
     <>
       <Items rows={rows} setRows={setRows} />
       {f ? (
-        <ItemsResult title={t("수화율 {pct}%", { pct: f.hydrationPct })} summary={`${t("밀가루 {flour}g = 100% · 반죽 {total}g", { flour: f.flourG, total: f.totalG })} · ${hydrationEasy(f.hydrationPct)}`} items={f.lines} />
+        <ItemsResult title={t("수화율 {pct}%", { pct: f.hydrationPct })} summary={`${t("밀가루 {flour}g = 100% · 반죽 {total}g", { flour: f.flourG, total: f.totalG })} · ${hydrationEasy(f.hydrationPct, t)}`} items={f.lines} />
       ) : (
         <Err text={t("밀가루(강력분·중력분·통밀 등)를 한 줄 이상 넣어 주세요.")} />
       )}
@@ -209,7 +209,7 @@ function Hydration() {
     <>
       <Items rows={rows} setRows={setRows} />
       <NumField label={t("새 수화율(%)")} value={pct} onChange={setPct} hint={before ? t("지금 수화율 {pct}%", { pct: before.hydrationPct }) : undefined} />
-      {f2 ? <ItemsResult title={t("수화율 {pct}%", { pct: f2.hydrationPct })} summary={hydrationEasy(f2.hydrationPct)} items={after} /> : <Err text={t("밀가루와 물을 넣어 주세요.")} />}
+      {f2 ? <ItemsResult title={t("수화율 {pct}%", { pct: f2.hydrationPct })} summary={hydrationEasy(f2.hydrationPct, t)} items={after} /> : <Err text={t("밀가루와 물을 넣어 주세요.")} />}
     </>
   );
 }
@@ -346,7 +346,7 @@ function Abv() {
         </Col>
       </Two>
       {r instanceof Error ? (
-        <Err text={r.message} />
+        <Err text={t(r.message)} />
       ) : r !== null ? (
         <ResultCard title={t("약 {r}%", { r })} summary={t("단맛이 {pct}%쯤 줄었어요.", { pct: Math.round(sugarDropRatio(num(og)!, num(fg)!) * 100) })} />
       ) : null}
@@ -452,7 +452,7 @@ function Nutrient() {
       </View>
       {r ? (
         <ResultCard title={t("모두 {g}g, 4번 나눠요", { g: r.totalG })} summary={t("제품 설명서의 최대 용량을 넘지 않게 해요.")}>
-          <Checklist items={r.additions.map((a, i) => ({ key: String(i), title: `${a.grams}g`, sub: a.at, state: "upcoming" as const }))} />
+          <Checklist items={r.additions.map((a, i) => ({ key: String(i), title: `${a.grams}g`, sub: t(a.at), state: "upcoming" as const }))} />
         </ResultCard>
       ) : null}
       <Est />
@@ -492,7 +492,7 @@ function Makgeolli() {
           <Checklist
             items={r.steps.map((s, i) => ({
               key: String(i),
-              title: `${s.name}: ${t("쌀 {rice}g · 물 {water}g", { rice: s.riceG, water: s.waterG })}${s.nurukG ? ` · ${t("누룩 {g}g", { g: s.nurukG })}` : ""}`,
+              title: `${t(s.name)}: ${t("쌀 {rice}g · 물 {water}g", { rice: s.riceG, water: s.waterG })}${s.nurukG ? ` · ${t("누룩 {g}g", { g: s.nurukG })}` : ""}`,
               sub: s.day === 0 ? t("첫날") : t("{day}일째", { day: s.day }),
               state: "upcoming" as const,
             }))}

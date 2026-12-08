@@ -38,7 +38,7 @@ public record PublicRecipeFile(Integer format, List<SourceMeta> sources, Map<Str
                        CoverCreditIn coverCredit) {}
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public record CoverCreditIn(String author, String license, String licenseUrl, String sourceUrl, String site) {}
+    public record CoverCreditIn(String author, String license, String licenseUrl, String sourceUrl, String site, String match, String dish) {}
 
     /** 1인분 기준 공식 영양 — kcal·탄수화물·단백질·지방(g)·나트륨(mg) */
     @JsonIgnoreProperties(ignoreUnknown = true)

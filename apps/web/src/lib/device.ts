@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { intlLocale, isAppLocale, t } from "@sotdam/shared";
+import { getLocale, intlLocale, isAppLocale, t } from "@sotdam/shared";
 
 /** 화면 꺼짐 막기(Screen Wake Lock API). 지원하지 않으면 조용히 넘어간다. */
 export function useWakeLock(active: boolean): boolean {
@@ -44,14 +44,35 @@ function getRecognition(): RecognitionCtor | null {
 
 export type VoiceCommand = "next" | "prev" | "timer" | "stop" | "read";
 
-/** 들은 말을 명령으로 바꾼다. "다음" · "이전/다시" · "타이머" · "멈춰" · "읽어 줘" */
+/**
+ * 명령 낱말(언어별). 한국어는 늘 알아듣고, 화면 언어의 낱말을 더한다(다른 언어끼리 섞으면 잘못 알아듣기 쉬워서).
+ * 띄어쓰기·문장부호를 뺀 소문자 글에서 찾는다. 앱(apps/mobile/src/lib/voice.ts)과 같은 표.
+ */
+type Words = Record<VoiceCommand, string[]>;
+const COMMAND_WORDS: Record<string, Words> = {
+  ko: { next: ["다음"], prev: ["이전", "다시", "뒤로"], timer: ["타이머"], stop: ["멈춰", "멈춤", "그만", "정지"], read: ["읽어"] },
+  en: { next: ["next"], prev: ["previous", "goback", "back"], timer: ["timer"], stop: ["stop", "pause"], read: ["read"] },
+  ja: { next: ["次", "つぎ", "ネクスト"], prev: ["前", "まえ", "戻", "もど"], timer: ["タイマー"], stop: ["止め", "とめ", "停止", "ストップ"], read: ["読ん", "読み", "よんで"] },
+  zh: { next: ["下一", "下步"], prev: ["上一", "返回", "后退"], timer: ["计时", "定时"], stop: ["停", "暂停"], read: ["读", "念"] },
+  es: { next: ["siguiente"], prev: ["anterior", "atrás", "atras"], timer: ["temporizador"], stop: ["detente", "detener", "parar", "pausa", "alto"], read: ["leer", "lee"] },
+  fr: { next: ["suivant", "suivante"], prev: ["précédent", "precedent", "retour"], timer: ["minuteur", "minuterie"], stop: ["arrête", "arrete", "stop", "pause"], read: ["lire", "lismoi"] },
+  it: { next: ["prossimo", "successivo", "avanti"], prev: ["precedente", "indietro"], timer: ["timer"], stop: ["ferma", "stop", "basta", "pausa"], read: ["leggi"] },
+  de: { next: ["weiter", "nächste", "nachste"], prev: ["zurück", "zuruck", "vorherige"], timer: ["timer"], stop: ["stopp", "stop", "halt", "anhalten"], read: ["vorlesen", "lies"] },
+  pt: { next: ["próximo", "proximo", "seguinte"], prev: ["anterior", "voltar", "volta"], timer: ["temporizador", "cronômetro", "cronometro"], stop: ["parar", "pare", "pausa"], read: ["leia", "ler"] },
+  ru: { next: ["дальше", "следующ", "далее"], prev: ["назад", "предыдущ"], timer: ["таймер"], stop: ["стоп", "останов", "пауза", "хватит"], read: ["прочитай", "читай"] },
+  tr: { next: ["sonraki", "ileri"], prev: ["önceki", "onceki", "geri"], timer: ["zamanlayıcı", "zamanlayici"], stop: ["durdur", "dur"], read: ["oku"] },
+  th: { next: ["ถัดไป", "ต่อไป"], prev: ["ก่อนหน้า", "ย้อนกลับ"], timer: ["จับเวลา", "ตั้งเวลา"], stop: ["หยุด"], read: ["อ่าน"] },
+};
+function wordsFor(cmd: VoiceCommand): string[] {
+  const l = getLocale();
+  return l === "ko" ? COMMAND_WORDS.ko[cmd] : [...COMMAND_WORDS.ko[cmd], ...(COMMAND_WORDS[l]?.[cmd] ?? [])];
+}
+
+/** 들은 말을 명령으로 바꾼다. "다음" · "이전/다시" · "타이머" · "멈춰" · "읽어 줘"(+ 화면 언어의 같은 말) */
 export function parseCommand(transcript: string): VoiceCommand | null {
-  const said = transcript.replace(/\s/g, "");
-  if (said.includes("읽어")) return "read";
-  if (said.includes("멈춰") || said.includes("멈춤") || said.includes("그만")) return "stop";
-  if (said.includes("다음")) return "next";
-  if (said.includes("이전") || said.includes("다시") || said.includes("뒤로")) return "prev";
-  if (said.includes("타이머")) return "timer";
+  const said = transcript.toLocaleLowerCase().replace(/[\s\p{P}]/gu, "");
+  const has = (cmd: VoiceCommand) => wordsFor(cmd).some((w) => said.includes(w));
+  for (const cmd of ["read", "stop", "next", "prev", "timer"] as const) if (has(cmd)) return cmd;
   return null;
 }
 
@@ -95,7 +116,7 @@ export function useVoiceCommands(onCommand: (c: VoiceCommand) => void) {
     const Ctor = getRecognition();
     if (!Ctor) return;
     const rec = new Ctor();
-    rec.lang = "ko-KR"; rec.continuous = true; rec.interimResults = false;
+    rec.lang = intlLocale(); rec.continuous = true; rec.interimResults = false;
     rec.onresult = (e) => {
       if (typeof window !== "undefined" && window.speechSynthesis?.speaking) return;
       for (let i = e.resultIndex; i < e.results.length; i++) {

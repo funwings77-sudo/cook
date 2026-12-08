@@ -1,4 +1,4 @@
-import { createApi, ApiClientError, t } from "@sotdam/shared";
+import { createApi, ApiClientError, serverErrorMessage, t } from "@sotdam/shared";
 import { API_URL } from "./config";
 
 /** 메모리에 올린 토큰(SecureStore에서 앱 시작 시 한 번 읽는다). */
@@ -46,13 +46,14 @@ export function errorMessage(e: unknown): string {
     case "plan":
       return t("구독하면 볼 수 있어요.");
     case "limit":
-      return e instanceof ApiClientError && e.body?.message ? e.body.message : t("쓸 수 있는 횟수를 다 썼어요.");
+      return (e instanceof ApiClientError && serverErrorMessage(e.body, e.status)) || t("쓸 수 있는 횟수를 다 썼어요.");
     case "aiUnavailable":
       return t("AI 도우미가 지금 쉬고 있어요. 링크나 글로 가져오기는 그대로 돼요.");
     case "notFound":
       return t("찾을 수 없어요. 지워졌을 수도 있어요.");
     default:
-      return e instanceof ApiClientError && e.body?.message ? e.body.message : t("잠시 문제가 생겼어요. 조금 뒤에 다시 해 주세요.");
+      // 한국어 화면은 서버의 자세한 말, 다른 언어는 code로 고른 말
+      return (e instanceof ApiClientError && serverErrorMessage(e.body, e.status)) || t("잠시 문제가 생겼어요. 조금 뒤에 다시 해 주세요.");
   }
 }
 

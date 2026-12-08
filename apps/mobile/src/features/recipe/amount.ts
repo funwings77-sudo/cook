@@ -1,4 +1,4 @@
-import { parseAmount, scaleGrams, t, toGrams, type Ingredient } from "@sotdam/shared";
+import { localizeAmount, parseAmount, scaleGrams, t, toGrams, type Ingredient } from "@sotdam/shared";
 
 const FRACTIONS: [number, string][] = [[0.25, "1/4"], [0.33, "1/3"], [0.5, "1/2"], [0.67, "2/3"], [0.75, "3/4"]];
 
@@ -30,6 +30,6 @@ export function gramsOf(i: Ingredient, from: number, to: number): string | null 
 }
 
 export function amountText(i: Ingredient, mode: "HOUSEHOLD" | "METRIC", from: number, to: number): string {
-  if (mode === "METRIC") return gramsOf(i, from, to) ?? scaleHousehold(i.household, to / from);
-  return scaleHousehold(i.household, to / from);
+  if (mode === "METRIC") return gramsOf(i, from, to) ?? localizeAmount(scaleHousehold(i.household, to / from));
+  return localizeAmount(scaleHousehold(i.household, to / from));
 }

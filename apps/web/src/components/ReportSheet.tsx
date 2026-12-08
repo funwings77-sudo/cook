@@ -10,7 +10,9 @@ import { PrimaryButton, inputCls } from "./ui";
 import { ActionError, useAction } from "./v3ui";
 import { t, tk } from "@sotdam/shared";
 
-const REASONS = [tk("스팸·광고예요"), tk("부적절한 사진이나 말이에요"), tk("잘못되거나 위험한 정보예요"), tk("저작권을 침해해요"), tk("기타")];
+/** '기타' 이유(서버에는 자유 글로 한국어 원문을 보낸다 — 운영 콘솔이 한국어) */
+const OTHER = tk("기타");
+const REASONS = [tk("스팸·광고예요"), tk("부적절한 사진이나 말이에요"), tk("잘못되거나 위험한 정보예요"), tk("저작권을 침해해요"), OTHER];
 
 /** 신고 버튼 + 이유 고르기 시트. 로그인하지 않았으면 로그인으로 보낸다. */
 export function ReportButton({ targetType, targetId, label = t("신고"), className = "" }: { targetType: ReportTarget; targetId: number; label?: string; className?: string }) {
@@ -24,7 +26,7 @@ export function ReportButton({ targetType, targetId, label = t("신고"), classN
   const pathname = usePathname();
 
   async function send() {
-    const text = reason === "기타" ? extra.trim() || "기타" : extra.trim() ? `${reason} — ${extra.trim()}` : reason;
+    const text = reason === OTHER ? extra.trim() || OTHER : extra.trim() ? `${reason} — ${extra.trim()}` : reason;
     const ok = await act.run(async () => { await api.reports.create({ targetType, targetId, reason: text.slice(0, 500) }); return true; });
     if (ok) setDone(true);
   }

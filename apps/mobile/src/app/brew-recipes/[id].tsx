@@ -83,7 +83,7 @@ export default function BrewRecipeDetail() {
     >
       <Text variant="body">{r.summary}</Text>
       <View style={[styles.card, glass(p)]}>
-        {style ? <Text variant="bodyBold">{t("스타일 · {name}", { name: style.name })}</Text> : null}
+        {style ? <Text variant="bodyBold">{t("스타일 · {name}", { name: t(style.name) })}</Text> : null}
         <Text variant="body">
           {[r.volumeL ? `${r.volumeL}L` : "", r.og ? t("처음 비중 {v}", { v: r.og.toFixed(3) }) : "", r.fg ? t("마지막 비중 {v}", { v: r.fg.toFixed(3) }) : "", r.abv ? t("약 {abv}%", { abv: r.abv }) : ""].filter(Boolean).join(" · ") || t("수치 기록 없음")}
         </Text>

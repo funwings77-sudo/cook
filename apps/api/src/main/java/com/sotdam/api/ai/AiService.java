@@ -99,17 +99,19 @@ public class AiService {
         boolean goodMatch = matches.stream().anyMatch(c -> c.haveCount() != null && c.haveCount() * 2 >= c.totalIngredients());
         IdeaView idea = null;
         String engine = "RULES";
+        String lang = AiLang.current();
         if (!goodMatch) {
             if (claude.enabled()) {
                 Optional<JsonNode> ai = claude.text(
                         "너는 한국 가정 요리 도우미야. 사용자가 가진 재료로 30분 안팎에 만들 수 있는 집밥 한 가지를 제안해. 모든 문장은 쉬운 한국어 존댓말 한 문장씩. "
-                                + "missing에는 사용자가 갖고 있지 않은 꼭 필요한 재료만 적어. 술 증류·위험한 조리법은 제안하지 마.",
+                                + "missing에는 사용자가 갖고 있지 않은 꼭 필요한 재료만 적어. 술 증류·위험한 조리법은 제안하지 마."
+                                + AiLang.instruction(lang),
                         "가진 재료: " + String.join(", ", have) + "\n인분: " + (servings == null ? 2 : servings)
                                 + (maxMinutes == null ? "" : "\n최대 조리 시간(분): " + maxMinutes)
                                 + (diets == null || diets.isEmpty() ? "" : "\n식단 조건: " + String.join(", ", diets)),
                         IDEA_SCHEMA, 4000);
                 if (ai.isPresent()) {
-                    idea = ideaFromAi(ai.get(), servings);
+                    idea = ideaFromAi(ai.get(), servings, lang);
                     engine = "AI";
                 }
             }
@@ -123,7 +125,7 @@ public class AiService {
         return new PantryResult(matches, idea, engine, remaining);
     }
 
-    private static IdeaView ideaFromAi(JsonNode n, Integer servings) {
+    private static IdeaView ideaFromAi(JsonNode n, Integer servings, String lang) {
         List<RecipeImporter.DraftIngredient> ings = new ArrayList<>();
         for (JsonNode i : n.path("ingredients")) {
             String name = i.path("name").asText("").trim();
@@ -134,7 +136,7 @@ public class AiService {
         List<String> missing = new ArrayList<>();
         n.path("missing").forEach(m -> { if (missing.size() < 15) missing.add(cut(m.asText(), 60)); });
         int minutes = n.path("minutes").asInt(20);
-        return new IdeaView(cut(n.path("title").asText("오늘의 아이디어"), 160), cut(n.path("summary").asText(""), 300), servings == null ? 2 : servings,
+        return new IdeaView(cut(n.path("title").asText(AiLang.ideaTitle(lang)), 160), cut(n.path("summary").asText(""), 300), servings == null ? 2 : servings,
                 minutes > 0 && minutes < 1440 ? minutes : 20, "COOKING", "KR", null, ings, steps, missing);
     }
 
@@ -164,7 +166,8 @@ public class AiService {
             String context = (batch == null ? "" : "발효 종류: " + batch.getKind() + ", 이름: " + cut(batch.getName(), 60) + ", 시작: " + batch.getStartedAt() + "\n")
                     + "증상: " + symptom;
             String system = "너는 가정 발효(막걸리·김치·장·사워도우·콤부차) 안전 도우미야. 색이 있거나 털이 있는 곰팡이, 썩은 냄새는 반드시 DISCARD. "
-                    + "하얗고 평평한 막(산막효모)은 WATCH. 시큼한 냄새와 기포는 정상(OK). 확실하지 않으면 더 안전한 쪽을 골라. 쉬운 한국어 존댓말로 짧게.";
+                    + "하얗고 평평한 막(산막효모)은 WATCH. 시큼한 냄새와 기포는 정상(OK). 확실하지 않으면 더 안전한 쪽을 골라. 쉬운 한국어 존댓말로 짧게."
+                    + AiLang.instruction(AiLang.current());
             Optional<JsonNode> ai = photo != null && isImage(photo)
                     ? claude.vision(system, context, List.of(new ClaudeClient.Image(photo.getContentType(), storage.readBytes(photo))), FERMENT_SCHEMA, 2000)
                     : claude.text(system, context, FERMENT_SCHEMA, 2000);
@@ -198,7 +201,7 @@ public class AiService {
         dictionary.substitutes(ingredient).forEach(s -> options.add(new SubOption(s.name(), s.slug(), s.ratio(), s.note())));
         if (options.isEmpty()) RulesEngine.substitutes(ingredient).forEach(s -> options.add(new SubOption(s.name(), null, s.ratio(), s.note())));
         if (!options.isEmpty() || !claude.enabled()) return new SubstituteResult(ingredient, options, "RULES");
-        Optional<JsonNode> ai = claude.text("너는 한국 가정 요리 도우미야. 재료 대체안을 최대 3개, 비율과 맛 차이를 쉬운 한국어로 알려 줘. 알레르기·안전에 문제가 될 대체는 빼.",
+        Optional<JsonNode> ai = claude.text("너는 한국 가정 요리 도우미야. 재료 대체안을 최대 3개, 비율과 맛 차이를 쉬운 한국어로 알려 줘. 알레르기·안전에 문제가 될 대체는 빼." + AiLang.instruction(AiLang.current()),
                 "레시피: " + (r == null ? "(없음)" : r.getTitle()) + "\n바꿀 재료: " + ingredient, SUB_SCHEMA, 1500);
         if (ai.isEmpty()) return new SubstituteResult(ingredient, options, "RULES");
         ai.get().path("options").forEach(o -> {
@@ -224,7 +227,8 @@ public class AiService {
         usage.check(uid, AiUsageService.IMPORT_IMAGE);
         Optional<JsonNode> ai = claude.vision(
                 "너는 손글씨·요리책 사진에서 레시피를 옮겨 적는 도우미야. 사진에 보이는 내용만 적고 지어내지 마. 읽을 수 없는 부분은 빼. "
-                        + "재료는 이름과 분량(예: '2큰술')으로 나누고, 순서는 한 단계에 한 문장. 알 수 없는 숫자는 0.",
+                        + "재료는 이름과 분량(예: '2큰술')으로 나누고, 순서는 한 단계에 한 문장. 알 수 없는 숫자는 0."
+                        + AiLang.instruction(AiLang.current()),
                 "이 사진의 레시피를 옮겨 적어 줘.", List.of(new ClaudeClient.Image(f.getContentType(), storage.readBytes(f))), IMPORT_SCHEMA, 8000);
         if (ai.isEmpty())
             throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "AI_UNAVAILABLE", "사진을 읽지 못했어요. 잠시 뒤 다시 시도하거나 글로 가져와 주세요");

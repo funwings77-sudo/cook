@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { t } from "@sotdam/shared";
+import { regionLabel, t } from "@sotdam/shared";
 import type { Employment, Job, JobRole } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { EMPLOYMENTS, employmentLabel, JOB_ROLES, jobRoleLabel } from "@/lib/labels";
@@ -83,7 +83,7 @@ function JobRow({ j }: { j: Job }) {
     <Pressable
       onPress={() => router.push({ pathname: "/jobs/[id]", params: { id: String(j.id) } })}
       accessibilityRole="button"
-      accessibilityLabel={`${j.studio.name}, ${j.title}, ${j.region}${j.appliedByMe ? `, ${t("지원함")}` : ""}`}
+      accessibilityLabel={`${j.studio.name}, ${j.title}, ${regionLabel(j.region)}${j.appliedByMe ? `, ${t("지원함")}` : ""}`}
       style={({ pressed }) => [styles.row, glass(p), { opacity: pressed ? 0.8 : 1 }]}
     >
       <View style={{ flex: 1, gap: 2 }}>
@@ -95,7 +95,7 @@ function JobRow({ j }: { j: Job }) {
           {j.title}
         </Text>
         <Text variant="caption" color={p.muted}>
-          {jobRoleLabel[j.role]} · {employmentLabel[j.employment]} · {j.region} · {j.salaryText}
+          {jobRoleLabel[j.role]} · {employmentLabel[j.employment]} · {regionLabel(j.region)} · {j.salaryText}
         </Text>
         {j.appliedByMe ? <Text variant="caption">{t("지원했어요")}</Text> : null}
       </View>

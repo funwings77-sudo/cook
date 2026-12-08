@@ -29,7 +29,7 @@ public final class DiscoveryDtos {
     public record NutritionAnalysis(Nutrition100g totals, Nutrition100g perServing, List<String> allergens, List<String> diets,
                                     List<AnalysisLine> lines, List<String> unmatched, String source) {}
 
-    public record SolarTerm(String name, String date, String hanja, String description, List<String> foods) {}
+    public record SolarTerm(String name, String date, String hanja, String description, List<String> foods, String code) {}
 
     public record GuideCard(String slug, String type, String title, String summary, String coverUrl, String region, int minutes,
                             List<String> tags, Boolean adultOnly) {}

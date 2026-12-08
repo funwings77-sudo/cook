@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { GuideCard } from "@sotdam/shared";
+import { regionLabel } from "@sotdam/shared";
 import { guideTypeLabel } from "@/lib/labels";
 import { minutesText } from "@/lib/format";
 import { Cover } from "./Cover";
@@ -11,7 +12,7 @@ export function GuideCardView({ g }: { g: GuideCard }) {
         <Cover src={g.coverUrl} alt="" category={g.type === "FOLK_DRINK" || g.type === "FERMENT_BASICS" ? "FERMENTATION" : "COOKING"} iconSize={24} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[13px] font-semibold text-muted">{guideTypeLabel[g.type]}{g.region ? ` · ${g.region}` : ""} · {minutesText(g.minutes)}</span>
+        <span className="block text-[13px] font-semibold text-muted">{guideTypeLabel[g.type]}{g.region ? ` · ${regionLabel(g.region)}` : ""} · {minutesText(g.minutes)}</span>
         <span className="block font-serif font-bold leading-snug">{g.title}</span>
         <span className="line-clamp-2 block text-[14px] text-muted">{g.summary}</span>
       </span>

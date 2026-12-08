@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Linking, Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { t, won, type IngredientGuide, type RecipeDetail, type RecipeGuides } from "@sotdam/shared";
+import { pairingReason, t, won, type FlavorTag, type IngredientGuide, type RecipeDetail, type RecipeGuides } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { addToCart } from "@/lib/cart";
 import { haptic } from "@/lib/haptics";
@@ -178,14 +178,14 @@ export function RecipePairingsCard({ r }: { r: RecipeDetail }) {
               key={d.drink.slug}
               onPress={() => router.push({ pathname: "/drinks/[slug]", params: { slug: d.drink.slug } })}
               accessibilityRole="button"
-              accessibilityLabel={`${d.drink.name}, ${d.reason}`}
+              accessibilityLabel={`${d.drink.name}, ${pairingReason(d, (f) => flavorLabel[f as FlavorTag])}`}
               style={[styles.product, glass(p)]}
             >
               <Ionicons name={d.drink.alcoholic ? "wine-outline" : "cafe-outline"} size={24} color={p.text} />
               <View style={{ flex: 1 }}>
                 <Text variant="bodyBold">{d.drink.name}</Text>
                 <Text variant="caption" color={p.muted} numberOfLines={2}>
-                  {d.reason}
+                  {pairingReason(d, (f) => flavorLabel[f as FlavorTag])}
                 </Text>
               </View>
               <Ionicons name="chevron-forward" size={18} color={p.muted} />

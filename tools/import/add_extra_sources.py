@@ -726,7 +726,8 @@ def apply_commons(recipes: list[dict]) -> int:
             continue
         rec["cover"] = "/seed/public/commons/" + c["file"]
         rec["coverCredit"] = OrderedDict([("author", author or "작자 미상"), ("license", c["license"]), ("licenseUrl", c.get("licenseUrl")),
-                                          ("sourceUrl", c["sourceUrl"]), ("site", "Wikimedia Commons")])
+                                          ("sourceUrl", c["sourceUrl"]), ("site", "Wikimedia Commons"),
+                                          ("match", c.get("match") or "SAME"), ("dish", c.get("dish"))])
         n += 1
     return n
 

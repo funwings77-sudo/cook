@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { t } from "@sotdam/shared";
+import { ingredientName, solarTermText, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { dayLabel, guideTypeLabel } from "@/lib/labels";
 import { visibleCards } from "@/lib/recipes";
@@ -47,17 +47,17 @@ export default function Seasonal() {
             <View key={term.name} style={[styles.term, glass(p)]}>
               <View style={styles.rowBetween}>
                 <Text variant="serif">
-                  {term.name}
+                  {solarTermText(term).name}
                   {term.hanja ? <Text variant="caption" color={p.muted}>{`  ${term.hanja}`}</Text> : null}
                 </Text>
                 <Text variant="caption" color={p.muted}>
                   {dayLabel(term.date)}
                 </Text>
               </View>
-              <Text variant="body">{term.description}</Text>
+              <Text variant="body">{solarTermText(term).description}</Text>
               {term.foods.length ? (
                 <Text variant="caption" color={p.muted}>
-                  {t("이맘때 먹는 것: {foods}", { foods: term.foods.join(" · ") })}
+                  {t("이맘때 먹는 것: {foods}", { foods: solarTermText(term).foods.join(" · ") })}
                 </Text>
               ) : null}
             </View>
@@ -66,7 +66,7 @@ export default function Seasonal() {
             {f.ingredients.length ? (
               <View style={styles.wrap}>
                 {f.ingredients.map((i) => (
-                  <Chip key={i.slug} label={i.name} onPress={() => router.push({ pathname: "/ingredients/[slug]", params: { slug: i.slug } })} />
+                  <Chip key={i.slug} label={ingredientName(i)} onPress={() => router.push({ pathname: "/ingredients/[slug]", params: { slug: i.slug } })} />
                 ))}
               </View>
             ) : (

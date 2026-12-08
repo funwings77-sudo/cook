@@ -17,6 +17,8 @@ public class DeviceToken {
     private String token;
     private String platform;
     private String provider;
+    /** 기기의 화면 언어(ko·en…). 모르면 null = 한국어 */
+    private String locale;
     private Instant createdAt = Instant.now();
     private Instant lastSeenAt = Instant.now();
 }

@@ -159,7 +159,7 @@ public class MagazineService {
         if (firstPublish) {
             Instant now = Instant.now();
             subs.findAll().stream().filter(s -> s.entitled(now) && !"FREE".equals(s.getPlan())).forEach(s ->
-                    notifications.notify(s.getUserId(), "MAGAZINE_ISSUE", "이달의 매거진이 나왔어요", "'" + i.getTitle() + "'", "/magazine/" + i.getSlug()));
+                    notifications.notify(s.getUserId(), "MAGAZINE_ISSUE", "이달의 매거진이 나왔어요", null, "'{title}'", NotificationService.p("title", i.getTitle()), "/magazine/" + i.getSlug()));
         }
         return card(i, true);
     }

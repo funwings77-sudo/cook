@@ -5,7 +5,7 @@ import { Image } from "expo-image";
 import { useVideoPlayer, VideoView } from "expo-video";
 import { Ionicons } from "@expo/vector-icons";
 import type { AiSubstituteResult, PublicCook, RecipeDetail, ReportTarget } from "@sotdam/shared";
-import { t } from "@sotdam/shared";
+import { nutritionSourceLabel, t } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { badgeLabel, dayLabel } from "@/lib/labels";
 import { haptic } from "@/lib/haptics";
@@ -55,7 +55,7 @@ export function NutritionCard({ r }: { r: RecipeDetail }) {
         ))}
       </View>
       <Text variant="caption" color={p.muted}>
-        {est ? t("재료 그램으로 계산한 근사값이에요(USDA·식약처 기준).") : r.nutrition?.source}
+        {est ? t("재료 그램으로 계산한 근사값이에요(USDA·식약처 기준).") : nutritionSourceLabel(r.nutrition?.source)}
       </Text>
     </View>
   );

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { CookableRecipe, CookableResult, IngredientMatch, IngredientRole } from "@sotdam/shared";
-import { COOKABLE_MATCH, COOKABLE_WEIGHTS, intlLocale, localized, t, won } from "@sotdam/shared";
+import { COOKABLE_MATCH, COOKABLE_WEIGHTS, getLocale, intlLocale, localized, t, won } from "@sotdam/shared";
 import { errorKind } from "@/lib/errors";
 import { josa } from "@/lib/pantry";
 import { minutesText } from "@/lib/format";
@@ -263,7 +263,7 @@ function BestBuys({ buys, onAddShopping }: { buys: CookableResult["bestBuys"]; o
         {buys.slice(0, 5).map((b) => (
           <li key={b.slug ?? b.name} className="surface2 flex items-center gap-3 rounded-[18px] p-3">
             <span className="min-w-0 flex-1 text-[15px]">
-              <b>{b.name}</b>{t("{josa} 사면 {n}개를 더 만들 수 있어요", { josa: josa(b.name, "을", "를"), n: b.unlocks })}
+              <b>{b.name}</b>{t("{josa} 사면 {n}개를 더 만들 수 있어요", { josa: getLocale() === "ko" ? josa(b.name, "을", "를") : "", n: b.unlocks })}
               {b.priceKrw !== undefined && <span className="block text-[13px] text-muted">{t("약 {price}(추정)", { price: won(b.priceKrw) })}</span>}
             </span>
             <button type="button" onClick={() => onAddShopping([{ name: b.name }], "냉장고털기")}

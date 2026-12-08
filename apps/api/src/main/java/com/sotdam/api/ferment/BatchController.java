@@ -40,7 +40,10 @@ public class BatchController {
                             Integer rating, String finishNote,
                             // v4(S2) 스타일 가이드·범위 비교·측정 기기 연결
                             String style, com.sotdam.api.brew.FermentStyles.Check styleCheck, Boolean deviceConnected) {}
-    public record NextAction(String at, String text) {}
+    /** code: 서버가 만든 문장이면 고정 열쇠(FEED = 발효종 먹이 주기), 타임라인 항목이면 null */
+    public record NextAction(String at, String text, String code) {
+        public NextAction(String at, String text) { this(at, text, null); }
+    }
 
     /** 정적 view(홈 화면 continueBatch)에서도 사진 서명 URL을 만들 수 있게 */
     private static volatile StorageService storageRef;
@@ -67,7 +70,7 @@ public class BatchController {
                 .toList();
         NextAction next = timeline.stream().filter(t -> !t.done()).findFirst().map(t -> new NextAction(t.at(), t.text())).orElse(null);
         if ("ACTIVE".equals(b.getStatus()) && b.getNextFeedAt() != null && (next == null || b.getNextFeedAt().isBefore(Instant.parse(next.at()))))
-            next = new NextAction(b.getNextFeedAt().toString(), "발효종에 먹이를 줘요");
+            next = new NextAction(b.getNextFeedAt().toString(), "발효종에 먹이를 줘요", "FEED");
         long day = ChronoUnit.DAYS.between(b.getStartedAt().atZone(Months.KST).toLocalDate(), Months.today()) + 1;
         StorageService st = storageRef;
         List<FermentBatch.Log> raw = b.logs();

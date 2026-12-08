@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { t, won } from "@sotdam/shared";
+import { regionLabel, t, won } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
@@ -29,7 +29,7 @@ export function ExperiencesClient() {
                   <div className="aspect-[16/9]"><Cover src={e.coverUrl} alt={e.title} category={e.adultOnly ? "FERMENTATION" : "COOKING"} /></div>
                   <div className="p-5">
                     <h2 className="font-serif text-lg font-bold">{e.title}</h2>
-                    <p className="text-[14px] text-muted">{e.region} · {minutesText(e.minutes)} · {e.host.displayName}</p>
+                    <p className="text-[14px] text-muted">{regionLabel(e.region)} · {minutesText(e.minutes)} · {e.host.displayName}</p>
                     <p className="mt-2 line-clamp-2 text-[15px]">{e.summary}</p>
                     <p className="mt-3 font-extrabold">{won(e.priceKrw)} <span className="text-[14px] font-normal text-muted">{t("/ 1명")}</span></p>
                   </div>

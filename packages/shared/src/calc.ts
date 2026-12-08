@@ -3,6 +3,12 @@
  * 결과는 '쉬운 말' 화면용 값과 '자세히 보기'용 원래 값을 함께 돌려준다.
  */
 
+// 이 파일은 node 테스트가 바로 불러오므로 ./i18n을 가져오지 않는다. tk는 i18n.tk와 같은 표시(번역은 화면에서 t(값)).
+// 숫자가 든 문장은 화면 쪽 t를 넘겨받는다(안 넘기면 한국어로 채움): hydrationEasy(pct, t)
+const tk = <S extends string>(ko: S): S => ko;
+type Translate = (ko: string, vars?: Record<string, string | number>) => string;
+const fillKo: Translate = (ko, vars) => (vars ? ko.replace(/\{(\w+)\}/g, (m, k: string) => (vars[k] === undefined ? m : String(vars[k]))) : ko);
+
 /** 인분 조절: 재료 그램을 비율로 바꾼다(반올림 규칙: 10g 미만 0.5g 단위, 그 외 1g). */
 export function scaleGrams(grams: number, fromServings: number, toServings: number): number {
   const v = (grams * toServings) / fromServings;
@@ -11,16 +17,16 @@ export function scaleGrams(grams: number, fromServings: number, toServings: numb
 
 /** 베이커스 퍼센트: 밀가루 무게를 100으로 둔 각 재료 비율. */
 export function bakersPercent(flourG: number, items: Record<string, number>): Record<string, number> {
-  if (flourG <= 0) throw new Error("밀가루 무게는 0보다 커야 해요");
+  if (flourG <= 0) throw new Error(tk("밀가루 무게는 0보다 커야 해요"));
   const out: Record<string, number> = {};
   for (const [k, g] of Object.entries(items)) out[k] = Math.round((g / flourG) * 1000) / 10;
   return out;
 }
 
 /** 수화율 → 쉬운 말("밀가루 10컵에 물 7컵"). */
-export function hydrationEasy(hydrationPct: number): string {
+export function hydrationEasy(hydrationPct: number, t: Translate = fillKo): string {
   const water = Math.round(hydrationPct / 10);
-  return `밀가루 10컵에 물 ${water}컵`;
+  return t("밀가루 10컵에 물 {water}컵", { water });
 }
 
 /** 희망 반죽 온도(DDT) 공식으로 필요한 물 온도. 손반죽 마찰계수 기본 2℃(스탠드믹서 ~11℃). */
@@ -32,7 +38,7 @@ export function waterTempForDDT(ddtC: number, roomC: number, flourC: number, fri
 
 /** 비중(OG/FG) → 추정 알코올 도수(ABV %). 표준 근사식 (OG−FG)×131.25. */
 export function abvFromGravity(og: number, fg: number): number {
-  if (og < fg) throw new Error("처음 비중이 나중 비중보다 커야 해요");
+  if (og < fg) throw new Error(tk("처음 비중이 나중 비중보다 커야 해요"));
   return Math.round((og - fg) * 131.25 * 10) / 10;
 }
 /** 화면용: "단맛이 이만큼 줄었어요" 막대 비율(0~1). */
@@ -48,8 +54,8 @@ export function sugarDropRatio(og: number, current: number, expectedFg = 1.0): n
  */
 export function makgeolliRatio(riceG: number, nurukPct = 10, waterPct = 120) {
   const warnings: string[] = [];
-  if (nurukPct < 8 || nurukPct > 20) warnings.push("누룩 양이 흔히 쓰는 범위(쌀의 8~20%)를 벗어났어요");
-  if (waterPct < 100 || waterPct > 200) warnings.push("물 양이 흔히 쓰는 범위(쌀의 100~200%)를 벗어났어요");
+  if (nurukPct < 8 || nurukPct > 20) warnings.push(tk("누룩 양이 흔히 쓰는 범위(쌀의 8~20%)를 벗어났어요"));
+  if (waterPct < 100 || waterPct > 200) warnings.push(tk("물 양이 흔히 쓰는 범위(쌀의 100~200%)를 벗어났어요"));
   return {
     riceG,
     nurukG: Math.round((riceG * nurukPct) / 100),
@@ -69,11 +75,11 @@ export function fermentTimeline(start: Date, steps: { afterDays: number; text: s
 /** 담금주·발효 레시피 안전 검사: 금지 원료(식약처 안내)와 증류 키워드를 차단한다. */
 export const FORBIDDEN_INGREDIENTS = ["백선피", "만병초", "초오", "자리공"] as const;
 export const DISTILLATION_KEYWORDS = ["증류", "소줏고리", "distill", "moonshine", "蒸留", "蒸馏"] as const;
-export function safetyCheck(texts: string[]): { ok: boolean; problems: string[] } {
+export function safetyCheck(texts: string[], t: Translate = fillKo): { ok: boolean; problems: string[] } {
   const joined = texts.join(" ").toLowerCase();
   const problems: string[] = [];
-  for (const w of FORBIDDEN_INGREDIENTS) if (joined.includes(w)) problems.push(`독성 원료 '${w}'는 쓸 수 없어요`);
-  for (const w of DISTILLATION_KEYWORDS) if (joined.includes(w.toLowerCase())) problems.push("집에서 증류하는 방법은 다루지 않아요(메탄올 중독 위험)");
+  for (const w of FORBIDDEN_INGREDIENTS) if (joined.includes(w)) problems.push(t("독성 원료 '{w}'는 쓸 수 없어요", { w }));
+  for (const w of DISTILLATION_KEYWORDS) if (joined.includes(w.toLowerCase())) problems.push(t("집에서 증류하는 방법은 다루지 않아요(메탄올 중독 위험)"));
   return { ok: problems.length === 0, problems };
 }
 
@@ -194,7 +200,7 @@ export function nutrientSchedule(og: number, volumeL: number, need: "LOW" | "MED
   const factor = { LOW: 0.0075, MEDIUM: 0.009, HIGH: 0.0125 }[need];
   const totalG = Math.round(points * volumeL * factor * 10) / 10;
   const each = Math.round((totalG / 4) * 10) / 10;
-  return { totalG, additions: [{ at: "24시간", grams: each }, { at: "48시간", grams: each }, { at: "72시간", grams: each }, { at: "당 1/3 분해 지점", grams: each }] };
+  return { totalG, additions: [{ at: tk("24시간"), grams: each }, { at: tk("48시간"), grams: each }, { at: tk("72시간"), grams: each }, { at: tk("당 1/3 분해 지점"), grams: each }] };
 }
 /** 소금물 농도(%) = 소금 / (물+소금) */
 export function brinePercent(saltG: number, waterG: number) { return Math.round((saltG / (saltG + waterG)) * 1000) / 10; }
@@ -206,7 +212,7 @@ export function saltForBrine(waterG: number, pct: number) { return Math.round((w
 export function multiStageBrew(totalRiceG: number, stages: 1 | 2 | 3, nurukPct = 10, waterPct = 120) {
   const split = stages === 1 ? [1] : stages === 2 ? [1, 2] : [1, 2, 3];
   const sum = split.reduce((a, b) => a + b, 0);
-  const names = stages === 1 ? ["담금"] : stages === 2 ? ["밑술", "덧술"] : ["밑술", "1차 덧술", "2차 덧술"];
+  const names = stages === 1 ? [tk("담금")] : stages === 2 ? [tk("밑술"), tk("덧술")] : [tk("밑술"), tk("1차 덧술"), tk("2차 덧술")];
   let day = 0;
   const steps = split.map((part, i) => {
     const riceG = Math.round((totalRiceG * part) / sum);
@@ -302,10 +308,10 @@ export function primingSugar(volumeL: number, beerTempC: number, targetCo2Vol: n
 
 /** 반죽 프리셋(베이커스 퍼센트, 밀가루 = 100) — 가정용 오븐 기준 일반적인 배합 */
 const DOUGH_PRESETS: Record<"PIZZA" | "BAGEL" | "BAGUETTE" | "SHOKUPAN", [string, number][]> = {
-  PIZZA: [["밀가루(강력분)", 100], ["물", 63], ["소금", 2.5], ["인스턴트 이스트", 0.3], ["올리브유", 2]],
-  BAGEL: [["강력분", 100], ["물", 56], ["설탕(또는 꿀)", 4], ["소금", 2], ["인스턴트 이스트", 1]],
-  BAGUETTE: [["밀가루(중강력분)", 100], ["물", 70], ["소금", 2], ["인스턴트 이스트", 0.6]],
-  SHOKUPAN: [["강력분", 100], ["우유", 45], ["물", 25], ["설탕", 8], ["버터", 8], ["소금", 1.8], ["인스턴트 이스트", 1.5]],
+  PIZZA: [[tk("밀가루(강력분)"), 100], [tk("물"), 63], [tk("소금"), 2.5], [tk("인스턴트 이스트"), 0.3], [tk("올리브유"), 2]],
+  BAGEL: [[tk("강력분"), 100], [tk("물"), 56], [tk("설탕(또는 꿀)"), 4], [tk("소금"), 2], [tk("인스턴트 이스트"), 1]],
+  BAGUETTE: [[tk("밀가루(중강력분)"), 100], [tk("물"), 70], [tk("소금"), 2], [tk("인스턴트 이스트"), 0.6]],
+  SHOKUPAN: [[tk("강력분"), 100], [tk("우유"), 45], [tk("물"), 25], [tk("설탕"), 8], [tk("버터"), 8], [tk("소금"), 1.8], [tk("인스턴트 이스트"), 1.5]],
 };
 export function doughPreset(kind: "PIZZA" | "BAGEL" | "BAGUETTE" | "SHOKUPAN", flourG: number): { name: string; grams: number }[] {
   const rows = DOUGH_PRESETS[kind];

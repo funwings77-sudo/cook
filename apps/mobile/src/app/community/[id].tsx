@@ -4,7 +4,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { t } from "@sotdam/shared";
+import { serverWord, t } from "@sotdam/shared";
 import type { Answer, ReportTarget, ThreadDetail } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
@@ -94,7 +94,7 @@ export default function ThreadScreen() {
           {th.status === "OPEN" ? t("답변을 기다려요") : th.status === "ANSWERED" ? t("채택됨") : t("닫힘")}
         </Text>
         <Text variant="caption" color={p.muted}>
-          {th.author.displayName}
+          {serverWord(th.author.displayName)}
           {th.author.badge ? ` · ${badgeLabel[th.author.badge]}` : ""} · {dateTimeLabel(th.createdAt)}
         </Text>
         <Text variant="body">{th.body}</Text>
@@ -133,7 +133,7 @@ export default function ThreadScreen() {
                 </View>
               ) : null}
               <Text variant="bodyBold">
-                {a.author.displayName}
+                {serverWord(a.author.displayName)}
                 {a.author.badge ? <Text variant="caption" color={p.muted}>{`  ${badgeLabel[a.author.badge]}`}</Text> : null}
               </Text>
               <Text variant="body">{a.body}</Text>

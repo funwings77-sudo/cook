@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { AiFermentHelpResult, FermentBatch } from "@sotdam/shared";
-import { starterFeed, t } from "@sotdam/shared";
+import { batchTempWarning, batchTrendText, starterFeed, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
@@ -53,7 +53,7 @@ function Main({ b, onChange, onToast }: { b: FermentBatch; onChange: (b: Ferment
 
       {/* 통계 카드 */}
       <section aria-label={t("발효 상태")} className="mt-5 rounded-[18px] glass p-5">
-        <p className="text-[16px] font-bold">{s?.trendText || t("기록이 쌓이면 발효 흐름을 알려 줘요.")}</p>
+        <p className="text-[16px] font-bold">{(s?.trendText && batchTrendText(s)) || t("기록이 쌓이면 발효 흐름을 알려 줘요.")}</p>
         <dl className="mt-3 grid grid-cols-2 gap-3">
           {s?.abvEstimate !== undefined && <Stat k={<>{t("도수")} <EstimateTag /></>} v={`${s.abvEstimate}%`} />}
           {s?.attenuationPct !== undefined && <Stat k={<>{t("발효도")} <EstimateTag /></>} v={`${Math.round(s.attenuationPct)}%`} />}
@@ -61,7 +61,7 @@ function Main({ b, onChange, onToast }: { b: FermentBatch; onChange: (b: Ferment
           {s?.lastTempC !== undefined && <Stat k={t("최근 온도")} v={`${s.lastTempC}℃`} />}
         </dl>
         {s?.sugarBreakReached && <p className="mt-3 rounded-[14px] bg-stone px-4 py-2 text-[14px]">{t("당 1/3 분해 지점을 지났어요 — 영양제를 나눠 넣는다면 지금이 마지막이에요.")}</p>}
-        {s?.tempWarning && <p className="mt-3 rounded-[14px] bg-stone px-4 py-2 text-[14px] font-semibold">🌡️ {s.tempWarning}</p>}
+        {s?.tempWarning && <p className="mt-3 rounded-[14px] bg-stone px-4 py-2 text-[14px] font-semibold">🌡️ {batchTempWarning(s, b.kind)}</p>}
       </section>
 
       <StyleCard b={b} onChange={onChange} />

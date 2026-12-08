@@ -6,7 +6,7 @@ import { StatusBar } from "expo-status-bar";
 import { useVideoPlayer, VideoView } from "expo-video";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { t, type AdSlot, type Short } from "@sotdam/shared";
+import { serverWord, t, type AdSlot, type Short } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { requireLogin, useIsAdult, useUser } from "@/lib/session";
@@ -183,7 +183,7 @@ const ShortPage = memo(function ShortPage({ s, active, near, muted, onLike }: { 
       <View style={[styles.bottom, { paddingBottom: insets.bottom + 16 }]}>
         <View style={{ flex: 1, gap: 6 }}>
           <Text variant="caption" color="#e8e8e2">
-            {s.kind === "COOK" ? t("{name}님의 조리 인증", { name: s.author.displayName }) : s.author.displayName}
+            {s.kind === "COOK" ? t("{name}님의 조리 인증", { name: serverWord(s.author.displayName) }) : serverWord(s.author.displayName)}
           </Text>
           <Text variant="h2" color="#fff" numberOfLines={3} accessibilityRole="header">
             {s.caption}
@@ -242,7 +242,7 @@ function AdPage({ ad }: { ad: AdSlot }) {
   return (
     <View style={styles.page}>
       {ad.imageUrl ? (
-        <Image source={{ uri: ad.imageUrl }} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityLabel={t("광고 이미지, {advertiser}", { advertiser: ad.advertiser })} />
+        <Image source={{ uri: ad.imageUrl }} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityLabel={t("광고 이미지, {advertiser}", { advertiser: serverWord(ad.advertiser) })} />
       ) : (
         <Cover style={StyleSheet.absoluteFill} dish={{ title: ad.title }} emojiSize={64} />
       )}
@@ -255,7 +255,7 @@ function AdPage({ ad }: { ad: AdSlot }) {
       <View style={[styles.bottom, { paddingBottom: insets.bottom + 16 }]}>
         <View style={{ flex: 1, gap: 6 }}>
           <Text variant="caption" color="#e8e8e2">
-            {t("광고")} · {ad.advertiser}
+            {t("광고")} · {serverWord(ad.advertiser)}
           </Text>
           <Text variant="h2" color="#fff" numberOfLines={3}>
             {ad.title}

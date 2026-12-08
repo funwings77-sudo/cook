@@ -398,7 +398,8 @@ public class PaymentService {
         pi.setStatus("CANCELED");
         pi.setCanceledAt(Instant.now());
         pi.setFailReason(trim("취소: " + reason));
-        notifications.notify(pi.getUserId(), "PAYMENT_CANCELED", "결제가 취소됐어요", pi.getOrderName() + " · " + pi.getAmount() + "원 · " + reason, "/me/payments");
+        notifications.notify(pi.getUserId(), "PAYMENT_CANCELED", "결제가 취소됐어요", null, "{name} · {amount}원 · {reason}",
+                NotificationService.p("name", pi.getOrderName(), "amount", pi.getAmount(), "reason", reason), "/me/payments");
     }
 
     // ───────── 5. 웹 구독 자동 갱신 ─────────
@@ -438,14 +439,14 @@ public class PaymentService {
             s.setRenewalFailures(s.getRenewalFailures() + 1);
             if (s.getRenewalFailures() >= 3) {
                 s.setStatus("EXPIRED"); s.setWillRenew(false); s.setCurrentPeriodEnd(now);
-                notifications.notify(s.getUserId(), "SUBSCRIPTION_RENEWAL_FAILED", "구독이 끝났어요",
-                        "결제가 3번 실패해 구독을 멈췄어요. 카드를 다시 등록하면 이어서 쓸 수 있어요", "/me");
+                notifications.notify(s.getUserId(), "SUBSCRIPTION_RENEWAL_FAILED", "구독이 끝났어요", null,
+                        "결제가 3번 실패해 구독을 멈췄어요. 카드를 다시 등록하면 이어서 쓸 수 있어요", null, "/me");
             } else {
                 Instant base = s.getCurrentPeriodEnd() != null && s.getCurrentPeriodEnd().isAfter(now) ? s.getCurrentPeriodEnd() : now;
                 s.setStatus("GRACE");
                 s.setCurrentPeriodEnd(base.plus(Duration.ofDays(1))); // 하루 유예(계속 이용 가능)
-                notifications.notify(s.getUserId(), "SUBSCRIPTION_RENEWAL_FAILED", "구독 결제가 실패했어요",
-                        e.getMessage() + " · 내일 다시 시도해요(" + s.getRenewalFailures() + "/3)", "/me");
+                notifications.notify(s.getUserId(), "SUBSCRIPTION_RENEWAL_FAILED", "구독 결제가 실패했어요", null,
+                        "{error} · 내일 다시 시도해요({count}/3)", NotificationService.p("error", e.getMessage(), "count", s.getRenewalFailures()), "/me");
             }
             return true;
         }
@@ -457,7 +458,7 @@ public class PaymentService {
         s.setCurrentPeriodEnd(plusPeriod(base, period));
         s.setBillingKey(billingKey); s.setCustomerKey(customerKey); s.setRenewalFailures(0);
         done(pi, a.paymentKey(), a.method(), pu.getId());
-        notifications.notify(s.getUserId(), "SUBSCRIPTION_RENEWED", "구독이 갱신됐어요", name + " · " + amount + "원", "/me/payments");
+        notifications.notify(s.getUserId(), "SUBSCRIPTION_RENEWED", "구독이 갱신됐어요", null, "{name} · {amount}원", NotificationService.p("name", name, "amount", amount), "/me/payments");
         return true;
     }
 

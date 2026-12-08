@@ -10,6 +10,7 @@ import { v3Endpoints, mergeApi } from "./v3api";
 import { v4Endpoints } from "./v4api";
 import { v5Endpoints } from "./v5api";
 import { v6Endpoints } from "./v6api";
+import { getLocale } from "./i18n";
 
 /** 웹·앱·콘솔이 함께 쓰는 얇은 fetch 클라이언트. 토큰 저장 방식은 각 앱이 주입한다. */
 export class ApiClientError extends Error {
@@ -40,7 +41,7 @@ export function createApi(opts: ClientOptions) {
     const res = await f(url.toString(), {
       method,
       // FormData는 브라우저·RN이 boundary를 붙인 Content-Type을 직접 넣어야 하므로 지정하지 않는다
-      headers: { ...(isForm ? {} : { "Content-Type": "application/json" }), ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      headers: { ...(isForm ? {} : { "Content-Type": "application/json" }), "Accept-Language": getLocale(), ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       body: body === undefined ? undefined : isForm ? (body as FormData) : JSON.stringify(body),
     });
     if (res.status === 204) return undefined as T;

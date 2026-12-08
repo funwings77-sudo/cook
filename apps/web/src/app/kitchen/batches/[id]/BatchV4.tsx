@@ -39,14 +39,14 @@ export function StyleCard({ b, onChange }: { b: FermentBatch; onChange: (b: Ferm
           <span className="mb-1.5 block text-[15px] font-bold">{t("스타일")} <span className="text-[13px] font-semibold text-muted">{t("솥담 자체 기준")}</span></span>
           <select value={b.style ?? ""} onChange={(e) => pick(e.target.value)} disabled={act.busy} className={`${inputCls} h-12`}>
             <option value="">{t("고르지 않음")}</option>
-            {styles.map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}
+            {styles.map((s) => <option key={s.code} value={s.code}>{t(s.name)}</option>)}
           </select>
         </label>
         <Link href="/tools#styles" className="inline-flex min-h-12 items-center text-[14px] font-semibold text-muted underline">{t("스타일표 보기")}</Link>
       </div>
       {cur && (
         <>
-          <p className="mt-2 text-[14px] text-muted">{cur.description}</p>
+          <p className="mt-2 text-[14px] text-muted">{t(cur.description)}</p>
           {cur.og[1] > 0 && <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
             {([["og", t("처음 비중"), range(cur.og)], ["fg", t("마지막 비중"), range(cur.fg)], ["abv", t("도수"), `${cur.abv[0]}–${cur.abv[1]}%`]] as const).map(([k, label, r]) => {
               const c = checks[k];

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { t, tk, type IngredientInfo, type RecipeDetail, type Substitute } from "@sotdam/shared";
+import { hasIntent, nutritionSourceLabel, stripIntentWords, t, tk, type IngredientInfo, type RecipeDetail, type Substitute } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { cookedStore } from "@/lib/offline";
@@ -161,11 +161,11 @@ export function AiHelperSheet({ visible, onClose, recipe, initial }: { visible: 
     const text = q.trim();
     if (!text) return;
     haptic.tap();
-    const name = text.replace(/(보관법?|보관|대체\s*재료|대체|대신|뭘로|다시|데우는\s*법|데우기|데우|어떻게|해요|하나요|\?|은|는|을|를)/g, " ").trim().split(/\s+/)[0];
-    if (/남은\s*재료|뭐\s*만들|뭘\s*만들|만들\s*수\s*있는/.test(text)) return go(() => router.navigate("/fridge"));
-    if (/데우/.test(text)) return setAnswer({ kind: "text", title: t("다시 데우는 법"), lines: REHEAT[recipe?.category ?? "COOKING"].map((x) => t(x)) });
-    if (/보관/.test(text)) return storage(name || undefined);
-    if (/대체|대신|없으면|없어/.test(text) && name) return substitute(name);
+    const name = stripIntentWords(text.replace(/(보관법?|보관|대체\s*재료|대체|대신|뭘로|다시|데우는\s*법|데우기|데우|어떻게|해요|하나요|\?|은|는|을|를)/g, " ")).trim().split(/\s+/)[0];
+    if (/남은\s*재료|뭐\s*만들|뭘\s*만들|만들\s*수\s*있는/.test(text) || hasIntent(text, "leftover")) return go(() => router.navigate("/fridge"));
+    if (/데우/.test(text) || hasIntent(text, "reheat")) return setAnswer({ kind: "text", title: t("다시 데우는 법"), lines: REHEAT[recipe?.category ?? "COOKING"].map((x) => t(x)) });
+    if (/보관/.test(text) || hasIntent(text, "store")) return storage(name || undefined);
+    if ((/대체|대신|없으면|없어/.test(text) || hasIntent(text, "substitute")) && name) return substitute(name);
     // 재료 이름만 쓴 경우: 사전에서 보관법·대체 재료를 함께
     setBusy(true);
     const info = await lookup(name || text);
@@ -175,7 +175,7 @@ export function AiHelperSheet({ visible, onClose, recipe, initial }: { visible: 
         kind: "text",
         title: info.name,
         lines: [...info.storage.slice(0, 2).map((s) => t("보관: {text}", { text: s })), ...info.substitutes.slice(0, 3).map((s) => `${t("대신: {name}", { name: s.name })}${s.ratio ? ` (${s.ratio})` : ""}`)],
-        source: info.source ? `${t("재료 사전")} · ${info.source}` : t("재료 사전"),
+        source: info.source ? `${t("재료 사전")} · ${nutritionSourceLabel(info.source)}` : t("재료 사전"),
         more: { label: t("재료 자세히 보기"), onPress: () => go(() => router.push({ pathname: "/ingredients/[slug]", params: { slug: info.slug } })) },
       });
     } else {

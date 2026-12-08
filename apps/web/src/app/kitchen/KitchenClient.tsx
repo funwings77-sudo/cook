@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { AiPantryRecipeResult, BatchKind, FermentBatch, PantryEntry } from "@sotdam/shared";
 import { ZONES, guessZone, loadPantryEntries, savePantryEntries, zoneEmoji, zoneLabel } from "@/lib/pantry";
-import { multiStageBrew, t, won } from "@sotdam/shared";
+import { batchTrendText, multiStageBrew, nextActionText, t, won } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { errorKind, errorMessage } from "@/lib/errors";
@@ -307,7 +307,7 @@ function NewBatch({ onCreated, onLimit }: { onCreated: (b: FermentBatch) => void
   function prefill(stages: 1 | 2 | 3) {
     const plan = multiStageBrew(1000, stages);
     setRows([
-      ...plan.steps.map((st) => ({ afterDays: String(st.day), text: st.nurukG ? t("{name}: 쌀·물·누룩 넣기", { name: st.name }) : t("{name}: 쌀·물 넣기", { name: st.name }) })),
+      ...plan.steps.map((st) => ({ afterDays: String(st.day), text: st.nurukG ? t("{name}: 쌀·물·누룩 넣기", { name: t(st.name) }) : t("{name}: 쌀·물 넣기", { name: t(st.name) }) })),
       { afterDays: String(plan.strainDay), text: t("거르기") },
     ]);
   }
@@ -380,9 +380,9 @@ function BatchCard({ b }: { b: FermentBatch; onChange: (b: FermentBatch) => void
         </div>
         <span aria-hidden className="text-muted">›</span>
       </div>
-      {b.nextAction && <p className="mt-3 rounded-[14px] bg-olive px-4 py-3 text-[15px] text-white"><b>{t("다음 할 일")}</b> · {dateText(b.nextAction.at)} {b.nextAction.text}</p>}
+      {b.nextAction && <p className="mt-3 rounded-[14px] bg-olive px-4 py-3 text-[15px] text-white"><b>{t("다음 할 일")}</b> · {dateText(b.nextAction.at)} {nextActionText(b.nextAction)}</p>}
       {b.nextFeedAt && <p className="mt-2 text-[14px]">{t("다음 먹이 · {date} {h}시", { date: dateText(b.nextFeedAt), h: new Date(b.nextFeedAt).getHours() })}</p>}
-      {b.stats?.trendText && <p className="mt-2 text-[14px] text-muted">{b.stats.trendText}</p>}
+      {b.stats?.trendText && <p className="mt-2 text-[14px] text-muted">{batchTrendText(b.stats)}</p>}
       {b.timeline.length > 0 && <p className="mt-2 text-[13px] text-muted">{t("일정 {done}/{total}", { done: b.timeline.filter((tl) => tl.done).length, total: b.timeline.length })}{cur >= 0 ? ` · ${t("지금: {text}", { text: b.timeline[cur].text })}` : ""}</p>}
     </Link>
   );

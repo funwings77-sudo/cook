@@ -324,8 +324,8 @@ public class LiveService {
         l.setStatus("CANCELED");
         List<String> refunds = new ArrayList<>();
         for (Live.Rsvp r : rsvps.findByLiveIdOrderByRsvpAtAsc(id)) {
-            notifications.notify(r.getUserId(), "LIVE_CANCELED", "라이브가 취소됐어요",
-                    "'" + l.getTitle() + "'" + (r.isPaid() ? " · 결제 금액은 전액 환불돼요" : ""), "/lives/" + id);
+            notifications.notify(r.getUserId(), "LIVE_CANCELED", "라이브가 취소됐어요", null,
+                    r.isPaid() ? "'{title}' · 결제 금액은 전액 환불돼요" : "'{title}'", NotificationService.p("title", l.getTitle()), "/lives/" + id);
             if (r.isPaid() && r.getPurchaseId() != null)
                 purchases.findById(r.getPurchaseId()).filter(p -> !p.isRefunded() && p.getPaymentOrderNo() != null).ifPresent(p -> refunds.add(p.getPaymentOrderNo()));
         }
@@ -346,7 +346,7 @@ public class LiveService {
             l.setReplayLessonId(null);
         } else throw ApiException.invalid("강의 또는 다시 보기 주소를 넣어 주세요");
         for (Live.Rsvp r : rsvps.findByLiveIdOrderByRsvpAtAsc(id))
-            notifications.notify(r.getUserId(), "LIVE_REPLAY", "다시 보기가 올라왔어요", "'" + l.getTitle() + "'", "/lives/" + id);
+            notifications.notify(r.getUserId(), "LIVE_REPLAY", "다시 보기가 올라왔어요", null, "'{title}'", NotificationService.p("title", l.getTitle()), "/lives/" + id);
         return view(l, uid);
     }
 
@@ -375,8 +375,8 @@ public class LiveService {
         int sent = 0;
         for (Live l : lives.startingBetween(now, now.plus(Duration.ofMinutes(30)))) {
             for (Live.Rsvp r : rsvps.findByLiveIdOrderByRsvpAtAsc(l.getId())) {
-                notifications.notify(r.getUserId(), "LIVE_STARTING", "라이브가 곧 시작해요",
-                        "'" + l.getTitle() + "' · " + l.getStartsAt().atZone(Months.KST).toLocalTime() + " 시작, 10분 전부터 입장할 수 있어요", "/lives/" + l.getId());
+                notifications.notify(r.getUserId(), "LIVE_STARTING", "라이브가 곧 시작해요", null,
+                        "'{title}' · {time} 시작, 10분 전부터 입장할 수 있어요", NotificationService.p("title", l.getTitle(), "time", l.getStartsAt().atZone(Months.KST).toLocalTime()), "/lives/" + l.getId());
                 sent++;
             }
             l.setStartingNotifiedAt(now);

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { PaymentIntent } from "@sotdam/shared";
-import { t, won } from "@sotdam/shared";
+import { orderNameLabel, t, won } from "@sotdam/shared";
 import { appReturnHref, boughtLink, kindLabel } from "@/lib/checkout";
 import { dateTimeText } from "@/lib/format";
 import { Checklist, type CheckState } from "@/components/Checklist";
@@ -32,7 +32,7 @@ export function OrderSummary({ intent, phase }: { intent: Pick<PaymentIntent, "o
     <div className="space-y-6">
       <section className="rounded-[18px] glass p-5">
         <h2 className="text-[15px] font-bold text-muted">{t("주문 내용")}</h2>
-        <p className="mt-2 font-serif text-[19px] font-bold leading-snug">{intent.orderName}</p>
+        <p className="mt-2 font-serif text-[19px] font-bold leading-snug">{orderNameLabel(intent.orderName)}</p>
         <p className="text-[14px] text-muted">{kindLabel[intent.kind]}</p>
         <div className="mt-4 flex items-end justify-between border-t border-line pt-4">
           <span className="text-[15px] font-semibold">{t("결제 금액")}</span>
@@ -109,7 +109,7 @@ export function PaymentResultCard({ intent, app, onRetryHref }: { intent: Paymen
   const title = done ? t("결제했어요") : intent.status === "CANCELED" ? t("결제를 취소했어요") : intent.status === "EXPIRED" ? t("결제 시간이 지났어요") : intent.status === "READY" ? t("아직 결제하지 않았어요") : t("결제가 되지 않았어요");
   return (
     <ResultCard emoji={done ? "🎉" : "🥄"} title={title}
-      summary={done ? `${intent.orderName} · ${won(intent.amountKrw)} ${t("(부가세 포함)")}` : intent.failReason || `${intent.orderName} · ${won(intent.amountKrw)}`}
+      summary={done ? `${orderNameLabel(intent.orderName)} · ${won(intent.amountKrw)} ${t("(부가세 포함)")}` : intent.failReason || `${orderNameLabel(intent.orderName)} · ${won(intent.amountKrw)}`}
       actions={app ? <AppReturn intent={intent} /> : done ? (
         <>
           <PrimaryButton href={link.href}>{t(link.label)}</PrimaryButton>

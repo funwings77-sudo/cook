@@ -137,7 +137,8 @@ public class MasterController {
         r.setVerified(b != null && Boolean.TRUE.equals(b.verified()));
         r.setRejectReason(null);
         if (r.getPublishedAt() == null) r.setPublishedAt(Instant.now());
-        notifications.notify(r.getCreatorId(), "RECIPE_APPROVED", "레시피가 공개됐어요", "'" + r.getTitle() + "'" + (r.isVerified() ? " · 전문가 검수 표시가 붙었어요" : ""), "/recipes/" + r.getSlug());
+        notifications.notify(r.getCreatorId(), "RECIPE_APPROVED", "레시피가 공개됐어요", null,
+                r.isVerified() ? "'{title}' · 전문가 검수 표시가 붙었어요" : "'{title}'", com.sotdam.api.notify.NotificationService.p("title", r.getTitle()), "/recipes/" + r.getSlug());
         follows.notifyNewRecipe(r); // v3 B2: 팔로워에게 NEW_RECIPE
         sponsors.onRecipeApproved(r); // v4 S1: 협찬 레시피면 COMPLETED → 크리에이터 85% 정산
         return ResponseEntity.noContent().build();
@@ -152,7 +153,7 @@ public class MasterController {
         Recipe r = reviewing(id);
         r.setStatus("REJECTED");
         r.setRejectReason(b.reason().trim());
-        notifications.notify(r.getCreatorId(), "RECIPE_REJECTED", "레시피를 고쳐 주세요", "'" + r.getTitle() + "' · " + r.getRejectReason(), "/studio/recipes/" + r.getId());
+        notifications.notify(r.getCreatorId(), "RECIPE_REJECTED", "레시피를 고쳐 주세요", null, "'{title}' · {reason}", com.sotdam.api.notify.NotificationService.p("title", r.getTitle(), "reason", r.getRejectReason()), "/studio/recipes/" + r.getId());
         return ResponseEntity.noContent().build();
     }
 
@@ -181,8 +182,8 @@ public class MasterController {
             default -> throw ApiException.notFound("동작");
         }
         boolean ok = "ACTIVE".equals(c.getStatus());
-        notifications.notify(c.getAdvertiserId(), ok ? "CAMPAIGN_APPROVED" : "CAMPAIGN_REJECTED", ok ? "광고가 시작됐어요" : "광고가 승인되지 않았어요",
-                "'" + c.getName() + "'" + (ok ? " · 오늘부터 노출돼요" : " · 광고 정책을 확인해 주세요"), "/studio/campaigns");
+        notifications.notify(c.getAdvertiserId(), ok ? "CAMPAIGN_APPROVED" : "CAMPAIGN_REJECTED", ok ? "광고가 시작됐어요" : "광고가 승인되지 않았어요", null,
+                ok ? "'{name}' · 오늘부터 노출돼요" : "'{name}' · 광고 정책을 확인해 주세요", com.sotdam.api.notify.NotificationService.p("name", c.getName()), "/studio/campaigns");
         return ResponseEntity.noContent().build();
     }
 

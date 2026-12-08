@@ -62,9 +62,9 @@ export function StyleCard({ b, onChange }: { b: FermentBatch; onChange: (b: Ferm
       </View>
       {cur ? (
         <>
-          <Text variant="h2">{cur.name}</Text>
+          <Text variant="h2">{t(cur.name)}</Text>
           <Text variant="caption" color={p.muted}>
-            {cur.description}
+            {t(cur.description)}
           </Text>
           {rows.map((r) => {
             const c = checks[r.k];
@@ -100,7 +100,7 @@ export function StyleCard({ b, onChange }: { b: FermentBatch; onChange: (b: Ferm
         <ScrollView style={{ maxHeight: 360 }} contentContainerStyle={{ gap: 8 }}>
           <View style={styles.wrap}>
             {list.map((s) => (
-              <Chip key={s.code} label={s.name} selected={b.style === s.code} onPress={() => pick(s.code)} />
+              <Chip key={s.code} label={t(s.name)} selected={b.style === s.code} onPress={() => pick(s.code)} />
             ))}
           </View>
         </ScrollView>

@@ -4,7 +4,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { countryName, levelLabel, safetyLabel, t, won, themeLabel, themeEmoji, type Ingredient, type Product, type RecipeDetail, type ReportTarget } from "@sotdam/shared";
+import { countryName, coverLabel, regionLabel, getLocale, nutritionSourceLabel, serverWord, withRecipeText, coverNote, levelLabel, safetyLabel, t, won, themeLabel, themeEmoji, type Ingredient, type Product, type RecipeDetail, type ReportTarget } from "@sotdam/shared";
 import { api, errorKind } from "@/lib/api";
 import { track } from "@/lib/events";
 import { haptic } from "@/lib/haptics";
@@ -93,7 +93,13 @@ function AdultGate() {
   );
 }
 
-function RecipeBody({ r, fromCache, paid, reload }: { r: RecipeDetail; fromCache: boolean; paid: boolean; reload: () => void }) {
+function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fromCache: boolean; paid: boolean; reload: () => void }) {
+  // 화면 언어가 한국어가 아니면 레시피 내용도 그 언어로(AI 번역 — 서버가 한 번 만들어 두고 다시 쓴다)
+  const loc = getLocale();
+  const wantText = loc !== "ko" && !base.locked;
+  const tr = useAsync(() => (wantText ? api.recipes.text(base.id, loc) : Promise.resolve(null)), [base.id, loc, wantText]);
+  const [showOriginal, setShowOriginal] = useState(false);
+  const r = wantText && !showOriginal ? withRecipeText(base, tr.data) : base;
   const p = usePalette();
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
@@ -174,7 +180,7 @@ function RecipeBody({ r, fromCache, paid, reload }: { r: RecipeDetail; fromCache
   const src = r.source;
   // 공개 레시피(시스템 계정)는 팔로우·응원 대상이 아니다
   const system = r.creator.kind === "SYSTEM";
-  const creatorName = system ? t("솥담 공개 레시피") : r.creator.displayName;
+  const creatorName = system ? t("솥담 공개 레시피") : serverWord(r.creator.displayName);
   const timeLabel = r.minutesEstimated ? t("약 {time}", { time: minutesLabel(r.minutes) }) : minutesLabel(r.minutes);
   const kcal = r.officialKcal ?? r.perServing?.kcal ?? r.nutrition?.kcal;
   // 번역 레시피: 원문 이름 + 원문 재료·단계(줄 수가 같을 때만 같은 줄로 맞춘다)
@@ -212,7 +218,7 @@ function RecipeBody({ r, fromCache, paid, reload }: { r: RecipeDetail; fromCache
           </View>
           <View style={styles.heroBadges} pointerEvents="none">
             <SponsorBadge sponsor={r.sponsor} overlay />
-            {src?.coverCredit ? <SoftBadge label={t("참고 사진")} onPhoto /> : null}
+            {src?.coverCredit ? <SoftBadge label={coverLabel(src.coverCredit, t)} onPhoto /> : null}
             <View style={{ flex: 1 }} />
             <SoftBadge label={timeLabel} icon="time-outline" onPhoto />
           </View>
@@ -220,6 +226,24 @@ function RecipeBody({ r, fromCache, paid, reload }: { r: RecipeDetail; fromCache
 
         <View style={styles.sheet}>
           {fromCache ? <OfflineBanner /> : null}
+          {wantText ? (
+            <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }} accessibilityLiveRegion="polite">
+              {tr.loading ? (
+                <Text variant="caption" color={p.muted}>{t("레시피를 이 언어로 옮기는 중이에요…")}</Text>
+              ) : tr.data?.source === "AI" ? (
+                <>
+                  <SoftBadge label={showOriginal ? t("원문(한국어)") : t("AI 번역")} />
+                  <Pressable accessibilityRole="button" onPress={() => setShowOriginal((v) => !v)} hitSlop={10}>
+                    <Text variant="caption" color={p.text} style={{ textDecorationLine: "underline", fontWeight: "600" }}>
+                      {showOriginal ? t("번역으로 보기") : t("원문 보기")}
+                    </Text>
+                  </Pressable>
+                </>
+              ) : (
+                <Text variant="caption" color={p.muted}>{t("지금은 이 언어로 옮기지 못해 한국어로 보여요")}</Text>
+              )}
+            </View>
+          ) : null}
 
           {/* 굵은 제목 + muted 부제(원어 이름 · 인원) */}
           <View style={{ gap: 4 }}>
@@ -319,12 +343,12 @@ function RecipeBody({ r, fromCache, paid, reload }: { r: RecipeDetail; fromCache
             <Pressable
               onPress={() => router.push({ pathname: "/search", params: { mode: "country", country: r.country, region: r.region } })}
               accessibilityRole="button"
-              accessibilityLabel={t("{region} 향토 레시피 더 보기", { region: r.region })}
+              accessibilityLabel={t("{region} 향토 레시피 더 보기", { region: regionLabel(r.region) })}
               style={[styles.region, glass(p)]}
             >
               <Ionicons name="location-outline" size={16} color={p.text} />
               <Text variant="caption" style={{ fontFamily: fonts.bold }}>
-                {t("{region} 향토 레시피 더 보기", { region: r.region })}
+                {t("{region} 향토 레시피 더 보기", { region: regionLabel(r.region) })}
               </Text>
             </Pressable>
           ) : null}
@@ -580,7 +604,7 @@ function RecipeBody({ r, fromCache, paid, reload }: { r: RecipeDetail; fromCache
                 : null}
               {r.nutrition ? (
                 <Text variant="caption" color={p.muted}>
-                  {t("1인분 {kcal}kcal · 탄수화물 {carbs}g · 단백질 {protein}g · 지방 {fat}g · 나트륨 {sodium}mg ({source})", { kcal: r.nutrition.kcal, carbs: r.nutrition.carbs, protein: r.nutrition.protein, fat: r.nutrition.fat, sodium: r.nutrition.sodiumMg, source: r.nutrition.source })}
+                  {t("1인분 {kcal}kcal · 탄수화물 {carbs}g · 단백질 {protein}g · 지방 {fat}g · 나트륨 {sodium}mg ({source})", { kcal: r.nutrition.kcal, carbs: r.nutrition.carbs, protein: r.nutrition.protein, fat: r.nutrition.fat, sodium: r.nutrition.sodiumMg, source: nutritionSourceLabel(r.nutrition.source) })}
                 </Text>
               ) : null}
             </View>
@@ -621,7 +645,7 @@ function RecipeBody({ r, fromCache, paid, reload }: { r: RecipeDetail; fromCache
                         accessibilityRole="link"
                         onPress={() => Linking.openURL(src.coverCredit!.sourceUrl).catch(() => undefined)}
                       >
-                        {t("참고 사진")} · {t("같은 요리의 참고 사진이에요")} · {src.coverCredit.author} · {src.coverCredit.license} · {src.coverCredit.site} ↗
+                        {coverLabel(src.coverCredit, t)} · {coverNote(src.coverCredit, t)} · {src.coverCredit.author} · {src.coverCredit.license} · {src.coverCredit.site} ↗
                       </Text>
                     ) : null}
                   </>

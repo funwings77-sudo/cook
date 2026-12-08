@@ -198,9 +198,9 @@ public class CommerceService {
                 earnings.save(new EarningLine(attrCreator, o.getYm(), Stream.COMMERCE_ATTRIBUTION, attribution, false, "ORDER:" + o.getId(),
                         "레시피 재료 구매 기여 · 수수료 공급가 " + commissionSupply + "원의 " + p.attributionShareOfCommission().movePointRight(2).stripTrailingZeros().toPlainString() + "%"));
             total += amount;
-            notifications.notify(sellerId, "NEW_ORDER", "새 주문이 들어왔어요", desc + " · " + amount + "원", "/studio/orders");
+            notifications.notify(sellerId, "NEW_ORDER", "새 주문이 들어왔어요", null, "{items} · {amount}원", com.sotdam.api.notify.NotificationService.p("items", desc, "amount", amount), "/studio/orders");
         }
-        notifications.notify(buyerId, "ORDER_PAID", "주문이 완료됐어요", total + "원 결제 · 판매자가 곧 보내 드려요", "/me/payments");
+        notifications.notify(buyerId, "ORDER_PAID", "주문이 완료됐어요", null, "{amount}원 결제 · 판매자가 곧 보내 드려요", com.sotdam.api.notify.NotificationService.p("amount", total), "/me/payments");
         return new Result(firstOrderId, total);
     }
 
@@ -214,7 +214,7 @@ public class CommerceService {
             o.setStatus("CANCELED");
             o.setCanceledAt(Instant.now());
             reversals.reverse("ORDER:" + o.getId(), "커머스 주문 취소 · " + reason);
-            notifications.notify(o.getSellerId(), "PAYMENT_CANCELED", "주문이 취소됐어요", o.getItemsDesc() + " · " + reason, "/studio/orders");
+            notifications.notify(o.getSellerId(), "PAYMENT_CANCELED", "주문이 취소됐어요", null, "{items} · {reason}", com.sotdam.api.notify.NotificationService.p("items", o.getItemsDesc(), "reason", reason), "/studio/orders");
         }
         if (any && items != null) for (Item it : items) products.findById(it.productId()).ifPresent(pr -> pr.setStock(pr.getStock() + it.qty()));
         if (any) promotions.release(orderNo); // v4: 쓴 쿠폰을 되돌린다

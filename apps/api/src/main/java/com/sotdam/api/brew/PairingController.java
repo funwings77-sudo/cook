@@ -22,7 +22,8 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1")
 public class PairingController {
     public record DrinkView(String slug, String name, boolean alcoholic, String abvRange, String description, List<String> flavors, String guideSlug) {}
-    public record PairingView(DrinkView drink, String reason, int score) {}
+    /** flavors: reason 문장에 든 맛 code(다른 언어 화면이 직접 문장을 만들 때) */
+    public record PairingView(DrinkView drink, String reason, int score, List<String> flavors) {}
     public record RecipePairings(List<String> flavors, List<PairingView> drinks, List<CommerceController.ProductView> products) {}
     public record DrinkPairings(DrinkView drink, List<RecipeDtos.RecipeCard> recipes) {}
 
@@ -90,7 +91,7 @@ public class PairingController {
             if (matched.isEmpty()) continue;
             int score = (int) Math.round(100.0 * matched.size() / basis.size());
             String labels = String.join("·", matched.stream().map(Flavors::label).toList());
-            scored.add(new PairingView(view(d), "이 요리의 " + labels + "에 잘 어울려요", score));
+            scored.add(new PairingView(view(d), "이 요리의 " + labels + "에 잘 어울려요", score, matched));
         }
         // 안정 정렬: 점수가 같으면 음료 목록 순서
         scored.sort(Comparator.comparingInt(PairingView::score).reversed());

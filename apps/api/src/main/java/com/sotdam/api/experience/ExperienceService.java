@@ -151,8 +151,8 @@ public class ExperienceService {
         earnings.save(new EarningLine(e.getHostId(), b.getYm(), Stream.BOOKING_SALE, hostNet, false, "BOOKING:" + b.getId(),
                 e.getTitle() + " " + people + "명 · " + list + "원 − 수수료 " + commission + "원"));
         String when = s.getStartsAt().atZone(Months.KST).toLocalDateTime().toString().replace('T', ' ');
-        notifications.notify(userId, "BOOKING_CONFIRMED", "예약이 확정됐어요", e.getTitle() + " · " + when + " · " + people + "명", "/experiences/" + e.getId());
-        notifications.notify(e.getHostId(), "NEW_BOOKING", "새 예약이 들어왔어요", e.getTitle() + " · " + when + " · " + people + "명", "/studio/bookings");
+        notifications.notify(userId, "BOOKING_CONFIRMED", "예약이 확정됐어요", null, "{title} · {when} · {people}명", com.sotdam.api.notify.NotificationService.p("title", e.getTitle(), "when", when, "people", people), "/experiences/" + e.getId());
+        notifications.notify(e.getHostId(), "NEW_BOOKING", "새 예약이 들어왔어요", null, "{title} · {when} · {people}명", com.sotdam.api.notify.NotificationService.p("title", e.getTitle(), "when", when, "people", people), "/studio/bookings");
         return new BookingResult(b.getId(), amount);
     }
 
@@ -166,7 +166,8 @@ public class ExperienceService {
             slots.findById(b.getSlotId()).ifPresent(s -> s.setBooked(Math.max(0, s.getBooked() - b.getPeople())));
             reversals.reverse("BOOKING:" + b.getId(), "체험 예약 취소 · " + reason);
             experiences.findById(b.getExperienceId()).ifPresent(e ->
-                    notifications.notify(e.getHostId(), "PAYMENT_CANCELED", "예약이 취소됐어요", e.getTitle() + " " + b.getPeople() + "명 · " + reason, "/studio/bookings"));
+                    notifications.notify(e.getHostId(), "PAYMENT_CANCELED", "예약이 취소됐어요", null, "{title} {people}명 · {reason}",
+                            com.sotdam.api.notify.NotificationService.p("title", e.getTitle(), "people", b.getPeople(), "reason", reason), "/studio/bookings"));
         }
     }
 
