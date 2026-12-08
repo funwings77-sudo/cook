@@ -1733,6 +1733,7 @@ const m: Record<string, string> = {
   "매실": "Yeşil erik (maesil)",
   "매운맛": "Acı",
   "맥주": "Bira",
+  "맨 위로": "Başa dön",
   "머스터드": "Hardal",
   "먹는 법": "Nasıl yenir",
   "먹이": "Besleme",

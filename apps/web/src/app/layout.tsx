@@ -4,6 +4,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { ScrollTop } from "@/components/ScrollTop";
 import { SITE_URL } from "@/lib/config";
 import { t, tk } from "@sotdam/shared";
 import { serverI18n, serverLocale } from "@/lib/serverLocale";
@@ -44,6 +45,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-paper focus:p-3">{t("본문으로 건너뛰기")}</a>
             <div id="main">{children}</div>
             <Footer />
+            <ScrollTop />
             <Nav />
           </div>
         </Providers>

@@ -1733,6 +1733,7 @@ const m: Record<string, string> = {
   "매실": "Ameixa verde (maesil)",
   "매운맛": "Picante",
   "맥주": "Cerveja",
+  "맨 위로": "Voltar ao topo",
   "머스터드": "Mostarda",
   "먹는 법": "Como comer",
   "먹이": "Alimentação",
