@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Solo usamos la cámara cuando fotografías un plato o escaneas el código de barras de un producto.",
+    "NSPhotoLibraryUsageDescription": "Solo abrimos tu fototeca cuando eliges una foto de tu plato terminado.",
+    "NSMicrophoneUsageDescription": "Solo usamos el micrófono en el modo cocina para reconocer palabras como «siguiente» y «temporizador».",
+    "NSSpeechRecognitionUsageDescription": "En el modo cocina convertimos tu voz en texto para que pases al siguiente paso sin usar las manos."
+  }
+}

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { RecipeDetail } from "@sotdam/shared";
-import { countryName, categoryLabel } from "@sotdam/shared";
+import { countryName, categoryLabel, intlLocale, tk, type AppLocale } from "@sotdam/shared";
+import { serverI18n } from "@/lib/serverLocale";
 import { SITE_URL } from "@/lib/config";
 import { getRecipe } from "./data";
 import { RecipeView } from "./RecipeView";
@@ -12,9 +13,10 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const { recipe } = await getRecipe(decodeURIComponent(slug));
-  if (!recipe) return { title: "레시피" };
-  const description = recipe.summary || `${countryName[recipe.country] ?? ""} ${recipe.title} 만드는 법을 한 단계씩 알려 줘요.`;
+  const [{ recipe }, { locale, st }] = await Promise.all([getRecipe(decodeURIComponent(slug)), serverI18n()]);
+  if (!recipe) return { title: st(tk("레시피")) };
+  // 레시피 제목·요약은 사람이 쓴 글이라 그대로 두고, 요약이 없을 때 만드는 설명만 화면 언어로
+  const description = recipe.summary || st(tk("{country} {title} 만드는 법을 한 단계씩 알려 줘요."), { country: serverCountryName(recipe.country, locale), title: recipe.title }).trim();
   return {
     title: recipe.title,
     description,
@@ -24,6 +26,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+/** 서버에서 나라 이름: countryName 은 서버에서 늘 한국어(t()는 브라우저 상태)라 다른 언어는 Intl 로 */
+function serverCountryName(code: string, locale: AppLocale): string {
+  if (locale !== "ko" && /^[A-Z]{2}$/.test(code) && code !== "ZZ") {
+    try {
+      const name = new Intl.DisplayNames([intlLocale(locale)], { type: "region" }).of(code);
+      if (name && name !== code) return name;
+    } catch {
+      /* 아래로 */
+    }
+  }
+  return countryName[code] ?? "";
+}
+
+// JSON-LD 는 검색엔진용이고 레시피 본문이 한국어라 inLanguage "ko" 와 한국어 글자("인분" 등)를 그대로 둔다.
 function jsonLd(r: RecipeDetail) {
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",

@@ -34,7 +34,7 @@ export const SponsorBadge = memo(function SponsorBadge({ sponsor, overlay }: { s
   return (
     <View style={[styles.tag, overlay ? { backgroundColor: "rgba(255,255,255,0.92)", borderColor: "transparent" } : { borderColor: p.line }]}>
       <Text variant="caption" color={overlay ? color.ink : p.text} style={styles.bold} numberOfLines={1}>
-        {sponsor.label ?? t("광고")} · {t("{brand} 협찬", { brand: sponsor.brand })}
+        {t("광고")} · {t("{brand} 협찬", { brand: sponsor.brand === "브랜드" ? t("브랜드") : sponsor.brand })}
       </Text>
     </View>
   );

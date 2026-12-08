@@ -1,0 +1,26 @@
+[
+{"id":"WB-indianbeans","skip":false,"skipReason":null,"title_ko":"인도식 콩 요리","summary_ko":"렌틸콩과 강낭콩을 토마토, 향신료와 함께 볶아 끓인 간단한 콩 요리예요. 인도식 감자, 인도식 밥과 잘 어울려요.","ingredients":[
+{"name_ko":"렌틸콩 통조림","amount_ko":"1캔","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"강낭콩 통조림","amount_ko":"1캔","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"양파","amount_ko":"1개","note_ko":null,"grams":150,"optional":false},
+{"name_ko":"토마토 통조림","amount_ko":"½캔","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"파프리카 가루","amount_ko":"½작은술","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"½작은술","note_ko":null,"grams":3,"optional":false},
+{"name_ko":"설탕","amount_ko":"½작은술","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"커민","amount_ko":"¼작은술","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"강황","amount_ko":"1꼬집","note_ko":null,"grams":null,"optional":false}],
+"steps":["양파를 썰어 볶아요.","토마토를 넣어요.","모든 향신료를 넣어요.","렌틸콩과 강낭콩을 넣어요.","중불에서 20분 익혀요."],
+"tips_ko":[],"servings":null,"minutes":30,"country":"IN","level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-maharashtriandeepfriedchickpeadoughcurrysnackspakoda","skip":false,"skipReason":null,"title_ko":"마하라슈트라식 파코다(병아리콩 가루 양파 튀김)","summary_ko":"얇게 썬 양파와 고추에 향신료와 병아리콩 가루를 묻혀 바삭하게 튀긴 인도 마하라슈트라 지방의 간식이에요.","ingredients":[
+{"name_ko":"양파","amount_ko":"5~6개","note_ko":"껍질 벗겨 얇게 썰어서","grams":900,"optional":false},
+{"name_ko":"풋고추","amount_ko":"2~3개","note_ko":"씻어서 곱게 다져서","grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"강황 가루","amount_ko":"½작은술","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"고춧가루","amount_ko":"½작은술","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"커민 가루","amount_ko":"1작은술","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"고수 가루","amount_ko":"1작은술","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"그램 가루(병아리콩 가루)","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"식용유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}],
+"steps":["양파와 고추를 섞어요. 소금을 넣고 10~15분 둬요.","강황, 고춧가루, 커민, 고수를 섞어 넣어요. 이때쯤이면 소금과 향신료 때문에 양파 혼합물이 촉촉해져 있을 거예요. 더 촉촉한 반죽이 필요하면 5분 더 둬요.","그램 가루를 조금씩 넣으며 양파 혼합물에 섞어요. 혼합물이 마르면 안 돼요. 수분을 흡수할 만큼만 가루를 넣어요. 약간 끈적한 혼합물이 되어야 해요.","웍이나 프라이팬에 충분한 기름을 달궈요. 충분히 뜨거워지면 뜨거운 기름 2~3큰술을 조심스럽게 떠서 양파와 그램 가루 혼합물에 넣고 잘 섞어요.","반죽 작은 덩어리에서 중간 덩어리 몇 개를 한 번에 중간 불의 기름에 떨어뜨려요. 황금갈색이 될 때까지 튀겨요. 큰 양파 4~5개와 중간 웍을 썼다면 3~4번에 나눠 튀기면 돼요.","녹색 처트니나 토마토 케첩과 함께 뜨겁게 내요."],
+"tips_ko":[],"servings":null,"minutes":null,"country":"IN","level":"MEDIUM","category":"COOKING","course":"SIDE","adultOnly":false}
+]

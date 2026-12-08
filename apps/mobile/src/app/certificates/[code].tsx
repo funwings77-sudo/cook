@@ -9,7 +9,7 @@ import { Screen } from "@/ui/Screen";
 import { ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { radius, usePalette } from "@/ui/theme";
-import { t } from "@sotdam/shared";
+import { getLocale, t } from "@sotdam/shared";
 
 /** 수료 확인서 보기 · 확인 링크 공유. 공인 자격이 아니라는 안내를 함께 보여 준다. */
 export default function CertificateView() {
@@ -39,7 +39,7 @@ export default function CertificateView() {
             </Text>
           </View>
           <Text variant="caption" color={p.muted}>
-            {c.notice}
+            {(getLocale() === "ko" && c.notice) || t("솥담 수료 확인서이며 국가·민간 공인 자격이 아니에요.")}
           </Text>
           <SecondaryButton label={t("확인 링크 공유")} icon="share-outline" onPress={() => Share.share({ message: `${t("{title} 수료 확인서", { title: c.classTitle })} ${c.verifyUrl}` }).catch(() => undefined)} />
         </>

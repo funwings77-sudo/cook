@@ -1,0 +1,33 @@
+[
+{"id":"WB-saucegombookrastew","skip":false,"skipReason":null,"title_ko":"소스 곰보(오크라 스튜)","summary_ko":"오크라를 주재료로 고기나 해산물과 토마토를 넣어 끓인 서아프리카식 스튜예요.","ingredients":[
+{"name_ko":"오크라","amount_ko":"500g","note_ko":null,"grams":500,"optional":false},
+{"name_ko":"고기(닭고기, 소고기, 염소고기) 또는 해산물(새우, 생선)","amount_ko":"500g","note_ko":null,"grams":500,"optional":false},
+{"name_ko":"팜유 또는 식물성 기름","amount_ko":"2큰술","note_ko":null,"grams":28,"optional":false},
+{"name_ko":"양파","amount_ko":"2개(중간 크기)","note_ko":"다진 것","grams":300,"optional":false},
+{"name_ko":"잘 익은 토마토","amount_ko":"3개","note_ko":"깍둑썬 것","grams":450,"optional":false},
+{"name_ko":"마늘","amount_ko":"3쪽","note_ko":"다진 것","grams":15,"optional":false},
+{"name_ko":"토마토 페이스트","amount_ko":"2큰술","note_ko":null,"grams":32,"optional":false},
+{"name_ko":"스카치 보닛 고추","amount_ko":"2개","note_ko":"다진 것","grams":null,"optional":true},
+{"name_ko":"가루 크레이피시(민물 가재 가루)","amount_ko":"1작은술","note_ko":null,"grams":3,"optional":true},
+{"name_ko":"넛맥 가루","amount_ko":"1작은술","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"생강 가루","amount_ko":"1작은술","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"파프리카 가루","amount_ko":"1작은술","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":"입맛에 맞게","grams":null,"optional":false},
+{"name_ko":"후추","amount_ko":"약간","note_ko":"입맛에 맞게","grams":null,"optional":false},
+{"name_ko":"신선한 고수 또는 파슬리","amount_ko":"약간","note_ko":"다진 것, 장식용","grams":null,"optional":true},
+{"name_ko":"물 또는 육수","amount_ko":"적당량","note_ko":"조리용","grams":null,"optional":false}],
+"steps":["오크라를 씻어 꼭지와 끝을 다듬어요. 작은 동그라미나 세로로 썰어 따로 둬요.","고기를 쓴다면 씻어서 소금, 후추, 향신료로 간해요. 해산물을 쓴다면 손질해 소금과 후추로 간해요. 고기나 해산물을 30분 이상 재워 둬요.","큰 냄비나 더치 오븐에 팜유나 식물성 기름을 중불로 달궈요. 다진 양파와 마늘을 넣고 투명하고 향이 날 때까지 볶아요.","양념한 고기나 해산물을 냄비에 넣고 모든 면이 갈색이 될 때까지 익혀요. 눌어붙지 않게 가끔 저어요.","갈색이 되면 깍둑썬 토마토, 토마토 페이스트, 스카치 보닛 고추, 크레이피시 가루, 넛맥, 생강, 파프리카를 넣어요. 잘 저어 섞어요.","토마토가 부드러워지고 즙이 나올 때까지 몇 분 익혀요.","썬 오크라를 넣고 토마토 섞은 것에 입혀요. 오크라에서 나오는 끈적한 액체가 스튜를 걸쭉하게 해요. 너무 되직해지면 물이나 육수를 조금 넣어요.","뚜껑을 덮고 약불에서 30~40분, 오크라가 부드럽게 익을 때까지 뭉근히 끓여요. 눌어붙지 않게 가끔 저어요.","간을 보고 소금과 후추로 입맛에 맞게 맞춰요.","다 익어 맛이 어우러지면 불에서 내려요. 다진 고수나 파슬리로 장식해요.","밥이나 푸푸와 함께 뜨겁게 내요."],
+"tips_ko":[],"servings":null,"minutes":null,"country":null,"level":"MEDIUM","category":"COOKING","course":"SOUP","adultOnly":false},
+{"id":"WB-seaweedsalad","skip":false,"skipReason":null,"title_ko":"해초 샐러드","summary_ko":"불린 모둠 해초나 미역을 간장, 식초, 참기름으로 무쳐 참깨를 뿌린 간단한 샐러드예요.","ingredients":[
+{"name_ko":"말린 모둠 해초 또는 미역","amount_ko":"28g","note_ko":"1온스","grams":28,"optional":false},
+{"name_ko":"샬롯, 쪽파 또는 붉은 양파","amount_ko":"¼컵(60ml)","note_ko":"곱게 다진 것","grams":30,"optional":false},
+{"name_ko":"간장","amount_ko":"2큰술","note_ko":null,"grams":30,"optional":false},
+{"name_ko":"쌀 식초","amount_ko":"1큰술","note_ko":null,"grams":15,"optional":false},
+{"name_ko":"미림(또는 설탕)","amount_ko":"1작은술","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"진한 참기름","amount_ko":"½큰술","note_ko":null,"grams":7,"optional":false},
+{"name_ko":"카옌 페퍼","amount_ko":"한 꼬집","note_ko":"필요하면","grams":null,"optional":true},
+{"name_ko":"소금","amount_ko":"약간","note_ko":"필요하면","grams":null,"optional":true},
+{"name_ko":"볶은 참깨","amount_ko":"1큰술","note_ko":null,"grams":9,"optional":false}],
+"steps":["해초를 헹궈 크기가 10배로 불어날 때까지, 5분 정도 불려요. 살살 짜서 물기를 빼요.","딱딱한 부분을 떼고 나머지를 썰어 볼에 담아요.","샬롯, 간장, 식초, 미림(또는 설탕), 참기름, 카옌 페퍼, 소금(필요하면)을 넣고 버무려요. 간을 보고 필요하면 양념을 더해요.","참깨를 뿌려 장식해요."],
+"tips_ko":[],"servings":null,"minutes":null,"country":"JP","level":"EASY","category":"COOKING","course":"SALAD","adultOnly":false}
+]

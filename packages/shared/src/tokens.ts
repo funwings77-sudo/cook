@@ -1,4 +1,4 @@
-import { localized, localizedCountryNames } from "./i18n";
+import { intlLocale, localized, localizedCountryNames } from "./i18n";
 /**
  * 디자인 토큰 — 「세계 레시피 앱 UI/UX 설계」 기준 + 2026 트렌드 보정.
  * 색은 뜻이 정해져 있다: 같은 뜻에는 같은 색만.
@@ -102,4 +102,4 @@ export const countryName: Record<string, string> = localizedCountryNames({
   GB: "영국", BR: "브라질", IN: "인도", MX: "멕시코", TH: "태국", VN: "베트남", ES: "스페인", GE: "조지아",
 });
 
-export const won = (n: number) => `₩${Math.round(n).toLocaleString("ko-KR")}`;
+export const won = (n: number) => `₩${Math.round(n).toLocaleString(intlLocale())}`;

@@ -1,0 +1,1374 @@
+[
+ {
+  "id": "WB-quickguacamolei",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "간단 과카몰리 1",
+  "summary_ko": "잘 익은 아보카도가 있으면 5분 만에 만들 수 있는 과카몰리예요.",
+  "ingredients": [
+   {
+    "name_ko": "잘 익은 아보카도",
+    "amount_ko": "3~4개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "라임즙",
+    "amount_ko": "라임 ½개 분량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "순한 시판 살사",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "아보카도의 껍질을 벗기고 씨를 빼 으깨요.",
+   "라임즙을 넣어요.",
+   "살사를 입맛에 맞게 넣어 섞어요.",
+   "바로 내요."
+  ],
+  "tips_ko": [
+   "조금 더 근사하게 만들려면 시판 살사 대신 직접 만든 피코 데 가요를 써요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "MX",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-quickrisotto",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "간단 리조또",
+  "summary_ko": "시간이 정말 없을 때 10분 안에 리조또 비슷하게 만드는 방법이에요.",
+  "ingredients": [
+   {
+    "name_ko": "육수",
+    "amount_ko": "쌀 양의 2배",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "아르보리오 쌀 또는 다른 리조또용 쌀",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양념(조미료)",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "냄비 하나를 센 불에 올리고 육수를 부어 끓여요. 육수는 익힐 쌀의 2배 양이 필요해요(예: 마른 쌀 1컵이면 육수 2컵).",
+   "두 번째 냄비를 센 불에 올리고 버터를 넣어요.",
+   "버터가 녹으면 쌀을 넣고 나무 주걱으로 계속 저으며 볶아요. 버터가 곧 거품이 일어요. 이때 원하는 양념을 더 넣어도 돼요.",
+   "이때쯤 육수가 끓기 시작해요. 육수를 쌀 냄비에 부어요(갑자기 뜨거운 김이 올라오니 조심해요). 쌀이 냄비 안쪽에 붙지 않도록 잘 저은 뒤 뚜껑을 덮고 불을 꺼요.",
+   "5~7분 그대로 두었다가 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "IT",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "RICE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-riceoatsemolinaburger",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "쌀 귀리 세몰리나 버거",
+  "summary_ko": "쌀, 귀리, 세몰리나, 양파로 패티를 만드는 비건 햄버거예요.",
+  "ingredients": [
+   {
+    "name_ko": "쌀",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "귀리 플레이크",
+    "amount_ko": "적당량",
+    "note_ko": "쌀과 같은 부피",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "세몰리나",
+    "amount_ko": "적당량",
+    "note_ko": "쌀과 같은 부피",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "파프리카",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "옥수수",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "버섯",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "대파(리크)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "간장",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "양념(소금, 후추, 커민, 오레가노, 세이보리)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "쌀, 귀리 플레이크, 세몰리나를 거의 같은 부피로 섞어요.",
+   "물을 넣고 걸쭉한 반죽이 될 때까지 저어요.",
+   "양념을 입맛에 맞게 넣어요.",
+   "양파와 대파를 조각으로 썰어 기름에 볶아요. 양파가 투명해지면 옥수수, 파프리카, 버섯을 취향껏 넣어요.",
+   "뜨겁게 달군 기름 두른 팬에 지져요. 기름을 아끼지 않으면 패티가 기름에 젖으니 조금만 써요.",
+   "주걱으로 패티를 조금 눌러 납작하게 해도 좋아요."
+  ],
+  "tips_ko": [
+   "양념 없이 양파만 넣어도 꽤 맛있어요.",
+   "패티는 샐러드에 넣는 튀긴 닭고기 대용으로도 괜찮아요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": null,
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-roastedbrusselssprouts",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "구운 방울양배추",
+  "summary_ko": "올리브유를 바르고 오븐에 구워 겉은 갈색, 속은 부드럽게 만드는 방울양배추예요.",
+  "ingredients": [
+   {
+    "name_ko": "방울양배추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "통후추",
+    "amount_ko": "적당량",
+    "note_ko": "갈아서",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "오븐을 220°C로 예열해요.",
+   "방울양배추의 밑동을 다듬고 느슨한 겉잎을 떼어 버린 뒤 씻어 물기를 닦아요.",
+   "날카로운 칼로 반으로 잘라요. 아주 큰 것은 4등분해도 돼요. 믹싱 볼에 담아요.",
+   "올리브유를 뿌려 버무려요. 모든 방울양배추에 얇게 묻을 만큼 넣되 기름이 뚝뚝 떨어질 만큼 많이 넣지는 않아요.",
+   "소금과 후추를 한 꼬집 넣어 간해요. 오븐에서 수분이 빠지니 소금은 너무 많이 넣지 않아요.",
+   "베이킹 시트에 한 겹으로 펴요. 겹쳐 놓으면 갈색이 되지 않고 쪄져요.",
+   "오븐에서 겉이 갈색이 되고 원하는 만큼 부드러워질 때까지 구워요. 고르게 갈색이 되도록 중간중간 주걱으로 뒤집어 줘요.",
+   "오븐에서 꺼내 입맛에 맞게 간을 맞춰요."
+  ],
+  "tips_ko": [
+   "더 풍미를 내려면 완성한 방울양배추에 간 파르메산 치즈를 버무려요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-roastedrabbit",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "구운 토끼고기",
+  "summary_ko": "콜레스테롤이 낮고 단백질, 철분, 비타민 B가 풍부한 토끼고기를 오븐에 굽는 요리예요. 닭고기처럼 구이, 조림, 그릴, 삶기 등으로 쓸 수 있어요.",
+  "ingredients": [
+   {
+    "name_ko": "토끼고기",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "버터 또는 마가린",
+    "amount_ko": "적당량",
+    "note_ko": "녹여서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬즙",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "토끼의 껍질을 벗기고 씻어요.",
+   "토끼 조각 표면에 마늘 가루와 레몬즙을 문질러요. 기름칠한 얕은 팬의 석쇠에 올려요.",
+   "녹인 버터나 마가린을 넉넉히 바르고 포일로 느슨하게 덮어요.",
+   "165°C에서 2시간 구워요. 마지막 30분은 포일을 벗겨 갈색이 되게 해요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": null,
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-romaniangrilledsausagesmititei",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "루마니아 구운 소시지(미티테이)",
+  "summary_ko": "미티테이 또는 미치라고 하는, 껍질 없는 루마니아식 구이 소시지예요. 루마니아에서는 양념한 고기 반죽을 가게에서 팔아 굽기만 하면 돼요.",
+  "ingredients": [
+   {
+    "name_ko": "다진 돼지고기(또는 소고기, 소고기 돼지고기 혼합)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "다진 마늘",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "흰 후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "파프리카 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "모든 재료를 섞어 반죽을 만들어요.",
+   "고기 반죽을 손으로 길이 7~8cm, 굵기 2~2.5cm의 소시지 모양으로 빚어요. 하나에 약 50g씩이에요.",
+   "소시지를 속까지 익도록 그릴에 구워요. 마르지 않게 해요.",
+   "소금, 머스터드, 빵과 함께 내요."
+  ],
+  "tips_ko": [
+   "그릴을 쓸 수 없으면 프라이팬에 라드를 두르고 구워도 돼요. 식물성 기름은 쓰지 않아요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "RO",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-rooibostea",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "루이보스 티",
+  "summary_ko": "루이보스 티백에 끓는 물을 붓고 갈색 설탕과 우유를 넣어 마시는 차예요.",
+  "ingredients": [
+   {
+    "name_ko": "루이보스 티백",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우유 또는 분유",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "흑설탕",
+    "amount_ko": "1작은술",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "주전자에 물을 붓고 끓여요.",
+   "컵에 티백을 넣고 끓는 물을 부어요.",
+   "흑설탕 1작은술을 넣어 젓고, 우유 1작은술을 넣어요.",
+   "뜨거울 때 내요."
+  ],
+  "tips_ko": [],
+  "servings": 1,
+  "minutes": null,
+  "country": "ZA",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DRINK",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-rbfriedegusipaste",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "로보(튀긴 에구시 반죽)",
+  "summary_ko": "요루바 사람들이 즐겨 먹는 멜론씨(에구시) 반죽 튀김이에요. 간식으로 먹거나 팝, 곡물, 가리 등과 곁들여 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "멜론(에구시) 씨앗",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마른 숌보(카이엔 고추)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "쪽파",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "멜론 씨앗에서 이물질을 골라내요.",
+   "깨끗하고 마른 프라이팬을 약불에 달궈요.",
+   "씨앗을 넣고 자주 저으며 전체가 황금빛이 될 때까지 마른 팬에 볶아요. 타지 않게 해요. 불에서 내려 식혀요.",
+   "볶은 멜론 씨앗과 카이엔 고추를 섞어 매끈한 페이스트가 되도록 갈아요. 물은 필요 없어요.",
+   "다른 볼에서 양파와 쪽파를 곱고 매끈한 페이스트로 갈아요.",
+   "멜론 씨앗 페이스트를 깨끗하고 마른 쟁반에 놓아요. 양파 페이스트의 약 ⅓을 넣고 양손으로 조금씩 치대 기름이 나오기 시작할 때까지 반죽해요.",
+   "나온 기름은 튀길 때 쓰도록 다른 볼에 따라 둬요. 양파 페이스트를 다 쓰고 멜론 씨앗 반죽에서 더 이상 기름이 나오지 않을 때까지 계속 치대요. 이때 반죽은 반고체 페이스트가 되어 있어요. 소금으로 간해요.",
+   "반죽을 작게 잘라 원하는 모양으로 빚어요.",
+   "따로 둔 기름을 깨끗한 팬에 중불로 달궈요. 깊은 팬이 좋아요.",
+   "로보 조각을 뜨거운 기름에 넣고 겉은 바삭하고 속은 비교적 부드러워질 때까지 튀겨요.",
+   "기름에서 건져 기름기를 빼요.",
+   "간식으로 먹거나 팝, 가리, 커스터드, 오트 등과 함께 먹어요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-saladshirazi",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "샐러드 시라지",
+  "summary_ko": "건강이 걱정될 때 그린 샐러드 대신 내는, 간단하고 인기 있는 이란식 샐러드예요.",
+  "ingredients": [
+   {
+    "name_ko": "오이",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬즙 또는 식초",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 민트",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "오이, 토마토, 양파를 곱게 썰어요.",
+   "레몬즙이나 식초에 재워요.",
+   "소금과 후추로 간하고 말린 민트를 뿌려요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "IR",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SALAD",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-saltedmustardgreensandshreddedmeatnoodlesoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "쉐차이 러우쓰 국수(절인 갓과 돼지고기 채 국수)",
+  "summary_ko": "절인 갓(雪裡紅), 돼지고기 채, 육수, 국수로 만드는 중국 요리(雪菜肉絲麵)예요. 미국의 많은 중식당에서도 팔아요. 양은 대략적이에요.",
+  "ingredients": [
+   {
+    "name_ko": "갓",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "돼지고기 안심",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "옥수수 전분",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "간장",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "육수",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "삶은 국수",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "갓을 씻어 물기를 닦아요.",
+   "갓에 소금을 넣어요.",
+   "비닐봉지에 밀봉해 냉장고에 며칠 보관해요.",
+   "돼지고기 안심을 가늘게 채 썰어요. 옥수수 전분, 간장, 설탕으로 재워요.",
+   "반쯤 절여진 갓을 꺼내 잘게 썰어요.",
+   "웍에 고기를 살짝 갈색이 될 때까지 볶아요. 고기를 웍에서 꺼내요.",
+   "절인 갓을 살짝 갈색이 될 때까지 볶아요.",
+   "고기를 웍에 다시 넣고 육수와 물을 넣어요. 몇 분 뭉근히 끓여요.",
+   "국수와 함께 수프를 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "CN",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "NOODLE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-sausagesizzle",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "소시지 시즐",
+  "summary_ko": "호주와 뉴질랜드에서 흔한 저렴한 지역 모임이나 가족 행사예요. 소시지와 함께 구운 양파를 곁들이고 샐러드를 내기도 해요. 모금 행사에서 팔기도 하고 야외에서 가족이나 모임이 먹기도 해요.",
+  "ingredients": [
+   {
+    "name_ko": "호주식 가는 소시지(스낵스)",
+    "amount_ko": "1인당 5개 정도",
+    "note_ko": "특별한 날에는 굵은 소시지",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "샌드위치용 식빵",
+    "amount_ko": "소시지 1개당 1장",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "호주식 토마토 소스(케첩)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스, 기름이나 버터 약간과 함께",
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "소시지를 껍질이 부분적으로 검게 될 때까지 그릴에 구워요(유칼립투스 나무 불이 가장 좋아요).",
+   "원하면 슬라이스한 양파도 구워요.",
+   "식빵 한 장에 소시지를 대각선으로 놓고 말아요.",
+   "구운 양파와 토마토 소스를 취향껏 올려요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "AU",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-selfrisingflour",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "자가 팽창 밀가루(셀프 라이징 플라워)",
+  "summary_ko": "베이킹소다나 베이킹파우더 같은 팽창제가 미리 섞인 중력분이에요. 전문 제빵사는 잘 쓰지 않지만 가정에서는 유용하고 마트에서도 흔히 팔아요.",
+  "ingredients": [
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "220g(1컵)",
+    "note_ko": null,
+    "grams": 220,
+    "optional": false
+   },
+   {
+    "name_ko": "베이킹파우더",
+    "amount_ko": "1½작은술",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "½작은술",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "모든 재료를 섞어요.",
+   "서늘하고 건조한 곳에서 밀폐 용기에 보관해요."
+  ],
+  "tips_ko": [
+   "레시피의 중력분 대신 셀프 라이징 플라워를 쓸 때는 이미 소금이 들어 있으니 레시피의 소금을 줄여요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": null,
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "BREAD",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-semolinaburger",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "세몰리나 버거",
+  "summary_ko": "세몰리나와 귀리 플레이크로 빵가루를 입혀 지지는 채식 패티예요.",
+  "ingredients": [
+   {
+    "name_ko": "세몰리나",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "귀리 플레이크",
+    "amount_ko": "적당량",
+    "note_ko": "세몰리나와 무게 4:1",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "옥수수",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "파프리카",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "빵가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "커민",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "오레가노",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "세이보리",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "세몰리나와 귀리 플레이크를 무게 비율 4:1로 섞어요.",
+   "물을 넣고 걸쭉한 반죽이 될 때까지 저어요.",
+   "양파를 조각으로 썰어 기름에 볶아요. 양파가 투명해지면 옥수수와 파프리카를 취향껏 넣어요. 반죽에 섞어요.",
+   "반죽을 패티 모양으로 빚어요.",
+   "빵가루, 소금, 후추, 커민, 오레가노, 세이보리를 섞어 튀김옷을 만들어요.",
+   "접시에 튀김옷을 펴요. 패티를 눌러 양면에 입히고 남은 가루는 털어요.",
+   "뜨겁게 달군 기름 두른 팬에 패티를 주걱으로 눌러 납작하게 하며 노릇하게 지져요. 기름이 너무 많으면 패티가 기름에 젖고, 너무 적으면 튀김옷이 익지 않아요. 기름을 조금 넣고 팬 안에서 패티를 이리저리 옮겨 주는 것이 좋아요. 패티는 금방 단단해져 주걱으로 쉽게 집어 뒤집으며 반대쪽에 기름이 충분한지 볼 수 있어요."
+  ],
+  "tips_ko": [
+   "무게의 5~10% 옥수수 전분을 넣으면 패티가 느슨해져요.",
+   "세몰리나와 귀리 플레이크를 1:1로 섞으면 패티가 더 단단하게 뭉쳐요.",
+   "글루텐(또는 세이탄 믹스)을 넣으면 패티가 더 질겨지지만 더 단단히 뭉치지는 않아요.",
+   "튀김옷을 입히지 않으면 기름이 덜 필요해요.",
+   "패티 반죽에 양념을 넣어도 되지만 대부분의 양념은 튀김옷에 넣어요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": null,
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-senegaleseokrasoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "세네갈 오크라 수프",
+  "summary_ko": "세네갈의 인기 오크라 수프 칸디아예요. 땅콩버터 소스 술루쿠와 함께 먹을 수 있어요.",
+  "ingredients": [
+   {
+    "name_ko": "오크라",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서 썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생선",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소고기",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고형 육수(스톡 큐브)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "삶은 흰밥",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "오크라를 물을 많이 담은 볼에 넣고 휘저어 끈적임을 뺀 뒤 물기를 빼요.",
+   "생선을 씻어 3토막으로 썰어요.",
+   "냄비에 물을 끓여요. 소고기, 생선, 오크라를 넣고 15분 익혀요.",
+   "생선과 소고기를 건져요. 소고기를 작게 썰어 냄비에 다시 넣어요.",
+   "양파, 마늘, 후추, 소금, 고형 육수, 팜유, 고추를 냄비에 넣고 잘 섞어 15분 익혀요.",
+   "생선을 다시 넣고 10분 더 익혀요.",
+   "뜨거울 때 밥과 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "SN",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-shirredegg",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "시러드 에그",
+  "summary_ko": "버터를 바른 작은 그릇에 달걀을 깨 넣어 오븐에 굽는 달걀 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "버터",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금과 후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "크림",
+    "amount_ko": "2~3작은술",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "치즈",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "빵가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "시러드 에그 그릇(작은 캐서롤이나 커스터드 그릇)에 버터를 발라요.",
+   "그릇을 약불에 올려 버터를 녹이거나, 크림 2~3작은술을 넣어요.",
+   "그릇에 달걀을 깨 크림 위에 얹고 소금과 후추로 간해요.",
+   "원하면 간 치즈나 빵가루를 뿌려요.",
+   "190°C 오븐에서 흰자가 굳을 때까지 구워요. 또는 그릇을 약불에 바로 올려 익혀도 돼요.",
+   "같은 그릇째 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "FR",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-shrimpfriedrice",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "새우 볶음밥",
+  "summary_ko": "집에 있는 어떤 채소로도 만들 수 있고, 밥만 있으면 금방 되는 새우 볶음밥이에요. 간장이 맛과 색을 내며, 남은 밥으로도 잘 어울려요.",
+  "ingredients": [
+   {
+    "name_ko": "새우",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 벗겨 손질해서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식물성 기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "적당량",
+    "note_ko": "풀어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생강",
+    "amount_ko": "적당량",
+    "note_ko": "신선한 것, 다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "파프리카",
+    "amount_ko": "적당량",
+    "note_ko": "깍둑썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "완두콩",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "당근",
+    "amount_ko": "적당량",
+    "note_ko": "깍둑썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "볶음밥 향신료",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "익힌 밥",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "간장",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "새우에 소금과 후추를 조금 뿌리고 5분 둬요.",
+   "논스틱 팬이나 웍을 중불로 달궈 식물성 기름 1큰술을 넣어요. 새우를 넣고 30초 볶은 뒤 뒤집어 겨우 분홍빛이 돌 정도로, 너무 익히지 않게 익혀요. 새우를 꺼내고 팬에 기름을 얇게 남겨요.",
+   "푼 달걀을 넣고 가볍게 익힌 뒤 작게 부숴 다른 접시에 옮겨요.",
+   "뜨거운 팬에 마늘, 생강, 양파를 넣어요. 향이 나면 파프리카, 완두콩, 당근을 넣어요.",
+   "볶음밥 향신료를 넣고 소금으로 간해 가끔 뒤집으며 2분 볶아요. 채소가 부드러워지기 시작하면 돼요.",
+   "스크램블한 달걀을 익힌 밥과 함께 채소에 넣어요. 간장을 입맛에 맞게 넣고 섞어요.",
+   "팬 표면에 고르게 펴서 밥이 충분히 데워질 때까지 익혀요. 간장과 채소가 밥에 고르게 퍼지게 해요.",
+   "익힌 새우를 밥에 다시 넣고 섞어요. 소금 간을 확인하고 중불에서 모두 따뜻해질 때까지 저어요.",
+   "불에서 내려 차가운 음료와 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "RICE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-shukushukucoconutmilkballs",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "슈쿠 슈쿠(코코넛 볼)",
+  "summary_ko": "아주 맛있는 나이지리아 간식이에요.",
+  "ingredients": [
+   {
+    "name_ko": "설탕",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀노른자",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "코코넛 찌꺼기",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "빵가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "큰 볼에 설탕, 달걀노른자, 코코넛 찌꺼기를 넣어요. 주걱으로 완전히 섞어요.",
+   "손끝으로 작은 슈쿠 슈쿠 공을 빚어요. 탁구공 크기 정도예요.",
+   "공을 빵가루에 살살 굴려 골고루 입혀요. 베이킹 시트에 옮겨요.",
+   "170°C로 예열한 오븐에서 전체가 황금빛이 될 때까지 20~30분 구워요."
+  ],
+  "tips_ko": [
+   "코코넛 찌꺼기는 코코넛 과육을 갈아 즙을 걸러내고 남은 고형물이에요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-simpleroastedoysters",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "간단 구운 굴",
+  "summary_ko": "껍질째 살아 있는 굴을 팬에 구워 껍질이 열리면 먹는 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "작은 살아 있는 굴",
+    "amount_ko": "25개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "굴을 체에 담아 헹구고 물기를 잘 빼요.",
+   "살아 있는 굴을 껍질째 큰 소테 팬에 넣고 중강불에서 껍질이 조금 열릴 때까지 둬요.",
+   "불에서 내려 접시에 놓고 껍질을 열어 소금과 후추로 간해요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": null,
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-sinasirnigerianricepancake",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "시나시르(나이지리아 쌀 팬케이크)",
+  "summary_ko": "나이지리아 북부에서 인기 있는 쌀 팬케이크예요. 투워 신카파에 쓰는 단립종 쌀을 익히고 불려서 만들어요.",
+  "ingredients": [
+   {
+    "name_ko": "단립종 생쌀",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "반쯤 삶은 단립종 쌀",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "인스턴트 이스트",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "베이킹파우더",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "식물성 기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "생쌀을 볼에 담긴 물에 몇 시간 불려요.",
+   "불린 쌀과 반쯤 삶은 쌀을 믹서에 갈아 매끈한 반죽을 만들어요. 필요하면 물을 넣어요.",
+   "반죽을 볼에 옮기고 이스트와 설탕을 섞어요. 덮어서 실온에서 몇 시간 발효해요.",
+   "양파, 소금, 베이킹파우더를 섞어요.",
+   "논스틱 프라이팬을 달궈 기름을 얇게 발라요.",
+   "팬에 얇은 층이 되도록 반죽을 떠 넣어요. 아래쪽이 갈색이 되고 팬케이크가 속까지 익을 때까지 익혀요.",
+   "팬케이크를 꺼내고 남은 반죽으로 기름 바르기와 익히기를 반복해요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "BREAD",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-soupwithsuppl",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "수플리 수프",
+  "summary_ko": "남은 리조또를 공 모양으로 튀겨 뜨거운 육수에 담아 내는 요리예요. 이탈리아에서는 수플리(달걀보다 조금 큰 리조또 볼)까지만 만들고 수프로는 내지 않아요.",
+  "ingredients": [
+   {
+    "name_ko": "남은 리조또",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "적당량",
+    "note_ko": "풀어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "빵가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "맑은 육수 또는 갈색 육수",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "남은 리조또를 견과류 크기의 작은 공 모양으로 빚어요.",
+   "공을 푼 달걀에 담갔다가 빵가루를 묻혀요.",
+   "빵가루를 입힌 리조또 볼을 버터에 튀긴 뒤 기름기를 빼요.",
+   "리조또 볼을 뜨거운 육수에 담아 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "IT",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ }
+]

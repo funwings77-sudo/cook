@@ -5,6 +5,7 @@
  * 바꾸지 말 것: 꼭 필요하면 필드 추가만, FEATURES.md "계약 변경 기록"에 한 줄.
  */
 import type { Allergen, Category, Diet, RecipeCard } from "./types";
+import { tk } from "./i18n";
 
 /** 재료를 두는 곳 — 양념(SEASONING)은 가중치가 낮고, 기본 양념은 '있다고 보기'를 고를 수 있다. */
 export type PantryZone = "FRIDGE" | "FREEZER" | "ROOM" | "SEASONING";
@@ -58,6 +59,22 @@ export interface CookableRecipe {
   missingCostKrw?: number; // 빠진 재료를 살 때 예상 값(추정)
   usesExpiring: string[]; // 곧 기한인 내 재료 중 이 요리에 쓰는 것
   reason: string; // 쉬운 말 한 줄. 예: "주재료가 모두 있고, 생크림 대신 우유+버터를 쓰면 돼요"
+  reasonParts?: CookableReasonParts; // reason의 재료(다른 언어 화면은 이걸로 문장을 만든다)
+}
+
+/** reason 문장의 재료. code: READY · READY_SUBS(대체해서 주재료 모두) · ALMOST · SHOPPING */
+export interface CookableReasonParts {
+  code: "READY" | "READY_SUBS" | "ALMOST" | "SHOPPING" | string;
+  missing?: string[]; // ALMOST: 빠진 재료 전부, SHOPPING: 빠진 주재료(없으면 전부)
+  missingAmounts?: string[]; // missing과 같은 순서의 양(모호하면 "")
+  missingCount?: number;
+  mainTotal?: number;
+  mainCovered?: number;
+  subFrom?: string | null;
+  subTo?: string | null;
+  moreSubs?: number;
+  shortOf?: string | null;
+  expiring?: string[];
 }
 
 export interface CookableQuery {
@@ -101,9 +118,9 @@ export interface CookableResult {
  */
 export const COOKABLE_WEIGHTS = { MAIN: 5, SUB: 3, SEASONING: 1, GARNISH: 0.5, OPTIONAL: 0 } as const;
 export const COOKABLE_MATCH = { HAVE: 1, STAPLE: 1, SUBSTITUTE: 0.7, MISSING: 0 } as const;
-export const BASIC_SEASONINGS = ["소금", "후추", "물", "설탕", "식용유", "간장"] as const;
+export const BASIC_SEASONINGS = [tk("소금"), tk("후추"), tk("물"), tk("설탕"), tk("식용유"), tk("간장")] as const;
 /** 양념 고르기 화면에 보여 줄 흔한 양념(사전 slug와 이름으로 맞춘다) */
 export const COMMON_SEASONINGS = [
-  "소금", "설탕", "후추", "간장", "국간장", "된장", "고추장", "고춧가루", "식초", "참기름", "들기름", "식용유", "올리브유",
-  "다진 마늘", "맛술", "물엿", "올리고당", "굴소스", "버터", "케첩", "마요네즈", "머스터드", "꿀", "카레 가루", "깨",
+  tk("소금"), tk("설탕"), tk("후추"), tk("간장"), tk("국간장"), tk("된장"), tk("고추장"), tk("고춧가루"), tk("식초"), tk("참기름"), tk("들기름"), tk("식용유"), tk("올리브유"),
+  tk("다진 마늘"), tk("맛술"), tk("물엿"), tk("올리고당"), tk("굴소스"), tk("버터"), tk("케첩"), tk("마요네즈"), tk("머스터드"), tk("꿀"), tk("카레 가루"), tk("깨"),
 ] as const;

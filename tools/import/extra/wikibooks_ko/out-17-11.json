@@ -1,0 +1,165 @@
+[
+{"id":"WB-crunchybakedchicken","skip":false,"skipReason":null,"title_ko":"바삭한 오븐 치킨","summary_ko":"버터와 빵가루 파르메산 옷을 입혀 굽는 의외로 간단하고 든든한 닭가슴살 요리예요.","ingredients":[
+{"name_ko":"닭 가슴살","amount_ko":"4장","note_ko":null,"grams":600,"optional":false},
+{"name_ko":"이탈리안 빵가루","amount_ko":"½컵(120ml)","note_ko":null,"grams":50,"optional":false},
+{"name_ko":"파르메산 치즈","amount_ko":"¼컵(60ml)","note_ko":"간 것","grams":25,"optional":false},
+{"name_ko":"버터","amount_ko":"¼컵(60ml)","note_ko":"녹인 것","grams":57,"optional":false}
+],"steps":["오븐을 190°C로 예열해요.","얕은 볼에 버터를 녹이고 닭 가슴살을 넣어 버터를 입혀요.","다른 얕은 볼에 이탈리안 빵가루와 파르메산 치즈를 섞어요.","닭고기를 버터 볼에서 빵가루 볼로 옮겨 빵가루 혼합물을 굴려 묻혀요.","기름칠한 팬에 놓아요.","35~40분 구워요."],"tips_ko":[],"servings":4,"minutes":40,"country":"US","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-dabokoloethiopianspicedbreadsnacks","skip":false,"skipReason":null,"title_ko":"다보 콜로(에티오피아 향신료 빵 과자)","summary_ko":"한입 크기로 바삭하고 향긋하게 튀긴 에티오피아의 빵 과자로, 차나 커피와 함께 먹고 명절과 특별한 날에 즐겨요.","ingredients":[
+{"name_ko":"중력분","amount_ko":"2컵(480ml)","note_ko":null,"grams":250,"optional":false},
+{"name_ko":"베이킹파우더","amount_ko":"½작은술","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"소금","amount_ko":"½작은술","note_ko":null,"grams":3,"optional":false},
+{"name_ko":"베르베레 향신료 믹스","amount_ko":"1작은술","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"파프리카 가루","amount_ko":"1작은술","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"카이엔 페퍼","amount_ko":"½작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"커민","amount_ko":"¼작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"고수가루","amount_ko":"¼작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"마늘가루","amount_ko":"¼작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"양파가루","amount_ko":"¼작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"물","amount_ko":"¼컵(60ml)","note_ko":null,"grams":60,"optional":false},
+{"name_ko":"식용유","amount_ko":"적당량","note_ko":"반죽용과 튀김용","grams":null,"optional":false}
+],"steps":["볼에 중력분, 베이킹파우더, 소금, 베르베레, 파프리카 가루, 카이엔 페퍼, 커민, 고수가루, 마늘가루, 양파가루를 섞어요. 향신료가 밀가루에 고르게 퍼지도록 잘 섞어요.","마른 재료에 식용유와 물을 넣어요. 부드러운 반죽이 될 때까지 섞어요.","반죽을 밀가루를 살짝 뿌린 작업대에 올려 약 5분 치대 매끄럽고 탄력 있게 만들어요.","반죽을 작게 나눠 각각 지름 약 6mm의 가는 줄 모양으로 밀어요.","밀어 놓은 반죽을 약 1.2cm 길이로 작게 잘라요. 원하면 매듭이나 공 같은 여러 모양으로 빚어도 돼요.","깊은 팬이나 냄비에 식용유를 중불로 달궈요. 다보 콜로가 완전히 잠길 만큼 기름이 있어야 해요.","자른 반죽 조각을 조심스럽게 뜨거운 기름에 나눠 넣고 튀겨요. 황금빛 갈색으로 바삭해질 때까지 보통 3~5분 걸려요.","구멍 뚫린 국자로 튀긴 다보 콜로를 꺼내 종이 타월을 깐 접시에 올려 기름을 빼요.","완전히 식힌 뒤 밀폐 용기에 보관해요."],"tips_ko":["카이엔 페퍼와 베르베레 양을 늘리거나 줄여 매운 정도를 조절해요.","반죽을 잘 치대야 매끄러운 질감과 고른 향신료 분포를 얻어요.","튀길 때 기름 온도를 지켜봐서 타거나 덜 익지 않게 해요.","강황, 계피, 카다멈 같은 향신료를 반죽에 더해 변화를 줄 수 있어요.","여러 모양과 크기로 만들어 보세요."],"servings":null,"minutes":null,"country":"ET","level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-dekngoopigeonpeaswithpeanutbutter","skip":false,"skipReason":null,"title_ko":"덱 응구(땅콩버터 비둘기콩 수프)","summary_ko":"우간다 굴루의 별미로, 비둘기콩에 땅콩버터를 넣어 딥이나 수프처럼 먹고 우갈리, 기장빵, 고구마와 함께 먹어요.","ingredients":[
+{"name_ko":"쪼갠 비둘기콩","amount_ko":"1컵(240ml)","note_ko":null,"grams":200,"optional":false},
+{"name_ko":"땅콩버터","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"마가디(암염)","amount_ko":"약간","note_ko":null,"grams":null,"optional":false}
+],"steps":["쪼갠 비둘기콩을 따뜻한 물 1.5리터에 1시간 불려요. 콩이 통통하고 부드러워지고 일부 껍질이 벗겨지기 시작해야 해요.","불린 물을 체에 받쳐 냄비에 담고(맛이 다 그 안에 있어요) 불에 올려 끓이기 시작해요.","콩을 씻어 껍질을 모두 제거해요. 불린 덕분에 껍질이 쉽게 떠올라요.","콩을 불 위에 올려 둔 물에 넣고 소금과 암염을 넣어요. 콩이 으깨질 만큼 물러질 때까지 끓여요. 끓는 동안 위에 거품이 생기니 국자로 걷어내요.","콩이 물러지면 땅콩버터를 넣고 섞어요. 우그웨치라는 특별한 도구를 쓸 수 있지만, 핸드블렌더를 쓰면 더 빠르고 힘도 덜 들어요. 땅콩버터가 수프를 걸쭉하게 하므로 입맛과 원하는 농도에 따라 양을 조절해요.","너무 걸쭉해지면 뜨거운 물을 더해 풀어요.","내요."],"tips_ko":["시어넛 오일(무 야아)을 쓰면 맛이 더 좋아져요."],"servings":null,"minutes":null,"country":"UG","level":"EASY","category":"COOKING","course":"SOUP","adultOnly":false},
+{"id":"WB-dryrubgrilledribeye","skip":false,"skipReason":null,"title_ko":"드라이 럽 그릴 립아이","summary_ko":"머스터드와 스테이크 럽을 바른 두툼한 립아이를 숯불에 구운 스테이크예요.","ingredients":[
+{"name_ko":"두툼한 립아이 스테이크","amount_ko":"4장","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"스테이크 럽(양념 가루)","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"디종 머스터드","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"우스터소스","amount_ko":"적당량","note_ko":"분무기에 담기","grams":null,"optional":false}
+],"steps":["스테이크 양면에 머스터드를 얇게 발라요. 스테이크 럽을 넉넉히 뿌리고 살살 문질러요. 따로 두어요.","수건을 예열한 숯불 그릴 석쇠에 재빨리 문질러 기름을 발라요. 스테이크를 가장 뜨거운 곳에 올려 1분 30초 굽고, 90도 돌려 1분 30초 더 구워요. 뒤집어서 한 번 더 같은 방식으로 해요. 고기 가까이에서 불길이 치솟으면 우스터소스를 뿌리고, 아니면 그대로 둬요.","그릴의 덜 뜨거운 곳으로 옮겨 자주 뒤집으며 원하는 익힘 정도보다 약 5°C 낮은 속 온도가 될 때까지 구워요.","꺼내서 10분 두었다가 내요."],"tips_ko":[],"servings":4,"minutes":null,"country":"US","level":"MEDIUM","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-fastfoodfrenchfries","skip":false,"skipReason":null,"title_ko":"패스트푸드식 감자튀김","summary_ko":"두 번 튀겨 겉은 바삭하고 속은 부드러운 감자튀김이에요.","ingredients":[
+{"name_ko":"러셋 감자","amount_ko":"907g","note_ko":"채 썰기보다 약간 굵게","grams":907,"optional":false},
+{"name_ko":"소금","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"적당량","note_ko":"갓 간 것","grams":null,"optional":false},
+{"name_ko":"튀김용 중성 기름","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["감자를 깨끗한 물이 담긴 큰 용기에 넣고 물이 맑아질 때까지 여러 번 헹궈요.","샐러드 스피너로 감자의 물기를 완전히 털어요. 175°C에서 부드럽고 흐물흐물해지되 갈색이 되지 않을 때까지 튀겨요. 식힘망에서 기름을 빼요.","기름을 190°C로 올려 감자를 4~5분 튀겨요.","식힘망에서 기름을 빼고 소금과 후춧가루를 듬뿍 뿌려요.","뜨겁게 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"US","level":"MEDIUM","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-friedeggsoliveoilbasted","skip":false,"skipReason":null,"title_ko":"올리브유 달걀프라이","summary_ko":"뜨거운 올리브유를 끼얹어 노른자 위까지 익히는 그리스풍 달걀프라이예요.","ingredients":[
+{"name_ko":"엑스트라 버진 올리브유","amount_ko":"¼컵(60ml)","note_ko":null,"grams":55,"optional":false},
+{"name_ko":"달걀","amount_ko":"1개","note_ko":null,"grams":50,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":false}
+],"steps":["프라이팬에 올리브유를 중약불로 달궈요(너무 뜨겁게 하면 올리브유가 상해요).","달걀 하나를 팬에 깨 넣어요. 노른자 위에 뜨거운 기름을 끼얹어 윗면까지 익혀요. 달걀이 부글거리기 시작하면 불을 줄여요.","소금과 후춧가루로 입맛에 맞게 간해 내요."],"tips_ko":["달걀을 뒤집지 마세요. 끼얹는 뜨거운 기름으로 익혀야 해요.","달걀 옆에 페타 치즈 덩어리를 놓고 남은 뜨거운 기름을 치즈에 부으면 치즈가 부드러워지면서 함께 익어요. 빵을 데워 남은 기름을 적셔 먹어요."],"servings":1,"minutes":null,"country":"GR","level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-honeygarlicchicken","skip":false,"skipReason":null,"title_ko":"허니 갈릭 치킨","summary_ko":"작게 썬 닭 가슴살에 꿀과 마늘을 넣어 졸이듯 익히는 간단한 요리예요.","ingredients":[
+{"name_ko":"닭 가슴살","amount_ko":"2장","note_ko":null,"grams":350,"optional":false},
+{"name_ko":"올리브유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"꿀","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"마늘","amount_ko":"¼~½쪽","note_ko":"다지기","grams":2,"optional":false}
+],"steps":["닭고기를 작게 썰어요.","프라이팬에 올리브유를 얇게 둘러요.","닭고기를 팬에 넣어요.","닭고기 위에 꿀을 두르고 마늘을 넣어요.","중불에서 혼합물이 걸쭉하고 진해지고 닭고기가 익을 때까지 익혀요. 너무 오래 익히면 소스가 탈 수 있어요."],"tips_ko":[],"servings":null,"minutes":null,"country":null,"level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-kipspekbaconwrappedchicken","skip":false,"skipReason":null,"title_ko":"킵스펙(베이컨 감싼 닭고기 튀김)","summary_ko":"네덜란드어로 '닭 베이컨'이라는 뜻으로, 깍둑썬 닭고기를 베이컨으로 감싸 빵가루를 입혀 튀긴 간식이에요.","ingredients":[
+{"name_ko":"닭 가슴살","amount_ko":"1~2장","note_ko":"깍둑썰기","grams":250,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"후춧가루","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"베이컨","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"달걀","amount_ko":"1~2개","note_ko":null,"grams":75,"optional":false},
+{"name_ko":"고운 빵가루","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"이쑤시개","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"식용유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["닭고기에 소금과 후춧가루로 간해요.","닭고기 한 조각마다 베이컨 한 줄로 감싸요.","베이컨이 풀리지 않도록 이쑤시개를 한쪽 끝에서 반대쪽 끝까지 꽂아요.","킵스펙을 빵가루에 굴려요.","달걀을 풀어 킵스펙을 하나씩 담가요.","킵스펙을 빵가루에 한 번 더 굴려요. 약 30분 두어 표면을 말려요.","깊은 냄비에 기름을 달궈요.","킵스펙을 사방이 황금빛 갈색이 될 때까지 튀겨요.","케첩이나 머스터드와 함께 내요. 먹기 전에 이쑤시개를 빼는 것을 잊지 마세요."],"tips_ko":[],"servings":null,"minutes":null,"country":"NL","level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-maplebarbecuebabybackribs","skip":false,"skipReason":null,"title_ko":"메이플 바비큐 베이비 백 립","summary_ko":"히코리와 사과나무로 훈연한 뒤 메이플 바비큐 소스를 발라 구운 돼지갈비예요. 동네 대회에서 이름난 바비큐 가게를 이긴 적도 있는 레시피예요.","ingredients":[
+{"name_ko":"베이비 백 돼지갈비","amount_ko":"2판","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"립 럽(양념 가루)","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"메이플 바비큐 소스","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"히코리와 사과나무 우드 덩어리","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["갈비 뒷면의 막을 제거해요. 양면에 립 럽을 넉넉히 뿌리고 냉장고에서 최소 1시간 두어요.","훈연기의 불통에 히코리와 사과나무 덩어리를 충분히 넣어 온도를 약 95°C로 유지해요.","갈비를 훈연기에 넣고 4시간 또는 아주 부드러워질 때까지, 1시간 30분마다 바비큐 소스를 바르며 익혀요. 필요하면 나무 덩어리를 바꿔요.","갈비 고기 쪽에 소스를 넉넉히 바르고 아주 뜨거운 그릴에 고기 쪽을 아래로 올려 진한 갈색으로 살짝 그을릴 때까지 구워요.","갈비를 한 대씩 썰어 소스를 더 곁들여 내요."],"tips_ko":[],"servings":null,"minutes":240,"country":"US","level":"MEDIUM","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-ovenribs","skip":false,"skipReason":null,"title_ko":"오븐 립","summary_ko":"히코리 칩 연기로 오븐에서 오래 익혀 소스를 발라 마무리하는 돼지갈비예요.","ingredients":[
+{"name_ko":"베이비 백 또는 세인트루이스식 돼지갈비","amount_ko":"1판","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"립 럽(양념 가루)","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"처리하지 않은 히코리 우드칩","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"좋아하는 바비큐 소스","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["갈비에 립 럽을 넉넉히 뿌려요. 냉장고에서 하룻밤 두어요.","다음 날 로스팅 팬 바닥에 히코리 칩을 충분히 깔아요. 팬 안에 선반을 놓고 갈비를 올려요.","알루미늄 포일로 덮고 95°C 오븐 가운데 칸에 넣어요. 베이비 백 립은 6시간, 세인트루이스식은 8시간 익히며 필요하면 칩을 바꿔요.","보이는 쪽에 소스를 넉넉히 발라요. 포일을 벗기고 예열한 브로일러 아래에서 진한 갈색이 될 때까지 구워요. 따뜻하게 내요."],"tips_ko":["만드는 동안 주방 환풍기를 켜 두세요. 가정용 환기 시스템은 창문을 열어 두지 않으면 제대로 작동하지 않아요."],"servings":null,"minutes":420,"country":"US","level":"MEDIUM","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-ovenfriedchickenbreasts","skip":false,"skipReason":null,"title_ko":"오븐 프라이드 치킨 가슴살","summary_ko":"크루통과 콘플레이크 옷을 입혀 오븐에서 튀김처럼 바삭하게 구운 닭가슴살이에요.","ingredients":[
+{"name_ko":"뼈 없고 껍질 없는 닭 가슴살","amount_ko":"4장","note_ko":null,"grams":600,"optional":false},
+{"name_ko":"달걀","amount_ko":"2개","note_ko":"푼 것","grams":100,"optional":false},
+{"name_ko":"우스터소스","amount_ko":"1큰술","note_ko":null,"grams":15,"optional":false},
+{"name_ko":"레몬즙","amount_ko":"¼컵(60ml)","note_ko":"갓 짠 것","grams":60,"optional":false},
+{"name_ko":"연한 꿀","amount_ko":"¼컵(60ml)","note_ko":null,"grams":85,"optional":false},
+{"name_ko":"소금","amount_ko":"1큰술","note_ko":null,"grams":18,"optional":false},
+{"name_ko":"훈제 파프리카 가루","amount_ko":"2큰술","note_ko":null,"grams":14,"optional":false},
+{"name_ko":"마늘가루","amount_ko":"1작은술","note_ko":null,"grams":3,"optional":false},
+{"name_ko":"카이엔 페퍼","amount_ko":"1큰술","note_ko":null,"grams":6,"optional":false},
+{"name_ko":"마늘 맛 크루통","amount_ko":"½컵(120ml)","note_ko":"굵게 다지기","grams":30,"optional":false},
+{"name_ko":"으깬 콘플레이크","amount_ko":"¼컵(60ml)","note_ko":null,"grams":15,"optional":false},
+{"name_ko":"올리브유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["큰 접시에 달걀, 우스터소스, 레몬즙, 꿀을 섞어요. 닭고기를 한 조각씩 담가요. 따로 두어요.","소금, 파프리카 가루, 마늘가루, 카이엔 페퍼를 섞어요. 닭고기에 이 양념을 넉넉히 뿌려요.","크루통과 콘플레이크를 섞어요. 닭고기 양면에 이 혼합물을 입혀요.","원하면 닭고기마다 올리브유를 발라요. 한 조각에 프로브 온도계를 꽂고 유산지를 깐 베이킹 팬에 올려요(유산지는 생략해도 돼요).","200°C에서 속 온도가 74°C가 될 때까지 구워요.","접시에 꺼내 덮어서 5분 두었다가 따뜻하게 내요."],"tips_ko":[],"servings":4,"minutes":null,"country":"US","level":"EASY","category":"COOKING","course":"MAIN","adultOnly":false},
+{"id":"WB-potatolngos","skip":false,"skipReason":null,"title_ko":"감자 랑고시(헝가리식 튀김빵)","summary_ko":"감자를 넣은 이스트 반죽을 튀기는 헝가리식 튀김빵으로, 마늘이나 잼, 소금을 얹어 먹어요.","ingredients":[
+{"name_ko":"감자","amount_ko":"큰 것 2개","note_ko":"껍질 벗기기","grams":500,"optional":false},
+{"name_ko":"생이스트","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"중력분","amount_ko":"약 1.1kg(2½lb)","note_ko":null,"grams":1130,"optional":false},
+{"name_ko":"소금","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"캐러웨이씨","amount_ko":"넉넉히","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"식용유 또는 라드","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"마늘","amount_ko":"적당량","note_ko":null,"grams":null,"optional":true},
+{"name_ko":"잼","amount_ko":"적당량","note_ko":null,"grams":null,"optional":true}
+],"steps":["감자를 부드러워질 때까지 익혀요. 곱게 으깨서 식혀요.","생이스트를 따뜻한 물에 풀어 두어요.","깊은 그릇에 밀가루, 으깬 감자, 소금, 캐러웨이씨를 넉넉히 섞어요.","가운데를 우묵하게 만들고 이스트 혼합물을 천천히 넣어요. 미지근한 물과 밀가루를 필요한 만큼 더하며 반죽을 시작해요. 반죽은 부드럽지만 탄력이 있어야 해요.","반죽이 손마디에 달라붙지 않을 때까지 약 20~25분 치대요.","깊은 그릇 바닥에 밀가루를 넉넉히 뿌리고 반죽을 올려 밀가루를 뿌려요. 깨끗한 천으로 덮고 따뜻한 곳에서 하룻밤 발효시켜요.","다음 날 아침 반죽을 밀가루 뿌린 도마에 올리고 살살 치댄 뒤 밀대로 약 6mm 두께로 납작하게 밀어요. 잠시 두어요.","반죽을 정사각형으로 자르고 칼끝으로 각각 표면에만 2~3군데 작게 칼집을 내요(반죽을 완전히 자르지 않아요). 다시 잠시 두어요.","팬에 기름을 달구고 네모 반죽을 조심스럽게 넣어요. 바로 부풀어 올라요. 황금빛 갈색이 될 때까지 튀기고 뒤집어 반대쪽도 튀겨요.","뜨거울 때 생마늘 쪽을 문지르거나 잼, 갓 뿌린 소금과 함께 내요."],"tips_ko":["으깬 감자 대신 감자 가루를 쓸 수 있어요. 이때는 반죽에 물을 더 넣어야 해요."],"servings":null,"minutes":null,"country":"HU","level":"MEDIUM","category":"BAKING","course":"BREAD","adultOnly":false},
+{"id":"WB-roastedeggplant","skip":false,"skipReason":null,"title_ko":"구운 가지 무침","summary_ko":"구워서 껍질을 벗긴 가지 속살을 다져 양파와 기름으로 버무려 차게 먹는 요리예요.","ingredients":[
+{"name_ko":"가지","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"식용유","amount_ko":"가지 1개당 ½~1큰술","note_ko":"겉에 바르는 것은 별도","grams":null,"optional":false},
+{"name_ko":"양파","amount_ko":"중간 크기 1개","note_ko":"다지기","grams":150,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false}
+],"steps":["가지에 식용유를 문지르고 포크로 껍질 전체를 찔러 김이 빠질 구멍을 내요.","가지를 팬에 놓고 브로일러나 뜨거운 오븐에서 껍질이 까맣게 타고 속이 부드러워질 때까지 구워요. 식혀요.","가지를 길게 반으로 갈라요. 속살은 두고 탄 껍질은 버려요.","칼로 가지 속살을 다져 퓌레처럼 만들되 씨는 그대로 두어요. 스테인리스나 나무 다지기를 써요.","가지를 볼에 옮기고 가지 한 개당 식용유 ½~1큰술을 섞어요. 양파를 섞고 소금으로 입맛에 맞게 간해요.","낼 때까지 냉장고에서 식혀요."],"tips_ko":["가지가 자기 즙에 익지 않도록 높은 골이 있는 팬을 쓰는 것이 좋아요."],"servings":null,"minutes":null,"country":null,"level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-saucemornay","skip":false,"skipReason":null,"title_ko":"소스 모르네(치즈 베샤멜)","summary_ko":"베샤멜 소스에 간 치즈를 넣은 프랑스 소스예요.","ingredients":[
+{"name_ko":"파르미지아노 레지아노","amount_ko":"¼컵(60ml)","note_ko":"곱게 간 것","grams":25,"optional":false},
+{"name_ko":"그뤼에르 치즈","amount_ko":"¼컵(60ml)","note_ko":"곱게 간 것","grams":25,"optional":false},
+{"name_ko":"베샤멜 소스","amount_ko":"1½컵(360ml)","note_ko":null,"grams":360,"optional":false},
+{"name_ko":"카이엔 페퍼","amount_ko":"¼작은술","note_ko":null,"grams":1,"optional":false}
+],"steps":["두 가지 간 치즈를 섞어요.","소스팬에 베샤멜 소스와 카이엔 페퍼를 섞어요.","계속 저으며 소스가 끓기 시작할 때까지 데워요.","소스팬을 불에서 내리고 간 치즈를 저어 넣어요.","맛을 보고 필요하면 소금과 후춧가루로 간해요.","바로 내지 않으면 막이 생기지 않도록 표면에 버터를 점점이 올려요."],"tips_ko":[],"servings":null,"minutes":null,"country":"FR","level":"EASY","category":"COOKING","course":"SAUCE","adultOnly":false},
+{"id":"WB-savorypumpkinscones","skip":false,"skipReason":null,"title_ko":"단호박 스콘(짭짤한 스콘)","summary_ko":"쪽파와 호박을 넣은 짭짤한 스콘으로, 코티지치즈나 버터를 곁들여 먹어요.","ingredients":[
+{"name_ko":"박력 베이킹파우더 첨가 밀가루(셀프라이징 플라워)","amount_ko":"2컵(480ml)","note_ko":"체 친 것","grams":250,"optional":false},
+{"name_ko":"탈지분유","amount_ko":"¼컵(60ml)","note_ko":null,"grams":25,"optional":false},
+{"name_ko":"쪽파","amount_ko":"2대","note_ko":"다지기","grams":20,"optional":false},
+{"name_ko":"육두구가루","amount_ko":"¼작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"익힌 호박","amount_ko":"¾컵(180ml)","note_ko":"차가운 것","grams":180,"optional":false},
+{"name_ko":"버터밀크","amount_ko":"½컵(120ml)","note_ko":null,"grams":120,"optional":false},
+{"name_ko":"천연 광천수","amount_ko":"½컵(120ml)","note_ko":null,"grams":120,"optional":false},
+{"name_ko":"코티지치즈 또는 버터","amount_ko":"적당량","note_ko":"곁들임용","grams":null,"optional":true}
+],"steps":["오븐을 220°C로 예열해요.","밀가루, 분유, 양파, 육두구를 섞어요.","호박, 버터밀크, 광천수를 접어 넣어 반죽을 만들어요.","반죽을 밀가루를 살짝 뿌린 도마에 올려 두드려 펴고 약 1.6cm 두께로 밀어요.","지름 5cm 스콘 커터로 12개를 찍어내요.","밀가루를 살짝 뿌린 베이킹 트레이에 올려 220°C에서 12~15분, 황금빛이 될 때까지 구워요.","코티지치즈나 버터를 듬뿍 올려 내요."],"tips_ko":[],"servings":null,"minutes":15,"country":"AU","level":"EASY","category":"BAKING","course":"BREAD","adultOnly":false},
+{"id":"WB-scribbledeggs","skip":false,"skipReason":null,"title_ko":"스크리블드 에그(케냐식 스크램블 에그)","summary_ko":"케냐 서부에서 달걀프라이를 주문하면 흔히 나오는 이 요리는 달걀을 휘저어 익혀요.","ingredients":[
+{"name_ko":"식용유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"토마토","amount_ko":"적당량","note_ko":"다지기","grams":null,"optional":true},
+{"name_ko":"쪽파","amount_ko":"적당량","note_ko":"썰기","grams":null,"optional":true},
+{"name_ko":"달걀","amount_ko":"2개","note_ko":null,"grams":100,"optional":false}
+],"steps":["스킬렛에 기름을 조금 중불로 달궈요.","토마토를 쓸 경우 팬에 넣어요. 1분 볶아요.","쪽파를 쓸 경우 토마토에 넣어요. 1분 더 익혀요.","달걀을 잘 풀어 팬에 부어요.","달걀을 저어요. 케냐 사람들은 이것을 '스크리블링'이라고 해요. 달걀이 다 익을 때까지 이렇게 익혀요."],"tips_ko":[],"servings":1,"minutes":null,"country":"KE","level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-tattiescones","skip":false,"skipReason":null,"title_ko":"태티 스콘(스코틀랜드식 감자 스콘)","summary_ko":"삶은 감자와 소금을 듬뿍 넣어 팬에 구운 스코틀랜드식 얇은 감자 스콘이에요. 보통 부채꼴로 만들고 지금은 달걀프라이, 베이컨 등과 함께 아침으로 먹어요.","ingredients":[
+{"name_ko":"분질 감자(유콘 골드 등)","amount_ko":"1kg","note_ko":null,"grams":1000,"optional":false},
+{"name_ko":"버터","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"소금과 후춧가루","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"밀가루","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["감자를 소금물에 부드러워질 때까지 삶아 물기를 잘 빼고 뜨거운 냄비에 다시 넣어 수분을 날려요.","버터와 소금, 후춧가루를 듬뿍 넣어 잘 으깨요. 우유나 다른 액체는 넣지 않아요. 식혀요.","감자가 차가워지면 밀가루와 녹인 버터를 조금 더 섞어 매끄러운 반죽을 만들어요. 약 5mm 두께로 밀어 7.5cm 크기의 부채꼴 조각으로 잘라요.","버터를 살짝 바른 프라이팬에서 한 면에 1~2분씩 황금빛이 될 때까지 구워요.","차가운 버터를 얹어 바로 내거나, 냉장고에 보관했다가 버터를 듬뿍 바른 프라이팬에 다시 데워요.","차가운 채로 버터를 발라 먹거나 토스터에 데워 버터를 발라도 돼요. 냉동도 아주 잘돼요."],"tips_ko":[],"servings":null,"minutes":null,"country":"GB","level":"MEDIUM","category":"COOKING","course":"BREAD","adultOnly":false},
+{"id":"WB-hotwingdip","skip":false,"skipReason":null,"title_ko":"핫 윙 딥","summary_ko":"블루치즈와 사워크림으로 만드는 매콤한 딥으로, 셀러리와 핫 윙에 곁들여요.","ingredients":[
+{"name_ko":"블루치즈","amount_ko":"1컵(240ml)","note_ko":"부수기","grams":130,"optional":false},
+{"name_ko":"사워크림","amount_ko":"½컵(120ml)","note_ko":null,"grams":120,"optional":false},
+{"name_ko":"마늘","amount_ko":"½큰술","note_ko":"다지기","grams":5,"optional":false},
+{"name_ko":"카이엔 페퍼","amount_ko":"2큰술","note_ko":null,"grams":12,"optional":false},
+{"name_ko":"소금","amount_ko":"1큰술","note_ko":null,"grams":18,"optional":false},
+{"name_ko":"핫 윙 또는 버팔로 윙","amount_ko":"1회분","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"셀러리 스틱","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false}
+],"steps":["서빙 볼에 치즈, 카이엔 페퍼, 사워크림, 마늘, 소금을 섞어요.","셀러리와 핫 윙, 버팔로 윙과 함께 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"US","level":"EASY","category":"COOKING","course":"SAUCE","adultOnly":false},
+{"id":"WB-peanutbuttercookieseggfree","skip":false,"skipReason":null,"title_ko":"땅콩버터 쿠키(달걀 없는 버전)","summary_ko":"달걀과 베이킹소다 없이 식용유와 꿀로 만드는 땅콩버터 쿠키예요.","ingredients":[
+{"name_ko":"땅콩버터","amount_ko":"½컵(120ml)","note_ko":null,"grams":130,"optional":false},
+{"name_ko":"꿀","amount_ko":"¼컵(60ml)","note_ko":null,"grams":85,"optional":false},
+{"name_ko":"소금","amount_ko":"¼작은술","note_ko":null,"grams":1,"optional":false},
+{"name_ko":"식용유","amount_ko":"¼컵(60ml)","note_ko":null,"grams":55,"optional":false},
+{"name_ko":"황설탕","amount_ko":"¼컵(60ml)","note_ko":null,"grams":50,"optional":false},
+{"name_ko":"바닐라","amount_ko":"1작은술","note_ko":null,"grams":5,"optional":false},
+{"name_ko":"통밀 페이스트리 가루","amount_ko":"1¼컵(300ml)","note_ko":"다른 밀가루도 쓸 수 있을 듯해요","grams":150,"optional":false}
+],"steps":["오븐을 190°C로 예열해요.","밀가루를 뺀 모든 재료를 크림처럼 섞어요.","밀가루를 넣고 조금만 섞어요. 손으로 달라붙지 않고 공 모양으로 빚을 수 있을 만큼 건조해야 해요.","호두 크기의 공 모양으로 빚어 기름칠하지 않은 쿠키 시트에 놓아요.","포크 이빨로 쿠키를 눌러 납작하게 해요. 반대 방향으로도 반복해 십자 무늬를 만들어요.","약 8~10분 구워요."],"tips_ko":["황설탕이 부족하면 백설탕에 당밀 1큰술을 섞어 대체해요."],"servings":null,"minutes":10,"country":"US","level":"EASY","category":"BAKING","course":"DESSERT","adultOnly":false},
+{"id":"WB-nkwobinigerianspicycowfoot","skip":false,"skipReason":null,"title_ko":"은크워비(나이지리아 매운 소족 요리)","summary_ko":"삶은 소 족을 매운 팜유 페이스트에 버무린 나이지리아의 별미로, 고급 식당에서 주로 주문해 먹어요.","ingredients":[
+{"name_ko":"소 족","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":"입맛에 맞게","grams":null,"optional":false},
+{"name_ko":"조미 큐브","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"양파","amount_ko":"큰 것 1개","note_ko":"다지기","grams":200,"optional":false},
+{"name_ko":"우그바(발효 기름콩 조각)","amount_ko":"적당량","note_ko":null,"grams":null,"optional":true},
+{"name_ko":"포타시(칼륨 알칼리 재료)","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"팜유","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"간 크로피시(민물 가재)","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"카메룬 고춧가루","amount_ko":"약간","note_ko":"입맛에 맞게","grams":null,"optional":false},
+{"name_ko":"마늘가루","amount_ko":"1작은술","note_ko":null,"grams":3,"optional":false},
+{"name_ko":"생강가루","amount_ko":"1작은술","note_ko":null,"grams":2,"optional":false},
+{"name_ko":"우타지잎","amount_ko":"적당량","note_ko":"썰기","grams":null,"optional":false},
+{"name_ko":"양파","amount_ko":"적당량","note_ko":"장식용으로 썰기","grams":null,"optional":false}
+],"steps":["소 족을 작게 잘라 큰 뼈는 모두 제거해요.","소 족을 소금, 조미 큐브, 다진 양파와 함께 냄비에 넣어요.","고기가 겨우 잠길 만큼 물을 부어요. 고기가 부드러워질 때까지 약불로 끓여요. 필요하면 물을 조금씩 더하지만, 고기가 다 익었을 때 냄비에 국물이 거의 없어야 해요.","별도의 냄비에 우그바를 3분만 삶아 물기를 빼요.","포타시를 물 한 컵에 풀어 다른 냄비에 걸러요. 팜유를 포타시 물에 넣고 걸쭉하고 노랗게 될 때까지 잘 저어요.","팜유 혼합물에 크로피시, 삶은 우그바, 카메룬 고춧가루, 조미 큐브, 소금, 마늘가루, 생강가루를 넣고 잘 저어요.","익힌 고기를 넣고 팜유 혼합물을 입히도록 저어요.","나무 그릇에 담고 동그랗게 썬 양파와 썬 우타지잎을 올려 내요."],"tips_ko":[],"servings":null,"minutes":null,"country":"NG","level":"MEDIUM","category":"COOKING","course":"MAIN","adultOnly":false}
+]

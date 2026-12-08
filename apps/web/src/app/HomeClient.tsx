@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Category, HomeFeed, RecipeCard, RecipeQuery } from "@sotdam/shared";
-import { categoryLabel, t, tk } from "@sotdam/shared";
+import { categoryLabel, ingredientName, nextActionText, solarTermText, t, tk } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
@@ -187,7 +187,7 @@ function ContinueCard({ feed, local }: { feed?: HomeFeed; local: CookProgress | 
     href = `/recipes/${local.slug}/cook`; title = local.title; sub = t("{total}단계 중 {step}단계에서 멈췄어요", { total: local.total, step: local.step + 1 });
   } else if (batch) {
     href = "/kitchen#batches"; title = t("{name} · {day}일째", { name: batch.name, day: batch.day });
-    sub = batch.nextAction ? `${dateText(batch.nextAction.at)}: ${batch.nextAction.text}` : t("오늘 상태를 적어 봐요");
+    sub = batch.nextAction ? `${dateText(batch.nextAction.at)}: ${nextActionText(batch.nextAction)}` : t("오늘 상태를 적어 봐요");
   }
   if (!href) return null;
   return (
@@ -215,12 +215,12 @@ function V3Sections({ feed }: { feed: HomeFeed }) {
     <>
       {s && (s.recipes.length > 0 || s.ingredients.length > 0) && (
         <section aria-labelledby="home-seasonal">
-          <SectionTitle action={more("/seasonal")}><span id="home-seasonal">{t("{month}월 제철", { month: s.month })}{s.solarTerm ? ` · ${s.solarTerm.name}` : ""}</span></SectionTitle>
-          {s.solarTerm && <p className="mb-3 text-[15px] text-muted">{s.solarTerm.description}</p>}
+          <SectionTitle action={more("/seasonal")}><span id="home-seasonal">{t("{month}월 제철", { month: s.month })}{s.solarTerm ? ` · ${solarTermText(s.solarTerm).name}` : ""}</span></SectionTitle>
+          {s.solarTerm && <p className="mb-3 text-[15px] text-muted">{solarTermText(s.solarTerm).description}</p>}
           {s.ingredients.length > 0 && (
             <div className="no-scrollbar -mx-[18px] mb-4 flex gap-2 overflow-x-auto px-[18px]">
               {s.ingredients.slice(0, 8).map((i) => (
-                <ChipLink key={i.slug} href={`/ingredients/${encodeURIComponent(i.slug)}`}>{i.name}</ChipLink>
+                <ChipLink key={i.slug} href={`/ingredients/${encodeURIComponent(i.slug)}`}>{ingredientName(i)}</ChipLink>
               ))}
             </div>
           )}

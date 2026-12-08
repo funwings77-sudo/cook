@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Die Kamera wird nur verwendet, wenn du ein Gericht fotografierst oder einen Produkt-Barcode scannst.",
+    "NSPhotoLibraryUsageDescription": "Die Fotomediathek wird nur geöffnet, wenn du ein Foto deines fertigen Gerichts auswählst.",
+    "NSMicrophoneUsageDescription": "Das Mikrofon wird nur im Kochmodus verwendet, um Wörter wie „weiter“ und „Timer“ zu erkennen.",
+    "NSSpeechRecognitionUsageDescription": "Im Kochmodus wird deine Sprache in Text umgewandelt, damit du freihändig zum nächsten Schritt wechseln kannst."
+  }
+}

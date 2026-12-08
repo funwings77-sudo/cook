@@ -2,7 +2,7 @@ import { memo, useCallback } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { countryName, levelLabel, t, won, type AdSlot, type RecipeCard } from "@sotdam/shared";
+import { countryName, levelLabel, serverWord, t, won, type AdSlot, type RecipeCard } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { minutesLabel } from "@/lib/recipes";
 import { useToggleSave } from "@/lib/saveRecipe";
@@ -123,7 +123,7 @@ export const RecipeHeroCard = memo(function RecipeHeroCard({ r, width }: { r: Re
                 {r.title}
               </Text>
               <Text variant="caption" color="rgba(255,255,255,0.82)" numberOfLines={1}>
-                {recipeDescriptor(r)} · {r.creator.displayName}
+                {recipeDescriptor(r)} · {serverWord(r.creator.displayName)}
               </Text>
             </View>
             <View style={[styles.go, { backgroundColor: p.accent }]}>
@@ -213,7 +213,7 @@ export const AdCardView = memo(function AdCardView({ ad }: { ad: AdSlot }) {
   }, [ad]);
   return (
     <View style={[styles.card, glass(p)]}>
-      <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={t("광고, {advertiser}, {title}", { advertiser: ad.advertiser, title: ad.title })} style={styles.press}>
+      <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={t("광고, {advertiser}, {title}", { advertiser: serverWord(ad.advertiser), title: ad.title })} style={styles.press}>
         <View>
           <Cover uri={ad.imageUrl} style={styles.cover} dish={{ title: ad.title }} />
           <View style={styles.adLabel}>
@@ -227,7 +227,7 @@ export const AdCardView = memo(function AdCardView({ ad }: { ad: AdSlot }) {
             {ad.title}
           </Text>
           <Text variant="caption" color={p.muted} numberOfLines={1}>
-            {t("광고 · {advertiser}", { advertiser: ad.advertiser })}
+            {t("광고 · {advertiser}", { advertiser: serverWord(ad.advertiser) })}
           </Text>
         </View>
       </Pressable>

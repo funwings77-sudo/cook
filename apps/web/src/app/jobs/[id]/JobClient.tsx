@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Job } from "@sotdam/shared";
-import { t } from "@sotdam/shared";
+import { regionLabel, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
@@ -34,7 +34,7 @@ export function JobClient({ id }: { id: number }) {
               <article>
                 <div className="flex flex-wrap gap-2">
                   {j.featured && <Tag className="bg-tile-butter">{t("추천 공고")}</Tag>}
-                  <Tag>{jobRoleLabel[j.role]}</Tag><Tag>{employmentLabel[j.employment]}</Tag><Tag>{j.region}</Tag>
+                  <Tag>{jobRoleLabel[j.role]}</Tag><Tag>{employmentLabel[j.employment]}</Tag><Tag>{regionLabel(j.region)}</Tag>
                 </div>
                 <h1 className="mt-3 font-serif text-[28px] font-bold leading-tight">{j.title}</h1>
                 <p className="mt-1 text-[15px] text-muted">{j.studio.name} · {j.salaryText}{j.closesAt ? ` · ${t("{date} 마감", { date: dateText(j.closesAt) })}` : ""}</p>

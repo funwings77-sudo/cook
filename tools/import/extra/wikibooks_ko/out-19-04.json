@@ -1,0 +1,1979 @@
+[
+ {
+  "id": "WB-ofadavegetablerice",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오파다 채소 밥",
+  "summary_ko": "여러 방법으로 요리할 수 있는 오파다 쌀로 채소를 넣어 만드는 나이지리아 밥이에요.",
+  "ingredients": [
+   {
+    "name_ko": "오파다 쌀",
+    "amount_ko": "적당량",
+    "note_ko": "씻기 전 생쌀",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "깍둑썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "붉은 파프리카",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "적당량",
+    "note_ko": "신선한 것",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생강",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "땅콩기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "초록 파프리카",
+    "amount_ko": "적당량",
+    "note_ko": "깍둑썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "껍질콩(그린빈)",
+    "amount_ko": "적당량",
+    "note_ko": "깍둑썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소시지",
+    "amount_ko": "적당량",
+    "note_ko": "깍둑썰기",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "당근",
+    "amount_ko": "적당량",
+    "note_ko": "깍둑썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "쪽파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "새우(프론)",
+    "amount_ko": "적당량",
+    "note_ko": "헹궈서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "시나몬",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "넛메그",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "나이지리아 카레 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "타임",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "쌀을 물이 맑아질 때까지 헹궈요.",
+   "냄비에 물을 끓여요. 쌀과 깍둑썬 양파 일부를 넣고 뚜껑을 덮어 15분 뭉근히 끓여요.",
+   "쌀을 체에 밭쳐 물기를 빼요.",
+   "붉은 파프리카, 토마토, 양파, 생강을 함께 갈아요.",
+   "냄비에 땅콩기름을 얇게 두르고 깍둑썬 양파를 넣어요. 잘 저은 뒤 초록 파프리카, 껍질콩, 소시지, 당근, 쪽파, 새우, 시나몬, 넛메그를 넣고 저으며 몇 분 익혀요.",
+   "간 토마토 혼합물, 카레 가루, 타임, 물 조금을 넣어요. 끓으면 소금으로 간해요.",
+   "물기를 뺀 쌀을 소스에 넣고 뚜껑을 덮어 국물이 흡수될 때까지 익혀요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "RICE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-ofeakparatanigerianmahoganyseedsoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오페 아크파라타(나이지리아 마호가니 씨앗 수프)",
+  "summary_ko": "단순하지만 맛있는 이그보 수프예요. 아크파라타(마호가니 씨앗) 가루는 전통 수프의 농후제로 쓰며, 나이지리아 동부 에누구 사람들이 좋아해요.",
+  "ingredients": [
+   {
+    "name_ko": "닭고기(또는 다른 고기)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료(스톡 큐브)",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "크포모(소가죽)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스톡피시(말린 대구)",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "에구시(둥글게 빚은 것)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "아크파라타 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 생선(드라이피시)",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "하바네로 고추",
+    "amount_ko": "적당량",
+    "note_ko": "신선한 것, 다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마른 고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "아얄라(가지) 잎",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "마른 냄비를 달궈 닭고기, 다진 양파, 소금, 조미료 큐브, 크포모, 스톡피시를 넣어요. 저은 뒤 뚜껑을 덮고 자체 육즙으로 약 5분 익혀요.",
+   "끓는 고기에 에구시를 넣고 15분 익혀요.",
+   "끓는 고기에 물 약 2컵(480ml)을 더 넣고 3분 더 끓여요.",
+   "볼에 아크파라타 가루와 팜유를 섞어 덩어리 없이 풀어요.",
+   "아크파라타 페이스트를 끓는 고기에 넣어요. 말린 생선을 넣고 저은 뒤 끓여요.",
+   "다진 하바네로, 마른 고추, 건새우 가루를 넣어요. 뚜껑을 덮고 약 5~7분 익혀요.",
+   "아얄라 잎을 넣고 3분 뭉근히 끓인 뒤 불을 꺼요.",
+   "원하는 스왈로와 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-ofeawanigerianawaleafsoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오페 아와(나이지리아 아와 잎 수프)",
+  "summary_ko": "아주 간단한 재료로 만드는 나이지리아 수프로, 특히 응카누족이 즐겨요.",
+  "ingredients": [
+   {
+    "name_ko": "아와 잎",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우지자 잎",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생 하바네로 고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생 노란 고추(오세 누수카)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "오기리",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소고기 또는 다른 고기",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 생선(드라이피시)",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스톡피시(말린 대구)",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료(스톡 큐브)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "오그보노 씨앗",
+    "amount_ko": "적당량",
+    "note_ko": "갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "다른 냄비에 아와 잎을 약 10초 데쳐 쓴맛을 빼요. 물기를 빼고 짜서 따로 둬요.",
+   "건새우 가루, 우지자, 하바네로, 노란 고추, 오기리를 매끈한 페이스트로 갈아요. 깨끗한 냄비에 옮겨요.",
+   "소고기, 말린 생선, 스톡피시를 냄비에 넣어요. 믹서에 남은 것을 물로 씻어 고기에 부어요.",
+   "소금과 조미료 큐브로 간해요. 끓인 뒤 뭉근히 끓여요.",
+   "팜유를 넣고 간 오그보노를 넣어요. 약 10분 뭉근히 끓여요.",
+   "아와 잎을 넣고 불에서 내려요.",
+   "세모비타, 에바, 밀 반죽 등 원하는 스왈로와 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-ofeokporokostockfishpeppersoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오페 오크포로코(스톡피시 페퍼 수프)",
+  "summary_ko": "나이지리아 이그보 사람들에게 인기 있는 요리예요. 흰밥, 아기디, 삶은 얌, 여러 스왈로와 함께 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "스톡피시(말린 대구)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브(스톡 큐브)",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생 고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우지자 씨 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우타지 잎(센트 리프)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "스톡피시를 씻어 냄비에 담고 물을 잠기게 부어요. 소금과 후추로 간하고 뚜껑을 덮어 스톡피시가 부드러워질 때까지 익혀요. 따로 둬요.",
+   "냄비에 팜유를 얇게 두르고 달궈요. 양파를 넣고 부드러워질 때까지 저어요.",
+   "토마토와 생 고추를 넣고 몇 초 볶아요.",
+   "토마토와 고추에 스톡피시를 넣어요. 물을 조금 넣고 끓여 5분 익혀요. 소금으로 간해요.",
+   "우지자 씨와 채 썬 우타지 잎을 넣고 뚜껑을 덮어 5분 더 익혀요.",
+   "아기디, 삶은 얌, 흰밥 또는 원하는 스왈로와 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-ofeowerrimeatandtarosoupwithdriedseafood",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오페 오웨리(고기와 타로 수프, 건어물 넣은)",
+  "summary_ko": "나이지리아 동부 이그보 사람들의 전통 수프로, 나이지리아에서 가장 비싼 수프 중 하나로 꼽혀요.",
+  "ingredients": [
+   {
+    "name_ko": "코코얌(에데)",
+    "amount_ko": "적당량",
+    "note_ko": "껍질째 헹궈서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고기(소고기 또는 염소고기)",
+    "amount_ko": "적당량",
+    "note_ko": "조각으로",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소가죽(크포모)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스톡피시(말린 대구)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "달팽이",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "크노르 조미료 큐브",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 생선(드라이피시)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "노란색과 붉은색 하바네로",
+    "amount_ko": "적당량",
+    "note_ko": "강판에 갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "오카지 잎",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서 다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "나이지리아 호박잎(우그우)",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서 다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "코코얌을 냄비에 담고 물을 잠기게 부어요. 중강불에서 끓인 뒤 부드러워질 때까지 뭉근히 끓여요. 필요하면 물을 더 부어요.",
+   "코코얌이 부드러워지면 물을 빼고 껍질을 벗겨요. 절구에 끈적하고 늘어나며 매끈해질 때까지 찧어요.",
+   "냄비에 소고기, 소가죽, 스톡피시, 달팽이, 조미료 큐브를 넣어요. 자체 육즙으로 15분 익혀요.",
+   "물을 더 넣고 말린 생선을 넣어요.",
+   "건새우 가루와 팜유를 넣어요. 찧은 코코얌을 작은 덩어리로 넣고 잘 저으며 원하는 농도가 될 때까지 센 불에서 계속 익혀요.",
+   "아주 잘 저은 뒤 간 하바네로, 오카지, 우그우 잎을 넣어요. 다시 끓여 저어요.",
+   "소금과 조미료 큐브로 원하는 대로 간을 맞춰요.",
+   "저은 뒤 불에서 내려요.",
+   "에바, 세모, 전분, 밀 반죽과 함께 내요."
+  ],
+  "tips_ko": [
+   "코코얌은 준비에 시간이 걸리니 일찍 익히기 시작해요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-ofeujujunigerianujujusoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오페 우주주(나이지리아 우주주 수프)",
+  "summary_ko": "나이지리아 남동부 지방의 수프예요. 우주주라는 흔한 잎으로 만들고 오크라나 오그보노를 넣기도 해요. 어떤 스왈로와도 먹지만 에바와 자주 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "우주주 잎",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "염소고기",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "카메룬 고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스톡피시(말린 대구)",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 생선(드라이피시)",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "발효 로커스트빈",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "우주주 잎을 깨끗이 씻고 가운데 줄기를 제거해요.",
+   "잎을 끓는 물에 몇 분 익혀 부드럽게 해요. 물을 따라 버려요.",
+   "물기를 뺀 잎을 절구에 옮겨 고르게 으깨요.",
+   "냄비에 염소고기, 소금, 조미료 큐브, 고추, 양파를 넣어요.",
+   "물을 잠기게 붓고 뭉근히 끓여요. 고기가 속까지 익을 때까지 끓여요.",
+   "스톡피시, 말린 생선, 건새우 가루, 로커스트빈을 넣고 잠깐 익혀요.",
+   "팜유와 으깬 우주주 잎을 섞어 넣어요.",
+   "뚜껑을 덮지 않고 몇 분 뭉근히 끓여요.",
+   "불에서 내려 뜨거울 때 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-ogbonosoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오그보노 수프",
+  "summary_ko": "여러 재료를 넣은 나이지리아의 끈적한(드로) 수프예요.",
+  "ingredients": [
+   {
+    "name_ko": "모둠 고기",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "붉은 팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "오그보노 씨앗",
+    "amount_ko": "적당량",
+    "note_ko": "갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "폰모(소가죽)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스톡피시(말린 대구)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "훈제 판라(말린 생선)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스카치 보닛 고추",
+    "amount_ko": "적당량",
+    "note_ko": "갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우그우 잎",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "고기를 물에 부드러워질 때까지 삶아요. 고기와 국물을 따로 남겨 둬요.",
+   "냄비에 팜유를 중불에서 달궈요. 연기가 나지 않게 해요.",
+   "간 오그보노와 건새우 가루를 넣고 잘 저어요.",
+   "고기 삶은 국물을 조금 넣고 저어요. 폰모, 삶은 고기, 스톡피시, 훈제 판라, 스카치 보닛 고추를 넣어요. 뚜껑을 덮고 5분 익혀요.",
+   "슬라이스한 우그우 잎, 조미료 큐브, 소금을 넣어요. 뚜껑을 덮고 2분 익혀요.",
+   "불에서 내려 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-ogolalemashedyamandplantain",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오골랄레(으깬 얌과 플랜틴)",
+  "summary_ko": "오리토보르라고도 하는, 얌과 덜 익은 플랜틴을 으깨 팜유와 섞은 요리예요. 나이저 삼각주 사람들이 즐겨요.",
+  "ingredients": [
+   {
+    "name_ko": "얌",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "덜 익은 플랜틴",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "냄비에 소금물을 끓여 얌과 플랜틴을 속까지 익혀요.",
+   "물을 따라 버리고 익은 얌과 플랜틴을 깨끗한 용기에 옮겨요.",
+   "숟가락이나 주걱으로 얌과 플랜틴을 으깨요.",
+   "팜유를 넣고 섞어요.",
+   "입맛에 맞게 간을 맞춰 내요."
+  ],
+  "tips_ko": [
+   "취향에 따라 재료를 더 넣어도 돼요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-ohasoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오하 수프",
+  "summary_ko": "특히 이그보 사람들이 즐기는 나이지리아의 별미 수프예요.",
+  "ingredients": [
+   {
+    "name_ko": "고기",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브(스톡 큐브)",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스톡피시(말린 대구)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜 커널",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "코코얌(에데)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "노란 고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "크포모(소가죽)",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 생선(드라이피시)",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "오하 잎",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우지자 잎",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "냄비에 고기, 양파, 고형 육수, 스톡피시를 넣고 3분 익혀요.",
+   "물을 잠기게 붓고 푹 삶아요. 따로 둬요.",
+   "다른 냄비에 팜 커널을 부드러워질 때까지 삶아요. 체에 밭쳐 물기를 빼요.",
+   "팜 커널을 절구로 찧어요. 따뜻한 물을 조금 넣고 잘 섞은 뒤 즙을 걸러 수프 냄비에 부어요. 물을 조금 더 넣어 한 번 더 반복해요. 건더기는 버려요.",
+   "수프를 다시 천천히 뭉근히 끓여요.",
+   "코코얌을 부드러워질 때까지 삶아 물기를 빼고 껍질을 벗겨요.",
+   "코코얌을 건새우 가루, 노란 고추와 함께 절구에 찧어요. 이 혼합물을 수프 냄비에 넣어요.",
+   "크포모와 말린 생선을 넣고 소금으로 간해요.",
+   "수프가 거의 완성되면 오하 잎과 우지자 잎을 넣어요. 뚜껑을 덮고 2~3분 뭉근히 끓여요.",
+   "저은 뒤 뜨거울 때 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-ojojowateryamfritters",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오조조(물얌 튀김)",
+  "summary_ko": "간 얌으로 만드는 나이지리아 튀김이에요. 아카라처럼 팝(오기)과 함께 먹거나 간식으로 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "얌",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고형 육수(스톡 큐브)",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "땅콩기름 또는 식물성 기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "얌의 껍질을 벗기고 썰어 물에 헹궈요.",
+   "썬 얌을 강판에 갈아요.",
+   "후추, 양파, 고형 육수, 소금을 넣고 모든 재료를 섞어요.",
+   "팬에 기름을 둘러 달궈요. 반죽을 조금씩 숟가락으로 떠 기름에 넣어요. 약 1분 튀긴 뒤 뒤집어 반대쪽도 황금빛 갈색이 될 때까지 익혀요.",
+   "뜨거울 때 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-okazisoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오카지 수프",
+  "summary_ko": "이그보 사람들의 전통 수프로 주로 나이지리아 남동부에서 먹어요. 아팡 수프와 매우 비슷하지만 걸쭉함이 달라요. 으깬 얌, 세모, 푸푸, 가리, 아크푸 같은 스왈로와 함께 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "모둠 고기",
+    "amount_ko": "적당량",
+    "note_ko": "조각으로 썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스톡피시(말린 대구)",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "말린 생선(드라이피시)",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "아치/우크포",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고형 육수(스톡 큐브)",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "총알고둥",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "마른 고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "오카지 잎",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "워터리프",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "고기, 스톡피시, 말린 생선을 삶아 따로 둬요.",
+   "아치를 갈아 따뜻한 물을 조금 섞어 따로 둬요.",
+   "냄비에 팜유를 얇게 두르고 달궈요. 양파를 넣고 몇 분 볶아요.",
+   "아치 페이스트를 넣고 거품이 일기 시작할 때까지 저어요.",
+   "고형 육수, 총알고둥, 고추, 건새우 가루, 고기, 스톡피시, 말린 생선을 넣어요. 뚜껑을 덮고 약 2분 익혀요.",
+   "오카지 잎을 넣고 몇 분 뭉근히 끓여요.",
+   "워터리프를 넣고 뚜껑을 덮어 2분 뭉근히 끓여요.",
+   "소금으로 간해 뜨거울 때 원하는 스왈로와 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-okohosoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오코호 수프",
+  "summary_ko": "나이지리아 중부 이도마족의 대표 전통 음식이에요. 전통 결혼식, 장례식, 생일 등 잔치에 자주 올라요. 보통 야생 고기로 만들고 으깬 얌과 함께 먹는 것이 좋으며, 기름 없이 끓이는 경우가 많아요.",
+  "ingredients": [
+   {
+    "name_ko": "고기(예: 그래스커터, 악어, 훈제 고기)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생 고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스톡피시 또는 말린 생선",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "오코호 막대",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "고기를 씻어 냄비에 넣어요.",
+   "고추와 양파를 매끈한 페이스트로 갈아요.",
+   "페이스트를 냄비에 넣고 몇 분 익힌 뒤 스톡피시와 말린 생선을 넣어요.",
+   "조미료 큐브와 팜유를 넣어요.",
+   "물을 잠기게 붓고 다시 익혀요.",
+   "오코호 막대를 긁어 절굿공이로 세게 쳐서 잘게 찢어요. 물을 잠기게 붓고 막대에서 우러난 액을 따라내요.",
+   "그 액을 고기 냄비에 붓고 잘 저으며 익혀요.",
+   "수프를 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-okpoogedeplantainmoimoi",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오크포 오게데(플랜틴 모이모이)",
+  "summary_ko": "아주 잘 익은 플랜틴으로 만드는 나이지리아 요리로, 플랜틴 모이모이라고도 해요.",
+  "ingredients": [
+   {
+    "name_ko": "아주 잘 익은 플랜틴",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "플랜틴 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "플랜틴, 플랜틴 가루, 양파, 건새우 가루를 물 조금과 함께 갈아요.",
+   "혼합물을 볼에 옮기고 소금과 팜유를 취향껏 섞어요.",
+   "혼합물을 라메킨이나 알루미늄 주머니 같은 틀에 나눠 담아요.",
+   "채운 틀을 끓는 물 위 찜기 바구니에 올려요. 굳을 때까지 쪄요.",
+   "커스터드, 오트밀, 삶은 옥수수 가루 죽(아카무)과 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-okragreenvegetablesoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오크라 녹색 채소 수프",
+  "summary_ko": "오크라와 다른 녹색 채소로 만드는 나이지리아 수프(스튜)예요. 아말라, 에바, 세모, 푸푸 같은 스왈로와 함께 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "토마토",
+    "amount_ko": "적당량",
+    "note_ko": "신선한 것",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고추",
+    "amount_ko": "적당량",
+    "note_ko": "신선한 것",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고형 육수(스톡 큐브)",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "오크라",
+    "amount_ko": "적당량",
+    "note_ko": "강판에 갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "나이지리아 호박잎",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "토마토와 고추를 함께 갈아 굵은 퓌레를 만들어요.",
+   "팬에 팜유를 얇게 두르고 달궈요. 토마토 고추 퓌레, 양파, 고형 육수를 넣고 몇 분 뭉근히 끓여요.",
+   "간 오크라와 호박잎을 넣고 몇 분 뭉근히 끓여요.",
+   "소금으로 입맛에 맞게 간해 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-okraplantainporridge",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오크라 플랜틴 죽",
+  "summary_ko": "덜 익은 플랜틴과 오크라로 만드는 쉬운 나이지리아 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "덜 익은 플랜틴",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 벗겨 깍둑썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생선",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고형 육수(스톡 큐브)",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "오크라",
+    "amount_ko": "적당량",
+    "note_ko": "강판에 갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우구 잎",
+    "amount_ko": "적당량",
+    "note_ko": "헹궈서 다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "냄비에 플랜틴을 넣고 물을 잠기게 부어 몇 분 뭉근히 끓여요.",
+   "생선, 고형 육수, 슬라이스한 양파를 넣어요.",
+   "팜유, 오크라, 우구 잎을 넣어요. 죽이 될 때까지 저어요.",
+   "몇 분 익히고 소금과 후추로 입맛에 맞게 간해요.",
+   "뜨거울 때 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-omisagwenigeriangroundnutsoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오미사그웨(나이지리아 땅콩 수프)",
+  "summary_ko": "나이지리아 에도주 사람들이 즐겨 먹는 땅콩 수프예요. 채소를 넣거나 빼도 되고 농도도 취향대로 조절해요. 전통적으로 비터리프를 넣지만 시금치로 바꿔도 돼요. 원하는 스왈로와 함께 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "아타 로도(스카치 보닛 또는 하바네로 고추)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "땅콩",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스톡피시(말린 대구)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우지자 씨",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "모둠 고기",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료(스톡 큐브)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "훈제 말린 생선",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "비터리프(쓴잎)",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "아타 로도를 갈아 페이스트로 만들어 따로 둬요.",
+   "생땅콩을 쓴다면 껍질을 벗기고 몇 분 볶아요.",
+   "볶은 땅콩을 매끈하게 갈아요. 스톡피시와 우지자 씨를 넣고 되직하게 갈아 따로 둬요.",
+   "냄비에 모둠 고기, 양파, 조미료 큐브를 넣어요. 물을 잠기게 붓고 끓여요.",
+   "건새우 가루, 고추 페이스트, 훈제 말린 생선을 넣어요. 고기가 부드러워질 때까지 익혀요.",
+   "고기를 작게 찢어요. 팜유를 넣고 끓여요.",
+   "땅콩 혼합물을 넣고 걸쭉해질 때까지 익혀요. 비터리프를 넣어요.",
+   "입맛에 맞게 간을 맞춰 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-orasoupi",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오라 수프 1",
+  "summary_ko": "오하 수프, 우하 수프라고도 하는 나이지리아 남동부의 수프예요. 비터리프 수프와 비슷하지만 오라 잎으로 만들어요. 연한 오라 잎은 계절 한정이고 비터리프는 연중 구해요. 채소 하나만 달라도 맛은 아주 달라요.",
+  "ingredients": [
+   {
+    "name_ko": "코코얌(에데 오페)",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "발효 로커스트빈(이루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생 고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고기",
+    "amount_ko": "적당량",
+    "note_ko": "깍둑썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 생선(드라이피시)",
+    "amount_ko": "적당량",
+    "note_ko": "헹궈서 뼈를 발라서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유 또는 팜 열매 페이스트",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "오하 잎",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우지자 잎",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "냄비에 코코얌을 담고 물을 잠기게 부어요. 끓여서 코코얌이 부드러워질 때까지 익혀요.",
+   "코코얌의 물기를 빼고 껍질을 벗긴 뒤 절구로 매끈하게 찧어요.",
+   "건새우 가루, 발효 로커스트빈, 고추를 함께 매끈한 페이스트로 갈아요.",
+   "냄비에 고기, 양파, 조미료 큐브, 소금을 넣어요. 물을 잠기게 붓고 끓여요. 고기가 부드러워질 때까지 익혀요.",
+   "말린 생선, 팜유, 고추 페이스트, 찧은 코코얌을 넣어요. 코코얌이 풀어지고 수프가 걸쭉해질 때까지 뭉근히 끓여요.",
+   "우지자 잎을 넣고 몇 분 익혀요.",
+   "오하 잎을 넣고 몇 분 뭉근히 끓여요.",
+   "원하는 스왈로와 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-otongsoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오통 수프",
+  "summary_ko": "나이지리아 동부 에픽족에게 인기 있는 수프로, 우구 잎, 우지자 잎, 오크라로 만들어요. 요루바의 일라 알라세포, 이그보의 오쿠루와 비슷해요.",
+  "ingredients": [
+   {
+    "name_ko": "오크라",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스카치 보닛 고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고기",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고형 육수(스톡 큐브)",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우지자 잎",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "이콩 우봉(우구 잎)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "오크라와 고추를 믹서로 갈아 퓌레로 만들어요.",
+   "고기를 간 양파, 고형 육수, 원하는 다른 양념과 함께 삶아요.",
+   "오크라 퓌레와 팜유를 조금 넣어요. 끓어오를 때까지 익혀요.",
+   "우지자 잎과 우구 잎을 넣고 저어요.",
+   "불에서 내려 2분 둬요.",
+   "소금으로 입맛에 맞게 간해 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-ovenigerianyammoimoi",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오베(나이지리아 얌 모이모이)",
+  "summary_ko": "얌으로 만드는 나이지리아의 대표적인 푸딩이에요.",
+  "ingredients": [
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "얌",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생선",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "땅콩기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "포장용 잎",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "후추를 갈아요. 얌은 껍질을 벗기고 헹궈 강판에 갈아요.",
+   "생선에서 불필요한 것을 제거하고 헹궈 몇 분 익혀요.",
+   "땅콩기름, 양파, 간 후추, 익힌 생선을 섞어 소스를 만들어요.",
+   "소스를 간 얌 위에 붓고 소금을 넣어 저어요.",
+   "혼합물을 포장용 잎으로 싸서 몇 분 삶아요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-palmoilstewwithmeatandfish",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "고기와 생선을 넣은 팜유 스튜",
+  "summary_ko": "나이지리아 요루바 사람들이 즐겨 먹는 인기 요리예요. 흰밥이나 얌과 함께 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "모둠 고기",
+    "amount_ko": "적당량",
+    "note_ko": "조각으로",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "코르 마기(고형 육수)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생 스카치 보닛 또는 하바네로 고추(아타 로도)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "붉은 파프리카(타타셰)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생 카이엔 고추(숌보)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "이루(발효 로커스트빈)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "훈제 판라 생선(에자 카이카)",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서 원하면 조각으로",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "삶은 달걀",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "깨끗한 냄비에 모둠 고기를 물 조금과 소금, 고형 육수로 간해 부드러워질 때까지 익혀요.",
+   "고추와 양파를 굵은 페이스트로 갈아요.",
+   "냄비에 팜유를 중불에서 달궈요. 슬라이스한 양파를 넣고 몇 분 볶아요.",
+   "고추 페이스트와 이루를 넣고 10분 익혀요.",
+   "건새우 가루를 조금 넣고 익힌 고기와 육수를 넣어요. 원하면 물을 더 넣어요.",
+   "판라 생선을 스튜에 넣어요. 몇 분 익힌 뒤 쓴다면 삶은 달걀을 넣어요.",
+   "스튜를 몇 분 더 익힌 뒤 불에서 내려요.",
+   "스튜를 흰밥과 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ }
+]

@@ -1,0 +1,1214 @@
+[
+ {
+  "id": "WB-friedpotatoslices",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "감자 슬라이스 튀김",
+  "summary_ko": "감자를 얇게 썰어 라드에 바삭하게 튀기는 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "큰 감자",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 벗겨서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "라드",
+    "amount_ko": "넉넉히",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "감자를 약 6mm 두께로 썰거나, 레몬 껍질을 벗기듯 빙글빙글 돌려 얇게 깎아요.",
+   "감자의 물기를 깨끗한 천으로 잘 닦아요.",
+   "깨끗한 팬에 라드를 넉넉히 넣고 중강불에서 달궈요.",
+   "뜨거운 라드에 감자를 넣고 계속 저으며 바삭해질 때까지 지져요.",
+   "감자를 건져 체에 밭쳐 여분의 기름을 빼요.",
+   "소금으로 입맛에 맞게 간해 뜨거울 때 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "GB",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-garumfermented",
+  "skip": true,
+  "skipReason": "소금 비율 등 안전 정보가 없는 생선 발효"
+ },
+ {
+  "id": "WB-gheeii",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "기 2",
+  "summary_ko": "무염 버터를 끓이고 달군 질그릇 조각과 수수 가루로 향을 입혀 정제하는 전통식 기(정제 버터)예요.",
+  "ingredients": [
+   {
+    "name_ko": "무염 버터",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "수수 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "포도나무나 히코리 같은 단단한 나무",
+    "amount_ko": "적당량",
+    "note_ko": "연기가 나게 달군 것",
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "소스팬에 버터를 약불에서 녹여요.",
+   "버터를 적당히 5분 끓여요.",
+   "깨끗한 깨진 질그릇 조각을 불에 올려 빨갛게 달궈요.",
+   "접시에 질그릇 조각과 같은 크기의 수수 가루를 놓아요.",
+   "달군 질그릇 조각을 접시의 수수 가루 위에 놓고 전체를 뒤집어 조각이 아래로 가게 해요.",
+   "접시에 남은 수수 가루는 버려요. 질그릇 조각을 녹인 버터 냄비에 넣고 뚜껑을 덮어요.",
+   "향이 배도록 질그릇 조각을 버터에 2~3분 둬요.",
+   "약불에서 끓이는 동안 버터를 걸러요. 모든 고형물을 걷어내고 유청이 증발하게 해요. 깨끗한 용기에 거른 버터를 담아요.",
+   "원하면 연기가 나는 나무 조각을 거른 버터에 넣어 훈연 향을 더해요.",
+   "서늘한 곳(식품 저장고, 지하 저장고 등)에 보관해요."
+  ],
+  "tips_ko": [
+   "구운 호로파 씨앗을 끓는 버터에 넣었다가 식히기 전에 씨앗을 걸러내기도 해요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": null,
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-grilledcheesesandwichii",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "그릴드 치즈 샌드위치 2",
+  "summary_ko": "바삭한 겉과 질척하지 않은 속이 좋은 치즈 토스트 샌드위치예요. 평소 점심으로 좋고 탄산음료나 토마토 수프와 잘 어울려요.",
+  "ingredients": [
+   {
+    "name_ko": "순한 체다 치즈",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "단단하고 수분이 적은 빵",
+    "amount_ko": "2장",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "치즈를 약 3mm 두께로 썰어요.",
+   "빵 두 장의 한쪽 면에 각각 버터를 발라요.",
+   "빵 한 장의 버터를 바르지 않은 면에 치즈를 덮어요. 빈틈이 있다면 가운데에 고르게 분산시켜요.",
+   "다른 빵 한 장을 버터 바른 면이 바깥으로 오게 덮어 샌드위치를 완성해요.",
+   "샌드위치를 샌드위치 아이언, 와플 팬, 햄버거용 그릴 같은 식은 양면 접촉 조리기구에 넣어요. 샌드위치를 데워요.",
+   "치즈가 모두 녹고 겉이 중간 정도 짙은 갈색으로 바삭해지면 꺼내요.",
+   "바로 먹어요. 내려놓아야 한다면 겉이 눅눅해지지 않게 데운 접시나 느슨한 종이 타월을 써요."
+  ],
+  "tips_ko": [
+   "수분이 적은 치즈를 써요. 치즈 포장에는 지방, 단백질, 총 무게가 표시되는데 표시되지 않은 부분을 수분으로 보고 수분이 적은 치즈를 골라요. 같은 무게당 단백질이면 지방이 가장 높은 것, 같은 지방이면 단백질이 가장 높은 것을 골라요.",
+   "멀티그레인 빵이 잘 어울려요. 사워도우와 잉글리시 토스트용 빵도 괜찮아요.",
+   "비교적 마른 참치, 베이컨, 파스트라미를 넣어도 좋아요. 익힌 뒤 샌드위치를 벌려 사워크라우트, 피클, 스위트 칠리 소스를 넣어도 돼요.",
+   "굽기 전에 치즈 위에 우스터소스를 조금 뿌려도 잘 어울려요.",
+   "빵 겉면에 버터나 마가린 대신 마요네즈를 바르면 더 새콤해요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-harrisa",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "하리사",
+  "summary_ko": "모로코, 튀니지, 알제리 등 북아프리카 요리에 쓰는 아주 매운 고추 페이스트예요.",
+  "ingredients": [
+   {
+    "name_ko": "고추",
+    "amount_ko": "적당량",
+    "note_ko": "꼭지와 씨 제거",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "올리브유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "커민",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "시나몬",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고수",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "캐러웨이",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "모든 재료를 함께 갈아 매끈한 페이스트로 만들어요.",
+   "바로 쓰거나 냉장고에 보관해요."
+  ],
+  "tips_ko": [
+   "마요네즈와 섞으면 닭고기와 익힌 고기, 특히 양고기에 잘 어울리는 곁들임이 돼요. 조금만 써서 마리네이드로 쓰거나 요거트와 함께 소스로 내도 돼요.",
+   "페이스트 위에 올리브유를 조금 덮어 두면 몇 달 보관하며 더 깊은 맛이 나요. 습하거나 눅눅한 곳에 보관하지 않아요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "TN",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-homemadeorangejuice",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "수제 오렌지 주스",
+  "summary_ko": "오렌지를 믹서로 갈아 걸러 만드는 신선한 주스예요.",
+  "ingredients": [
+   {
+    "name_ko": "오렌지",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물 또는 얼음",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "칼로 오렌지의 껍질과 속껍질을 벗겨요. 작은 칼로 반으로 잘라 씨를 모두 빼요. 더 작게 썰어 믹서에 넣어요.",
+   "믹서에 설탕 1큰술과 얼음이나 물을 넣어요. 아주 매끈해질 때까지 여러 번 돌려요.",
+   "혼합물을 걸러요. 거른 오렌지 주스를 유리잔에 따라요.",
+   "차갑게 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DRINK",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-igbouhahinigerianroastedbambaranuts",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "이그보 아히(나이지리아 구운 밤바라 땅콩)",
+  "summary_ko": "나이지리아 티브족이 주로 먹는 바삭한 간식이에요.",
+  "ingredients": [
+   {
+    "name_ko": "밤바라 땅콩",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": "갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "밤바라 땅콩을 헹궈 소금으로 입맛에 맞게 간해요.",
+   "간 후추를 밤바라 땅콩에 섞어요.",
+   "후추를 묻힌 밤바라 땅콩을 부드러워질 때까지 구워요.",
+   "플랜틴이나 구운 옥수수와 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-italianseasoning",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "이탈리안 시즈닝",
+  "summary_ko": "바질, 오레가노, 로즈메리, 타임, 마늘 가루, 세이지, 고수 등을 섞은 말린 허브 혼합물이에요. 레시피와 제조사마다 구성이 달라요.",
+  "ingredients": [
+   {
+    "name_ko": "바질",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마조람",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "오레가노",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "붉은 고추 플레이크",
+    "amount_ko": "적당량",
+    "note_ko": "굵게 부순 것",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "로즈메리",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "세이지",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "세이보리",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "타임",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "잘 섞거나 푸드 프로세서에서 약 1분 돌려요.",
+   "밀폐 용기에 보관해요."
+  ],
+  "tips_ko": [
+   "처음에는 같은 양으로 시작해 취향에 맞게 조절해요.",
+   "바질, 마조람, 오레가노, 세이지는 필수로 보고 나머지 향신료는 모두 선택이에요.",
+   "필요한 만큼만 만들고 약 1년 뒤에는 버려요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "IT",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-japanesepickledplumsumeboshi",
+  "skip": true,
+  "skipReason": "재료 분량과 소금 비율이 없어 절임을 안전하게 따라 할 수 없음"
+ },
+ {
+  "id": "WB-jhilinganepalesericefritters",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "질링가(네팔식 쌀 튀김)",
+  "summary_ko": "축제 때 특히 인기 있는 네팔 전통 음식으로, 아주 바삭해서 모든 연령대가 좋아해요. 뉴와르, 구릉, 마가르 등 여러 민족이 즐겨요.",
+  "ingredients": [
+   {
+    "name_ko": "쌀가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식용 색소",
+    "amount_ko": "적당량",
+    "note_ko": "여러 색을 내려고",
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "깊은 냄비에 물을 끓여요.",
+   "끓는 물에 필요한 양의 쌀가루와 식용 색소를 나무 숟가락으로 계속 저으며 천천히 넣어요. 기(정제 버터)를 넣지 않는 것 말고는 딘도를 만드는 과정과 같아요. 가루와 물의 균형과 농도가 알맞아야 해요.",
+   "익으면 반죽을 아주 얇은 띠를 만들 수 있는 국수 기계에 통과시켜요.",
+   "반죽 띠를 동그라미 모양으로 빚어요. 햇볕에 며칠 두어 말리고 굳혀요.",
+   "고르게 굳으면 식물성 기름에 튀겨요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NP",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-lamington",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "라밍턴",
+  "summary_ko": "스펀지 케이크(전통적으로는 버터 케이크)를 네모로 잘라 초콜릿이나 딸기 아이싱을 입히고 코코넛을 묻힌 디저트예요.",
+  "ingredients": [
+   {
+    "name_ko": "스펀지 케이크",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "초콜릿 아이싱",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "코코넛 가루(데시케이티드)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "스펀지 케이크를 원하는 모양(보통 5~7cm 정육면체)으로 잘라요.",
+   "평평한 쟁반에 코코넛 가루를 고르게 깔아요.",
+   "스펀지 케이크 조각을 초콜릿 아이싱에 담가요.",
+   "바로 코코넛에 굴리거나 위에 코코넛을 뿌려요.",
+   "따로 두어 마르고 굳게 해요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "AU",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-leafmasala",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "리프 마살라",
+  "summary_ko": "향긋한 허브와 향신료를 섞어 순한 카레를 만드는 케이프 말레이 요리의 필수 혼합 향신료예요.",
+  "ingredients": [
+   {
+    "name_ko": "고수",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "강황",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고춧가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "펜넬",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "커민",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "정향",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "시나몬",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "커리 잎",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "카다멈",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "피멘토(올스파이스)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팔각",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "월계수 잎",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "모든 재료를 함께 섞어요.",
+   "해당 레시피 안내대로 써요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "ZA",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-mashedpotatoes",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "매시드 포테이토",
+  "summary_ko": "삶은 감자를 체에 내려 버터와 우유를 섞어 만드는 으깬 감자예요.",
+  "ingredients": [
+   {
+    "name_ko": "감자",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "적당량",
+    "note_ko": "감자 450g당 약 14g",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우유",
+    "amount_ko": "적당량",
+    "note_ko": "감자 450g당 1큰술",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "감자를 부드러워질 때까지 삶아 물기를 빼요.",
+   "뜨거울 때 감자를 체에 문질러 깨끗한 팬에 내려요.",
+   "감자 450g당 버터 약 14g과 우유 1큰술을 섞어요. 너무 질지 않게 해요.",
+   "뜨거울 때 내요."
+  ],
+  "tips_ko": [
+   "양파 매시드 포테이토는 삶은 양파를 체에 내려 감자와 섞어요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "GB",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-mustarddip",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "머스터드 딥",
+  "summary_ko": "딥이나 버터, 플레인 마요네즈 대신 바르는 스프레드로 쓰는 머스터드 딥이에요.",
+  "ingredients": [
+   {
+    "name_ko": "디종 머스터드",
+    "amount_ko": "½컵(120ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마요네즈",
+    "amount_ko": "¼컵(60ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "시판 호스래디시",
+    "amount_ko": "1큰술",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "모든 재료를 섞어요.",
+   "냉장 보관하고 며칠 안에 먹어요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigerianbitterleafsoupi",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 비터리프 수프 1",
+  "summary_ko": "이그보어로 오페 오누구부라고 하는 나이지리아 수프예요. 신장 기능을 돕고 변비를 줄인다고 알려져 있어요.",
+  "ingredients": [
+   {
+    "name_ko": "파프리카",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서 씨를 제거해서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 벗겨서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "비터리프(쓴잎)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "모둠 고기",
+    "amount_ko": "적당량",
+    "note_ko": "헹궈서 조각으로",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스톡피시(말린 대구)",
+    "amount_ko": "적당량",
+    "note_ko": "헹궈서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생강 페이스트",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "적당량",
+    "note_ko": "으깨서",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "마기(고형 육수)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "훈제 말린 생선",
+    "amount_ko": "적당량",
+    "note_ko": "헹궈서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "에구시 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양념",
+    "amount_ko": "적당량",
+    "note_ko": "원하는 대로",
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "파프리카, 토마토, 양파를 함께 갈아 매끈한 페이스트를 만들어요.",
+   "비터리프를 헹궈요. 소금을 문질러 쓴맛이 빠질 때까지 계속 씻어요. 비터리프 물에서 거품이 나는데, 옷을 빨듯 충분히 씻어 없애요.",
+   "깨끗한 냄비에 고기와 스톡피시를 담아요. 쓴다면 생강과 마늘도 넣어요. 소금과 마기로 간해요.",
+   "고기와 생선이 잠기게 물을 붓고 아주 부드러워질 때까지 삶아요. 고기를 건지고 고기 육수는 남겨 둬요.",
+   "냄비에 팜유를 불에 올려 달궈요. 다진 양파를 넣고 부드러워질 때까지 몇 분 볶아요.",
+   "양파에 간 고추 페이스트, 고기 육수, 건새우 가루, 소금, 원하는 양념을 넣어요. 뚜껑을 덮고 약 13분 끓여요.",
+   "씻은 비터리프를 넣어요. 뚜껑을 덮고 조금 쪄요.",
+   "에구시 가루를 넣어 수프를 걸쭉하게 하고 훈제 생선 약간과 익힌 고기, 생선을 넣어요. 뚜껑을 덮고 약 8분 끓여요.",
+   "불에서 내려 원하는 스왈로와 함께 내요."
+  ],
+  "tips_ko": [
+   "원하면 고기를 수프에 넣기 전에 땅콩기름에 튀겨도 돼요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigerianboiledfish",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 삶은 생선",
+  "summary_ko": "많은 나이지리아 수프의 주재료이고, 쌀과 콩, 볶음밥, 졸로프 라이스 같은 요리에도 곁들여요.",
+  "ingredients": [
+   {
+    "name_ko": "신선한 생선",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "한 꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "생선을 알맞은 크기로 잘라 깨끗이 씻어요. 생선 속의 불필요한 것을 제거해요.",
+   "생선을 냄비에 담고 물을 잠기게 부어 소금 한 꼬집을 넣어요.",
+   "익되 부드러움이 남을 때까지 몇 분 삶아요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigerianbreadrolls",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 빵 롤",
+  "summary_ko": "우유, 달걀, 버터를 넣어 풍미를 더한 나이지리아식 롤빵이에요.",
+  "ingredients": [
+   {
+    "name_ko": "중력분",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "이스트",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "볼에 밀가루, 설탕, 소금을 섞어요.",
+   "달걀과 버터를 넣고 고르게 섞어요.",
+   "이스트와 우유를 섞어 거품이 일 때까지 둬요. 밀가루 혼합물에 넣고 되직한 반죽이 될 때까지 섞어요.",
+   "반죽을 약 8분 치대요. 반죽을 볼에 다시 담고 얇은 랩으로 덮어 따뜻한 곳에서 약 1시간, 부피가 2배가 될 때까지 발효해요.",
+   "반죽을 가능한 한 매끈한 작은 공 모양으로 빚어요.",
+   "롤을 베이킹 팬에 나란히 놓아요. 푼 달걀을 발라요.",
+   "175°C에서 약 30분, 황금빛 갈색이 되고 속까지 익을 때까지 구워요.",
+   "식힌 뒤 팬에서 꺼내 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "BREAD",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigeriancaramelizedcoconut",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 캐러멜 코코넛",
+  "summary_ko": "라고스와 베닌 길거리에서 흔한 쫄깃하고 맛있는 코코넛 캔디예요. 그대로 먹거나 아이스크림 토핑으로 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "신선한 통 코코넛",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "슈거 파우더",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "코코넛을 조심해서 깨 즙을 따로 받아 둬요.",
+   "껍데기에서 코코넛 과육을 꺼내 작고 얇은 조각으로 갈아요.",
+   "냄비에 코코넛 즙과 설탕을 섞어요. 간 코코넛을 넣고 저어요.",
+   "코코넛이 겨우 잠길 만큼 물을 넣어요.",
+   "계속 저으며 끓여요.",
+   "약불로 줄이고 코코넛 조각이 갈색이 되며 캐러멜화되기 시작할 때까지 계속 저어요.",
+   "불에서 내려 식혀요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigeriancocopops",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 코코팝스",
+  "summary_ko": "몇 분 안에 만들 수 있는 아침 메뉴예요.",
+  "ingredients": [
+   {
+    "name_ko": "따뜻한 물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "코코팝스 시리얼",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "그릇에 물을 부어요.",
+   "코코팝스를 넣고 우유를 넣어 저어요.",
+   "따뜻하게 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-nigeriancoconutfriedricewithshrimpandliver",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나이지리아 새우 간 코코넛 볶음밥",
+  "summary_ko": "코코넛 오일과 코코넛 밀크로 만드는 밥 요리예요. 집에서 쉽게 만들 수 있고 나이지리아 식당에서도 흔히 볼 수 있어요.",
+  "ingredients": [
+   {
+    "name_ko": "쌀",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "코코넛 오일",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "타임",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생강",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "코코넛 밀크",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "닭 육수",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "월계수 잎",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고형 육수(스톡 큐브)",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "나이지리아 카레 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": "새우용 검은 후추",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "파프리카 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "새우",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 벗겨 손질한 신선한 것",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소 간",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "당근",
+    "amount_ko": "적당량",
+    "note_ko": "썰어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스위트콘",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "파프리카",
+    "amount_ko": "적당량",
+    "note_ko": "깍둑썰기",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "쌀을 깨끗이 씻어 물기를 빼요.",
+   "프라이팬에 코코넛 오일을 얇게 두르고 달궈요. 다진 양파를 넣고 3분 볶아요. 마늘과 타임을 넣어 몇 초 볶아요.",
+   "볶은 양파에 쌀을 넣고 5분 볶아요. 생강을 넣고 다시 볶아요.",
+   "코코넛 밀크, 닭 육수, 월계수 잎, 고형 육수, 카레 가루, 후추, 소금을 넣어요. 약 15분 익힌 뒤 따로 둬요.",
+   "새우에 검은 후추, 파프리카 가루, 소금을 버무려요.",
+   "프라이팬에 기름을 얇게 두르고 달궈요. 새우를 넣고 익혀 따로 둬요.",
+   "새우를 익힌 같은 팬에 코코넛 오일을 얇게 두르고 달궈요. 다진 양파를 넣고 3분 익혀요. 소 간, 당근, 스위트콘, 후추를 넣고 속까지 익혀요.",
+   "밥, 새우, 익힌 채소를 포함해 모든 재료를 한 냄비에 넣고 잘 저어 섞어요. 몇 분 더 익혀요.",
+   "샐러드, 코울슬로, 음료와 함께 뜨겁게 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "RICE",
+  "adultOnly": false
+ }
+]

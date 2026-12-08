@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Kamera yalnızca yemeğinizin fotoğrafını çekerken veya ürün barkodu okurken kullanılır.",
+    "NSPhotoLibraryUsageDescription": "Fotoğraf arşiviniz yalnızca bitmiş yemeğinizin fotoğrafını seçerken açılır.",
+    "NSMicrophoneUsageDescription": "Mikrofon yalnızca pişirme modunda \"sonraki\" ve \"zamanlayıcı\" gibi sözcükleri tanımak için kullanılır.",
+    "NSSpeechRecognitionUsageDescription": "Pişirme modunda, ellerinizi kullanmadan sonraki adıma geçebilmeniz için konuşmanız yazıya dönüştürülür."
+  }
+}

@@ -3,7 +3,7 @@ import { StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { won, t } from "@sotdam/shared";
 import { errorMessage } from "@/lib/api";
-import { attributionRecipeId, cartTotal, removeFromCart, restoreCartItem, setQty, useCart, type CartItem } from "@/lib/cart";
+import { attributionRecipeId, cartTotal, removeFromCart, restoreCartItem, setQty, useCart, MARKET_SELLER, type CartItem } from "@/lib/cart";
 import { runCheckout } from "@/lib/checkout";
 import { requireLogin, useUser } from "@/lib/session";
 import { useCouponPicker } from "@/ui/V4";
@@ -75,7 +75,7 @@ export default function Cart() {
                 {i.title}
               </Text>
               <Text variant="caption" color={p.muted}>
-                {i.seller} · {won(i.priceKrw)}
+                {i.seller === MARKET_SELLER ? t(i.seller) : i.seller} · {won(i.priceKrw)}
               </Text>
               <View style={styles.qty}>
                 <IconButton icon="remove" label={t("하나 빼기")} onPress={() => (i.qty > 1 ? setQty(i.productId, i.qty - 1) : remove(i))} />

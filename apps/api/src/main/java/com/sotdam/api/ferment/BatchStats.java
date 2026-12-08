@@ -16,8 +16,14 @@ import java.util.Map;
 public final class BatchStats {
     private BatchStats() {}
 
+    /**
+     * trendText·tempWarning은 한국어 문장, 나머지 *Code·숫자는 다른 언어 화면이 직접 문장을 만들 때 쓴다.
+     * trendCode: NO_DATA_NONE(비중 기록 없음) · NO_DATA_ONE(1번) · ACTIVE · SLOWING · STABLE · STALLED
+     * tempWarningCode: TOO_COLD · TOO_HOT (경고 없으면 null), tempMin·tempMax: 권장 온도 범위
+     */
     public record Stats(Double abvEstimate, Double attenuationPct, Boolean sugarBreakReached, String trend, String trendText,
-                        Double lastTempC, String tempWarning) {}
+                        Double lastTempC, String tempWarning, String trendCode, Double pointsPerDay, String tempWarningCode,
+                        Double tempMin, Double tempMax) {}
 
     /** 종류별 권장 온도(°C) — 일반적인 가정 발효 범위 */
     static final Map<String, double[]> TEMP_RANGE = Map.ofEntries(
@@ -55,9 +61,11 @@ public final class BatchStats {
             sugar = sugarBreak(og, current, targetFg != null ? targetFg : 1.0);
         }
 
-        String trend, text;
+        String trend, text, trendCode;
+        Double ppd = null;
         if (grav.size() < 2) {
             trend = "NO_DATA";
+            trendCode = grav.isEmpty() ? "NO_DATA_NONE" : "NO_DATA_ONE";
             text = grav.isEmpty() ? "비중을 두 번 이상 기록하면 발효 흐름을 알려 드려요" : "한 번 더 비중을 재면 발효가 잘 되는지 알려 드려요";
         } else {
             List<FermentBatch.Log> recent = grav.subList(Math.max(0, grav.size() - 3), grav.size());
@@ -65,22 +73,26 @@ public final class BatchStats {
             double hours = Math.max(1, Duration.between(Instant.parse(a.at()), Instant.parse(b.at())).toMinutes() / 60.0);
             double pointsPerDay = (a.gravity() - b.gravity()) * 1000 / (hours / 24.0);
             double nearEnd = (targetFg != null ? targetFg : 1.010) + 0.002;
+            ppd = Math.round(pointsPerDay * 10) / 10.0;
             if (pointsPerDay >= 2) { trend = "ACTIVE"; text = "활발하게 발효되고 있어요. 단맛이 하루에 " + fmt(pointsPerDay) + "포인트씩 줄고 있어요"; }
             else if (pointsPerDay >= 0.5) { trend = "SLOWING"; text = "발효가 느려지고 있어요. 곧 끝나 가는 신호일 수 있어요"; }
             else if (b.gravity() <= nearEnd || (att != null && att >= 70)) { trend = "STABLE"; text = "비중이 거의 변하지 않아요. 발효가 끝난 것 같아요. 하루 이틀 더 재서 같으면 걸러도 돼요"; }
             else { trend = "STALLED"; text = "아직 단맛이 남았는데 발효가 멈춘 것 같아요. 따뜻한 곳(권장 온도)으로 옮기고 살살 저어 보세요"; }
+            trendCode = trend;
         }
 
         Double lastTemp = null;
         for (FermentBatch.Log l : logs) if (l.tempC() != null) lastTemp = l.tempC();
-        String warning = null;
+        String warning = null, warningCode = null;
         double[] range = TEMP_RANGE.get(kind);
         if (lastTemp != null && range != null && (lastTemp < range[0] || lastTemp > range[1])) {
             String name = KIND_NAME.getOrDefault(kind, "발효");
             warning = "지금 " + fmt(lastTemp) + "°C예요. " + name + "은(는) 보통 " + fmt(range[0]) + "~" + fmt(range[1]) + "°C에서 잘 돼요. "
                     + (lastTemp < range[0] ? "너무 차가우면 발효가 느려지거나 멈춰요" : "너무 따뜻하면 시큼하거나 이상한 냄새가 날 수 있어요");
+            warningCode = lastTemp < range[0] ? "TOO_COLD" : "TOO_HOT";
         }
-        return new Stats(abv, att, sugar, trend, text, lastTemp, warning);
+        return new Stats(abv, att, sugar, trend, text, lastTemp, warning, trendCode, ppd, warningCode,
+                range == null ? null : range[0], range == null ? null : range[1]);
     }
 
     static String fmt(double d) {

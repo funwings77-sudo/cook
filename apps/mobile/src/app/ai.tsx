@@ -19,7 +19,7 @@ import { Sheet } from "@/ui/Sheet";
 import { Text } from "@/ui/Text";
 import { fonts, glass, r5, size, skyBg, space, usePalette } from "@/ui/theme";
 import { goBack, IconCircle, ListRow } from "@/ui/V5";
-import { t, tk } from "@sotdam/shared";
+import { hasIntent, minutesIn, nutritionSourceLabel, stripIntentWords, t, tk } from "@sotdam/shared";
 
 /**
  * AI 대화 화면(/ai, DESIGN.md 12.2): 뒤로 + 둥근 ✦ + "솥담 AI" + 초록 점 "대화 가능" + ⋯ →
@@ -45,12 +45,13 @@ type Msg =
 
 type Suggest = { key: string; label: string; icon: keyof typeof Ionicons.glyphMap; ask: string };
 const SUGGESTS: Suggest[] = [
-  { key: "pantry", label: tk("냉장고 재료로 만들기"), icon: "basket-outline", ask: "냉장고 재료로 만들 수 있는 요리" },
-  { key: "quick", label: tk("15분 안에 저녁"), icon: "timer-outline", ask: "15분 안에 만드는 요리" },
-  { key: "light", label: tk("가벼운 한 끼"), icon: "leaf-outline", ask: "가벼운 한 끼 추천" },
-  { key: "storage", label: tk("남은 음식 보관법"), icon: "snow-outline", ask: "남은 음식 보관법" },
-  { key: "reheat", label: tk("다시 데우는 법"), icon: "flame-outline", ask: "다시 데우는 법" },
-  { key: "sub", label: tk("대체 재료 찾기"), icon: "swap-horizontal-outline", ask: "대체 재료" },
+  // ask: 한국어 원문은 낱말 알아듣기(answer)에 그대로 쓰고, 말풍선에는 번역된 글자를 보여 준다(웹 AiChat과 같음)
+  { key: "pantry", label: tk("냉장고 재료로 만들기"), icon: "basket-outline", ask: tk("냉장고 재료로 만들 수 있는 요리") },
+  { key: "quick", label: tk("15분 안에 저녁"), icon: "timer-outline", ask: tk("15분 안에 만드는 요리") },
+  { key: "light", label: tk("가벼운 한 끼"), icon: "leaf-outline", ask: tk("가벼운 한 끼 추천") },
+  { key: "storage", label: tk("남은 음식 보관법"), icon: "snow-outline", ask: tk("남은 음식 보관법") },
+  { key: "reheat", label: tk("다시 데우는 법"), icon: "flame-outline", ask: tk("다시 데우는 법") },
+  { key: "sub", label: tk("대체 재료 찾기"), icon: "swap-horizontal-outline", ask: tk("대체 재료") },
 ];
 
 let seq = 1;
@@ -175,31 +176,32 @@ export default function AiChatScreen() {
     const info = await lookup(name);
     bot(
       info
-        ? { text: t("{name} 대신 쓸 재료예요.", { name: info.name }), subs: info.substitutes, source: info.source ? `${t("재료 사전")} · ${info.source}` : t("재료 사전") }
+        ? { text: t("{name} 대신 쓸 재료예요.", { name: info.name }), subs: info.substitutes, source: info.source ? `${t("재료 사전")} · ${nutritionSourceLabel(info.source)}` : t("재료 사전") }
         : { text: t("재료 사전에서 '{name}'을(를) 찾지 못했어요. 다른 이름으로 써 볼까요?", { name }) },
     );
   };
 
   /** 자유 질문: 낱말로 주제를 고르고, 남은 말은 재료·요리 이름으로 본다. */
   const answer = async (text: string) => {
-    const name = text
-      .replace(/(보관법?|보관|대체\s*재료|대체|대신|뭘로|다시|데우는\s*법|데우기|데우|어떻게|해요|하나요|알려\s*줘|추천|\?|은|는|을|를)/g, " ")
+    const name = stripIntentWords(
+      text.replace(/(보관법?|보관|대체\s*재료|대체|대신|뭘로|다시|데우는\s*법|데우기|데우|어떻게|해요|하나요|알려\s*줘|추천|\?|은|는|을|를)/g, " "),
+    )
       .trim()
       .split(/\s+/)[0];
-    if (/냉장고|가진\s*재료|남은\s*재료|있는\s*재료|만들\s*수\s*있는|뭐\s*만들|뭘\s*만들/.test(text)) return cookable();
-    if (/데우/.test(text)) return bot({ text: t("다시 데울 때는 이렇게 해요."), lines: REHEAT[recipe?.category ?? "COOKING"]?.map((x) => t(x)) });
-    if (/보관/.test(text)) return storage(name || undefined);
-    if (/대체|대신|없으면|없어/.test(text)) {
+    if (/냉장고|가진\s*재료|남은\s*재료|있는\s*재료|만들\s*수\s*있는|뭐\s*만들|뭘\s*만들/.test(text) || hasIntent(text, "leftover")) return cookable();
+    if (/데우/.test(text) || hasIntent(text, "reheat")) return bot({ text: t("다시 데울 때는 이렇게 해요."), lines: REHEAT[recipe?.category ?? "COOKING"]?.map((x) => t(x)) });
+    if (/보관/.test(text) || hasIntent(text, "store")) return storage(name || undefined);
+    if (/대체|대신|없으면|없어/.test(text) || hasIntent(text, "substitute")) {
       if (name) return substitute(name);
       if (recipe) return bot({ text: t("어떤 재료가 없나요? 눌러서 골라 주세요."), pickFrom: recipe.ingredients.map((i) => i.name) });
       return bot({ text: t("없는 재료 이름을 써 주세요. 예: 버터 대체") });
     }
-    const min = text.match(/(\d+)\s*분/);
-    if (min || /빨리|빠른|간단/.test(text)) {
-      const m = min ? Number(min[1]) : 15;
+    const min = minutesIn(text);
+    if (min || /빨리|빠른|간단/.test(text) || hasIntent(text, "quick")) {
+      const m = min ?? 15;
       return search({ maxMinutes: m, sort: "POPULAR" }, t("{n}분 안에 만들 수 있는 요리예요.", { n: m }), t("{n}분 안에 만드는 요리를 찾지 못했어요.", { n: m }));
     }
-    if (/가벼운|다이어트|저칼로리|칼로리|담백/.test(text)) {
+    if (/가벼운|다이어트|저칼로리|칼로리|담백/.test(text) || hasIntent(text, "light")) {
       return search({ sort: "KCAL_ASC" }, t("1인분 열량이 낮은 요리부터 골랐어요."), t("가벼운 요리를 찾지 못했어요."));
     }
     // 재료 이름이면 사전(보관·대체) + 그 재료로 만드는 요리
@@ -216,7 +218,7 @@ export default function AiChatScreen() {
         text: found.length ? t("'{key}'(으)로 찾은 요리예요.", { key }) : t("{name}에 대해 알려 드릴게요.", { name: info!.name }),
         recipes: found,
         lines: info ? [...info.storage.slice(0, 1).map((s) => t("보관: {text}", { text: s })), ...info.substitutes.slice(0, 2).map((s) => `${t("대신: {name}", { name: s.name })}${s.ratio ? ` (${s.ratio})` : ""}`)] : undefined,
-        source: info ? (info.source ? `${t("재료 사전")} · ${info.source}` : t("재료 사전")) : undefined,
+        source: info ? (info.source ? `${t("재료 사전")} · ${nutritionSourceLabel(info.source)}` : t("재료 사전")) : undefined,
         more: info ? { label: t("재료 자세히 보기"), onPress: () => router.push({ pathname: "/ingredients/[slug]", params: { slug: info.slug } }) } : undefined,
       });
     }
@@ -231,12 +233,13 @@ export default function AiChatScreen() {
     });
   };
 
-  const send = async (raw: string) => {
+  /** shown: 말풍선에 보일 글(없으면 raw). 추천 칩은 한국어 원문으로 알아듣고 화면 언어로 보여 준다 */
+  const send = async (raw: string, shown?: string) => {
     const text = raw.trim();
     if (!text || busy) return;
     haptic.tap();
     setQ("");
-    push({ role: "user", text });
+    push({ role: "user", text: shown ?? text });
     setBusy(true);
     try {
       await answer(text);
@@ -305,7 +308,9 @@ export default function AiChatScreen() {
                   key={s.key}
                   onPress={() => {
                     setChosen(s.key);
-                    void send(s.key === "sub" && recipe ? `${recipe.title} 대체 재료` : s.ask);
+                    void (s.key === "sub" && recipe
+                      ? send(`${recipe.title} 대체 재료`, t("{title} 대체 재료", { title: recipe.title }))
+                      : send(s.ask, t(s.ask)));
                   }}
                   disabled={busy}
                   accessibilityRole="button"
@@ -330,7 +335,7 @@ export default function AiChatScreen() {
                 </Text>
               </View>
             ) : (
-              <BotAnswer key={m.id} m={m} onOpen={openRecipe} onPick={(n) => void send(`${n} 대체`)} />
+              <BotAnswer key={m.id} m={m} onOpen={openRecipe} onPick={(n) => void send(`${n} 대체`, t("{name} 대체", { name: n }))} />
             ),
           )}
           {busy ? (

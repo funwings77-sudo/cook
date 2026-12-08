@@ -139,7 +139,7 @@ public class CommunityService {
         if (expertRequested) {
             String category = PublicUsers.categoryOf(board);
             communityRecipes.expertIds(category).stream().filter(id -> id != uid).limit(50).forEach(id ->
-                    notifications.notify(id, "EXPERT_QUESTION", "전문가 상담 질문이 왔어요", "'" + ti + "' · 48시간 안에 답변해 주세요", "/studio/expert-questions"));
+                    notifications.notify(id, "EXPERT_QUESTION", "전문가 상담 질문이 왔어요", null, "'{title}' · 48시간 안에 답변해 주세요", NotificationService.p("title", ti), "/studio/expert-questions"));
         }
         return view(t);
     }
@@ -157,7 +157,7 @@ public class CommunityService {
         t.setAnswerCount(t.getAnswerCount() + 1);
         t.setUpdatedAt(Instant.now());
         if (t.getAuthorId() != uid)
-            notifications.notify(t.getAuthorId(), "NEW_ANSWER", "질문에 답변이 달렸어요", "'" + t.getTitle() + "'", "/community/threads/" + t.getId());
+            notifications.notify(t.getAuthorId(), "NEW_ANSWER", "질문에 답변이 달렸어요", null, "'{title}'", NotificationService.p("title", t.getTitle()), "/community/threads/" + t.getId());
         return new AnswerView(a.getId(), publicUsers.of(uid, PublicUsers.categoryOf(t.getBoard())), a.getBody(), a.getCreatedAt().toString(), false, 0, false);
     }
 
@@ -172,7 +172,7 @@ public class CommunityService {
         t.setAcceptedAnswerId(a.getId());
         t.setStatus("ANSWERED");
         t.setUpdatedAt(Instant.now());
-        notifications.notify(a.getAuthorId(), "ANSWER_ACCEPTED", "답변이 채택됐어요", "'" + t.getTitle() + "'", "/community/threads/" + t.getId());
+        notifications.notify(a.getAuthorId(), "ANSWER_ACCEPTED", "답변이 채택됐어요", null, "'{title}'", NotificationService.p("title", t.getTitle()), "/community/threads/" + t.getId());
         String category = PublicUsers.categoryOf(t.getBoard());
         if (publicUsers.isExpert(a.getAuthorId(), category)) creditExpert(uid, a.getAuthorId(), t, category);
     }

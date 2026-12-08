@@ -227,6 +227,7 @@ public class PublicRecipeImporter {
             r.setNutrition(null); // 예전에 넣은 공식값이 원본에서 빠졌으면 지운다(저장 훅이 다시 추정)
         }
         r.setCoverUrl(it.cover() == null || it.cover().isBlank() ? null : filesBase + it.cover());
+        r.setCoverCredit(coverCredit(it));
         r.setAccessType("FREE");
         r.setPriceKrw(null);
         r.setVerified(false); // 전문가 검수 표시는 하지 않는다(출처 표시로 대신)
@@ -372,5 +373,29 @@ public class PublicRecipeImporter {
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    /** 참고 사진을 둘 수 있는 서버 사진 폴더 → 원본 주소(이 주소로 시작해야 함) · 표시할 사이트 이름 */
+    private record CoverSite(String folder, String sourcePrefix, String site) {}
+    private static final List<CoverSite> COVER_SITES = List.of(
+            new CoverSite("/seed/public/commons/", "https://commons.wikimedia.org/", "Wikimedia Commons"),
+            new CoverSite("/seed/public/maff-trad/", "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/", "農林水産省「にっぽん伝統食図鑑」"),
+            new CoverSite("/seed/public/yamanashi/", "https://www.pref.yamanashi.jp/", "山梨県「特選やまなしの食」"));
+
+    /** 참고 사진 출처: 사진이 서버 안 공용 사진 폴더에 있고 원본 주소가 그 폴더의 출처(위키미디어 · 농림수산성 · 야마나시현)일 때만(다른 주소는 버린다) */
+    static RecipeDtos.CoverCredit coverCredit(PublicRecipeFile.Item it) {
+        var c = it.coverCredit();
+        if (c == null || it.cover() == null) return null;
+        CoverSite cs = COVER_SITES.stream().filter(s -> it.cover().startsWith(s.folder())).findFirst().orElse(null);
+        if (cs == null) return null;
+        if (c.license() == null || c.license().isBlank() || c.sourceUrl() == null || !c.sourceUrl().startsWith(cs.sourcePrefix())) return null;
+        String lu = c.licenseUrl();
+        String licUrl = lu != null && (lu.startsWith("https://creativecommons.org/") || lu.startsWith("http://creativecommons.org/")
+                || lu.startsWith("https://commons.wikimedia.org/") || lu.startsWith("https://en.wikipedia.org/")
+                || lu.startsWith("https://www.digital.go.jp/") || lu.startsWith("https://www.maff.go.jp/")) ? lu.replaceFirst("^http:", "https:") : null;
+        String match = "SIMILAR".equals(c.match()) ? "SIMILAR" : "SAME";
+        return new RecipeDtos.CoverCredit(cut(c.author() == null || c.author().isBlank() ? "작자 미상" : c.author().trim(), 200), cut(c.license().trim(), 60),
+                licUrl, cut(c.sourceUrl(), 300), cs.site(), match,
+                "SIMILAR".equals(match) && c.dish() != null && !c.dish().isBlank() ? cut(c.dish().trim(), 80) : null);
     }
 }

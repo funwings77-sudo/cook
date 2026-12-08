@@ -1,0 +1,1181 @@
+[
+ {
+  "id": "WB-quickguacamoleii",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "간단 과카몰리 2",
+  "summary_ko": "아보카도, 라임, 말린 고추, 소금만 있으면 되는 아주 간단한 과카몰리예요.",
+  "ingredients": [
+   {
+    "name_ko": "잘 익은 아보카도",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "라임즙",
+    "amount_ko": "라임 ½개 분량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "붉은 고추 플레이크",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "아보카도의 껍질을 벗기고 씨를 빼요. 한 변이 약 1cm인 작은 조각으로 썰어요.",
+   "아보카도 조각에 라임즙, 소금, 붉은 고추 플레이크를 적당히 넣고 잘 섞일 때까지 저어요."
+  ],
+  "tips_ko": [
+   "매운맛은 모자란 듯 넣는 편이 좋아요. 더 넣기는 쉽지만 너무 많으면 아주 매워져요.",
+   "붉은 고추 플레이크 대신 신선한 매운 고추를 곱게 썰어 넣어도 잘 어울려요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "MX",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-spicerub",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "스파이스 럽",
+  "summary_ko": "소금, 허브, 향신료를 섞은 양념 가루로, 고기에 문질러 간을 하고 풍미를 더하는 데 써요.",
+  "ingredients": [
+   {
+    "name_ko": "파프리카 가루",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "¼컵(60ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "¼컵(60ml)",
+    "note_ko": "검은 후추",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "치폴레 가루",
+    "amount_ko": "½컵(120ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "흑설탕",
+    "amount_ko": "½컵(120ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건조 레몬 껍질",
+    "amount_ko": "¾컵(180ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 로즈메리",
+    "amount_ko": "¼컵(60ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "카이엔 페퍼",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "모든 재료를 밀폐 용기에 섞어요.",
+   "서늘하고 어두운 곳에 보관하면 오래 둘 수 있어요."
+  ],
+  "tips_ko": [
+   "좋은 스파이스 럽의 한 공식은 파프리카 같은 베이스를 두고 거기에 더해 가는 것이에요. 시판 혼합 향신료는 소금 위주인 경우가 많으니 주의해요.",
+   "럽은 풍미의 균형이 중요해요. 향신료는 거의 오래가므로 한꺼번에 많이 만들어 둬도 돼요.",
+   "돼지고기에는 흑설탕, 로즈메리, 치폴레가 잘 어울려요. 닭고기에는 같은 재료에 레몬, 라임, 오렌지, 카이엔 페퍼, 머스터드 가루도 잘 맞아요. 소고기에는 이 모든 것이 잘 어울려요. 파프리카는 거의 모든 것에 잘 맞아요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-bananamilkshake",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "바나나 밀크셰이크",
+  "summary_ko": "바나나와 아이스크림, 우유를 갈아 만드는 부드럽고 크리미한 밀크셰이크예요.",
+  "ingredients": [
+   {
+    "name_ko": "바나나",
+    "amount_ko": "큰 것 1개 또는 작은 것 2개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "바닐라 아이스크림",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "설탕",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "시나몬 가루",
+    "amount_ko": "한 꼬집",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "바나나, 아이스크림, 설탕, 우유를 원하는 농도로 부드럽고 크리미해질 때까지 갈아요.",
+   "원하면 시나몬을 한 꼬집 넣어요."
+  ],
+  "tips_ko": [],
+  "servings": 1,
+  "minutes": null,
+  "country": null,
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DRINK",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-hartshornecreamsauceforahare",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "토끼고기용 크림 소스(하트숀)",
+  "summary_ko": "토끼나 사슴고기에 곁들이는 크림 소스예요. 옛 책에서 가져온 레시피예요.",
+  "ingredients": [
+   {
+    "name_ko": "크림",
+    "amount_ko": "240ml",
+    "note_ko": "½파인트",
+    "grams": 240,
+    "optional": false
+   },
+   {
+    "name_ko": "토끼고기 또는 사슴고기",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀노른자",
+    "amount_ko": "2개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "약간",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "적당량",
+    "note_ko": "버터에 묻힘용",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "토끼나 사슴고기를 거품을 내기 직전에 크림을 고기 위에 흘려 접시에 받아요.",
+   "크림을 노른자, 양파, 밀가루를 묻힌 버터 한 조각과 소금과 함께 끓여요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "GB",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-beefwithsuyasauce",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "수야 소스 소고기",
+  "summary_ko": "수야 소고기로 만드는 소스예요. 만들기 쉽고 맛있어요.",
+  "ingredients": [
+   {
+    "name_ko": "생 하바네로 고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "적당량",
+    "note_ko": "신선한 것",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토 페이스트",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "땅콩기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료(스톡 큐브)",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생강 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "수야 소고기",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "초록 파프리카",
+    "amount_ko": "적당량",
+    "note_ko": "깍둑썰기",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "하바네로, 양파, 토마토를 매끈한 페이스트로 갈아요.",
+   "냄비에 기름을 중불에서 달궈요. 토마토 페이스트를 넣고 약 3분 볶아요.",
+   "간 고추 양파 토마토 혼합물을 넣고 약 10분 계속 볶아요.",
+   "조미료 큐브, 마늘 가루, 생강 가루, 소금으로 간해요.",
+   "수야 소고기와 파프리카를 넣고 3분 더 익혀요.",
+   "흰밥, 삶은 얌, 스파게티, 마카로니와 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-agbalumosmoothie",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "아그발루모 스무디",
+  "summary_ko": "아프리카 스타 애플로 만드는 맛있는 나이지리아 스무디예요.",
+  "ingredients": [
+   {
+    "name_ko": "아프리카 스타 애플",
+    "amount_ko": "적당량",
+    "note_ko": "씻어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "꿀 또는 설탕",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "스타 애플 껍질을 벗기고 씨를 빼요.",
+   "껍질 벗긴 과일을 믹서에 담아요.",
+   "과일을 갈면서 원하는 농도가 되도록 물을 넣어요.",
+   "꿀이나 설탕으로 입맛에 맞게 단맛을 내요.",
+   "스무디를 체에 걸러 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DRINK",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-bangasoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "방가 수프",
+  "summary_ko": "오페 아쿠라고도 하는 팜 열매로 끓이는 수프예요. 나이저 삼각주(특히 우르호보족)와 나이지리아 남동부 고유의 수프이고, 가나(아벵콰)와 카메룬(음방가)에서도 인기예요. 푸푸, 방쿠, 에바, 으깬 얌, 밥, 삶은 플랜틴 등과 함께 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "고기(소 다리, 염소, 양 등)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "말린 판라 생선",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜 열매 농축액",
+    "amount_ko": "적당량",
+    "note_ko": "생 또는 통조림",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스카치 보닛 고추(가능하면 노란색)",
+    "amount_ko": "적당량",
+    "note_ko": "갈아서 페이스트로",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "방가 향신료",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "오부룬베베(방가 막대)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "신선한 해산물(크레이피시, 새우, 메기 등)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "방가 향신료 잎, 비터리프 또는 말린 바질",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "고기와 말린 생선을 조심스럽게 헹궈요. 냄비에 담고 소금, 양파, 조미료 큐브로 간해요. 물을 잠기게 붓고 부드러워질 때까지 삶아요.",
+   "고기와 생선을 국물과 분리해 둘 다 남겨 둬요.",
+   "팜 열매 농축액을 냄비에 담고 2배의 물을 넣어요. 잘 저은 뒤 뚜껑을 열고 25분 끓여요. 끓으면서 걸쭉해지고 위에 기름이 떠요.",
+   "고추 페이스트와 익힌 고기, 생선을 넣어요. 15분 뭉근히 끓여요.",
+   "방가 향신료, 오부룬베베 막대, 후추, 건새우 가루를 넣어요. 가끔 저으며 10분 뭉근히 끓여요.",
+   "필요하면 간과 국물 양을 맞춰요.",
+   "신선한 해산물과 방가 향신료 잎을 넣어요. 몇 분 익혀요.",
+   "마지막으로 한 번 저은 뒤 전분, 방쿠, 푸푸, 으깬 얌, 밥, 삶은 플랜틴, 삶은 얌과 함께 내요."
+  ],
+  "tips_ko": [
+   "이 수프에는 어떤 고기나 해산물도 넣어 볼 수 있어요.",
+   "양파가 진한 감칠맛과 은은한 단맛을 내요.",
+   "방가 향신료는 이루게게와 아타이코 향신료를 섞은 것이에요. 나이지리아 가게나 시장에서 살 수 있어요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-barbecuesauceii",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "바비큐 소스 2",
+  "summary_ko": "케첩과 당밀에 액상 훈연향을 넣은 간단한 바비큐 소스예요.",
+  "ingredients": [
+   {
+    "name_ko": "케첩",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "당밀",
+    "amount_ko": "½컵(120ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "농축 액상 훈연향",
+    "amount_ko": "½작은술",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "모든 재료를 냄비에 섞어요.",
+   "쓸 때는 미리 익힌 고기와 함께 소스를 데워요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-boiledcocoyam",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "삶은 코코얌",
+  "summary_ko": "요루바어로 람보, 하우사어로 과자, 이그보어로 아카시라고 하는 나이지리아 대표 음식이에요. 얌보다 맛이 진하고 영양가가 높다고 해요.",
+  "ingredients": [
+   {
+    "name_ko": "코코얌",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "한 꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "코코얌을 씻어 표면의 흙을 제거하고 껍질째 작게 썰어요.",
+   "코코얌을 냄비에 담고 물을 잠기게 부어요.",
+   "소금 한 꼬집을 넣고 부드러워질 때까지 몇 분 뭉근히 끓여요.",
+   "물기를 빼고 껍질을 벗겨요.",
+   "가든에그 스튜, 달걀 소스, 볶은 고추와 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-boiledonanigerianboiledbitteryam",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "삶은 오나(나이지리아 쓴 얌)",
+  "summary_ko": "요루바어로 에수루, 영어로 쓴 얌(비터 얌)이라고 하는 나이지리아 대표 음식으로, 이그보 사람들이 즐겨 먹어요. 팜유, 달걀 소스, 고추 스튜와 함께 내요.",
+  "ingredients": [
+   {
+    "name_ko": "오나(쓴 얌)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "쓴 얌을 덩어리로 썰고 껍질을 벗겨요.",
+   "얌 덩어리를 헹궈 냄비에 담고 물을 잠기게 부어요.",
+   "소금을 입맛에 맞게 넣고 부드러워질 때까지 삶아요.",
+   "쓴 얌의 물기를 빼고 달걀 소스, 팜유, 고추 소스와 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-boiledsweetpotato",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "삶은 고구마",
+  "summary_ko": "얌이나 코코얌보다 맛있고 여러 영양소가 든 나이지리아의 대표 음식이에요.",
+  "ingredients": [
+   {
+    "name_ko": "고구마",
+    "amount_ko": "적당량",
+    "note_ko": "껍질째 덩어리로 썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "고구마 덩어리를 냄비에 담아요.",
+   "고구마가 잠기게 물을 붓고 소금 한 꼬집을 넣어요.",
+   "끓으면 고구마가 부드러워질 때까지 뭉근히 끓여요.",
+   "물기를 빼고 껍질을 벗겨요.",
+   "원하는 고추 소스와 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-butteredpopcorn",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "버터 팝콘",
+  "summary_ko": "팝콘에 녹인 버터와 소금을 뿌린 간단한 간식이에요.",
+  "ingredients": [
+   {
+    "name_ko": "튀긴 팝콘",
+    "amount_ko": "1그릇",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "약간",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "적당량",
+    "note_ko": "녹여서",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "팝콘에 녹인 버터를 넣고 버무려요.",
+   "원하면 소금을 뿌려요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-cabbagefufu",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "양배추 푸푸",
+  "summary_ko": "국과 함께 먹는, 양배추로 만든 스왈로예요.",
+  "ingredients": [
+   {
+    "name_ko": "양배추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "잔탄검",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "양배추의 겉잎을 떼어 버려요.",
+   "양배추를 헹궈 조각으로 썰어요.",
+   "양배추를 갈아 페이스트로 만들어요. 필요하면 물을 넣어요.",
+   "간 양배추를 얇은 천이나 면포에 걸러 여분의 물기를 짜내요.",
+   "양배추 페이스트를 몇 분 익혀요.",
+   "잔탄검을 넣고 매끈하고 덩어리가 없을 때까지 저어요.",
+   "그릇에 담아 내요."
+  ],
+  "tips_ko": [
+   "잔탄검은 푸푸를 세모 같은 질감으로 공 모양으로 빚을 수 있게 해 줘요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-cheeseontoast",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "치즈 토스트",
+  "summary_ko": "간단하지만 잘못 만들기 쉬운 치즈 토스트예요.",
+  "ingredients": [
+   {
+    "name_ko": "두툼하게 썬 빵",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "단단한 질감에 맛이 강한 치즈",
+    "amount_ko": "적당량",
+    "note_ko": "갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "토핑(피클, 양파, 호두 등)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "중불의 브로일러에 빵 한쪽 면을 구워요.",
+   "빵의 다른 쪽 면을 따뜻해질 정도로만 살짝 구워 간 치즈를 펴 올려요. 원하는 토핑을 올려요.",
+   "치즈가 보글보글 끓고 갈색이 될 때까지 치즈 올린 면을 브로일러에서 구워요.",
+   "재빨리 먹되 혀를 델 만큼 뜨거우니 조심해요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "GB",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-christmasmincepiesmeatfree",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "크리스마스 민스 파이(고기 없는)",
+  "summary_ko": "크리스마스 때 먹는 과일 민스 파이예요. 보통 다진 소고기는 들어가지 않지만 과일 민스에 수에트(소기름)가 들어갈 수 있어 완전한 채식은 아닐 수 있어요.",
+  "ingredients": [
+   {
+    "name_ko": "쇼트크러스트 페이스트리 반죽",
+    "amount_ko": "적당량",
+    "note_ko": "직접 만들거나 시판",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "과일 민스",
+    "amount_ko": "적당량",
+    "note_ko": "직접 만들거나 시판",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "슈거 파우더",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "필요하면 페이스트리 반죽을 밀고 작은 원형으로 잘라요.",
+   "기름칠한 타르틀레트 팬에 반죽 원을 깔아요.",
+   "타르틀레트 안에 과일 민스를 수북한 작은술로 한 숟가락씩 채워요.",
+   "타르틀레트 위에 약간 작은 원형 반죽을 덮어요. 가장자리가 물결 모양인 커터로 자르는 것이 좋아요.",
+   "황금빛 갈색이 될 때까지 구워요.",
+   "원하면 내기 직전에 슈거 파우더를 가볍게 뿌려요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "GB",
+  "level": "EASY",
+  "category": "BAKING",
+  "course": "DESSERT",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-clamdip",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "조개 딥",
+  "summary_ko": "조개를 넣어 만드는 딥 소스예요.",
+  "ingredients": [
+   {
+    "name_ko": "조개",
+    "amount_ko": "적당량",
+    "note_ko": "통조림 또는 갓 익힌 것, 다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "크림치즈 또는 사워크림",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬즙",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "우스터소스",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "여러 양념",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "모든 재료를 매끈해질 때까지 섞어요.",
+   "바로 내거나 냉장 보관해요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-colcannonscottish",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "콜캐넌(스코틀랜드식)",
+  "summary_ko": "지금도 자주 쓰는 오래된 스코틀랜드 레시피예요.",
+  "ingredients": [
+   {
+    "name_ko": "버터 또는 소기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "삶은 감자와 양배추",
+    "amount_ko": "같은 양",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "소스팬에 버터를 녹여요. 채소 450g당 약 28g을 기준으로 해요.",
+   "모든 재료를 섞고 충분히 데워 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "GB",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-cornonthecobwithhusks",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "껍질째 구운 옥수수",
+  "summary_ko": "껍질을 벗기지 않고 불이나 그릴에 구우면 포일 없이도 구울 수 있어요. 미리 물에 담가 두면 껍질이 타지 않아요. 옥수수 한 자루가 1인분이에요.",
+  "ingredients": [
+   {
+    "name_ko": "옥수수",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 그대로 둔 것",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "껍질을 떼어내지 않고 조심해서 뒤로 젖히고 수염을 제거해요.",
+   "껍질을 다시 덮고 옥수수를 찬물에 30분 담가요.",
+   "옥수수를 그릴이나 모닥불 위 석쇠에 올려요.",
+   "가끔 돌려 가며 고르게 익도록 약 15분 구워요.",
+   "버터와 소금과 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": 1,
+  "minutes": null,
+  "country": null,
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-falafelseitanbratwurst",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "팔라펠 세이탄 브라트부르스트",
+  "summary_ko": "병아리콩 팔라펠과 세이탄(글루텐)을 합친 채식 브라트부르스트 대용 소시지예요.",
+  "ingredients": [
+   {
+    "name_ko": "글루텐 가루",
+    "amount_ko": "적당량",
+    "note_ko": "부피 기준 30",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양념한 팔라펠 믹스",
+    "amount_ko": "적당량",
+    "note_ko": "병아리콩 종류(잠두콩 아님), 부피 기준 70",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": "건조 혼합물보다 부피로 25% 더",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "간장",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식물성 기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고춧가루",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   }
+  ],
+  "steps": [
+   "글루텐 가루와 팔라펠 믹스를 부피 비율 30:70으로 섞어요.",
+   "팔라펠 글루텐 혼합물보다 부피로 25% 많은 양의 물을 준비해요. 물에 식물성 기름과 간장을 섞어요.",
+   "건조 혼합물과 액체 혼합물을 섞어 반죽을 만들어요.",
+   "반죽을 소시지 모양으로 굴려 기름 두른 논스틱 팬에 지져요."
+  ],
+  "tips_ko": [
+   "반죽이 너무 질면 주걱 두 개로 양쪽에서 눌러 둥근 소시지 모양을 만들고 네 면을 지져요. 옆으로 돌릴 때 위에서도 눌러 대략 둥근 단면이 되게 해야 할 수도 있어요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": null,
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-frenchfriesbelgian",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "프렌치 프라이(벨기에식)",
+  "summary_ko": "겉은 바삭하고 속은 부드러운 황금빛 벨기에식 감자튀김이에요. 겉과 속의 비율은 감자튀김의 굵기(5mm에서 10~13mm까지)로 정해져요.",
+  "ingredients": [
+   {
+    "name_ko": "감자",
+    "amount_ko": "적당량",
+    "note_ko": "러셋이나 매리스 파이퍼처럼 건조 물질이 많은 것이 좋음",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식용유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "감자를 130~186°C의 기름에 약 7~12분 먼저 튀겨 겉이 타지 않게 속을 익혀요. 감자를 기름에 넣으면 기름 온도가 처음엔 빨리 내려가니 감자가 타지 않게 낮은 온도로 유지해요. 감자튀김은 연한 베이지에서 노란색이어야 하고 너무 마르면 안 돼요.",
+   "감자튀김을 기름에서 건져 뭉치지 않게 털어요. 최소 30분 식히고 말려 나중에 더 바삭하고 기름지지 않게 해요. 이 중간 단계는 냉동했다가 나중에 바로 튀기거나, 여러 번에 나눠 미리 튀겨 두었다가 빨리 튀겨 내기도 해요.",
+   "175~195°C 기름에 감자튀김의 처음 온도에 따라 약 2~5분 튀겨요. 처음 30초 동안 기름이 125~160°C를 유지하도록 충분히 적은 양씩 나눠 튀겨요. 너무 기름지지 않게 충분한 조리 시간(7~16분)을 확보해요.",
+   "최소 25분 식히고 말려 나중에 더 바삭하게 해요. 식히면 기름이 가라앉아 덜 기름질 수 있어요.",
+   "세게 털고 용기에 담아 돌려 원심력으로 여분의 기름을 빼고 한 번 더 털어요."
+  ],
+  "tips_ko": [
+   "예비 튀김 처음에 높은 온도로 튀기면 기름기를 막을 수 있어요. 이 단계를 거치면 나중에 더 오래 튀겨도 기름기가 크게 늘지 않아요.",
+   "좋은 프랑스 감자튀김 가게에서는 껍질을 벗긴 감자를 세워 가로 날 틀에 눌러 한 번에 썰어요. 날 세트를 바꾸면 굵기를 정할 수 있어요.",
+   "빈체스나 러셋 같은 일부 감자는 118°C 이상에서 10분 넘게 튀기면 튀긴 생선이나 소고기, 페이스트리 같은 향이 날 수 있어요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "BE",
+  "level": "CHALLENGE",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ }
+]

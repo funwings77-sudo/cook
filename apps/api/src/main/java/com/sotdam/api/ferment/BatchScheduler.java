@@ -39,7 +39,7 @@ public class BatchScheduler {
                 Instant at = Instant.parse(it.at());
                 if (at.isAfter(now)) continue;
                 if (at.isAfter(now.minus(Duration.ofDays(1)))) {
-                    notifications.notify(b.getUserId(), "BATCH_STEP", b.getName() + " · 할 일이 있어요", it.text(), "/me/batches/" + b.getId());
+                    notifications.notifyTitle(b.getUserId(), "BATCH_STEP", "{name} · 할 일이 있어요", NotificationService.p("name", b.getName()), it.text(), "/me/batches/" + b.getId());
                     sent++;
                 }
                 t.set(i, new FermentBatch.TimelineItem(it.at(), it.text(), it.done(), true));
@@ -48,8 +48,8 @@ public class BatchScheduler {
             if (changed) b.timeline(t);
             if (b.getNextFeedAt() != null && !b.getNextFeedAt().isAfter(now)
                     && (b.getFeedNotifiedAt() == null || b.getFeedNotifiedAt().isBefore(b.getNextFeedAt()))) {
-                notifications.notify(b.getUserId(), "STARTER_FEED", b.getName() + " · 먹이 줄 시간이에요",
-                        "발효종이 배고파요. 먹이를 주고 기록을 남겨 주세요", "/me/batches/" + b.getId());
+                notifications.notify(b.getUserId(), "STARTER_FEED", "{name} · 먹이 줄 시간이에요", NotificationService.p("name", b.getName()),
+                        "발효종이 배고파요. 먹이를 주고 기록을 남겨 주세요", null, "/me/batches/" + b.getId());
                 b.setFeedNotifiedAt(now);
                 sent++;
             }

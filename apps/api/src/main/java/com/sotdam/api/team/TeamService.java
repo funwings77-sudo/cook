@@ -69,7 +69,7 @@ public class TeamService {
         members.save(m);
         if (invitee != null) {
             String studio = users.findById(ownerId).map(User::getDisplayName).orElse("사업자");
-            notifications.notify(invitee.getId(), "TEAM_INVITE", studio + " 팀에 초대됐어요", "수락하면 마스터 패스 클래스를 함께 들을 수 있어요", "/me/team");
+            notifications.notify(invitee.getId(), "TEAM_INVITE", "{studio} 팀에 초대됐어요", NotificationService.p("studio", studio), "수락하면 마스터 패스 클래스를 함께 들을 수 있어요", null, "/me/team");
         }
         return view(t);
     }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { t, won } from "@sotdam/shared";
+import { regionLabel, t, won } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { errorKind } from "@/lib/errors";
@@ -48,7 +48,7 @@ export function ExperienceDetail({ id }: { id: number }) {
           <article className="mt-2">
             <div className="aspect-[16/9] overflow-hidden rounded-[18px]"><Cover src={e.coverUrl} alt={e.title} /></div>
             <h1 className="mt-4 font-serif text-[28px] font-bold">{e.title}</h1>
-            <p className="text-[15px] text-muted">{e.region} · {minutesText(e.minutes)} · {e.host.displayName}</p>
+            <p className="text-[15px] text-muted">{regionLabel(e.region)} · {minutesText(e.minutes)} · {e.host.displayName}</p>
             <p className="mt-3 text-[16px]">{e.summary}</p>
             {e.adultOnly && <p className="mt-3 flex items-center gap-2 rounded-[14px] border-l-4 border-tomato bg-stone px-4 py-3 text-[15px] font-semibold"><span aria-hidden className="h-2.5 w-2.5 rounded-full bg-tomato" />{t("술을 마시는 체험이에요. 운전하지 않아요.")}</p>}
 

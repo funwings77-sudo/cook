@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { AdSlot, Short } from "@sotdam/shared";
-import { t } from "@sotdam/shared";
+import { serverWord, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { EmptyState, ErrorState } from "@/components/states";
@@ -127,7 +127,7 @@ function ShortItem({ s: initial, index, muted, setMuted, reduced, onVisible }: {
         <span className="text-[13px] font-bold">{s.likes}</span>
       </div>
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-16">
-        <p className="text-[13px] font-semibold text-white/80">{s.kind === "COOK" ? t("만든 사람 인증") : t("요리 단계")} · {s.author.displayName}</p>
+        <p className="text-[13px] font-semibold text-white/80">{s.kind === "COOK" ? t("만든 사람 인증") : t("요리 단계")} · {serverWord(s.author.displayName)}</p>
         <p className="mt-0.5 line-clamp-2 text-[16px] font-bold">{s.caption}</p>
         <Link href={`/recipes/${s.recipe.slug}`} className="mt-2 inline-flex min-h-12 items-center rounded-[18px] bg-white px-5 font-bold text-ink">{t("레시피 보기")} · {s.recipe.title}</Link>
         {act.error ? <p role="alert" className="mt-1 text-[13px]">{t("좋아요를 하지 못했어요.")}</p> : null}
@@ -148,7 +148,7 @@ function AdItem({ ad }: { ad: AdSlot }) {
       <Cover src={ad.imageUrl} alt={ad.title} food={false} iconSize={72} dish={{ title: ad.title }} />
       <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[13px] font-bold text-ink">{ad.label ?? t("광고")}</span>
       <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-16 text-white">
-        <span className="block text-[13px] text-white/80">{t("광고")} · {ad.advertiser}</span>
+        <span className="block text-[13px] text-white/80">{t("광고")} · {serverWord(ad.advertiser)}</span>
         <span className="block text-[17px] font-bold">{ad.title}</span>
       </span>
     </button>

@@ -81,7 +81,7 @@ export default function BrewRecipes() {
                 </Text>
                 <Text variant="caption" color={p.muted}>
                   {batchKindLabel[r.kind]}
-                  {r.style ? ` · ${FERMENT_STYLES.find((s) => s.code === r.style)?.name ?? r.style}` : ""}
+                  {r.style ? ` · ${t(FERMENT_STYLES.find((s) => s.code === r.style)?.name ?? r.style)}` : ""}
                   {r.abv ? ` · ${t("약 {abv}%", { abv: r.abv })}` : ""} · {r.author.displayName} · ♥ {r.likes} · {t("복사 {n}", { n: r.clones })}
                 </Text>
               </View>

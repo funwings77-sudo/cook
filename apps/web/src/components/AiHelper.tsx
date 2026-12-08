@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { CookableRecipe, IngredientInfo, RecipeDetail } from "@sotdam/shared";
-import { t, tk } from "@sotdam/shared";
+import { hasIntent, nutritionSourceLabel, stripIntentWords, t, tk } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { errorKind, errorMessage } from "@/lib/errors";
@@ -313,28 +313,31 @@ async function substituteAnswer(name: string, ctx: Ctx): Promise<ReactNode> {
 export async function answerFree(q: string, ctx: Ctx): Promise<ReactNode> {
   const sub = q.match(/([가-힣A-Za-z ]{1,12}?)\s*(?:대신|대체|없으면|없을 ?때)/);
   if (sub && sub[1].trim()) return substituteAnswer(sub[1].trim(), ctx);
-  if (/대체|대신/.test(q)) return answerTopic("SUBSTITUTE", ctx);
-  if (/데우|데워|전자레인지|식었/.test(q)) return answerTopic("REHEAT", ctx);
-  if (/남은 ?재료|냉장고|뭐 ?만들|무엇을 ?만들|만들 수 있/.test(q)) return answerTopic("LEFTOVER", ctx);
+  // 다른 언어: "butter substitute" · "instead of butter" → 주제 낱말을 빼고 남은 말을 재료 이름으로
+  const subOther = hasIntent(q, "substitute") ? stripIntentWords(q) : "";
+  if (subOther) return substituteAnswer(subOther, ctx);
+  if (/대체|대신/.test(q) || hasIntent(q, "substitute")) return answerTopic("SUBSTITUTE", ctx);
+  if (/데우|데워|전자레인지|식었/.test(q) || hasIntent(q, "reheat")) return answerTopic("REHEAT", ctx);
+  if (/남은 ?재료|냉장고|뭐 ?만들|무엇을 ?만들|만들 수 있/.test(q) || hasIntent(q, "leftover")) return answerTopic("LEFTOVER", ctx);
 
   // 재료 이름이 들어 있으면 재료 사전으로(보관·손질)
-  const word = q.replace(/[?？!.,]/g, " ").split(/\s+/).map((w) => w.replace(/(은|는|이|가|을|를|도|만|의|로|으로|에|에서)$/, "")).find((w) => w.length >= 1 && !/보관|어떻게|해요|하나요|방법|손질|오래|얼마나|두면|돼요|되나요/.test(w));
+  const word = stripIntentWords(q).replace(/[?？!.,]/g, " ").split(/\s+/).map((w) => w.replace(/(은|는|이|가|을|를|도|만|의|로|으로|에|에서)$/, "")).find((w) => w.length >= 1 && !/보관|어떻게|해요|하나요|방법|손질|오래|얼마나|두면|돼요|되나요/.test(w));
   if (word) {
     const found = await api.ingredients.search(word, 3).catch(() => [] as IngredientInfo[]);
     const hit = found.find((i) => i.name === word) ?? found[0];
     if (hit) {
-      const wantsPrep = /손질|씻|다듬|썰/.test(q);
+      const wantsPrep = /손질|씻|다듬|썰/.test(q) || hasIntent(q, "prep");
       const lines = wantsPrep ? hit.prep : hit.storage.length ? hit.storage : hit.prep;
       return (
         <div>
           <p className="font-bold"><Link href={`/ingredients/${encodeURIComponent(hit.slug)}`} className="underline underline-offset-4">{hit.name}</Link> {wantsPrep || !hit.storage.length ? t("손질법") : t("보관법")}</p>
           <div className="mt-1"><Bullets items={lines.slice(0, 4)} /></div>
-          <Source>{t("솥담 재료 사전")} · {hit.source}</Source>
+          <Source>{t("솥담 재료 사전")} · {nutritionSourceLabel(hit.source)}</Source>
         </div>
       );
     }
   }
-  if (/보관|남은|남았/.test(q)) return answerTopic("STORE", ctx);
+  if (/보관|남은|남았/.test(q) || hasIntent(q, "store")) return answerTopic("STORE", ctx);
   return (
     <div>
       <p>{t("아직 이 질문에는 바로 답하기 어려워요. 보관법·다시 데우기·대체 재료·남은 재료 요리는 위 추천 질문으로 물어봐 주세요.")}</p>

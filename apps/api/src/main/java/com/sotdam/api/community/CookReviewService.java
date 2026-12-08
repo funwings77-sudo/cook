@@ -83,7 +83,7 @@ public class CookReviewService {
         if (c.getUserId() != uid) {
             String who = users.findById(uid).map(User::getDisplayName).orElse("누군가");
             String title = recipes.findById(c.getRecipeId()).map(Recipe::getTitle).orElse("레시피");
-            notifications.notify(c.getUserId(), "COOK_LIKED", "요리 후기에 좋아요", who + "님이 '" + title + "' 후기를 좋아해요", "/recipes/" + c.getRecipeId() + "#cooks");
+            notifications.notify(c.getUserId(), "COOK_LIKED", "요리 후기에 좋아요", null, "{who}님이 '{title}' 후기를 좋아해요", NotificationService.p("who", who, "title", title), "/recipes/" + c.getRecipeId() + "#cooks");
         }
     }
 
@@ -106,8 +106,8 @@ public class CookReviewService {
         c.setReplyText(t);
         c.setReplyAt(Instant.now());
         if (c.getUserId() != uid)
-            notifications.notify(c.getUserId(), "COOK_REPLY", "크리에이터가 답글을 달았어요", "'" + r.getTitle() + "' · " + (t.length() > 60 ? t.substring(0, 60) + "…" : t),
-                    "/recipes/" + r.getSlug() + "#cooks");
+            notifications.notify(c.getUserId(), "COOK_REPLY", "크리에이터가 답글을 달았어요", null, "'{title}' · {reply}",
+                    NotificationService.p("title", r.getTitle(), "reply", t.length() > 60 ? t.substring(0, 60) + "…" : t), "/recipes/" + r.getSlug() + "#cooks");
         return view(c, r.getCategory(), uid);
     }
 

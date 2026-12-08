@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { t, won, type Product } from "@sotdam/shared";
+import { ingredientName, nutritionSourceLabel, t, won, type Product } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { addToCart } from "@/lib/cart";
 import { haptic } from "@/lib/haptics";
@@ -41,7 +41,7 @@ export default function IngredientGuide() {
     .slice(0, 6);
   const n = i.per100g;
   return (
-    <Screen back title={t("재료")} headline={{ soft: ingredientGroupLabel[i.group], strong: i.name }}>
+    <Screen back title={t("재료")} headline={{ soft: ingredientGroupLabel[i.group], strong: ingredientName(i) }}>
       <View style={styles.wrap}>
         {i.diets.map((d) => (
           <Pill key={d} label={dietLabel[d]} strong />
@@ -175,7 +175,7 @@ export default function IngredientGuide() {
         </Text>
       ) : null}
       <Text variant="caption" color={p.muted}>
-        {t("출처: {source}", { source: i.source })}
+        {t("출처: {source}", { source: nutritionSourceLabel(i.source) })}
       </Text>
     </Screen>
   );

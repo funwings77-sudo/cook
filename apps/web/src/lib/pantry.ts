@@ -1,5 +1,5 @@
 import type { PantryEntry, PantryZone } from "@sotdam/shared";
-import { COMMON_SEASONINGS, localized } from "@sotdam/shared";
+import { COMMON_SEASONINGS, localized, tk } from "@sotdam/shared";
 import { api } from "./api";
 import { readJson, writeJson } from "./storage";
 import { groupOf } from "@/app/kitchen/ingredients";
@@ -8,7 +8,7 @@ import { groupOf } from "@/app/kitchen/ingredients";
 export const ZONES: PantryZone[] = ["FRIDGE", "FREEZER", "ROOM", "SEASONING"];
 export const zoneLabel: Record<PantryZone, string> = localized({ FRIDGE: "냉장고", FREEZER: "냉동실", ROOM: "실온", SEASONING: "양념" });
 export const zoneEmoji: Record<PantryZone, string> = { FRIDGE: "🧊", FREEZER: "❄️", ROOM: "🧺", SEASONING: "🧂" };
-export const UNITS: NonNullable<PantryEntry["unit"]>[] = ["개", "g", "kg", "ml", "L", "큰술", "작은술", "컵", "줌", "모", "대", "쪽"];
+export const UNITS: NonNullable<PantryEntry["unit"]>[] = [tk("개"), "g", "kg", "ml", "L", tk("큰술"), tk("작은술"), tk("컵"), tk("줌"), tk("모"), tk("대"), tk("쪽")];
 
 /** 이름만 알 때 두는 곳 어림(사용자가 바꿀 수 있음) */
 export function guessZone(name: string): PantryZone {

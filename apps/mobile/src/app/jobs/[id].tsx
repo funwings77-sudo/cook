@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { t } from "@sotdam/shared";
+import { regionLabel, t } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { dayLabel, employmentLabel, jobRoleLabel } from "@/lib/labels";
@@ -34,7 +34,7 @@ export default function JobDetail() {
     <Screen
       back
       title={t("공고")}
-      headline={{ soft: `${j.studio.name} · ${j.region}`, strong: j.title }}
+      headline={{ soft: `${j.studio.name} · ${regionLabel(j.region)}`, strong: j.title }}
       footer={
         applied ? (
           <SecondaryButton label={t("내 지원 보기")} icon="checkmark" onPress={() => router.push("/jobs/applications")} />
@@ -49,7 +49,7 @@ export default function JobDetail() {
         <Row k={t("하는 일")} v={jobRoleLabel[j.role]} />
         <Row k={t("고용 형태")} v={employmentLabel[j.employment]} />
         <Row k={t("급여")} v={j.salaryText} />
-        <Row k={t("지역")} v={j.region} />
+        <Row k={t("지역")} v={regionLabel(j.region)} />
         {j.closesAt ? <Row k={t("마감")} v={dayLabel(j.closesAt)} /> : null}
       </View>
       <Text variant="body">{j.description}</Text>

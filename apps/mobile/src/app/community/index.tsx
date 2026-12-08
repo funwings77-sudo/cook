@@ -4,7 +4,7 @@ import { router, useFocusEffect } from "expo-router";
 import { FlashList } from "@shopify/flash-list";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { t } from "@sotdam/shared";
+import { serverWord, t } from "@sotdam/shared";
 import type { Board, Thread } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { BOARDS, boardLabel, dateTimeLabel } from "@/lib/labels";
@@ -87,7 +87,7 @@ export default function Community() {
           {th.body}
         </Text>
         <Text variant="caption" color={p.muted}>
-          {th.author.displayName} · {dateTimeLabel(th.createdAt)} · {t("답변 {n}", { n: th.answerCount })}
+          {serverWord(th.author.displayName)} · {dateTimeLabel(th.createdAt)} · {t("답변 {n}", { n: th.answerCount })}
           {th.photoUrls.length ? ` · ${t("사진 {n}", { n: th.photoUrls.length })}` : ""}
         </Text>
       </Pressable>

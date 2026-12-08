@@ -32,7 +32,24 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       NSMicrophoneUsageDescription: MIC,
       NSSpeechRecognitionUsageDescription: SPEECH,
       ITSAppUsesNonExemptEncryption: false,
+      // 권한 안내를 기기 언어로(locales/*.json → InfoPlist.strings). 없으면 위 한국어가 기본
+      CFBundleAllowMixedLocalizations: true,
     },
+  },
+  // 권한 안내 글(iOS)의 언어별 번역 — 화면 언어 12개(중국어는 간체 zh-Hans). 고칠 때는 위 한국어 글과 같이 고친다
+  locales: {
+    ko: "./locales/ko.json",
+    en: "./locales/en.json",
+    ja: "./locales/ja.json",
+    "zh-Hans": "./locales/zh-Hans.json",
+    es: "./locales/es.json",
+    fr: "./locales/fr.json",
+    it: "./locales/it.json",
+    de: "./locales/de.json",
+    pt: "./locales/pt.json",
+    ru: "./locales/ru.json",
+    tr: "./locales/tr.json",
+    th: "./locales/th.json",
   },
   android: {
     package: "com.sotdam.app",

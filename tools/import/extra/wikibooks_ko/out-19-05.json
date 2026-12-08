@@ -1,0 +1,1585 @@
+[
+ {
+  "id": "WB-panfriedbeefsteak",
+  "skip": true,
+  "skipReason": "굽는 단계 없음(손질 단계만 있음)"
+ },
+ {
+  "id": "WB-papayalassi",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "파파야 라씨",
+  "summary_ko": "요거트와 꿀, 파파야를 갈아 만드는 달콤한 라씨예요.",
+  "ingredients": [
+   {
+    "name_ko": "물",
+    "amount_ko": "½컵(120ml)",
+    "note_ko": null,
+    "grams": 120,
+    "optional": false
+   },
+   {
+    "name_ko": "플레인 요거트",
+    "amount_ko": "4컵(960ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "꿀",
+    "amount_ko": "⅔컵(160ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "½작은술",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "파파야 과육",
+    "amount_ko": "1컵(240ml)",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "시나몬 가루",
+    "amount_ko": "½작은술",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "모든 재료를 믹서에 넣어요.",
+   "매끈해질 때까지 갈아요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "IN",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "DRINK",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-pastasaladwithchicken",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "닭고기 파스타 샐러드",
+  "summary_ko": "삶은 파스타에 채소와 닭고기, 달걀을 넣어 차갑게 먹는 샐러드예요. 재료의 양은 취향에 따라 정해요.",
+  "ingredients": [
+   {
+    "name_ko": "당근",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 벗겨 얇게 썰거나 채 썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "오이",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "로티니 파스타",
+    "amount_ko": "적당량",
+    "note_ko": "삶아 물기를 뺀 것",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "강낭콩 통조림",
+    "amount_ko": "적당량",
+    "note_ko": "물기를 빼고 헹궈서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "완두콩 통조림",
+    "amount_ko": "적당량",
+    "note_ko": "물기를 빼고 헹궈서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스위트콘 통조림",
+    "amount_ko": "적당량",
+    "note_ko": "물기를 빼고 헹궈서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "베이크드 빈스 통조림",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "삶은 달걀",
+    "amount_ko": "적당량",
+    "note_ko": "깍둑썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "익힌 닭고기",
+    "amount_ko": "적당량",
+    "note_ko": "깍둑썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "랜치 드레싱",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마요네즈",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "케첩",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "오이 껍질을 벗기고 반으로 갈라 씨를 파내 버려요. 오이를 깍둑썰기해요.",
+   "오이와 당근을 섞어요. 물기를 뺀 파스타, 강낭콩, 완두콩, 옥수수, 베이크드 빈스, 달걀, 닭고기를 넣고 버무려요.",
+   "랜치 드레싱, 마요네즈, 케첩을 입맛에 맞게 넣어 섞어요.",
+   "몇 시간 차갑게 두었다가 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "US",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SALAD",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-patenigerianbraisedmaizeporridge",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "파테(나이지리아 옥수수 죽)",
+  "summary_ko": "나이지리아 하우사족이 옥수수 가루(차키)로 만드는 전통 음식이에요. 환송 잔치, 전통 결혼식 등에 준비해요.",
+  "ingredients": [
+   {
+    "name_ko": "케나프 잎(라마)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고기",
+    "amount_ko": "적당량",
+    "note_ko": "조각으로",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "로커스트빈",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생 고추",
+    "amount_ko": "적당량",
+    "note_ko": "강판에 갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "흰 옥수수 가루(차키)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "센트 리프(향미 잎)",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "적당량",
+    "note_ko": "신선한 것, 다져서",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "땅콩",
+    "amount_ko": "적당량",
+    "note_ko": "으깨서",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "케나프 잎을 헹궈 잎을 따서 큰 조각으로 썰고 삶아요.",
+   "고기를 헹궈 양념을 넣고 부드러워질 때까지 삶아요.",
+   "고기가 부드러워지면 로커스트빈, 간 고추, 물을 넣어요. 뚜껑을 덮고 끓여요.",
+   "차키를 넣고 덩어리지지 않게 저어요. 되직한 죽이 될 때까지 익혀요.",
+   "다진 센트 리프, 토마토, 양파, 으깬 땅콩을 넣어요.",
+   "너무 되면 물을 넣고 뚜껑을 덮어 몇 분 익혀요.",
+   "케나프 잎을 넣어 섞고 몇 분 찌듯이 익혀요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-pateachanigerianfonioporridge",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "파테 아차(나이지리아 포니오 죽)",
+  "summary_ko": "그웨테, 고테, 테레라고도 하는 포니오(곡물)로 만든 죽이에요. 나이지리아 북부에서 흔히 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "소뼈(카시)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "뼈 삶기용",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "한 꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "가든에그(작은 가지)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "찧기용",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "포니오(아차)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "로젤(조보/야쿠와) 잎",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "시금치",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "냄비에 뼈, 양파, 소금 한 꼬집, 물을 넣고 몇 분 익혀요.",
+   "가든에그, 고추, 양파를 함께 찧어요.",
+   "소뼈 냄비에 물을 더 넣고 가든에그 페이스트를 넣어요. 뚜껑을 덮고 몇 분 익혀요.",
+   "포니오 알갱이를 헹궈 냄비에 넣어요. 덩어리지지 않게 저으며 몇 분 익혀요.",
+   "로젤 잎과 시금치를 넣어요. 알갱이가 부드러워지고 죽이 될 때까지 익혀요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-peanutsaucesauskacang",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "땅콩 소스(사우스 카장)",
+  "summary_ko": "매콤한 인도네시아식 땅콩 소스예요.",
+  "ingredients": [
+   {
+    "name_ko": "천연 땅콩버터",
+    "amount_ko": "2캔",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "삼발 울렉",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "레몬",
+    "amount_ko": "1개",
+    "note_ko": "즙",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "간장",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "땅콩버터에 물을 섞어 매끈해질 때까지 살살 저어요.",
+   "삼발 울렉, 레몬즙, 소금, 간장을 넣어요. 저으면서 맛을 보고 재료를 조절해 맛을 맞춰요."
+  ],
+  "tips_ko": [
+   "안정제가 들어간 땅콩버터를 쓸 때는 땅콩기름이나 식물성 기름을 조금 섞어요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "ID",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SAUCE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-peeledbeansporridge",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "껍질 벗긴 콩죽",
+  "summary_ko": "껍질을 벗긴 콩으로 만드는 나이지리아 요리로, 팝, 가리, 커스터드와 함께 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "말린 콩",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "콩을 찬물에 불린 뒤 껍질을 벗겨요.",
+   "후추와 건새우 가루를 함께 갈아요.",
+   "껍질 벗긴 콩을 부드러워질 때까지 삶아요.",
+   "후추, 건새우 가루, 양파를 넣어요. 양파가 부드러워지고 죽 같은 농도가 될 때까지 익혀요.",
+   "팜유와 소금을 취향껏 넣어요."
+  ],
+  "tips_ko": [
+   "돌이 안 된 아기에게 줄 죽이라면 후추와 소금을 넣지 않아요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-pekerenigeriancorncake",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "페케레(나이지리아 옥수수 케이크)",
+  "summary_ko": "옥수수 가루로 만드는 요루바 전통 음식이에요. 오기, 에코, 나이지리아 커스터드와 함께 먹으며, 아카라와 비슷하고 보통 아침으로 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "생 고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "곱게 간 옥수수 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마기 큐브",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식물성 기름",
+    "amount_ko": "적당량",
+    "note_ko": "튀김용",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "고추, 토마토, 양파를 함께 갈아 페이스트를 만들어요.",
+   "고추 페이스트와 옥수수 가루를 섞어요.",
+   "물, 소금, 마기 큐브를 넣고 매끈해질 때까지 섞어요.",
+   "냄비에 튀길 만큼 식물성 기름을 달궈요. 온도는 약 175~190°C가 좋아요.",
+   "반죽을 작은 공 모양으로 빚어 튀겨요.",
+   "페케레를 기름에서 건져 기름기를 빼요.",
+   "오기, 에코, 나이지리아 커스터드와 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-plantainfrittatai",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "플랜틴 프리타타 1",
+  "summary_ko": "플랜틴과 달걀로 만드는 프리타타로, 서아프리카 특히 나이지리아에서 인기 있는 아침 메뉴예요. 어린이와 어른 모두 좋아하고 미리 준비하기도 좋으며, 모양 때문에 '나이지리아 피자'라고도 불러요.",
+  "ingredients": [
+   {
+    "name_ko": "플랜틴",
+    "amount_ko": "큰 것 1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식물성 기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고형 육수(스톡 큐브)",
+    "amount_ko": "1개",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "타임",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "카레 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "붉은 파프리카",
+    "amount_ko": "적당량",
+    "note_ko": "길게 채 썰기",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "플랜틴의 껍질을 벗기고 원하는 모양과 크기로 썰어요.",
+   "뜨거운 기름에 플랜틴을 황금빛 갈색이 될 때까지 지진 뒤 건져 따로 둬요.",
+   "프라이팬에 기름을 몇 큰술 달궈 양파와 마늘을 넣고 1분 볶아요.",
+   "양파에 소금, 고형 육수, 후추, 타임, 카레 가루로 간해요. 불에서 내려 조금 식혀요.",
+   "달걀을 풀어 양파를 섞어요.",
+   "프라이팬을 달궈 기름이나 녹인 버터를 발라요. 달걀 혼합물을 고르게 붓고 그 위에 플랜틴과 파프리카 채를 흩뿌려요.",
+   "뚜껑을 덮고 약불에서 20분, 혼합물이 굳기 시작해 케이크처럼 될 때까지 익혀요.",
+   "마르면 불을 꺼요. 뜨거울 때 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-plantainfrittataii",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "플랜틴 프리타타 2",
+  "summary_ko": "플랜틴, 채소, 생선, 달걀로 만드는 프리타타예요.",
+  "ingredients": [
+   {
+    "name_ko": "플랜틴",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식물성 기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "당근",
+    "amount_ko": "적당량",
+    "note_ko": "썰어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "적당량",
+    "note_ko": "썰어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "파프리카(초록, 붉은색)",
+    "amount_ko": "적당량",
+    "note_ko": "깍둑썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "생선",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "쪽파",
+    "amount_ko": "적당량",
+    "note_ko": "슬라이스",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "생강",
+    "amount_ko": "적당량",
+    "note_ko": "강판에 갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "마늘",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "카레 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "타임",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "한 꼬집",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "플랜틴의 껍질을 벗겨 썰어요. 기름에 황금빛이 될 때까지 튀겨 따로 둬요.",
+   "프라이팬에 기름을 조금 달궈요. 슬라이스한 양파를 넣고 몇 초 볶다가 당근을 넣어 섞어요.",
+   "토마토와 파프리카를 넣고 1분 볶아요.",
+   "생선, 쪽파, 생강, 마늘, 카레 가루, 타임, 조미료 큐브를 넣고 저어요.",
+   "볼에 달걀을 깨고 소금 한 꼬집을 넣어 잘 풀어요.",
+   "푼 달걀을 볶은 채소에 붓고 살살 저어 섞어요.",
+   "튀긴 플랜틴을 달걀 혼합물 위에 가지런히 올려요.",
+   "포일, 종이 포일이나 뚜껑으로 덮어요. 가장 약한 불에서 약 20분 익혀요.",
+   "뜨거울 때 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-plantainmosanigerianplantainfritters",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "플랜틴 모사(나이지리아 플랜틴 튀김)",
+  "summary_ko": "플랜틴으로 만드는 나이지리아 튀김으로, 파티나 결혼식 같은 모임에서 스몰 쵸프(핑거 푸드)로 자주 나와요.",
+  "ingredients": [
+   {
+    "name_ko": "이스트(생이스트 또는 드라이)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "따뜻한 물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "중력분",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "플랜틴",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식물성 기름",
+    "amount_ko": "적당량",
+    "note_ko": "튀김용",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "원하는 양의 이스트를 따뜻한 물과 밀가루 한 꼬집과 섞어 덩어리 없이 풀어요. 덮어서 거품이 일 때까지 둬요.",
+   "플랜틴 껍질을 칼로 벗기고 거의 매끈해질 때까지 으깨요.",
+   "볼에 밀가루와 소금을 넣고 잘 섞어요.",
+   "이스트 혼합물을 밀가루 혼합물에 섞어요. 으깬 플랜틴을 주걱으로 섞어 넣어요. 알루미늄 포일로 덮어 따뜻한 곳에서 약 20분, 부피가 늘어날 때까지 둬요.",
+   "냄비에 튀길 만큼 식물성 기름을 달궈요. 온도는 약 175~190°C가 좋아요.",
+   "손가락으로 반죽을 떠서 달군 기름에 넣어요. 저으며 모든 면이 황금빛 갈색이 될 때까지 튀겨요.",
+   "모사를 기름에서 건져 기름기를 빼요.",
+   "그릇에 담아 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-plantainpudding",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "플랜틴 푸딩",
+  "summary_ko": "무이무이와 비슷하지만 콩 대신 덜 익은 플랜틴으로 만드는 나이지리아식 찐 푸딩이에요.",
+  "ingredients": [
+   {
+    "name_ko": "덜 익은 플랜틴",
+    "amount_ko": "적당량",
+    "note_ko": "껍질을 벗겨 깍둑썰기",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "적당량",
+    "note_ko": "신선한 것",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "조미료 큐브",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "건새우 가루(크레이피시 가루)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식물성 기름",
+    "amount_ko": "2큰술",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "플랜틴을 매끈하게 갈아요.",
+   "후추와 토마토를 넣고 매끈하게 더 갈아요.",
+   "소금, 조미료 큐브, 건새우 가루를 취향껏 넣어 섞어요.",
+   "식물성 기름 2큰술을 넣고 섞어요.",
+   "반죽을 작은 그릇이나 틴 같은 기름칠한 틀에 옮겨 담아요.",
+   "큰 냄비에 물을 조금 달궈요.",
+   "채운 틀을 냄비에 넣고 뚜껑을 덮어 몇 분 쪄요.",
+   "익은 푸딩을 틀에서 꺼내 그대로 혹은 팝, 소스, 구운 생선과 함께 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-pochosoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "포초 수프",
+  "summary_ko": "나이지리아 베누에주의 묽은 수프로, 고기, 팜유, 로커스트빈, 고추, 양념을 넣어요. 밥이나 어떤 스왈로와도 먹어요.",
+  "ingredients": [
+   {
+    "name_ko": "고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "발효 로커스트빈",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고기",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양념(조미료)",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "팜유",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "고추, 양파, 로커스트빈을 갈아 페이스트로 만들어요.",
+   "고기에 소금과 원하는 양념으로 간해요.",
+   "간한 고기와 고추 페이스트를 냄비에 옮겨요.",
+   "물을 조금, 팜유를 소량 넣어요.",
+   "중불에서 고기가 익을 때까지 몇 분 익혀요.",
+   "입맛에 맞게 간을 맞춰요. 묽은 국물이 되도록 필요하면 물을 더 넣어요.",
+   "그릇에 담아 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-potatoballs",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "감자 볼",
+  "summary_ko": "으깬 감자를 동그랗게 빚어 튀기는 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "으깬 감자",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀노른자",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "달걀",
+    "amount_ko": "적당량",
+    "note_ko": "풀어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "빵가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "기름(드리핑 등 지방)",
+    "amount_ko": "적당량",
+    "note_ko": "튀김용",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "으깬 감자와 달걀노른자를 섞어요.",
+   "감자 혼합물을 공 모양으로 빚어요.",
+   "감자 볼을 푼 달걀에 담갔다가 밀가루나 빵가루를 입혀요.",
+   "기름에 감자 볼을 황금빛이 될 때까지 튀겨요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "GB",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-potatospeltoatburger",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "감자 스펠트 귀리 버거",
+  "summary_ko": "으깬 감자, 스펠트 가루, 귀리 플레이크로 만드는 채식 패티예요.",
+  "ingredients": [
+   {
+    "name_ko": "으깬 감자",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "스펠트 가루",
+    "amount_ko": "적당량",
+    "note_ko": "감자와 같은 양",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "귀리 플레이크",
+    "amount_ko": "적당량",
+    "note_ko": "감자와 같은 양",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "간장",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "토마토",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "세이보리",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "고춧가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "자이로 스파이스",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "으깬 감자, 스펠트 가루, 귀리 플레이크를 거의 같은 양(1:1:1)으로 섞어요.",
+   "간장과 물을 넣고 섞어요.",
+   "양파와 토마토를 기름에 조금 볶아 감자 혼합물에 넣어요.",
+   "소금, 후추, 세이보리, 고춧가루, 자이로 스파이스를 입맛에 맞게 넣어 섞어요.",
+   "혼합물을 패티 모양으로 빚어요. 팬에 기름을 얇게 두르고 양면이 갈색이 될 때까지 가볍게 지져요."
+  ],
+  "tips_ko": [
+   "자이로 스파이스는 파프리카, 고추, 양파, 오레가노, 파슬리, 로즈메리, 타임, 마조람, 올스파이스, 월계수 잎, 마늘, 소금, 또는 글루탐산나트륨 등을 섞은 향신료 혼합물이에요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": null,
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "MAIN",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-potatoescolcannon",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "콜캐넌 감자",
+  "summary_ko": "삶은 감자와 채소를 으깨 섞어 오븐에 굽는 아일랜드식 감자 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "감자",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "채소(예: 시금치)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "버터",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "감자와 채소를 따로 부드러워질 때까지 삶아 물기를 빼요.",
+   "감자를 으깨요.",
+   "채소에서 물기를 최대한 짜내고 곱게 다져요.",
+   "감자, 다진 채소, 버터, 후추, 소금을 잘 섞어요.",
+   "혼합물을 기름칠한 틀에 옮겨 뜨거운 오븐에서 10분 구워요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "IE",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-potatoesfriedwhole",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "통감자 튀김",
+  "summary_ko": "거의 익힌 감자를 기름에 바삭하게 지지는 요리예요.",
+  "ingredients": [
+   {
+    "name_ko": "감자",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "밀가루",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "달걀노른자",
+    "amount_ko": "적당량",
+    "note_ko": "풀어서",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "고운 빵가루",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": true
+   },
+   {
+    "name_ko": "소기름(드리핑)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "감자를 거의 익을 때까지 삶아 물기를 빼요.",
+   "원하면 감자에 밀가루, 달걀노른자, 빵가루를 차례로 입혀요.",
+   "팬에 소기름을 달궈요. 감자를 넣고 갈색이 되어 바삭해질 때까지 튀겨요. 타지 않게 자주 흔들어 줘요.",
+   "팬에서 꺼내 뜨거울 때 내요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "GB",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-pulihorasouthindiantamarindrice",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "풀리호라(남인도 타마린드 라이스)",
+  "summary_ko": "레몬 라이스라고도 하는 남인도 밥 요리예요. 소풍이나 파티에 내기 좋고, 소스는 며칠 보관해 두고 믹스처럼 써도 돼요.",
+  "ingredients": [
+   {
+    "name_ko": "쌀",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식물성 기름",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "붉은 고추",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "벵골 그램(병아리콩)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "블랙 그램(우라드 콩)",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "머스터드 씨",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "땅콩",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "커리 잎",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "강황 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "타마린드 또는 레몬즙",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": "취향껏",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "자거리(야자 설탕)",
+    "amount_ko": "조금",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "쌀을 포장지 안내대로 지어요.",
+   "팬에 기름을 얇게 두르고 달궈요. 붉은 고추, 벵골 그램, 블랙 그램, 머스터드 씨, 땅콩, 커리 잎을 넣어요.",
+   "강황 가루를 넣고 몇 분 익혀요.",
+   "타마린드나 레몬즙을 넣고 걸쭉해질 때까지 끓여요.",
+   "소금을 입맛에 맞게, 자거리를 조금 넣어요.",
+   "소스가 완성되면 지은 밥을 넓은 접시나 스테인리스 볼에 펴요. 익힌 소스를 넣고 잘 섞어요.",
+   "국물이 밥에 스며들도록 최소 1시간 두었다가 필요하면 소금 간을 맞춰요."
+  ],
+  "tips_ko": [],
+  "servings": null,
+  "minutes": null,
+  "country": "IN",
+  "level": "MEDIUM",
+  "category": "COOKING",
+  "course": "RICE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-pumpkinchips",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "호박 칩",
+  "summary_ko": "얌 칩이나 플랜틴 칩처럼 만드는 호박 칩이에요. 아침, 점심, 저녁 어느 때나 먹고 달걀프라이와 곁들이거나 그냥 먹어도 좋아요.",
+  "ingredients": [
+   {
+    "name_ko": "호박",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "시나몬 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "파프리카 가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소금",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "식물성 기름",
+    "amount_ko": "적당량",
+    "note_ko": "튀김용",
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "호박을 반으로 갈라 씨와 실처럼 질긴 속을 파내요.",
+   "호박 과육을 단단한 껍질에서 분리해 얇게 썰어요.",
+   "썬 호박을 찬물에 30분 담가 전분을 빼고 물을 따라 버려요.",
+   "물기를 잘 닦은 뒤 시나몬, 파프리카, 소금을 넣어 버무려요.",
+   "튀길 만큼 기름을 달궈요. 썬 호박을 넣고 황금빛이 될 때까지 5~10분 튀겨요.",
+   "칩을 기름에서 건져 종이 타월에 올려 기름기를 빼요.",
+   "바로 내요."
+  ],
+  "tips_ko": [
+   "시나몬, 소금, 고춧가루를 더하면 풍미를 쉽게 바꿀 수 있어요.",
+   "칩은 구워도 되고 식물성 기름에 튀겨도 돼요. 너무 높은 온도로 가열하면 어둡게 변하고 쓴맛이 나니 주의해요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SIDE",
+  "adultOnly": false
+ },
+ {
+  "id": "WB-quakeroatsoup",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "퀘이커 오트 수프",
+  "summary_ko": "갈아 만든 귀리로 끓이는 쉬운 나이지리아 요리로 코코얌 수프와 비슷해요.",
+  "ingredients": [
+   {
+    "name_ko": "물",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "퀘이커 롤드 오트",
+    "amount_ko": "적당량",
+    "note_ko": "가루로 갈아서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "양파",
+    "amount_ko": "적당량",
+    "note_ko": "다져서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "당근",
+    "amount_ko": "적당량",
+    "note_ko": "썰어서",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "소고기",
+    "amount_ko": "적당량",
+    "note_ko": "덩어리로",
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "월계수 잎",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   },
+   {
+    "name_ko": "후춧가루",
+    "amount_ko": "적당량",
+    "note_ko": null,
+    "grams": null,
+    "optional": false
+   }
+  ],
+  "steps": [
+   "냄비에 물을 끓여요.",
+   "가루로 간 귀리를 조금씩 넣으며 매끈하게 풀어요.",
+   "양파, 당근, 소고기, 월계수 잎, 후추를 넣어요. 고기와 채소가 부드러워질 때까지 익혀요."
+  ],
+  "tips_ko": [
+   "수프를 끓일 때는 불을 끈 뒤에 저어요."
+  ],
+  "servings": null,
+  "minutes": null,
+  "country": "NG",
+  "level": "EASY",
+  "category": "COOKING",
+  "course": "SOUP",
+  "adultOnly": false
+ }
+]

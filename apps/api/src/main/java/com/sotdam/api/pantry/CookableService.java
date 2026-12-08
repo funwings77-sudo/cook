@@ -143,7 +143,8 @@ public class CookableService {
     private record Opts(boolean assumeBasics, boolean allowSubs, int maxMissing, Integer servings, Set<String> allergenFree, LocalDate today) {}
 
     private record Eval(Prepared p, String tier, int score, double mainCoverage, Counts counts, List<IngredientMatch> matches,
-                        Integer missingCost, List<String> usesExpiring, String reason, List<Line> missingLines, List<Integer> missingPrices) {}
+                        Integer missingCost, List<String> usesExpiring, String reason, List<Line> missingLines, List<Integer> missingPrices,
+                        ReasonParts reasonParts) {}
 
     @Transactional(readOnly = true)
     public CookableResult analyze(Long viewerId, CookableQuery in) {
@@ -392,7 +393,8 @@ public class CookableService {
         coverage = Math.round(coverage * 100) / 100.0;
         String reason = reason(tier, missingLines, subsUsed, expiring, short_, mainTotal, mainCovered, p.lines());
         return new Eval(p, tier, score, coverage, new Counts(nHave, nSub, nStaple, nMissing, total), matches, missingCost,
-                List.copyOf(expiring), reason, missingLines, missingPrices);
+                List.copyOf(expiring), reason, missingLines, missingPrices,
+                reasonParts(tier, missingLines, subsUsed, expiring, short_, mainTotal, mainCovered));
     }
 
     private static String blankToNull(String s) { return s == null || s.isBlank() ? null : s; }
@@ -458,9 +460,35 @@ public class CookableService {
     static String josa(String w, String withB, String withoutB) { return w + (batchim(w) ? withB : withoutB); }
 
     private static String withAmount(Line l) {
+        String a = amountOf(l);
+        return a.isEmpty() ? l.name() : l.name() + " " + a;
+    }
+
+    /** 문장에 넣을 만한 양(모호한 말이면 "") */
+    private static String amountOf(Line l) {
         String a = l.amountText() == null ? "" : l.amountText().trim();
-        if (a.isEmpty() || a.contains("적당") || a.contains("약간") || a.contains("조금") || a.contains("꼬집") || a.contains("취향")) return l.name();
-        return l.name() + " " + a;
+        if (a.isEmpty() || a.contains("적당") || a.contains("약간") || a.contains("조금") || a.contains("꼬집") || a.contains("취향")) return "";
+        return a;
+    }
+
+    /** reason()과 같은 판단을 문장 대신 재료로 돌려준다(다른 언어 화면용) */
+    static ReasonParts reasonParts(String tier, List<Line> missing, List<String[]> subs, List<String> expiring, List<String> shortOf,
+                                   int mainTotal, int mainCovered) {
+        String code;
+        List<Line> shown;
+        switch (tier) {
+            case "READY" -> { code = subs.isEmpty() ? "READY" : "READY_SUBS"; shown = List.of(); }
+            case "ALMOST" -> { code = "ALMOST"; shown = missing; }
+            default -> {
+                code = "SHOPPING";
+                List<Line> mains = missing.stream().filter(l -> "MAIN".equals(l.role())).toList();
+                shown = mains.isEmpty() ? missing : mains;
+            }
+        }
+        String[] s = subs.isEmpty() ? null : subs.get(0);
+        return new ReasonParts(code, shown.stream().map(Line::name).toList(), shown.stream().map(CookableService::amountOf).toList(),
+                missing.size(), mainTotal, mainCovered, s == null ? null : s[0], s == null ? null : s[1], Math.max(0, subs.size() - 1),
+                shortOf.isEmpty() ? null : shortOf.get(0), List.copyOf(expiring));
     }
 
     static String reason(String tier, List<Line> missing, List<String[]> subs, List<String> expiring, List<String> shortOf,
@@ -500,7 +528,7 @@ public class CookableService {
         for (Eval e : list) {
             if (out.size() >= limit) break;
             out.add(new CookableRecipe(card(e, creators, servings), e.tier(), e.score(), e.mainCoverage(), e.counts(), e.matches(),
-                    e.missingCost(), e.usesExpiring(), e.reason()));
+                    e.missingCost(), e.usesExpiring(), e.reason(), e.reasonParts()));
         }
         return out;
     }

@@ -134,7 +134,7 @@ public class TesterService {
         TesterCampaign.Application a = new TesterCampaign.Application();
         a.setCampaignId(id); a.setUserId(uid); a.setAnswers(new ArrayList<>(ans));
         apps.save(a);
-        notifications.notify(c.getBrandId(), "TESTER_APPLICATION", "체험단 지원이 들어왔어요", "'" + c.getTitle() + "'", "/studio/testers/" + id);
+        notifications.notify(c.getBrandId(), "TESTER_APPLICATION", "체험단 지원이 들어왔어요", null, "'{title}'", NotificationService.p("title", c.getTitle()), "/studio/testers/" + id);
         return view(a, uid, false);
     }
 
@@ -193,8 +193,8 @@ public class TesterService {
         Product p = products.findById(productId).orElseThrow();
         p.setRatingSum(p.getRatingSum() + in.rating());
         p.setReviewCount(p.getReviewCount() + 1);
-        notifications.notify(p.getSellerId(), "PRODUCT_REVIEWED", tester ? "체험단 리뷰가 올라왔어요" : "상품 리뷰가 올라왔어요",
-                "'" + p.getTitle() + "' · 별점 " + in.rating(), "/studio/products");
+        notifications.notify(p.getSellerId(), "PRODUCT_REVIEWED", tester ? "체험단 리뷰가 올라왔어요" : "상품 리뷰가 올라왔어요", null,
+                "'{title}' · 별점 {rating}", NotificationService.p("title", p.getTitle(), "rating", in.rating()), "/studio/products");
         return r;
     }
 
@@ -259,8 +259,8 @@ public class TesterService {
         for (TesterCampaign.Application a : all) {
             boolean chosen = pick.contains(a.getId());
             a.setStatus(chosen ? "SELECTED" : "NOT_SELECTED");
-            if (chosen) notifications.notify(a.getUserId(), "TESTER_SELECTED", "체험단에 선정됐어요",
-                    "'" + c.getTitle() + "' · 배송지를 넣어 주세요(브랜드만 보고, 끝나고 30일 뒤 지워요)", "/me/testers");
+            if (chosen) notifications.notify(a.getUserId(), "TESTER_SELECTED", "체험단에 선정됐어요", null,
+                    "'{title}' · 배송지를 넣어 주세요(브랜드만 보고, 끝나고 30일 뒤 지워요)", NotificationService.p("title", c.getTitle()), "/me/testers");
         }
         c.setStatus("SELECTED");
         return view(c, uid);

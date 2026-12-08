@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ANONYMOUS, loadTossPayments, type TossPaymentsWidgets } from "@tosspayments/tosspayments-sdk";
 import type { PaymentIntent } from "@sotdam/shared";
-import { t, won } from "@sotdam/shared";
+import { orderNameLabel, t, won } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { errorKind, errorMessage } from "@/lib/errors";
 import { useAsync } from "@/lib/hooks";
@@ -152,7 +152,7 @@ function PayPanel({ intent, token, app, onResult }: { intent: PaymentIntent; tok
         title={billing ? t("카드를 등록하고 구독할까요?") : t("결제할까요?")}
         confirmLabel={dev ? t("테스트 결제하기") : billing ? t("카드 등록하기") : t("결제하기")}
         points={[
-          <><b>{intent.orderName}</b> · {won(intent.amountKrw)} {t("(부가세 포함)")}</>,
+          <><b>{orderNameLabel(intent.orderName)}</b> · {won(intent.amountKrw)} {t("(부가세 포함)")}</>,
           billing ? t("첫 결제 뒤로는 구독 기간마다 같은 카드로 자동 결제돼요. ‘나’에서 언제든 해지할 수 있어요.") : t("결제가 끝나면 바로 쓸 수 있어요."),
           dev ? t("개발용이라 실제로 청구되지 않아요.") : t("다음 화면에서 토스페이먼츠 결제창이 열려요."),
         ]} />

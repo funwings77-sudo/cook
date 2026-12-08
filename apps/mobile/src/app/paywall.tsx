@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { localized, t, won, type BillingPeriod, type Plan, type PlanCode } from "@sotdam/shared";
+import { localized, planFeature, planName, t, won, type BillingPeriod, type Plan, type PlanCode } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { buyPackage, findPackage, getCurrentOffering, restore, storeReady } from "@/lib/purchases";
@@ -143,7 +143,7 @@ export default function Paywall() {
               <View style={styles.planHead}>
                 <Ionicons name={on ? "radio-button-on" : "radio-button-off"} size={22} color={p.text} />
                 <Text variant="h2" style={{ flex: 1 }}>
-                  {pl.name}
+                  {planName(pl)}
                 </Text>
                 <View style={{ alignItems: "flex-end" }}>
                   <Text variant="bodyBold">
@@ -163,7 +163,7 @@ export default function Paywall() {
                 <View key={f} style={styles.feature}>
                   <Ionicons name="checkmark" size={18} color={p.success} />
                   <Text variant="body" style={{ flex: 1 }}>
-                    {f}
+                    {planFeature(f)}
                   </Text>
                 </View>
               ))}
@@ -195,7 +195,7 @@ export default function Paywall() {
       {plan ? (
         <ConfirmSheet
           visible={confirm}
-          title={t("{name} 구독을 시작할까요?", { name: plan.name })}
+          title={t("{name} 구독을 시작할까요?", { name: planName(plan) })}
           amount={`${pkg?.product.priceString ?? won(period === "MONTHLY" ? plan.monthlyKrw : plan.yearlyKrw)} / ${period === "MONTHLY" ? t("달") : t("년")}`}
           points={[
             plan.trialDays ? t("처음 {n}일은 무료예요. 그 뒤부터 결제돼요.", { n: plan.trialDays }) : t("지금 바로 결제돼요."),

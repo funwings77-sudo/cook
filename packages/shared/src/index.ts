@@ -13,3 +13,7 @@ export * from "./calc";
 export * from "./styles";
 export * from "./dishArt";
 export * from "./i18n";
+export * from "./contentWords";
+export * from "./intents";
+export * from "./serverText";
+export * from "./notificationTemplates";

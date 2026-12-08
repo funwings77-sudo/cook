@@ -60,7 +60,7 @@ public class FollowService {
         follows.save(f);
         p.setFollowers((int) follows.countByCreatorId(creatorId));
         String who = users.findById(uid).map(User::getDisplayName).orElse("누군가");
-        notifications.notify(creatorId, "NEW_FOLLOWER", "새 팔로워가 생겼어요", who + "님이 팔로우해요", "/studio");
+        notifications.notify(creatorId, "NEW_FOLLOWER", "새 팔로워가 생겼어요", null, "{who}님이 팔로우해요", NotificationService.p("who", who), "/studio");
     }
 
     @Transactional
@@ -108,6 +108,6 @@ public class FollowService {
         if (!"PUBLISHED".equals(r.getStatus())) return;
         String name = users.findById(r.getCreatorId()).map(User::getDisplayName).orElse("크리에이터");
         for (CommunityRepos.Follow f : follows.findTop1000ByCreatorId(r.getCreatorId()))
-            notifications.notify(f.getFollowerId(), "NEW_RECIPE", "새 레시피가 올라왔어요", name + "님의 '" + r.getTitle() + "'", "/recipes/" + r.getSlug());
+            notifications.notify(f.getFollowerId(), "NEW_RECIPE", "새 레시피가 올라왔어요", null, "{name}님의 '{title}'", NotificationService.p("name", name, "title", r.getTitle()), "/recipes/" + r.getSlug());
     }
 }

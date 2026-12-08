@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Ingredient, RecipeCollection, RecipeDetail } from "@sotdam/shared";
-import { parseAmount, scaleGrams, toGrams, t } from "@sotdam/shared";
+import { localizeAmount, nutritionSourceLabel, parseAmount, scaleGrams, toGrams, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
@@ -21,6 +21,10 @@ const fmt = (n: number) => (Number.isInteger(n) ? String(n) : String(Math.round(
 
 /** 인분과 단위에 맞춘 분량 글자. 바꿀 수 없으면 원래 표기를 그대로(배수는 ×로) 보여 준다. */
 export function amountFor(ing: Ingredient, base: number, now: number, mode: UnitMode): string {
+  return localizeAmount(rawAmountFor(ing, base, now, mode));
+}
+
+function rawAmountFor(ing: Ingredient, base: number, now: number, mode: UnitMode): string {
   const ratio = now / base;
   const parsed = ing.household ? parseAmount(ing.household) : null;
   if (mode === "METRIC") {
@@ -82,7 +86,7 @@ export function NutritionCard({ r }: { r: RecipeDetail }) {
         {items.map(([k, v]) => <div key={k}><dt className="text-[12px] text-muted">{k}</dt><dd className="text-[15px] font-extrabold">{v}</dd></div>)}
       </dl>
       <p className="mt-2 text-[12px] text-muted">
-        {official ? `${t("열량은 식약처 공식 값이고, 나머지는 추정이에요.")} ` : ""}{r.nutritionAuto ? `${t("재료 무게로 자동 계산했어요.")} ` : ""}{t("실제와 다를 수 있어요.")}{r.nutrition?.source ? ` ${t("출처: {source}", { source: r.nutrition.source })}` : ""}
+        {official ? `${t("열량은 식약처 공식 값이고, 나머지는 추정이에요.")} ` : ""}{r.nutritionAuto ? `${t("재료 무게로 자동 계산했어요.")} ` : ""}{t("실제와 다를 수 있어요.")}{r.nutrition?.source ? ` ${t("출처: {source}", { source: nutritionSourceLabel(r.nutrition.source) })}` : ""}
       </p>
     </section>
   );

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { intlLocale, t, won } from "@sotdam/shared";
+import { intlLocale, regionLabel, t, won } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { runCheckout } from "@/lib/checkout";
 import { minutesLabel } from "@/lib/recipes";
@@ -77,7 +77,7 @@ export default function ExperienceDetail() {
       <Cover uri={e.coverUrl} style={{ width: "100%", aspectRatio: 1.5 }} rounded={radius.card} />
       <Headline soft={e.host.displayName} strong={e.title} />
       <Text variant="caption" color={p.muted}>
-        {e.region} · {minutesLabel(e.minutes)}
+        {regionLabel(e.region)} · {minutesLabel(e.minutes)}
       </Text>
       <Text variant="body">{e.summary}</Text>
 

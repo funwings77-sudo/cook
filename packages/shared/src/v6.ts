@@ -2,6 +2,7 @@
  * v6 계약 — 공개 레시피 데이터(식약처 조리식품의 레시피 DB · 퍼블릭 도메인 세계 레시피) 적용.
  * 바꾸지 말 것: 꼭 필요하면 필드 추가만, FEATURES.md "v6 계약 변경 기록"에 한 줄.
  */
+import type { RecipeDetail } from "./types";
 
 /** 조리법(식약처 분류: 끓이기·볶기·찌기·굽기(오븐 포함)·튀기기·기타). 크리에이터 레시피는 비어 있을 수 있다. */
 export type CookingMethod = "BOIL" | "STIR_FRY" | "STEAM" | "GRILL" | "FRY" | "OTHER";
@@ -15,6 +16,18 @@ export interface RecipeSource {
   url: string;
   attribution?: string; // 표기 문구(출처 띠·출처 화면에 그대로)
   translated?: boolean; // 영어 원문을 솥담이 번역한 레시피("퍼블릭 도메인 레시피를 솥담이 번역했어요")
+  coverCredit?: CoverCredit; // 대표 사진이 '참고 사진'(같은 요리의 자유 라이선스 사진)일 때 — 저작자·라이선스를 꼭 함께 보여 준다
+}
+
+/** 참고 사진(위키미디어 공용)의 저작자·라이선스·원본 주소 */
+export interface CoverCredit {
+  author: string;
+  license: string; // 예: "CC BY-SA 4.0", "Public domain"
+  licenseUrl?: string;
+  sourceUrl: string; // 위키미디어 공용 파일 페이지
+  site: string; // "Wikimedia Commons"
+  match?: "SAME" | "SIMILAR" | "AI"; // 같은 요리 사진 · 비슷한 요리(dish) 사진 · AI로 만든 이미지
+  dish?: string; // SIMILAR 일 때 사진 속 요리 이름
 }
 
 /** 번역 레시피의 원문('원문 보기') */
@@ -67,7 +80,30 @@ export interface RecipeText {
   lang: string;
   source: "CONTENT" | "AI"; // CONTENT: 저장된 한국어 본문 · AI: AI 번역(화면에 'AI 번역' 표시)
   title: string;
-  steps: { text: string; needs: string[] }[];
+  steps: { text: string; needs: string[]; timerLabel?: string | null }[];
+  // 레시피 화면 전체 번역(예전 저장본에는 없을 수 있다) — 재료는 본문과 같은 순서·같은 수
+  summary?: string | null;
+  ingredients?: { name: string; note?: string | null }[];
+  tips?: string[];
+  creatorName?: string | null;
+}
+
+/** 레시피 본문에 번역을 덧입힌다(분량·사진·번호 등 나머지는 그대로). 수가 맞지 않는 칸은 본문을 둔다 */
+export function withRecipeText(r: RecipeDetail, x: RecipeText | null | undefined): RecipeDetail {
+  if (!x || x.source !== "AI") return r;
+  const steps = x.steps.length === r.steps.length
+    ? r.steps.map((s, i) => ({ ...s, text: x.steps[i].text || s.text,
+        needs: x.steps[i].needs?.length === s.needs?.length ? x.steps[i].needs : s.needs,
+        timerLabel: x.steps[i].timerLabel || s.timerLabel }))
+    : r.steps;
+  const ings = x.ingredients && x.ingredients.length === r.ingredients.length
+    ? r.ingredients.map((g, i) => ({ ...g, name: x.ingredients![i].name || g.name, note: x.ingredients![i].note ?? g.note }))
+    : r.ingredients;
+  const tips = x.tips && r.tips && x.tips.length === r.tips.length ? x.tips : r.tips;
+  return {
+    ...r, title: x.title || r.title, summary: x.summary || r.summary, steps, ingredients: ings, tips,
+    creator: r.creator && x.creatorName ? { ...r.creator, displayName: x.creatorName } : r.creator,
+  };
 }
 
 /** 요리 나라 → 그 나라 말(화면 언어 12개 안에서). 모르면 원문 언어, 그것도 없으면 한국어 */
@@ -80,4 +116,18 @@ const COUNTRY_LANG: Record<string, string> = {
 };
 export function countryLanguage(country: string | null | undefined, originalLanguage?: string | null): string {
   return COUNTRY_LANG[(country ?? "").toUpperCase()] ?? originalLanguage ?? "ko";
+}
+
+type Tr = (key: string, vars?: Record<string, string | number>) => string;
+
+/** 대표 사진 표시 이름: 같은 요리 '참고 사진' · '비슷한 요리 사진' · 'AI 생성 이미지' */
+export function coverLabel(c: CoverCredit, t: Tr): string {
+  return c.match === "AI" ? t("AI 생성 이미지") : c.match === "SIMILAR" ? t("비슷한 요리 사진") : t("참고 사진");
+}
+
+/** 대표 사진 설명 한 줄 */
+export function coverNote(c: CoverCredit, t: Tr): string {
+  if (c.match === "AI") return t("실제 사진이 아니라 AI로 만든 이미지예요");
+  if (c.match === "SIMILAR") return c.dish ? t("비슷한 요리({dish})의 사진이에요", { dish: c.dish }) : t("비슷한 요리의 사진이에요");
+  return t("같은 요리의 참고 사진이에요");
 }

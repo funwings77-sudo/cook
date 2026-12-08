@@ -25,7 +25,7 @@ export interface IngredientInfo {
   substitutes: Substitute[];
   source: string; // 데이터 출처 표기
 }
-export interface SolarTerm { name: string; date: string; hanja?: string; description: string; foods: string[] } // 24절기
+export interface SolarTerm { name: string; date: string; hanja?: string; description: string; foods: string[]; code?: string } // 24절기(code: 로마자 고정 열쇠, 예: IPCHUN)
 export interface SeasonalFeed {
   month: number;
   solarTerms: SolarTerm[]; // 이 달의 절기(보통 2개)

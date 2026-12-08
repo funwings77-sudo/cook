@@ -5,7 +5,7 @@ import { useState, type ReactNode } from "react";
 import {
   HOUSEHOLD_ML, abvFromGravity, bakersFormula, brinePercent, bulkFermentHours, changeHydration, hydrometerCorrection, makgeolliRatio,
   multiStageBrew, nutrientSchedule, parseAmount, potentialAbv, saltForBrine, scaleFormula, starterFeed, sugarBreak, sugarDropRatio,
-  sugarForAbv, toGrams, waterTempForDDT, t, tk,
+  sugarForAbv, toGrams, waterTempForDDT, getLocale, t, tk,
 } from "@sotdam/shared";
 import { Screen } from "@/components/ui";
 import { Details, EstimateTag, PageHead } from "@/components/v3ui";
@@ -56,7 +56,7 @@ const GROUPS: { label: string; items: [string, string][] }[] = [
 export function ToolsClient() {
   return (
     <Screen className="max-w-3xl">
-      <PageHead title={t("도구")} soft="빵·술·김치에 쓰는" strong="계산 도구" sub={t("빵·술·김치에 쓰는 계산기예요. 결과는 모두 추정이니 반죽과 병의 상태를 함께 봐요.")} />
+      <PageHead title={t("도구")} soft={t("빵·술·김치에 쓰는")} strong={t("계산 도구")} sub={t("빵·술·김치에 쓰는 계산기예요. 결과는 모두 추정이니 반죽과 병의 상태를 함께 봐요.")} />
       <nav aria-label={t("계산기 목록")} className="mt-5 space-y-2">
         {GROUPS.map((g) => (
           <div key={g.label} className="flex flex-wrap items-center gap-2">
@@ -77,7 +77,7 @@ export function ToolsClient() {
 // ───────── 베이커스 % · 스케일 · 수화율 ─────────
 type Row = { name: string; grams: string };
 function Bakers() {
-  const [rows, setRows] = useState<Row[]>([{ name: "강력분", grams: "500" }, { name: "물", grams: "350" }, { name: "소금", grams: "10" }, { name: "스타터", grams: "100" }]);
+  const [rows, setRows] = useState<Row[]>([{ name: tk("강력분"), grams: "500" }, { name: tk("물"), grams: "350" }, { name: tk("소금"), grams: "10" }, { name: tk("스타터"), grams: "100" }]);
   const [mode, setMode] = useState<"none" | "dough" | "flour" | "hydration">("none");
   const [target, setTarget] = useState("");
   const items = rows.map((r) => ({ name: r.name.trim(), grams: num(r.grams) ?? 0 })).filter((r) => r.name && r.grams > 0);
@@ -90,7 +90,7 @@ function Bakers() {
       <ul className="space-y-2">
         {rows.map((r, i) => (
           <li key={i} className="flex gap-2">
-            <label className="flex-[2]"><span className="sr-only">{t("재료 {n}", { n: i + 1 })}</span><input className={inCls} value={r.name} onChange={(e) => setRows(rows.map((x, n) => (n === i ? { ...x, name: e.target.value } : x)))} placeholder={t("재료")} /></label>
+            <label className="flex-[2]"><span className="sr-only">{t("재료 {n}", { n: i + 1 })}</span><input className={inCls} value={t(r.name)} onChange={(e) => setRows(rows.map((x, n) => (n === i ? { ...x, name: e.target.value } : x)))} placeholder={t("재료")} /></label>
             <label className="flex-1"><span className="sr-only">{t("무게(g)")}</span><input className={inCls} inputMode="decimal" value={r.grams} onChange={(e) => setRows(rows.map((x, n) => (n === i ? { ...x, grams: e.target.value } : x)))} placeholder="g" /></label>
             <button type="button" aria-label={t("재료 {n} 빼기", { n: i + 1 })} onClick={() => setRows(rows.filter((_, n) => n !== i))} className="flex h-12 w-12 shrink-0 items-center justify-center text-muted"><XIcon size={18} /></button>
           </li>
@@ -100,7 +100,7 @@ function Bakers() {
       {!f ? <Result estimate={false}>{t("밀가루(강력분·중력분·통밀 등) 재료를 넣어 주세요.")}</Result> : (
         <Result>
           <p><b>{t("수화율 {n}%", { n: f.hydrationPct })}</b> · {t("밀가루 {n}g", { n: f.flourG })} · {t("반죽 {n}g", { n: f.totalG })}</p>
-          <ul className="mt-1 text-[15px]">{f.lines.map((l, i) => <li key={i}>{l.name} {l.grams}g → <b>{l.pct}%</b></li>)}</ul>
+          <ul className="mt-1 text-[15px]">{f.lines.map((l, i) => <li key={i}>{t(l.name)} {l.grams}g → <b>{l.pct}%</b></li>)}</ul>
         </Result>
       )}
       {f && (
@@ -114,7 +114,7 @@ function Bakers() {
           {mode !== "none" && (
             <div className="mt-3 max-w-xs"><N label={mode === "hydration" ? t("새 수화율") : mode === "dough" ? t("원하는 반죽 총량") : t("원하는 밀가루 양")} unit={mode === "hydration" ? "%" : "g"} value={target} set={setTarget} /></div>
           )}
-          {changed && <Result><ul className="text-[15px]">{changed.map((c, i) => <li key={i}>{c.name} <b>{c.grams}g</b></li>)}</ul></Result>}
+          {changed && <Result><ul className="text-[15px]">{changed.map((c, i) => <li key={i}>{t(c.name)} <b>{c.grams}g</b></li>)}</ul></Result>}
         </div>
       )}
     </Tool>
@@ -180,7 +180,7 @@ function Abv() {
     <Tool id="abv" title={t("비중 → 도수")} sub={t("처음 비중과 지금 비중으로 알코올 도수를 어림해요.")}
       formula={<><p>{t("도수(%) ≈ (처음 비중 − 나중 비중) × 131.25")}</p><p>{t("단맛이 줄어든 정도 = (처음 − 지금) ÷ (처음 − 1.000)")}</p></>}>
       <div className="grid grid-cols-2 gap-3"><N label={t("처음 비중(OG)")} value={og} set={setOg} /><N label={t("지금 비중(FG)")} value={fg} set={setFg} /></div>
-      {res?.err ? <Result estimate={false}>{res.err}</Result> : res?.v && (
+      {res?.err ? <Result estimate={false}>{t(res.err)}</Result> : res?.v && (
         <Result>
           {t("약")} <b>{res.v.abv}%</b>
           <div className="mt-2 h-3 overflow-hidden rounded-full bg-paper" role="img" aria-label={t("단맛이 {n}% 줄었어요", { n: Math.round(res.v.drop * 100) })}>
@@ -250,7 +250,7 @@ function Nutrient() {
       {res && (
         <Result>
           {t("총")} <b>{res.totalG}g</b>
-          <ul className="mt-1 text-[15px]">{res.additions.map((a) => <li key={a.at}>{a.at} · {a.grams}g</li>)}</ul>
+          <ul className="mt-1 text-[15px]">{res.additions.map((a) => <li key={a.at}>{t(a.at)} · {a.grams}g</li>)}</ul>
           <p className="mt-1 text-[14px] text-muted">{t("제품 설명서에 적힌 용량을 넘기지 마세요.")}</p>
         </Result>
       )}
@@ -273,9 +273,9 @@ function Brew() {
       <div className="mt-3 grid grid-cols-3 gap-3"><N label={t("쌀 총량")} unit="g" value={rice} set={setRice} /><N label={t("누룩")} unit="%" value={nuruk} set={setNuruk} /><N label={t("물")} unit="%" value={water} set={setWater} /></div>
       {plan && (
         <Result>
-          <ul className="text-[15px]">{plan.steps.map((s) => <li key={s.name}><b>{t("{day}일째 {name}", { day: s.day, name: s.name })}</b> · {t("쌀 {n}g", { n: s.riceG })}{s.nurukG ? " · " + t("누룩 {n}g", { n: s.nurukG }) : ""} · {t("물 {n}g", { n: s.waterG })}</li>)}</ul>
+          <ul className="text-[15px]">{plan.steps.map((s) => <li key={s.name}><b>{t("{day}일째 {name}", { day: s.day, name: t(s.name) })}</b> · {t("쌀 {n}g", { n: s.riceG })}{s.nurukG ? " · " + t("누룩 {n}g", { n: s.nurukG }) : ""} · {t("물 {n}g", { n: s.waterG })}</li>)}</ul>
           <p className="mt-1">{t("{day}일째쯤 걸러요 · 물 합계 {n}g", { day: plan.strainDay, n: plan.totalWaterG })}</p>
-          {warn.map((x) => <p key={x} className="mt-1 text-[14px] font-semibold">{x}</p>)}
+          {warn.map((x) => <p key={x} className="mt-1 text-[14px] font-semibold">{t(x)}</p>)}
         </Result>
       )}
       <p className="mt-3 text-[13px] text-muted">{t("판매하려면 주류 제조면허가 필요해요. 증류는 다루지 않아요.")}</p>
@@ -298,14 +298,16 @@ function Brine() {
 }
 
 const UNITS = ["컵", "큰술", "작은술", "ml", "L", "cup", "tbsp", "tsp", "g", "kg"];
+/** 계산기가 알아듣는 단위 — 한국어 화면이 아니면 한국어 단위는 빼고 보여 준다(입력은 parseAmount가 그대로 읽음) */
+const shownUnits = () => (getLocale() === "ko" ? UNITS : UNITS.filter((u) => !/[가-힣]/.test(u)));
 function Measure() {
-  const [text, setText] = useState("1과 1/2컵");
+  const [text, setText] = useState(() => (getLocale() === "ko" ? "1과 1/2컵" : "1.5 cup"));
   const [density, setDensity] = useState("1");
   const parsed = parseAmount(text);
   const g = parsed ? toGrams(parsed.amount, parsed.unit, undefined, num(density) ?? 1) : null;
   return (
     <Tool id="measure" title={t("계량 변환")} sub={t("‘1과 1/2컵’, ‘2큰술’처럼 쓰면 그램으로 바꿔요.")}
-      formula={<><p>{t("한국 기준 1컵 200ml · 큰술 15ml · 작은술 5ml (미국 cup 240ml)")}</p><p>{t("그램 = 부피(ml) × 밀도(물 1, 밀가루 약 0.55, 설탕 약 0.85, 기름 약 0.92)")}</p><p>{t("쓸 수 있는 단위: {units}", { units: UNITS.join(", ") })}</p></>}>
+      formula={<><p>{t("한국 기준 1컵 200ml · 큰술 15ml · 작은술 5ml (미국 cup 240ml)")}</p><p>{t("그램 = 부피(ml) × 밀도(물 1, 밀가루 약 0.55, 설탕 약 0.85, 기름 약 0.92)")}</p><p>{t("쓸 수 있는 단위: {units}", { units: shownUnits().join(", ") })}</p></>}>
       <div className="grid grid-cols-2 gap-3">
         <label className="block"><span className="mb-1 block text-[14px] font-bold">{t("분량")}</span><input className={inCls} value={text} onChange={(e) => setText(e.target.value)} /></label>
         <N label={t("밀도(물=1)")} value={density} set={setDensity} />
@@ -316,8 +318,8 @@ function Measure() {
         ))}
       </div>
       {!parsed ? <Result estimate={false}>{t("숫자와 단위로 써 주세요. 예: 2큰술, 200ml")}</Result>
-        : g === null ? <Result estimate={false}>{t("‘{unit}’ 단위는 그램으로 바꿀 수 없어요.", { unit: parsed.unit })}</Result>
-        : <Result>{r1(parsed.amount)}{parsed.unit} ≈ <b>{g}g</b>{HOUSEHOLD_ML[parsed.unit] ? ` (${r1(parsed.amount * HOUSEHOLD_ML[parsed.unit])}ml)` : ""}</Result>}
+        : g === null ? <Result estimate={false}>{t("‘{unit}’ 단위는 그램으로 바꿀 수 없어요.", { unit: t(parsed.unit) })}</Result>
+        : <Result>{r1(parsed.amount)}{t(parsed.unit)} ≈ <b>{g}g</b>{HOUSEHOLD_ML[parsed.unit] ? ` (${r1(parsed.amount * HOUSEHOLD_ML[parsed.unit])}ml)` : ""}</Result>}
     </Tool>
   );
 }

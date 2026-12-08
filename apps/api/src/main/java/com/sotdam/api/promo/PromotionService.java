@@ -267,8 +267,8 @@ public class PromotionService {
         Promotion p = promos.findById(id).orElseThrow(() -> ApiException.notFound("쿠폰"));
         if (!"PENDING".equals(p.getStatus())) throw ApiException.conflict("심사 대기 중인 쿠폰이 아니에요");
         p.setStatus(approve ? "ACTIVE" : "REJECTED");
-        notifications.notify(p.getBrandId(), approve ? "CAMPAIGN_APPROVED" : "CAMPAIGN_REJECTED", approve ? "판촉 쿠폰이 시작됐어요" : "판촉 쿠폰이 승인되지 않았어요",
-                "'" + p.getTitle() + "'" + (approve ? " · 레시피와 상품 화면에 나와요" : " · 할인 조건과 상품 정보를 확인해 주세요"), "/studio/promotions");
+        notifications.notify(p.getBrandId(), approve ? "CAMPAIGN_APPROVED" : "CAMPAIGN_REJECTED", approve ? "판촉 쿠폰이 시작됐어요" : "판촉 쿠폰이 승인되지 않았어요", null,
+                approve ? "'{title}' · 레시피와 상품 화면에 나와요" : "'{title}' · 할인 조건과 상품 정보를 확인해 주세요", NotificationService.p("title", p.getTitle()), "/studio/promotions");
         return view(p, null, true);
     }
 
@@ -282,7 +282,7 @@ public class PromotionService {
             Promotion p = promos.findById(c.getPromotionId()).orElse(null);
             c.setExpiringNotified(true);
             if (p == null || !p.liveAt(now)) continue;
-            notifications.notify(c.getUserId(), "COUPON_EXPIRING", "쿠폰이 곧 끝나요", "'" + p.getTitle() + "' · 내일 이 시간 전에 써 주세요", "/me/coupons");
+            notifications.notify(c.getUserId(), "COUPON_EXPIRING", "쿠폰이 곧 끝나요", null, "'{title}' · 내일 이 시간 전에 써 주세요", NotificationService.p("title", p.getTitle()), "/me/coupons");
             sent++;
         }
         return sent;

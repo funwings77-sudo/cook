@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Usiamo la fotocamera solo per fotografare un piatto o leggere il codice a barre di un prodotto.",
+    "NSPhotoLibraryUsageDescription": "Apriamo la libreria foto solo quando scegli una foto del piatto finito.",
+    "NSMicrophoneUsageDescription": "Usiamo il microfono solo in modalità cucina per riconoscere parole come «avanti» e «timer».",
+    "NSSpeechRecognitionUsageDescription": "In modalità cucina convertiamo la voce in testo per passare al passaggio successivo senza usare le mani."
+  }
+}

@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
-import { starterFeed, type AiFermentHelpResult, type FermentBatch, t, tk, localized } from "@sotdam/shared";
+import { batchTempWarning, batchTrendText, starterFeed, type AiFermentHelpResult, type FermentBatch, t, tk, localized } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { batchEmoji, batchKindLabel, dateTimeLabel, dayLabel, GRAVITY_KINDS } from "@/lib/labels";
@@ -181,9 +181,9 @@ function StatsCard({ b, gravity }: { b: FermentBatch; gravity: boolean }) {
   if (s.lastTempC !== undefined) cells.push([t("최근 온도"), `${s.lastTempC}℃`]);
   if (gravity && b.og) cells.push([t("처음 비중"), b.og.toFixed(3)]);
   return (
-    <View style={[styles.card, glass(p)]} accessibilityLabel={t("발효 흐름: {text}", { text: s.trendText })}>
+    <View style={[styles.card, glass(p)]} accessibilityLabel={t("발효 흐름: {text}", { text: batchTrendText(s) })}>
       <Text variant="bodyBold">{t("지금 흐름")}</Text>
-      <Text variant="body">{s.trendText}</Text>
+      <Text variant="body">{batchTrendText(s)}</Text>
       {cells.length ? (
         <View style={styles.cells}>
           {cells.map(([k, v]) => (
@@ -205,7 +205,7 @@ function StatsCard({ b, gravity }: { b: FermentBatch; gravity: boolean }) {
         <View style={styles.warnRow}>
           <Ionicons name="thermometer-outline" size={18} color={p.text} />
           <Text variant="caption" style={{ flex: 1 }}>
-            {s.tempWarning}
+            {batchTempWarning(s, b.kind)}
           </Text>
         </View>
       ) : null}
@@ -432,7 +432,7 @@ function AiSheet({ visible, b, onClose }: { visible: boolean; b: FermentBatch; o
       setBusy(false);
     }
   };
-  const QUICK = ["시큼한 냄새가 나요", "표면에 하얀 막이 생겼어요", "거품이 멈췄어요", "색이 이상해요"];
+  const QUICK = [tk("시큼한 냄새가 나요"), tk("표면에 하얀 막이 생겼어요"), tk("거품이 멈췄어요"), tk("색이 이상해요")];
   return (
     <Sheet visible={visible} onClose={onClose}>
       <Text variant="h2">{t("발효 상태 물어보기")}</Text>
@@ -443,7 +443,7 @@ function AiSheet({ visible, b, onClose }: { visible: boolean; b: FermentBatch; o
           <>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
               {QUICK.map((q) => (
-                <Chip key={q} label={t(q)} selected={symptom === q} onPress={() => setSymptom(q)} />
+                <Chip key={q} label={t(q)} selected={symptom === t(q)} onPress={() => setSymptom(t(q))} />
               ))}
             </View>
             <Field label={t("어떤가요?")} value={symptom} onChangeText={setSymptom} placeholder={t("냄새·색·거품·맛을 적어요")} multiline maxLength={500} style={{ minHeight: 90 }} />

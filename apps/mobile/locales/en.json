@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "The camera is used only when you take a photo of your dish or scan a product barcode.",
+    "NSPhotoLibraryUsageDescription": "Your photo library is opened only when you choose a photo of your finished dish.",
+    "NSMicrophoneUsageDescription": "The microphone is used only in cook mode to recognize words like \"next\" and \"timer\".",
+    "NSSpeechRecognitionUsageDescription": "In cook mode, your voice is converted to text so you can move to the next step hands-free."
+  }
+}

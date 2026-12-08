@@ -1,0 +1,24 @@
+[
+{"id":"WB-bakedcabbageandbacon","skip":false,"skipReason":null,"title_ko":"양배추 베이컨 오븐 구이","summary_ko":"삶은 양배추에 베이컨, 달걀, 치즈를 섞어 오븐에 구운 요리예요.","ingredients":[
+{"name_ko":"양배추","amount_ko":"1통","note_ko":"썰거나 깍둑썰기","grams":1000,"optional":false},
+{"name_ko":"베이컨","amount_ko":"적당량","note_ko":"다지기","grams":null,"optional":false},
+{"name_ko":"버터","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"파슬리","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"달걀","amount_ko":"1개","note_ko":null,"grams":50,"optional":false},
+{"name_ko":"간 치즈","amount_ko":"적당량","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"카이엔 페퍼","amount_ko":"약간","note_ko":null,"grams":null,"optional":false},
+{"name_ko":"양파","amount_ko":"½개","note_ko":"굵게 다지기","grams":75,"optional":false},
+{"name_ko":"소금","amount_ko":"약간","note_ko":null,"grams":null,"optional":false}
+],"steps":["양배추를 부드러워질 때까지 삶아 물기를 빼요.","다진 베이컨을 버터에 볶아요.","익힌 양배추, 베이컨, 파슬리, 달걀, 치즈, 카이엔 페퍼, 다진 양파를 섞어요. 소금으로 입맛에 맞게 간해요.","혼합물을 유리 베이킹 접시에 옮겨 180°C에서 15분 구워요.","구운 빵과 함께 내요."],"tips_ko":[],"servings":null,"minutes":15,"country":null,"level":"EASY","category":"COOKING","course":"SIDE","adultOnly":false},
+{"id":"WB-coleslawii","skip":false,"skipReason":null,"title_ko":"콜슬로 II","summary_ko":"소금에 절여 물기를 뺀 양배추로 만들어 질척하지 않은 콜슬로예요. 프라이드 치킨이나 갈비 같은 남부 요리에 차갑게 곁들여요.","ingredients":[
+{"name_ko":"배추","amount_ko":"¼통","note_ko":"채 썰기","grams":300,"optional":false},
+{"name_ko":"적양배추","amount_ko":"¼통","note_ko":"채 썰기","grams":300,"optional":false},
+{"name_ko":"마요네즈","amount_ko":"½컵(120ml)","note_ko":null,"grams":110,"optional":false},
+{"name_ko":"사과 식초","amount_ko":"¼컵(60ml)","note_ko":null,"grams":60,"optional":false},
+{"name_ko":"셀러리씨","amount_ko":"½작은술","note_ko":"갓 간 것","grams":1,"optional":false},
+{"name_ko":"커민","amount_ko":"¼작은술","note_ko":"갓 간 것","grams":1,"optional":false},
+{"name_ko":"고수씨","amount_ko":"1작은술","note_ko":"갓 간 것","grams":2,"optional":false},
+{"name_ko":"머스터드 가루","amount_ko":"1큰술","note_ko":null,"grams":6,"optional":false},
+{"name_ko":"소금","amount_ko":"적당량","note_ko":"굵은 소금","grams":null,"optional":false}
+],"steps":["양배추에 굵은 소금을 큰 두 줌 정도 뿌려 버무려요. 볼 위에 올린 체에 담아 실온에서 2시간 두어요.","양배추의 물기를 빼요. 깨끗한 물에 헹구고 샐러드 스피너로 비교적 마를 때까지 돌려요.","식초와 향신료를 섞어요. 전자레인지에 강으로 끓어오를 때까지 돌려요.","마요네즈와 양배추를 접어 섞어요. 차갑게 식혀요."],"tips_ko":[],"servings":null,"minutes":null,"country":"US","level":"EASY","category":"COOKING","course":"SALAD","adultOnly":false}
+]

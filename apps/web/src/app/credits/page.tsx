@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { localeMeta } from "@/lib/serverLocale";
 import type { ImageCredit, RecipeCredit } from "@sotdam/shared";
-import { t, localized, intlLocale } from "@sotdam/shared";
+import { t, localized, intlLocale, tk } from "@sotdam/shared";
 import { Screen, SectionTitle } from "@/components/ui";
 import { PageHead } from "@/components/v3ui";
 import { EmptyState } from "@/components/states";
 import { serverApi } from "@/lib/api";
 
-export const metadata: Metadata = { title: "사진·레시피 출처", description: "솥담에 쓴 사진의 작가와 라이선스, 공개 레시피의 출처예요." };
+export async function generateMetadata(): Promise<Metadata> {
+  return localeMeta({ title: tk("사진·레시피 출처"), description: tk("솥담에 쓴 사진의 작가와 라이선스, 공개 레시피의 출처예요.") });
+}
 
 const kindLabel: Record<ImageCredit["kind"], string> = localized({ RECIPE: "레시피", CLASS: "클래스", GUIDE: "가이드", PRODUCT: "마켓 상품" });
 

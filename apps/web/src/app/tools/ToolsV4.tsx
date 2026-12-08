@@ -59,7 +59,7 @@ export function DoughPresetTool() {
       <div className="mt-3 max-w-xs"><N label={t("밀가루")} value={flour} set={setFlour} unit="g" /></div>
       {rows.length > 0 && (
         <Result>
-          <ul className="space-y-0.5">{rows.map((r) => <li key={r.name} className="flex justify-between gap-3"><span>{r.name}</span><b>{r.grams}g</b></li>)}</ul>
+          <ul className="space-y-0.5">{rows.map((r) => <li key={r.name} className="flex justify-between gap-3"><span>{t(r.name)}</span><b>{r.grams}g</b></li>)}</ul>
           <p className="mt-2 text-[14px] text-muted">{t("반죽 전체 약 {n}g", { n: Math.round(total) })}</p>
         </Result>
       )}
@@ -200,7 +200,7 @@ export function StyleTable() {
           <tbody>
             {rows.map((s) => (
               <tr key={s.code} className="border-b border-line align-top">
-                <td className="py-3 pr-3"><p className="font-bold">{s.name}</p><p className="text-[13px] text-muted">{batchKindLabel[s.kind]} · {s.description}</p></td>
+                <td className="py-3 pr-3"><p className="font-bold">{t(s.name)}</p><p className="text-[13px] text-muted">{batchKindLabel[s.kind]} · {t(s.description)}</p></td>
                 <td className="py-3 pr-3 whitespace-nowrap">{g(s.og)}</td>
                 <td className="py-3 pr-3 whitespace-nowrap">{g(s.fg)}</td>
                 <td className="py-3 whitespace-nowrap">{s.abv[1] === 0 ? "—" : `${s.abv[0]}–${s.abv[1]}%`}</td>

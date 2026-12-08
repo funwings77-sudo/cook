@@ -42,13 +42,20 @@ public final class RecipeDtos {
                              List<String> themes) {}
 
     /** v6: 레시피 출처(공개 데이터·퍼블릭 도메인). 크리에이터 레시피는 null. translated = 영어 원문을 솥담이 번역한 레시피 */
-    public record RecipeSource(String kind, String name, String license, String url, String attribution, Boolean translated) {
+    public record RecipeSource(String kind, String name, String license, String url, String attribution, Boolean translated,
+                               CoverCredit coverCredit) {
         public static RecipeSource of(Recipe r) {
             if (r.getSourceKind() == null) return null;
             boolean tr = r.getOriginalLanguage() != null && !"ko".equals(r.getOriginalLanguage());
-            return new RecipeSource(r.getSourceKind(), r.getSourceName(), r.getSourceLicense(), r.getSourceUrl(), r.getSourceAttribution(), tr ? Boolean.TRUE : null);
+            return new RecipeSource(r.getSourceKind(), r.getSourceName(), r.getSourceLicense(), r.getSourceUrl(), r.getSourceAttribution(), tr ? Boolean.TRUE : null,
+                    r.getCoverUrl() == null ? null : r.getCoverCredit());
         }
     }
+
+    /** 대표 사진이 '참고 사진'(같은 요리의 자유 라이선스 사진)일 때 저작자·라이선스·원본 주소 — 화면에 함께 보여 준다 */
+    public record CoverCredit(String author, String license, String licenseUrl, String sourceUrl, String site,
+                              // SAME = 같은 요리 사진 · SIMILAR = 비슷한 요리(dish) 사진 · AI = AI로 만든 이미지
+                              String match, String dish) {}
 
     /** v6: 번역 레시피의 원문('원문 보기') */
     public record Original(String language, String title, List<String> ingredients, List<String> steps) {}

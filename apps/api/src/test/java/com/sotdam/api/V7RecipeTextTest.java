@@ -61,6 +61,14 @@ class V7RecipeTextTest {
                 Map<String, Object> out = new LinkedHashMap<>();
                 out.put("title", tag + input.path("title").asText());
                 out.put("steps", steps);
+                out.put("summary", tag + input.path("summary").asText());
+                out.put("creatorName", tag + input.path("creatorName").asText());
+                List<Map<String, Object>> ings = new ArrayList<>();
+                input.path("ingredients").forEach(i -> ings.add(Map.of("name", tag + i.path("name").asText(), "note", i.path("note").asText(""))));
+                out.put("ingredients", ings);
+                List<String> tips = new ArrayList<>();
+                input.path("tips").forEach(x -> tips.add(tag + x.asText()));
+                out.put("tips", tips);
                 byte[] body = Json.write(Map.of("stop_reason", "end_turn",
                         "content", List.of(Map.of("type", "text", "text", Json.write(out))))).getBytes(StandardCharsets.UTF_8);
                 ex.getResponseHeaders().add("Content-Type", "application/json");
@@ -135,6 +143,11 @@ class V7RecipeTextTest {
             assertThat(steps.get(i).get("text").asText()).isEqualTo("[ja] " + d.get("steps").get(i).get("text").asText());
             assertThat(steps.get(i).get("needs").size()).isEqualTo(d.get("steps").get(i).get("needs").size());
         }
+        assertThat(r.body().get("summary").asText()).startsWith("[ja] ");
+        assertThat(r.body().get("creatorName").asText()).startsWith("[ja] ");
+        JsonNode ings = r.body().get("ingredients");
+        assertThat(ings.size()).isEqualTo(d.get("ingredients").size());
+        assertThat(ings.get(0).get("name").asText()).isEqualTo("[ja] " + d.get("ingredients").get(0).get("name").asText());
         assertThat(aiCalls.get()).isEqualTo(before + 1);
         assertThat(get("/recipes/" + id + "/text?lang=ja").body().get("title").asText()).startsWith("[ja] ");
         assertThat(aiCalls.get()).as("두 번째는 저장본").isEqualTo(before + 1);

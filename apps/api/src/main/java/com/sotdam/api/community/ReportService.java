@@ -101,8 +101,8 @@ public class ReportService {
             x.setNote(note == null || note.isBlank() ? null : note.strip());
             x.setResolvedBy(adminId);
             x.setResolvedAt(now);
-            notifications.notify(x.getReporterId(), "REPORT_RESOLVED", "신고를 처리했어요",
-                    "HIDE_TARGET".equals(action) ? "신고한 내용을 확인하고 조치했어요. 알려 주셔서 고마워요" : "신고한 내용을 확인했지만 운영 정책 위반은 아니었어요", null);
+            notifications.notify(x.getReporterId(), "REPORT_RESOLVED", "신고를 처리했어요", null,
+                    "HIDE_TARGET".equals(action) ? "신고한 내용을 확인하고 조치했어요. 알려 주셔서 고마워요" : "신고한 내용을 확인했지만 운영 정책 위반은 아니었어요", null, null);
         }
         return view(r);
     }

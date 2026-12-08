@@ -2,6 +2,7 @@ import { Platform } from "react-native";
 import Constants, { ExecutionEnvironment } from "expo-constants";
 import * as Device from "expo-device";
 import * as Notifications from "expo-notifications";
+import { getLocale, onLocaleChange } from "@sotdam/shared";
 import { api } from "./api";
 import { readJson, removeKey, writeJson } from "./storage";
 
@@ -31,12 +32,19 @@ export async function registerPush(): Promise<void> {
     if (!perm.granted) return;
     const { data: token } = await Notifications.getExpoPushTokenAsync({ projectId: projectId()! });
     if (!token) return;
-    await api.devices.register({ token, platform: Platform.OS === "ios" ? "IOS" : "ANDROID", provider: "EXPO" });
+    await api.devices.register({ token, platform: Platform.OS === "ios" ? "IOS" : "ANDROID", provider: "EXPO", locale: getLocale() });
     await writeJson(KEY, token);
   } catch {
     // 시뮬레이터·네트워크 문제 등 — 앱 흐름은 막지 않는다.
   }
 }
+
+// 화면 언어를 바꾸면 기기의 언어도 다시 알린다(서버가 푸시를 그 말로 보내도록). 등록한 토큰이 있을 때만
+onLocaleChange(() => {
+  readJson<string | null>(KEY, null)
+    .then((token) => (token ? registerPush() : undefined))
+    .catch(() => undefined);
+});
 
 /** 로그아웃 전에 호출(아직 토큰이 있을 때). */
 export async function unregisterPush(): Promise<void> {

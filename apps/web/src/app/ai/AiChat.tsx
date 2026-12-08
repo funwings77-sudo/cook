@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { RecipeCard, RecipeQuery, RecipeQueryV3 } from "@sotdam/shared";
-import { t, tk } from "@sotdam/shared";
+import { hasIntent, minutesIn, stripIntentWords, t, tk } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { errorKind, errorMessage } from "@/lib/errors";
@@ -149,13 +149,14 @@ const CARE = /대신|대체|없으면|없을 ?때|데우|데워|전자레인지|
 const FILLER = /(든든한|든든하게|맛있는|간단한|간단하게|쉬운|빠른|빨리|오늘|저녁|점심|아침|메뉴|요리|레시피|음식|추천|해\s?줘|알려\s?줘|해\s?주세요|먹고\s?싶어|먹고\s?싶은|만들고\s?싶어|뭐|좀|하나|같은|끝나는|안에|분|가벼운|한\s?끼|다이어트|저칼로리|[0-9]+)/g;
 
 async function route(q: string, ctx: Ctx): Promise<ReactNode> {
-  if (CARE.test(q)) return answerFree(q, ctx).then((a) => <Bubble>{a}</Bubble>);
+  const care = CARE.test(q) || (["substitute", "reheat", "leftover", "store", "prep"] as const).some((i) => hasIntent(q, i));
+  if (care) return answerFree(q, ctx).then((a) => <Bubble>{a}</Bubble>);
   const query: RecipeQuery & RecipeQueryV3 = { size: 6, sort: "POPULAR" };
-  const min = q.match(/(\d+)\s*분/);
-  if (min) query.maxMinutes = Number(min[1]);
-  else if (/빠른|빨리|간단|금방/.test(q)) query.maxMinutes = 20;
-  if (/가벼운|다이어트|저칼로리|가볍게/.test(q)) query.sort = "KCAL_ASC";
-  const word = q.replace(FILLER, " ").replace(/[?？!.,~]/g, " ").replace(/\s+/g, " ").trim();
+  const min = minutesIn(q);
+  if (min) query.maxMinutes = min;
+  else if (/빠른|빨리|간단|금방/.test(q) || hasIntent(q, "quick")) query.maxMinutes = 20;
+  if (/가벼운|다이어트|저칼로리|가볍게/.test(q) || hasIntent(q, "light")) query.sort = "KCAL_ASC";
+  const word = stripIntentWords(q.replace(FILLER, " ").replace(/[?？!.,~]/g, " ").replace(/\s+/g, " ").trim());
   if (word) query.q = word;
   let items: RecipeCard[] = [];
   try {

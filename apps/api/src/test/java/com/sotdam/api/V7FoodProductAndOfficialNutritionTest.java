@@ -164,4 +164,35 @@ class V7FoodProductAndOfficialNutritionTest {
             assertThat(d.get("steps").get(0).get("imageUrl").asText()).endsWith("/seed/public/kr-steps/90001-1.webp");
         }
     }
+
+    @Test @Order(7)
+    void 참고_사진은_저작자_라이선스와_함께_보이고_위키미디어가_아닌_출처는_버린다() throws Exception {
+        ObjectNode doc = (ObjectNode) Json.MAPPER.readTree(new ClassPathResource("import/test-public-recipes.json").getContentAsString(StandardCharsets.UTF_8));
+        ArrayNode all = (ArrayNode) doc.get("recipes");
+        ObjectNode good = (ObjectNode) all.get(0).deepCopy();
+        good.put("originalId", "KR-TEST-commons-good");
+        good.put("cover", "/seed/public/commons/abc.webp");
+        good.putObject("coverCredit").put("author", "Kim").put("license", "CC BY-SA 4.0")
+                .put("licenseUrl", "https://creativecommons.org/licenses/by-sa/4.0").put("sourceUrl", "https://commons.wikimedia.org/wiki/File:Gat-gimchi.jpg");
+        good.put("hash", "commons-1");
+        ObjectNode bad = good.deepCopy();
+        bad.put("originalId", "KR-TEST-commons-bad");
+        ((ObjectNode) bad.get("coverCredit")).put("sourceUrl", "https://example.com/x.jpg");
+        all.removeAll();
+        all.add(good);
+        all.add(bad);
+        Path tmp = Files.createTempFile("pub", ".json");
+        Files.writeString(tmp, Json.write(doc));
+        recipeImporter.run(new FileSystemResource(tmp));
+        Recipe g = recipes.findAll().stream().filter(x -> "KR-TEST-commons-good".equals(x.getSourceOriginalId())).findFirst().orElseThrow();
+        Recipe b = recipes.findAll().stream().filter(x -> "KR-TEST-commons-bad".equals(x.getSourceOriginalId())).findFirst().orElseThrow();
+        assertThat(g.getCoverCredit()).isNotNull();
+        assertThat(g.getCoverCredit().license()).isEqualTo("CC BY-SA 4.0");
+        assertThat(g.getCoverCredit().site()).isEqualTo("Wikimedia Commons");
+        assertThat(g.getCoverCredit().match()).isEqualTo("SAME");
+        assertThat(b.getCoverCredit()).isNull();
+        JsonNode d = get("/recipes/" + g.getId());
+        assertThat(d.get("source").get("coverCredit").get("sourceUrl").asText()).isEqualTo("https://commons.wikimedia.org/wiki/File:Gat-gimchi.jpg");
+        assertThat(d.get("source").get("coverCredit").get("author").asText()).isEqualTo("Kim");
+    }
 }

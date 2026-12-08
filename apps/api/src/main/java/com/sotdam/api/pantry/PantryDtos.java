@@ -33,7 +33,17 @@ public final class PantryDtos {
     public record Counts(int have, int substitute, int staple, int missing, int total) {}
 
     public record CookableRecipe(RecipeDtos.RecipeCard recipe, String tier, int score, double mainCoverage, Counts counts,
-                                 List<IngredientMatch> ingredients, Integer missingCostKrw, List<String> usesExpiring, String reason) {}
+                                 List<IngredientMatch> ingredients, Integer missingCostKrw, List<String> usesExpiring, String reason,
+                                 ReasonParts reasonParts) {}
+
+    /**
+     * reason 문장의 재료(다른 언어 화면이 직접 문장을 만들 때 쓴다).
+     * code: READY(가진 재료로 바로) · READY_SUBS(대체해서 주재료 모두) · ALMOST(조금만 사면) · SHOPPING(더 사야 함)
+     * missing/missingAmounts: ALMOST는 빠진 재료 전부(양은 모호하면 ""), SHOPPING은 빠진 주재료(없으면 빠진 재료 전부)
+     */
+    public record ReasonParts(String code, List<String> missing, List<String> missingAmounts, int missingCount,
+                              int mainTotal, int mainCovered, String subFrom, String subTo, int moreSubs,
+                              String shortOf, List<String> expiring) {}
 
     public record CookableQuery(List<PantryEntry> items, Boolean useSaved, Boolean includeInventory, Boolean assumeBasics,
                                 Boolean allowSubstitutes, Integer maxMissing, Integer servings, Integer maxMinutes, String category,

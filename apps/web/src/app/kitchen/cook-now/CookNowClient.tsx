@@ -362,7 +362,7 @@ function ItemInput({ zone, onAddTexts, onPick }: { zone: PantryZone; onAddTexts:
 // ───────── 재료 칩 ─────────
 function ItemChip({ it, onOpen, onRemove, onPickCandidate }: { it: Item; onOpen: () => void; onRemove: () => void; onPickCandidate: (c: { slug: string; name: string }) => void }) {
   const left = daysLeft(it.bestBefore);
-  const meta = [it.qty ? `${it.qty}${it.unit ?? ""}` : "", left === null ? "" : left < 0 ? t("기한 지남") : left === 0 ? t("오늘까지") : t("{n}일 남음", { n: left })].filter(Boolean).join(" · ");
+  const meta = [it.qty ? `${it.qty}${it.unit ? t(it.unit) : ""}` : "", left === null ? "" : left < 0 ? t("기한 지남") : left === 0 ? t("오늘까지") : t("{n}일 남음", { n: left })].filter(Boolean).join(" · ");
   return (
     <li className="max-w-full">
       <span className={`inline-flex min-h-12 max-w-full items-center rounded-full bg-glass-strong pl-1 pr-1 shadow-soft ring-1 ${left !== null && left <= 3 ? "ring-saffron" : "ring-line"}`}>
@@ -393,7 +393,7 @@ function SeasoningPanel({ items, assumeBasics, setAssumeBasics, onToggle }: { it
   const basics = BASIC_SEASONINGS as readonly string[];
   return (
     <div className="mt-4">
-      <Switch checked={assumeBasics} onChange={setAssumeBasics} label={t("기본 양념은 있다고 보기")} sub={t("{list}은(는) 거의 늘 있으니 없다고 치지 않아요.", { list: BASIC_SEASONINGS.join("·") })} />
+      <Switch checked={assumeBasics} onChange={setAssumeBasics} label={t("기본 양념은 있다고 보기")} sub={t("{list}은(는) 거의 늘 있으니 없다고 치지 않아요.", { list: BASIC_SEASONINGS.map((s) => t(s)).join("·") })} />
       <p className="mb-2 mt-4 text-[14px] font-bold text-muted">{t("있는 양념을 눌러 골라요")}</p>
       <div className="grid grid-cols-3 gap-2">
         {COMMON_SEASONINGS.map((n) => {
@@ -402,7 +402,7 @@ function SeasoningPanel({ items, assumeBasics, setAssumeBasics, onToggle }: { it
           return (
             <button key={n} type="button" aria-pressed={on} onClick={() => onToggle(n)}
               className={`flex min-h-12 flex-col items-center justify-center rounded-[18px] px-1 text-[14px] font-semibold ${on ? "bg-sage text-on-sage" : assumed ? "border border-dashed border-sage bg-glass-strong" : "bg-glass-strong"}`}>
-              {on ? `✓ ${n}` : n}
+              {on ? `✓ ${t(n)}` : t(n)}
               {assumed && <span className="text-[11px] font-normal text-muted">{t("있다고 봐요")}</span>}
             </button>
           );
@@ -526,7 +526,7 @@ function ItemSheet({ it, onClose, onChange, onRemove }: { it: Item | null; onClo
               <label className="w-32"><span className="sr-only">{t("단위")}</span>
                 <select value={it.unit ?? ""} onChange={(e) => onChange({ unit: (e.target.value || undefined) as Item["unit"] })} className={inputCls}>
                   <option value="">{t("단위")}</option>
-                  {UNITS.map((u) => <option key={u} value={u}>{u}</option>)}
+                  {UNITS.map((u) => <option key={u} value={u}>{t(u)}</option>)}
                 </select></label>
             </div>
             <p className="mt-1 text-[13px] text-muted">{t("양을 적으면 레시피에 충분한지도 봐요.")}</p>

@@ -180,7 +180,7 @@ public class SponsorService {
         SponsorBrief b = ownBrief(uid, a.getBriefId());
         if (!"APPLIED".equals(a.getStatus()) && !"ACCEPTED_UNPAID".equals(a.getStatus())) throw ApiException.conflict("결제 전 지원만 거절할 수 있어요");
         a.setStatus("REJECTED");
-        notifications.notify(a.getCreatorId(), "SPONSOR_STATUS", "협찬 지원 결과", "'" + b.getTitle() + "' · 이번에는 함께하지 못하게 됐어요", "/studio/sponsorships");
+        notifications.notify(a.getCreatorId(), "SPONSOR_STATUS", "협찬 지원 결과", null, "'{title}' · 이번에는 함께하지 못하게 됐어요", NotificationService.p("title", b.getTitle()), "/studio/sponsorships");
         return view(a, uid);
     }
 
@@ -217,7 +217,7 @@ public class SponsorService {
         a.setSampleRecipeIds(String.join(",", samples.stream().map(String::valueOf).toList()));
         apps.save(a);
         String name = users.findById(uid).map(User::getDisplayName).orElse("크리에이터");
-        notifications.notify(b.getBrandId(), "SPONSOR_APPLICATION", "협찬 지원이 들어왔어요", "'" + b.getTitle() + "' · " + name, "/studio/briefs/" + briefId);
+        notifications.notify(b.getBrandId(), "SPONSOR_APPLICATION", "협찬 지원이 들어왔어요", null, "'{title}' · {name}", NotificationService.p("title", b.getTitle(), "name", name), "/studio/briefs/" + briefId);
         return view(a, uid);
     }
 
@@ -239,7 +239,7 @@ public class SponsorService {
         a.setDeliveredRecipeId(r.getId());
         a.setDeliveredAt(Instant.now());
         a.setStatus("DELIVERED");
-        notifications.notify(b.getBrandId(), "SPONSOR_STATUS", "협찬 레시피가 제출됐어요", "'" + r.getTitle() + "' · 검수를 통과하면 공개돼요", "/studio/briefs/" + b.getId());
+        notifications.notify(b.getBrandId(), "SPONSOR_STATUS", "협찬 레시피가 제출됐어요", null, "'{title}' · 검수를 통과하면 공개돼요", NotificationService.p("title", r.getTitle()), "/studio/briefs/" + b.getId());
         if ("PUBLISHED".equals(r.getStatus())) complete(a, b);
         return view(a, uid);
     }
@@ -266,8 +266,8 @@ public class SponsorService {
                 "브랜드 협찬 · " + b.getTitle() + " · 협찬비 공급가 " + supply + "원 × 85%"));
         a.setStatus("COMPLETED");
         a.setCompletedAt(Instant.now());
-        notifications.notify(a.getCreatorId(), "SPONSOR_STATUS", "협찬이 완료됐어요", "'" + b.getTitle() + "' · 다음 정산에 " + share + "원이 들어가요", "/studio/sponsorships");
-        notifications.notify(b.getBrandId(), "SPONSOR_STATUS", "협찬 레시피가 공개됐어요", "'" + b.getTitle() + "' · '광고' 표시와 함께 공개됐어요", "/studio/briefs/" + b.getId());
+        notifications.notify(a.getCreatorId(), "SPONSOR_STATUS", "협찬이 완료됐어요", null, "'{title}' · 다음 정산에 {amount}원이 들어가요", NotificationService.p("title", b.getTitle(), "amount", share), "/studio/sponsorships");
+        notifications.notify(b.getBrandId(), "SPONSOR_STATUS", "협찬 레시피가 공개됐어요", null, "'{title}' · '광고' 표시와 함께 공개됐어요", NotificationService.p("title", b.getTitle()), "/studio/briefs/" + b.getId());
     }
 
     // ───────── 결제(SPONSORSHIP) — PaymentService에서 부른다 ─────────
@@ -307,8 +307,8 @@ public class SponsorService {
         a0.setPurchaseId(pu.getId());
         a0.setPaymentOrderNo(orderNo);
         b.setAcceptedCount(b.getAcceptedCount() + 1);
-        notifications.notify(a0.getCreatorId(), "SPONSOR_STATUS", "협찬이 확정됐어요",
-                "'" + b.getTitle() + "' · " + b.getDeliverBy() + "까지 협찬 레시피를 제출해 주세요", "/studio/sponsorships");
+        notifications.notify(a0.getCreatorId(), "SPONSOR_STATUS", "협찬이 확정됐어요", null,
+                "'{title}' · {date}까지 협찬 레시피를 제출해 주세요", NotificationService.p("title", b.getTitle(), "date", b.getDeliverBy()), "/studio/sponsorships");
         return pu;
     }
 
@@ -329,8 +329,8 @@ public class SponsorService {
         SponsorBrief b = briefs.findById(a.getBriefId()).orElseThrow();
         if (Set.of("ACCEPTED", "DELIVERED").contains(a.getStatus())) b.setAcceptedCount(Math.max(0, b.getAcceptedCount() - 1));
         a.setStatus("CANCELED");
-        notifications.notify(a.getCreatorId(), "SPONSOR_STATUS", "협찬이 취소됐어요", "'" + b.getTitle() + "' · " + reason, "/studio/sponsorships");
-        notifications.notify(b.getBrandId(), "SPONSOR_STATUS", "협찬비가 환불돼요", "'" + b.getTitle() + "' · " + reason, "/studio/briefs/" + b.getId());
+        notifications.notify(a.getCreatorId(), "SPONSOR_STATUS", "협찬이 취소됐어요", null, "'{title}' · {reason}", NotificationService.p("title", b.getTitle(), "reason", reason), "/studio/sponsorships");
+        notifications.notify(b.getBrandId(), "SPONSOR_STATUS", "협찬비가 환불돼요", null, "'{title}' · {reason}", NotificationService.p("title", b.getTitle(), "reason", reason), "/studio/briefs/" + b.getId());
     }
 
     /** 제출 기한이 지났는데 레시피를 내지 않은(ACCEPTED) 협찬의 결제 주문번호 */

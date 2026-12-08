@@ -220,22 +220,17 @@ function CookMode({ r }: { r: RecipeDetail }) {
       const h = stepIn(homeLang, step);
       if (h) return [[h.text, h.needs.join(", ")].filter(Boolean).join(". "), homeLang];
     }
+    // 안내 문구(t())는 화면 언어로 나오므로, 읽는 글도 화면 언어일 때만 붙인다(웹 요리 모드와 같게).
+    // 화면 언어 번역이 아직 없으면 한국어 본문만 한국어 목소리로 읽는다(말이 섞이지 않게).
     const u = stepIn(uiLang, step);
-    const lang = u ? uiLang : "ko";
-    const txt = u ?? { text: s.text, needs: s.needs };
-    if (lang !== "ko") {
-      const parts = [t("{n}단계. {text}", { n: step + 1, text: txt.text })];
-      if (txt.needs.length) parts.push(t("준비할 것은 {needs}이에요.", { needs: txt.needs.join(", ") }));
-      if (step === total - 1) parts.push(t("마지막 단계예요."));
-      return [parts.join(" "), lang];
-    }
-    const parts = [`${step + 1}단계.`];
+    if (!u) return [[s.text, s.needs.join(", ")].filter(Boolean).join(". "), "ko"];
+    const parts = [t("{n}단계.", { n: step + 1 })];
     if (safety.length) parts.push(`${safety.join(". ")}.`);
-    parts.push(s.text);
-    if (s.needs.length) parts.push(`준비할 것은 ${s.needs.join(", ")}이에요.`);
-    if (s.timerSeconds) parts.push(`${s.timerLabel || "타이머"} ${formatDur(s.timerSeconds)}. 타이머 버튼을 누르거나 타이머라고 말하면 시작해요.`);
-    if (step === total - 1) parts.push("마지막 단계예요.");
-    return [parts.join(" "), "ko"];
+    parts.push(u.text);
+    if (u.needs.length) parts.push(t("준비할 것은 {needs}이에요.", { needs: u.needs.join(", ") }));
+    if (s.timerSeconds) parts.push(t("{label} {time}. 타이머라고 말하거나 버튼을 누르면 시작해요.", { label: s.timerLabel || t("타이머"), time: formatDur(s.timerSeconds) }));
+    if (step === total - 1) parts.push(t("마지막 단계예요."));
+    return [parts.join(" "), uiLang];
   };
   const speakStep = () => { const [txt, lang] = stepSpeech(); speak(txt, lang); };
   // 자동 읽기: 단계가 바뀌면(보호자 확인이 끝난 뒤) 소리 내어 읽는다. 읽는 동안 음성 명령은 잠시 쉰다.

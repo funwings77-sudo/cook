@@ -1,4 +1,4 @@
-import { ApiClientError, t } from "@sotdam/shared";
+import { ApiClientError, serverErrorMessage, t } from "@sotdam/shared";
 
 export type ErrorKind = "offline" | "unauthorized" | "adult" | "plan" | "limit" | "notfound" | "safety" | "other";
 
@@ -28,9 +28,10 @@ export function errorMessage(e: unknown): string {
     case "plan": return t("구독하면 볼 수 있어요.");
     case "limit": return t("이번 달에 쓸 수 있는 횟수를 다 썼어요.");
     case "notfound": return t("찾는 것이 없어요.");
-    case "safety": return (e as ApiClientError).body?.message || t("안전 기준에 맞지 않아요.");
+    case "safety": return serverErrorMessage((e as ApiClientError).body, (e as ApiClientError).status) || t("안전 기준에 맞지 않아요.");
     default:
-      if (e instanceof ApiClientError) return e.body?.message || t("문제가 생겼어요. 다시 해 봐요.");
+      // 한국어 화면은 서버의 자세한 말, 다른 언어는 code로 고른 말
+      if (e instanceof ApiClientError) return serverErrorMessage(e.body, e.status) || t("문제가 생겼어요. 다시 해 봐요.");
       return (e as Error)?.message || t("문제가 생겼어요. 다시 해 봐요.");
   }
 }

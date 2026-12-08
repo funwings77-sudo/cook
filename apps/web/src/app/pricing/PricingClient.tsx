@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { BillingPeriod, Plan, PlanCode } from "@sotdam/shared";
-import { won, t } from "@sotdam/shared";
+import { planFeature, planName, won, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useCheckout } from "@/lib/checkout";
@@ -64,7 +64,7 @@ export function PricingClient() {
             const save = savings(p);
             return (
               <article key={p.code} className={`flex flex-col rounded-[18px] p-5 ${p.code === featured ? "bg-olive text-white" : "bg-stone"}`}>
-                <h2 className="font-serif text-xl font-bold">{p.name}</h2>
+                <h2 className="font-serif text-xl font-bold">{planName(p)}</h2>
                 <p className="mt-2 text-[28px] font-extrabold tracking-tight">
                   {p.code === "FREE" ? "₩0" : won(price)}
                   {p.code !== "FREE" && <span className="text-[15px] font-semibold opacity-75"> / {period === "MONTHLY" ? t("달") : t("년")}</span>}
@@ -73,7 +73,7 @@ export function PricingClient() {
                 {p.trialDays > 0 && p.code !== "FREE" && <p className="mt-1 text-[14px] opacity-85">{t("처음 {n}일은 무료 체험이에요. 체험이 끝나기 전에 해지하면 돈이 나가지 않아요.", { n: p.trialDays })}</p>}
                 {p.seats > 1 && <p className="mt-1 text-[14px] opacity-85">{t("최대 {n}명이 함께 써요", { n: p.seats })}</p>}
                 <ul className="mt-4 flex-1 space-y-1.5 text-[15px]">
-                  {p.features.map((f) => <li key={f}>✓ {f}</li>)}
+                  {p.features.map((f) => <li key={f}>✓ {planFeature(f)}</li>)}
                   <li>✓ {t("AI 재료 추천")} {p.limits.aiPantryPerMonth < 0 || p.limits.aiPantryPerMonth > 999 ? t("넉넉하게") : t("한 달 {n}번", { n: p.limits.aiPantryPerMonth })}</li>
                   <li>✓ {t("발효 기록")} {p.limits.activeBatches < 0 || p.limits.activeBatches > 999 ? t("넉넉하게") : t("한 번에 {n}개", { n: p.limits.activeBatches })}</li>
                   <li>{p.limits.ads ? `· ${t("광고가 보여요(요리 모드에는 없어요)")}` : `✓ ${t("광고 없이")}`}</li>

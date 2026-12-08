@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "L'appareil photo n'est utilisé que pour photographier un plat ou scanner le code-barres d'un produit.",
+    "NSPhotoLibraryUsageDescription": "La photothèque n'est ouverte que lorsque vous choisissez une photo de votre plat terminé.",
+    "NSMicrophoneUsageDescription": "Le micro n'est utilisé qu'en mode cuisine pour reconnaître des mots comme « suivant » et « minuteur ».",
+    "NSSpeechRecognitionUsageDescription": "En mode cuisine, votre voix est convertie en texte pour passer à l'étape suivante sans les mains."
+  }
+}
