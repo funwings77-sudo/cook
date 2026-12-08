@@ -1,0 +1,938 @@
+{
+ "JP-MAFF-akebono_daizuno_edamame_yama_nashi": {
+  "cover": "/seed/public/yamanashi/01akebonodizu.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SIMILAR",
+  "dish": "あけぼの大豆料理"
+ },
+ "JP-MAFF-ama_nattou_no_osekihan_yama_nashi": {
+  "cover": "/seed/public/yamanashi/29amanattounoosekihan.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-anbin_yama_nashi": {
+  "cover": "/seed/public/yamanashi/02anbin.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-awabino_nigai_yama_nashi": {
+  "cover": "/seed/public/yamanashi/31awabinonigai.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-azuki_houtou_yama_nashi": {
+  "cover": "/seed/public/yamanashi/22azukihoutou.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-basashi_yama_nashi": {
+  "cover": "/seed/public/yamanashi/19basashi.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-bekomochi_hokkaido": {
+  "cover": "/seed/public/maff-trad/trad-bekomoti.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/bekomoti.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-ganzuki_miyagi": {
+  "cover": "/seed/public/maff-trad/trad-ganduki.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/ganduki.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-hinezushi_ishikawa": {
+  "cover": "/seed/public/maff-trad/trad-hinezusi.webp",
+  "author": "農林水産省 · 画像提供元: 里山ビジネスサポートデスク",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/hinezusi.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-houtou_yama_nashi": {
+  "cover": "/seed/public/yamanashi/12houtou.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-ichijiku_no_kanroni_miyagi": {
+  "cover": "/seed/public/maff-trad/trad-itizikuno_kanroni.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/itizikuno_kanroni.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-ikameshi_hokkaido": {
+  "cover": "/seed/public/maff-trad/trad-ikamesi.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/ikamesi.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-inobuta_nabe_yama_nashi": {
+  "cover": "/seed/public/yamanashi/46inobutanabe.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-iseudon_mie": {
+  "cover": "/seed/public/maff-trad/trad-ise_udon.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/ise_udon.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-izumosoba_shimane": {
+  "cover": "/seed/public/maff-trad/trad-izumo_soba.webp",
+  "author": "農林水産省 · 画像提供元: 島根県",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/izumo_soba.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-izushi_hokkaido": {
+  "cover": "/seed/public/maff-trad/trad-izusi.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/izusi.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-jagaimo_to_hijiki_no_nimono_yama_nashi": {
+  "cover": "/seed/public/yamanashi/30jagaimotohijiki.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-katsudon_yama_nashi": {
+  "cover": "/seed/public/yamanashi/21katsudon.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-kobumaki_hokkaido": {
+  "cover": "/seed/public/maff-trad/trad-kombumaki.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/kombumaki.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-koinomani_yamagata": {
+  "cover": "/seed/public/maff-trad/trad-koinoumani.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/koinoumani.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-komodofu_ibaraki": {
+  "cover": "/seed/public/maff-trad/trad-komodohu.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/komodohu.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-korogaki_yama_nashi": {
+  "cover": "/seed/public/yamanashi/32korogaki.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-kousyuu_koume_zuke_yama_nashi": {
+  "cover": "/seed/public/yamanashi/36koshukoume.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SIMILAR",
+  "dish": "甲州小梅"
+ },
+ "JP-MAFF-kujiramochi_yamagata": {
+  "cover": "/seed/public/maff-trad/trad-kuziramoti.webp",
+  "author": "農林水産省 · 画像提供元: やまがたの広報写真ライブラリー",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/kuziramoti.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-kuromameni_kyoto": {
+  "cover": "/seed/public/maff-trad/trad-kuromameni.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/kuromameni.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-memaki_yama_nashi": {
+  "cover": "/seed/public/yamanashi/27memaki.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-mimi_yama_nashi": {
+  "cover": "/seed/public/yamanashi/14mimi.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-mogura_uri_no_hiyajiru_yama_nashi": {
+  "cover": "/seed/public/yamanashi/15mogurauri.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-mosojiru_yamagata": {
+  "cover": "/seed/public/maff-trad/trad-moso_ziru.webp",
+  "author": "農林水産省 · 画像提供元: やまがたの広報写真ライブラリー",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/moso_ziru.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-nama_yuba_yama_nashi": {
+  "cover": "/seed/public/yamanashi/17yuba.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SIMILAR",
+  "dish": "ゆば料理"
+ },
+ "JP-MAFF-nishinzuke_hokkaido": {
+  "cover": "/seed/public/maff-trad/trad-nisinzuke.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/nisinzuke.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-obaku_yama_nashi": {
+  "cover": "/seed/public/yamanashi/20obaku.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-oshaka_kogori_yama_nashi": {
+  "cover": "/seed/public/yamanashi/24oshakakogori.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-oshizushi_ishikawa": {
+  "cover": "/seed/public/maff-trad/trad-osizusi.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/osizusi.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-ozara_yama_nashi": {
+  "cover": "/seed/public/yamanashi/05ozara.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-ruibe_hokkaido": {
+  "cover": "/seed/public/maff-trad/trad-ruibe.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/ruibe.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-sanma_meshi_yama_nashi": {
+  "cover": "/seed/public/yamanashi/25sanmameshi.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-sanma_zushi_mie": {
+  "cover": "/seed/public/maff-trad/trad-sanmazusi.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/sanmazusi.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-sasamaki_yamagata": {
+  "cover": "/seed/public/maff-trad/trad-sasamaki.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/sasamaki.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-seidano_tamaji_yama_nashi": {
+  "cover": "/seed/public/yamanashi/08seidanotamaji.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-seisaizuke_yamagata": {
+  "cover": "/seed/public/maff-trad/trad-seisai_zuke.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/seisai_zuke.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-sekihan_hokkaido": {
+  "cover": "/seed/public/maff-trad/trad-sekihan.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/sekihan.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-shimikonnyaku_ibaraki": {
+  "cover": "/seed/public/maff-trad/trad-simikonnyaku.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/simikonnyaku.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-taganemochi_ibaraki": {
+  "cover": "/seed/public/maff-trad/trad-tagane_moti.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/tagane_moti.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-tamakonnyaku_yamagata": {
+  "cover": "/seed/public/maff-trad/trad-tama_konnyaku.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/tama_konnyaku.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-torino_motsuni_yama_nashi": {
+  "cover": "/seed/public/yamanashi/42torimotsuni.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-tukino_shizuku_yama_nashi": {
+  "cover": "/seed/public/yamanashi/33tsukinoshizuku.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-urajiro_manjuu_yama_nashi": {
+  "cover": "/seed/public/yamanashi/04urajiromanju.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-yakome_yama_nashi": {
+  "cover": "/seed/public/yamanashi/28yakome.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFF-yoshida_no_udon_yama_nashi": {
+  "cover": "/seed/public/yamanashi/18yoshidanoudon.webp",
+  "author": "山梨県",
+  "license": "CC BY 2.1 JP",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+  "sourceUrl": "https://www.pref.yamanashi.jp/shokuhin-st/shokuiku/yamanashinoshoku_tokusen47_od.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFFTRAD-aburahu": {
+  "cover": "/seed/public/maff-trad/trad-aburahu.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/aburahu.html",
+  "match": "SIMILAR",
+  "dish": "아부라후(튀긴 밀기울)"
+ },
+ "JP-MAFFTRAD-aosanori": {
+  "cover": "/seed/public/maff-trad/trad-aosanori.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/aosanori.html",
+  "match": "SIMILAR",
+  "dish": "아오사노리(파래)"
+ },
+ "JP-MAFFTRAD-benigaki_no_hosigaki": {
+  "cover": "/seed/public/maff-trad/trad-benigaki_no_hosigaki.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/benigaki_no_hosigaki.html",
+  "match": "SIMILAR",
+  "dish": "베니가키 곶감"
+ },
+ "JP-MAFFTRAD-gyozya_ninniku_syouyu_duke": {
+  "cover": "/seed/public/maff-trad/trad-gyozya_ninniku_syouyu_duke.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/gyozya_ninniku_syouyu_duke.html",
+  "match": "SIMILAR",
+  "dish": "산마늘(교자닌니쿠) 간장절임"
+ },
+ "JP-MAFFTRAD-hitati_akisoba": {
+  "cover": "/seed/public/maff-trad/trad-hitati_akisoba.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/hitati_akisoba.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFFTRAD-hosigaki": {
+  "cover": "/seed/public/maff-trad/trad-hosigaki.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/hosigaki.html",
+  "match": "SIMILAR",
+  "dish": "곶감"
+ },
+ "JP-MAFFTRAD-hosiimo": {
+  "cover": "/seed/public/maff-trad/trad-hosiimo.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/hosiimo.html",
+  "match": "SIMILAR",
+  "dish": "호시이모(고구마 말랭이)"
+ },
+ "JP-MAFFTRAD-hotatehosikaibasira": {
+  "cover": "/seed/public/maff-trad/trad-hotatehosikaibasira.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/hotatehosikaibasira.html",
+  "match": "SIMILAR",
+  "dish": "말린 가리비 관자"
+ },
+ "JP-MAFFTRAD-hoto": {
+  "cover": "/seed/public/maff-trad/trad-hoto.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/hoto.html",
+  "match": "SIMILAR",
+  "dish": "호토(넓적 밀국수)"
+ },
+ "JP-MAFFTRAD-imomoti": {
+  "cover": "/seed/public/maff-trad/trad-imomoti.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/imomoti.html",
+  "match": "SIMILAR",
+  "dish": "이모모치(감자떡)"
+ },
+ "JP-MAFFTRAD-ise_tya": {
+  "cover": "/seed/public/maff-trad/trad-ise_tya.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/ise_tya.html",
+  "match": "SIMILAR",
+  "dish": "이세차(미에현 녹차)"
+ },
+ "JP-MAFFTRAD-ise_udon": {
+  "cover": "/seed/public/maff-trad/trad-ise_udon.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/ise_udon.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFFTRAD-isehanpei_tuhanpei": {
+  "cover": "/seed/public/maff-trad/trad-isehanpei_tuhanpei.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/isehanpei_tuhanpei.html",
+  "match": "SIMILAR",
+  "dish": "이세 한페이·쓰 한페이(어묵)"
+ },
+ "JP-MAFFTRAD-isiri_isiru": {
+  "cover": "/seed/public/maff-trad/trad-isiri_isiru.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/isiri_isiru.html",
+  "match": "SIMILAR",
+  "dish": "이시리·이시루(노토 어간장)"
+ },
+ "JP-MAFFTRAD-itawakame_menoha": {
+  "cover": "/seed/public/maff-trad/trad-itawakame_menoha.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/itawakame_menoha.html",
+  "match": "SIMILAR",
+  "dish": "이타와카메(판미역)·메노하"
+ },
+ "JP-MAFFTRAD-izumo_soba": {
+  "cover": "/seed/public/maff-trad/trad-izumo_soba.webp",
+  "author": "農林水産省 · 画像提供元: 島根県",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/izumo_soba.html",
+  "match": "SAME",
+  "dish": null
+ },
+ "JP-MAFFTRAD-kaburazusi_daikonzusi": {
+  "cover": "/seed/public/maff-trad/trad-kaburazusi_daikonzusi.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/kaburazusi_daikonzusi.html",
+  "match": "SIMILAR",
+  "dish": "가부라즈시·다이콘즈시"
+ },
+ "JP-MAFFTRAD-kaga_botya": {
+  "cover": "/seed/public/maff-trad/trad-kaga_botya.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/kaga_botya.html",
+  "match": "SIMILAR",
+  "dish": "가가보차(구운 줄기차)"
+ },
+ "JP-MAFFTRAD-komeko": {
+  "cover": "/seed/public/maff-trad/trad-komeko.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/komeko.html",
+  "match": "SIMILAR",
+  "dish": "쌀가루(고메코)"
+ },
+ "JP-MAFFTRAD-korogaki": {
+  "cover": "/seed/public/maff-trad/trad-korogaki.webp",
+  "author": "農林水産省 · 画像提供元: 山梨県",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/korogaki.html",
+  "match": "SIMILAR",
+  "dish": "고로가키(야마나시 곶감)"
+ },
+ "JP-MAFFTRAD-kosyu_koume_no_tukemono": {
+  "cover": "/seed/public/maff-trad/trad-kosyu_koume_no_tukemono.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/kosyu_koume_no_tukemono.html",
+  "match": "SIMILAR",
+  "dish": "고슈 고우메(작은 매실) 절임"
+ },
+ "JP-MAFFTRAD-kosyu_torimotuni": {
+  "cover": "/seed/public/maff-trad/trad-kosyu_torimotuni.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/kosyu_torimotuni.html",
+  "match": "SIMILAR",
+  "dish": "고슈 도리모쓰니(닭내장 조림)"
+ },
+ "JP-MAFFTRAD-kyo_sitimi": {
+  "cover": "/seed/public/maff-trad/trad-kyo_sitimi.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/kyo_sitimi.html",
+  "match": "SIMILAR",
+  "dish": "교시치미(교토 시치미)"
+ },
+ "JP-MAFFTRAD-kyo_tukemono": {
+  "cover": "/seed/public/maff-trad/trad-kyo_tukemono.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/kyo_tukemono.html",
+  "match": "SIMILAR",
+  "dish": "교쓰케모노(교토 절임)"
+ },
+ "JP-MAFFTRAD-maruyubesi": {
+  "cover": "/seed/public/maff-trad/trad-maruyubesi.webp",
+  "author": "農林水産省 · 画像提供元: 株式会社松本",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/maruyubesi.html",
+  "match": "SIMILAR",
+  "dish": "마루유베시(유자 떡과자)"
+ },
+ "JP-MAFFTRAD-matumaezuke": {
+  "cover": "/seed/public/maff-trad/trad-matumaezuke.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/matumaezuke.html",
+  "match": "SIMILAR",
+  "dish": "마쓰마에즈케(다시마·오징어 간장절임)"
+ },
+ "JP-MAFFTRAD-musihoya": {
+  "cover": "/seed/public/maff-trad/trad-musihoya.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/musihoya.html",
+  "match": "SIMILAR",
+  "dish": "무시호야(찐 멍게)"
+ },
+ "JP-MAFFTRAD-nanbucha": {
+  "cover": "/seed/public/maff-trad/trad-nanbucha.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/nanbucha.html",
+  "match": "SIMILAR",
+  "dish": "난부차(야마나시 녹차)"
+ },
+ "JP-MAFFTRAD-narusawana_zuke": {
+  "cover": "/seed/public/maff-trad/trad-narusawana_zuke.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/narusawana_zuke.html",
+  "match": "SIMILAR",
+  "dish": "나루사와나즈케(나루사와 갓 절임)"
+ },
+ "JP-MAFFTRAD-nattou_miyagi": {
+  "cover": "/seed/public/maff-trad/trad-nattou_miyagi.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/nattou_miyagi.html",
+  "match": "SIMILAR",
+  "dish": "낫토(미야기 낫토)"
+ },
+ "JP-MAFFTRAD-nodoguro_no_himono": {
+  "cover": "/seed/public/maff-trad/trad-nodoguro_no_himono.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/nodoguro_no_himono.html",
+  "match": "SIMILAR",
+  "dish": "노도구로(눈볼대) 건어물"
+ },
+ "JP-MAFFTRAD-nosi_ume": {
+  "cover": "/seed/public/maff-trad/trad-nosi_ume.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/nosi_ume.html",
+  "match": "SIMILAR",
+  "dish": "노시우메(매실 젤리 과자)"
+ },
+ "JP-MAFFTRAD-noto_sika_korogaki": {
+  "cover": "/seed/public/maff-trad/trad-noto_sika_korogaki.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/noto_sika_korogaki.html",
+  "match": "SIMILAR",
+  "dish": "노토 시카 고로가키(이시카와 곶감)"
+ },
+ "JP-MAFFTRAD-ono_syoyu": {
+  "cover": "/seed/public/maff-trad/trad-ono_syoyu.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/ono_syoyu.html",
+  "match": "SIMILAR",
+  "dish": "오노 간장"
+ },
+ "JP-MAFFTRAD-oyamano_kasuzuke": {
+  "cover": "/seed/public/maff-trad/trad-oyamano_kasuzuke.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/oyamano_kasuzuke.html",
+  "match": "SIMILAR",
+  "dish": "오야마노 가스즈케(술지게미 절임)"
+ },
+ "JP-MAFFTRAD-ruibe": {
+  "cover": "/seed/public/maff-trad/trad-ruibe.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/ruibe.html",
+  "match": "SIMILAR",
+  "dish": "루이베(얼린 생선회)"
+ },
+ "JP-MAFFTRAD-sabano_kakohin": {
+  "cover": "/seed/public/maff-trad/trad-sabano_kakohin.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/sabano_kakohin.html",
+  "match": "SIMILAR",
+  "dish": "고등어 가공품(헤시코 등)"
+ },
+ "JP-MAFFTRAD-saizyogaki_no_hosigaki": {
+  "cover": "/seed/public/maff-trad/trad-saizyogaki_no_hosigaki.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/saizyogaki_no_hosigaki.html",
+  "match": "SIMILAR",
+  "dish": "사이조가키 곶감"
+ },
+ "JP-MAFFTRAD-sasakamaboko": {
+  "cover": "/seed/public/maff-trad/trad-sasakamaboko.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/sasakamaboko.html",
+  "match": "SIMILAR",
+  "dish": "사사카마보코(대나무잎 모양 어묵)"
+ },
+ "JP-MAFFTRAD-sendaimiso": {
+  "cover": "/seed/public/maff-trad/trad-sendaimiso.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/sendaimiso.html",
+  "match": "SIMILAR",
+  "dish": "센다이 된장"
+ },
+ "JP-MAFFTRAD-sigure_hamaguri": {
+  "cover": "/seed/public/maff-trad/trad-sigure_hamaguri.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/sigure_hamaguri.html",
+  "match": "SIMILAR",
+  "dish": "시구레 하마구리(대합 간장조림)"
+ },
+ "JP-MAFFTRAD-simidaikon": {
+  "cover": "/seed/public/maff-trad/trad-simidaikon.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/simidaikon.html",
+  "match": "SIMILAR",
+  "dish": "시미다이콘(언 무말랭이)"
+ },
+ "JP-MAFFTRAD-simikonnyaku": {
+  "cover": "/seed/public/maff-trad/trad-simikonnyaku.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/simikonnyaku.html",
+  "match": "SIMILAR",
+  "dish": "시미곤냐쿠(언 곤약)"
+ },
+ "JP-MAFFTRAD-sinziko_sizimino_tukudani": {
+  "cover": "/seed/public/maff-trad/trad-sinziko_sizimino_tukudani.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/sinziko_sizimino_tukudani.html",
+  "match": "SIMILAR",
+  "dish": "신지코 재첩 쓰쿠다니"
+ },
+ "JP-MAFFTRAD-siroisiuumen": {
+  "cover": "/seed/public/maff-trad/trad-siroisiuumen.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/siroisiuumen.html",
+  "match": "SIMILAR",
+  "dish": "시로이시 우멘(미야기 소면)"
+ },
+ "JP-MAFFTRAD-tirimen_sansyo": {
+  "cover": "/seed/public/maff-trad/trad-tirimen_sansyo.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/tirimen_sansyo.html",
+  "match": "SIMILAR",
+  "dish": "지리멘 산쇼(잔멸치 산초 조림)"
+ },
+ "JP-MAFFTRAD-uzitya": {
+  "cover": "/seed/public/maff-trad/trad-uzitya.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/uzitya.html",
+  "match": "SIMILAR",
+  "dish": "우지차(교토 녹차)"
+ },
+ "JP-MAFFTRAD-wakasaimo": {
+  "cover": "/seed/public/maff-trad/trad-wakasaimo.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/wakasaimo.html",
+  "match": "SIMILAR",
+  "dish": "와카사이모(군고구마 모양 과자)"
+ },
+ "JP-MAFFTRAD-white_asparagus_mizuni": {
+  "cover": "/seed/public/maff-trad/trad-white_asparagus_mizuni.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/white_asparagus_mizuni.html",
+  "match": "SIMILAR",
+  "dish": "화이트 아스파라거스 통조림"
+ },
+ "JP-MAFFTRAD-yakihata_atumikabuzuke": {
+  "cover": "/seed/public/maff-trad/trad-yakihata_atumikabuzuke.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/yakihata_atumikabuzuke.html",
+  "match": "SIMILAR",
+  "dish": "야키하타 아쓰미카부즈케(아쓰미 순무 절임)"
+ },
+ "JP-MAFFTRAD-yamagata_soba": {
+  "cover": "/seed/public/maff-trad/trad-yamagata_soba.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/yamagata_soba.html",
+  "match": "SIMILAR",
+  "dish": "야마가타 소바"
+ },
+ "JP-MAFFTRAD-yamanasino_fruit_jam": {
+  "cover": "/seed/public/maff-trad/trad-yamanasino_fruit_jam.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/yamanasino_fruit_jam.html",
+  "match": "SIMILAR",
+  "dish": "야마나시 과일잼"
+ },
+ "JP-MAFFTRAD-yosiwaradentyu": {
+  "cover": "/seed/public/maff-trad/trad-yosiwaradentyu.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/yosiwaradentyu.html",
+  "match": "SIMILAR",
+  "dish": "요시와라덴추(콩고물 쌀과자)"
+ },
+ "JP-MAFFTRAD-zunda": {
+  "cover": "/seed/public/maff-trad/trad-zunda.webp",
+  "author": "農林水産省",
+  "license": "PDL1.0",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/zunda.html",
+  "match": "SIMILAR",
+  "dish": "즌다(풋콩 앙금)"
+ }
+}

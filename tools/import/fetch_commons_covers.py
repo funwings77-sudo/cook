@@ -434,6 +434,8 @@ def main() -> None:
     p = subprocess.run(["node", os.path.join(HERE, "to_webp.mjs"), RAW, IMG], input="\n".join(names).encode("utf-8"), capture_output=True)
     print(p.stdout.decode("utf-8", "replace").strip(), p.stderr.decode("utf-8", "replace").strip()[:300])
     final = {oid: {k: v for k, v in o.items() if k != "thumb"} for oid, o in out.items() if os.path.isfile(os.path.join(IMG, o["file"]))}
+    # fetch_wikibooks_covers.py 가 붙인 레시피 문서 자체의 사진은 그대로 둔다
+    final.update({oid: o for oid, o in prev.items() if o.get("how") == "wikibooks" and oid not in final and os.path.isfile(os.path.join(IMG, o["file"]))})
     keep = {o["file"] for o in final.values()}
     for f in os.listdir(IMG):
         if f not in keep:

@@ -1,0 +1,3190 @@
+[
+ {
+  "id": "aburahu",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "아부라후 토마토소스 그라탱",
+  "food_ko": "아부라후(튀긴 밀기울)",
+  "summary_ko": "아부라후는 미야기현 북부와 이와테현 남부에서 먹어 온, 밀기울(후)을 기름에 튀긴 식재료다. 고소한 풍미와 볼륨감이 있고 사찰 음식에 뿌리를 둔 고단백 식재료로, 보존성이 좋다. 이 레시피는 아부라후를 토마토소스에 얹어 치즈를 뿌려 굽는 그라탱이다.",
+  "servings": 2,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "GRILL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "아부라후",
+    "amount": "6조각",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "고형 수프 베이스",
+    "amount": "1/2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "마늘",
+    "amount": "1/2통",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "토마토 통조림(깍둑썬 것)",
+    "amount": "300g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "올리브유",
+    "amount": "2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후추",
+    "amount": "약간",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "피자 치즈",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "파슬리",
+    "amount": "약간",
+    "note": "다진 것",
+    "group": null
+   }
+  ],
+  "steps": [
+   "마늘을 잘게 다지고, 냄비에 올리브유와 마늘을 넣어 옅게 색이 날 때까지 볶아요.",
+   "토마토 통조림을 넣고 재빨리 섞어요. 끓어오를 때까지는 중불, 그 뒤에는 약불로 줄여 10분 끓여요.",
+   "소금, 설탕, 후추를 넣으면 토마토소스가 완성돼요.",
+   "뜨거운 물 100ml(분량 외)에 수프 베이스를 녹이고 아부라후를 넣어 10분 담가 불려요.",
+   "그라탱 그릇에 토마토소스를 담고 가볍게 짠 아부라후를 올린 뒤 치즈를 뿌려요.",
+   "오븐 토스터나 230°C로 예열한 오븐에서 4~5분 구워요.",
+   "치즈가 녹고 살짝 노릇해지면 꺼내 파슬리를 뿌려요."
+  ],
+  "tips": [
+   "아부라후는 다른 재료의 감칠맛을 빨아들이고 기름이 배어 들어 요리에 깊은 맛을 더해요.",
+   "도메시 명물 '아부라후 덮밥'은 가쓰동의 돈가스 대신 아부라후를 다시 육수·간장·미림 국물에 끓여 달걀로 덮은 것이에요."
+  ],
+  "provider": "宮城県 食産業振興課"
+ },
+ {
+  "id": "aosanori",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "아오사노리 튀김",
+  "food_ko": "아오사노리(파래)",
+  "summary_ko": "아오사노리는 홑파래(히토에구사) 계열의 해조로, 미에현에서는 말린 가공품도 아오사노리 또는 '아오사'라고 부른다. 미에현은 생산량 전국 1위로 약 60%를 차지하며, 예부터 튀김·된장국·맑은국·쓰쿠다니 등에 쓰여 왔다. 이 레시피는 생 아오사노리를 튀김옷에 버무려 튀긴다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "아오사노리",
+    "amount": "60g",
+    "note": "생것",
+    "group": null
+   },
+   {
+    "name": "튀김가루",
+    "amount": "70g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "찬물",
+    "amount": "100ml",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "튀김용 기름",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "튀김가루를 분량보다 조금 적은 찬물로 풀고, 아오사노리를 넣어 가볍게 버무려요.",
+   "180°C 기름에 튀겨요."
+  ],
+  "tips": [
+   "넣거나 섞기만 해도 아오사노리 특유의 향과 맛이 살아서 일식·양식·중식 어디에나 활용할 수 있어요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "benigaki_no_hosigaki",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "곶감 크림치즈 무침",
+  "food_ko": "베니가키 곶감",
+  "summary_ko": "베니가키는 야마가타현 가미노야마시가 원산지인 떫은감으로, 선명한 붉은 주황색을 띤다. 낮의 햇볕과 자오 산에서 불어오는 찬바람에 말려 떫은맛을 빼면 진한 단맛과 촉촉한 식감의 곶감이 되며, 300년 넘게 만들어 온 가미노야마의 특산품이다. 이 레시피는 곶감을 크림치즈와 가볍게 버무린다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "베니가키 곶감",
+    "amount": "2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "크림치즈",
+    "amount": "50g",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "곶감은 잘게 썰어요. 크림치즈는 1cm 크기로 깍둑썰어요.",
+   "1을 가볍게 버무려 그릇에 담아요."
+  ],
+  "tips": [
+   "칼로 썰면 양갱처럼 꽉 찬 식감을, 손으로 가볍게 주무르면 섬유가 풀려 팥소처럼 촉촉한 식감을 즐길 수 있어요.",
+   "샐러드에 넣거나 정월 음식인 감 나마스(초무침)로 만들어 먹기도 해요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "gyozya_ninniku_syouyu_duke",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "산마늘 간장절임 돼지고기 채소볶음",
+  "food_ko": "산마늘(교자닌니쿠) 간장절임",
+  "summary_ko": "산마늘 간장절임은 산나물인 산마늘(교자닌니쿠)을 간장·미림 등을 섞은 양념에 절인 홋카이도의 절임이다. 간장에 절이면 약 반년에서 1년 보관할 수 있어, 식재료를 구하기 어려웠던 홋카이도의 겨울에 귀한 영양원이었다. 이 레시피는 돼지고기 채소볶음에 산마늘 절임을 얹어 버무려 먹는다.",
+  "servings": 2,
+  "course": "MAIN",
+  "category": "COOKING",
+  "cookingMethod": "STIR_FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "산마늘 간장절임",
+    "amount": "30g",
+    "note": "홋카이도산",
+    "group": null
+   },
+   {
+    "name": "돼지고기",
+    "amount": "60g",
+    "note": "홋카이도산",
+    "group": null
+   },
+   {
+    "name": "양파",
+    "amount": "40g",
+    "note": "홋카이도산",
+    "group": null
+   },
+   {
+    "name": "당근",
+    "amount": "20g",
+    "note": "홋카이도산",
+    "group": null
+   },
+   {
+    "name": "대파",
+    "amount": "20g",
+    "note": "홋카이도산",
+    "group": null
+   },
+   {
+    "name": "식용유",
+    "amount": "1큰술(12g)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/6작은술(1g)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "후추",
+    "amount": "",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "돼지고기, 양파, 당근, 대파를 기름에 볶아요.",
+   "소금, 후추로 간을 맞춰요.",
+   "산마늘 절임을 위에 올리고 먹을 때 버무려요."
+  ],
+  "tips": [
+   "밥이나 두부에 얹어 먹는 것이 기본이고, 볶음밥·파스타·주먹밥·튀김·야키소바 등에도 써요.",
+   "절이고 남은 간장 양념은 냉두부나 샐러드에 뿌려 먹어요."
+  ],
+  "provider": "藤女子大学  菊地  和美"
+ },
+ {
+  "id": "hitati_akisoba",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "히타치 아키소바(냉메밀)",
+  "food_ko": "히타치 아키소바(이바라키 메밀)",
+  "summary_ko": "히타치 아키소바는 1985년 이바라키현 장려 품종으로 채택된 이바라키의 브랜드 메밀이다. 풍부한 향과 은은한 단맛이 특징으로, 껍질 메밀 가운데 최고라는 평을 듣는다. 이 레시피는 삶아 차게 식힌 메밀을 쓰유에 찍어 먹는다.",
+  "servings": null,
+  "course": "NOODLE",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "히타치 아키소바(메밀국수)",
+    "amount": "100g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "물",
+    "amount": "50ml",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "멘쓰유",
+    "amount": "50ml",
+    "note": "2배 농축",
+    "group": null
+   },
+   {
+    "name": "쪽파",
+    "amount": "적당량",
+    "note": "송송 썬 것",
+    "group": null
+   },
+   {
+    "name": "와사비",
+    "amount": "1/4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "채 썬 김",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "냄비에 물을 끓여 메밀을 넣고 포장지 안내대로 삶은 뒤 물기를 빼고, 흐르는 물에 식혀 물기를 털어요.",
+   "볼에 찍어 먹을 쓰유 재료를 넣고 섞어요.",
+   "그릇에 1의 메밀을 담고, 2와 고명을 곁들여요."
+  ],
+  "tips": [
+   "이바라키 북부에서는 대파·무·우엉·곤약·당근·만가닥버섯 등을 볶아 다시 육수에 끓이고 간장과 미림으로 간한 겐친지루에 메밀을 찍어 먹는 '쓰케 겐친 소바'를 즐겨 먹어요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "hosigaki",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "감 나마스(곶감 무초절임)",
+  "food_ko": "곶감",
+  "summary_ko": "곶감은 감을 말려 당분과 비타민 A·엽산 등을 농축한 것이다. 미야기현에서는 남부를 중심으로 가을부터 겨울에 걸쳐 '하치야가키'라는 떫은감으로 곶감을 많이 만든다. 이 레시피는 무·당근 초절임에 곶감을 넣은 미야기의 정월 음식 '감 나마스'다.",
+  "servings": 4,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "무",
+    "amount": "400g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "당근",
+    "amount": "80g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "곶감",
+    "amount": "큰 것 1개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "식초",
+    "amount": "25ml",
+    "note": null,
+    "group": "배합초"
+   },
+   {
+    "name": "미림",
+    "amount": "20ml",
+    "note": null,
+    "group": "배합초"
+   },
+   {
+    "name": "소금",
+    "amount": "5g(1작은술)",
+    "note": null,
+    "group": "배합초"
+   },
+   {
+    "name": "유자 껍질 또는 생강",
+    "amount": "",
+    "note": "채 썬 것(취향껏)",
+    "group": null
+   }
+  ],
+  "steps": [
+   "무와 당근은 4cm 길이로 잘라 껍질을 벗기고 채 썰어요. 볼에 무와 당근을 넣고 소금 1작은술(분량 외)을 뿌려 가볍게 섞은 뒤 약 10분 둬요. 손으로 살살 주물러 숨이 죽으면 물을 부어 소금기를 씻어 내고 물기를 꼭 짜요. 곶감은 꼭지와 씨를 빼고 가늘게 썰어요.",
+   "볼에 배합초 재료를 넣고 섞어요. 여기에 무, 당근, 곶감을 넣고 버무려 그릇에 담아요. 취향에 따라 채 썬 유자 껍질이나 생강을 섞어도 좋아요."
+  ],
+  "tips": [
+   "곶감을 넣으면 자연스러운 단맛이 더해져 아이들도 먹기 좋아요."
+  ],
+  "provider": "高澤まき子"
+ },
+ {
+  "id": "hosiimo",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "고구마 말랭이 버터간장 볶음",
+  "food_ko": "호시이모(고구마 말랭이)",
+  "summary_ko": "이바라키현은 고구마 말랭이(호시이모) 생산 전국 1위로, 대부분을 히타치나카시·도카이촌·나카시에서 만든다. 물 빠짐이 좋은 화산재 토양, 큰 일교차, 바닷바람과 긴 겨울 맑은 날씨가 말랭이 만들기에 알맞으며, 주로 11월부터 3월 중순까지 출하된다. 이 레시피는 말랭이를 버터에 볶아 간장으로 마무리한다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "STIR_FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "고구마 말랭이",
+    "amount": "2장",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "10g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "간장",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "고구마 말랭이는 먹기 좋은 크기로 잘라요.",
+   "프라이팬에 버터를 녹이고 1의 말랭이를 볶다가 마지막에 간장을 둘러 뿌려요.",
+   "그릇에 담아요."
+  ],
+  "tips": [
+   "토스터에 살짝 굽거나 가키아게(채소 튀김)로 만들어 먹어도 좋아요.",
+   "파운드케이크나 시폰케이크 반죽에 넣는 등 응용도 다양해요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "hotatehosikaibasira",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "말린 관자 달걀국",
+  "food_ko": "말린 가리비 관자",
+  "summary_ko": "말린 가리비 관자는 홋카이도 오호츠크해 연안에서 잡은 가리비 관자를 소금물에 삶아 말린 건어물이다. 말리면서 성분이 농축되어 저지방·고단백 식재료가 되며, 대개 1년 정도 보관할 수 있다. 이 레시피는 관자 불린 물을 국물로 써서 달걀국을 끓인다.",
+  "servings": null,
+  "course": "SOUP",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "말린 관자",
+    "amount": "6개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "고마쓰나",
+    "amount": "30g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀",
+    "amount": "1개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "물",
+    "amount": "300ml",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "청주",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "치킨스톡 가루",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금·굵게 간 흑후추",
+    "amount": "각 적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "관자는 가볍게 씻어 물 1컵(200ml)에 하룻밤 담가 불려요. 불린 물은 따로 둬요.",
+   "고마쓰나는 3cm 길이로 잘라요.",
+   "냄비에 관자 불린 물, 물, 청주, 치킨스톡을 넣고 불에 올려요. 끓어오르면 고마쓰나와 관자를 넣고 고마쓰나가 부드러워질 때까지 끓여요.",
+   "푼 달걀을 넣고 소금과 굵게 간 흑후추로 간을 맞춰 그릇에 담아요."
+  ],
+  "tips": [
+   "관자를 물에 하룻밤 담가 우린 진한 국물은 라멘·솥밥·수프·조림 등 여러 요리에 쓸 수 있어요.",
+   "불린 관자는 그대로 먹거나 샐러드·만두 등에 넣어도 좋아요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "hoto",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "팥 호토",
+  "food_ko": "호토(넓적 밀국수)",
+  "summary_ko": "호토는 밀가루를 미지근한 물 등으로 반죽해 밀어 넓적하게 썬 야마나시의 면으로, 채소·고기와 함께 된장 국물에 끓이는 향토 요리 '호토 나베'에 쓰인다. 반죽할 때 소금을 쓰지 않거나 조금만 써서 쫄깃함이 강하지 않고, 덕분에 뭉근히 풀어진 단호박 등과 잘 어우러진다. 이 레시피는 직접 만든 호토 면을 달콤한 팥국물에 넣어 끓인다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "밀가루",
+    "amount": "200g",
+    "note": null,
+    "group": "면"
+   },
+   {
+    "name": "미지근한 물",
+    "amount": "100ml",
+    "note": null,
+    "group": "면"
+   },
+   {
+    "name": "소금",
+    "amount": "적당량",
+    "note": null,
+    "group": "면"
+   },
+   {
+    "name": "팥",
+    "amount": "200g",
+    "note": null,
+    "group": "팥국물"
+   },
+   {
+    "name": "물",
+    "amount": "2L",
+    "note": null,
+    "group": "팥국물"
+   },
+   {
+    "name": "설탕",
+    "amount": "200g",
+    "note": null,
+    "group": "팥국물"
+   },
+   {
+    "name": "소금",
+    "amount": "1작은술",
+    "note": null,
+    "group": "팥국물"
+   }
+  ],
+  "steps": [
+   "[면] 밀가루에 미지근한 물을 넣고 약간 단단해질 정도로 손으로 치대요. 30분쯤 재운 뒤 다시 치대요.",
+   "[면] 덧가루를 뿌리며 반죽을 얇게 밀고, 우동보다 넓게 썰어요.",
+   "[팥국물] 씻은 팥을 넉넉한 물에 넣고 센불에 올려, 끓어오르면 체에 밭쳐 물을 버려요.",
+   "[팥국물] 다시 넉넉한 물에 넣고 끓어오르면 약불로 줄여 부드러워질 때까지 삶아요.",
+   "[팥국물] 다 삶아지면 절굿공이 등으로 팥을 으깨고 설탕과 소금으로 간을 해요.",
+   "호토 면을 넉넉한 끓는 물에 삶아 가볍게 헹군 뒤 팥국물에 넣고 한소끔 끓이면 완성이에요."
+  ],
+  "tips": [
+   "소금 없이 만든 면을 덧가루가 묻은 채로 끓이기 때문에 국물이 걸쭉해지고 건더기와 면에 국물이 잘 배어요."
+  ],
+  "provider": "「やまなしの食 まるごと体験ハンドブック」（山梨県県民生活部県民生活安全課）"
+ },
+ {
+  "id": "imomoti",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "이모모치 된장국",
+  "food_ko": "이모모치(감자떡)",
+  "summary_ko": "이모모치는 생산량 일본 1위인 홋카이도 감자로 만들어 예부터 가정에서 즐겨 온 향토 음식으로, 지역에 따라 '이모단고'라고도 부른다. 감자는 1년 내내 구할 수 있어 계절을 가리지 않고 먹으며, 떡처럼 쫀득한 식감이 특징이다. 이 레시피는 이모모치를 된장국에 넣어 끓인다.",
+  "servings": null,
+  "course": "SOUP",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "이모모치",
+    "amount": "6개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "다시 육수",
+    "amount": "400ml",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "된장",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "쪽파",
+    "amount": "적당량",
+    "note": "송송 썬 것",
+    "group": null
+   }
+  ],
+  "steps": [
+   "냄비에 물과 일본식 다시를 넣어 끓이고, 이모모치를 넣어 약불에서 부드러워질 때까지 익혀요. 불을 끄고 된장을 풀어 넣은 뒤 다시 중불에 올려 데워요.",
+   "그릇에 담고 쪽파를 뿌려요."
+  ],
+  "tips": [
+   "설탕과 간장을 섞은 달콤짭짤한 미타라시풍 소스가 일반적이고, 지역과 집에 따라 소금이나 깨 소스에 찍어 먹기도 해요.",
+   "속에 치즈나 명란을 넣어 굽거나 튀겨 먹기도 해요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "ise_tya",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "이세차 차밥",
+  "food_ko": "이세차(미에현 녹차)",
+  "summary_ko": "이세차는 미에현에서 생산되는 차를 통틀어 부르는 이름으로, 미에현은 재배 면적과 생산량 모두 시즈오카현·가고시마현에 이어 전국 3위다(2022년 기준). 북부에서는 빛깔이 곱고 맛이 부드러운 가부세차, 중남부에서는 향이 풍부하고 떫은맛이 깊은 후카무시 센차가 주로 난다. 이 레시피는 찻잎을 쌀과 함께 넣어 밥을 짓는다.",
+  "servings": null,
+  "course": "RICE",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "이세차(찻잎)",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "쌀",
+    "amount": "2홉(360ml)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "청주",
+    "amount": "2큰술",
+    "note": null,
+    "group": "A"
+   },
+   {
+    "name": "미림",
+    "amount": "2큰술",
+    "note": null,
+    "group": "A"
+   },
+   {
+    "name": "소금",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": "A"
+   },
+   {
+    "name": "물",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "쪽파",
+    "amount": "적당량",
+    "note": "송송 썬 것",
+    "group": null
+   }
+  ],
+  "steps": [
+   "쌀은 씻어서 물기를 빼 둬요.",
+   "밥솥에 1의 쌀, A, 이세차를 넣고 2홉 눈금까지 물을 부어 밥을 지어요.",
+   "그릇에 담고 쪽파를 올려요."
+  ],
+  "tips": [
+   "차를 우리고 난 찻잎을 반죽이나 디저트에 섞어 쓰면 찻잎의 영양을 남김없이 먹을 수 있어요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "ise_udon",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "이세 우동",
+  "food_ko": "이세 우동",
+  "summary_ko": "이세 우동은 보통 우동의 세 배쯤 되는 굵고 쫄깃한 면이 특징으로, 부드러운 면에 송송 썬 파를 얹고 가쓰오부시·다시마·멸치 등으로 낸 육수에 이세 지방 특유의 진한 다마리 간장을 더한 검은 양념장을 조금 버무려 먹는다. 1968년 삶은 면과 양념장이 소포장으로 나오면서 가정에서도 쉽게 먹을 수 있게 되어 널리 퍼졌다. 이 레시피는 삶은 면에 양념장을 버무리고 달걀과 파를 올린다.",
+  "servings": null,
+  "course": "NOODLE",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "이세 우동 면",
+    "amount": "2덩이",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "이세 우동 양념장",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀",
+    "amount": "2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "쪽파",
+    "amount": "적당량",
+    "note": "송송 썬 것",
+    "group": null
+   }
+  ],
+  "steps": [
+   "냄비에 물을 넉넉히 끓여 우동을 넣어요. 다시 끓어오르면 2~3분 삶아 물기를 빼요.",
+   "그릇에 우동을 담고 양념장을 버무린 뒤 달걀과 쪽파를 올려요."
+  ],
+  "tips": [
+   "생면은 아주 굵어서 이세 우동 특유의 부드러움이 나오려면 1시간 가까이 삶아야 해서, 시판품은 삶은 면으로 팔아요.",
+   "양념장은 가게마다 맛이 조금씩 달라 좋아하는 맛을 찾아보는 것도 좋아요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "isehanpei_tuhanpei",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "한페이 샐러드",
+  "food_ko": "이세 한페이·쓰 한페이(어묵)",
+  "summary_ko": "이세 한페이·쓰 한페이는 미에현 이세시와 쓰시에 전해 오는 전통 생선살 가공품으로, 흔히 '한펜'으로 알려진 것을 이 지역에서는 '한페이'라고 부른다. 기포제를 쓰지 않고 마를 넣어 만들며, 흰 반달 모양에 젓가락으로 쉽게 잘릴 만큼 부드럽다. 이 레시피는 깍둑썬 한페이를 채소와 함께 가쓰오부시 드레싱으로 먹는다.",
+  "servings": null,
+  "course": "SALAD",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "한펜(한페이)",
+    "amount": "1장",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "양상추",
+    "amount": "3~4장",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "오이",
+    "amount": "1개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "토마토",
+    "amount": "1개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "가쓰오부시",
+    "amount": "5g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "일본식 드레싱",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "한펜은 주사위 모양으로 썰고, 양상추는 손으로 잘게 찢고, 오이는 가늘게 채 썰고, 토마토는 깍둑썰어요.",
+   "시판 일본식 드레싱에 가쓰오부시를 넣고 섞어요.",
+   "접시에 양상추, 오이, 토마토, 한펜을 담고 드레싱을 뿌려요."
+  ],
+  "tips": [
+   "와사비 간장에 찍어 먹으면 생선 본연의 감칠맛을 간단히 즐길 수 있어요.",
+   "어묵탕(오뎅)이나 자완무시에 넣거나 버터구이로 먹어도 맛있어요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "isiri_isiru",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "이시리 해물 파스타",
+  "food_ko": "이시리·이시루(노토 어간장)",
+  "summary_ko": "이시리·이시루는 일본 3대 어간장 중 하나로, 이시카와현 노토 지방에 전해 오는 어간장이다. 오징어 내장, 고등어 뼈와 내장, 정어리 등을 원료로 하며, 일반 간장보다 염도가 높아 짜지만 감칠맛 성분이 많아 해산물의 감칠맛이 응축되어 있다. 이 레시피는 이시리로 간한 해물 버섯 파스타다.",
+  "servings": null,
+  "course": "NOODLE",
+  "category": "COOKING",
+  "cookingMethod": "STIR_FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "이시리(어간장)",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "파스타",
+    "amount": "240g",
+    "note": "1.8mm",
+    "group": null
+   },
+   {
+    "name": "마늘",
+    "amount": "1쪽",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "올리브유",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "잎새버섯(마이타케)",
+    "amount": "1팩",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "냉동 해물 믹스",
+    "amount": "100g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "20g",
+    "note": "가염",
+    "group": null
+   },
+   {
+    "name": "소금·굵게 간 흑후추",
+    "amount": "각 적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "쪽파",
+    "amount": "적당량",
+    "note": "송송 썬 것",
+    "group": null
+   }
+  ],
+  "steps": [
+   "파스타는 시간을 맞춰 알덴테로 삶아요. 마늘은 얇게 썰고, 잎새버섯은 작은 송이로 나눠요.",
+   "프라이팬에 마늘과 올리브유를 넣고 약불로 데우다가, 향이 올라오면 잎새버섯과 해물 믹스를 넣어 굽고 소금과 굵게 간 흑후추로 간을 맞춰요.",
+   "삶은 파스타를 넣고 전체에 고루 묻도록 볶은 뒤, 버터와 이시리를 넣고 전체를 섞어요.",
+   "그릇에 담고 쪽파를 뿌려요."
+  ],
+  "tips": [
+   "특유의 냄새가 부담스러우면 토마토나 레몬즙 같은 산미를 더하면 냄새가 누그러진다고 해요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "itawakame_menoha",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "판미역 듬뿍 샐러드",
+  "food_ko": "이타와카메(판미역)·메노하",
+  "summary_ko": "이타와카메는 갓 딴 생미역을 물에 씻어 판 모양으로 펴 말린 것으로, 산인 지방에서 즐겨 먹는다. 시마네의 미역은 3~5월에 수확해 건조 가공하며, 조리나 양념을 전혀 하지 않아 미역 본래의 풍미와 감칠맛이 살아 있고, 비칠 만큼 얇아 바삭한 식감을 즐길 수 있다. 이 레시피는 판미역을 채소·잔멸치와 함께 샐러드로 먹는다.",
+  "servings": null,
+  "course": "SALAD",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "판미역",
+    "amount": "75g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "적상추(서니 레터스)",
+    "amount": "2장",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "방울토마토",
+    "amount": "6개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "잔멸치(시라스)",
+    "amount": "15g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "일본식 드레싱",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "적상추는 한입 크기로 찢고, 방울토마토는 반으로 잘라요.",
+   "그릇에 판미역과 1을 담고, 잔멸치를 뿌린 뒤 드레싱을 뿌려요."
+  ],
+  "tips": [
+   "그대로 먹거나 손으로 부숴 밥에 뿌리거나, 난로 등에 살짝 구워 먹는 등 식감을 살려 먹는 것을 추천해요.",
+   "두부나 된장국에 고명처럼 뿌려도 잘 어울려요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "izumo_soba",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "이즈모 소바",
+  "food_ko": "이즈모 소바(시마네 메밀국수)",
+  "summary_ko": "이즈모 소바는 이와테현의 완코소바, 나가노현의 도가쿠시소바와 함께 일본 3대 소바로 꼽힌다. 껍질째 메밀을 그대로 빻는 '히키구루미' 제분법으로 만들어 영양과 향이 풍부하고, 밀가루 연결재가 20% 정도로 적은 것이 특징이다. 이 레시피는 삶은 이즈모 소바에 여러 고명을 곁들인다.",
+  "servings": null,
+  "course": "NOODLE",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "이즈모 소바(메밀국수)",
+    "amount": "200g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "쪽파",
+    "amount": "적당량",
+    "note": "송송 썬 것",
+    "group": null
+   },
+   {
+    "name": "채 썬 김",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "메추리알",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "모미지오로시(고추 넣은 무즙)",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "와사비",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "마",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "이즈모 소바는 포장지 안내대로 삶아요.",
+   "그릇에 담고 고명을 곁들여요."
+  ],
+  "tips": [
+   "와리고 소바는 둥근 칠기 3단에 찬 메밀을 담아, 단마다 김·파·모미지오로시·가쓰오부시를 올리고 쓰유를 메밀에 직접 부어 먹어요. 남은 고명과 쓰유는 아래 단에 부어 가며 먹어요.",
+   "가마아게 소바는 메밀을 삶은 물(소바유)과 함께 그릇에 담고, 쓰유를 둘러 취향대로 맞춰 먹어요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "kaburazusi_daikonzusi",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "가부라즈시(순무 방어 식혜절임)",
+  "food_ko": "가부라즈시·다이콘즈시",
+  "summary_ko": "가부라즈시는 소금에 절인 순무 사이에 방어를 끼우고 쌀누룩으로 만든 단술(아마자케)에 절여 발효시킨 이시카와현의 '나레즈시'의 한 종류다. 쌀누룩을 써서 일반 나레즈시보다 단맛이 있고, 날이 지날수록 발효가 진행되어 신맛이 늘어난다. 가정에서는 청어와 무로 손쉽게 만드는 '다이콘즈시'가 널리 퍼져 있다.",
+  "servings": null,
+  "course": "PRESERVE",
+  "category": "FERMENTATION",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "방어",
+    "amount": "1~1.5kg",
+    "note": null,
+    "group": "방어 절이기"
+   },
+   {
+    "name": "소금",
+    "amount": "적당량",
+    "note": "방어가 안 보일 만큼 넉넉히",
+    "group": "방어 절이기"
+   },
+   {
+    "name": "누름돌",
+    "amount": "",
+    "note": null,
+    "group": "방어 절이기"
+   },
+   {
+    "name": "순무 또는 무(특대)",
+    "amount": "10~13개",
+    "note": null,
+    "group": "순무 절이기"
+   },
+   {
+    "name": "소금",
+    "amount": "순무 무게의 약 2.5%",
+    "note": null,
+    "group": "순무 절이기"
+   },
+   {
+    "name": "당근",
+    "amount": "1/2개",
+    "note": null,
+    "group": "순무 절이기"
+   },
+   {
+    "name": "유자 껍질",
+    "amount": "적당량",
+    "note": null,
+    "group": "순무 절이기"
+   },
+   {
+    "name": "홍고추",
+    "amount": "1~2개",
+    "note": null,
+    "group": "순무 절이기"
+   },
+   {
+    "name": "누름돌",
+    "amount": "",
+    "note": null,
+    "group": "순무 절이기"
+   },
+   {
+    "name": "쌀",
+    "amount": "2컵(400ml)",
+    "note": null,
+    "group": "누룩 단술"
+   },
+   {
+    "name": "쌀누룩",
+    "amount": "1판",
+    "note": null,
+    "group": "누룩 단술"
+   },
+   {
+    "name": "끓는 물",
+    "amount": "2컵(400ml)",
+    "note": null,
+    "group": "누룩 단술"
+   }
+  ],
+  "steps": [
+   "방어는 양갱 모양 덩어리로 잘라 용기에 담고, 방어가 보이지 않을 만큼 소금을 넉넉히 뿌린 뒤 누름돌을 올려 40일쯤 둬요.",
+   "순무는 위아래를 잘라 내고 두 장 두께로 둥글게 썰되, 끝까지 자르지 말고 칼집만 넣어요. 통 바닥에 소금을 뿌리고 순무를 깔고, 다시 소금을 뿌리고 순무를 까는 것을 반복해요. 누름돌을 올려 1주일쯤 소금에 절여요.",
+   "쌀누룩에 지은 밥과 끓는 물을 섞고, 50°C 안팎으로 보온해 하룻밤 둬요.",
+   "순무는 물기를 충분히 빼고 닦아 둬요. 당근은 꽃 모양이나 채로 썰고, 홍고추는 씨를 빼고 송송 썰고, 유자 껍질은 채 썰어 둬요. 방어는 물에 씻어 순무 크기에 맞춰 저며요. 순무 사이에 방어를 끼우고 누룩을 수북이 2큰술 올려 빈틈없이 늘어놓고, 당근·홍고추·유자 껍질을 뿌려요. 이를 반복하고 맨 위에 소금기를 뺀 순무 잎을 덮은 뒤 누름 뚜껑을 덮고 누름돌을 올려요(7~10일쯤이면 다 절여져요)."
+  ],
+  "tips": [
+   "날이 지날수록 발효가 진행되어 신맛이 늘어나니, 좋아하는 단계에서 먹어요.",
+   "아무것도 찍지 않고 그대로 먹는 것이 일반적이며, 밥반찬으로도 잘 어울려요."
+  ],
+  "provider": "青木悦子の新じわもん王國 金澤料理（著：青木悦子氏）"
+ },
+ {
+  "id": "kaga_botya",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "가가보차 밀크티",
+  "food_ko": "가가보차(구운 줄기차)",
+  "summary_ko": "가가보차는 찻잎의 질 좋은 줄기 부분을 볶아 만든 이시카와현의 차로, 고소한 향과 자연스러운 단맛이 특징이다. 일반 잎 호지차보다 볶은 향 성분과 꽃향 성분이 많아 고소함이 더 두드러지며, 볶은 정도에 따라 얕게·중간·깊게 볶은 세 가지로 나뉜다. 이 레시피는 가가보차를 우유에 끓여 밀크티로 만든다.",
+  "servings": null,
+  "course": "DRINK",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "가가보차",
+    "amount": "3큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "우유",
+    "amount": "200ml",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "냄비에 가가보차와 우유를 넣고 중불에 올려, 보글보글 끓기 시작하면 불을 끄고 차 거름망에 걸러요.",
+   "컵에 따라요. 취향에 따라 설탕 등을 넣어 달게 해도 좋아요."
+  ],
+  "tips": [
+   "찻주전자로 우릴 때는 가가보차 2큰술 정도에 끓는 물 300ml쯤을 붓고 25초쯤 기다렸다가 따라요.",
+   "냉침할 때는 유리 포트에 가가보차 4큰술 정도와 물 1L쯤을 붓고 냉장고에서 3시간쯤 둬요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "komeko",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "쌀가루 빵",
+  "food_ko": "쌀가루(고메코)",
+  "summary_ko": "쌀가루는 쌀 소비 확대와 식량 자급률 향상, 알레르기 대응 등의 측면에서 주목받아 생산량과 수요가 해마다 늘고 있으며, 나라 시대부터 화과자 등에 쓰였다고 한다. 제분 기술이 발전하면서 밀가루 입자에 가까운 쌀가루가 나와 빵·면·과자 등으로 쓰임이 넓어졌다. 이 레시피는 쌀가루 믹스로 작은 빵 10개를 굽는다.",
+  "servings": 10,
+  "course": "BREAD",
+  "category": "BAKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "쌀가루 믹스",
+    "amount": "400g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "40g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "6g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "60g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀",
+    "amount": "1개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "미지근한 물",
+    "amount": "180ml",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "이스트",
+    "amount": "10g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "1꼬집",
+    "note": "예비 발효용",
+    "group": null
+   }
+  ],
+  "steps": [
+   "미지근한 물에 설탕 1꼬집을 넣어 녹이고, 이스트를 뿌려 넣어 예비 발효시켜요.",
+   "볼에 쌀가루 믹스를 넣고 가운데를 우묵하게 만든 뒤 설탕, 소금, 버터, 푼 달걀, 이스트 물을 넣고 섞어 반죽이 한 덩어리가 될 때까지 치대요. 반죽 표면이 매끈해지면 하나로 둥글리고, 기름을 얇게 바른 볼에 담아 랩을 씌워 발효시켜요.",
+   "반죽이 2배쯤 부풀면 가볍게 치대 가스를 빼요. 반죽을 10개로 나눠 둥글리고, 종이 포일을 깐 오븐 팬에 간격을 두고 늘어놓아요. 35°C로 데운 오븐에 넣어 20분쯤 2차 발효시켜요. 그대로 180°C로 데운 오븐에서 15분 구워요."
+  ],
+  "tips": [
+   "튀김이나 가라아게 튀김옷에 쌀가루를 섞으면 바삭하게 완성돼요."
+  ],
+  "provider": "高澤 まき子"
+ },
+ {
+  "id": "korogaki",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "고로가키 샐러드",
+  "food_ko": "고로가키(야마나시 곶감)",
+  "summary_ko": "고로가키는 큰 품종의 감을 수분이 25~30% 정도가 될 때까지 오래 말린 야마나시현의 곶감이다. 겉에는 단맛 성분이 결정이 되어 하얗게 분이 피고, 촉촉하고 도톰한 양갱 같은 식감과 응축된 단맛으로 곶감의 최고봉이라 불린다. 이 레시피는 얇게 썬 고로가키를 채소와 함께 올리브유 샐러드로 낸다.",
+  "servings": null,
+  "course": "SALAD",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "고로가키(곶감)",
+    "amount": "6개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "어린잎 채소",
+    "amount": "1봉지",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "방울토마토",
+    "amount": "6개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "노란 파프리카",
+    "amount": "30g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금·굵게 간 흑후추",
+    "amount": "각 적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "엑스트라 버진 올리브유",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "고로가키는 얇게 썰어요. 방울토마토는 가로로 반 자르고, 파프리카는 어슷하게 썰어요.",
+   "그릇에 1의 재료를 보기 좋게 담고 소금과 굵게 간 흑후추를 뿌린 뒤 올리브유를 둘러요."
+  ],
+  "tips": [
+   "정월 음식 '나마스'에 넣어 감 나마스를 만들기도 하고, 딱딱해진 것은 튀김으로 만들기도 해요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "kosyu_koume_no_tukemono",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "고슈 매실절임 치즈 올리브유 무침",
+  "food_ko": "고슈 고우메(작은 매실) 절임",
+  "summary_ko": "고슈 고우메는 야마나시현 재래종 작은 매실을 통틀어 부르는 이름으로, 야마나시는 작은 매실 생산량 일본 1위다. 낮에는 볕이 잘 들고 밤에는 쌀쌀한 고후 분지의 기후 덕분에 씨가 작고 과육이 두꺼운 4~6g의 작은 매실이 자란다. 덜 익은 청매실로 담근 아삭한 '가리카리 고우메'가 특히 인기이며, 이 레시피는 이를 치즈와 함께 올리브유에 버무린다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "고슈 고우메(작은 매실절임)",
+    "amount": "6개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "프로세스 치즈",
+    "amount": "40g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "엑스트라 버진 올리브유",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "차조기 꽃이삭(호지소)",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "작은 매실은 잘게 다지고, 프로세스 치즈는 1cm 크기로 깍둑썰어요.",
+   "볼에 1과 올리브유를 넣고 버무려요.",
+   "그릇에 담고 차조기 꽃이삭으로 장식해요."
+  ],
+  "tips": [
+   "도시락 반찬이나 흰밥에 곁들여 그대로 먹기도 하고, 잘게 다져 생초콜릿에 넣는 등 디저트에도 써요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "kosyu_torimotuni",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "고슈 닭내장조림 갈릭 토스트",
+  "food_ko": "고슈 도리모쓰니(닭내장 조림)",
+  "summary_ko": "고슈 도리모쓰니는 닭의 간, 모래집, 염통, 낳지 않은 알(긴칸), 난관 등을 진한 간장 양념에 달콤짭짤하게 윤기 나게 졸인 야마나시현 고후의 음식이다. 오래 끓이는 일반 내장조림과 달리 적은 양념과 함께 센불에서 단숨에 졸여 겉을 윤기로 감싸 감칠맛을 가두는 것이 특징이다. 이 레시피는 시판 도리모쓰니를 데워 갈릭 토스트와 함께 낸다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "GRILL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "고슈 도리모쓰니(시판 팩)",
+    "amount": "1팩",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "바게트",
+    "amount": "1/3개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "15g",
+    "note": "가염",
+    "group": null
+   },
+   {
+    "name": "올리브유",
+    "amount": "4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "간 마늘",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "이탈리안 파슬리",
+    "amount": "약간",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "도리모쓰니는 포장지 안내대로 데워요. 바게트는 어슷하게 썰어요.",
+   "내열 용기에 버터와 올리브유를 넣고 전자레인지에 몇 초 돌려 버터를 녹인 뒤, 마늘을 넣고 잘 섞어요.",
+   "빵에 숟가락으로 갈릭 버터를 바르고 노릇하게 구운 다음 파슬리를 뿌려요.",
+   "그릇에 도리모쓰니와 토스트를 담고 이탈리안 파슬리로 장식해요."
+  ],
+  "tips": [
+   "밥에 얹어 도리모쓰니 덮밥으로 먹는 경우도 많아요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "kyo_sitimi",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "피망 시치미 무침",
+  "food_ko": "교시치미(교토 시치미)",
+  "summary_ko": "교시치미는 교토에서 만드는 시치미 도가라시로, 고춧가루·산초·파래·깨 등을 섞은 것이다. 교시치미는 매운맛이 순하고 향이 풍부해 교토 요리의 섬세한 맛을 살려 준다. 이 레시피는 전자레인지로 익힌 피망을 시치미에 버무린다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "STEAM",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "교시치미",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "피망",
+    "amount": "3개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "간장",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "피망은 세로로 반 자른 뒤 가로로 3mm 폭으로 채 썰고, 내열 용기에 담아 랩을 씌워 전자레인지에 데워요(600W 1분부터).",
+   "시치미를 넣어 버무리고 그릇에 담아, 취향에 따라 간장을 뿌려 먹어요."
+  ],
+  "tips": [
+   "전골, 우동, 꼬치구이 등 여러 요리에 고명처럼 뿌려 먹어요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "kyo_tukemono",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "교토 절임 참치 샌드위치",
+  "food_ko": "교쓰케모노(교토 절임)",
+  "summary_ko": "교쓰케모노는 교토만의 식재료나 유래가 있는 절임을 말한다. 바다가 없는 교토에서는 저장 기술이 발달했고, 분지 기후와 풍부한 지하수가 채소 재배에 알맞았으며, 사찰이 많아 예부터 절임 문화가 발전했다. 이 레시피는 잘게 다진 교토 절임을 참치마요에 섞어 샌드위치로 만든다.",
+  "servings": null,
+  "course": "BREAD",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "교토 절임",
+    "amount": "60g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "식빵",
+    "amount": "4장",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "참치 통조림",
+    "amount": "1캔",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "마요네즈",
+    "amount": "3큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "연겨자",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "버터",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "교토 절임은 잘게 다져요. 참치는 물기를 빼요.",
+   "1에 마요네즈와 연겨자를 넣고 버무려요.",
+   "식빵에 버터를 얇게 펴 바르고 2를 끼워요. 같은 방법으로 하나 더 만들어요.",
+   "먹기 좋은 크기로 잘라 그릇에 담아요."
+  ],
+  "tips": [
+   "대표적인 교토 절임으로 센마이즈케, 스구키즈케, 시바즈케, 나노하나즈케, 미부나즈케 등이 있어요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "maruyubesi",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "마루유베시 치즈 카나페",
+  "food_ko": "마루유베시(유자 떡과자)",
+  "summary_ko": "마루유베시는 유자 속을 파내고 양념한 찹쌀가루를 채워 만든 이시카와현의 화과자다. 겉은 엿빛이고, 상큼한 유자 향과 은은한 단맛, 유자 특유의 쌉쌀함이 특징이며, 가을 유자를 쓰기 때문에 1년에 한 번만 만드는 가게가 많다. 이 레시피는 얇게 썬 마루유베시를 카망베르 치즈와 함께 크래커에 올린다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "마루유베시",
+    "amount": "1개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "카망베르 치즈",
+    "amount": "1/2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "크래커",
+    "amount": "6장",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "마루유베시는 얇게 썰고, 카망베르 치즈는 6등분해요.",
+   "크래커에 1의 마루유베시와 카망베르 치즈를 올려 그릇에 담아요."
+  ],
+  "tips": [
+   "가늘게 썰어 자완무시나 맑은국, 나물무침에 넣으면 재료 맛을 살려 줘요.",
+   "은행잎 모양으로 썰어 숯불에 살짝 굽거나 튀김으로 먹기도 해요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "matumaezuke",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "마쓰마에즈케 냉두부",
+  "food_ko": "마쓰마에즈케(다시마·오징어 간장절임)",
+  "summary_ko": "마쓰마에즈케는 다시마와 말린 오징어를 간장에 절인 홋카이도의 발효 식품으로, 겨울 저장식으로도 친숙하다. 처음에는 소금 절임이었으나 입맛이 바뀌면서 지금은 간장 절임이 주류가 되었고, 청어알(가즈노코)을 넣은 것은 정월 음식으로 많이 먹는다. 이 레시피는 마쓰마에즈케를 연두부에 올린다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "마쓰마에즈케",
+    "amount": "100g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "연두부",
+    "amount": "1/2모",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "산초 새순(기노메)",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "마쓰마에즈케는 먹기 좋은 크기로 자르고, 두부는 반으로 잘라요.",
+   "그릇에 두부를 담고 마쓰마에즈케를 올린 뒤 산초 새순으로 장식해요."
+  ],
+  "tips": [
+   "파스타, 오차즈케, 오믈렛 등 양식에도 써요.",
+   "절임 국물은 육수처럼 요리의 숨은 맛을 내는 데 쓰기도 해요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "musihoya",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "찐 멍게 초된장 무침",
+  "food_ko": "무시호야(찐 멍게)",
+  "summary_ko": "무시호야는 미야기현 특산 해산물인 멍게(호야)를 쪄 낸 것이다. 찌면 먹기 쉬워지고, 제철인 여름이 아니어도 진한 멍게 맛을 즐길 수 있으며, 청주에 찐 것이 많지만 소금이나 간장으로 맛을 낸 것도 있다. 이 레시피는 찐 멍게를 초된장에 버무린다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "찐 멍게",
+    "amount": "8알",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "된장",
+    "amount": "2작은술",
+    "note": null,
+    "group": "A"
+   },
+   {
+    "name": "미림",
+    "amount": "1작은술",
+    "note": null,
+    "group": "A"
+   },
+   {
+    "name": "식초",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": "A"
+   },
+   {
+    "name": "차조기잎(시소)",
+    "amount": "1장",
+    "note": "채 썬 것",
+    "group": null
+   }
+  ],
+  "steps": [
+   "찐 멍게는 껍질에서 떼어 내요.",
+   "볼에 A를 넣어 섞고, 1의 멍게를 넣어 버무려요.",
+   "그릇에 담고 차조기잎으로 장식해요."
+  ],
+  "tips": [
+   "같은 시기가 제철인 오이와 함께 먹는 것이 정석이에요.",
+   "찐 멍게는 껍질을 벗겨 그대로 술안주로 먹거나 소테·샐러드로 만들어도 맛있어요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "nanbucha",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "난부차 차죽",
+  "food_ko": "난부차(야마나시 녹차)",
+  "summary_ko": "난부차는 야마나시현 최남단의 난부초에서 재배하는 차로, 현산 차 통합 브랜드 '가이노미도리'로도 알려져 있다. 해발 150m 미만의 따뜻하고 비가 많은 땅에서 자라 달고 부드러운 감칠맛과 은은한 향을 지니며, 약간 얕게 쪄서 맛이 깔끔하다. 이 레시피는 난부차를 우린 물로 쌀을 끓여 차죽을 만든다.",
+  "servings": null,
+  "course": "RICE",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "난부차(찻잎)",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "물",
+    "amount": "700ml",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "쌀",
+    "amount": "1/2컵(100ml)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "쌀은 씻어 체에 밭쳐요. 난부차는 다시백에 넣어요.",
+   "냄비에 1과 물을 넣어 중불에 올려 끓이고, 끓어오르면 약불로 줄여 차의 향과 색이 충분히 우러나면 다시백을 건져요.",
+   "뚜껑을 덮고 약불에서 30~40분, 되도록 젓지 말고 천천히 끓여 소금으로 간을 맞춰요.",
+   "그릇에 담아요."
+  ],
+  "tips": [
+   "차를 우릴 때는 한 번 끓인 물을 약 60°C로 식혀 찻잎에 붓고, 잎이 천천히 펴지기를 약 1분 기다렸다가 마지막 한 방울까지 따라요.",
+   "우리고 난 찻잎에 폰즈 간장 등을 뿌려 먹기도 해요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "narusawana_zuke",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "나루사와나 절임 볶음",
+  "food_ko": "나루사와나즈케(나루사와 갓 절임)",
+  "summary_ko": "나루사와나는 야마나시현 나루사와촌 특산으로 에도 시대부터 재배해 온 전통 채소로, 후지산 기슭의 서늘한 공기와 화산재 토양, 복류수가 길러 낸 고유 채소다. 줄기가 가늘고 부드러워 아삭한 식감을 살려 주로 겉절이나 간장 절임으로 먹으며, 이를 통틀어 나루사와나즈케라고 부른다. 이 레시피는 절임을 잔멸치·건고추와 함께 볶아 간장과 설탕으로 맛을 낸다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "STIR_FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "나루사와나 절임",
+    "amount": "350g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "잔멸치(지리멘자코)",
+    "amount": "50g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "건고추(다카노쓰메)",
+    "amount": "약간",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "식용유",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "간장",
+    "amount": "1큰술",
+    "note": null,
+    "group": "양념"
+   },
+   {
+    "name": "설탕",
+    "amount": "1작은술",
+    "note": null,
+    "group": "양념"
+   }
+  ],
+  "steps": [
+   "나루사와나 절임을 3cm 정도로 잘라요.",
+   "프라이팬에 기름을 달구고 건고추를 넣어요.",
+   "2에 나루사와나 절임과 잔멸치를 넣어 볶아요.",
+   "양념을 넣고 볶으면 완성이에요."
+  ],
+  "tips": [
+   "양념 분량은 절임이 익은 정도에 따라 달라지므로 맞춰 조절해요."
+  ],
+  "provider": "やまなしの食   山梨県（山梨県県民生活部消費生活安全課）"
+ },
+ {
+  "id": "natto_ibaraki",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "낫토 오크라 무침",
+  "food_ko": "낫토(미토 낫토)",
+  "summary_ko": "낫토는 이바라키현 미토의 이름난 특산물이다. 옛 미토번은 나카강 범람에 대비해 태풍 전에 수확하는 조생 대두 재배를 장려했는데, 알이 작아 간장이나 된장에는 맞지 않아 작은 콩으로도 맛있게 만들 수 있는 낫토에 주목했고, 지금도 미토 낫토는 작은 알이 특징이다. 이 레시피는 낫토를 데친 오크라와 버무린다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "낫토",
+    "amount": "1팩",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "오크라",
+    "amount": "6개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "약간",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "간장",
+    "amount": "약간",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "가쓰오부시",
+    "amount": "약간",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "오크라는 소금으로 문질러 잔털을 없애고, 소금물에 데쳐 송송 썰어요.",
+   "볼에 낫토와 1의 오크라를 넣고 잘 섞은 뒤 간장으로 간을 맞춰요.",
+   "그릇에 담고 가쓰오부시를 뿌려요."
+  ],
+  "tips": [
+   "잘게 썬 무말랭이를 낫토와 섞어 소금에 절이고 간장·미림 등을 더한 '쇼보로(소보로) 낫토'는 한 달쯤 맛이 밴 뒤 밥반찬으로 먹어요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "nattou_miyagi",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "낫토지루(낫토 된장국)",
+  "food_ko": "낫토(미야기 낫토)",
+  "summary_ko": "미야기현은 대두 재배 면적이 홋카이도에 이어 전국 2위인 대두 주산지로, 주로 논을 활용해 여러 품종을 재배한다. 그래서 미야기에서 만드는 낫토는 큰 알부터 중간 알, 작은 알까지 크기가 다양하다. 이 레시피는 메이지 시대 이전처럼 낫토를 된장국에 넣어 먹는 '낫토지루'다.",
+  "servings": 5,
+  "course": "SOUP",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "낫토",
+    "amount": "100g",
+    "note": "잘게 다진 히키와리 낫토",
+    "group": null
+   },
+   {
+    "name": "두부",
+    "amount": "1/2모",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "당근",
+    "amount": "작은 것 1개(80g)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "무",
+    "amount": "1/4개(100g)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "유부",
+    "amount": "작은 것 1장(30g)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "대파",
+    "amount": "10g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "센다이 된장",
+    "amount": "60g(염분 0.8%)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "다시 육수",
+    "amount": "5컵(1L)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "시치미",
+    "amount": "취향껏",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "당근과 무는 은행잎 모양으로 썰고, 두부와 유부는 1cm 크기로 깍둑썰고, 대파는 송송 썰어요.",
+   "냄비에 다시 육수와 무, 당근을 넣고, 부드러워지면 두부와 유부를 넣어요. 된장을 풀어 넣고, 잘 저은 낫토를 넣은 뒤 끓기 직전에 대파를 넣고 불을 꺼요.",
+   "그릇에 담고 시치미를 뿌려요."
+  ],
+  "tips": [
+   "토스터에 구운 떡에 간장이나 무즙으로 간한 낫토를 묻혀 먹는 낫토모치도 미야기에서 즐겨 먹어요."
+  ],
+  "provider": "高澤まき子"
+ },
+ {
+  "id": "nodoguro_no_himono",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "노도구로 건어물 오차즈케",
+  "food_ko": "노도구로(눈볼대) 건어물",
+  "summary_ko": "노도구로는 표준 일본명이 '아카무쓰'인 생선으로, 입속이 검어 노도구로라는 이름으로 널리 알려져 있다. 시마네현 하마다 어항에 올라오는 노도구로는 기름이 잘 올라 전국적으로 유명하며, 하룻밤 말린 건어물은 햇볕에 쬐지 않아 감칠맛이 응축되고 촉촉하다. 이 레시피는 구운 노도구로 건어물을 밥에 올려 다시마차를 부어 먹는다.",
+  "servings": 2,
+  "course": "RICE",
+  "category": "COOKING",
+  "cookingMethod": "GRILL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "노도구로 건어물",
+    "amount": "1장",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밥",
+    "amount": "2공기",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "작은 매실장아찌",
+    "amount": "2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "와사비",
+    "amount": "약간",
+    "note": "튜브형",
+    "group": null
+   },
+   {
+    "name": "쪽파",
+    "amount": "적당량",
+    "note": "송송 썬 것",
+    "group": null
+   },
+   {
+    "name": "채 썬 김",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "뜨거운 물",
+    "amount": "500ml",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "다시마차",
+    "amount": "2작은술",
+    "note": "가루",
+    "group": null
+   }
+  ],
+  "steps": [
+   "노도구로 건어물을 구워 살을 발라요.",
+   "밥에 발라 둔 생선살, 와사비, 쪽파, 채 썬 김을 올려요.",
+   "뜨거운 물에 다시마차를 녹여 2에 부어요."
+  ],
+  "tips": [
+   "건어물 자체의 감칠맛을 즐기려면 그냥 구워 먹는 게 가장 좋고, 변화를 주고 싶으면 간장과 무즙이나 폰즈를 조금 뿌려 먹어요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "nosi_ume",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "노시우메 오이 무침",
+  "food_ko": "노시우메(매실 젤리 과자)",
+  "summary_ko": "노시우메는 완숙 매실로 만드는 야마가타의 전통 과자로, 나무에서 완숙시킨 매실을 설탕·물엿·한천과 함께 졸여 얇게 펴 말려 만든다. 에도 시대부터 이어져 왔으며, 가볍고 얇고 오래 가서 데와 삼산을 참배하는 여행객의 선물로 사랑받았다. 이 레시피는 노시우메를 오이와 함께 채 썰어 올리브유에 버무린다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "노시우메",
+    "amount": "2장",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "오이",
+    "amount": "1/2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "약간",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "올리브유",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "볶은 흰깨",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "노시우메와 오이는 가늘게 채 썰어요.",
+   "볼에 1, 소금, 올리브유를 넣고 버무려요.",
+   "그릇에 담고 깨를 뿌려요."
+  ],
+  "tips": [
+   "치즈에 올려 양식 오르되브르로 내는 등 술안주 재료로도 써요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "noto_sika_korogaki",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "노토 시카 고로가키 나마스",
+  "food_ko": "노토 시카 고로가키(이시카와 곶감)",
+  "summary_ko": "노토 시카 고로가키는 이시카와현 하쿠이군 시카마치에서 만드는 곶감으로, 정월 단것으로 사랑받아 왔다. 원료인 '사이쇼가키'는 시카마치가 원산지인 곶감 전용 떫은감이며, 긴 타원형에 엿빛을 띠고 과육이 치밀하고 부드러우며 당도는 평균 20도 정도로 높다. 이 레시피는 곶감을 무·당근 초절임(나마스)에 넣는다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "노토 시카 고로가키(곶감)",
+    "amount": "2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "무",
+    "amount": "1/2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "당근",
+    "amount": "1/2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/2큰술",
+    "note": null,
+    "group": "A"
+   },
+   {
+    "name": "설탕",
+    "amount": "4큰술",
+    "note": null,
+    "group": "A"
+   },
+   {
+    "name": "식초",
+    "amount": "1/2컵(100ml)",
+    "note": null,
+    "group": "A"
+   }
+  ],
+  "steps": [
+   "곶감은 가늘게 채 썰어요. 무와 당근은 4cm 길이로 가늘게 채 썰어 소금을 뿌리고 잠시 둔 뒤 물기를 꼭 짜요.",
+   "볼에 A를 넣고 잘 섞은 다음, 1의 곶감과 무, 당근을 넣고 버무려요."
+  ],
+  "tips": [
+   "그대로 다과로 먹는 것이 일반적이며, 연말연시 선물로도 많이 써요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "ono_syoyu",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오노 간장 달걀밥",
+  "food_ko": "오노 간장",
+  "summary_ko": "오노 간장은 가가 요리에 빠질 수 없는 이시카와현의 감칠맛 간장으로, 적당한 단맛과 부드러움이 특징이다. 진간장 가운데서도 빛깔이 비교적 옅어 깊은 맛을 더하면서도 재료 본연의 맛을 살린다. 이 레시피는 밥에 달걀을 올리고 오노 간장을 뿌린다.",
+  "servings": null,
+  "course": "RICE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "오노 간장",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밥",
+    "amount": "360g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "달걀",
+    "amount": "2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "쪽파",
+    "amount": "적당량",
+    "note": "송송 썬 것",
+    "group": null
+   }
+  ],
+  "steps": [
+   "그릇에 밥을 담고 가운데에 달걀을 올린 뒤, 쪽파와 오노 간장을 뿌려요."
+  ],
+  "tips": [
+   "동해에서 잡은 신선한 해산물과 잘 어울려 회, 생선조림, 간장 절임에 써요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "oyamano_kasuzuke",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "오야마 술지게미 절임 주먹밥",
+  "food_ko": "오야마노 가스즈케(술지게미 절임)",
+  "summary_ko": "야마가타현 쓰루오카시 오야마 지구는 에도 시대부터 이어진 술 빚는 마을로, 전성기에는 40곳의 양조장이 있었고 지금도 큰 양조장 4곳이 남아 있다. 부산물인 술지게미로 만든 절임을 '오야마의 가스즈케'라고 부르며, 아쓰미 순무·후지사와 순무·민덴 가지 같은 야마가타 재래 채소를 절인 것이 대표적이다. 이 레시피는 채소 술지게미 절임을 잘게 다져 밥에 섞어 주먹밥을 만든다.",
+  "servings": null,
+  "course": "RICE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "오야마 술지게미 절임",
+    "amount": "30g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밥",
+    "amount": "300g",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "술지게미 절임은 잘게 다져요.",
+   "밥과 1의 절임을 섞어 주먹밥을 만들어요."
+  ],
+  "tips": [
+   "생선 술지게미 절임은 타지 않도록 겉의 지게미를 걷어 낸 뒤 구워 먹어요.",
+   "채소 절임은 크림치즈와 섞어 크래커에 올려 먹기도 해요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "ruibe",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "연어 루이베 마리네",
+  "food_ko": "루이베(얼린 생선회)",
+  "summary_ko": "루이베는 얼려 둔 생선을 언 채로 회처럼 얇게 썰어 먹는 홋카이도의 향토 음식이다. 연어나 송어가 일반적이며, 얼리면 생선 비린내가 줄고 감칠맛이 진해진다. 원래 홋카이도 선주민 아이누가 저장식으로 만들어 겨울에 먹었으며, 이 레시피는 연어 루이베를 채소와 함께 드레싱에 재운다.",
+  "servings": 2,
+  "course": "SALAD",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "연어 루이베",
+    "amount": "40g",
+    "note": "홋카이도산",
+    "group": null
+   },
+   {
+    "name": "양파",
+    "amount": "40g",
+    "note": "홋카이도산",
+    "group": null
+   },
+   {
+    "name": "파프리카",
+    "amount": "20g",
+    "note": "홋카이도산",
+    "group": null
+   },
+   {
+    "name": "식초",
+    "amount": "1큰술(15g)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "식용유",
+    "amount": "3큰술(12g)",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금",
+    "amount": "1/6작은술(1g)",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "연어 루이베는 언 채로 얇게 썰어 둬요.",
+   "식초, 기름, 소금을 섞어 프렌치드레싱을 만들어요.",
+   "연어 루이베와 채소를 드레싱에 재워요.",
+   "냉장고에서 차게 식혀 맛이 배게 해요."
+  ],
+  "tips": [
+   "얇게 썰어 회처럼 와사비 간장에 찍어 먹는 것이 일반적이에요.",
+   "올리브유와 감귤류 즙을 뿌려 카르파초로 먹기도 해요."
+  ],
+  "provider": "藤女子大学菊地和美"
+ },
+ {
+  "id": "sabano_kakohin",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "헤시코 카나페",
+  "food_ko": "고등어 가공품(헤시코 등)",
+  "summary_ko": "교토에는 고등어 가공품이 많아 고등어초밥, 고등어 나레즈시, 헤시코, 단고 바라즈시가 대표적이다. 그중 헤시코는 소금에 절인 고등어를 쌀겨에 오래 절여 숙성시킨 것으로, 오래 보관할 수 있도록 짠맛이 강하다. 이 레시피는 헤시코를 크림치즈와 함께 크래커에 올린다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "헤시코(쌀겨 절임 고등어)",
+    "amount": "6조각",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "크림치즈",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "차조기잎(시소)",
+    "amount": "3장",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "크래커",
+    "amount": "6장",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "크래커에 크림치즈를 펴 바르고, 헤시코를 올린 뒤 차조기잎으로 장식해요."
+  ],
+  "tips": [
+   "헤시코는 밥이나 오차즈케에 그대로 올리거나 구워 먹기도 하고, 술안주로도 먹어요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "saizyogaki_no_hosigaki",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "곶감 물기 뺀 요거트 무침",
+  "food_ko": "사이조가키 곶감",
+  "summary_ko": "시마네현 마쓰에시 하타 지구에 전해 오는 곶감은 '엿빛 보석'이라 불리며 예부터 귀하게 여겨졌다. 작은 달걀만 한 크기에 귓불처럼 부드럽고, 당도는 60도에 이르며, 지금도 십여 농가가 감나무 4천 그루를 길러 해마다 곶감 30만 개를 출하한다. 이 레시피는 물기를 뺀 요거트에 다진 곶감을 올리고 꿀을 뿌린다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "사이조가키 곶감",
+    "amount": "2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "요거트",
+    "amount": "400g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "꿀",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "볼에 체를 얹고 키친타월을 깐 뒤 요거트를 올려 랩을 씌우고, 냉장고에서 하룻밤 물기를 빼요.",
+   "곶감은 잘게 다져요.",
+   "그릇에 1의 물기 뺀 요거트를 담고, 2의 곶감을 올린 뒤 꿀을 뿌려요."
+  ],
+  "tips": [
+   "버터나 치즈를 끼우거나 카나페로 만드는 등 양식으로 즐겨도 좋고, 곶감 튀김도 인기예요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "sasakamaboko",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "사사카마보코 카르파초",
+  "food_ko": "사사카마보코(대나무잎 모양 어묵)",
+  "summary_ko": "사사카마보코는 미야기현을 대표하는 특산품이다. 예전에는 넙치 등을 주원료로 했지만 어획량이 크게 줄어 지금은 명태 같은 흰살생선을 원료로 쓴다. 담백한 맛에 양질의 단백질을 담고 저지방·저칼로리여서 건강한 식재료로도 인기이며, 이 레시피는 사사카마보코를 채소와 올리브유로 카르파초처럼 낸다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "사사카마보코",
+    "amount": "4장",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "노란 파프리카",
+    "amount": "10g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "방울토마토",
+    "amount": "2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "파슬리",
+    "amount": "약간",
+    "note": "다진 것",
+    "group": null
+   },
+   {
+    "name": "소금·굵게 간 흑후추",
+    "amount": "각 적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "엑스트라 버진 올리브유",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "노란 파프리카는 5mm 크기로 깍둑썰어요. 방울토마토는 세로로 4등분해요.",
+   "그릇에 사사카마보코를 담고 노란 파프리카, 방울토마토, 파슬리를 올려요.",
+   "소금과 굵게 간 흑후추를 뿌리고 올리브유를 둘러요."
+  ],
+  "tips": [
+   "취향에 따라 와사비 간장이나 매실 페이스트를 찍어 먹어도 맛있어요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "sendaimiso",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "센다이 된장 구운 주먹밥",
+  "food_ko": "센다이 된장",
+  "summary_ko": "미야기현은 예부터 손꼽히는 대두 산지로 언두부·낫토·즌다 등 독자적인 콩 음식 문화가 발달했으며, 센다이 된장은 전국 시대에 중요한 군량으로 발전했다. 센다이 된장은 쌀된장의 하나로 대두 비율이 높고, 짙은 황금빛에 윤기가 있으며 숙성된 감칠맛과 향이 특징이다. 이 레시피는 된장 양념을 바른 주먹밥을 토스터에 굽는다.",
+  "servings": null,
+  "course": "RICE",
+  "category": "COOKING",
+  "cookingMethod": "GRILL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "센다이 된장",
+    "amount": "3큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밥",
+    "amount": "500g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "미림",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "참기름",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "남천 잎",
+    "amount": "적당량",
+    "note": "장식용",
+    "group": null
+   }
+  ],
+  "steps": [
+   "밥은 동그란 주먹밥으로 만들어요.",
+   "된장, 미림, 참기름을 섞어 1의 주먹밥에 펴 바르고, 토스터에서 노릇해질 때까지 구워요.",
+   "그릇에 담고 남천 잎으로 장식해요."
+  ],
+  "tips": [
+   "숙성 기간이 길어 조금만 써도 맛이 좋고, 개성 강한 재료와도 잘 어울려요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "sigure_hamaguri",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "시구레 대합 비빔밥",
+  "food_ko": "시구레 하마구리(대합 간장조림)",
+  "summary_ko": "시구레 하마구리는 산란 전의 큰 대합을 골라 특제 다마리 간장에 다진 생강과 함께 졸인 미에현 구와나시의 명물로, '니하마구리' 또는 그냥 '시구레'라고도 부른다. 구와나 앞바다는 기소 삼천의 민물과 바닷물이 적당히 섞여 대합이 잘 자라, 빛깔과 윤기가 좋고 살이 통통한 대합이 에도 시대부터 명물로 알려졌다. 이 레시피는 시구레 대합을 밥에 섞는다.",
+  "servings": null,
+  "course": "RICE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "시구레 대합",
+    "amount": "60g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밥",
+    "amount": "360g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "산초 새순(기노메)",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "볼에 밥과 시구레 대합을 넣고 잘 섞어요.",
+   "그릇에 담고 산초 새순으로 장식해요."
+  ],
+  "tips": [
+   "밥에 올리는 것은 물론 주먹밥 속이나 오차즈케로 먹어도 좋아요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "simidaikon",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "헤소다이콘 조림",
+  "food_ko": "시미다이콘(언 무말랭이)",
+  "summary_ko": "시미다이콘은 추위가 매서운 도호쿠 지방에서 각 가정이 소중히 이어 온 저장식으로, 겨울 추위를 이용한 천연 동결건조 방식으로 1~2개월에 걸쳐 천천히 말린다. 햇볕에 말리면 비타민 B군과 칼륨·칼슘 같은 미네랄, 식이섬유가 생무보다 늘어난다. 이 레시피는 삶아서 말린 '헤소다이콘'을 간모도키·어묵·곤약·표고와 함께 조린다.",
+  "servings": 4,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "헤소다이콘(언 무말랭이)",
+    "amount": "12개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "간모도키(두부 튀김완자)",
+    "amount": "4개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "사쓰마아게(튀김 어묵)",
+    "amount": "작은 것 4개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "곤약",
+    "amount": "1모",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "생표고버섯",
+    "amount": "8개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "다시 육수",
+    "amount": "800ml",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "간장",
+    "amount": "35ml",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "미림",
+    "amount": "30ml",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "헤소다이콘은 가볍게 씻어 넉넉한 물에 불려요. 간모도키와 사쓰마아게는 끓는 물을 끼얹어 기름기를 빼요. 곤약은 표면에 비스듬히 격자 모양 칼집을 넣어요. 생표고버섯은 가볍게 씻고, 큰 것은 반으로 잘라요.",
+   "냄비에 다시 육수, 간장, 미림을 넣고 끓인 뒤 재료를 넣어, 국물이 거의 없어질 때까지 중불에서 조용히 조려요."
+  ],
+  "tips": [
+   "헤소다이콘은 삶아서 말린 것이라 빨리 익어 짧은 시간에 조리할 수 있어요.",
+   "불린 물도 조림 국물로 쓰면 무의 풍미를 더 진하게 맛볼 수 있어요."
+  ],
+  "provider": "高澤 まき子"
+ },
+ {
+  "id": "simikonnyaku",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "시미곤냐쿠 긴피라",
+  "food_ko": "시미곤냐쿠(언 곤약)",
+  "summary_ko": "시미곤냐쿠는 한겨울 밭에 짚을 깔고 얇게 썬 곤약을 늘어놓은 뒤 물을 뿌려 얼었다 녹기를 되풀이하며 수분을 뺀 이바라키의 전통 식재료다. 스펀지처럼 육수를 빨아들여 요리의 맛과 독특한 식감을 함께 즐길 수 있으며, 저칼로리에 식이섬유와 칼슘이 풍부하다. 이 레시피는 시미곤냐쿠를 당근과 함께 달콤짭짤하게 볶는 긴피라다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "STIR_FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "시미곤냐쿠(언 곤약)",
+    "amount": "100g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "당근",
+    "amount": "20g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "생강",
+    "amount": "약간",
+    "note": "다진 것",
+    "group": null
+   },
+   {
+    "name": "참기름",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "간장",
+    "amount": "1작은술",
+    "note": null,
+    "group": "A"
+   },
+   {
+    "name": "청주",
+    "amount": "1작은술",
+    "note": null,
+    "group": "A"
+   },
+   {
+    "name": "미림",
+    "amount": "1작은술",
+    "note": null,
+    "group": "A"
+   },
+   {
+    "name": "설탕",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": "A"
+   },
+   {
+    "name": "홍고추",
+    "amount": "약간",
+    "note": "송송 썬 것",
+    "group": null
+   },
+   {
+    "name": "볶은 흰깨",
+    "amount": "약간",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "시미곤냐쿠는 포장 뒷면 안내대로 불려 둬요. 당근은 성냥개비 모양으로 썰어요.",
+   "냄비에 참기름을 달궈 생강을 향이 날 때까지 볶고, 1을 넣어 당근이 숨이 죽을 때까지 볶아요.",
+   "A를 넣고 수분을 날리며 양념을 입힌 뒤, 홍고추를 넣어 재빨리 볶고 불을 꺼요.",
+   "그릇에 담고 깨를 뿌려요."
+  ],
+  "tips": [
+   "물에 담갔다가 끓는 물에 삶아 떫은맛을 뺀 뒤 조림이나 전골 등에 써요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "sinziko_sizimino_tukudani",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "재첩 쓰쿠다니 주먹밥",
+  "food_ko": "신지코 재첩 쓰쿠다니",
+  "summary_ko": "시마네현 신지코는 바닷물과 민물이 섞이는 기수호로, 이곳 어획량의 90% 이상을 차지하는 야마토 재첩은 전국 재첩의 약 40%를 차지하는 일본 최대 생산량을 자랑한다(2022년 통계). 껍데기가 검고 알이 굵으며 감칠맛이 진해, 재첩국 말고도 저장식인 쓰쿠다니(간장 조림)로 널리 먹어 왔다. 이 레시피는 재첩 쓰쿠다니를 밥에 섞어 주먹밥을 만든다.",
+  "servings": null,
+  "course": "RICE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "신지코 재첩 쓰쿠다니",
+    "amount": "3큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밥",
+    "amount": "400g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "생강",
+    "amount": "5g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "구운 김",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "볼에 밥, 재첩 쓰쿠다니, 생강을 넣고 섞어요.",
+   "가마니 모양(원통형) 주먹밥으로 만들고 김으로 감싸요."
+  ],
+  "tips": [],
+  "provider": null
+ },
+ {
+  "id": "siroisiuumen",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "닭고기 만가닥버섯 우멘(국물)",
+  "food_ko": "시로이시 우멘(미야기 소면)",
+  "summary_ko": "시로이시 우멘은 400년 넘게 미야기현 시로이시시 일대에서 만들어 온 특산 국수로, 소면의 일종이지만 만들 때 기름을 쓰지 않아 속이 편하고 소화가 잘된다고 한다. 소면보다 길이가 9cm로 짧고 굵기는 0.3mm쯤 더 굵다. 이 레시피는 삶은 우멘에 닭고기와 만가닥버섯을 넣은 걸쭉한 국물을 끼얹는다.",
+  "servings": 2,
+  "course": "NOODLE",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "시로이시 우멘",
+    "amount": "2묶음",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "닭다리살",
+    "amount": "100g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "만가닥버섯",
+    "amount": "1팩",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "대파",
+    "amount": "1/4대",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "간 생강",
+    "amount": "1쪽 분량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "다시 육수",
+    "amount": "800ml",
+    "note": null,
+    "group": "A"
+   },
+   {
+    "name": "간장",
+    "amount": "1과 1/2큰술",
+    "note": null,
+    "group": "A"
+   },
+   {
+    "name": "소금",
+    "amount": "1/2작은술",
+    "note": null,
+    "group": "A"
+   },
+   {
+    "name": "미림",
+    "amount": "2큰술",
+    "note": null,
+    "group": "A"
+   },
+   {
+    "name": "청주",
+    "amount": "1큰술",
+    "note": null,
+    "group": "A"
+   },
+   {
+    "name": "감자 전분",
+    "amount": "2작은술",
+    "note": null,
+    "group": "B"
+   },
+   {
+    "name": "물",
+    "amount": "2작은술",
+    "note": null,
+    "group": "B"
+   }
+  ],
+  "steps": [
+   "닭고기는 한입 크기로 썰고, 만가닥버섯은 가닥을 나누고, 대파는 어슷하게 얇게 썰어요.",
+   "A를 데우고 1의 닭고기를 넣어 끓이다가 익으면 만가닥버섯을 넣어 살짝 끓이고, 끓어오르면 B의 전분물을 저으면서 넣어요.",
+   "물을 끓여 우멘을 넣고 포장지 안내대로 삶은 뒤 물기를 빼 그릇에 담아요.",
+   "3의 면에 2를 끼얹고 간 생강을 올려요."
+  ],
+  "tips": [
+   "넉넉한 물에 3분쯤 삶아 체에 밭치고, 찬물로 미끈거림을 씻어 낸 뒤 물기를 잘 빼요.",
+   "간장 쓰유 외에 깨 소스나 호두 소스에 찍어 먹어도 좋아요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "tirimen_sansyo",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "지리멘 산쇼 냉두부",
+  "food_ko": "지리멘 산쇼(잔멸치 산초 조림)",
+  "summary_ko": "지리멘 산쇼는 잔멸치(지리멘자코)와 산초 열매를 청주·간장·미림·다시 육수로 달콤짭짤하게 졸인 것으로, 교토를 대표하는 반찬(오반자이)이자 인기 있는 기념품이다. 가게마다 맛이 다르고 자코 산쇼, 산쇼 지리멘 등으로도 불린다. 이 레시피는 지리멘 산쇼를 두부에 올린다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "지리멘 산쇼",
+    "amount": "2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "연두부",
+    "amount": "1/2모",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "차조기잎(시소)",
+    "amount": "2장",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "간 흰깨",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "참기름",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "두부는 먹기 좋은 크기로 잘라요.",
+   "그릇에 두부를 담고 지리멘 산쇼, 차조기잎, 간 깨를 올린 뒤 마지막으로 참기름을 뿌려요."
+  ],
+  "tips": [
+   "밥이나 오차즈케에 곁들이거나, 달걀말이·볶음밥·샐러드·파스타에 넣어도 좋아요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "uzitya",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "우지차 라테",
+  "food_ko": "우지차(교토 녹차)",
+  "summary_ko": "우지차는 교토·나라·시가·미에 4개 부현에서 난 찻잎을 교토부 업자가 우지 지역 전래 제법으로 가공한 녹차를 말한다. 덴차, 센차, 교쿠로, 호지차 등이 있으며, 덴차를 가루 내어 마시는 말차는 다도 문화와 함께 이어져 온 교토 차의 가장 큰 특징이다. 이 레시피는 가루 우지차를 설탕과 개어 데운 우유를 부어 라테로 만든다.",
+  "servings": null,
+  "course": "DRINK",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "우지차(가루)",
+    "amount": "4작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "그래뉴당",
+    "amount": "2작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "우유",
+    "amount": "360ml",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "우지차(가루)",
+    "amount": "적당량",
+    "note": "마무리용",
+    "group": null
+   }
+  ],
+  "steps": [
+   "볼에 우지차를 체에 쳐 넣고 그래뉴당을 넣어 거품기로 섞은 뒤, 뜨거운 물 3큰술(분량 외)을 넣고 페이스트 상태가 될 때까지 섞어요.",
+   "냄비에 우유를 넣고 끓기 직전까지 데운 다음 거품기로 거품을 내고, 1에 살며시 부어 가볍게 섞어요.",
+   "컵에 따르고 우지차를 뿌려요."
+  ],
+  "tips": [
+   "물 온도는 찻잎의 성질에 맞춰 조절하는 것이 맛있게 우리는 요령이에요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "wakasaimo",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "와카사이모 바닐라 아이스크림 곁들임",
+  "food_ko": "와카사이모(군고구마 모양 과자)",
+  "summary_ko": "와카사이모는 홋카이도 도야코초에 본점이 있는 과자점에서 만드는 군고구마 모양 과자로, 이름과 달리 고구마는 쓰지 않는다. 도야코 명산 오후쿠마메(흰강낭콩)로 만든 흰 앙금에 가늘게 채 썬 다시마를 넣어 고구마 섬유를 표현하고, 겉에 달걀 간장을 발라 구워 군고구마의 노릇한 색을 낸다. 이 레시피는 와카사이모에 바닐라 아이스크림을 곁들인다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "와카사이모",
+    "amount": "2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "바닐라 아이스크림",
+    "amount": "200ml",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "민트 잎",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "그릇에 와카사이모를 올리고 바닐라 아이스크림을 곁들인 뒤 민트로 장식해요."
+  ],
+  "tips": [],
+  "provider": null
+ },
+ {
+  "id": "white_asparagus_mizuni",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "화이트 아스파라거스 타르타르소스",
+  "food_ko": "화이트 아스파라거스 통조림",
+  "summary_ko": "화이트 아스파라거스 미즈니는 제철인 5~7월에 수확한 홋카이도 화이트 아스파라거스를 물에 삶아 통조림으로 만든 것이다. 일교차가 큰 환경에서 자라 당도가 오르며, 일반 아스파라거스보다 굵고 껍질이 조금 두꺼우며 은은한 쓴맛과 단맛의 균형이 좋다. 이 레시피는 아스파라거스에 삶은 달걀 타르타르소스를 끼얹는다.",
+  "servings": null,
+  "course": "SIDE",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "화이트 아스파라거스(통조림)",
+    "amount": "8개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "삶은 달걀",
+    "amount": "1개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "마요네즈",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "식초",
+    "amount": "1작은술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "가루 치즈",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "굵게 간 흑후추",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "파슬리",
+    "amount": "적당량",
+    "note": "다진 것",
+    "group": null
+   }
+  ],
+  "steps": [
+   "볼에 삶은 달걀을 넣고 포크로 으깬 뒤 마요네즈, 식초, 가루 치즈, 굵게 간 흑후추로 맛을 맞춰요.",
+   "그릇에 화이트 아스파라거스를 올리고 1의 타르타르소스를 끼얹은 다음 파슬리를 뿌려요."
+  ],
+  "tips": [
+   "부드럽고 담백해 전채로 소스를 끼얹어 먹거나 수프로 만들어 먹어요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "yakihata_atumikabuzuke",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "아쓰미 순무 절임 샐러드",
+  "food_ko": "야키하타 아쓰미카부즈케(아쓰미 순무 절임)",
+  "summary_ko": "야키하타 아쓰미카부는 야마가타현 쓰루오카시 아쓰미 지역에서 400년 넘게 길러 온 붉은 순무로, 산을 태워 일구는 화전 농법으로 농약과 비료 없이 재배한다. 겉껍질은 검붉은 보라색이지만 속살은 희며, 주로 단촛물에 절이는데 식초에 반응하는 안토시안 색소 덕분에 전체가 고운 분홍색이 된다. 이 레시피는 순무 절임을 채소와 함께 올리브유 샐러드로 낸다.",
+  "servings": null,
+  "course": "SALAD",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "아쓰미 순무 절임",
+    "amount": "60g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "청상추(그린 리프)",
+    "amount": "4장",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "방울토마토",
+    "amount": "6개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "노란 파프리카",
+    "amount": "30g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "소금·굵게 간 흑후추",
+    "amount": "각 적당량",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "엑스트라 버진 올리브유",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "순무 절임은 얇게 썰어요. 청상추는 먹기 좋은 크기로 손으로 찢어요. 방울토마토는 가로로 반 자르고, 파프리카는 어슷하게 썰어요.",
+   "그릇에 1의 재료를 보기 좋게 담고 소금과 굵게 간 흑후추를 뿌린 뒤 올리브유를 둘러요."
+  ],
+  "tips": [],
+  "provider": null
+ },
+ {
+  "id": "yamagata_soba",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "니쿠소바(차가운 닭고기 메밀국수)",
+  "food_ko": "야마가타 소바",
+  "summary_ko": "야마가타현은 지역마다 고유한 음식 문화를 키워 왔지만 공통된 전통 음식이 메밀국수이며, 집과 가게마다 개성을 살린 다양성이 가장 큰 특징이다. 대표적인 것으로 긴 나무판에 담아 내는 '이타 소바', 닭 육수를 낸 쓰유를 끼얹고 닭고기를 올리는 가호쿠초의 '차가운 니쿠소바' 등이 있다. 이 레시피는 닭고기를 삶은 국물로 쓰유를 만들어 차가운 메밀에 끼얹는다.",
+  "servings": 2,
+  "course": "NOODLE",
+  "category": "COOKING",
+  "cookingMethod": "BOIL",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "야마가타 소바(건면)",
+    "amount": "2인분",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "닭다리살",
+    "amount": "100g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "물",
+    "amount": "400ml",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "멘쓰유",
+    "amount": "1큰술",
+    "note": "희석하지 않는 스트레이트형",
+    "group": null
+   },
+   {
+    "name": "미림",
+    "amount": "1큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "청주",
+    "amount": "50ml",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "쪽파",
+    "amount": "적당량",
+    "note": "송송 썬 것",
+    "group": null
+   }
+  ],
+  "steps": [
+   "닭고기는 저며 썰어요.",
+   "냄비에 분량의 물을 넣고 끓으면 1의 닭고기를 삶은 뒤, 닭고기는 건져 두고 거품과 기름은 걷어 내요.",
+   "멘쓰유, 미림, 청주를 넣고 한소끔 더 끓여요. 냄비 내용물을 볼에 옮겨 한 김 식힌 뒤 차게 식혀요.",
+   "메밀은 포장지 안내대로 삶아 잘 씻고 얼음물에 헹궈 물기를 빼요.",
+   "그릇에 4의 메밀을 담고 닭고기를 올린 뒤, 3의 쓰유를 끼얹고 쪽파를 뿌려요."
+  ],
+  "tips": [
+   "삶은 메밀은 찬물에 헹구면서 미끈거림을 없애야 해요.",
+   "겨울에는 따뜻한 국물 메밀로 먹는 경우도 많아요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "yamanasino_fruit_jam",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "야마나시 과일잼 요거트",
+  "food_ko": "야마나시 과일잼",
+  "summary_ko": "과일 왕국 야마나시에서는 풍부한 현산 과일을 집집마다 오래 두고 먹을 수 있는 잼으로 만들어 1년 내내 먹어 왔다. 복숭아·포도와 함께 자두 수확량도 야마나시현, 특히 미나미알프스시가 일본 1위이며, 1996년 품종 등록된 자두 '기요'도 이곳에서 탄생했다. 이 레시피는 무가당 요거트에 과일잼을 얹는다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "야마나시 과일잼",
+    "amount": "2큰술",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "요거트",
+    "amount": "200g",
+    "note": "무가당",
+    "group": null
+   },
+   {
+    "name": "민트 잎",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "그릇에 요거트를 담고 잼을 뿌린 뒤 민트 잎으로 장식해요."
+  ],
+  "tips": [
+   "빵에 발라 먹어도 좋아요."
+  ],
+  "provider": null
+ },
+ {
+  "id": "yosiwaradentyu",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "요시와라덴추 파르페",
+  "food_ko": "요시와라덴추(콩고물 쌀과자)",
+  "summary_ko": "요시와라덴추는 찹쌀을 볶은 쌀알에 당밀을 섞고, 콩가루와 당밀로 만든 껍질로 감싸 길쭉하게 늘인 과자로, 에도 시대 말기 미토번에서 탄생했다. 소박한 단맛과 부드러운 식감이 특징이다. 이 레시피는 잘게 썬 요시와라덴추를 바닐라 아이스크림에 올리고 흑당 시럽을 뿌린다.",
+  "servings": null,
+  "course": "DESSERT",
+  "category": "COOKING",
+  "cookingMethod": "OTHER",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "요시와라덴추",
+    "amount": "2개",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "바닐라 아이스크림",
+    "amount": "200ml",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "흑당 시럽(구로미쓰)",
+    "amount": "적당량",
+    "note": null,
+    "group": null
+   }
+  ],
+  "steps": [
+   "요시와라덴추는 가늘게 썰어요.",
+   "그릇에 아이스크림을 담고 1의 요시와라덴추를 올린 뒤 흑당 시럽을 뿌려요."
+  ],
+  "tips": [],
+  "provider": null
+ },
+ {
+  "id": "zunda",
+  "skip": false,
+  "skipReason": null,
+  "title_ko": "즌다 찹쌀경단 깨 튀김",
+  "food_ko": "즌다(풋콩 앙금)",
+  "summary_ko": "즌다는 풋콩을 삶아 속껍질을 벗기고 으깬 것으로, 여기에 설탕과 소금을 조금 섞은 앙금에 갓 친 떡을 묻힌 즌다모치는 미야기현을 대표하는 향토 음식이다. 즌다모치는 사사카마보코, 소 혀구이와 함께 미야기의 3대 명물로 꼽히며, 오봉이나 히간의 공양물, 손님 대접으로 자주 낸다. 이 레시피는 즌다 앙금을 찹쌀 반죽으로 싸서 깨를 묻혀 튀긴 경단 8개를 만든다.",
+  "servings": 8,
+  "course": "DESSERT",
+  "category": "COOKING",
+  "cookingMethod": "FRY",
+  "adultOnly": false,
+  "ingredients": [
+   {
+    "name": "찹쌀가루(시라타마코)",
+    "amount": "140g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "밀가루",
+    "amount": "10g",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "물",
+    "amount": "150ml",
+    "note": null,
+    "group": null
+   },
+   {
+    "name": "설탕",
+    "amount": "50g",
+    "note": "가루 무게의 30%",
+    "group": null
+   },
+   {
+    "name": "라드",
+    "amount": "8g",
+    "note": "가루 무게의 약 5%",
+    "group": null
+   },
+   {
+    "name": "즌다 앙금",
+    "amount": "150g",
+    "note": "8개로 동그랗게 빚기",
+    "group": null
+   },
+   {
+    "name": "껍질 벗긴 흰깨",
+    "amount": "4큰술",
+    "note": "그냥 흰깨도 괜찮음",
+    "group": null
+   },
+   {
+    "name": "튀김용 기름",
+    "amount": "",
+    "note": "흡유율 5%",
+    "group": null
+   }
+  ],
+  "steps": [
+   "찹쌀가루는 곱게 부순 뒤 밀가루를 넣어 섞어요. 물에 설탕을 넣고 170°C가 될 때까지 졸인 다음 라드를 넣고 식혀 둬요. 즌다 앙금은 8개로 동그랗게 빚어 둬요. 깨는 쟁반에 준비해 둬요.",
+   "찹쌀가루에 설탕물을 넣고 잘 치대 8개로 나눠요. 하나씩 둥글린 뒤 가장자리는 얇게, 가운데는 도톰하게 지름 7~8cm로 펴요. 가운데에 즌다 앙금을 올리고 감싸요.",
+   "동그랗게 빚은 경단에 깨를 묻혀 기름에 튀겨요.",
+   "[튀기는 법] 경단을 140°C 기름에 넣고, 처음에는 젓가락으로 경단을 움직여 냄비 바닥에 닿은 부분이 타지 않게 해요. 조금씩 온도를 올려 경단이 떠오를 때까지 10분쯤 튀겨요. 경단을 꺼낼 때 온도는 170°C쯤이 좋아요. 이보다 온도가 높아지면 깨가 타고 경단이 잘 갈라져요."
+  ],
+  "tips": [],
+  "provider": "高澤まき子"
+ }
+]

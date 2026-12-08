@@ -54,6 +54,14 @@ USDA = OrderedDict([("key", "USDA"), ("kind", "PUBLIC_DOMAIN"), ("name", "USDA M
                     ("url", "https://www.myplate.gov/myplate-kitchen/recipes"),
                     ("license", "미국 연방정부 저작물 — 퍼블릭 도메인(17 U.S.C. §105)"),
                     ("attribution", "미국 농무부(USDA) MyPlate Kitchen 레시피(myplate.gov, 2026-01 폐쇄 — Internet Archive 보관본)를 솥담이 한국어로 옮김. USDA가 솥담을 보증하지 않아요.")])
+MAFF_TRAD = OrderedDict([("key", "MAFF_TRAD"), ("kind", "PUBLIC_DATA"), ("name", "農林水産省 にっぽん伝統食図鑑"),
+                         ("url", "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/"),
+                         ("license", "公共データ利用規約 第1.0版(PDL1.0) · 출처표시 · 가공 표시"),
+                         ("attribution", "출처: 農林水産省「にっぽん伝統食図鑑」(https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/)를 솥담이 한국어로 옮기고 정리(가공)함. 농림수산성이 만든 것이 아니에요.")])
+CJCB = OrderedDict([("key", "CJCB"), ("kind", "PUBLIC_DOMAIN"), ("name", "Chinese-Japanese Cook Book (1914)"),
+                    ("url", "https://archive.org/details/chinesejapanesec00boss_1"),
+                    ("license", "퍼블릭 도메인(1914년 미국 출판, 저자 사망 후 보호기간 만료)"),
+                    ("attribution", "Sara Bosse · Onoto Watanna 『Chinese-Japanese Cook Book』(Rand McNally, 1914) 일본 요리편, Internet Archive(University of Alberta Library 스캔)를 솥담이 한국어로 옮기고 정리함")])
 MAFF_PREF_KO = {
     "hokkaido": "홋카이도", "aomori": "아오모리현", "iwate": "이와테현", "miyagi": "미야기현", "akita": "아키타현", "yamagata": "야마가타현",
     "fukushima": "후쿠시마현", "ibaraki": "이바라키현", "tochigi": "도치기현", "gunma": "군마현", "saitama": "사이타마현", "chiba": "지바현",
@@ -732,10 +740,112 @@ def apply_commons(recipes: list[dict]) -> int:
     return n
 
 
+def ko_records(fname: str, meta: dict, prefix: str, themes: list[str], country: str = "JP", lang: str = "ja",
+               url_of=None, region_of=None, original_of=None, extra_tips=None) -> list[dict]:
+    """번역 결과(title_ko · ingredients[name, amount, note, group] · steps · tips …) → 레시피. maff_records 와 같은 규칙"""
+    path = os.path.join(EXTRA, fname)
+    if not os.path.isfile(path):
+        return []
+    recs = []
+    for d in json.load(open(path, encoding="utf-8")):
+        if d.get("skip"):
+            continue
+        ings = []
+        for i in d.get("ingredients") or []:
+            name = (i.get("name") or "").strip()
+            if not name:
+                continue
+            amt = (i.get("amount") or "").strip() or None
+            ings.append({"name": name[:80], "amount": amt, "grams": P.grams_of(name, amt) if amt else None,
+                         "note": (i.get("note") or None), "group": i.get("group") or None})
+        steps = []
+        for st in d.get("steps") or []:
+            st = P.clean_step(st)
+            if st:
+                x = {"text": st}
+                tm = P.step_timer(st)
+                if tm:
+                    x["timerSeconds"] = tm
+                steps.append(x)
+        if not ings or not steps:
+            continue
+        method = d.get("cookingMethod") if d.get("cookingMethod") in P.METHODS else P.method_from_text(" ".join(x["text"] for x in steps))
+        minutes = P.estimate_minutes(method, steps, len(ings))
+        course = d.get("course") if d.get("course") in P.COURSES else "MAIN"
+        category = d.get("category") if d.get("category") in P.CATEGORIES else "COOKING"
+        tips = [x for x in (d.get("tips") or []) if x][:6]
+        rec = OrderedDict([
+            ("originalId", prefix + d["id"]), ("sourceKey", meta["key"]), ("title", d["title_ko"][:160]),
+            ("summary", (d.get("summary_ko") or "").strip()[:400] or None),
+            ("country", country), ("category", category), ("course", course), ("cookingMethod", method),
+            ("level", P.level_of(len(ings), len(steps), minutes, method)), ("minutes", minutes), ("minutesEstimated", True),
+            ("servings", d.get("servings") if isinstance(d.get("servings"), int) and 0 < d["servings"] <= 50 else 4),
+            ("officialKcal", None), ("adultOnly", bool(d.get("adultOnly"))), ("cover", None), ("ingredients", ings), ("steps", steps),
+            ("tips", tips), ("region", region_of(d) if region_of else None), ("themes", list(themes)),
+            ("original", original_of(d) if original_of else None),
+        ])
+        m = dict(meta)
+        if d.get("provider"):
+            m["attribution"] = meta["attribution"] + f" · 원문 레시피 제공: {d['provider']}"
+        recs.append(finish(rec, m, lang, url=url_of(d) if url_of else None))
+    return recs
+
+
+def maff_trad_records() -> list[dict]:
+    src = {x["slug"]: x for x in json.load(open(os.path.join(EXTRA, "maff_trad.json"), encoding="utf-8"))} \
+        if os.path.isfile(os.path.join(EXTRA, "maff_trad.json")) else {}
+
+    def orig(d):
+        r = (src.get(d["id"]) or {}).get("recipe") or {}
+        return OrderedDict([("language", "ja"), ("title", r.get("name") or ""),
+                            ("ingredients", [((i.get("name") or "") + " " + (i.get("amount") or "")).strip() for i in r.get("ingredients") or []]),
+                            ("steps", r.get("steps") or [])])
+    path = os.path.join(EXTRA, "maff_trad_ko.json")
+    if os.path.isfile(path):  # 원문 레시피 제공처(提供元)를 번역 결과에 옮겨 둔다
+        data = json.load(open(path, encoding="utf-8"))
+        for d in data:
+            d["provider"] = ((src.get(d["id"]) or {}).get("recipe") or {}).get("provider")
+        json.dump(data, open(path, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
+    return ko_records("maff_trad_ko.json", MAFF_TRAD, "JP-MAFFTRAD-", ["LOCAL"],
+                      url_of=lambda d: (src.get(d["id"]) or {}).get("url"),
+                      region_of=lambda d: MAFF_PREF_KO.get({"yamanashi": "yamanasi"}.get((src.get(d["id"]) or {}).get("pref"), (src.get(d["id"]) or {}).get("pref"))),
+                      original_of=orig)
+
+
+def cjcb_records() -> list[dict]:
+    def orig(d):
+        o = d.get("original") or {}
+        return OrderedDict([("language", "en"), ("title", d.get("title_en") or ""), ("ingredients", o.get("ingredients") or []),
+                            ("steps", o.get("steps") or [])])
+    return ko_records("cjcb_ko.json", CJCB, "JP-CJCB-", [], lang="en", original_of=orig)
+
+
+REGIONAL_SITE = {"/seed/public/yamanashi/": "山梨県「特選やまなしの食」", "/seed/public/maff-trad/": "農林水産省「にっぽん伝統食図鑑」"}
+
+
+def apply_regional(recipes: list[dict]) -> int:
+    """fetch_regional_photos.py 가 맞춘 일본 지역 공식 사진(같은 요리) — 위키미디어 참고 사진보다 앞선다(레시피 자체 사진은 건드리지 않는다)"""
+    path = os.path.join(EXTRA, "regional_covers.json")
+    found = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
+    n = 0
+    for rec in recipes:
+        c = found.get(rec["originalId"])
+        if not c or (rec.get("cover") and not rec["cover"].startswith("/seed/public/commons/")):
+            continue
+        if not os.path.isfile(os.path.join(P.OUT_IMG, c["cover"][len("/seed/public/"):].replace("/", os.sep))):
+            continue
+        site = next(v for k, v in REGIONAL_SITE.items() if c["cover"].startswith(k))
+        rec["cover"] = c["cover"]
+        rec["coverCredit"] = OrderedDict([("author", c["author"]), ("license", c["license"]), ("licenseUrl", c["licenseUrl"]),
+                                          ("sourceUrl", c["sourceUrl"]), ("site", site), ("match", c["match"]), ("dish", c.get("dish"))])
+        n += 1
+    return n
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     doc = json.load(open(OUT, encoding="utf-8"), object_pairs_hook=OrderedDict)
-    keep = [r for r in doc["recipes"] if r["sourceKey"] not in ("KFI", "MAFF", "SOTDAM_SCHOOL", "WIKIM", "RDA", "MAFRA", "USDA", "WIKIBOOKS")]
+    keep = [r for r in doc["recipes"] if r["sourceKey"] not in ("KFI", "MAFF", "SOTDAM_SCHOOL", "WIKIM", "RDA", "MAFRA", "USDA", "WIKIBOOKS", "MAFF_TRAD", "CJCB")]
     kfi, maff = kfi_records(), maff_records()
     school = authored_records("sotdam_school.json", SOTDAM_SCHOOL, "KR-SOTDAM-SCHOOL-", ["SCHOOL"])
     wikim_src = {str(x["seq"]): x for x in json.load(open(os.path.join(EXTRA, "wikim_kimchi_facts.json"), encoding="utf-8"))}         if os.path.isfile(os.path.join(EXTRA, "wikim_kimchi_facts.json")) else {}
@@ -753,15 +863,23 @@ def main() -> int:
     taken = {norm(r["title"]) for r in keep + kfi + maff + school + kimchi + rda + mafra}
     usda, usda_why = usda_records(taken)
     wiki, wiki_why = wikibooks_records(taken)
-    recipes = keep + kfi + maff + school + kimchi + rda + mafra + usda + wiki
+    jp_titles = taken | {norm(r["title"]) for r in usda + wiki}
+    trad = [r for r in maff_trad_records() if norm(r["title"]) not in jp_titles]
+    cjcb = [r for r in cjcb_records() if norm(r["title"]) not in jp_titles | {norm(x["title"]) for x in trad}]
+    recipes = keep + kfi + maff + school + kimchi + rda + mafra + usda + wiki + trad + cjcb
     mfds_enriched = enrich_mfds(recipes)
     commons_covers = apply_commons(recipes)
+    regional_covers = apply_regional(recipes)
     for r in recipes:  # 급식 팁이 바뀐 레시피의 해시 다시
         r.pop("hash", None)
         r["hash"] = P.content_hash(r)
     recipes.sort(key=lambda r: r["originalId"])
-    doc["sources"] = [s for s in doc["sources"] if s["key"] not in ("KFI", "MAFF", "EAT", "SOTDAM_SCHOOL", "WIKIM", "RDA", "MAFRA", "USDA", "WIKIBOOKS")] + [KFI, MAFF, EAT, SOTDAM_SCHOOL, WIKIM, RDA] \
-        + ([MAFRA] if mafra else []) + ([USDA] if usda else []) + ([WIKIBOOKS] if wiki else [])
+    doc["sources"] = [s for s in doc["sources"] if s["key"] not in ("KFI", "MAFF", "EAT", "SOTDAM_SCHOOL", "WIKIM", "RDA", "MAFRA", "USDA", "WIKIBOOKS", "MAFF_TRAD", "CJCB")] + [KFI, MAFF, EAT, SOTDAM_SCHOOL, WIKIM, RDA] \
+        + ([MAFRA] if mafra else []) + ([USDA] if usda else []) + ([WIKIBOOKS] if wiki else []) + ([MAFF_TRAD] if trad else []) + ([CJCB] if cjcb else [])
+    for key, got in (("MAFF_TRAD", trad), ("CJCB", cjcb)):
+        doc["summary"].pop(key, None)
+        if got:
+            doc["summary"][key] = OrderedDict([("input", len(got)), ("kept", len(got)), ("droppedDuplicates", 0), ("skipped", OrderedDict())])
     if school:
         doc["summary"]["SOTDAM_SCHOOL"] = OrderedDict([("input", len(school)), ("kept", len(school)), ("droppedDuplicates", 0), ("skipped", OrderedDict())])
     if kimchi:
@@ -794,6 +912,7 @@ def main() -> int:
     print(f"농진청 이달의 식재료 {len(rda)} (같은 이름이라 뺌 {rda_dup})")
     print(f"농식품 포털 레시피 {len(mafra)} (같은 이름이라 뺌 {mafra_dup} · 재료·과정 없음 {mafra_skip})")
     print(f"USDA {len(usda)} {dict(usda_why)} · Wikibooks {len(wiki)} {dict(wiki_why)} · 식약처 영양·팁 보강 {mfds_enriched} · 참고 사진 {commons_covers}")
+    print(f"伝統食図鑑 {len(trad)} · 1914 요리책 {len(cjcb)} · 지역 공식 사진 {regional_covers}")
     print(f"합계 {len(recipes)}")
     return 0
 
