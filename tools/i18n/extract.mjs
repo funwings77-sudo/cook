@@ -89,7 +89,7 @@ console.log(`files ${files.length} · keys ${sorted.length}`);
 if (bad.length) console.log(`template t() — 고쳐야 함(${bad.length}):\n  ${bad.slice(0, 40).join("\n  ")}`);
 
 if (process.argv.includes("--check")) {
-  const langs = ["en", "ja", "zh", "es", "fr", "it", "de", "pt", "ru", "tr", "th"];
+  const langs = ["en", "ja", "zh", "zh-Hant", "es", "fr", "it", "de", "pt", "ru", "tr", "th", "hi", "fil"];
   for (const l of langs) {
     const p = join(root, `packages/shared/src/i18n/messages/${l}.ts`);
     const txt = readFileSync(p, "utf8");

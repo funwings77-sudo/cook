@@ -7,8 +7,8 @@
  * 열쇠는 한국어 원문 그대로다(따로 이름을 짓지 않는다). 번역은 i18n/messages/<언어>.ts 에 있고,
  * tools/i18n/extract.mjs 가 코드의 t("…")를 모아 i18n/keys.json 을 만든다(번역할 목록).
  * 언어를 바꾸면 웹·앱은 화면 전체를 다시 그린다(key={locale}) — 그래서 t()는 훅이 아니라 그냥 함수다.
- * 레시피 본문(제목·재료·단계)은 화면 언어로 바꾸지 않는다(사람이 쓴 글). 요리 모드만 '두 언어로 보기'에서
- * 단계·준비물을 AI 번역으로 함께 보여 준다(api.recipes.text — 'AI 번역'으로 표시).
+ * 레시피 본문(제목·재료·단계)은 원래 글 그대로 보여 준다(v6.ts RECIPE_AUTO_TRANSLATE). 요리 모드 '두 언어로 보기'만
+ * 사용자가 고를 때 AI 번역(api.recipes.text)을 함께 보여 준다.
  */
 
 export const LOCALES = [
@@ -16,6 +16,7 @@ export const LOCALES = [
   { code: "en", name: "English", intl: "en-US" },
   { code: "ja", name: "日本語", intl: "ja-JP" },
   { code: "zh", name: "中文(简体)", intl: "zh-CN" },
+  { code: "zh-Hant", name: "中文(繁體)", intl: "zh-TW" },
   { code: "es", name: "Español", intl: "es-ES" },
   { code: "fr", name: "Français", intl: "fr-FR" },
   { code: "it", name: "Italiano", intl: "it-IT" },
@@ -24,6 +25,9 @@ export const LOCALES = [
   { code: "ru", name: "Русский", intl: "ru-RU" },
   { code: "tr", name: "Türkçe", intl: "tr-TR" },
   { code: "th", name: "ไทย", intl: "th-TH" },
+  // 2026-12-09 사용자 요청: 레시피는 있는데 언어 선택에 없던 나라 말(대만·홍콩 · 인도 · 필리핀)
+  { code: "hi", name: "हिन्दी", intl: "hi-IN" },
+  { code: "fil", name: "Filipino", intl: "fil-PH" },
 ] as const;
 
 export type AppLocale = (typeof LOCALES)[number]["code"];
@@ -32,11 +36,20 @@ export type Messages = Record<string, string>;
 const CODES = LOCALES.map((l) => l.code) as readonly string[];
 export const isAppLocale = (v: unknown): v is AppLocale => typeof v === "string" && CODES.includes(v);
 
+/** 언어 태그 하나 → 화면 언어(모르면 null). 중국어는 번체(zh-Hant·zh-TW·zh-HK·zh-MO)와 간체를 가른다. tl(타갈로그) → fil */
+export function localeOfTag(tag: string | null | undefined): AppLocale | null {
+  const parts = (tag ?? "").toLowerCase().split(/[-_]/);
+  const base = parts[0];
+  if (base === "zh") return parts.some((p) => p === "hant" || p === "tw" || p === "hk" || p === "mo") ? "zh-Hant" : "zh";
+  if (base === "tl") return "fil";
+  return isAppLocale(base) ? base : null;
+}
+
 /** 기기·브라우저 언어(예: "en-US", "zh-Hans-CN")에서 가장 가까운 화면 언어. 모르면 한국어 */
 export function pickLocale(tags: readonly (string | null | undefined)[]): AppLocale {
   for (const tag of tags) {
-    const base = (tag ?? "").toLowerCase().split(/[-_]/)[0];
-    if (isAppLocale(base)) return base;
+    const l = localeOfTag(tag);
+    if (l) return l;
   }
   return "ko";
 }
@@ -54,6 +67,9 @@ const loaders: Record<Exclude<AppLocale, "ko">, () => Promise<{ default: Message
   ru: () => import("./i18n/messages/ru"),
   tr: () => import("./i18n/messages/tr"),
   th: () => import("./i18n/messages/th"),
+  "zh-Hant": () => import("./i18n/messages/zh-Hant"),
+  hi: () => import("./i18n/messages/hi"),
+  fil: () => import("./i18n/messages/fil"),
 };
 
 let current: AppLocale = "ko";

@@ -35,3 +35,7 @@ tools/import/extra/wikibooks_raw/
 /tools/import/extra/nhlbi_raw/
 /tools/import/extra/gutenberg_raw/
 /tools/import/extra/commons_cache.json
+
+# 일괄 번역 작업 기록(tools/i18n/batch_translate.py)
+/tools/i18n/work/
+/tools/import/extra/doc_raw/

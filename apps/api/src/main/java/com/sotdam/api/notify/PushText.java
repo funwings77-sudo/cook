@@ -21,13 +21,16 @@ final class PushText {
             Map.entry("pt", new String[]{"Você tem uma nova notificação", "Abra o app para ver os detalhes."}),
             Map.entry("ru", new String[]{"У вас новое уведомление", "Откройте приложение, чтобы посмотреть подробности."}),
             Map.entry("tr", new String[]{"Yeni bir bildiriminiz var", "Ayrıntıları görmek için uygulamayı açın."}),
-            Map.entry("th", new String[]{"คุณมีการแจ้งเตือนใหม่", "เปิดแอปเพื่อดูรายละเอียด"}));
+            Map.entry("th", new String[]{"คุณมีการแจ้งเตือนใหม่", "เปิดแอปเพื่อดูรายละเอียด"}),
+            Map.entry("zh-Hant", new String[]{"您有一則新通知", "開啟 App 查看詳細內容。"}),
+            Map.entry("hi", new String[]{"आपके लिए एक नई सूचना है", "विवरण देखने के लिए ऐप खोलें।"}),
+            Map.entry("fil", new String[]{"May bago kang notification", "Buksan ang app para makita ang detalye."}));
 
     /** "en-US" · "EN" → "en". ko이거나 모르는 말이면 null(= 한국어) */
     static String normalize(String locale) {
         if (locale == null || locale.isBlank()) return null;
-        String base = locale.trim().split("[-_,;]")[0].toLowerCase(Locale.ROOT);
-        return TEXT.containsKey(base) ? base : null;
+        String l = com.sotdam.api.ai.AiLang.ofTag(locale.trim().split("[,;]")[0]);
+        return l != null && TEXT.containsKey(l) ? l : null;
     }
 
     static String title(String locale) { return TEXT.getOrDefault(locale, TEXT.get("en"))[0]; }

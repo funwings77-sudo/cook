@@ -705,6 +705,7 @@ def enrich_mfds(recipes: list[dict]) -> int:
 
 
 COMMONS_DIR = os.path.join(P.OUT_IMG, "commons")  # fetch_commons_covers.py 가 만든 참고 사진 사본
+AI_DIR = os.path.join(P.OUT_IMG, "ai")  # gen_ai_covers.mjs 가 만든 AI 생성 이미지
 
 
 def commons_author(a: str | None) -> str | None:
@@ -724,6 +725,29 @@ def commons_author(a: str | None) -> str | None:
     return a[:80]
 
 
+PHOTOS_DIR = os.path.join(P.OUT_IMG, "photos")  # fetch_doc_covers.py 가 만든 실제 음식 사진 사본
+_DOC_COVERS: dict | None = None
+
+
+def apply_doc_photo(rec: dict) -> bool:
+    """fetch_doc_covers.py 결과(Wikibooks 원문 사진 · 야마나시현 CC BY 사진 · 문서가 확인한 Commons 사진)를 붙인다"""
+    global _DOC_COVERS
+    if _DOC_COVERS is None:
+        path = os.path.join(EXTRA, "doc_covers.json")
+        _DOC_COVERS = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
+    c = _DOC_COVERS.get(rec["originalId"])
+    if rec.get("cover") or not c or not os.path.isfile(os.path.join(PHOTOS_DIR, c["file"])):
+        return False
+    author = commons_author(c.get("author")) if c.get("site") == "Wikimedia Commons" else (c.get("author") or "").strip()[:80] or None
+    if not author and not re.match(r"(?i)public domain|cc0|pd", c.get("license") or ""):
+        return False
+    rec["cover"] = "/seed/public/photos/" + c["file"]
+    rec["coverCredit"] = OrderedDict([("author", author or "작자 미상"), ("license", c["license"]), ("licenseUrl", c.get("licenseUrl")),
+                                      ("sourceUrl", c["sourceUrl"]), ("site", c.get("site") or "Wikimedia Commons"),
+                                      ("match", c.get("match") or "SAME"), ("dish", c.get("dish"))])
+    return True
+
+
 def apply_commons(recipes: list[dict]) -> int:
     """사진 없는 레시피에 위키미디어 공용 '참고 사진'(같은 요리의 자유 라이선스 사진)과 저작자·라이선스를 붙인다.
     다시 돌려도 같은 결과가 되게, 예전에 붙인 참고 사진을 먼저 뗀다. 출처 자체 사진이 있으면 건드리지 않는다."""
@@ -731,9 +755,12 @@ def apply_commons(recipes: list[dict]) -> int:
     found = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
     n = 0
     for rec in recipes:
-        if (rec.get("cover") or "").startswith("/seed/public/commons/"):
+        if (rec.get("cover") or "").startswith(("/seed/public/commons/", "/seed/public/ai/", "/seed/public/photos/")):
             rec["cover"] = None
         rec.pop("coverCredit", None)
+        if apply_doc_photo(rec):  # 나라별 문서에서 찾은 실제 사진(레시피 원문 페이지 사진 등)이 먼저
+            n += 1
+            continue
         c = found.get(rec["originalId"])
         if rec.get("cover") or not c or not os.path.isfile(os.path.join(COMMONS_DIR, c["file"])):
             continue
@@ -889,6 +916,23 @@ def apply_regional(recipes: list[dict]) -> int:
     return n
 
 
+def apply_ai(recipes: list[dict]) -> int:
+    """참고 사진도 없는 레시피에 AI 생성 이미지(gen_ai_covers.mjs 결과)를 붙인다. 화면에는 'AI 생성 이미지'로 표시된다.
+    apply_commons 다음에 부른다(예전 AI 이미지는 apply_commons 가 먼저 뗀다)."""
+    path = os.path.join(EXTRA, "ai_covers.json")
+    found = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
+    n = 0
+    for rec in recipes:
+        c = found.get(rec["originalId"])
+        if rec.get("cover") or not c or not os.path.isfile(os.path.join(AI_DIR, c["file"])):
+            continue
+        rec["cover"] = "/seed/public/ai/" + c["file"]
+        rec["coverCredit"] = OrderedDict([("author", c.get("model") or "AI"), ("license", "AI"), ("licenseUrl", None),
+                                          ("sourceUrl", None), ("site", "OpenAI"), ("match", "AI"), ("dish", None)])
+        n += 1
+    return n
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     doc = json.load(open(OUT, encoding="utf-8"), object_pairs_hook=OrderedDict)
@@ -920,6 +964,7 @@ def main() -> int:
     mfds_enriched = enrich_mfds(recipes)
     commons_covers = apply_commons(recipes)
     regional_covers = apply_regional(recipes)
+    ai_covers = apply_ai(recipes)
     for r in recipes:  # 급식 팁이 바뀐 레시피의 해시 다시
         r.pop("hash", None)
         r["hash"] = P.content_hash(r)
@@ -961,7 +1006,7 @@ def main() -> int:
     print(f"KFI {len(kfi)} · MAFF {len(maff)} · 솥담 급식 {len(school)} · 김치 {len(kimchi)} · 급식 팁 붙임 {matched} · 맞는 레시피 없음 {len(missing)}: {', '.join(missing)}")
     print(f"농진청 이달의 식재료 {len(rda)} (같은 이름이라 뺌 {rda_dup})")
     print(f"농식품 포털 레시피 {len(mafra)} (같은 이름이라 뺌 {mafra_dup} · 재료·과정 없음 {mafra_skip})")
-    print(f"USDA {len(usda)} {dict(usda_why)} · Wikibooks {len(wiki)} {dict(wiki_why)} · 식약처 영양·팁 보강 {mfds_enriched} · 참고 사진 {commons_covers}")
+    print(f"USDA {len(usda)} {dict(usda_why)} · Wikibooks {len(wiki)} {dict(wiki_why)} · 식약처 영양·팁 보강 {mfds_enriched} · 참고 사진 {commons_covers} · AI 이미지 {ai_covers}")
     print(f"伝統食図鑑 {len(trad)} · 1914 요리책 {len(cjcb)} · 지역 공식 사진 {regional_covers}")
     print(f"NHLBI {len(nhlbi)} · 1910 보스턴 요리책 {len(boston)}")
     print(f"합계 {len(recipes)}")

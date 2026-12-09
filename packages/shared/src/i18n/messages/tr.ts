@@ -4187,7 +4187,7 @@ const m: Record<string, string> = {
   "홋카이도": "Hokkaido",
   "홍차 콤부차": "Siyah çay kombuçası",
   "화": "Sal",
-  "화면 글자를 이 언어로 보여 줘요. 레시피 본문은 원래 글 그대로예요.": "Ekrandaki yazıları bu dilde gösterir. Tarif metinleri orijinal hâliyle kalır.",
+  "화면 글자를 이 언어로 보여 줘요. 레시피 본문은 원래 글 그대로예요.": "Uygulama metinlerini bu dilde gösterir. Tarifler orijinal dilinde kalır.",
   "화면이 꺼지지 않아요": "Ekran açık kalır",
   "화전": "Hwajeon (çiçekli krep)",
   "확인 링크 공유": "Doğrulama bağlantısını paylaş",

@@ -13,10 +13,12 @@ import org.springframework.stereotype.Component;
 public class RecipeMapper {
     private final UserRepository users;
     private final CreatorProfileRepository profiles;
+    private final RecipeTitles titles;
 
-    public RecipeMapper(UserRepository users, CreatorProfileRepository profiles) {
+    public RecipeMapper(UserRepository users, CreatorProfileRepository profiles, RecipeTitles titles) {
         this.users = users;
         this.profiles = profiles;
+        this.titles = titles;
     }
 
     public RecipeDtos.CreatorSummary creator(long userId) {
@@ -31,7 +33,8 @@ public class RecipeMapper {
     /** people: 검색의 servings(인원) — 주면 그 인원 기준 재료비(costTotalKrw)를 함께 내려 준다 */
     public RecipeDtos.RecipeCard card(Recipe r, List<String> pantry, Integer people) {
         Integer total = people != null && people > 0 && r.getCostPerServingKrw() != null ? r.getCostPerServingKrw() * people : null;
-        return new RecipeDtos.RecipeCard(r.getId(), r.getSlug(), r.getTitle(), r.getCountry(), r.getCategory(), r.getDifficulty(),
+        // 제목은 화면 언어로(번역이 저장돼 있을 때) — 레시피 화면은 api.recipes.text 로 본문 전체를 옮긴다
+        return new RecipeDtos.RecipeCard(r.getId(), r.getSlug(), titles.title(r.getId(), r.getTitle()), r.getCountry(), r.getCategory(), r.getDifficulty(),
                 r.getTotalMinutes(), r.getCoverUrl(), r.getAccessType(), r.getPriceKrw(), r.isVerified(), r.isAdultOnly(), r.rating(),
                 creator(r.getCreatorId()), haveCount(r, pantry), r.getIngredients().size(), r.getStatus(),
                 r.getCostPerServingKrw(), r.allergenList(), r.dietList(), r.getCourse(), total,

@@ -109,6 +109,33 @@ const WORDS: Record<string, Table> = {
     quick: ["เร็ว", "ง่าย", "ด่วน"],
     light: ["เบา", "ไดเอท", "แคลอรี่ต่ำ", "คลีน", "สุขภาพ"],
   },
+  "zh-Hant": {
+    substitute: ["代替", "替代", "取代", "沒有", "換成"],
+    reheat: ["加熱", "微波", "回溫"],
+    leftover: ["冰箱", "能做什麼", "做什麼", "剩下的", "現有的食材"],
+    store: ["保存", "存放", "冷凍", "放多久"],
+    prep: ["處理", "清洗", "洗", "切法", "去皮"],
+    quick: ["快速", "簡單", "省時"],
+    light: ["清淡", "減肥", "低卡", "健康", "熱量"],
+  },
+  hi: {
+    substitute: ["बदले", "की जगह", "विकल्प", "नहीं है"],
+    reheat: ["गर्म", "माइक्रोवेव"],
+    leftover: ["फ्रिज", "क्या बना सकता", "क्या बना सकती", "क्या बनाऊं", "क्या बनाऊँ", "जो सामग्री"],
+    store: ["स्टोर", "रखें", "रखना", "फ्रीज", "कितने दिन"],
+    prep: ["धोना", "धो", "काटना", "छीलना", "तैयारी"],
+    quick: ["जल्दी", "झटपट", "आसान", "सरल"],
+    light: ["हल्का", "डाइट", "कम कैलोरी", "स्वस्थ", "कैलोरी"],
+  },
+  fil: {
+    substitute: ["kapalit", "ipalit", "pamalit", "wala akong", "walang"],
+    reheat: ["initin", "painitin", "microwave"],
+    leftover: ["ref", "refrigerator", "anong pwedeng lutuin", "ano ang maluluto", "anong maluto", "natirang"],
+    store: ["itabi", "imbak", "i-freeze", "ilang araw"],
+    prep: ["hugasan", "linisin", "hiwain", "balatan", "paghahanda"],
+    quick: ["mabilis", "madali", "simple"],
+    light: ["magaan", "diet", "mababang calorie", "healthy", "calorie"],
+  },
 };
 
 /** 요리 이름만 남기려고 빼는 말(정확히 같은 낱말만). 일본어·중국어·태국어는 글 안에서 뺀다 */
@@ -133,9 +160,14 @@ const FILLERS: Record<string, string[]> = {
   tr: ["bir", "için", "icin", "ile", "de", "da", "bana", "ben", "ne", "nasıl", "nasil", "kullan", "tarif", "tarifi", "tarifler", "yemek", "yemeği", "akşam", "öğle", "kahvaltı",
     "öner", "istiyorum", "yap", "pişir", "bugün", "dakika", "dk", "içinde", "malzeme", "malzemeler", "fikir"],
   th: ["อาหาร", "เมนู", "สูตร", "แนะนำ", "หน่อย", "ช่วย", "อะไร", "ยังไง", "อย่างไร", "ใช้", "นาที", "วัตถุดิบ", "วันนี้", "มื้อเย็น", "มื้อเที่ยง", "อาหารเช้า", "ค่ะ", "ครับ", "?"],
+  "zh-Hant": ["菜", "食譜", "推薦", "請", "一下", "怎麼", "什麼", "的", "了", "用", "分鐘內", "分鐘", "食材", "今天", "晚餐", "午餐", "早餐", "?", "？"],
+  hi: ["के", "की", "का", "लिए", "से", "में", "मुझे", "मैं", "क्या", "कैसे", "रेसिपी", "व्यंजन", "खाना", "डिनर", "लंच", "नाश्ता", "बताओ", "बताइए", "चाहिए",
+    "बनाना", "बनाएं", "आज", "मिनट", "सामग्री", "आइडिया", "कुछ"],
+  fil: ["ang", "ng", "sa", "para", "na", "ko", "ako", "mo", "ano", "paano", "recipe", "luto", "ulam", "pagkain", "hapunan", "tanghalian", "almusal",
+    "magmungkahi", "gusto", "gumawa", "magluto", "ngayon", "minuto", "min", "sangkap", "ideya", "po"],
 };
 
-const NO_SPACE = new Set(["ja", "zh", "th"]);
+const NO_SPACE = new Set(["ja", "zh", "zh-Hant", "th"]);
 const PUNCT = /[\s.,!?¿¡'"“”‘’()\[\]\-:;/。、，！？]/;
 
 /** 지금 볼 언어들: 화면 언어 + 영어(한국어는 각 화면의 정규식이 본다) */
@@ -162,7 +194,7 @@ export function hasIntent(text: string, intent: ChatIntent): boolean {
 
 /** "15 minutes" · "15分" · "15 минут" … 의 숫자(한국어 "15분"도) */
 export function minutesIn(text: string): number | null {
-  const m = text.match(/(\d+)\s*(분|min|минут|мин|dakika|dk|分|นาที)/i);
+  const m = text.match(/(\d+)\s*(분|min|минут|мин|dakika|dk|分|นาที|मिनट|minuto)/i);
   return m ? Number(m[1]) : null;
 }
 

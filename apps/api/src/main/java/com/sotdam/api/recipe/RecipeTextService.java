@@ -32,9 +32,10 @@ import tools.jackson.databind.JsonNode;
 public class RecipeTextService {
     private static final Logger log = LoggerFactory.getLogger(RecipeTextService.class);
     /** 화면 언어(packages/shared i18n LOCALES)와 같은 목록 */
-    static final Map<String, String> LANGS = Map.ofEntries(Map.entry("ko", "Korean"), Map.entry("en", "English"), Map.entry("ja", "Japanese"),
+    public static final Map<String, String> LANGS = Map.ofEntries(Map.entry("ko", "Korean"), Map.entry("en", "English"), Map.entry("ja", "Japanese"),
             Map.entry("zh", "Simplified Chinese"), Map.entry("es", "Spanish"), Map.entry("fr", "French"), Map.entry("it", "Italian"),
-            Map.entry("de", "German"), Map.entry("pt", "Brazilian Portuguese"), Map.entry("ru", "Russian"), Map.entry("tr", "Turkish"), Map.entry("th", "Thai"));
+            Map.entry("de", "German"), Map.entry("pt", "Brazilian Portuguese"), Map.entry("ru", "Russian"), Map.entry("tr", "Turkish"), Map.entry("th", "Thai"),
+            Map.entry("zh-Hant", "Traditional Chinese (Taiwan)"), Map.entry("hi", "Hindi"), Map.entry("fil", "Filipino"));
     /** 새로 만드는 번역은 서버 전체에서 1분에 이만큼까지(같은 레시피·언어는 저장본을 쓰니 비용이 쌓이지 않는다) */
     static final int NEW_PER_MINUTE = 30;
     private static final Map<String, Object> SCHEMA = obj(Map.of("title", str(), "summary", str(), "creatorName", str(),
@@ -52,13 +53,17 @@ public class RecipeTextService {
     private final RecipeService recipes;
     private final RecipeText.Repo texts;
     private final ClaudeClient claude;
+    private final RecipeRepository recipeRepo;
+    private final RecipeTitles titles;
     private long windowStart = 0;
     private int madeInWindow = 0;
 
-    public RecipeTextService(RecipeService recipes, RecipeText.Repo texts, ClaudeClient claude) {
+    public RecipeTextService(RecipeService recipes, RecipeText.Repo texts, ClaudeClient claude, RecipeRepository recipeRepo, RecipeTitles titles) {
         this.recipes = recipes;
         this.texts = texts;
         this.claude = claude;
+        this.recipeRepo = recipeRepo;
+        this.titles = titles;
     }
 
     public Text text(String idOrSlug, String lang, Long viewerId) {
@@ -73,6 +78,14 @@ public class RecipeTextService {
         String hash = hash(d.title(), ko, d.summary(), koIng, koTips, creator);
         Optional<RecipeText> saved = texts.findByRecipeIdAndLang(d.id(), lang);
         if (saved.isPresent() && hash.equals(saved.get().getContentHash())) return read(saved.get());
+        // 미리 번역해 둔 공개 레시피 글: 번역한 원문(sourceHash)이 지금 레시피와 같으면 그대로
+        if (saved.isPresent() && saved.get().getSourceHash() != null) {
+            String now = recipeRepo.findById(d.id()).map(Recipe::getSourceHash).orElse(null);
+            if (saved.get().getSourceHash().equals(now)) {
+                Text pre = read(saved.get());
+                if (pre.steps() != null && pre.steps().size() == ko.size()) return pre;
+            }
+        }
         if (!claude.enabled()) throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "AI_UNAVAILABLE", "지금은 다른 언어로 볼 수 없어요");
         if (!takeSlot()) throw ApiException.limit("잠시 뒤에 다시 해 봐요");
         Text made = translate(d, ko, koIng, koTips, creator, lang).orElseThrow(() ->
@@ -81,10 +94,13 @@ public class RecipeTextService {
         row.setRecipeId(d.id());
         row.setLang(lang);
         row.setContentHash(hash);
+        row.setSourceHash(null);
+        row.setTitle(made.title() == null ? null : made.title().length() > 300 ? made.title().substring(0, 300) : made.title());
         row.setBodyJson(Json.write(made));
         row.setCreatedAt(java.time.Instant.now());
         try {
             texts.save(row);
+            titles.put(d.id(), lang, row.getTitle());
         } catch (DataIntegrityViolationException e) { // 같은 때 두 사람이 만들면 먼저 저장된 것을 쓴다
             log.debug("recipe text race {} {}", d.id(), lang);
         }

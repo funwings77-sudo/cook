@@ -50,6 +50,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ru: "./locales/ru.json",
     tr: "./locales/tr.json",
     th: "./locales/th.json",
+    "zh-Hant": "./locales/zh-Hant.json",
+    hi: "./locales/hi.json",
+    fil: "./locales/fil.json",
   },
   android: {
     package: "com.sotdam.app",

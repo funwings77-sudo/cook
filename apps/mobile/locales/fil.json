@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Ginagamit lang ang camera kapag kinukunan mo ng litrato ang natapos na luto o nag-i-scan ng barcode ng produkto.",
+    "NSPhotoLibraryUsageDescription": "Binubuksan lang ang photo library kapag pumipili ka ng litrato ng natapos mong luto.",
+    "NSMicrophoneUsageDescription": "Ginagamit lang ang mikropono sa cooking mode para makilala ang mga salitang tulad ng “susunod” at “timer”.",
+    "NSSpeechRecognitionUsageDescription": "Sa cooking mode, ginagawang text ang boses mo para makalipat sa susunod na hakbang nang hindi humahawak sa phone."
+  }
+}

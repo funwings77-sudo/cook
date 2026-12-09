@@ -4187,7 +4187,7 @@ const m: Record<string, string> = {
   "홋카이도": "Hokkaido",
   "홍차 콤부차": "Schwarztee-Kombucha",
   "화": "Di",
-  "화면 글자를 이 언어로 보여 줘요. 레시피 본문은 원래 글 그대로예요.": "Zeigt den App-Text in dieser Sprache. Rezepttexte bleiben im Original.",
+  "화면 글자를 이 언어로 보여 줘요. 레시피 본문은 원래 글 그대로예요.": "Zeigt die App-Texte in dieser Sprache. Rezepte bleiben in ihrer Originalsprache.",
   "화면이 꺼지지 않아요": "Bildschirm bleibt an",
   "화전": "Hwajeon (Blütenpfannkuchen)",
   "확인 링크 공유": "Prüflink teilen",

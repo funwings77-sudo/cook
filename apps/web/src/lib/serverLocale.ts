@@ -32,6 +32,9 @@ const loaders: Record<Exclude<AppLocale, "ko">, () => Promise<{ default: Message
   ru: () => import("../../../../packages/shared/src/i18n/messages/ru"),
   tr: () => import("../../../../packages/shared/src/i18n/messages/tr"),
   th: () => import("../../../../packages/shared/src/i18n/messages/th"),
+  "zh-Hant": () => import("../../../../packages/shared/src/i18n/messages/zh-Hant"),
+  hi: () => import("../../../../packages/shared/src/i18n/messages/hi"),
+  fil: () => import("../../../../packages/shared/src/i18n/messages/fil"),
 };
 
 const cache = new Map<AppLocale, Promise<Messages>>();

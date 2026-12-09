@@ -17,6 +17,7 @@ export const TITLE_SEP = " | ";
 const OG: Record<AppLocale, string> = {
   ko: "ko_KR", en: "en_US", ja: "ja_JP", zh: "zh_CN", es: "es_ES", fr: "fr_FR",
   it: "it_IT", de: "de_DE", pt: "pt_BR", ru: "ru_RU", tr: "tr_TR", th: "th_TH",
+  "zh-Hant": "zh_TW", hi: "hi_IN", fil: "fil_PH",
 };
 export const ogLocale = (l: AppLocale): string => OG[l] ?? "ko_KR";
 

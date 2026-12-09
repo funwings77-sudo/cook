@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "僅在拍攝料理照片或掃描商品條碼時使用相機。",
+    "NSPhotoLibraryUsageDescription": "僅在選擇完成料理的照片時開啟相簿。",
+    "NSMicrophoneUsageDescription": "僅在烹飪模式中辨識「下一步」「計時器」等指令時使用麥克風。",
+    "NSSpeechRecognitionUsageDescription": "在烹飪模式中將語音轉成文字，讓你不必動手就能進入下一步。"
+  }
+}

@@ -11,7 +11,7 @@ const AMOUNT_WORDS: string[] = [
   tk("캔"), tk("줌"), tk("통"), tk("줄"), tk("톨"), tk("팩"), tk("근"), tk("잎"), tk("병"), tk("과"), tk("또는"), tk("정도"),
 ].sort((a, b) => b.length - a.length);
 const AMOUNT_RE = new RegExp(AMOUNT_WORDS.map((w) => w.replace(/\s/g, "\\s?")).join("|"), "g");
-const NO_SPACE = new Set(["ko", "ja", "zh", "th"]);
+const NO_SPACE = new Set(["ko", "ja", "zh", "zh-Hant", "th"]);
 
 /** '1½큰술(15ml)' → 'tbsp' 등 지금 언어로. 한국어 화면이면 그대로 */
 export function localizeAmount(s: string | null | undefined): string {
