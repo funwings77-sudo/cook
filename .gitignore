@@ -29,6 +29,11 @@ tools/import/extra/wikibooks_raw/
 /tools/import/extra/mfds_step_raw/
 /.env.local
 /tools/import/extra/commons_raw/
+/tools/import/extra/maff_trad_raw/
+/tools/import/extra/regional_raw/
+/tools/import/extra/yamanashi_raw/
+/tools/import/extra/nhlbi_raw/
+/tools/import/extra/gutenberg_raw/
 /tools/import/extra/commons_cache.json
 
 # 일괄 번역 작업 기록(tools/i18n/batch_translate.py)

@@ -97,7 +97,7 @@ export function SearchClient() {
   const countryCount = new Map((countries.data ?? []).map((x) => [x.country, x.count]));
   const countryTotal = (countries.data ?? []).reduce((n, x) => n + x.count, 0);
   const themes = useAsync(() => api.recipes.themes(ctry ?? undefined), [ctry], ready && mode === "theme");
-  const active = !!(dq || ctry || region || theme || maxMinutes || cat || lvl || extraCount || (mode === "have" && have.length));
+  const active = !!(dq || mode === "country" || ctry || region || theme || maxMinutes || cat || lvl || extraCount || (mode === "have" && have.length));
   const query: RecipeQuery & RecipeQueryV3 = {
     q: dq || undefined, country: ctry ?? undefined, maxMinutes: maxMinutes ?? undefined,
     category: cat || undefined, level: lvl || undefined, have: have.length ? have : undefined, sort, size: 24,
