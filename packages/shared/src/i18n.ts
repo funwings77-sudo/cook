@@ -142,7 +142,9 @@ export function localizedCountryNames(ko: Record<string, string>): Record<string
   return new Proxy(ko, {
     get(target, key, recv) {
       const v = Reflect.get(target, key, recv);
-      if (typeof key !== "string" || current === "ko") return v;
+      if (typeof key !== "string") return v;
+      // 표에 없는 나라(칠레·나이지리아 …)도 이름이 나오게 — 한국어 화면이면 한국어 이름(2026-12-09: 15개 나라만 '나라로' 목록에 보이던 문제)
+      if (current === "ko" && (v !== undefined || !/^[A-Z]{2}$/.test(key) || key === "ZZ")) return v;
       if (/^[A-Z]{2}$/.test(key) && key !== "ZZ") {
         try {
           const name = dn(current)?.of(key);
