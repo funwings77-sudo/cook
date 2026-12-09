@@ -1,0 +1,6633 @@
+{
+ "sources": [
+  {
+   "key": "WIKIBOOKS_ZH",
+   "kind": "OPEN_LICENSE",
+   "name": "維基教科書 食譜(Wikibooks 중국어판)",
+   "url": "https://zh.wikibooks.org/wiki/食譜",
+   "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+   "attribution": "維基教科書(zh.wikibooks.org) 食譜 기여자들, CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "WIKIBOOKS",
+   "kind": "OPEN_LICENSE",
+   "name": "Wikibooks Cookbook",
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Table_of_Contents",
+   "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+   "attribution": "Wikibooks Cookbook 기여자들, CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "TW_HAKKA_OGDL",
+   "kind": "PUBLIC_DATA",
+   "name": "대만 客家委員會 하카 창작·경전 요리 레시피",
+   "url": "https://data.gov.tw/dataset/147690",
+   "license": "대만 정부데이터개방 이용약관 제1판(政府資料開放授權條款 第1版, OGDL-Taiwan 1.0) — 상업 이용·수정 허용, 출처 표기 필수",
+   "attribution": "資料來源：客家委員會「客家創意菜色及經典菜餚食譜」，政府資料開放平臺(https://data.gov.tw/dataset/147690)，依政府資料開放授權條款第1版提供 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "HOWTOCOOK",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "HowToCook(程序员做饭指南)",
+   "url": "https://github.com/Anduin2017/HowToCook",
+   "license": "퍼블릭 도메인(Unlicense)",
+   "attribution": "Anduin2017/HowToCook 기여자들, Unlicense(퍼블릭 도메인) — 솥담이 한국어로 옮기고 정리함(가공)"
+  }
+ ],
+ "recipes": [
+  {
+   "id": "tw-sanbeiji",
+   "sourceKey": "WIKIBOOKS_ZH",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "싼베이지(대만식 삼배계 닭조림)",
+   "summary_ko": "쌀술·간장·참기름을 한 잔씩 넣어 졸인다는 뜻의 대만 대표 닭요리예요. 이 레시피는 건강을 생각해 각각 3/4컵으로 줄였어요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "토종닭",
+     "amount": "1마리(900g)",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "묵은 생강",
+     "amount": "113g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "10쪽",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "고추",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "타이바질",
+     "amount": "19g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "미주(대만 쌀술)",
+     "amount": "3/4컵(180ml)",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "간장",
+     "amount": "3/4컵(180ml)",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "참기름",
+     "amount": "3/4컵(180ml)",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "MSG(조미료)",
+     "amount": "1/2작은술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "설탕",
+     "amount": "1/2작은술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "백후춧가루",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    }
+   ],
+   "steps": [
+    "마늘은 저미고 고추는 토막 내요. 닭은 먹기 좋게 토막 내고 생강은 얇게 저며 둬요.",
+    "찜솥(두꺼운 냄비) 바닥에 생강을 깔고 마늘, 고추, 닭고기를 차례로 올린 뒤 양념 재료를 모두 부어요.",
+    "센 불로 끓이다가 끓어오르면 약한 불로 줄여 뚜껑을 덮고 40분쯤 뭉근히 익혀요.",
+    "타이바질을 넣고 잠깐 뒤적인 다음 불을 꺼요."
+   ],
+   "tips": [
+    "원래 삼배계는 쌀술·간장·참기름을 1컵씩 넣지만, 싱겁게 먹는 식습관을 위해 3/4컵으로 줄인 레시피예요.",
+    "식당에서는 쌀술 1컵을 쌀술 반, 사오싱주 반으로 나눠 넣어 풍미를 살리기도 해요."
+   ],
+   "url": "https://zh.wikibooks.org/wiki/食譜/三杯雞",
+   "attribution": "維基教科書 「食譜/三杯雞」 기여자(편집 기록: https://zh.wikibooks.org/wiki/食譜/三杯雞?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "三杯雞",
+    "ingredients": [
+     "土雞 ... 1隻(900公克)",
+     "老薑 ... 113公克",
+     "蒜頭 ... 10顆",
+     "辣椒 ... 2支",
+     "九層塔 ... 19公克",
+     "A 料：米酒 ... 3/4杯",
+     "醬油 ... 3/4杯",
+     "香油 ... 3/4杯",
+     "味精 ... 1/2茶匙",
+     "糖 ... 1/2茶匙",
+     "白胡椒粉 ... 少許"
+    ],
+    "steps": [
+     "蒜頭切片；辣椒切段；雞肉切塊；薑切片，備用。",
+     "將薑片放在燉鍋底，再放進蒜頭、辣椒、雞塊，最後加入A料調味。先用大火燉，待滾起時改用小火燜約 40 分鐘，再放進九層塔，片刻即可熄火。"
+    ]
+   }
+  },
+  {
+   "id": "tw-lurou",
+   "sourceKey": "WIKIBOOKS_ZH",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "루러우판(대만식 돼지고기 조림 덮밥)",
+   "summary_ko": "삼겹살을 간장·오향분·얼음설탕에 2~3시간 졸여 밥에 얹어 먹는 대만 서민 요리예요.",
+   "servings": null,
+   "course": "RICE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "삼겹살",
+     "amount": "1.2kg",
+     "note": "깍둑썰기 또는 작게 썰기",
+     "group": null
+    },
+    {
+     "name": "샬롯(홍총두)",
+     "amount": "5개",
+     "note": "다지기",
+     "group": null
+    },
+    {
+     "name": "오향분",
+     "amount": "1작은술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "간장",
+     "amount": "밥공기 1개 분량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "술",
+     "amount": "2큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "얼음설탕",
+     "amount": "1큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "송송 썬 쪽파",
+     "amount": "3큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "밥공기 6개 분량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "샬롯을 잘게 다져요.",
+    "냄비에 기름을 조금 두르고 샬롯을 볶아 향을 낸 뒤 삼겹살을 넣어요.",
+    "고기를 뒤적이며 볶다가 오향분, 간장, 술, 얼음설탕, 쪽파, 물을 차례로 넣어요.",
+    "뚜껑을 덮고 2~3시간 뭉근히 졸이면 완성이에요. 밥 위에 얹어 먹어요."
+   ],
+   "tips": [
+    "원문 분량 2근은 대만 기준(1근=600g)으로 약 1.2kg이에요."
+   ],
+   "url": "https://zh.wikibooks.org/wiki/食譜/滷肉飯",
+   "attribution": "維基教科書 「食譜/滷肉飯」 기여자(편집 기록: https://zh.wikibooks.org/wiki/食譜/滷肉飯?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "滷肉飯",
+    "ingredients": [
+     "A. 三層肉 2斤",
+     "B. 紅蔥頭 5粒",
+     "C. 五香粉 1小匙",
+     "D. 醬油 1飯碗",
+     "E. 酒 2湯匙",
+     "F. 冰糖 1湯匙",
+     "G. 蔥花 3大匙",
+     "H. 水 6飯碗"
+    ],
+    "steps": [
+     "先將紅蔥頭切碎﹔",
+     "油少許爆香再加入三層肉(切塊或切丁)﹔",
+     "翻炒入續放進(C.D.E.F.G.H料)",
+     "蓋鍋蓋燉煮2-3小時即可."
+    ]
+   }
+  },
+  {
+   "id": "tw-beefnoodle",
+   "sourceKey": "WIKIBOOKS_ZH",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "홍샤오 뉴러우몐(대만식 간장 우육면)",
+   "summary_ko": "소양지를 사차장·두반장·간장 국물에 3시간 가까이 졸여 국수에 붓는 대만 대표 우육면이에요.",
+   "servings": null,
+   "course": "NOODLE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "당근",
+     "amount": "1개",
+     "note": "길게 4등분",
+     "group": null
+    },
+    {
+     "name": "토마토",
+     "amount": "2개",
+     "note": "끓는 물에 데쳐 껍질 벗기기",
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "1개",
+     "note": "껍질만 벗기고 통째로",
+     "group": null
+    },
+    {
+     "name": "대파",
+     "amount": "1대",
+     "note": "길게 4등분",
+     "group": null
+    },
+    {
+     "name": "생강",
+     "amount": "4쪽",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "루바오(조림용 향신료 주머니)",
+     "amount": "1개",
+     "note": "한약재상이나 마트에서 파는 것",
+     "group": null
+    },
+    {
+     "name": "사차장",
+     "amount": "5큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "두반장",
+     "amount": "4큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "칠리소스(고추장류)",
+     "amount": "1작은술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "1작은술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "간장",
+     "amount": "1과 1/3컵(약 315ml)",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "얼음설탕",
+     "amount": "1큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "술",
+     "amount": "3큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소양지(또는 척아이롤)",
+     "amount": "1.5kg",
+     "note": "덩어리로 썰어 끓는 물에 살짝 데치기",
+     "group": null
+    },
+    {
+     "name": "끓는 물",
+     "amount": "12컵(3000ml)",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "사오싱주",
+     "amount": "1~2방울씩",
+     "note": "그릇마다",
+     "group": "곁들임"
+    },
+    {
+     "name": "푸른 채소",
+     "amount": "적당량",
+     "note": null,
+     "group": "곁들임"
+    },
+    {
+     "name": "송송 썬 파",
+     "amount": "적당량",
+     "note": null,
+     "group": "곁들임"
+    },
+    {
+     "name": "국수",
+     "amount": "적당량",
+     "note": null,
+     "group": "곁들임"
+    }
+   ],
+   "steps": [
+    "끓는 물과 데친 소고기를 뺀 나머지 재료를 모두 냄비에 넣고 볶아 향을 내요.",
+    "소고기와 끓는 물 3000ml를 넣고 뚜껑을 덮어 센 불로 끓여요. 끓어오르면 중약불로 줄여 2시간 30분쯤 졸여요.",
+    "뚜껑을 열고 중간 불에서 30분 더 끓여요.",
+    "파, 생강, 당근은 단맛만 국물에 우러나면 되니 건져서 버려요(건지기 쉽게 길게 썬 거예요). 향신료 주머니는 남겨 둬요.",
+    "그릇마다 사오싱주를 1~2방울 떨어뜨리고 삶은 국수, 데친 채소, 송송 썬 파를 담은 뒤 고기와 국물을 부어요. 국물은 따로 희석하지 않아요."
+   ],
+   "tips": [
+    "고기 반을 소 힘줄로 바꾸면 고기와 힘줄을 반반 즐길 수 있어요.",
+    "남은 국물에는 소 사태, 마른 두부, 달걀을 조려도 좋아요.",
+    "마지막에 남은 국물로 소 위(양)를 조리고, 그 뒤 국물은 잡내가 나니 버려요. 국물이 모자라면 위의 양념을 조금씩 더해요."
+   ],
+   "url": "https://zh.wikibooks.org/wiki/食譜/紅燒牛肉麵",
+   "attribution": "維基教科書 「食譜/紅燒牛肉麵」 기여자(편집 기록: https://zh.wikibooks.org/wiki/食譜/紅燒牛肉麵?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "紅燒牛肉麵（臺灣圓山飯店）",
+    "ingredients": [
+     "紅蘿蔔一條（切成1/4的長條狀）",
+     "蕃茄二顆（先燙過熱水去皮備用）",
+     "洋蔥一顆（剝外皮不切）",
+     "葱一根（切成1/4的長條狀）",
+     "薑四片",
+     "滷包一個（中藥店或超市買的均可）",
+     "牛頭牌沙茶醬 5大匙",
+     "豆瓣醬 4大匙",
+     "辣椒醬 1小匙",
+     "鹽 1小匙",
+     "醬油 1又1/3杯（約315 c.c.）",
+     "冰糖 1大匙",
+     "酒 3大匙",
+     "牛腩（或Chuck Eye Roast牛肉）1.5公斤（約3.25磅），切成塊狀先用滾水川燙一下備用。P.S.：喜歡半筋半肉的可把一半的肉換成牛筋。",
+     "滾水：12杯（3000 c.c.）"
+    ],
+    "steps": [
+     "將所有的材料先拌炒出味（3000 c.c.滾水和川燙過的牛肉除外）。",
+     "然後加入牛肉和3000 c.c.的滾水。蓋上鍋蓋開大火煮滾後改以中小火悶煮約2.5小時。",
+     "掀蓋子後再以中火悶煮約半小時即可。煮後將蔥，薑，蒜和紅蘿蔔撈出扔掉，因為只要這些菜的甜味入湯裏。上面有註明切長條是為了能夠方便撈出來用，但記得留下滷包。",
+     "食用前在每碗裏各滴上1到2滴的紹興酒和青菜，蔥花來搭配食用，然後加入牛肉原汁和麵，不須再稀釋湯汁。",
+     "剩下的湯汁可滷牛腱，豆干，蛋。最後剩餘的湯汁就來滷牛肚。滷牛肚時若湯汁不足時只要再斟酌加些上面的醬料就可以了，另外，滷完牛肚的湯已有腥味可捨棄不用了。"
+    ]
+   }
+  },
+  {
+   "id": "tw-oajian",
+   "sourceKey": "WIKIBOOKS_ZH",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "어아지엔(대만식 굴전)",
+   "summary_ko": "굴과 달걀, 채소를 고구마전분 반죽으로 쫀득하게 부쳐 달큰한 소스를 끼얹는 대만 야시장 대표 메뉴예요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "굴",
+     "amount": "적당량",
+     "note": "소금으로 주물러 씻어 물기 빼기",
+     "group": "재료"
+    },
+    {
+     "name": "달걀",
+     "amount": "적당량",
+     "note": "한 장에 1개",
+     "group": "재료"
+    },
+    {
+     "name": "청경채(소백채)",
+     "amount": "적당량",
+     "note": "토막 썰기",
+     "group": "재료"
+    },
+    {
+     "name": "고구마전분",
+     "amount": "1컵(240ml)",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "감자전분",
+     "amount": "2/3컵(160ml)",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "물",
+     "amount": "2와 1/2컵(600ml)",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "백후춧가루",
+     "amount": "약간",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "스위트 칠리소스",
+     "amount": "4큰술",
+     "note": null,
+     "group": "소스"
+    },
+    {
+     "name": "된장(미소)",
+     "amount": "1큰술",
+     "note": null,
+     "group": "소스"
+    },
+    {
+     "name": "설탕",
+     "amount": "4큰술",
+     "note": null,
+     "group": "소스"
+    },
+    {
+     "name": "걸쭉한 간장(장유고)",
+     "amount": "2큰술",
+     "note": null,
+     "group": "소스"
+    },
+    {
+     "name": "케첩",
+     "amount": "2큰술",
+     "note": null,
+     "group": "소스"
+    },
+    {
+     "name": "물",
+     "amount": "1컵(240ml)",
+     "note": null,
+     "group": "소스"
+    },
+    {
+     "name": "전분물",
+     "amount": "약간",
+     "note": null,
+     "group": "소스"
+    },
+    {
+     "name": "식용유",
+     "amount": "2큰술 + 약간",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "굴은 소금을 조금 넣고 주물러 씻어 끈적임을 없애고 물기를 빼요. 채소는 토막 내요.",
+    "반죽 재료를 모두 섞어 고루 풀어 둬요.",
+    "소스: 전분물을 뺀 소스 재료를 작은 냄비에 넣고 중약불에서 저으며 끓여요. 끓으면 전분물을 넣어 걸쭉하게 만들어요.",
+    "팬에 기름 2큰술을 달구고 굴 8~10개를 넣어 두세 번 뒤적인 뒤 반죽을 큰 국자로 하나 부어 1분 부쳐요.",
+    "반죽이 거의 익으면 위에 달걀 1개를 깨 올려 뒤집개로 흩뜨리고 채소를 얹어요.",
+    "뒤집은 다음 가장자리에 기름을 조금 둘러 익을 때까지 부쳐요. 접시에 담고 소스를 끼얹어요."
+   ],
+   "tips": [
+    "대만에서는 채소로 청경채나 공심채를 흔히 쓰고, 쑥갓을 넣어도 좋아요.",
+    "반죽에 쪽파나 부추를 잘게 썰어 넣으면 향이 더 좋아요.",
+    "전분 두 가지를 섞어 써야 부드러우면서도 쫀득하게 부쳐져요."
+   ],
+   "url": "https://zh.wikibooks.org/wiki/食譜/蚵仔煎",
+   "attribution": "維基教科書 「食譜/蚵仔煎」 기여자(편집 기록: https://zh.wikibooks.org/wiki/食譜/蚵仔煎?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "蚵仔煎（普通版）",
+    "ingredients": [
+     "材料：蚵仔(牡蠣)、雞蛋、小白菜等皆適量 → 蚵仔放些許鹽抓洗去黏液,瀝乾水分，並將青菜切段。",
+     "粉漿：地瓜粉1杯、太白粉2/3杯、水2又1/2杯以及鹽和白胡椒粉少許 →將上述材料全部調勻備用。",
+     "淋醬：甜辣醬4大匙、味噌1大匙、糖4大匙、醬油膏2大匙、蕃茄醬2大匙、水1杯、太白粉水少許"
+    ],
+    "steps": [
+     "淋醬：除太白粉外,其他材料放入小鍋內用中小火煮開,一邊煮並一邊攪拌,煮開後倒入太白粉水勾芡，呈濃汁狀即完成。",
+     "煎法：平底鍋放2大匙油燒熱,放蚵仔約8-10顆,拌炒兩三下後倒入1大湯杓粉漿煎1分鐘,等粉漿即將熟透時,在粉漿上打1個蛋,用鍋鏟把蛋搗散,再鋪上青菜,把蚵仔煎翻面,再放一點油淋在四周,煎至熟即可起鍋,淋上醬汁。"
+    ]
+   }
+  },
+  {
+   "id": "tw-misua",
+   "sourceKey": "WIKIBOOKS_ZH",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "어아미엔셴(대만식 굴 국수)",
+   "summary_ko": "걸쭉한 육수에 굴과 붉은 국수(홍미엔셴)를 넣고 흑초·고수를 곁들이는 대만 길거리 국수예요.",
+   "servings": null,
+   "course": "NOODLE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "홍미엔셴(붉은 실국수)",
+     "amount": "1/2~1묶음",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "육수",
+     "amount": "밥공기 12~20개 분량",
+     "note": null,
+     "group": "국물(A)"
+    },
+    {
+     "name": "감자전분",
+     "amount": "4~7큰술",
+     "note": null,
+     "group": "국물(A)"
+    },
+    {
+     "name": "생굴",
+     "amount": "300g",
+     "note": "씻어 물기 빼기",
+     "group": "건더기(B)"
+    },
+    {
+     "name": "채 썬 죽순",
+     "amount": "밥공기 1/3개",
+     "note": null,
+     "group": "건더기(B)"
+    },
+    {
+     "name": "당근",
+     "amount": "밥공기 1/4개",
+     "note": null,
+     "group": "건더기(B)"
+    },
+    {
+     "name": "채 썬 목이버섯(또는 표고버섯)",
+     "amount": "밥공기 1/3개",
+     "note": null,
+     "group": "건더기(B)"
+    },
+    {
+     "name": "간장",
+     "amount": "3~6큰술",
+     "note": null,
+     "group": "양념(C)"
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": "생략 가능",
+     "group": "양념(C)"
+    },
+    {
+     "name": "MSG(조미료)",
+     "amount": "적당량",
+     "note": "생략 가능",
+     "group": "양념(C)"
+    },
+    {
+     "name": "다진 고수",
+     "amount": "밥공기 1/2개",
+     "note": null,
+     "group": "고명(D)"
+    },
+    {
+     "name": "흑초",
+     "amount": "밥공기 1/2개",
+     "note": null,
+     "group": "고명(D)"
+    },
+    {
+     "name": "후춧가루",
+     "amount": "적당량",
+     "note": null,
+     "group": "고명(D)"
+    }
+   ],
+   "steps": [
+    "국수를 털어 풀고 맑은 물에 담가 둬요.",
+    "육수와 전분을 냄비에 넣고 계속 저으며 끓여 걸쭉하게 만들어요(전분이 가라앉지 않게 저어요).",
+    "굴, 죽순, 당근, 목이버섯과 간장, 소금, 조미료를 넣고 3~5분 더 끓여요.",
+    "국수를 넣고 살짝 한소끔 끓여요.",
+    "먹기 전에 고수, 흑초, 후춧가루를 넣어요. 매운 걸 좋아하면 고추를 더해도 좋아요."
+   ],
+   "tips": [],
+   "url": "https://zh.wikibooks.org/wiki/食譜/蚵仔麵線",
+   "attribution": "維基教科書 「食譜/蚵仔麵線」 기여자(편집 기록: https://zh.wikibooks.org/wiki/食譜/蚵仔麵線?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "蚵仔麵線",
+    "ingredients": [
+     "紅心麵線：1/2～1把。",
+     "A 料：高湯12～20飯碗、太白粉4～7大匙",
+     "B 料：鮮蚵300公克(洗淨滴乾水份)、筍絲1/3飯碗、胡蘿蔔1/4飯碗、木耳絲1/3飯碗(或香菇絲)",
+     "C 料：醬油3～6大匙、鹽少許(不加亦可)、味精適量(不加亦可)",
+     "D 料：香菜屑1/2飯碗、黑醋1/2飯碗、胡椒適量"
+    ],
+    "steps": [
+     "麵線抖散用清水浸泡。",
+     "把A料煮滾(要隨時攪動，以免太白粉沈澱)使成羹狀，放入B料及C料，繼續煮 3～5分鐘，然後放入麵線略滾即可。",
+     "食前放入D料(喜食辣者，可加入辣味)即可供食。"
+    ]
+   }
+  },
+  {
+   "id": "tw-mayouji",
+   "sourceKey": "WIKIBOOKS_ZH",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "마요우지(대만식 참기름 닭)",
+   "summary_ko": "흑참기름에 생강과 닭을 볶고 쌀술 한 병을 부어 끓이는 대만의 보양 닭요리예요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": true,
+   "ingredients": [
+    {
+     "name": "닭",
+     "amount": "1마리",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "미주(대만 쌀술)",
+     "amount": "1병",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "묵은 생강",
+     "amount": "10쪽",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "흑참기름",
+     "amount": "3/4작은술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "MSG(조미료)",
+     "amount": "1/4작은술",
+     "note": null,
+     "group": "양념(A)"
+    },
+    {
+     "name": "얼음설탕",
+     "amount": "1/4작은술",
+     "note": null,
+     "group": "양념(A)"
+    }
+   ],
+   "steps": [
+    "생강은 얇게 저미고 닭은 씻어 먹기 좋게 토막 내요.",
+    "냄비에 참기름을 달구고 생강과 닭고기를 넣어 볶아요.",
+    "닭고기가 60%쯤 익으면 쌀술을 붓고, 마지막으로 양념(A)을 넣어 고루 섞으면 완성이에요."
+   ],
+   "tips": [
+    "쌀술이 한 병 들어가고 오래 끓이지 않아 술기운이 남을 수 있어요. 아이나 운전할 사람은 먹지 않는 게 좋아요."
+   ],
+   "url": "https://zh.wikibooks.org/wiki/食譜/麻油雞",
+   "attribution": "維基教科書 「食譜/麻油雞」 기여자(편집 기록: https://zh.wikibooks.org/wiki/食譜/麻油雞?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "麻油雞",
+    "ingredients": [
+     "雞 ... 1隻",
+     "米酒 ... 1瓶",
+     "老薑 ... 10片",
+     "黑麻油 ... 3/4茶匙",
+     "A 料：味精 ... 1/4茶匙",
+     "冰糖 ... 1/4茶匙"
+    ],
+    "steps": [
+     "薑切片；雞洗淨切塊備用。",
+     "麻油入鍋燒熱，再放入薑片、雞肉拌炒，直至雞肉約有 6 分熟，再下米酒，最後放進A料炒勻即可。"
+    ]
+   }
+  },
+  {
+   "id": "tw-paocai",
+   "sourceKey": "WIKIBOOKS_ZH",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "대만식 양배추 초절임(타이스 파오차이)",
+   "summary_ko": "양배추와 당근을 소금에 절인 뒤 식초·설탕물에 하루 담가 새콤달콤하게 만드는 대만식 절임이에요.",
+   "servings": null,
+   "course": "PRESERVE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "양배추",
+     "amount": "1통",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "당근",
+     "amount": "1/2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "생강",
+     "amount": "1토막",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "6쪽",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "찹쌀식초(미초)",
+     "amount": "3/4컵(180ml)",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "6숟가락",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "참기름",
+     "amount": "2작은술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "3숟가락",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "3컵(720ml)",
+     "note": "절임물용",
+     "group": null
+    }
+   ],
+   "steps": [
+    "양배추를 씻어 물기를 빼고 알맞은 크기로 손으로 찢어요.",
+    "당근은 채 썰어 양배추와 섞어요.",
+    "채소를 플라스틱 용기에 담고 소금 3숟가락을 넣어 고루 버무린 뒤, 물을 가득 채운 냄비를 올려 3시간쯤 눌러 둬요. 물이 생기면 중간중간 따라 버리고 잎을 뒤집어 줘요.",
+    "숨이 죽은 잎을 소금물에 1시간쯤 더 담가요.",
+    "건져서 물기를 빼고 끓여 식힌 물로 헹궈요.",
+    "절임물을 만들어요: 물 3컵에 찹쌀식초 3/4컵과 설탕 6숟가락을 섞어요.",
+    "채소를 절임물에 담그고 찧은 마늘 6쪽과 참기름 2작은술을 넣어요.",
+    "뚜껑을 덮어 서늘한 곳에서 하루 절인 뒤 병에 담아 냉장 보관해요."
+   ],
+   "tips": [
+    "원문 재료에 있는 생강은 조리 과정에 나오지 않아요. 넣고 싶다면 채 썰어 마늘과 함께 넣어요."
+   ],
+   "url": "https://zh.wikibooks.org/wiki/食譜/台式泡菜",
+   "attribution": "維基教科書 「食譜/台式泡菜」 기여자(편집 기록: https://zh.wikibooks.org/wiki/食譜/台式泡菜?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "台式泡菜",
+    "ingredients": [
+     "一顆高麗菜",
+     "紅蘿蔔半根",
+     "薑一小段",
+     "蒜6瓣",
+     "米醋 3/4杯",
+     "糖",
+     "香油"
+    ],
+    "steps": [
+     "將高麗菜洗淨瀝乾，撕成適當小片",
+     "紅蘿蔔切絲拌入",
+     "將菜和紅蘿蔔絲放入塑膠容器中，並用三匙鹽拌勻，找另一個鍋子裝滿水壓在上方約三小時。高麗菜會出水，需不定時瀝乾，並翻動菜葉。",
+     "將壓軟的菜葉泡入鹽水中再泡約一小時",
+     "撈起菜葉瀝乾並用開水洗淨",
+     "準備醃漬醋汁：三杯水+3/4杯糯米醋+6匙糖",
+     "將菜葉將入醃漬醬汁，並加六瓣打碎的蒜泥及兩茶匙香油(或麻油)",
+     "加蓋後在陰涼處醃一天",
+     "裝罐冷藏"
+    ]
+   }
+  },
+  {
+   "id": "tw-qqball",
+   "sourceKey": "WIKIBOOKS_ZH",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "고구마볼(QQ볼)",
+   "summary_ko": "고구마 반죽을 동그랗게 빚어 튀기면서 눌러 부풀리는, 겉은 바삭하고 속은 텅 빈 대만 야시장 간식이에요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "으깬 고구마",
+     "amount": "180g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "80g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "고구마전분",
+     "amount": "75g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "찹쌀가루",
+     "amount": "30g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "슈가파우더",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "검은깨",
+     "amount": "약간",
+     "note": "선택",
+     "group": null
+    },
+    {
+     "name": "튀김용 기름",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "고구마 껍질을 솔로 깨끗이 씻어 찜솥에 쪄요. 전자레인지라면 크기에 따라 10분쯤 돌려요.",
+    "익은 고구마를 으깨고 설탕을 넣어 고루 섞어요.",
+    "고구마전분, 슈가파우더 약간, 물 적당량, 찹쌀가루를 넣어 반죽해요(가루끼리 먼저 섞어 둬도 돼요). 취향에 따라 검은깨를 넣어도 좋아요.",
+    "작은 공 모양으로 빚어 150~160°C의 약한 불 기름에 넣어 튀겨요.",
+    "국자로 굴려 가며 튀기다가 고구마볼이 기름 위로 떠오르면 국자로 눌러 부풀려요.",
+    "겉이 노릇해지면 불을 세게 올려 기름을 빼고 건져요."
+   ],
+   "tips": [
+    "반죽이 너무 되면 물을 아주 조금씩 더해요.",
+    "모양이 잡히기 전에 누르면 으깨져 고구마 반죽 덩어리가 되니 떠오른 뒤에 눌러요."
+   ],
+   "url": "https://zh.wikibooks.org/wiki/食譜/地瓜球",
+   "attribution": "維基教科書 「食譜/地瓜球」 기여자(편집 기록: https://zh.wikibooks.org/wiki/食譜/地瓜球?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "地瓜球（QQ球）",
+    "ingredients": [
+     "地瓜泥180公克",
+     "細砂糖80公克",
+     "地瓜粉75公克",
+     "糯米粉30公克"
+    ],
+    "steps": [
+     "把皮刷乾淨放入鍋蒸熟,可用微波大約10分（看大小條）,再壓成泥狀,壓成泥狀後,加入細砂糖拌勻。",
+     "再加入地瓜粉、少許糖粉、適量的水及糯米粉（可先混合），也可依個人口味加些黑芝麻。",
+     "搓揉成小球放入小火的油中炸（約150~160℃）。",
+     "邊炸邊用杓子翻動,待地瓜球浮出油面後以杓子按壓使地瓜球膨脹。",
+     "待地瓜球表面炸成金黃色時可開大火將油份逼出,即可瀝乾起鍋"
+    ]
+   }
+  },
+  {
+   "id": "tw-redbean",
+   "sourceKey": "WIKIBOOKS_ZH",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "훙더우빙(대만식 팥 풀빵, 차륜병)",
+   "summary_ko": "둥근 틀에 반죽을 부어 팥소를 넣고 두 장을 맞붙여 굽는 대만식 바퀴 모양 풀빵이에요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "박력분",
+     "amount": "250g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "꿀",
+     "amount": "20g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "무가당 연유(에바밀크)",
+     "amount": "160g",
+     "note": "60g과 100g으로 나누기",
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "20g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "슈가파우더",
+     "amount": "30g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "베이킹파우더",
+     "amount": "1작은술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "바닐라 가루",
+     "amount": "1/4작은술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "팥소",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "무가당 연유를 60g과 100g으로 나눠요.",
+    "볼에 연유 60g, 꿀, 식용유, 달걀을 넣고 고루 저어요.",
+    "슈가파우더, 체 친 박력분, 베이킹파우더, 바닐라 가루를 차례로 넣어 섞어요.",
+    "남은 연유 100g을 넣어 섞고 5분 두어 반죽을 쉬게 해요.",
+    "풀빵 틀을 불에 올려 살짝 달군 뒤 반죽을 틀의 40~50%만 부어요.",
+    "숟가락으로 가운데 반죽을 양옆으로 밀어 두고 반죽이 조금 굳을 때까지 기다려요.",
+    "절반에는 팥소를 넣고, 나머지 절반은 반죽 껍질만 구워요.",
+    "바닥이 노릇해지면 팥소 넣은 쪽에 빈 껍질을 덮어 맞붙이면 완성이에요."
+   ],
+   "tips": [
+    "팥소 대신 토란 앙금, 커스터드 크림, 양배추 등을 넣어 다양한 맛으로 만들 수 있어요."
+   ],
+   "url": "https://zh.wikibooks.org/wiki/食譜/紅豆餅",
+   "attribution": "維基教科書 「食譜/紅豆餅」 기여자(편집 기록: https://zh.wikibooks.org/wiki/食譜/紅豆餅?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "紅豆餅（車輪餅）",
+    "ingredients": [
+     "低筋麵粉250公克",
+     "全蛋2個",
+     "蜂蜜20公克",
+     "奶水160公克",
+     "沙拉油20公克",
+     "糖粉30公克",
+     "泡打粉1小匙",
+     "香草粉1/4小匙",
+     "紅豆餡適量"
+    ],
+    "steps": [
+     "先將奶水分成60公克及100公克兩種不同的份量",
+     "將60公克的奶水，蜂蜜。沙拉油及蛋放入打蛋盆中攪拌均勻",
+     "依序加入糖粉，篩過的低筋麵粉，泡打粉及香草粉拌勻",
+     "最後加入100公克的奶水拌勻放置5分鐘讓麵糊鬆弛",
+     "烤模先置於爐火上稍加熱再加麵糊倒入約4-5分滿",
+     "用湯匙將中間的麵糊向兩邊撥開待麵糊稍成固體狀",
+     "取適當份數加入紅豆餡（一半加另一半不加只取麵皮）",
+     "等底部上色後將加餡的麵皮蓋於沒加餡的餅皮上即可"
+    ]
+   }
+  },
+  {
+   "id": "tw-diguayuan",
+   "sourceKey": "WIKIBOOKS_ZH",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "지과위안(고구마 경단)",
+   "summary_ko": "찐 고구마에 타피오카 전분을 섞어 빚어 삶는 쫄깃한 대만식 경단이에요. 더우화나 빙수 위에 올려 먹어요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "고구마",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "타피오카 전분",
+     "amount": "적당량",
+     "note": "감자전분도 가능",
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "고구마를 쪄서 으깨요.",
+    "타피오카 전분과 물을 넣어 고루 섞어 반죽 덩어리를 만들어요.",
+    "길게 밀어 작은 토막으로 썰어요.",
+    "끓는 물에 넣어 떠오를 때까지 삶아 건져요."
+   ],
+   "tips": [
+    "타피오카 전분은 더 쫄깃하고, 감자전분은 더 말랑해요.",
+    "얼음설탕물에 넣어 차게 먹어도, 따뜻하게 먹어도 좋아요.",
+    "대만에서는 더우화나 빙수 위에 고구마 경단, 토란 경단, 녹두 경단을 함께 올려 먹어요.",
+    "원문에 분량이 없으니 반죽이 귓불 정도로 말랑해지게 전분과 물을 조금씩 넣어 맞춰요."
+   ],
+   "url": "https://zh.wikibooks.org/wiki/食譜/地瓜圓",
+   "attribution": "維基教科書 「食譜/地瓜圓」 기여자(편집 기록: https://zh.wikibooks.org/wiki/食譜/地瓜圓?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "地瓜圓",
+    "ingredients": [
+     "地瓜",
+     "木薯粉（太白粉亦可，木薯粉較Q，太白粉則較軟。）",
+     "水"
+    ],
+    "steps": [
+     "以地瓜蒸熟後壓成泥，加上木薯粉及水拌勻成糰，搓揉成長條形再切成小塊，放入沸水中煮至浮起撈出即成。"
+    ]
+   }
+  },
+  {
+   "id": "tw-lvdouyuan",
+   "sourceKey": "WIKIBOOKS_ZH",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "뤼더우위안(녹두 경단)",
+   "summary_ko": "삶은 녹두를 곱게 으깨 전분과 반죽해 삶는 대만식 녹두 경단이에요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "녹두",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "타피오카 전분 또는 감자전분",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "녹두를 물에 불려 삶은 뒤 곱게 갈아요.",
+    "타피오카 전분(또는 감자전분)과 물을 넣고 고루 섞어 반죽 덩어리를 만들어요.",
+    "길게 밀어 작은 토막으로 썰어요.",
+    "끓는 물에 넣어 떠오를 때까지 삶아 건져요."
+   ],
+   "tips": [
+    "타피오카 전분은 더 쫄깃하고, 감자전분은 더 말랑해요.",
+    "얼음설탕물에 넣어 차게 먹어도, 따뜻하게 먹어도 좋아요.",
+    "원문에 분량이 없으니 반죽이 말랑하게 뭉쳐질 만큼 전분과 물을 조금씩 넣어 맞춰요."
+   ],
+   "url": "https://zh.wikibooks.org/wiki/食譜/綠豆圓",
+   "attribution": "維基教科書 「食譜/綠豆圓」 기여자(편집 기록: https://zh.wikibooks.org/wiki/食譜/綠豆圓?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "綠豆圓",
+    "ingredients": [
+     "綠豆",
+     "木薯粉或太白粉（木薯粉較Q，太白粉則較軟）",
+     "水"
+    ],
+    "steps": [
+     "以綠豆泡水煮熟後攪成泥，加上木薯粉或太白粉及水拌勻成糰，搓揉成長條形再切成小塊，放入沸水中煮至浮起撈出即成。"
+    ]
+   }
+  },
+  {
+   "id": "tw-luobosi",
+   "sourceKey": "WIKIBOOKS_ZH",
+   "country": "TW",
+   "skip": true,
+   "skipReason": "분량이 없고 겉반죽(粉皮) 만드는 법이 빠져 따라 할 수 없음",
+   "title_ko": null,
+   "summary_ko": null,
+   "servings": null,
+   "course": null,
+   "category": null,
+   "adultOnly": null,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://zh.wikibooks.org/wiki/食譜/蘿蔔絲餅",
+   "attribution": "維基教科書 「食譜/蘿蔔絲餅」 기여자(편집 기록: https://zh.wikibooks.org/wiki/食譜/蘿蔔絲餅?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "蘿蔔絲餅",
+    "ingredients": [
+     "麵粉",
+     "蘿蔔",
+     "胡椒",
+     "蝦米",
+     "蔥",
+     "鹽",
+     "味精"
+    ],
+    "steps": [
+     "製作蘿蔔絲餅需要把蘿蔔切成幼細的蘿蔔絲，而且要把水分瀝乾。",
+     "蝦米與蔥先要炒出香味，再將蘿蔔絲放入鍋子內與配料一起炒，最後再用鹽、味精及胡椒調味。",
+     "之後把炒好的蘿蔔絲放入粉皮，再放入滾油內炸至金黃香脆。"
+    ]
+   }
+  },
+  {
+   "id": "tw-bubbletea",
+   "sourceKey": "WIKIBOOKS",
+   "country": "TW",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 출처 URL(버블티)",
+   "title_ko": null,
+   "summary_ko": null,
+   "servings": null,
+   "course": null,
+   "category": null,
+   "adultOnly": null,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Bubble_Tea",
+   "attribution": "Wikibooks 「Cookbook:Bubble Tea」 기여자(편집 기록: https://en.wikibooks.org/wiki/Cookbook:Bubble_Tea?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Bubble Tea",
+    "ingredients": [
+     "½ cup (125 ml) cooked boba tapioca pearls",
+     "1 cup (250 ml) crushed ice",
+     "1 cup (250 ml) very strong chilled black tea",
+     "1 cup (250 ml) milk, to taste",
+     "Honey or granulated sugar, to taste"
+    ],
+    "steps": [
+     "Place pearls in a large glass.",
+     "Combine all remaining ingredients in a cocktail shaker. Shake vigorously until mixture is frothy.",
+     "Pour into glass and serve with large-diameter straws."
+    ]
+   }
+  },
+  {
+   "id": "tw-teaegg",
+   "sourceKey": "WIKIBOOKS",
+   "country": "TW",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 출처 URL(차예단)",
+   "title_ko": null,
+   "summary_ko": null,
+   "servings": null,
+   "course": null,
+   "category": null,
+   "adultOnly": null,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Tea_Eggs",
+   "attribution": "Wikibooks 「Cookbook:Tea Eggs」 기여자(편집 기록: https://en.wikibooks.org/wiki/Cookbook:Tea_Eggs?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Tea Eggs",
+    "ingredients": [
+     "6 chicken eggs",
+     "4 cups water",
+     "3 tbsp Jasmine green tea leaves",
+     "¼ tbsp dark soy sauce",
+     "½ tsp minced ginger",
+     "½ tsp minced garlic"
+    ],
+    "steps": [
+     "Bring water and spices to a boil.",
+     "Add eggs, and boil for 3 minutes.",
+     "Remove eggs from the liquid and roll them gently on a hard surface to crack the shell all over.",
+     "Return the eggs to the pot of liquid, reduce to a simmer, and simmer for 1 hour.",
+     "Reduce to low heat and allow eggs to sit in brine until served."
+    ]
+   }
+  },
+  {
+   "id": "hakka-paigu-caitou",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "하카식 돼지갈비 무 조림탕(파이구원차이터우)",
+   "summary_ko": "돼지갈비와 무를 뭉근히 끓여 갈비의 감칠맛과 무의 단맛이 우러난 하카 전통 국물 요리예요.",
+   "servings": null,
+   "course": "SOUP",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "무",
+     "amount": "600g",
+     "note": "하카말로 차이터우",
+     "group": null
+    },
+    {
+     "name": "돼지갈비",
+     "amount": "375g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "고수",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "물",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "무는 씻어 껍질을 벗기고 깍둑썰기해요. 갈비는 씻어서 끓는 물에 데쳐요.",
+    "물이 끓으면 갈비를 먼저 넣고 15분쯤 끓인 뒤 무를 넣어요.",
+    "중간 불로 30분쯤 끓이고 소금과 고수를 넣으면 완성이에요."
+   ],
+   "tips": [
+    "원문 분량 1근·10냥은 대만 기준(1근=600g, 1냥=37.5g)으로 옮겼어요."
+   ],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(경전요리 「排骨炆菜頭」), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "排骨炆菜頭",
+    "ingredients": [
+     "1、材料：白蘿蔔（客語又叫菜頭）1斤、排骨10兩、香菜少許。",
+     "2、調味料：鹽少許。"
+    ],
+    "steps": [
+     "(1)水煮開先放排骨煮約15分鐘，再加入白蘿蔔同煮。以中火煮約30分鐘後，加入調味料及香菜即可。",
+     "(2)白蘿蔔洗淨削皮切方塊，排骨洗淨汆燙。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-suancai-zhudu",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "하카식 절인 갓 돼지위 조림(쏸차이원주두)",
+   "summary_ko": "돼지위를 절인 갓과 함께 약한 불에 끓여, 새콤한 갓 향과 돼지위의 기름진 맛이 어우러진 하카 요리예요.",
+   "servings": null,
+   "course": "SOUP",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "절인 갓(셴차이)",
+     "amount": "300g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "돼지위",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "육수",
+     "amount": "큰 그릇 1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "MSG(조미료)",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    }
+   ],
+   "steps": [
+    "돼지위를 씻어 끓는 물에 데친 뒤 찬물에 담가 깨끗이 긁어내요.",
+    "냄비에 물을 붓고 돼지위를 넣어 약한 불에서 30분 삶아요. 삶은 돼지위는 길게 썰어 그릇에 가지런히 담아 둬요.",
+    "절인 갓은 씻어 토막 내고 육수에 넣어 10분 끓인 뒤 건져 돼지위 위에 올리고 큰 그릇에 엎어 담아요.",
+    "육수와 양념을 부으면 완성이에요."
+   ],
+   "tips": [],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(경전요리 「酸菜炆豬肚」), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "酸菜炆豬肚",
+    "ingredients": [
+     "1、材料：鹹菜半斤、豬肚1個、高湯1大碗。",
+     "2、調味料：味精少許、鹽少許。"
+    ],
+    "steps": [
+     "(1)豬肚洗淨汆燙，浸冷水、刮乾淨。",
+     "(2)湯鍋加水放入豬肚小火煮半小時，將煮好的豬肚切長條排放至碗內待用。",
+     "(3)鹹菜洗淨切段，放入高湯中煮10分鐘後撈起放入作法2豬肚中扣入大碗，再加入高湯及調味料即完成。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-kongrou",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "하카식 삼겹살 매건채 찜(원쾅러우)",
+   "summary_ko": "삼겹살을 삶고 간장 양념에 조린 뒤 매건채(메이간차이)를 얹어 1시간 쪄 내는 하카 대표 고기 요리예요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "삼겹살",
+     "amount": "1.2kg",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "고추",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "매건채(메이간차이, 말린 절인 갓)",
+     "amount": "94g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "미주(쌀술)",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "간장",
+     "amount": "6큰술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "설탕",
+     "amount": "1작은술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "물",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "식용유",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "삼겹살을 손가락 네 개 너비로 썰어요. 물이 끓으면 삼겹살을 넣고 다시 끓어오르면 약한 불로 40분 삶은 뒤 1cm 두께로 썰어 둬요.",
+    "달군 팬에 기름을 조금 두르고 마늘과 고추를 볶아 향을 낸 뒤 양념을 넣어요. 끓으면 삼겹살을 넣고 다시 끓으면 약한 불로 10분 졸여요. 국물은 따로 둬요.",
+    "매건채를 씻어 잘게 다지고 앞의 국물을 조금 넣어 버무려요.",
+    "깊은 그릇에 삼겹살을 가지런히 담고 국물을 끼얹은 뒤 매건채를 올려 찜기에서 1시간 쪄요.",
+    "먹을 때 접시에 뒤집어 담아요."
+   ],
+   "tips": [
+    "하카 사람들은 비계와 살코기가 함께 있는 고기라야 맛있다고 여겨요. 오래 뭉근히 익힐수록 맛있어요."
+   ],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(경전요리 「炆爌肉」), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "炆爌肉",
+    "ingredients": [
+     "1、材料：五花肉2斤、蒜頭少許、辣椒少許、梅乾菜2兩半。",
+     "2、調味料：米酒少許、醬油6湯匙、糖1小匙、清水少許。"
+    ],
+    "steps": [
+     "(1)五花肉切成四指寬，水煮滾放入五花肉，再煮沸，改小火煮40分鐘，切成1公分的厚片，備用。",
+     "(2)熱鍋放入少許油，爆香蒜頭、辣椒，加入調味料，煮滾後放入五花肉再煮沸，改小火燜煮10分鐘，湯汁備用。",
+     "(3)梅乾菜洗淨切碎，加入步驟2少許湯汁拌勻。",
+     "(4)五花肉排入深碗中淋上湯汁，加入梅乾菜，置蒸籠中蒸1小時即可，食時反扣盤中即可。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-sungan",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "하카식 말린 죽순 육수 조림(페이탕원쑨간)",
+   "summary_ko": "말린 죽순을 우려 떫은맛을 뺀 뒤 기름진 육수에 1시간 졸여, 고기 없이도 고기 향이 나는 하카 반찬이에요.",
+   "servings": null,
+   "course": "SIDE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "말린 죽순",
+     "amount": "600g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "육수",
+     "amount": "1냄비",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "MSG(조미료)",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    }
+   ],
+   "steps": [
+    "말린 죽순을 토막 내 물에 3~6시간 불려요.",
+    "물이 끓으면 죽순을 넣어 3분쯤 데치고 건져서 찬물에 2시간쯤 담가 떫은맛을 빼요.",
+    "죽순을 육수에 넣고 끓으면 중간 불로 1시간쯤 졸인 뒤 양념으로 간해요."
+   ],
+   "tips": [],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(경전요리 「肥湯炆筍乾」), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "肥湯炆筍乾",
+    "ingredients": [
+     "1、材料：筍乾1斤、高湯1鍋。",
+     "2、調味料：鹽少許、味精少許。"
+    ],
+    "steps": [
+     "(1)先將筍乾切段泡水3至6小時。",
+     "(2)水煮開放入筍乾，燙約3分鐘，撈出泡冷水約2小時至清淡無澀味。",
+     "(3)將筍乾放入高湯內煮開，再改中火慢煮約1小時，加入調味料即。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-xiaochao",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "하카 샤오차오(삼겹살 마른오징어 볶음)",
+   "summary_ko": "삼겹살과 불린 마른오징어, 파를 간장·쌀술에 볶는 하카 대표 볶음요리예요. 짭짤하고 고소한 하카의 맛이 살아 있어요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "삼겹살",
+     "amount": "450g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마른오징어",
+     "amount": "75g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "대파",
+     "amount": "150g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "간장",
+     "amount": "4작은술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "미주(쌀술)",
+     "amount": "3숟가락",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "삼겹살을 살짝 데쳐 1cm 굵기로 길게 썰어요.",
+    "마른오징어는 찬물에 2시간 불려 씻은 뒤 1cm 길이로 썰어요.",
+    "팬에 기름을 두르고 오징어를 볶아 향을 낸 뒤 삼겹살, 간장, 쌀술을 넣어 약한 불에서 5분 노릇하게 볶아요.",
+    "파를 토막 내 넣고 익을 때까지 볶으면 완성이에요."
+   ],
+   "tips": [],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(경전요리 「客家小炒」), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "客家小炒",
+    "ingredients": [
+     "1、材料：五花肉12兩、乾魷魚2兩、蔥4兩。",
+     "2、調味料：醬油4茶匙、米酒3匙。"
+    ],
+    "steps": [
+     "(1)五花肉略汆燙過，切成1公分長條。",
+     "(2)乾魷魚放入冷水浸泡2小時，洗淨切成1公分長。",
+     "(3)起油鍋爆香魷魚，加入五花肉、醬油、米酒，以小火翻炒5分鐘至金黃色，再將蔥切段放入炒熟即可。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-yaxue-jiucai",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "오리 선지 부추볶음",
+   "summary_ko": "데친 오리 선지를 길게 썰어 부추와 센 불에 재빨리 볶는 하카 요리예요.",
+   "servings": null,
+   "course": "SIDE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "부추",
+     "amount": "375g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "오리 선지",
+     "amount": "225g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "간장",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "참기름",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "술",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "부추는 씻어 짧게 썰어요. 오리 선지는 끓는 물에 데쳐 익힌 뒤 1cm 너비로 썰어요.",
+    "팬에 기름을 두르고 오리 선지와 양념을 넣어 잠깐 볶아요.",
+    "부추를 넣고 센 불에서 몇 번 재빨리 볶으면 완성이에요."
+   ],
+   "tips": [],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(경전요리 「鴨血炒韭菜」), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "鴨血炒韭菜",
+    "ingredients": [
+     "1、材料：韭菜10兩、鴨紅6兩。",
+     "2、調味料：鹽少許、醬油少許、麻油少許、酒少許。"
+    ],
+    "steps": [
+     "(1)韭菜洗淨切小段，鴨紅汆燙熟，切1公分寬條。",
+     "(2)起油鍋放入鴨紅、調味料拌炒一下，加入韭菜時大火快炒數下即可。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-zhufei-huangli",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "돼지 허파 파인애플 목이버섯 볶음",
+   "summary_ko": "손질해 데친 돼지 허파를 목이버섯, 파인애플과 볶아 새콤달콤 짭짤하게 맛을 낸 하카 요리예요.",
+   "servings": null,
+   "course": "SIDE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "목이버섯",
+     "amount": "2송이",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "파인애플",
+     "amount": "2조각",
+     "note": "하카말로 황리",
+     "group": null
+    },
+    {
+     "name": "돼지 허파",
+     "amount": "150g",
+     "note": "데쳐서 저미기",
+     "group": null
+    },
+    {
+     "name": "생강",
+     "amount": "약간",
+     "note": "채 썰기",
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "1작은술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "소금",
+     "amount": "1/2숟가락",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "식초",
+     "amount": "1/2숟가락",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "팬에 기름을 두르고 생강채와 목이버섯을 볶아 향을 낸 뒤 파인애플을 넣어 익혀요.",
+    "데쳐서 저민 돼지 허파를 넣고 볶다가 설탕, 식초, 소금으로 간을 맞춰 담아요. 뜨거울 때 먹어야 맛있어요."
+   ],
+   "tips": [
+    "돼지 허파는 핏줄과 잡내를 꼼꼼히 없애고 데쳐서 써요."
+   ],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(경전요리 「豬肺黃梨炒木耳」), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "豬肺黃梨炒木耳",
+    "ingredients": [
+     "1、材料：木耳2朵、鳳梨(客語黃梨)2塊、豬肺4兩、薑少許。",
+     "2、調味料：糖1茶匙、鹽1/2匙、1/2醋匙。"
+    ],
+    "steps": [
+     "(1)起油鍋，置入薑絲、木耳爆香後加入鳳梨炒熟。",
+     "(2)再加入已汆燙豬肺片拌炒，以糖、醋精、鹽調味後起鍋。趁熱食用，風味絕佳。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-zhuchang-jiangsi",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "돼지 대창 생강채 볶음",
+   "summary_ko": "쫄깃한 대창을 듬뿍 넣은 생강채와 식초로 잡내 없이 볶는 하카 요리예요.",
+   "servings": null,
+   "course": "SIDE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "돼지 대창",
+     "amount": "300g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "햇생강",
+     "amount": "150g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "밀가루",
+     "amount": "적당량",
+     "note": "세척용",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "적당량",
+     "note": "세척용",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "1/2숟가락",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "식초",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "간장",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "설탕",
+     "amount": "1/2숟가락",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "술",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "대창을 뒤집어 여분의 기름과 이물질을 떼어 내고, 밀가루와 소금으로 여러 번 주물러 깨끗이 씻어요. 물기를 빼고 토막 내요.",
+    "햇생강은 채 썰어요.",
+    "팬에 기름을 두르고 생강채를 볶아 향을 낸 뒤 대창을 넣어 익혀요.",
+    "양념을 넣고 볶아 바로 담아 먹어요."
+   ],
+   "tips": [],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(경전요리 「豬腸炒薑絲」), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "豬腸炒薑絲",
+    "ingredients": [
+     "1、材料：豬大腸半斤、嫩薑4兩。",
+     "2、調味料：鹽1/2匙、醋精少許、醬油少許、糖1/2匙、酒少許。"
+    ],
+    "steps": [
+     "(1)先將大腸翻面去除多餘的油及雜物，用麵粉及鹽多次搓洗乾淨，濾乾切段。嫩薑切絲。",
+     "(2)起油鍋放入薑絲爆香後置入大腸炒熟。調入調味料拌炒即可起過馬上食用。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-guomao",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "고사리(궈마오) 무침",
+   "summary_ko": "화롄 지역 특산 채소인 고사리(過貓)를 데쳐 향신 채소와 버무린 산뜻한 무침이에요. 요리사 楊銘文의 창작 요리예요.",
+   "servings": null,
+   "course": "SIDE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "고사리(궈마오, 채소고사리)",
+     "amount": "300g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "채 썬 표고버섯",
+     "amount": "4개 분량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "채 썬 당근",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "오렌지(류딩)",
+     "amount": "1개",
+     "note": "장식용",
+     "group": null
+    },
+    {
+     "name": "토마토",
+     "amount": "1개",
+     "note": "장식용",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "채 썬 고추",
+     "amount": "1개 분량",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "채 썬 생강",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "다진 마늘",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "참깨",
+     "amount": "약간",
+     "note": "고명",
+     "group": null
+    },
+    {
+     "name": "가쓰오부시",
+     "amount": "약간",
+     "note": "고명",
+     "group": null
+    }
+   ],
+   "steps": [
+    "고사리를 다듬어 씻고 끓는 물에 데친 뒤 찬물에 헹궈 둬요.",
+    "향신 채소(고추, 생강, 마늘)를 볶아 향을 내고 고사리, 표고, 당근과 버무려 간해요.",
+    "접시에 담고 참깨와 가쓰오부시를 뿌린 뒤 오렌지와 토마토로 둘레를 장식해요."
+   ],
+   "tips": [],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「涼拌蕨菜」, 창작 요리사 楊銘文), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "涼拌蕨菜",
+    "ingredients": [
+     "1、材料：過貓300g、香菇絲4朵、紅蘿蔔絲少許、柳丁及蕃茄各1個(盤飾用)。",
+     "2、調味料：鹽巴少許、辣椒絲1支、薑絲少許、蒜頭末少許。"
+    ],
+    "steps": [
+     "(1)過貓挑過洗淨，川燙後漂冷水備用。",
+     "(2)焙香辛香料，拌入主料中並調味。",
+     "(3)盛盤後再撒上芝麻與柴魚片，柳丁、蕃茄圍飾。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-tuji-shishu",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "토종닭 제철 채소 조림",
+   "summary_ko": "토종닭을 멸치로 낸 국물에 끓이고 호박·토란·여주·오크라 등 제철 채소를 더해 익히는 하카 창작 요리예요(요리사 楊銘文).",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "잔멸치(마른 작은 생선)",
+     "amount": "5g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "호박",
+     "amount": "50g",
+     "note": "저미기",
+     "group": null
+    },
+    {
+     "name": "당근",
+     "amount": "30g",
+     "note": "저미기",
+     "group": null
+    },
+    {
+     "name": "토종닭",
+     "amount": "300g",
+     "note": "토막 내 데치기",
+     "group": null
+    },
+    {
+     "name": "파파야 잎",
+     "amount": "20g",
+     "note": "원문 글자 일부 깨짐(木?子)",
+     "group": null
+    },
+    {
+     "name": "파파야",
+     "amount": "1/4개",
+     "note": "원문 글자 일부 깨짐(木?子)",
+     "group": null
+    },
+    {
+     "name": "토란",
+     "amount": "50g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "작은 여주",
+     "amount": "6개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "줄콩(또는 날개콩)",
+     "amount": "100g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "고구마잎",
+     "amount": "30g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "여주잎",
+     "amount": "20g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "오크라",
+     "amount": "5개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "2쪽",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "생강",
+     "amount": "약간",
+     "note": "저미기",
+     "group": "양념"
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "물",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "잔멸치를 물에 씻어 볶아 향을 내고 마늘을 넣어 향이 날 때까지 볶아요.",
+    "물을 붓고 데친 닭고기를 넣어 끓으면 약한 불로 줄여 국물 맛이 우러나게 끓여요.",
+    "토란, 호박, 파파야는 저미고 오크라와 줄콩은 어슷썰어 둬요.",
+    "오래 익혀야 하는 재료부터 차례로 넣고 잎채소는 나중에 넣어요. 생강과 소금으로 간하고 담아요."
+   ],
+   "tips": [
+    "원문 데이터의 '木?子'는 글자가 깨져 있어요. 문맥상 파파야(木瓜)로 보이지만 확실하지 않아요."
+   ],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「土雞炆時蔬」, 창작 요리사 楊銘文), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "土雞炆時蔬",
+    "ingredients": [
+     "1、材料：小魚乾5g、南瓜片50g、紅蘿蔔片30g、土雞塊300g、木?子葉20g、木?子1/4個、芋頭50g、小苦瓜6小顆、長豆(或翼豆)100g、地瓜葉30g、小苦瓜葉20g、秋葵5支。",
+     "2、調味料：蒜頭2個、薑片少許、鹽巴少許。"
+    ],
+    "steps": [
+     "(1)小魚乾用水沖洗乾淨，炒香後再加入蒜頭，炒至香氣出來。",
+     "(2)加水並放入川燙好的雞肉塊，煮開後以小火炆煮出鮮味。",
+     "(3)芋頭、南瓜、木?子切片，秋葵、長豆切斜片備用。",
+     "(4)依序加入食材(需久煮的食材先入鍋，葉菜類後入)，調味提香後盛盤即可。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-xiancao-geng",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "옛맛 선초 걸쭉탕(구짜오웨이 셴차오겅)",
+   "summary_ko": "신주 관시 특산인 선초(仙草) 젤리를 채소·고기채와 걸쭉한 국물에 넣은 하카 창작 요리예요(요리사 許文賢).",
+   "servings": null,
+   "course": "SOUP",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "채 썬 죽순",
+     "amount": "38g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "채 썬 목이버섯",
+     "amount": "38g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "채 썬 생표고버섯",
+     "amount": "38g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "채 썬 당근",
+     "amount": "38g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "팽이버섯",
+     "amount": "75g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "돼지고기 채",
+     "amount": "75g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "선초 젤리",
+     "amount": "300g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "고수",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "마늘",
+     "amount": "38g",
+     "note": "저미기",
+     "group": "양념"
+    },
+    {
+     "name": "대파",
+     "amount": "2대",
+     "note": "토막",
+     "group": "양념"
+    },
+    {
+     "name": "샬롯",
+     "amount": "38g",
+     "note": "저미기",
+     "group": "양념"
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "육수",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "전분물",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "참기름",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "연한 간장",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "재료를 씻어 채 썰어 둬요. 선초는 길게 썰어 살짝 데치고, 파는 토막 내고 마늘과 샬롯은 저며요.",
+    "냄비에 식용유를 붓고 달걀을 튀겨 달걀 튀김 부스러기를 만들어요. 이어서 파, 마늘, 샬롯을 튀기고 돼지고기 채도 익을 때까지 살짝 튀겨요.",
+    "기름을 따라 내고 조금만 남겨 샬롯을 볶다가 튀긴 파와 마늘을 넣어 향이 나게 볶아요. 채소 재료를 넣어 살짝 볶은 뒤 육수와 양념을 넣어요.",
+    "끓으면 전분물로 걸쭉하게 만들고 선초를 넣어요. 참기름과 연한 간장을 두르고 달걀 튀김과 고수를 올리면 완성이에요."
+   ],
+   "tips": [],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「古早味仙草羹」, 창작 요리사 許文賢), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "古早味仙草羹",
+    "ingredients": [
+     "1、材料：筍絲38g、木耳絲38g、鮮香菇絲38g、紅蘿蔔絲38g、金針菇75g、肉絲75g、仙草300g、雞蛋1顆、。",
+     "2、調味料：香菜少許、蒜片38g、蔥段2支、紅蔥頭片38g。"
+    ],
+    "steps": [
+     "(1)材料洗好切絲備用，仙草切條略燙備用，蔥切段，蒜頭、紅蔥頭切片。",
+     "(2)取鍋加入沙拉油，將蛋炸成蛋酥，炸蔥段、蒜頭、紅蔥頭，肉絲略炸至熟。",
+     "(3)將鍋中油瀝除，留少許油炒香紅蔥片，再加入炸蔥段、蒜頭續炒至香味出，加入材料略炒後加入高湯與調味料。",
+     "(4)待滾後勾芡再放入仙草條，淋上香油、淡色醬油擺上蛋酥及香菜即可完成。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-youcu-jiucai",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "부추 채운 한치 하카 오일 비네거",
+   "summary_ko": "데친 부추를 한치 몸통에 채워 데친 뒤, 하카식 새콤한 소스를 끼얹는 차가운 요리예요(요리사 許文賢).",
+   "servings": null,
+   "course": "SIDE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "한치(중권)",
+     "amount": "1마리",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "부추",
+     "amount": "225g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "큰 토마토",
+     "amount": "1/2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "수세미오이",
+     "amount": "1/2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "1큰술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "미주(쌀술)",
+     "amount": "2큰술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "흰 식초",
+     "amount": "적당량",
+     "note": null,
+     "group": "소스(원문에 분량 없음)"
+    },
+    {
+     "name": "설탕",
+     "amount": "적당량",
+     "note": null,
+     "group": "소스(원문에 분량 없음)"
+    },
+    {
+     "name": "수쯔(절인 코르디아 열매)",
+     "amount": "적당량",
+     "note": null,
+     "group": "소스(원문에 분량 없음)"
+    },
+    {
+     "name": "걸쭉한 간장(장유고)",
+     "amount": "적당량",
+     "note": null,
+     "group": "소스(원문에 분량 없음)"
+    },
+    {
+     "name": "금귤 소스(하카 쥐장)",
+     "amount": "적당량",
+     "note": null,
+     "group": "소스(원문에 분량 없음)"
+    },
+    {
+     "name": "무가당 땅콩가루",
+     "amount": "적당량",
+     "note": null,
+     "group": "소스(원문에 분량 없음)"
+    },
+    {
+     "name": "올리브오일",
+     "amount": "적당량",
+     "note": null,
+     "group": "소스(원문에 분량 없음)"
+    },
+    {
+     "name": "참기름",
+     "amount": "적당량",
+     "note": null,
+     "group": "소스(원문에 분량 없음)"
+    },
+    {
+     "name": "하카 오일 비네거 소스",
+     "amount": "적당량",
+     "note": null,
+     "group": "소스(원문에 분량 없음)"
+    },
+    {
+     "name": "이쑤시개",
+     "amount": "몇 개",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "한치는 껍질, 내장, 지느러미를 떼고 씻어 둬요. 부추는 씻어 데친 뒤 얼음물에 식혀요. 수세미오이는 껍질과 속을 빼고 길게 썰어 데치고, 토마토는 반달 모양으로 썰어요.",
+    "한치 몸통에 익힌 부추를 채우고 이쑤시개로 입구를 막은 뒤 데쳐서 얼음물에 식혀요.",
+    "흰 식초와 설탕을 중탕으로 데워 녹인 뒤 식혀요. 소금, 쌀술, 수쯔, 장유고, 금귤 소스, 땅콩가루, 올리브오일, 참기름, 하카 오일 비네거 소스를 넣고 차게 둬요.",
+    "접시에 수세미오이, 토마토, 부추 한치를 차례로 담고 소스를 끼얹어요."
+   ],
+   "tips": [
+    "소스 재료 대부분은 원문에 분량이 없어요. 새콤달콤한 맛이 나도록 조금씩 넣어 맞춰요."
+   ],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「客家油醋韭菜卷」, 창작 요리사 許文賢), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "客家油醋韭菜卷",
+    "ingredients": [
+     "1、材料：中卷1隻、韭菜225g、牛蕃茄半粒、絲瓜半條。",
+     "2、調味料：鹽1大匙、米酒2大匙。"
+    ],
+    "steps": [
+     "(1)中卷去皮、腸、翅洗淨備用，韭菜洗淨燙熟冰鎮，絲瓜去皮、去肉、切條燙熟備用，牛蕃茄切半圓片備用。",
+     "(2)中卷塞入熟韭菜以牙籤封口，燙熟冰鎮備用。",
+     "(3)白醋、糖隔水加熱至溶化後放冷，加入調味料樹子、醬油膏、桔醬、無味花生粉、橄欖油、香油及客家油醋醬汁冰鎮。",
+     "(4)在盤中依序擺上絲瓜條、牛蕃茄片、韭菜中卷，淋上醬汁即可完成。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-sanyou",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "쑥·절인 갓·고구마잎 삼채 요리(싼유퍄오샹)",
+   "summary_ko": "타오위안 룽탄 특산인 쑥 순을 양념장으로 쓴맛을 잡고 하카 절인 갓, 고구마잎과 함께 내는 창작 요리예요(요리사 許文賢).",
+   "servings": null,
+   "course": "SIDE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "다진 돼지고기",
+     "amount": "150g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "하카 절인 갓(쏸차이)",
+     "amount": "188g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "고구마잎",
+     "amount": "375g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "호박 워워터우(찐빵)",
+     "amount": "5개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "하예백채(잎배추)",
+     "amount": "1.2kg",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "쑥 순",
+     "amount": "1.2kg",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "샬롯",
+     "amount": "38g",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "다진 고추",
+     "amount": "1개 분량",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "다진 마늘",
+     "amount": "38g",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "간장",
+     "amount": "적당량",
+     "note": null,
+     "group": "양념장(원문에 분량 없음)"
+    },
+    {
+     "name": "걸쭉한 간장(장유고)",
+     "amount": "적당량",
+     "note": null,
+     "group": "양념장(원문에 분량 없음)"
+    },
+    {
+     "name": "설탕",
+     "amount": "적당량",
+     "note": null,
+     "group": "양념장(원문에 분량 없음)"
+    },
+    {
+     "name": "후춧가루",
+     "amount": "적당량",
+     "note": null,
+     "group": "양념장(원문에 분량 없음)"
+    },
+    {
+     "name": "흰 식초",
+     "amount": "적당량",
+     "note": null,
+     "group": "양념장(원문에 분량 없음)"
+    },
+    {
+     "name": "육수",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "전분물",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "샬롯 기름",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "절인 갓은 씻어 잘게 다지고 다진 고기는 데쳐 익혀요. 고구마잎, 잎배추, 쑥 순은 씻어 물기를 빼요. 샬롯은 저미고 고추와 마늘은 다져 둬요.",
+    "팬에 기름을 달구고 익힌 다진 고기를 볶아 기름이 나오게 해요. 샬롯을 넣어 고기가 바삭해질 때까지 볶고, 마늘을 넣어 향을 낸 뒤 절인 갓과 고추를 넣어 볶아요.",
+    "간장, 장유고, 설탕, 후춧가루, 흰 식초를 넣어 볶고 육수를 부어 1분 끓인 뒤 전분물로 걸쭉하게 만들어요. 샬롯 기름을 둘러 그릇에 담아요."
+   ],
+   "tips": [
+    "원문에는 잎채소(고구마잎, 잎배추, 쑥 순)와 호박 찐빵을 어떻게 익히는지 나와 있지 않아요. 잎채소는 데쳐서 양념장을 곁들이면 돼요."
+   ],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「三友飄香」, 창작 요리사 許文賢), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "三友飄香",
+    "ingredients": [
+     "1、材料：絞肉4兩、客家酸菜5兩、地瓜葉10兩、南瓜窩窩頭5個、荷葉白菜2斤、艾草心2斤。",
+     "2、調味料：紅蔥頭1兩、辣椒碎1支、蒜頭末1兩。"
+    ],
+    "steps": [
+     "(1)酸菜洗淨切末，絞肉燙熟，地瓜葉、荷葉白菜、艾草心洗淨瀝乾，紅蔥頭切片，紅辣椒切末，蒜頭切末備用。",
+     "(2)取鍋熱油，加入熟絞肉拌炒至出油，加入紅蔥片炒至熟絞肉脆酥，再放入蒜頭末炒香後加入酸菜末、辣椒末拌炒出味。",
+     "(3)放入調味料醬油、醬油膏、糖、胡椒粉、白醋拌炒加入高湯煮1分鐘勾芡，滴上紅蔥油裝碗即可。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-okra-roll",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "오크라 닭가슴살 말이 튀김",
+   "summary_ko": "타이둥 츠상 특산 오크라를 닭가슴살로 말아 빵가루를 입혀 튀긴 하카 창작 요리예요(요리사 陳麗霞).",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "닭가슴살",
+     "amount": "1덩이",
+     "note": "얇게 펴기",
+     "group": null
+    },
+    {
+     "name": "절인 동아 장(셴둥과장)",
+     "amount": "1큰 덩이",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "감자전분",
+     "amount": "1큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "오크라",
+     "amount": "10개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "황금 빵가루",
+     "amount": "150g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "후춧가루",
+     "amount": "1작은술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "달걀물",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "튀김용 기름",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "닭고기를 얇게 저며 후춧가루, 절인 동아 장, 감자전분에 10분 재워요. 오크라는 씻어 데친 뒤 찬물에 담가요.",
+    "고기를 평평하게 펴서 오크라를 올려 돌돌 말고 달걀물을 묻혀요.",
+    "빵가루를 입혀 노릇하게 튀기고 건져 접시에 담아요."
+   ],
+   "tips": [],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「雞肉秋葵捲」, 창작 요리사 陳麗霞), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "雞肉秋葵捲",
+    "ingredients": [
+     "1、材料：雞胸肉1付、鹹冬瓜醬1大塊、太白粉1大匙、秋葵10支、黃金麵包粉150克。",
+     "2、調味料：胡椒粉1茶匙。"
+    ],
+    "steps": [
+     "(1)將雞肉片加胡椒粉、鹹冬瓜醬、太白粉醃10分鐘，秋葵清洗川燙後泡冷水。",
+     "(2)取肉片鋪平放上秋葵捲起沾上蛋汁，沾麵包粉炸至金黃色即可撈起排盤。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-banana-qq",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "바나나 QQ볼 튀김",
+   "summary_ko": "야시장 QQ볼을 핑둥 주톈 특산 바나나로 만든 동글동글한 튀김 간식이에요(요리사 施俊守).",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "잘 익은 바나나",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "우유",
+     "amount": "130ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "60g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "박력분",
+     "amount": "200g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "베이킹파우더",
+     "amount": "2작은술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "튀김용 기름",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "잘 익은 바나나, 달걀, 우유, 설탕, 버터를 고루 섞어 갈아요. 박력분과 베이킹파우더를 넣어 섞어요.",
+    "반죽을 짜서 동그랗게 빚고 따뜻한 기름에 넣어 노릇해질 때까지 살짝 튀겨요."
+   ],
+   "tips": [],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「香蕉QQ蛋」, 창작 요리사 施俊守), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "香蕉QQ蛋",
+    "ingredients": [
+     "1、材料：熟香蕉1根、雞蛋1顆、牛奶130毫升、糖60g、奶油少許、低筋麵粉200g、泡打粉2小匙。",
+     "2、調味料："
+    ],
+    "steps": [
+     "(1)熟香蕉、雞蛋、牛奶、糖、奶油混和打勻，加入低筋麵粉、泡打粉拌勻。",
+     "(2)擠捏成球狀放入溫油鍋微炸金黃色即可。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-donggua-fengrou",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "동아 고기소 수쯔장 조림(수궈둥과원펑러우)",
+   "summary_ko": "동아 속을 파내 다진 고기를 채우고 하카 마을에서 흔한 수쯔장(절인 코르디아 열매)과 함께 조리는 요리예요(요리사 許文賢).",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "동아(동과)",
+     "amount": "375g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "다진 돼지고기",
+     "amount": "225g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "절인 동아(셴둥과)",
+     "amount": "75g",
+     "note": "다지기",
+     "group": null
+    },
+    {
+     "name": "수쯔장(절인 코르디아 열매)",
+     "amount": "75g",
+     "note": "씨 빼고 반씩 나누기",
+     "group": null
+    },
+    {
+     "name": "브로콜리",
+     "amount": "150g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "홍고추",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "다진 마늘",
+     "amount": "38g",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "다진 생강",
+     "amount": "38g",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "대파",
+     "amount": "2대",
+     "note": "토막",
+     "group": "양념"
+    },
+    {
+     "name": "마늘",
+     "amount": "3쪽",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "샬롯",
+     "amount": "75g",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "미주(쌀술)",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "후춧가루",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "간장",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "감자전분",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "밀가루",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "참기름",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "동아는 껍질과 씨를 빼고 네모나게 다듬어 안쪽에 네모난 구멍을 파요. 껍질 쪽에는 열십자로 칼집을 내요.",
+    "볼에 다진 고기, 다진 절인 동아, 씨 뺀 수쯔장 절반(37g), 다진 마늘, 다진 생강, 쌀술, 후춧가루 약간, 설탕을 넣고 치대어 찰지게 만든 뒤 감자전분을 섞어요.",
+    "동아 안쪽에 전분을 묻히고 고기소를 꽉 채운 뒤 밀가루를 묻혀 입구를 막아요.",
+    "팬에 기름을 두르고 남은 고기소에 전분을 묻혀 고기 전을 부쳐요. 이어서 마늘과 파를 튀기고, 동아의 고기 쪽 면을 지져 익혀 둬요.",
+    "팬에 기름을 두르고 샬롯을 볶아 건진 뒤, 튀긴 파와 마늘, 설탕, 간장을 넣어 향을 내고 양념을 부어요. 동아와 고기 전을 넣고 40분 조린 뒤 불을 끄고 10분 그대로 둬요.",
+    "브로콜리는 작게 잘라 데치고 고추는 채 썰어 물에 담가요. 접시에 동아를 엎어 담고 고기 전을 둘러 브로콜리로 장식해요.",
+    "조림 국물에 남은 수쯔장(38g)을 넣고 끓여 전분물로 걸쭉하게 만든 뒤 참기름을 둘러 끼얹고 고추채를 올려요."
+   ],
+   "tips": [],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「樹果冬瓜炆封肉」, 창작 요리사 許文賢), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "樹果冬瓜炆封肉",
+    "ingredients": [
+     "1、材料：冬瓜10兩、絞肉6兩、鹹冬瓜2兩、樹子醬2兩、青花菜4兩、紅辣椒1支。",
+     "2、調味料：蒜末1兩、薑末1兩、蔥段2支、蒜頭3粒、紅蔥頭2兩。"
+    ],
+    "steps": [
+     "(1)冬瓜去皮、去籽成四方形內面挖出四方洞，皮切斜十字刀備用。",
+     "(2)取盆放入絞肉，鹹冬瓜末、去籽樹子醬1兩、蒜末、薑末、米酒、胡椒粉少許、糖，甩拌紮實拌入太白粉；將冬瓜內部沾上太白粉塞滿絞肉泥，沾上麵粉封口備用。",
+     "(3)取鍋倒入油，將多餘的絞肉泥沾上太白粉煎成肉餅，再炸蒜頭、蔥段，最後煎冬瓜封肉將肉面煎熟備用。",
+     "(4)將鍋中倒入油，炒香紅蔥頭撈起後加入爆香過的蔥段、蒜頭、糖、醬油溶解炒出香味倒入調味料，再將冬瓜封肉、肉餅放入，滷40分鐘關火泡10分鐘。",
+     "(5)青花菜切成小塊燙熟，辣椒切絲泡開水，取盤將冬瓜封肉扣入盤內煎餅圍邊，青花菜擺飾，將滷汁加入樹子醬1兩煮滾勾芡滴入香油，擺上辣椒絲即可完成。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-xiaochao-angelhair",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "하카 샤오차오 엔젤헤어 파스타",
+   "summary_ko": "하카 샤오차오(삼겹살·마른오징어 볶음)에 엔젤헤어 파스타를 더해 산뜻하게 볶은 퓨전 요리예요(요리사 李思銘).",
+   "servings": null,
+   "course": "NOODLE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "엔젤헤어 파스타",
+     "amount": "200g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "셀러리",
+     "amount": "20g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "삼겹살",
+     "amount": "50g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "고추",
+     "amount": "10g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마른 두부(더우간)",
+     "amount": "30g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마른오징어",
+     "amount": "50g",
+     "note": "불려서 썰기",
+     "group": null
+    },
+    {
+     "name": "대파",
+     "amount": "20g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "10g",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "간장",
+     "amount": "1큰술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "설탕",
+     "amount": "적당량",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "후춧가루",
+     "amount": "적당량",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "미주(쌀술)",
+     "amount": "1큰술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "엔젤헤어 파스타를 삶아 둬요.",
+    "팬에 마늘을 볶아 향을 내고 삼겹살과 오징어를 볶아 익힌 뒤 마른 두부를 넣어요.",
+    "쌀술을 둘러 향을 내고 파, 셀러리, 고추와 나머지 양념을 넣어 간한 다음 파스타를 넣어 볶아 담아요."
+   ],
+   "tips": [],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「客家小炒義大利天使麵」, 창작 요리사 李思銘), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "客家小炒義大利天使麵",
+    "ingredients": [
+     "1、材料：天使麵200g、芹菜20g、五花肉50g、辣椒10g、豆干30g、魷魚乾50g、蔥20g。",
+     "2、調味料：蒜頭10g、醬油1大匙、糖適量、胡椒粉適量、米酒1大匙。"
+    ],
+    "steps": [
+     "(1)將天使麵煮熟備用。",
+     "(2)起鍋將蒜頭爆香，把五花肉、魷魚炒熟接著加入豆干。",
+     "(3)加入米酒嗆鍋，之後放入蔥及芹菜調味，再將義大利麵下鍋拌炒即可擺盤。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-jujube-chestnut-chicken",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "대추 밤 닭조림",
+   "summary_ko": "먀오리 궁관 특산 대추와 밤을 넣어 닭다리를 볶아 조린 달콤한 하카 창작 요리예요(요리사 蕭冠之).",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "말린 대추",
+     "amount": "8개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "냉동 익힌 밤",
+     "amount": "10개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "토종닭 다리(뼈째)",
+     "amount": "2개",
+     "note": "토막 내기",
+     "group": null
+    },
+    {
+     "name": "오렌지(류딩)",
+     "amount": "1개",
+     "note": "장식용",
+     "group": null
+    },
+    {
+     "name": "브로콜리",
+     "amount": "1송이",
+     "note": "장식용",
+     "group": null
+    },
+    {
+     "name": "대파",
+     "amount": "3대",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "마늘",
+     "amount": "적당량",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "생강",
+     "amount": "적당량",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "고추",
+     "amount": "1개",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "간장",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "화자오(산초)",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "약간",
+     "note": "캐러멜 색 내기용",
+     "group": null
+    },
+    {
+     "name": "참기름",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "튀김용 기름",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "말린 대추는 씨를 빼고 씻어요. 토막 낸 닭다리에 간장을 조금 발라 색을 입혀요.",
+    "기름을 달궈 닭고기와 밤을 튀겨 색을 낸 뒤, 파, 마늘, 생강을 볶아 향을 내고 화자오를 넣어 볶아요.",
+    "닭고기, 밤, 대추를 넣고 간을 맞춘 뒤, 설탕을 볶아 캐러멜 색을 내 넣어요. 국물이 졸아들면 참기름을 둘러 완성해요."
+   ],
+   "tips": [
+    "오렌지와 브로콜리는 접시 장식용이에요."
+   ],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「紅棗栗子燒雞」, 창작 요리사 蕭冠之), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "紅棗栗子燒雞",
+    "ingredients": [
+     "1、材料：紅棗乾8粒、冷凍熟粟子10粒、仿土雞腿(帶骨)2隻、柳丁1粒、青花菜1株。",
+     "2、調味料：蔥3支、蒜頭、薑、辣椒1支。"
+    ],
+    "steps": [
+     "(1)紅棗乾去籽洗淨再將土雞腿塊放些醬油上色。",
+     "(2)燒熱油將雞肉及粟子炸色再將蔥、蒜頭、薑爆香，加入花椒粒炒香。",
+     "(3)主食材下鍋及調味，炒糖色入鍋增色，燒至收汁滴上香油即可。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-taro-duck",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "토란 퓌레 바삭 오리(위니쑤야팡)",
+   "summary_ko": "조린 오리 위에 토란·곶감 퓌레를 펴 바르고 튀겨, 겉은 바삭하고 속은 부드러운 하카 창작 요리예요(요리사 蕭冠之).",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "머리 뗀 오리",
+     "amount": "1/2마리",
+     "note": "미리 간장에 조려 두기",
+     "group": null
+    },
+    {
+     "name": "토란",
+     "amount": "1/2개",
+     "note": "껍질째",
+     "group": null
+    },
+    {
+     "name": "튀긴 샬롯(기름째)",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "곶감",
+     "amount": "113g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금에 절인 오리알",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "대파",
+     "amount": "1대",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "고수",
+     "amount": "1줌",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "마늘",
+     "amount": "3쪽",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "화자오(산초)",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "라드(돼지기름)",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "옥수수전분",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "튀김가루",
+     "amount": "적당량",
+     "note": "물에 개기",
+     "group": null
+    },
+    {
+     "name": "튀김용 기름",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "오리 가슴살에 화자오와 소금을 넣고 약한 불에서 익을 때까지 뭉근히 익혀요. 토란은 썰어 찜기에 쪄서 으깨고 설탕과 소금을 조금 넣어 섞어요.",
+    "라드에 절인 오리알과 송송 썬 파를 넣어 약한 불에서 볶아 향을 내고, 나머지 재료(곶감, 튀긴 샬롯, 마늘, 고수)를 모두 넣은 뒤 토란 퓌레에 섞어요.",
+    "오리 껍질의 물기를 닦고 옥수수전분을 두드려 묻힌 다음 토란 퓌레를 오리 위에 평평하게 펴서 눌러요.",
+    "양면에 물에 갠 튀김가루를 바르고 껍질이 아래로 가게 기름에 넣어 노릇하게 튀겨요. 기름을 빼고 썰어 접시에 담아요."
+   ],
+   "tips": [],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「芋泥酥鴨方」, 창작 요리사 蕭冠之), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "芋泥酥鴨方",
+    "ingredients": [
+     "1、材料：無頭鴨(先滷好)半隻、帶皮芋頭半粒、紅蔥酥(帶油的)適量、柿餅3兩、鹹鴨蛋2粒。",
+     "2、調味料：蔥1支、香菜1小撮、蒜頭3粒。"
+    ],
+    "steps": [
+     "(1)鴨胸肉加入花椒、鹽、小火煨煮至熟；芋頭切塊，放入蒸鍋中蒸熟後取出壓成泥，再加入少許糖、鹽拌勻備用。",
+     "(2)放入豬油、鹹鴨蛋、蔥花以小火炒香，再放入其他所有食材後倒入芋頭泥中拌勻備用。",
+     "(3)鴨肉先吸乾表皮水份拍上玉米粉，再將芋頭泥平鋪在鴨肉上並壓平。",
+     "(4)在芋頭鴨的兩面抹上濕酥炸粉，皮朝下放入油鍋中炸至外表呈現金黃色，撈出瀝乾油後切塊排入盤中即可。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-fucai-meatball-cabbage",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "푸차이 고기완자 배추 조림",
+   "summary_ko": "하카 절임 채소 푸차이를 다져 넣은 돼지고기 완자를 배추와 함께 뭉근히 익힌 창작 요리예요(요리사 劉仁華).",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "다진 돼지고기",
+     "amount": "600g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "푸차이(하카 절인 갓)",
+     "amount": "150g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "당근",
+     "amount": "30g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "배추",
+     "amount": "1/2통",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "건새우",
+     "amount": "20g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "대파",
+     "amount": "1대",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "생강",
+     "amount": "60g",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "간장",
+     "amount": "2큰술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "설탕",
+     "amount": "1큰술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "백후춧가루",
+     "amount": "1작은술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "참기름",
+     "amount": "2큰술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "소금",
+     "amount": "1작은술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "미주(쌀술)",
+     "amount": "3큰술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "푸차이를 물에 불려 씻고 잘게 다져요. 파, 생강, 건새우, 당근도 잘게 다져요.",
+    "다진 고기에 다진 재료를 넣고 고루 섞어 동그랗게 빚은 뒤 기름에 반쯤 튀기듯 노릇하게 지져 건져요.",
+    "배추를 깨끗이 씻어 완자와 간장, 설탕, 백후춧가루, 참기름, 소금, 쌀술을 함께 냄비에 넣고 익을 때까지 뭉근히 익혀요."
+   ],
+   "tips": [],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「福菜肉丸爆大白菜」, 창작 요리사 劉仁華), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "福菜肉丸爆大白菜",
+    "ingredients": [
+     "1、材料：豬絞肉1斤、福菜4兩、紅蘿蔔30克、大白菜半顆、蝦米20克。",
+     "2、調味料：蔥1支、薑60克、醬油2大匙、糖1大匙、白胡椒1小匙、香油2大匙、鹽1小匙、米酒3大匙。"
+    ],
+    "steps": [
+     "(1)先把福菜用水泡洗切末狀，再把蔥、薑、蝦米、紅蘿蔔切末狀，再將豬絞肉和切成末狀的食材拌勻捏成圓形，下鍋半煎炸至金黃色可以拿起。",
+     "(2)把白菜洗乾淨後加肉丸與醬油、糖、白胡椒、香油、鹽、米酒等調味料下鍋煨煮至熟即可。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-xiaochao-luffa",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "수세미 면 하카 샤오차오",
+   "summary_ko": "하카 샤오차오를 채 썬 수세미오이 위에 올려 느끼함을 줄인 창작 요리예요(요리사 劉仁華).",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "삼겹살",
+     "amount": "300g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마른 두부(더우간)",
+     "amount": "5장",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마른오징어",
+     "amount": "1/2마리",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "건새우",
+     "amount": "30g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "샬롯",
+     "amount": "5개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "대파",
+     "amount": "3대",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "고추",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "수세미오이",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "5쪽",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "간장",
+     "amount": "2큰술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "소금",
+     "amount": "1작은술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "설탕",
+     "amount": "1작은술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "미주(쌀술)",
+     "amount": "2큰술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "참기름",
+     "amount": "1큰술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "후춧가루",
+     "amount": "1작은술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "전분물",
+     "amount": "1큰술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "수세미오이는 껍질을 벗겨 채 썰고 끓는 물에 데쳐 접시에 깔아요. 삼겹살과 마른 두부는 길게 썰고, 파는 토막 내고 고추는 채 썰어요.",
+    "마른오징어는 가위로 길게 잘라 70°C 따뜻한 물에 불려요. 샬롯과 마늘은 다져 볶아 향을 내고, 삼겹살, 마른 두부, 오징어를 넣어 익힌 뒤 건새우와 파를 넣어 볶아요.",
+    "간장, 소금, 설탕, 쌀술, 참기름을 섞어 한 번에 붓고 전분물로 걸쭉하게 만든 뒤 후춧가루를 뿌려 볶아요.",
+    "수세미 면 위에 올리면 완성이에요."
+   ],
+   "tips": [],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「客家小炒絲瓜麵」, 창작 요리사 劉仁華), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "客家小炒絲瓜麵",
+    "ingredients": [
+     "1、材料：五花300g、豆干5塊、乾魷魚半條、蝦米30g、紅蔥頭5粒、蔥3支、辣椒1支、絲瓜1條、蒜頭5粒。",
+     "2、調味料：醬油2大匙、鹽1小匙、糖1小匙、米酒2大匙、香油1大匙、胡椒粉1小匙、太白粉水1大匙。"
+    ],
+    "steps": [
+     "(1)絲瓜去皮切絲用水汆燙擺盤，將五花肉切條、豆干切條狀、蔥切段及辣椒切絲備用。",
+     "(2)魷魚剪成條狀泡70度溫熱水，再將紅蔥頭、蒜頭切末炒香，把切好的五花肉、豆干、魷魚煮熟後再加入蝦米與蔥段拌炒。",
+     "(3)醬油、鹽、糖、米酒、香油等攪好的調味料一次倒入，最後加入太白粉水讓醬汁有黏稠性再撒上白胡椒粉拌炒，就可放入絲瓜即可。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-luffa-steamed-egg",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "수세미 달걀찜(푸룽정쓰과)",
+   "summary_ko": "부드러운 달걀찜에 수세미오이를 올려 찌고 바삭한 말린 양배추 볶음을 얹은 하카 창작 요리예요(요리사 陳麗霞).",
+   "servings": null,
+   "course": "SIDE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "달걀",
+     "amount": "5개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "1작은술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "조미료(가오셴)",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "후춧가루",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "3컵(720ml)",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "수세미오이",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "말린 양배추(하카 절임)",
+     "amount": "150g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "다진 마늘",
+     "amount": "3쪽 분량",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "다진 고추",
+     "amount": "3개 분량",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "식용유",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "달걀, 소금, 조미료, 후춧가루, 물을 고루 섞어 둬요. 수세미오이는 껍질을 벗겨 저며요.",
+    "달걀물을 찜기에 넣고 중간 불로 10분 찐 뒤 꺼내 수세미오이를 올리고 8분 더 쪄요.",
+    "다진 마늘, 다진 고추, 말린 양배추를 볶아 향을 내고 쪄 낸 수세미 가운데에 올려요."
+   ],
+   "tips": [],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「芙蓉蒸絲瓜」, 창작 요리사 陳麗霞), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "芙蓉蒸絲瓜",
+    "ingredients": [
+     "1、材料：雞蛋5粒、鹽1茶匙、高鮮少許、胡椒粉少許、水3杯、絲瓜1條、高麗菜乾150克。",
+     "2、調味料：蒜末3粒、辣椒末3粒。"
+    ],
+    "steps": [
+     "(1)先把雞蛋、鹽、高鮮、胡椒粉拌均勻備用，絲瓜去皮切片。",
+     "(2)將打好的蛋汁放入蒸籠中火，蒸10分後取出，排上絲瓜片下鍋再蒸8分鐘。",
+     "(3)最後再把、蒜末、辣椒末、高麗菜乾炒香盛己蒸好的絲瓜中心即可。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-sweetpotato-leaf-banban",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "고구마잎 멘파반(하카 쌀면) 볶음",
+   "summary_ko": "쌀가루 반죽에 고구마잎 즙을 넣어 쪄 낸 초록빛 하카 쌀면 멘파반을 삼겹살·채소와 볶는 창작 요리예요(요리사 施俊守).",
+   "servings": null,
+   "course": "NOODLE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "멥쌀가루(재래미분)",
+     "amount": "300g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "고구마전분",
+     "amount": "30g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "감자전분",
+     "amount": "30g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "고구마잎 즙",
+     "amount": "480g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "숙주",
+     "amount": "50g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "삼겹살",
+     "amount": "100g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "라드(돼지기름)",
+     "amount": "20g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "샬롯",
+     "amount": "30g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "당근",
+     "amount": "20g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "부추",
+     "amount": "50g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "찬물",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "멥쌀가루, 고구마전분, 감자전분을 찬물에 비율대로 풀고 고구마잎 즙을 부어 넓은 쟁반에 부어요.",
+    "찜기에 넣어 3분쯤 쪄서 굳혀 멘파반을 만들어요.",
+    "멘파반을 5cm 너비로 길게 썰어요.",
+    "라드를 두르고 멘파반에 삼겹살, 샬롯, 숙주, 당근, 부추를 넣어 센 불에서 볶아요."
+   ],
+   "tips": [
+    "원문 조리법에 라드가 따로 나오지 않지만 재료에 있으니 볶을 때 기름으로 써요."
+   ],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「地瓜葉面帕粄」, 창작 요리사 施俊守), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "地瓜葉面帕粄",
+    "ingredients": [
+     "1、材料：在來米粉300g、地瓜粉30g、太白粉30g、地瓜葉水480g、豆芽菜50g、三層肉100g、豬油20g、紅蔥頭30g、紅蘿蔔20g、韭菜50g。",
+     "2、調味料："
+    ],
+    "steps": [
+     "(1)將在來米粉、地瓜粉、太白粉用冷水依比例調和，淋入地瓜葉水，倒入平盤。",
+     "(2)放入蒸籠蒸煮約3分鐘，使其凝固成為面帕粄。",
+     "(3)將面帕粄切成條狀，寬度約5公分。",
+     "(4)條狀面帕粄加入五花肉、紅蔥頭、豆芽菜、紅蘿蔔、韭菜用大火拌炒。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-banana-eggplant-salad",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "바나나 가지튀김 파인애플소스 샐러드",
+   "summary_ko": "속을 파낸 가지에 바나나를 채워 튀기고 직접 졸인 파인애플 소스를 끼얹는 핑둥 우거우 마을의 창작 요리예요(요리사 楊勝閔).",
+   "servings": null,
+   "course": "SALAD",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "바나나",
+     "amount": "3개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "가지",
+     "amount": "3개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "생파인애플",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "브로콜리",
+     "amount": "1송이",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "방울토마토",
+     "amount": "10개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "차조기(자소엽)",
+     "amount": "10장",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "튀김가루",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "커스터드 파우더",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금에 절인 파인애플",
+     "amount": "5g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "금귤 소스(하카 쥐장)",
+     "amount": "20g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "3g",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "설탕",
+     "amount": "20g",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "흰 식초",
+     "amount": "20g",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "튀김용 기름",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "생파인애플과 절인 파인애플을 잘게 다지고 양념을 넣어 20분 졸여 파인애플 소스를 만들어요.",
+    "바나나와 가지를 5cm 길이로 썰고 가지 가운데를 파내 바나나를 채워 둬요.",
+    "기름을 150°C로 달구고 가지에 튀김가루를 묻혀 3분 튀겨 건져요. 브로콜리, 차조기, 방울토마토와 함께 담고 파인애플 소스를 끼얹어요."
+   ],
+   "tips": [
+    "원문에 커스터드 파우더와 금귤 소스는 재료에만 있어요. 튀김가루에 커스터드 파우더를 조금 섞고, 금귤 소스는 파인애플 소스에 더하면 잘 어울려요."
+   ],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「香蕉紫茄佐鳳梨醬沙拉」, 창작 요리사 楊勝閔), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "香蕉紫茄佐鳳梨醬沙拉",
+    "ingredients": [
+     "1、材料：香蕉三根、茄子三根、新鮮鳳梨、青花椰菜一朵、小番茄十粒、紫蘇葉十片、酥炸粉、吉士粉、鹹鳳梨5克、桔醬20克。",
+     "2、調味料：鹽3克、砂糖20克、白醋20克。"
+    ],
+    "steps": [
+     "(1)新鮮鳳梨切碎、鹹鳳梨切碎，加入調味料熬煮20分鐘。",
+     "(2)香蕉切五公分、紫茄切五公分中心掏空填入香蕉備用。",
+     "(3)起油鍋，茄子沾酥炸粉，油溫150度炸三分鐘起鍋，青花、紫蘇、小番茄擺盤淋上鳳梨醬即完成。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-meigan-kongxin-bread",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "매건채 공심채 볶음과 하스빵",
+   "summary_ko": "바삭하게 튀긴 매건채와 공심채·다진 고기 볶음을 하스빵에 곁들이는 핑둥 우거우 마을의 창작 요리예요(요리사 楊勝閔).",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "공심채",
+     "amount": "600g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "올방개(물밤)",
+     "amount": "100g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "다진 돼지고기",
+     "amount": "300g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "더우치(발효 검은콩)",
+     "amount": "10g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "매건채(메이간차이)",
+     "amount": "1줌",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "홍고추",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "다진 마늘",
+     "amount": "10g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "타이바질",
+     "amount": "20g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "큰 토마토",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "하스빵",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "후춧가루",
+     "amount": "2g",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "간장",
+     "amount": "10g",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "굴소스",
+     "amount": "10g",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "설탕",
+     "amount": "5g",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "치킨파우더",
+     "amount": "5g",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "공심채는 씻어 짧게 썰고, 올방개는 작게 깍둑썰기, 타이바질은 다지고, 토마토는 깍둑썰기, 매건채는 채 썰어 둬요.",
+    "기름을 달궈 매건채를 바삭하게 튀기고 기름을 빼 둬요.",
+    "팬을 달궈 기름을 조금 두르고 다진 마늘, 고추, 더우치를 볶아 향을 낸 뒤 나머지 재료와 양념을 넣어 익을 때까지 고루 볶아요.",
+    "하스빵을 썰어 함께 담아요."
+   ],
+   "tips": [],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「梅干通心哈斯麵包」, 창작 요리사 楊勝閔), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "梅干通心哈斯麵包",
+    "ingredients": [
+     "1、材料：空菜600克、孛齊100克、豬絞肉300克、豆鼓10克、梅干菜一把、紅辣椒兩根、蒜末10克、九層塔20克、牛番茄一粒、哈斯麵包一條。",
+     "2、調味料：胡椒粉2克、醬油10克、蠔油10克、砂糖5克、雞粉5克。"
+    ],
+    "steps": [
+     "(1)空心菜洗淨切小段，孛齊切粒，九層塔切碎，牛番茄切丁，梅干菜切絲備用。",
+     "(2)起油鍋，梅干菜絲炸酥、瀝油備用。",
+     "(3)熱鍋後加入少許油、蒜末辣椒及豆鼓爆香，放入食材及調味料、炒熟拌勻，將哈斯麵包切塊擺盤，即完成。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-chayote-cheese-roll",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "차요테순 치즈 춘권",
+   "summary_ko": "데친 차요테순(룽쉬차이)과 치즈를 춘권피에 말아 튀긴 하카 창작 요리예요(요리사 黃宏銘).",
+   "servings": null,
+   "course": "SIDE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "차요테순(룽쉬차이)",
+     "amount": "300g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "피자치즈",
+     "amount": "50g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "춘권피",
+     "amount": "10장",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "밀가루",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "치킨파우더",
+     "amount": "적당량",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "물",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "차요테순을 데쳐 식힌 뒤 물기를 빼고 잘게 썰어요. 치킨파우더, 치즈와 고루 섞어 둬요.",
+    "밀가루에 물을 조금 넣어 풀을 만들어요.",
+    "춘권피에 소를 알맞게 올리고 가장자리에 밀가루 풀을 발라 길게 말아요.",
+    "기름에 넣어 바삭하게 튀겨 담아요."
+   ],
+   "tips": [
+    "원문 제목에는 다진 고기를 넣은 주머니 빵도 함께 나오지만, 조리법은 치즈 춘권만 실려 있어요."
+   ],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「龍鬚菜雙味-起司龍鬚春卷棒、肉末龍鬚口袋餅」, 창작 요리사 黃宏銘), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "龍鬚菜雙味-起司龍鬚春卷棒、肉末龍鬚口袋餅",
+    "ingredients": [
+     "1、材料：龍鬚菜300g、起司絲50g、春捲皮10張、麵粉適量、沙拉油適量。",
+     "2、調味料：雞粉適量。"
+    ],
+    "steps": [
+     "(1)龍鬚菜川燙後冷卻瀝乾切粒狀後，將雞粉、起司、龍鬚菜拌勻備用。",
+     "(2)麵粉加少取得水調成糊狀。",
+     "(3)取春捲皮放入適量拌勻的雞粉、起司、龍鬚菜後用麵糊塗上春捲皮，捲成條狀。",
+     "(4)捲好後入油鍋炸酥透即可盛盤。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-tianyuan-sanjianke",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "토란 가지 줄기콩 튀김볶음(톈위안싼젠커)",
+   "summary_ko": "토란, 가지, 줄기콩을 각각 튀긴 뒤 마늘·마른 고추와 양념에 재빨리 볶은 하카 창작 요리예요(요리사 黃宏銘).",
+   "servings": null,
+   "course": "SIDE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "토란",
+     "amount": "200g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "가지",
+     "amount": "400g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "줄기콩",
+     "amount": "200g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "다진 마늘",
+     "amount": "5g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "대파",
+     "amount": "10g",
+     "note": "토막",
+     "group": null
+    },
+    {
+     "name": "마른 고추",
+     "amount": "10g",
+     "note": "토막",
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "1큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "감자전분",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "치킨파우더",
+     "amount": "1/2작은술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "굴소스",
+     "amount": "1작은술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "감칠맛 액상 조미료(셴웨이루)",
+     "amount": "2작은술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "매운 액상 조미료(라웨이루)",
+     "amount": "1작은술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "설탕",
+     "amount": "1/2작은술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "MSG(조미료)",
+     "amount": "1/2작은술",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "노추(진간장)",
+     "amount": "1/2작은술",
+     "note": null,
+     "group": "양념"
+    }
+   ],
+   "steps": [
+    "토란, 가지, 줄기콩을 각각 7cm 길이로 길게 썰고 다진 마늘, 파, 마른 고추를 준비해요.",
+    "그릇에 치킨파우더, 굴소스, 셴웨이루, 라웨이루, 설탕, 조미료, 노추, 물을 고루 섞어 둬요.",
+    "기름을 180°C로 달구고 감자전분을 얇게 입힌 토란을 바삭하게 튀겨 건져요. 이어서 가지를 노릇하게 튀기고 줄기콩도 기름에 익혀 건진 뒤 기름을 빼요.",
+    "마늘, 파, 마른 고추를 볶아 향을 내고 토란, 가지, 줄기콩과 섞어 둔 양념을 넣어 센 불에서 재빨리 볶아 담아요."
+   ],
+   "tips": [],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「田園三劍客」, 창작 요리사 黃宏銘), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "田園三劍客",
+    "ingredients": [
+     "1、材料：芋頭200g、茄子400g、四季豆200g、蒜蓉5g、蔥段10g、乾辣椒段10g、水1大匙、太白粉適量、沙拉油適量。",
+     "2、調味料：雞粉1/2茶匙、蠔油1茶匙、鮮味露2茶匙、辣味露1茶匙、糖1/2茶匙、味精1/2茶匙、老抽(醬油)1/2茶匙。"
+    ],
+    "steps": [
+     "(1)先將芋頭、茄子、四季豆分別切成長約7公分長條狀後備用，再將蒜蓉、蔥段、乾辣椒段準備好。",
+     "(2)取一個適當的容器將雞粉、蠔油、鮮味露、辣味露、糖、味精、老抽(醬油)、水調合均勻備用。",
+     "(3)起油鍋加入適量的沙拉油燒至約180度，將上好薄薄太白粉得芋頭下鍋炸到酥透撈起，在將茄子炸至金黃色撈起，在將四季豆過油熟透撈起瀝乾油備用。",
+     "(4)將蒜蓉、蔥段、乾辣椒材料下鍋爆香，將芋頭、茄子、四季豆以及調合好的調味料以大火快炒均勻即可盛盤。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-pumpkin-soup-xianzhurou",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "하카 소금돼지 토핑 단호박 수프",
+   "summary_ko": "단호박 수프에 짭짤한 하카식 소금 절임 돼지고기와 바삭한 식빵 크루통을 올린 창작 요리예요(요리사 李思銘).",
+   "servings": 1,
+   "course": "SOUP",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "단호박",
+     "amount": "100g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "감자",
+     "amount": "30g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "20g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "생크림",
+     "amount": "5ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "하카 소금 절임 돼지고기(셴주러우)",
+     "amount": "30g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "쪽파",
+     "amount": "5g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "20g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "식빵",
+     "amount": "10g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "닭 육수",
+     "amount": "200ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": "간 맞추기",
+     "group": null
+    }
+   ],
+   "steps": [
+    "냄비에 버터를 달구고 양파를 볶아 향을 낸 뒤 단호박을 넣어 볶아요. 감자와 닭 육수를 넣고 20분 끓여요.",
+    "믹서로 곱게 간 다음 다시 냄비에 부어 데우며 간을 맞춰요.",
+    "소금 절임 돼지고기는 작게 깍둑썰어 볶고, 식빵도 깍둑썰어 바삭하게 볶아요. 수프 위에 뿌리고 생크림을 둘러요."
+   ],
+   "tips": [
+    "쪽파는 원문 조리법에 나오지 않아요. 송송 썰어 고명으로 올려요."
+   ],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「南瓜濃湯佐客家鹹豬肉丁」, 창작 요리사 李思銘), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "南瓜濃湯佐客家鹹豬肉丁",
+    "ingredients": [
+     "1、材料：南瓜100g、馬鈴薯30g、洋蔥20g、鮮奶油5c.c、鹹豬肉30g、青蔥5g、奶油20g、吐司10g、雞高湯200c.c。",
+     "2、調味料："
+    ],
+    "steps": [
+     "(1)起鍋熱奶油，將洋蔥炒香再加入南瓜拌炒，加入馬鈴薯與雞高湯煮20分鐘。",
+     "(2)用果汁機將煮好的湯打勻後再回鍋子加熱調味。",
+     "(3)將鹹豬肉切丁炒熱、吐司切丁炒乾，撒在湯上面再淋上鮮奶油即可。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-dachang-zhudu-kumquat",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "대창 돼지위 금귤소스 볶음(첸창과두)",
+   "summary_ko": "삶은 대창과 돼지위를 채 썰어 말린 줄콩과 볶고 새콤한 금귤 소스로 맛을 낸 하카 창작 요리예요(요리사 鍾欣芝).",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "돼지위",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "돼지 대창",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "3~5쪽",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "생강",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "말린 줄콩",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "대파",
+     "amount": "3대",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "미주(쌀술)",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "금귤",
+     "amount": "3개",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "백후추",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "설탕",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "채식 굴소스",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "찹쌀식초",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "타이바질",
+     "amount": "적당량",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "금귤 소스(하카 쥐장)",
+     "amount": "적당량",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "고추",
+     "amount": "1개",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "라드(돼지기름)",
+     "amount": "1큰술 반",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "말린 줄콩은 뜨거운 물에 불려 두고 마늘은 다지고 생강은 채 썰어요.",
+    "대창은 씻어 40분 삶은 뒤 채 썰어요. 돼지위는 씻어 맹물에 한 번 삶고, 다시 1시간 삶아 채 썰어요.",
+    "팬을 달궈 라드 1큰술 반을 두르고 생강채와 마늘을 볶아 겉이 살짝 그을릴 때까지 지진 뒤 줄콩을 넣고 설탕을 조금 넣어 볶아요. 줄콩 향이 나면 대창과 돼지위를 넣어 볶아요.",
+    "쌀술을 둘러 잡내를 날리고 채식 굴소스로 간해요. 썬 금귤과 금귤 소스, 찹쌀식초 약간을 넣고 마지막으로 파, 고추, 타이바질을 넣어 볶아 담아요."
+   ],
+   "tips": [],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「牽腸掛肚(大腸豬肚)」, 창작 요리사 鍾欣芝), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "牽腸掛肚(大腸豬肚)",
+    "ingredients": [
+     "1、材料：豬肚一副、大腸、蒜頭3-5顆、薑適量、長豆乾。",
+     "2、調味料：蔥3隻、米酒少許、金桔3顆、白胡椒(中藥)少許、糖少許、素蠔油少許、糯米醋少許、九層塔適量、金桔醬、辣椒1條。"
+    ],
+    "steps": [
+     "(1)長豆乾用熱水泡過備用，蒜頭切末，薑切絲。",
+     "(2)大腸洗淨煮40分鐘後切絲、豬肚洗淨後用白水煮過，再煮一個小時後切絲。熱鍋放一湯匙半豬油，下薑絲跟蒜頭爆香，煎至表面有點焦焦的後下長豆乾，加一點糖調味，炒至長豆有香味出來後就可加入大腸跟豬肚下去拌炒。",
+     "(3)下米酒去腥味，加入素蠔油調味，再加入切好的金桔跟金桔醬，淋少許糯米醋，最後加入蔥、辣椒、九層塔拌炒即可盛盤。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-mushroom-cowpea-meatball",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "동부콩 고기소 표고 조개탕(페이추이루상장위안)",
+   "summary_ko": "동부콩을 섞은 고기소를 표고에 채워 쪄 낸 뒤 조개, 시금치와 함께 끓여 걸쭉하게 마무리한 하카 창작 요리예요(요리사 鍾欣芝).",
+   "servings": null,
+   "course": "SOUP",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "시금치(페이추이)",
+     "amount": "60g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "표고버섯",
+     "amount": "10개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "긴 동부콩",
+     "amount": "50g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "구기자",
+     "amount": "10g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "다진 돼지고기",
+     "amount": "250g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "바지락",
+     "amount": "8개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "감자전분",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "후춧가루",
+     "amount": "적당량",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "참기름",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "송송 썬 쪽파",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "다진 생강",
+     "amount": "30g",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "동부콩은 물에 불려 잘게 썰어요. 다진 고기에 동부콩, 후춧가루, 다진 생강, 감자전분 약간, 소금을 넣고 고루 섞어요.",
+    "생표고에 감자전분을 조금 바르고 고기소를 채운 뒤 찜기에서 15~20분 쪄요. 나온 국물은 따로 받아 둬요.",
+    "팬에 기름을 두르고 받아 둔 국물, 바지락, 표고 고기완자, 시금치를 넣어 끓인 뒤 전분물로 살짝 걸쭉하게 만들어요. 쪽파를 뿌려 담아요."
+   ],
+   "tips": [
+    "원문 재료의 구기자와 참기름은 조리법에 따로 나오지 않아요. 마무리에 구기자를 얹고 참기름을 두르면 돼요.",
+    "원문 '翡翠'는 보통 시금치처럼 푸른 잎채소를 뜻해요."
+   ],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「翡翠茹上豇圓」, 창작 요리사 鍾欣芝), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "翡翠茹上豇圓",
+    "ingredients": [
+     "1、材料：翡翠60克、香菇10朵、長豇豆50克、枸杞10克、豬絞肉250克、蛤蠣8顆、太白粉少許。",
+     "2、調味料：胡椒適量、香油少許、蔥花少許、薑末30克、鹽巴少許。"
+    ],
+    "steps": [
+     "(1)長豇豆泡水切末備用，絞肉加入長豇豆末、胡椒、薑末、少許太白粉、鹽巴拌勻備用。",
+     "(2)新鮮香菇抹上少許太白粉，鑲入絞肉，下蒸籠蒸15~20分鐘，湯汁撈起備用。",
+     "(3)起油鍋，加入湯汁、蛤蠣、香菇絞肉球、翡翠，勾薄芡，撒上蔥花點綴即可盛盤。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-cabbage-pumpkin-pouch",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "양배추 단호박 복주머니와 과일 살사",
+   "summary_ko": "데친 양배추로 단호박 퓌레를 싸서 물연꽃 줄기로 묶고, 용과·토마토·옥수수 등으로 만든 살사를 곁들인 하카 창작 요리예요(요리사 劉得交).",
+   "servings": null,
+   "course": "SIDE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "양배추",
+     "amount": "1통",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "단호박",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물연꽃 줄기(예롄)",
+     "amount": "1봉지",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "용과",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "큰 토마토",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "단옥수수",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "왁스애플(롄우)",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "땅콩 튀김",
+     "amount": "150g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "무염 버터",
+     "amount": "1조각",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "양조식초",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "식용유",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "황설탕",
+     "amount": "125g",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "양배추와 물연꽃 줄기를 데쳐 둬요. 단호박은 저며서, 냄비에 버터를 조금 녹이고 볶아 부드럽게 만든 뒤 물을 조금 부어 곱게 뭉개질 때까지 끓여요.",
+    "채소와 과일(용과, 토마토, 옥수수, 왁스애플)을 모두 작게 깍둑썰고 땅콩도 다져요. 식초와 설탕으로 새콤달콤하게 맞추고 소금을 조금 넣은 뒤 깍둑썬 재료를 넣고, 식용유를 천천히 섞어 살사를 만들어요.",
+    "양배추 잎으로 단호박 퓌레를 감싸고 물연꽃 줄기로 묶어 복주머니 모양을 만들어요. 살사를 곁들여요."
+   ],
+   "tips": [],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「奶香南瓜高麗菜福袋佐蔬果沙沙醬」, 창작 요리사 劉得交), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "奶香南瓜高麗菜福袋佐蔬果沙沙醬",
+    "ingredients": [
+     "1、材料：高麗菜1粒、南瓜1粒、野蓮1包、紅龍果1粒、牛番茄2粒、甜玉米1條、蓮霧2粒、油炸花生150克。",
+     "2、調味料：無鹽奶油1塊、工研醋少許、沙拉油少許、二砂糖125克。"
+    ],
+    "steps": [
+     "(1)取一鍋將高麗菜、野蓮燙熟備用，後將南瓜切片，取一鍋，奶油少許入鍋在入南瓜拌炒軟後，入少許水煮至綿密起鍋備用。",
+     "(2)再將蔬果全部切小丁備用，花生仁也要切碎備用，將醋、糖調為酸甜再入少許鹽拌勻再入蔬果丁，再慢慢調入沙拉油就可成為蔬果莎莎醬。",
+     "(3)用高麗菜將南瓜泥包裹起來，並用野蓮綁起來成為福袋即可。"
+    ]
+   }
+  },
+  {
+   "id": "hakka-vegetable-pancake-dragonfruit",
+   "sourceKey": "TW_HAKKA_OGDL",
+   "country": "TW",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "채소전과 용과 소스(톈예사오)",
+   "summary_ko": "여러 지역 채소를 잘게 썰어 볶은 뒤 반죽과 섞어 부치고, 붉은 용과로 만든 소스를 올린 하카 창작 요리예요(요리사 劉得交).",
+   "servings": null,
+   "course": "SIDE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "양배추",
+     "amount": "1/2통",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "죽순(통조림)",
+     "amount": "1/2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "청경채(소백채)",
+     "amount": "300g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "차요테순(룽쉬차이)",
+     "amount": "300g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "콜라비(다터우차이)",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "채소고사리(궈마오)",
+     "amount": "300g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "쪽파",
+     "amount": "150g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "붉은 용과",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "5개",
+     "note": "원문 표기는 '5盒'",
+     "group": null
+    },
+    {
+     "name": "박력분",
+     "amount": "500g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "베이킹소다",
+     "amount": "8g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마요네즈",
+     "amount": "1봉지",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "흰깨",
+     "amount": "약간",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "설탕",
+     "amount": "5g",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "소금",
+     "amount": "10g",
+     "note": null,
+     "group": "양념"
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "적당량",
+     "note": "반죽용",
+     "group": null
+    }
+   ],
+   "steps": [
+    "채소를 씻어 모두 작게 깍둑썰어요. 냄비에 기름을 두르고 죽순과 콜라비를 먼저 부드럽게 볶은 뒤 나머지 채소를 넣어 80%쯤 익게 볶아 둬요.",
+    "박력분, 베이킹소다, 물로 반죽물을 만들어요. 밥그릇에 볶은 채소를 조금 담고 반죽물을 넣은 뒤 달걀흰자 1개를 넣어 고루 섞어요.",
+    "팬에 기름을 두르고 채소 반죽을 부어 동그랗게 모양을 잡은 뒤 양면이 노릇하고 바삭하게 부쳐요.",
+    "접시에 담고 용과 소스를 올린 뒤 썰어 담아요."
+   ],
+   "tips": [
+    "원문에 용과 소스 만드는 법은 따로 나와 있지 않아요. 재료 목록의 용과, 마요네즈, 흰깨로 취향껏 만들어요.",
+    "원문의 달걀 분량은 '5盒(5상자)'로 적혀 있는데, 조리법에서 한 장에 흰자 1개를 쓰니 달걀 5개로 옮겼어요."
+   ],
+   "url": "https://data.gov.tw/dataset/147690",
+   "attribution": "대만 客家委員會「客家創意菜色及經典菜餚食譜」(창작요리 「田野燒佐紅龍果沙司」, 창작 요리사 劉得交), 政府資料開放平臺 https://data.gov.tw/dataset/147690, 政府資料開放授權條款 第1版(OGDL-Taiwan 1.0) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "田野燒佐紅龍果沙司",
+    "ingredients": [
+     "1、材料：高麗菜半顆、桶筍半支、小白菜300克、龍鬚菜300克、大頭菜1粒、過貓菜300克、青蔥150克、紅肉紅龍果1粒、雞蛋5盒、低筋麵粉500克、蘇打粉8克。",
+     "2、調味料：美乃滋1包、白芝麻少許、糖5克、鹽10克。"
+    ],
+    "steps": [
+     "(1)先將蔬菜洗淨後全部均切成小丁備用，後取一鍋入油，先將筍丁、大頭菜炒至軟後，再將其他蔬菜一起下鍋拌炒至八分熟備用。",
+     "(2)再取兩個飯碗將蔬菜丁拌入碗少許再加入粉漿，加入一粒蛋清拌勻，待拿取一鍋入油熱鍋，再將拌勻的蔬菜糊入鍋，整形成圓形，煎至兩面金黃色熟酥起鍋。",
+     "(3)入盤再將紅龍沙司拌入上面即可切配擺盤。"
+    ]
+   }
+  },
+  {
+   "id": "hk-eggtart",
+   "sourceKey": "HOWTOCOOK",
+   "country": "HK",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "홍콩식 에그타르트(단타)",
+   "summary_ko": "시판 타르트 셸에 노른자·생크림·우유 필링을 부어 굽는 에그타르트예요. 타르트 셸 한 봉지(약 30개) 분량이고, 필링을 채운 채 냉동해 두었다가 구울 수도 있어요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "BAKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "타르트 셸",
+     "amount": "1봉지(약 30개)",
+     "note": "브랜드 상관없음",
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "8개",
+     "note": "노른자만",
+     "group": null
+    },
+    {
+     "name": "우유",
+     "amount": "200ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "생크림",
+     "amount": "450ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "80g",
+     "note": "60~100g 사이로 조절, 고운 설탕이 좋아요",
+     "group": null
+    }
+   ],
+   "steps": [
+    "볼을 저울에 올리고 생크림 450g을 계량해요.",
+    "설탕 80g과 우유 200g을 넣어요.",
+    "노른자 8개를 넣어요. 흰자는 다른 요리에 써요.",
+    "설탕이 다 녹을 때까지 고루 저어요.",
+    "체에 걸러 알끈, 껍데기, 녹지 않은 설탕, 뭉친 크림을 걸러 내요.",
+    "오븐을 220°C로 10분쯤 예열해요.",
+    "타르트 셸을 0.5cm 간격으로 오븐 팬에 놓아요.",
+    "걸러 둔 필링을 셸에 부어요. 셸 윗부분에서 0.5cm 아래까지만 채워요.",
+    "이 상태로 12시간 이상 급속 냉동해 보관해도 돼요.",
+    "200°C 오븐에서 25분 구워요.",
+    "다 구워지면 바로 먹어요."
+   ],
+   "tips": [
+    "오븐이 뜨거우니 화상에 조심해요."
+   ],
+   "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/dessert/烤蛋挞/烤蛋挞.md",
+   "attribution": "HowToCook 「烤蛋挞」(Anduin2017/HowToCook, dishes/dessert/烤蛋挞/烤蛋挞.md), 퍼블릭 도메인(Unlicense) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "烤蛋挞",
+    "ingredients": [
+     "[每份（整包蛋挞皮约 30 只）] 蛋挞皮 品牌不限 整包约 30 只",
+     "[每份（整包蛋挞皮约 30 只）] 鸡蛋 8 个（只用蛋黄）",
+     "[每份（整包蛋挞皮约 30 只）] 牛奶 200 毫升",
+     "[每份（整包蛋挞皮约 30 只）] 淡奶油 450 毫升",
+     "[每份（整包蛋挞皮约 30 只）] 白砂糖 80 克（建议范围 60-100 克，细砂糖更优）"
+    ],
+    "steps": [
+     "将碗置于克数称上 称量 450 克 淡奶油",
+     "加入 80 克白砂糖",
+     "加入 200 克牛奶",
+     "取 8 个蛋黄加入 蛋清可留作他用",
+     "均匀搅拌所有材料直至白砂糖全部融化",
+     "使用网筛过滤 滤除鸡蛋黏膜、蛋壳、未融化的白砂糖、结块的淡奶油",
+     "烤箱设置 220 摄氏度开始预热（约 10 分钟）",
+     "将蛋挞皮以 0.5 厘米的间隔均匀放置于烤盘中",
+     "将过滤完成的食材倒入蛋挞皮中 液面距离蛋挞皮上沿 0.5 厘米",
+     "（此时半成品可放入冰箱速冻 12 小时以上保存）",
+     "放入烤箱烤制 200 摄氏度 25 分钟",
+     "烤制结束后即可食用"
+    ]
+   }
+  },
+  {
+   "id": "hk-easy-eggtart",
+   "sourceKey": "HOWTOCOOK",
+   "country": "HK",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "초간단 에그타르트(시판 필링 사용)",
+   "summary_ko": "시판 타르트 셸에 시판 에그타르트 필링을 부어 굽기만 하면 되는 간단한 에그타르트예요.",
+   "servings": 1,
+   "course": "DESSERT",
+   "category": "BAKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "타르트 셸",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "시판 에그타르트 필링",
+     "amount": "약 10ml",
+     "note": "셸의 4/5까지",
+     "group": null
+    }
+   ],
+   "steps": [
+    "오븐을 200°C로 10분 예열해요.",
+    "오븐 팬에 타르트 셸을 올리고 필링을 약 10ml, 셸의 4/5 높이까지 부어요.",
+    "위아래 불 190°C에서 10~20분 구워요. 갈색 반점을 빨리 내고 싶으면 윗불을 200~210°C로 올려요.",
+    "필링에 갈색 반점이 생기고 셸이 완전히 부풀어 기름이 배어 나오면 완성이에요."
+   ],
+   "tips": [
+    "갈색 반점 크기를 보며 굽는 시간을 조절해요.",
+    "잘게 썬 치즈 10g을 넣으면 치즈 에그타르트가 돼요.",
+    "오븐을 다룰 때는 오븐 장갑을 껴요."
+   ],
+   "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/semi-finished/懒人蛋挞/懒人蛋挞.md",
+   "attribution": "HowToCook 「懒人蛋挞」(Anduin2017/HowToCook, dishes/semi-finished/懒人蛋挞/懒人蛋挞.md), 퍼블릭 도메인(Unlicense) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "懒人蛋挞",
+    "ingredients": [
+     "[每份] 蛋挞皮 1 个",
+     "[每份] 蛋挞液 约 10ml（到达挞皮的 4/5 最佳）"
+    ],
+    "steps": [
+     "烤箱 200 度，预热 10 分钟",
+     "在烤盘上放上蛋挞皮，倒入蛋挞液约 10ml，通常倒入 4/5 即可",
+     "放入烤箱，上下火 190 度，烤 10-20 分。想快速烤出焦褐斑点，上火可调到 200-210 度",
+     "蛋挞液烤出焦褐斑点，蛋挞皮完全蓬松冒油即可"
+    ]
+   }
+  },
+  {
+   "id": "hk-yangzhiganlu",
+   "sourceKey": "HOWTOCOOK",
+   "country": "HK",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "양즈간루(망고 자몽 디저트, 치아시드 버전)",
+   "summary_ko": "홍콩 디저트 양즈간루를 사고 대신 치아시드로 만든 응용 레시피예요. 망고, 자몽, 코코넛밀크로 만들어요.",
+   "servings": 1,
+   "course": "DESSERT",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "치아시드",
+     "amount": "24g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "우유",
+     "amount": "50ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "얼음",
+     "amount": "2조각",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "망고",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "자몽",
+     "amount": "1/2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "코코넛밀크",
+     "amount": "150ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "채 썬 말린 망고",
+     "amount": "약간",
+     "note": "선택",
+     "group": "장식"
+    },
+    {
+     "name": "채 썬 말린 오렌지",
+     "amount": "약간",
+     "note": "선택",
+     "group": "장식"
+    }
+   ],
+   "steps": [
+    "치아시드를 우유에 10분 불려요.",
+    "그동안 망고 반 개와 자몽을 껍질을 벗겨 깍둑썰어 컵에 담아요.",
+    "남은 망고 반 개는 작게 썰어 얼음, 코코넛밀크와 함께 블렌더에 곱게 갈아요.",
+    "컵에 붓고, 있으면 장식 재료를 올려요."
+   ],
+   "tips": [
+    "치아시드 대신 삶은 사고(타피오카 펄)를 쓰면 정통 양즈간루가 돼요."
+   ],
+   "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/drink/杨枝甘露.md",
+   "attribution": "HowToCook 「杨枝甘露」(Anduin2017/HowToCook, dishes/drink/杨枝甘露.md), 퍼블릭 도메인(Unlicense) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "杨枝甘露",
+    "ingredients": [
+     "[每份] 奇亚籽 24g",
+     "[每份] 牛奶 50ml",
+     "[每份] 冰块 2 小块",
+     "[每份] 芒果 1 粒",
+     "[每份] 葡萄柚 1/2 粒",
+     "[每份] 椰奶 150ml",
+     "[点缀（可选）] 切丝芒果干",
+     "[点缀（可选）] 切丝柳橙干"
+    ],
+    "steps": [
+     "奇亚籽泡牛奶 10 分钟",
+     "泡籽之时，把半粒芒果、葡萄柚去皮切丁，放入杯中",
+     "半粒芒果切小块放入调理机加冰块、椰奶打成泥",
+     "倒入杯中，放上点缀材料（如有）"
+    ]
+   }
+  },
+  {
+   "id": "hk-chizhi-paigu",
+   "sourceKey": "HOWTOCOOK",
+   "country": "HK",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "더우즈 파이구(홍콩식 두시 갈비찜)",
+   "summary_ko": "딤섬 가게 인기 메뉴로, 두시와 굴소스에 재운 돼지갈비를 18분 쪄 내요.",
+   "servings": 2,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "돼지갈비",
+     "amount": "500g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양장 더우치(두시)",
+     "amount": "15g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "다진 마늘",
+     "amount": "10g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "다진 생강",
+     "amount": "5g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "생추(연한 간장)",
+     "amount": "15ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "노추(진간장)",
+     "amount": "3ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "굴소스",
+     "amount": "10g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "5g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "감자전분",
+     "amount": "8g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "20ml",
+     "note": "뜨거운 기름을 끼얹지 않으면 10ml",
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "30ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "송송 썬 쪽파, 흰깨",
+     "amount": "약간",
+     "note": "선택",
+     "group": null
+    }
+   ],
+   "steps": [
+    "갈비를 찬물에 10분 담가 핏물을 빼요. 물을 갈아 2번 더 반복하고 키친타월로 물기를 닦아요.",
+    "더우치를 물에 5분 불려요.",
+    "모든 재료를 섞어(식용유는 10ml만) 8~30분 재워요.",
+    "물이 끓으면 찜기에 올려 18분 쪄요.",
+    "불을 끄고 2분 뜸 들여요.",
+    "팬에 식용유 10ml를 180~200°C로 달궈요.",
+    "쪽파와 흰깨를 고루 뿌리고 뜨거운 기름을 그 위에 끼얹어요."
+   ],
+   "tips": [
+    "불린 더우치를 살짝 다지면 맛이 더 잘 배요.",
+    "찌는 시간은 갈비 크기에 맞춰, 젓가락이 연골 부분에 쉽게 들어가면 다 익은 거예요.",
+    "전통 방식은 고명과 뜨거운 기름을 올리지 않아요.",
+    "남은 국물은 밥이나 국수에 비벼 먹어도 좋아요."
+   ],
+   "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/豉汁排骨.md",
+   "attribution": "HowToCook 「豉汁排骨」(Anduin2017/HowToCook, dishes/meat_dish/豉汁排骨.md), 퍼블릭 도메인(Unlicense) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "豉汁排骨",
+    "ingredients": [
+     "肋排 500 g",
+     "阳江豆豉 15 g",
+     "蒜蓉 10 g",
+     "姜末 5 g",
+     "生抽 15 ml",
+     "老抽 3 ml",
+     "蚝油 10 g",
+     "白砂糖 5 g",
+     "生粉 8 g",
+     "食用油 20 ml（不打算淋热油为 10 ml）",
+     "清水 30 ml",
+     "葱花、白芝麻（可选）"
+    ],
+    "steps": [
+     "将排骨用冷水浸泡 10 分钟泡去血水，换水重复 2 次，用厨房纸吸干",
+     "将豆豉放入水中浸泡 5 分钟",
+     "将所有食材混合（食用油放 10 ml），腌制 8-30 分钟",
+     "水开后上锅蒸 18 分钟",
+     "焖 2 分钟",
+     "锅中倒入 10 ml 热油，加热到 180-200 ℃",
+     "均匀撒上葱花和白芝麻，热油浇在撒料上"
+    ]
+   }
+  },
+  {
+   "id": "hk-zhuhou-niunan",
+   "sourceKey": "HOWTOCOOK",
+   "country": "HK",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "주허우 소양지 조림(주허우뉴난)",
+   "summary_ko": "주허우장을 넣은 광둥식 소양지 조림이에요. 일반 냄비로 3시간, 압력솥으로 40분 걸려요.",
+   "servings": 2,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "소양지(뉴난)",
+     "amount": "500~600g",
+     "note": "힘줄 붙은 부위가 좋아요",
+     "group": "주재료"
+    },
+    {
+     "name": "생강",
+     "amount": "30g",
+     "note": "1.5cm 크기로",
+     "group": "그릇 1"
+    },
+    {
+     "name": "마늘",
+     "amount": "1/2통",
+     "note": null,
+     "group": "그릇 1"
+    },
+    {
+     "name": "쥐똥고추",
+     "amount": "1개",
+     "note": null,
+     "group": "그릇 1"
+    },
+    {
+     "name": "월계수잎",
+     "amount": "2장",
+     "note": null,
+     "group": "그릇 2(향신료)"
+    },
+    {
+     "name": "화자오(산초)",
+     "amount": "0.5g",
+     "note": null,
+     "group": "그릇 2(향신료)"
+    },
+    {
+     "name": "팔각",
+     "amount": "2개",
+     "note": null,
+     "group": "그릇 2(향신료)"
+    },
+    {
+     "name": "마른 고추",
+     "amount": "3개",
+     "note": null,
+     "group": "그릇 2(향신료)"
+    },
+    {
+     "name": "정향",
+     "amount": "3개",
+     "note": null,
+     "group": "그릇 2(향신료)"
+    },
+    {
+     "name": "감초",
+     "amount": "2쪽",
+     "note": null,
+     "group": "그릇 2(향신료)"
+    },
+    {
+     "name": "붉은 삭힌 두부(난루)",
+     "amount": "2조각",
+     "note": null,
+     "group": "그릇 3"
+    },
+    {
+     "name": "피셴 두반장",
+     "amount": "15g",
+     "note": null,
+     "group": "그릇 4"
+    },
+    {
+     "name": "얼음설탕",
+     "amount": "10g",
+     "note": null,
+     "group": "그릇 5"
+    },
+    {
+     "name": "화댜오주(사오싱주)",
+     "amount": "10g",
+     "note": null,
+     "group": "그릇 6"
+    },
+    {
+     "name": "백주(고량주)",
+     "amount": "10g",
+     "note": null,
+     "group": "그릇 6"
+    },
+    {
+     "name": "주허우장",
+     "amount": "50g",
+     "note": null,
+     "group": "그릇 7(소스)"
+    },
+    {
+     "name": "굴소스",
+     "amount": "20g",
+     "note": null,
+     "group": "그릇 7(소스)"
+    },
+    {
+     "name": "차슈장",
+     "amount": "20g",
+     "note": null,
+     "group": "그릇 7(소스)"
+    },
+    {
+     "name": "노추(진간장)",
+     "amount": "5g",
+     "note": null,
+     "group": "그릇 7(소스)"
+    },
+    {
+     "name": "생추(연한 간장)",
+     "amount": "60g",
+     "note": null,
+     "group": "그릇 7(소스)"
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "무, 감자",
+     "amount": "적당량",
+     "note": "선택",
+     "group": null
+    }
+   ],
+   "steps": [
+    "그릇 1~7의 부재료를 준비해요.",
+    "소고기는 자르지 않고 찬물에 넣어 센 불로 데치고, 물이 끓으면 건져요.",
+    "겉의 불순물을 씻어 내고 4cm 크기로 큼직하게 썰어 물기를 빼요.",
+    "센 불에서 팬을 달궈 기름을 두르고 그릇 1을 볶아 향을 내요.",
+    "중약불로 줄여 그릇 2(향신료)를 넣고 30초쯤 볶아요.",
+    "중약불에서 그릇 3(난루)을 넣고 뒤집개로 으깨요.",
+    "중약불에서 그릇 4(두반장)를 넣고 30초쯤 볶아요.",
+    "중약불에서 그릇 5(얼음설탕)를 넣고 녹을 때까지 볶아요.",
+    "중약불에서 소양지를 넣고 색이 날 때까지 볶아요.",
+    "센 불로 올려 팬 가장자리로 그릇 6(술)을 두르고 고기 겉이 살짝 그을릴 때까지 볶아요.",
+    "그릇 7(소스)을 붓고 작은 거품이 계속 올라오며 국물이 살짝 걸쭉해질 때까지 재빨리 볶아요.",
+    "전부 냄비나 압력솥에 옮기고 재료가 잠기도록 물을 부어요.",
+    "일반 냄비는 약한 불로 3시간, 압력솥은 40분 익혀요.",
+    "뚜껑을 열고 간을 봐요. 싱거우면 소금이나 생추를, 덜 달면 설탕을 더해요.",
+    "간을 맞춘 뒤 소양지를 먼저 건져요.",
+    "무나 감자를 넣는다면 껍질을 벗겨 2cm 두께로 썰어 냄비에 넣고 10~15분 끓여요(압력솥은 5분).",
+    "무, 감자를 건져 소양지와 함께 담아요.",
+    "국물을 체에 걸러 그릇에 끼얹어요."
+   ],
+   "tips": [
+    "압력솥을 쓸 때는 안전에 주의해요."
+   ],
+   "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/柱候牛腩/柱候牛腩.md",
+   "attribution": "HowToCook 「柱候牛腩」(Anduin2017/HowToCook, dishes/meat_dish/柱候牛腩/柱候牛腩.md), 퍼블릭 도메인(Unlicense) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "柱候牛腩",
+    "ingredients": [
+     "[主料] 牛腩 500-600g（首选坑腩，带筋的部位）",
+     "[碗 1] 姜 30g（切 1.5cm 小块）",
+     "[碗 1] 蒜半头",
+     "[碗 1] 小米辣 1 条",
+     "[碗 2 香料] 香叶 2 片",
+     "[碗 2 香料] 花椒 0.5g",
+     "[碗 2 香料] 八角 2 个",
+     "[碗 2 香料] 干辣椒 3 个",
+     "[碗 2 香料] 丁香 3 个",
+     "[碗 2 香料] 甘草 2 片",
+     "[碗 3-6] 南腐乳 2 块",
+     "[碗 3-6] 郫县豆瓣酱 15g",
+     "[碗 3-6] 冰糖 10g",
+     "[碗 3-6] 花雕酒 10g + 白酒 10g（另备白酒合计 20g）",
+     "[碗 7 酱料] 柱候酱 50g",
+     "[碗 7 酱料] 蚝油 20g",
+     "[碗 7 酱料] 叉烧酱 20g",
+     "[碗 7 酱料] 老抽 5g",
+     "[碗 7 酱料] 生抽 60g"
+    ],
+    "steps": [
+     "备好碗 1-7 辅料",
+     "牛肉不用切，冷水下锅，大火焯水，水沸腾时捞出",
+     "冲洗表面杂质后切成 4cm×4cm×4cm 大块，控干水",
+     "大火，热锅下油，倒入碗 1 炒香",
+     "中小火，倒入碗 2（香料），翻炒约 30 秒",
+     "中小火，放入碗 3（南乳），用锅铲压碎",
+     "中小火，放入碗 4（豆瓣酱），翻炒约 30 秒",
+     "中小火，放入碗 5（冰糖），炒至融化",
+     "中小火，下入牛腩，炒至上色",
+     "大火，沿锅边淋入碗 6（酒），炒至牛肉表面略微焦褐",
+     "倒入碗 7（酱料），快速翻炒至不停冒小气泡、汤汁略稠",
+     "全部转移至炖锅或高压锅，加水淹过食材",
+     "普通炖锅小火炖 3 小时；高压锅压 40 分钟",
+     "开盖调味：不够咸加盐或生抽，不够甜加糖",
+     "调好味道后先把牛腩捞出",
+     "如加萝卜土豆，削皮切 2cm 厚片入锅煮 10-15 分钟（高压锅加压 5 分钟）",
+     "捞出萝卜土豆和牛腩放一起",
+     "把汤汁过滤淋入碗中"
+    ]
+   }
+  },
+  {
+   "id": "hk-baizhuo-caixin",
+   "sourceKey": "HOWTOCOOK",
+   "country": "HK",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "바이줘 차이신(데친 채심 마늘 소스)",
+   "summary_ko": "소금과 기름을 넣은 끓는 물에 채심을 1분씩 데치고 마늘 소스를 끼얹는 광둥식 채소 요리예요.",
+   "servings": 2,
+   "course": "SIDE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "신선한 채심(차이신)",
+     "amount": "250g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "10g",
+     "note": "데치는 물용",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "5g",
+     "note": "데치는 물용",
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "4~5쪽",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "쥐똥고추",
+     "amount": "1~2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "생추(연한 간장)",
+     "amount": "5g",
+     "note": null,
+     "group": "소스"
+    },
+    {
+     "name": "굴소스",
+     "amount": "5g",
+     "note": null,
+     "group": "소스"
+    },
+    {
+     "name": "설탕",
+     "amount": "3g",
+     "note": null,
+     "group": "소스"
+    },
+    {
+     "name": "물",
+     "amount": "100g",
+     "note": null,
+     "group": "소스"
+    },
+    {
+     "name": "식용유",
+     "amount": "약간",
+     "note": "마늘 볶는 용",
+     "group": null
+    }
+   ],
+   "steps": [
+    "채심을 씻고 뿌리 쪽의 질기거나 억센 부분을 다듬어요. 줄기 겉껍질이 억세면 벗겨요.",
+    "마늘을 다져요.",
+    "소스를 섞어요: 생추 5g, 굴소스 5g, 설탕 3g, 물 100g.",
+    "물 500ml에 소금 5g과 식용유 10g을 넣어 끓여요.",
+    "채심 줄기 쪽만 먼저 끓는 물에 1분 데쳐 진한 초록색이 되면, 통째로 넣어 1분 더 데친 뒤 건져 접시에 가지런히 담아요.",
+    "작은 냄비에 기름을 중간 온도로 달궈 다진 마늘을 볶아 향을 내고 소스와 고추를 넣어 끓여요.",
+    "소스가 살짝 졸아 끓어오르면 10초쯤 뒤 채심 위에 끼얹어요."
+   ],
+   "tips": [
+    "채심은 반드시 싱싱한 걸 써요.",
+    "데치는 물에는 꼭 기름과 소금을 넣어요.",
+    "소스에 전분을 넣으면 채소에 잘 붙지만 맛이 조금 진해져요."
+   ],
+   "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/白灼菜心/白灼菜心.md",
+   "attribution": "HowToCook 「白灼菜心」(Anduin2017/HowToCook, dishes/vegetable_dish/白灼菜心/白灼菜心.md), 퍼블릭 도메인(Unlicense) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "白灼菜心",
+    "ingredients": [
+     "新鲜菜心 250g",
+     "食用油 10g",
+     "生抽 5g",
+     "蚝油 5g",
+     "盐、糖 5g（料汁用糖 3g）",
+     "清水 100g（料汁）",
+     "大蒜四五瓣",
+     "小米辣一两根"
+    ],
+    "steps": [
+     "菜心洗净，去除根部较硬或老的地方，可刮去根茎外层硬皮",
+     "大蒜切成蒜末",
+     "调料汁：生抽 5g、蚝油 5g、糖 3g、清水 100g",
+     "一锅 500ml 清水加 5g 盐和 10g 食用油烧开",
+     "菜心根茎先在沸水中烫 1 分钟至深绿，再整棵放入烫 1 分钟，捞起码盘",
+     "另起小锅，油五成热下蒜末爆香，倒入料汁、小米辣煮开",
+     "料汁稍收汁，煮沸后约十秒浇在菜心上"
+    ]
+   }
+  },
+  {
+   "id": "hk-qingzheng-luyu",
+   "sourceKey": "HOWTOCOOK",
+   "country": "HK",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "칭정 농어찜(광둥식 생선찜)",
+   "summary_ko": "농어를 센 불에 10분 쪄서 생선찜 간장을 두르고 뜨거운 기름을 끼얹는, 홍콩 해산물 식당의 기본 생선찜이에요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "농어",
+     "amount": "1마리",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "쪽파",
+     "amount": "3대",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "생강",
+     "amount": "1톨",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "10~15ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "생선찜 간장(정위츠유)",
+     "amount": "10~15ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "요리술",
+     "amount": "10~15ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "5~10g",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "생강은 채 썰고, 파 흰 부분은 토막 내고 초록 부분은 채 썰어 찬물에 담가 둬요.",
+    "농어를 씻어 물기를 닦고 양면에 칼집을 몇 군데 내요. 소금으로 문질러 진액을 씻어 낸 뒤, 소금 10g을 안팎에 고루 발라 10분 이상 재워요.",
+    "칼집을 더 내서 생선을 세워 찌면 고루 익어요(선택).",
+    "생선 배 속에 생강과 파 흰 부분을 넣고 몸통 위에도 절반을 뿌려요. 젓가락을 깔아 생선과 접시 사이를 띄워요.",
+    "물이 끓으면 생선을 넣어요.",
+    "센 불에서 10분 쪄요.",
+    "깨끗한 접시에 옮기고 생강과 파를 걷어 내요.",
+    "생선 위에 생선찜 간장 15ml를 둘러요.",
+    "생강채와 파채를 새로 올리고, 식용유 10ml를 뜨겁게 달궈 생선 위에 끼얹어요."
+   ],
+   "tips": [
+    "센 불에 찔 때는 10분 안쪽이 가장 좋아요.",
+    "젓가락으로 생선과 접시를 띄우면 비린내가 덜하고 고루 익어요.",
+    "원문 재료의 요리술은 조리법에 따로 나오지 않아요. 생선을 재울 때 조금 발라도 돼요."
+   ],
+   "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/清蒸鲈鱼/清蒸鲈鱼.md",
+   "attribution": "HowToCook 「清蒸鲈鱼」(Anduin2017/HowToCook, dishes/aquatic/清蒸鲈鱼/清蒸鲈鱼.md), 퍼블릭 도메인(Unlicense) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "清蒸鲈鱼",
+    "ingredients": [
+     "鲈鱼 一条",
+     "香葱 三根",
+     "姜 一块",
+     "食用油 10-15ml",
+     "蒸鱼豉油 10-15ml",
+     "料酒 10-15ml",
+     "食用盐 5-10g"
+    ],
+    "steps": [
+     "姜切丝，葱白切段、葱绿切丝，放入冷水浸泡备用",
+     "鲈鱼洗净擦干，两面划几刀，用盐洗掉粘液，再用 10g 盐抹遍内外，腌制 10 分钟以上",
+     "（可改刀让鱼立起来蒸，受热均匀）",
+     "鱼肚内塞姜和葱白，鱼身也撒上一半；用筷子将鱼与碟子隔开",
+     "水烧热后放入鱼",
+     "大火清蒸 10 分钟",
+     "换干净盘子，去除姜葱",
+     "鱼身浇上 15ml 蒸鱼豉油",
+     "重新撒上姜葱丝，烧热 10ml 食用油淋在鱼身即可"
+    ]
+   }
+  },
+  {
+   "id": "hk-chizhi-baishan",
+   "sourceKey": "HOWTOCOOK",
+   "country": "HK",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "두시 소스 장어찜(츠즈정바이산)",
+   "summary_ko": "홍콩 차찬텡과 주가에서 흔히 보는 요리로, 장어 토막에 두시·마늘 소스를 끼얹어 8~10분 쪄요.",
+   "servings": 1,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "민물장어(바이산)",
+     "amount": "250g",
+     "note": "내장 빼고 5cm 토막",
+     "group": null
+    },
+    {
+     "name": "더우치(두시)",
+     "amount": "1큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "2쪽",
+     "note": "다지기",
+     "group": null
+    },
+    {
+     "name": "생강",
+     "amount": "3쪽",
+     "note": "채 썰기",
+     "group": null
+    },
+    {
+     "name": "쪽파",
+     "amount": "1대",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "생추(연한 간장)",
+     "amount": "1.5큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "노추(진간장)",
+     "amount": "0.5작은술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "0.5작은술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "참기름",
+     "amount": "0.5작은술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "감자전분",
+     "amount": "1작은술",
+     "note": "선택",
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "1큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "홍고추",
+     "amount": "10g",
+     "note": "장식, 선택",
+     "group": null
+    }
+   ],
+   "steps": [
+    "장어 토막을 씻어 진액을 깨끗이 없애요. 소금 3g과 전분 1작은술로 살살 문질러 5분 두었다 씻어 내도 좋아요.",
+    "작은 그릇에 더우치, 다진 마늘, 생추, 노추, 설탕, 참기름, 물을 섞어 두시 소스를 만들어요.",
+    "내열 접시에 장어를 펼쳐 담고 생강채를 뿌린 뒤 두시 소스를 끼얹어요.",
+    "찜솥에 물 500ml를 끓여 접시를 넣고 중강불에서 8~10분, 살이 하얗게 될 때까지 쪄요.",
+    "꺼내서 파채와 고추채를 뿌리고, 원하면 뜨거운 참기름을 한 번 더 끼얹어 뜨거울 때 내요."
+   ],
+   "tips": [
+    "살아 있는 장어를 쓰면 더 연하고 신선해요.",
+    "너무 오래 찌면 살이 질겨져요.",
+    "고추나 XO소스를 더해도 좋고, 재울 때 쌀술을 조금 넣어도 돼요."
+   ],
+   "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/豉汁蒸白鱔/豉汁蒸白鱔.md",
+   "attribution": "HowToCook 「豉汁蒸白鱔」(Anduin2017/HowToCook, dishes/meat_dish/豉汁蒸白鱔/豉汁蒸白鱔.md), 퍼블릭 도메인(Unlicense) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "豉汁蒸白鱔",
+    "ingredients": [
+     "白鱔 250g（去内脏切约 5cm 段）",
+     "豆豉 1 汤匙",
+     "蒜头 2 瓣（剁碎）",
+     "姜 3 片（切丝）",
+     "葱 1 根",
+     "生抽 1.5 汤匙",
+     "老抽 0.5 茶匙",
+     "糖 0.5 茶匙",
+     "麻油 0.5 茶匙",
+     "生粉 1 茶匙（可选）",
+     "水 1 汤匙",
+     "红椒 10g（装饰，可选）"
+    ],
+    "steps": [
+     "冲洗白鱔段，确保无残留黏液；可选用 3g 盐和 1 茶匙生粉轻搓腌 5 分钟后冲净",
+     "小碗混合豆豉、蒜末、生抽、老抽、糖、麻油和水成豉汁",
+     "白鱔段平铺于耐热盘，撒姜丝，淋上豉汁",
+     "蒸锅加水 500ml 烧开，放入盘子，中大火蒸约 8-10 分钟至肉质变白",
+     "取出撒葱丝、红椒丝，可再淋热麻油，趁热上桌"
+    ]
+   }
+  },
+  {
+   "id": "hk-microwave-claypot-rice",
+   "sourceKey": "HOWTOCOOK",
+   "country": "HK",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "전자레인지 랍청 뽀짜이판(소시지 솥밥)",
+   "summary_ko": "홍콩 겨울 별미인 중국식 소시지(라창) 솥밥을 전자레인지로 15분 만에 만드는 간편 버전이에요.",
+   "servings": 1,
+   "course": "RICE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "쌀",
+     "amount": "200ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "400ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "라창(중국식 소시지)",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "당근",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "푸른 채소",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "5g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "15ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "생추(연한 간장)",
+     "amount": "10ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "쪽파",
+     "amount": "1대",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "쌀을 씻어 밥그릇(전자레인지용 큰 그릇)에 담고 물 400ml를 부어 뚜껑을 덮어요.",
+    "전자레인지 강으로 6분 돌려요. 그동안 소시지와 당근을 저미고 쪽파를 송송 썰어요. 다른 그릇에 채소, 당근, 식용유 10ml, 소금 5g을 담고, 작은 그릇에는 생추 10ml와 식용유 5ml를 담아요.",
+    "밥을 꺼내(80%쯤 익은 상태) 소시지를 올리고 강으로 2분 더 돌려요.",
+    "채소 그릇을 강으로 4~5분 돌려요.",
+    "밥 위에 채소를 올리고 달걀을 깨 넣어 강으로 40~60초 돌려요.",
+    "양념 그릇을 강으로 30초 돌려요.",
+    "데운 간장을 밥 위에 두르고 쪽파를 뿌리면 완성이에요."
+   ],
+   "tips": [],
+   "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/staple/微波炉腊肠煲仔饭/微波炉腊肠煲仔饭.md",
+   "attribution": "HowToCook 「微波炉腊肠煲仔饭」(Anduin2017/HowToCook, dishes/staple/微波炉腊肠煲仔饭/微波炉腊肠煲仔饭.md), 퍼블릭 도메인(Unlicense) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "微波炉腊肠煲仔饭",
+    "ingredients": [
+     "[原料] 米 200 ml",
+     "[原料] 腊肠 1 根",
+     "[原料] 鸡蛋 1 个",
+     "[原料] 红萝卜 1 个",
+     "[原料] 青菜 适量",
+     "[原料] 盐 5 g",
+     "[原料] 油 15 ml",
+     "[原料] 生抽 10 ml",
+     "[原料] 香葱 1 颗"
+    ],
+    "steps": [
+     "米淘净倒入饭碗，加 400ml 水，盖上盖",
+     "高火 6 分钟；期间切腊肠、红萝卜片、葱花，青菜碗中放青菜、红萝卜、10 ml 油、5 g 盐；小碗中倒 10 ml 生抽、5 ml 油",
+     "取出（米饭约八分熟），摆入腊肠片，高火 2 分钟",
+     "青菜碗高火 4-5 分钟",
+     "饭上摆好青菜，磕入鸡蛋，高火 40-60 秒",
+     "小碗酱汁高火 30 秒",
+     "淋上叮热的生抽，撒葱花即可"
+    ]
+   }
+  },
+  {
+   "id": "hk-pidan-shourou-zhou",
+   "sourceKey": "HOWTOCOOK",
+   "country": "HK",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "피단 수육 죽(피단서우러우저우)",
+   "summary_ko": "홍콩 죽 가게의 대표 메뉴로, 피단과 살코기를 넣어 전기밥솥 죽 모드로 끓여요.",
+   "servings": null,
+   "course": "RICE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "마실 물",
+     "amount": "1L",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "피단(삭힌 오리알)",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "돼지고기 살코기",
+     "amount": "100g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "쌀",
+     "amount": "150ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "쪽파",
+     "amount": "1대",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "고수",
+     "amount": "1포기",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양상추",
+     "amount": "4장",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "생강",
+     "amount": "엄지 한 마디",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "간장",
+     "amount": "5ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "굴소스",
+     "amount": "5ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "2g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "후춧가루",
+     "amount": "1g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "10ml",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "쌀을 씻어 전기밥솥 내솥에 담고 물 1L를 부어요.",
+    "살코기를 씻어 물기를 말리고 식용유 10ml를 넣어 주무른 뒤 내솥에 넣어요.",
+    "피단 껍데기를 벗겨 흰자는 다지고 노른자는 으깨 내솥에 넣어요.",
+    "생강은 껍질을 벗겨 채 썰어 내솥에 넣어요.",
+    "쪽파, 고수, 양상추는 각각 다져 둬요.",
+    "간장, 굴소스, 소금, 후춧가루를 섞어 양념장을 만들어요.",
+    "전기밥솥 죽 모드로 끓여요.",
+    "양상추를 뜨거운 물에 한 번 데친 뒤 고명, 양념장과 함께 죽에 넣어 고루 섞어요."
+   ],
+   "tips": [
+    "아침으로 먹으려면 전날 밤에 재료를 넣어 두고 보온 모드로 다음 날까지 두면 돼요."
+   ],
+   "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/soup/皮蛋瘦肉粥.md",
+   "attribution": "HowToCook 「皮蛋瘦肉粥」(Anduin2017/HowToCook, dishes/soup/皮蛋瘦肉粥.md), 퍼블릭 도메인(Unlicense) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "皮蛋瘦肉粥",
+    "ingredients": [
+     "饮用水 1 升",
+     "皮蛋 2 颗",
+     "瘦肉 100g",
+     "大米 150ml",
+     "小葱 1 棵",
+     "香菜 1 棵",
+     "生菜 4 叶",
+     "生姜 1 拇指块",
+     "酱油 5 ml",
+     "蚝油 5 ml",
+     "盐 2g",
+     "胡椒粉 1g",
+     "食用油 10ml"
+    ],
+    "steps": [
+     "大米洗净放入电饭锅内胆，加入 1 升饮用水",
+     "瘦肉洗净晾干，加入 10ml 食用油揉匀，放入内胆",
+     "皮蛋去壳切开，蛋白切碎、蛋黄揉碎，放入内胆",
+     "生姜削皮切丝，放入内胆",
+     "小葱、香菜、生菜分别切碎备用",
+     "酱油、蚝油、盐、胡椒粉搅匀成酱料",
+     "电饭锅煮粥模式煮熟",
+     "生菜过一次热水，与配料、酱料一同加入粥中搅匀"
+    ]
+   }
+  },
+  {
+   "id": "hk-roast-duck",
+   "sourceKey": "WIKIBOOKS",
+   "country": "HK",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "광둥식 로스트 덕·거위(사오야/사오어)",
+   "summary_ko": "오리(또는 거위)에 마리네이드를 발라 하룻밤 냉장고에서 말린 뒤, 온도를 바꿔 가며 굽는 광둥식 통구이예요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "연한 간장",
+     "amount": "2큰술",
+     "note": null,
+     "group": "마리네이드"
+    },
+    {
+     "name": "진간장",
+     "amount": "2큰술",
+     "note": "선택",
+     "group": "마리네이드"
+    },
+    {
+     "name": "화이트와인, 셰리 또는 중국 요리술",
+     "amount": "2컵(450ml)",
+     "note": null,
+     "group": "마리네이드"
+    },
+    {
+     "name": "오향분",
+     "amount": "1작은술",
+     "note": null,
+     "group": "마리네이드"
+    },
+    {
+     "name": "해선장",
+     "amount": "2큰술",
+     "note": null,
+     "group": "글레이즈"
+    },
+    {
+     "name": "진간장",
+     "amount": "2큰술",
+     "note": null,
+     "group": "글레이즈"
+    },
+    {
+     "name": "오리 또는 거위",
+     "amount": "1마리(1.3~2.6kg)",
+     "note": null,
+     "group": "오리"
+    },
+    {
+     "name": "쪽파",
+     "amount": "3대",
+     "note": "또는 양파 1개",
+     "group": "오리"
+    },
+    {
+     "name": "물",
+     "amount": "1.5~2.5cm 높이",
+     "note": "기름받이용",
+     "group": null
+    }
+   ],
+   "steps": [
+    "마리네이드 재료를 모두 섞고, 글레이즈 재료도 따로 섞어요.",
+    "오리 안팎에 마리네이드를 고루 발라요.",
+    "오리 배 속에 글레이즈를 조금 발라요.",
+    "뚜껑 없는 용기에 망을 놓고 오리 가슴이 위로 가게 올려 하룻밤 냉장고에 둬요.",
+    "오븐을 220°C로 예열해요.",
+    "로스팅 팬에 물을 1.5~2.5cm 높이로 부어 기름을 받아요.",
+    "쪽파를 배 속에 넣고 팬 위 망에 오리를 올려 15분 구워요.",
+    "오리를 뒤집어 가슴이 위로 가게 하고 15분 더 구워요.",
+    "오븐을 190°C로 낮추고 허벅지 가장 두꺼운 곳(뼈에 닿지 않게)의 속 온도가 82°C 이상이 될 때까지 구워요.",
+    "글레이즈를 바르고 오븐 온도를 다시 올려 10분쯤 더 구워요.",
+    "썰어서 내요."
+   ],
+   "tips": [
+    "마지막에 온도를 다시 올릴 때 원문은 \"450°F (200°C)\"라고 적었는데, 450°F는 약 230°C예요."
+   ],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Cantonese_Roast_Duck",
+   "attribution": "Wikibooks 「Cookbook:Cantonese_Roast_Duck」 기여자(편집 기록: https://en.wikibooks.org/wiki/Cookbook:Cantonese_Roast_Duck?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Cantonese Roast Duck · 燒鴨\\燒鵝",
+    "ingredients": [
+     "[Marinade] 2 Tbsp light soy sauce",
+     "[Marinade] 2 Tbsp dark soy sauce (optional)",
+     "[Marinade] 2 cups (450 ml) white wine, sherry, or Chinese cooking wine",
+     "[Marinade] 1 tsp Chinese five spice powder",
+     "[Glaze] 2 Tbsp Hoisin sauce",
+     "[Glaze] 2 Tbsp dark soy sauce",
+     "[Duck] 3–6 lb (1.3–2.6 kg) whole duck or goose",
+     "[Duck] 3 green onions or 1 onion"
+    ],
+    "steps": [
+     "Mix all marinade ingredients together. Mix all glaze ingredients together.",
+     "Brush the marinade all over the duck, inside and outside.",
+     "Brush some glaze inside the duck cavity.",
+     "Sit duck breast-up on a rack in an open container and chill overnight.",
+     "Preheat oven to 450°F (220°C).",
+     "Put ½–1 inch of water in a roasting pan to catch the grease.",
+     "Place green onions inside the cavity; place duck on a rack in the pan and roast 15 minutes.",
+     "Turn the duck breast-up and roast another 15 minutes.",
+     "Turn oven to 375°F (190°C) and roast until internal temperature reaches at least 180°F (thickest part of the thigh, not touching bone).",
+     "Brush with glaze, turn oven back up and roast about 10 minutes.",
+     "Carve and serve."
+    ]
+   }
+  },
+  {
+   "id": "hk-crispy-fried-chicken",
+   "sourceKey": "WIKIBOOKS",
+   "country": "HK",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "광둥식 크리스피 통닭(자쯔지)",
+   "summary_ko": "오향 국물에 닭을 은근히 익히고 식초·설탕 시럽을 발라 말린 뒤 튀기는 광둥식 통닭이에요. 새우칩과 화자오 소금을 곁들여요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "소금",
+     "amount": "1큰술",
+     "note": null,
+     "group": "화자오 소금"
+    },
+    {
+     "name": "화자오(쓰촨 산초)",
+     "amount": "3큰술",
+     "note": null,
+     "group": "화자오 소금"
+    },
+    {
+     "name": "MSG(조미료)",
+     "amount": "1큰술",
+     "note": null,
+     "group": "화자오 소금"
+    },
+    {
+     "name": "닭",
+     "amount": "1마리",
+     "note": "작은 것",
+     "group": "닭"
+    },
+    {
+     "name": "오향분",
+     "amount": "2큰술",
+     "note": null,
+     "group": "닭"
+    },
+    {
+     "name": "생강",
+     "amount": "3쪽",
+     "note": "으깨기",
+     "group": "닭"
+    },
+    {
+     "name": "쪽파",
+     "amount": "2대",
+     "note": null,
+     "group": "닭"
+    },
+    {
+     "name": "물",
+     "amount": "닭이 잠길 만큼",
+     "note": null,
+     "group": "닭"
+    },
+    {
+     "name": "식초",
+     "amount": "3큰술",
+     "note": null,
+     "group": "시럽"
+    },
+    {
+     "name": "설탕",
+     "amount": "1/4컵(60ml)",
+     "note": null,
+     "group": "시럽"
+    },
+    {
+     "name": "식용유",
+     "amount": "4컵(960ml)",
+     "note": "튀김기에 맞게",
+     "group": "튀김"
+    },
+    {
+     "name": "새우칩",
+     "amount": "적당량",
+     "note": null,
+     "group": "튀김"
+    }
+   ],
+   "steps": [
+    "화자오 소금: 소금과 화자오를 중약불에서 연기가 살짝 날 때까지 볶아 곱게 간 뒤 조미료를 섞어요.",
+    "닭을 손질하고 내장을 버려요. 냄비에 물을 끓여요.",
+    "오향분, 생강, 쪽파를 면포에 싸서 물에 넣고 15분 끓여요.",
+    "닭을 넣고 불을 줄여 20분 은근히 익혀요.",
+    "건져서 물기를 닦고 바람에 조금 말려요.",
+    "식초와 설탕을 데워 시럽을 만들고 닭 안팎에 발라요.",
+    "바람이 통하는 곳에서 닭을 아주 바싹 말려요.",
+    "기름을 175°C로 달구고 한 면에 10분씩, 갈색이 될 때까지 튀겨요.",
+    "칼로 2.5×5cm 크기로 토막 내요.",
+    "새우칩을 튀겨 소금을 뿌려요.",
+    "새우칩과 화자오 소금을 곁들여 내요."
+   ],
+   "tips": [
+    "은근히 익히는 온도는 70~80°C 정도로, 끓이는 것보다 낮아요. 펄펄 끓이면 살이 질겨져요.",
+    "껍질을 두 번 말리는 게 바삭함의 비결이에요. 전날 해 둬도 돼요.",
+    "기름이 너무 차가우면 설탕이 캐러멜화되지 않고, 너무 뜨거우면 타요.",
+    "웍은 쉽게 기울어 뜨거운 기름이 쏟아질 수 있으니 조심해요."
+   ],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Cantonese_Crispy_Fried_Chicken",
+   "attribution": "Wikibooks 「Cookbook:Cantonese_Crispy_Fried_Chicken」 기여자(편집 기록: https://en.wikibooks.org/wiki/Cookbook:Cantonese_Crispy_Fried_Chicken?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Cantonese Crispy Fried Chicken",
+    "ingredients": [
+     "[Pepper salt] 1 Tbsp salt",
+     "[Pepper salt] 3 Tbsp Sichuan peppercorns (花椒)",
+     "[Pepper salt] 1 Tbsp ajinomoto seasoning (味の素)",
+     "[Chicken] 1 whole chicken (small)",
+     "[Chicken] 2 Tbsp Chinese five-spice powder (五香粉)",
+     "[Chicken] 3 slices ginger, crushed",
+     "[Chicken] 2 scallions",
+     "[Chicken] Water to poach",
+     "[Glaze] 3 Tbsp vinegar",
+     "[Glaze] ¼ cup sugar",
+     "[For frying] 4 cups oil (or enough for deep fryer)",
+     "[For frying] Prawn crackers / shrimp chips"
+    ],
+    "steps": [
+     "Pepper salt: heat salt and peppercorns on medium-low until it barely smokes; grind; mix in ajinomoto.",
+     "Clean chicken, discard giblets. Bring water to a boil.",
+     "Tie five-spice, ginger and scallions in a cloth, add to water and simmer 15 minutes.",
+     "Add chicken, reduce heat, gently poach 20 minutes.",
+     "Remove, pat dry and air dry a little.",
+     "Heat vinegar and sugar to a syrup; coat chicken inside and out.",
+     "Let chicken dry in a breeze until very dry.",
+     "Heat oil to 350°F (175°C); deep fry about 10 minutes per side until brown.",
+     "Chop into 1 × 2-inch pieces with a cleaver.",
+     "Fry the shrimp chips, sprinkle with salt.",
+     "Serve with shrimp chips and pepper salt on the side."
+    ]
+   }
+  },
+  {
+   "id": "hk-congee",
+   "sourceKey": "WIKIBOOKS",
+   "country": "HK",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "광둥식 흰죽(저우)",
+   "summary_ko": "쌀을 물이나 닭 육수에 2시간 가까이 끓여 곱게 퍼지게 만든 흰죽이에요. 고명을 얹거나 생선·고기를 넣어 즐겨요.",
+   "servings": 4,
+   "course": "RICE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "단립종 쌀",
+     "amount": "220g",
+     "note": "씻어서 물기 빼기",
+     "group": "죽"
+    },
+    {
+     "name": "물 또는 닭 육수",
+     "amount": "2.5L",
+     "note": null,
+     "group": "죽"
+    },
+    {
+     "name": "연한 간장, 참기름, 백후춧가루",
+     "amount": "적당량",
+     "note": "간 맞추기",
+     "group": "죽"
+    },
+    {
+     "name": "쪽파",
+     "amount": "3대",
+     "note": "송송 썰기",
+     "group": "고명"
+    },
+    {
+     "name": "다진 고수 잎",
+     "amount": "4큰술",
+     "note": null,
+     "group": "고명"
+    },
+    {
+     "name": "볶은 참깨",
+     "amount": "2큰술",
+     "note": null,
+     "group": "고명"
+    },
+    {
+     "name": "생강",
+     "amount": "30g",
+     "note": "저미기",
+     "group": "고명"
+    }
+   ],
+   "steps": [
+    "냄비에 쌀과 육수(또는 물)를 넣고 끓여요.",
+    "불을 약하게 줄여 쌀이 곱게 퍼질 때까지 1시간 45분~2시간 끓여요.",
+    "간장과 참기름을 넣고 백후춧가루로 간해요.",
+    "취향대로 고명을 올려요."
+   ],
+   "tips": [
+    "쌀을 너무 많이 씻으면 죽이 잘 엉기지 않아요.",
+    "육수 대신 닭 뼈나 데친 돼지 뼈를 넣고 끓여도 돼요.",
+    "아주 뜨거운 흰죽에 얇게 썬 생선, 돼지 살코기, 돼지 간, 소고기, 닭고기를 넣어 익혀 먹을 수 있어요.",
+    "전통적으로 간장 볶음면이나 유탸오(중국식 꽈배기)를 곁들여 아침으로 먹어요."
+   ],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Chinese_Rice_Porridge_(Congee)",
+   "attribution": "Wikibooks 「Cookbook:Chinese_Rice_Porridge_(Congee)」 기여자(편집 기록: https://en.wikibooks.org/wiki/Cookbook:Chinese_Rice_Porridge_(Congee)?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Chinese Rice Porridge (Congee)",
+    "ingredients": [
+     "[Base] 220 g (7.75 oz) round rice, washed and drained",
+     "[Base] 2.5 L (10½ cups) water or chicken broth",
+     "[Base] Light soy sauce, sesame oil, white pepper to taste",
+     "[Garnish] 3 spring onions, chopped",
+     "[Garnish] 4 tbsp chopped coriander leaves",
+     "[Garnish] 2 tbsp toasted sesame seeds",
+     "[Garnish] 30 g sliced ginger"
+    ],
+    "steps": [
+     "Put the rice in a pan with the broth or water. Bring to a boil.",
+     "Turn down the heat and leave on low for 1 hour 45 minutes to 2 hours, until the rice has turned into a mash.",
+     "Add soy sauce and sesame oil and flavor with white pepper.",
+     "Add the toppings according to preference."
+    ]
+   }
+  },
+  {
+   "id": "hk-char-siu",
+   "sourceKey": "WIKIBOOKS",
+   "country": "HK",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 출처 URL(차슈)",
+   "title_ko": null,
+   "summary_ko": null,
+   "servings": null,
+   "course": null,
+   "category": null,
+   "adultOnly": null,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Char_Siu_(Chinese_BBQ_pork)",
+   "attribution": "Wikibooks 「Cookbook:Char_Siu_(Chinese_BBQ_pork)」 기여자(편집 기록: https://en.wikibooks.org/wiki/Cookbook:Char_Siu_(Chinese_BBQ_pork)?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Char Siu (Chinese BBQ pork) · 叉燒",
+    "ingredients": [
+     "1 kg (2.25 lbs) pork shoulder",
+     "2 tbsp dark soy sauce",
+     "2 tbsp light soy sauce",
+     "2 tbsp oyster sauce",
+     "2 tbsp Shaoxing rice wine",
+     "2 tbsp clear honey",
+     "4 tbsp hoisin sauce",
+     "½ tsp five spice"
+    ],
+    "steps": [
+     "Slice the meat into strips about 1 inch (2.5 cm) wide by 6 inches (15 cm) long.",
+     "Pierce the pork all over thoroughly with a fork.",
+     "Mix all other ingredients together to make a marinade.",
+     "Place pork strips in a tray and cover with marinade. Ensure strips are covered completely.",
+     "Cover tightly with cling film and refrigerate for several hours (8–24 hours is preferable).",
+     "Preheat the oven to 230°C or 420°F and place a foil-lined pan in the bottom to catch drippings.",
+     "Hang the meat on hooks in the oven or lay them on a rack (in two or three batches if needed).",
+     "Roast for 20 minutes, until cooked through. Baste at least twice; the pork should turn golden-red.",
+     "Allow to cool while still hanging, or on a wire rack.",
+     "Cover and refrigerate until needed."
+    ]
+   }
+  },
+  {
+   "id": "hk-pigs-trotters-ginger",
+   "sourceKey": "WIKIBOOKS",
+   "country": "HK",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 출처 URL(돼지족 생강 식초 조림)",
+   "title_ko": null,
+   "summary_ko": null,
+   "servings": null,
+   "course": null,
+   "category": null,
+   "adultOnly": null,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Pig%27s_Trotters_and_Ginger_Vinegar_Stew",
+   "attribution": "Wikibooks 「Cookbook:Pig's_Trotters_and_Ginger_Vinegar_Stew」 기여자(편집 기록: https://en.wikibooks.org/wiki/Cookbook:Pig%27s_Trotters_and_Ginger_Vinegar_Stew?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Pig's Trotters and Ginger Vinegar Stew",
+    "ingredients": [
+     "4 pig's trotters",
+     "12 large eggs",
+     "500 g ginger root",
+     "Enough sweet black vinegar to cover the other ingredients",
+     "Oil, salt"
+    ],
+    "steps": [
+     "Hard boil the eggs, refresh and set aside to cool.",
+     "Wash, peel and thickly slice the ginger; bruise with the flat of a knife.",
+     "Fry the ginger at high heat with oil and salt for about 5 minutes. Set aside.",
+     "Remove hair from the trotters (singe and scrape).",
+     "Blanch the trotters until the skin tightens; refresh in cold water and drain.",
+     "Section the trotters across the joints and then lengthwise.",
+     "Rub with salt and brown in a hot pan or wok in their own fat.",
+     "Put ginger and trotters into an earthenware pot, add the sweet vinegar, bring to a boil and simmer ~20 minutes.",
+     "Peel the eggs, add them and simmer 10 more minutes.",
+     "Set aside for a day, warming and cooling three times; the stew sets into a jelly."
+    ]
+   }
+  },
+  {
+   "id": "hk-seafood-noodles",
+   "sourceKey": "WIKIBOOKS",
+   "country": "HK",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 출처 URL(해산물 볶음면)",
+   "title_ko": null,
+   "summary_ko": null,
+   "servings": null,
+   "course": null,
+   "category": null,
+   "adultOnly": null,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Stir_Fried_Seafood_with_Noodles",
+   "attribution": "Wikibooks 「Cookbook:Stir_Fried_Seafood_with_Noodles」 기여자(편집 기록: https://en.wikibooks.org/wiki/Cookbook:Stir_Fried_Seafood_with_Noodles?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Stir Fried Seafood with Noodles",
+    "ingredients": [
+     "1 pack (500 g) Hong Kong-style egg noodles, rehydrated and boiled if needed",
+     "2 tbsp oil",
+     "2 cloves garlic, crushed",
+     "5 fishballs, cut into 1 cm pieces",
+     "200 g shrimp, shells removed",
+     "100 g cabbage, bite-sized",
+     "2 scallions, 1 cm pieces",
+     "150 g bean sprouts, rinsed in hot water",
+     "2 tbsp light soy sauce",
+     "1 tbsp salt",
+     "1 tbsp sugar",
+     "1 tbsp pepper",
+     "2 tbsp fried onion"
+    ],
+    "steps": [
+     "Heat oil in a non-stick pan, add garlic and fry ~10 seconds until golden.",
+     "Add fishball and shrimp; stir fry until they just begin to change color.",
+     "Add cabbage and scallion; stir fry until hot.",
+     "Add the noodles; stir fry until hot.",
+     "Add bean sprouts, soy sauce, salt, sugar and pepper; mix well and stir fry without over-wilting the sprouts.",
+     "Serve immediately with fried onion."
+    ]
+   }
+  },
+  {
+   "id": "hk-pineapple-bun",
+   "sourceKey": "WIKIBOOKS_ZH",
+   "country": "HK",
+   "skip": true,
+   "skipReason": "재료 분량 없음(제빵이라 분량 없이 따라 할 수 없음)",
+   "title_ko": null,
+   "summary_ko": null,
+   "servings": null,
+   "course": null,
+   "category": null,
+   "adultOnly": null,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://zh.wikibooks.org/wiki/食譜/菠蘿包",
+   "attribution": "維基教科書 「食譜/菠蘿包」 기여자(편집 기록: https://zh.wikibooks.org/wiki/食譜/菠蘿包?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "菠蘿包 / 菠蘿油",
+    "ingredients": [
+     "[菠蘿包本體] 高筋麵粉",
+     "[菠蘿包本體] 低筋麵粉",
+     "[菠蘿包本體] 糖",
+     "[菠蘿包本體] 鹽",
+     "[菠蘿包本體] 酵母",
+     "[菠蘿包本體] 蛋",
+     "[菠蘿包本體] 牛奶",
+     "[菠蘿包本體] 無鹽牛油",
+     "[菠蘿脆皮] 無鹽牛油",
+     "[菠蘿脆皮] 糖",
+     "[菠蘿脆皮] 低筋麵粉",
+     "[菠蘿脆皮] 奶粉",
+     "[菠蘿脆皮] 泡打粉/蘇打粉",
+     "[菠蘿脆皮] 蛋",
+     "[菠蘿脆皮] 雲呢拿"
+    ],
+    "steps": [
+     "菠蘿皮：無鹽牛油和糖拌勻；低筋麵粉、奶粉、泡打粉混合，依序加入蛋液和牛油糖液及雲呢拿，等分滾圓放進雪櫃",
+     "麵團：全蛋打散，高、低筋麵粉與蛋液混合，牛奶分次加入（留約 15cc），同一方向攪拌，蓋保鮮膜冷藏 60 分鐘（水合）",
+     "取出加入糖和鹽，酵母與剩餘牛奶拌勻倒入，最後加融化無鹽牛油揉至三光、可拉出薄膜",
+     "滾圓收口朝下，醒 60 分鐘；排氣、分割，中間發酵 20 分鐘",
+     "菠蘿皮壓平包住麵團（收口朝下），排上烤盤最後發酵 1 小時",
+     "烤箱 180 度預熱，表面刷蛋液，烤 10 分鐘，轉向再烤 5 分鐘",
+     "出爐敲一下烤盤，移至涼架",
+     "趁熱夾入冰涼牛油片即為菠蘿油"
+    ]
+   }
+  },
+  {
+   "id": "hk-char-siu-bao",
+   "sourceKey": "WIKIBOOKS_ZH",
+   "country": "HK",
+   "skip": true,
+   "skipReason": "재료 분량 없음(반죽 분량 없이 따라 할 수 없음)",
+   "title_ko": null,
+   "summary_ko": null,
+   "servings": null,
+   "course": null,
+   "category": null,
+   "adultOnly": null,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://zh.wikibooks.org/wiki/食譜/叉燒包",
+   "attribution": "維基教科書 「食譜/叉燒包」 기여자(편집 기록: https://zh.wikibooks.org/wiki/食譜/叉燒包?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "叉燒包",
+    "ingredients": [
+     "[麵皮] 低筋麵粉",
+     "[麵皮] 酵母",
+     "[麵皮] 鹽",
+     "[麵皮] 糖（讓麵團減筋）",
+     "[麵皮] 泡打粉",
+     "[麵皮] 水",
+     "[麵皮] 豬油",
+     "[餡料] 叉燒肉",
+     "[餡料] 洋蔥",
+     "[餡料] 水",
+     "[餡料] 細砂糖",
+     "[餡料] 蠔油",
+     "[餡料] 玉米粉/太白粉"
+    ],
+    "steps": [
+     "叉燒切丁；玉米粉和太白粉加水調勻",
+     "熱油鍋下洋蔥、叉燒，依序下砂糖和蠔油，起鍋前沿鍋邊倒入粉水勾芡，攪成濃稠後放涼",
+     "麵皮材料在乾粉狀態先拌勻，水分次加入揉成團，醒 1 小時 30 分",
+     "擠出空氣壓平，撒乾麵粉約 25 克，揉至光滑無氣泡",
+     "分成 6-8 等份，滾圓收口朝下靜置 10 分鐘",
+     "擀成中間厚邊緣薄的圓皮，包入餡料，收口朝上稍擰",
+     "墊上方形白報紙排入蒸籠，水滾後大火蒸約 10-15 分鐘"
+    ]
+   }
+  },
+  {
+   "id": "hk-egg-waffle",
+   "sourceKey": "WIKIBOOKS_ZH",
+   "country": "HK",
+   "skip": true,
+   "skipReason": "재료 분량 없음(반죽 분량 없이 따라 할 수 없음)",
+   "title_ko": null,
+   "summary_ko": null,
+   "servings": null,
+   "course": null,
+   "category": null,
+   "adultOnly": null,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://zh.wikibooks.org/wiki/食譜/雞蛋仔",
+   "attribution": "維基教科書 「食譜/雞蛋仔」 기여자(편집 기록: https://zh.wikibooks.org/wiki/食譜/雞蛋仔?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "雞蛋仔",
+    "ingredients": [
+     "雞蛋",
+     "細砂糖",
+     "牛奶",
+     "低筋麵粉",
+     "木薯粉",
+     "吉士粉",
+     "泡打粉",
+     "融化無鹽奶油",
+     "雲尼拿籽"
+    ],
+    "steps": [
+     "粉類混合過篩備用",
+     "雞蛋和細砂糖攪拌均勻，加入牛奶拌勻",
+     "倒入篩過的粉攪拌至光滑無顆粒，再加入融化無鹽奶油、少許雲尼拿籽",
+     "蓋保鮮膜冷藏 30 分鐘以上",
+     "模具刷油（推薦植物奶油），大火加熱 2 分鐘以上後轉中小火",
+     "倒入麵糊單面約 9 分滿，幾秒後蓋上壓緊，翻面並平均搖一圈",
+     "翻回第一面烤約 2 分鐘，再翻至另一面 2 分鐘",
+     "立起放在網架上放涼，保持脆度"
+    ]
+   }
+  },
+  {
+   "id": "hk-wife-cake",
+   "sourceKey": "WIKIBOOKS_ZH",
+   "country": "HK",
+   "skip": true,
+   "skipReason": "재료 분량 없음(제과라 분량 없이 따라 할 수 없음)",
+   "title_ko": null,
+   "summary_ko": null,
+   "servings": null,
+   "course": null,
+   "category": null,
+   "adultOnly": null,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://zh.wikibooks.org/wiki/食谱/老婆饼",
+   "attribution": "維基教科書 「食谱/老婆饼」 기여자(편집 기록: https://zh.wikibooks.org/wiki/食谱/老婆饼?action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "zh",
+    "title": "老婆餅（冬蓉酥）",
+    "ingredients": [
+     "[水油皮] 中筋麵粉",
+     "[水油皮] 糖粉",
+     "[水油皮] 水",
+     "[水油皮] 豬油",
+     "[油酥皮] 低筋麵粉",
+     "[油酥皮] 花生油",
+     "[餡料] 糖冬瓜",
+     "[餡料] 白芝麻",
+     "[餡料] 椰絲",
+     "[餡料] 糖（可減少或不加）",
+     "[餡料] 鹽",
+     "[餡料] 豬油",
+     "[餡料] 水",
+     "[餡料] 糯米麵粉"
+    ],
+    "steps": [
+     "糖冬瓜切碎；椰絲和芝麻分別乾炒；依序放入豬油、鹽、糖冬瓜、椰絲、芝麻，篩入糯米麵粉拌勻（可加水調濕潤度），冷藏備用",
+     "水油皮材料揉成團；油酥皮材料揉合",
+     "兩個麵團各靜置約 20 分鐘",
+     "均分成小球（約 10 克），水油皮壓平包住油酥皮",
+     "擀成長條捲起再擀開，重複 3 次，最後擀成圓形",
+     "包餡、刷蛋黃液、劃兩道，灑少許芝麻",
+     "上下火 180 度烤約 15 分鐘，表面略澎時將烤盤裡外調換再烤 15 分鐘"
+    ]
+   }
+  }
+ ]
+}

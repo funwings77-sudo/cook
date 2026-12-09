@@ -775,6 +775,81 @@ def apply_commons(recipes: list[dict]) -> int:
     return n
 
 
+def docs_records(taken: set[str]) -> tuple[list[dict], list[dict]]:
+    """나라별 출처 문서(docs/recipe-sources)에 실린 레시피를 솥담이 옮긴 것(extra/docs_ko/*.json — {sources, recipes}).
+    이미 있는 레시피와 이름이 같으면 뺀다. (레시피, 새 출처 목록)"""
+    folder = os.path.join(EXTRA, "docs_ko")
+    if not os.path.isdir(folder):
+        return [], []
+    known = {"WIKIBOOKS": WIKIBOOKS, "USDA": USDA, "BASED": None}
+    metas: dict[str, dict] = OrderedDict()
+    recs, seen = [], set(taken)
+    for fn in sorted(os.listdir(folder)):
+        if not fn.endswith(".json") or fn.startswith("_"):
+            continue
+        data = json.load(open(os.path.join(folder, fn), encoding="utf-8"))
+        local = {}
+        for s in data.get("sources") or []:
+            key = re.sub(r"[^A-Z0-9_]", "_", (s.get("key") or "").upper())[:30]
+            if not key or s.get("kind") not in ("PUBLIC_DOMAIN", "OPEN_LICENSE", "PUBLIC_DATA"):
+                continue
+            if key in known and known[key] is not None:
+                local[s["key"]] = known[key]
+                continue
+            m = OrderedDict([("key", key), ("kind", s["kind"]), ("name", (s.get("name") or key)[:120]), ("url", s.get("url")),
+                             ("license", (s.get("license") or "")[:200]), ("attribution", (s.get("attribution") or "")[:400])])
+            metas.setdefault(key, m)
+            local[s["key"]] = metas[key]
+        for d in data.get("recipes") or []:
+            meta = local.get(d.get("sourceKey"))
+            if d.get("skip") or not meta or not d.get("title_ko"):
+                continue
+            if norm(d["title_ko"]) in seen:
+                continue
+            ings = []
+            for i in d.get("ingredients") or []:
+                name = (i.get("name") or "").strip()
+                if not name:
+                    continue
+                amt = (i.get("amount") or "").strip() or None
+                ings.append({"name": name[:80], "amount": amt, "grams": P.grams_of(name, amt) if amt else None,
+                             "note": (i.get("note") or None), "group": i.get("group") or None})
+            steps = []
+            for st in d.get("steps") or []:
+                st = P.clean_step(st)
+                if st:
+                    x = {"text": st}
+                    tm = P.step_timer(st)
+                    if tm:
+                        x["timerSeconds"] = tm
+                    steps.append(x)
+            if not ings or not steps:
+                continue
+            method = d.get("cookingMethod") if d.get("cookingMethod") in P.METHODS else P.method_from_text(" ".join(x["text"] for x in steps))
+            minutes = P.estimate_minutes(method, steps, len(ings))
+            country = (d.get("country") or "ZZ").upper()[:2]
+            o = d.get("original") or {}
+            lang = (o.get("language") or "en")[:8]
+            rec = OrderedDict([
+                ("originalId", f"DOC-{fn[:-5].upper()}-{d['id']}"[:80]), ("sourceKey", meta["key"]), ("title", d["title_ko"][:160]),
+                ("summary", (d.get("summary_ko") or "").strip()[:400] or None),
+                ("country", country), ("category", d.get("category") if d.get("category") in P.CATEGORIES else "COOKING"),
+                ("course", d.get("course") if d.get("course") in P.COURSES else "MAIN"), ("cookingMethod", method),
+                ("level", P.level_of(len(ings), len(steps), minutes, method)), ("minutes", minutes), ("minutesEstimated", True),
+                ("servings", d.get("servings") if isinstance(d.get("servings"), int) and 0 < d["servings"] <= 50 else 4),
+                ("officialKcal", None), ("adultOnly", bool(d.get("adultOnly"))), ("cover", None), ("ingredients", ings), ("steps", steps),
+                ("tips", [x for x in (d.get("tips") or []) if x][:6]), ("region", None), ("themes", []),
+                ("original", OrderedDict([("language", lang), ("title", o.get("title") or ""), ("ingredients", o.get("ingredients") or []),
+                                          ("steps", o.get("steps") or [])]) if o else None),
+            ])
+            m = dict(meta)
+            if d.get("attribution"):
+                m["attribution"] = d["attribution"][:400]
+            recs.append(finish(rec, m, lang, url=d.get("url") or meta.get("url")))
+            seen.add(norm(d["title_ko"]))
+    return recs, list(metas.values())
+
+
 def ko_records(fname: str, meta: dict, prefix: str, themes: list[str], country: str = "JP", lang: str = "ja",
                url_of=None, region_of=None, original_of=None, extra_tips=None) -> list[dict]:
     """번역 결과(title_ko · ingredients[name, amount, note, group] · steps · tips …) → 레시피. maff_records 와 같은 규칙"""
@@ -936,7 +1011,7 @@ def apply_ai(recipes: list[dict]) -> int:
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     doc = json.load(open(OUT, encoding="utf-8"), object_pairs_hook=OrderedDict)
-    keep = [r for r in doc["recipes"] if r["sourceKey"] not in ("KFI", "MAFF", "SOTDAM_SCHOOL", "WIKIM", "RDA", "MAFRA", "USDA", "WIKIBOOKS", "MAFF_TRAD", "CJCB", "NHLBI", "BOSTON1910")]
+    keep = [r for r in doc["recipes"] if not r["originalId"].startswith("DOC-") and r["sourceKey"] not in ("KFI", "MAFF", "SOTDAM_SCHOOL", "WIKIM", "RDA", "MAFRA", "USDA", "WIKIBOOKS", "MAFF_TRAD", "CJCB", "NHLBI", "BOSTON1910")]
     kfi, maff = kfi_records(), maff_records()
     school = authored_records("sotdam_school.json", SOTDAM_SCHOOL, "KR-SOTDAM-SCHOOL-", ["SCHOOL"])
     wikim_src = {str(x["seq"]): x for x in json.load(open(os.path.join(EXTRA, "wikim_kimchi_facts.json"), encoding="utf-8"))}         if os.path.isfile(os.path.join(EXTRA, "wikim_kimchi_facts.json")) else {}
@@ -960,7 +1035,8 @@ def main() -> int:
     us_titles = jp_titles | {norm(r["title"]) for r in trad + cjcb}
     nhlbi = [r for r in nhlbi_records() if norm(r["title"]) not in us_titles]
     boston = [r for r in boston_records() if norm(r["title"]) not in us_titles | {norm(x["title"]) for x in nhlbi}]
-    recipes = keep + kfi + maff + school + kimchi + rda + mafra + usda + wiki + trad + cjcb + nhlbi + boston
+    docs, doc_sources = docs_records(us_titles | {norm(r["title"]) for r in nhlbi + boston})
+    recipes = keep + kfi + maff + school + kimchi + rda + mafra + usda + wiki + trad + cjcb + nhlbi + boston + docs
     mfds_enriched = enrich_mfds(recipes)
     commons_covers = apply_commons(recipes)
     regional_covers = apply_regional(recipes)
@@ -971,6 +1047,9 @@ def main() -> int:
     recipes.sort(key=lambda r: r["originalId"])
     doc["sources"] = [s for s in doc["sources"] if s["key"] not in ("KFI", "MAFF", "EAT", "SOTDAM_SCHOOL", "WIKIM", "RDA", "MAFRA", "USDA", "WIKIBOOKS", "MAFF_TRAD", "CJCB", "NHLBI", "BOSTON1910")] + [KFI, MAFF, EAT, SOTDAM_SCHOOL, WIKIM, RDA] \
         + ([MAFRA] if mafra else []) + ([USDA] if usda else []) + ([WIKIBOOKS] if wiki else []) + ([MAFF_TRAD] if trad else []) + ([CJCB] if cjcb else []) + ([NHLBI] if nhlbi else []) + ([BOSTON] if boston else [])
+    doc["sources"] = [s for s in doc["sources"] if s["key"] not in {m["key"] for m in doc_sources}] + doc_sources
+    if docs and not wiki and any(r["sourceKey"] == "WIKIBOOKS" for r in docs) and not any(s["key"] == "WIKIBOOKS" for s in doc["sources"]):
+        doc["sources"].append(WIKIBOOKS)
     for key, got in (("MAFF_TRAD", trad), ("CJCB", cjcb), ("NHLBI", nhlbi), ("BOSTON1910", boston)):
         doc["summary"].pop(key, None)
         if got:
@@ -1009,6 +1088,10 @@ def main() -> int:
     print(f"USDA {len(usda)} {dict(usda_why)} · Wikibooks {len(wiki)} {dict(wiki_why)} · 식약처 영양·팁 보강 {mfds_enriched} · 참고 사진 {commons_covers} · AI 이미지 {ai_covers}")
     print(f"伝統食図鑑 {len(trad)} · 1914 요리책 {len(cjcb)} · 지역 공식 사진 {regional_covers}")
     print(f"NHLBI {len(nhlbi)} · 1910 보스턴 요리책 {len(boston)}")
+    by = {}
+    for r in docs:
+        by[r["country"]] = by.get(r["country"], 0) + 1
+    print(f"나라별 문서 레시피 {len(docs)} {by}")
     print(f"합계 {len(recipes)}")
     return 0
 

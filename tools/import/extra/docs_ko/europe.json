@@ -1,0 +1,6535 @@
+{
+ "sources": [
+  {
+   "key": "WIKIBOOKS",
+   "kind": "OPEN_LICENSE",
+   "name": "Wikibooks Cookbook",
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Table_of_Contents",
+   "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+   "attribution": "Wikibooks Cookbook 기여자(en.wikibooks.org), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "WIKIBOOKS_DE",
+   "kind": "OPEN_LICENSE",
+   "name": "Wikibooks Kochbuch (독일어)",
+   "url": "https://de.wikibooks.org/wiki/Kochbuch",
+   "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+   "attribution": "Wikibooks 「Kochbuch」 기여자(de.wikibooks.org), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "WIKIBOOKS_RU",
+   "kind": "OPEN_LICENSE",
+   "name": "Викиучебник «Кулинарная книга» (러시아어 위키책)",
+   "url": "https://ru.wikibooks.org/wiki/Категория:Русская_кухня",
+   "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+   "attribution": "러시아어 위키책 「Кулинарная книга」 기여자(ru.wikibooks.org), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "WIKIBOOKS_FR",
+   "kind": "OPEN_LICENSE",
+   "name": "Wikilivres « Livre de cuisine » (프랑스어)",
+   "url": "https://fr.wikibooks.org/wiki/Livre_de_cuisine",
+   "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+   "attribution": "Wikilivres 「Livre de cuisine」 기여자(fr.wikibooks.org), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "ALLIED1916",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "Allied Cookery (1916)",
+   "url": "https://www.gutenberg.org/ebooks/44947",
+   "license": "퍼블릭 도메인(1916년 미국 출판 — 보호기간 만료)",
+   "attribution": "Grace Clergue Harrison · Gertrude Clergue 『Allied Cookery』(G. P. Putnam's Sons, 1916), Project Gutenberg #44947 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "BEETON1861",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "Mrs Beeton's Book of Household Management (1861)",
+   "url": "https://www.gutenberg.org/ebooks/10136",
+   "license": "퍼블릭 도메인(1861년 영국 출판, 저자 1865년 사망 — 보호기간 만료)",
+   "attribution": "Isabella Beeton 『The Book of Household Management』(1861), Project Gutenberg #10136 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "HEYL1905",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "Hedwig Heyl, Volks-Kochbuch (1905)",
+   "url": "https://www.gutenberg.org/ebooks/13921",
+   "license": "퍼블릭 도메인(저자 1934년 사망 — 보호기간 만료)",
+   "attribution": "Hedwig Heyl 『Volks-Kochbuch』(1905), Project Gutenberg #13921 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "CALLEJA",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "La Mejor Cocinera (Calleja)",
+   "url": "https://www.gutenberg.org/ebooks/8870",
+   "license": "퍼블릭 도메인(Project Gutenberg #8870, 저자 사망 후 보호기간 만료)",
+   "attribution": "Saturnino Calleja 『La Mejor Cocinera. Recetas de cocina』, Project Gutenberg #8870 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "EUSKADI",
+   "kind": "PUBLIC_DATA",
+   "name": "Open Data Euskadi — Platos típicos de Euskadi",
+   "url": "https://datos.gob.es/en/catalogo/a16003011-platos-tipicos-de-euskadi",
+   "license": "CC BY 4.0 — 출처표시 · 가공 표시(바스크 자치정부 공공데이터)",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi», CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)"
+  }
+ ],
+ "recipes": [
+  {
+   "id": "ru-clear-borscht",
+   "sourceKey": "ALLIED1916",
+   "country": "RU",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "맑은 보르시(1916년 러시아식 비트 수프)",
+   "summary_ko": "비트를 맑은 고기 육수에 익혀 레몬즙으로 새콤하게 맞추고 사워크림을 올리는, 1916년 요리책의 러시아식 맑은 보르시예요.",
+   "servings": null,
+   "course": "SOUP",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "고기 육수",
+     "amount": "8컵(약 1.9L)",
+     "note": "소고기·송아지고기 또는 닭으로 낸 맑고 간이 센 것",
+     "group": null
+    },
+    {
+     "name": "비트",
+     "amount": "큰 것 4개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "레몬즙",
+     "amount": "적당량",
+     "note": "살짝 새콤할 만큼",
+     "group": null
+    },
+    {
+     "name": "달걀흰자",
+     "amount": "1개",
+     "note": "국물을 맑게 하는 용",
+     "group": null
+    },
+    {
+     "name": "사워크림",
+     "amount": "1그릇당 1큰술",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "육수를 걸러 위에 뜬 기름을 모두 걷어내요.",
+    "비트를 썰어 육수에 넣고 익혀요.",
+    "비트가 익으면 레몬즙을 짜 넣어 은은한 신맛을 내요.",
+    "달걀흰자를 거품 내어 넣고 저으면서 한 번 끓어오르게 한 뒤, 국물을 조심스럽게 걸러 맑게 해요.",
+    "그릇에 담고 사워크림을 1큰술씩 올려 내요."
+   ],
+   "tips": [
+    "원문에는 러시아 미식가들이 오리 2마리와 닭 1마리로 육수를 내야 제맛이라고 한다는 이야기가 실려 있어요.",
+    "원문은 색이 선홍빛이 아니면 식용 색소를 몇 방울 넣으라고 해요."
+   ],
+   "url": "https://www.gutenberg.org/ebooks/44947",
+   "attribution": "Grace Clergue Harrison · Gertrude Clergue 『Allied Cookery: British, French, Italian, Belgian, Russian』(1916) 러시아 요리편, Project Gutenberg #44947, 퍼블릭 도메인 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Allied Cookery (1916) — Russian: clear Borsch",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-buraki",
+   "sourceKey": "ALLIED1916",
+   "country": "RU",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "부라키(러시아식 비트 소고기 오븐찜 수프)",
+   "summary_ko": "진한 소고기 부용에 볶은 비트와 양파를 넣어 오븐에서 푹 익히고 사워크림으로 마무리하는 1916년 요리책의 러시아 수프예요.",
+   "servings": null,
+   "course": "SOUP",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "소고기",
+     "amount": "1.8~2.3kg",
+     "note": "기름이 적당히 있는 것, 깍둑썰기",
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "적당량",
+     "note": "진한 부용이 될 만큼",
+     "group": null
+    },
+    {
+     "name": "비트",
+     "amount": "적당량",
+     "note": "생것, 약 2.5cm 길이로 얇게 썰기",
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "적당량",
+     "note": "다진 것",
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "1큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "밀가루",
+     "amount": "1큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "식초",
+     "amount": "2큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소시지",
+     "amount": "적당량",
+     "note": "선택",
+     "group": null
+    },
+    {
+     "name": "햄",
+     "amount": "적당량",
+     "note": "선택, 조각",
+     "group": null
+    },
+    {
+     "name": "사워크림",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "소고기를 물에 넣고 충분히 끓여 진한 부용(육수)을 만들어요.",
+    "버터 1큰술에 비트와 양파를 넣고 부드러워지며 살짝 갈색이 날 때까지 익혀요.",
+    "밀가루를 식초 2큰술에 개어 부용에 넣고, 익힌 비트와 양파도 넣어요.",
+    "뚜껑을 꼭 덮어 오븐에서 비트와 고기가 아주 부드러워질 때까지 익혀요. 원하면 소시지와 햄을 넣어요.",
+    "내기 직전에 사워크림을 넣어요."
+   ],
+   "tips": [],
+   "url": "https://www.gutenberg.org/ebooks/44947",
+   "attribution": "Grace Clergue Harrison · Gertrude Clergue 『Allied Cookery: British, French, Italian, Belgian, Russian』(1916) 러시아 요리편, Project Gutenberg #44947, 퍼블릭 도메인 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Allied Cookery (1916) — Russian: Buraki",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-veg-borscht",
+   "sourceKey": "WIKIBOOKS",
+   "country": "RU",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "채식 보르시(비트 양배추 수프)",
+   "summary_ko": "감자와 비트, 양배추, 토마토를 넣고 식초와 꿀로 새콤달콤하게 맞추는 고기 없는 보르시예요.",
+   "servings": 6,
+   "course": "SOUP",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "감자",
+     "amount": "1½컵(360ml)",
+     "note": "얇게 썬 것, 작은 것 3개",
+     "group": null
+    },
+    {
+     "name": "비트",
+     "amount": "1컵(240ml)",
+     "note": "얇게 썬 것",
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "4컵(960ml)",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "1~2큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "1½컵(360ml)",
+     "note": "다진 것",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "1½작은술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "셀러리",
+     "amount": "1대",
+     "note": "다진 것",
+     "group": null
+    },
+    {
+     "name": "당근",
+     "amount": "중간 것 1개",
+     "note": "다진 것",
+     "group": null
+    },
+    {
+     "name": "양배추",
+     "amount": "3~4컵(720~960ml)",
+     "note": "채 썬 것",
+     "group": null
+    },
+    {
+     "name": "후추",
+     "amount": "약간",
+     "note": "갓 간 것",
+     "group": null
+    },
+    {
+     "name": "딜",
+     "amount": "1작은술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "사과식초",
+     "amount": "1~2큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "흑설탕",
+     "amount": "1~2큰술",
+     "note": "또는 꿀",
+     "group": null
+    },
+    {
+     "name": "토마토 퓌레",
+     "amount": "1컵(240ml)",
+     "note": "또는 토마토 페이스트 ¼~½컵",
+     "group": null
+    },
+    {
+     "name": "사워크림",
+     "amount": "적당량",
+     "note": "또는 요거트",
+     "group": "고명"
+    },
+    {
+     "name": "딜",
+     "amount": "약간",
+     "note": null,
+     "group": "고명"
+    }
+   ],
+   "steps": [
+    "중간 냄비에 감자, 비트, 물을 넣고 뚜껑을 덮어 중불에서 부드러워질 때까지 20~30분 익혀요. 그동안 다음 단계를 진행해요.",
+    "더치오븐에 버터를 녹이고 양파와 소금을 넣어 가끔 저으며 투명해질 때까지 8~10분 익혀요.",
+    "셀러리, 당근, 양배추와 감자 삶은 물 2컵(480ml)을 넣고 뚜껑을 덮어 채소가 부드러워질 때까지 8~10분 익혀요.",
+    "익힌 감자와 비트, 남은 삶은 물을 포함해 나머지 재료를 모두 넣고 뚜껑을 덮어 15분 이상 더 뭉근히 끓여요.",
+    "간을 맞춰요. 국물이 묽으면 뚜껑을 열고 졸이거나 토마토 페이스트를 조금 더해요.",
+    "뜨겁게 담아 사워크림이나 요거트를 올리고 딜을 뿌려요."
+   ],
+   "tips": [
+    "붉은색과 제맛을 내려면 신맛이 꼭 필요하지만, 식초가 많으면 냄새가 강해져요. 식초 대신 사워크라우트나 토마토를 더 넣어도 돼요."
+   ],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Borscht",
+   "attribution": "Wikibooks 「Cookbook:Borscht」 기여자(편집 기록: https://en.wikibooks.org/w/index.php?title=Cookbook:Borscht&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Borscht",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-montreal-borscht",
+   "sourceKey": "WIKIBOOKS",
+   "country": "RU",
+   "skip": true,
+   "skipReason": "중복(이미 있는 출처 URL)",
+   "title_ko": "몬트리올 러시안 보르시",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Montreal_Russian_Borscht",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Montreal Russian Borscht",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-shchi",
+   "sourceKey": "ALLIED1916",
+   "country": "RU",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "시치(러시아식 양배추 소고기 수프)",
+   "summary_ko": "버터에 익힌 양배추와 소 양지를 오래 끓이고, 사워크림에 버무린 뿌리채소를 넣어 마무리하는 1916년 요리책의 시치예요.",
+   "servings": null,
+   "course": "SOUP",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "양배추",
+     "amount": "1통",
+     "note": "썬 것",
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "육수",
+     "amount": "3큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소 양지",
+     "amount": "900g",
+     "note": "큼직하게 깍둑썰기",
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "약 1.4L",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "2개",
+     "note": "잘게 깍둑썰기",
+     "group": null
+    },
+    {
+     "name": "리크(서양 대파)",
+     "amount": "2대",
+     "note": "잘게 깍둑썰기",
+     "group": null
+    },
+    {
+     "name": "파스닙",
+     "amount": "1개",
+     "note": "잘게 깍둑썰기",
+     "group": null
+    },
+    {
+     "name": "사워크림",
+     "amount": "2큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "밀가루",
+     "amount": "1큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "메밀 팬케이크",
+     "amount": "적당량",
+     "note": "작은 것",
+     "group": "곁들임"
+    }
+   ],
+   "steps": [
+    "양배추를 썰어 버터에 살짝 익히고 육수 3큰술을 부어요.",
+    "양지와 물을 넣고 90분 끓여요.",
+    "양파, 리크, 파스닙을 잘게 썰어 사워크림, 밀가루와 섞어요.",
+    "내기 30분쯤 전에 이 혼합물을 수프에 넣어요.",
+    "작은 메밀 팬케이크를 곁들여 내요."
+   ],
+   "tips": [],
+   "url": "https://www.gutenberg.org/ebooks/44947",
+   "attribution": "Grace Clergue Harrison · Gertrude Clergue 『Allied Cookery: British, French, Italian, Belgian, Russian』(1916) 러시아 요리편, Project Gutenberg #44947, 퍼블릭 도메인 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Allied Cookery (1916) — Russian: Stchi",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-rassolnik-kidney",
+   "sourceKey": "WIKIBOOKS",
+   "country": "RU",
+   "skip": true,
+   "skipReason": "중복(이미 있는 출처 URL·같은 요리)",
+   "title_ko": "소 콩팥 라솔니크",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Rassolnik_(Russian_Barley_and_Kidney_Soup)",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Rassolnik (Russian Barley and Kidney Soup)",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-rassolnik-veg",
+   "sourceKey": "WIKIBOOKS",
+   "country": "RU",
+   "skip": true,
+   "skipReason": "중복(이미 있는 출처 URL·같은 요리)",
+   "title_ko": "채식 라솔니크",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Vegetarian_Rassolnik",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Vegetarian Rassolnik",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-solyanka-moscow",
+   "sourceKey": "WIKIBOOKS_RU",
+   "country": "RU",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "모스크바식 솔랸카(사워크라우트 고기 오븐 그라탱)",
+   "summary_ko": "버터에 볶은 사워크라우트와 익힌 고기를 켜켜이 담고 오이 절임·버섯을 올려 부용을 부어 오븐에 굽는 옛 솔랸카예요. 1889년 리가 요리책을 러시아어 위키책이 옮긴 판이에요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "양파",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "수북이 1큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "사워크라우트",
+     "amount": "1덩이",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "밀가루",
+     "amount": "½큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "익힌 고기",
+     "amount": "적당량",
+     "note": "들짐승 고기 또는 구운 고기",
+     "group": null
+    },
+    {
+     "name": "오이 절임",
+     "amount": "취향껏",
+     "note": "마리네이드한 것",
+     "group": null
+    },
+    {
+     "name": "트뤼플",
+     "amount": "취향껏",
+     "note": "선택",
+     "group": null
+    },
+    {
+     "name": "통조림 버섯",
+     "amount": "취향껏",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "염소고기",
+     "amount": "적당량",
+     "note": "선택",
+     "group": null
+    },
+    {
+     "name": "진한 부용",
+     "amount": "적당량",
+     "note": "또는 고기 그레이비",
+     "group": null
+    }
+   ],
+   "steps": [
+    "양파를 잘게 썰어 버터에 살짝 볶다가 사워크라우트를 넣고 잘 섞어요.",
+    "뚜껑을 덮고 가끔 저으며 부드러워질 때까지 졸인 뒤 밀가루를 넣어요.",
+    "오븐용 틀에 양배추와 고기 조각을 번갈아 켜켜이 담아요.",
+    "맨 위 양배추 층에 잘게 썬 오이 절임, 트뤼플, 버섯, 염소고기를 올리고 진한 부용이나 고기 그레이비를 부어요.",
+    "오븐에서 노릇하게 구워 틀째 내요."
+   ],
+   "tips": [
+    "1889년 리가 요리책의 ‘파이’ 장에 실린 발트 지역식이에요. 오늘날 흔한 수프형 솔랸카와는 달라요."
+   ],
+   "url": "https://ru.wikibooks.org/wiki/Рецепт:Солянка",
+   "attribution": "Wikibooks 「Рецепт:Солянка」 기여자(편집 기록: https://ru.wikibooks.org/w/index.php?title=Рецепт:Солянка&action=history), CC BY-SA 4.0 (원전: «Rigasches Kochbuch» 1889, №478, 퍼블릭 도메인) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "ru",
+    "title": "Солянка (Рецепт:Солянка)",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-okroshka",
+   "sourceKey": "WIKIBOOKS_RU",
+   "country": "RU",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 오크로시카)",
+   "title_ko": "오크로시카 기본 원리",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://ru.wikibooks.org/wiki/Рецепт:Окрошка",
+   "attribution": null,
+   "original": {
+    "language": "ru",
+    "title": "Окрошка",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-okroshka-white-kvass",
+   "sourceKey": "WIKIBOOKS_RU",
+   "country": "RU",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 크바스)",
+   "title_ko": "오크로시카용 흰 크바스",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://ru.wikibooks.org/wiki/Рецепт:Окрошка",
+   "attribution": null,
+   "original": {
+    "language": "ru",
+    "title": "Окрошка — белый квас",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-stroganoff-molokhovets",
+   "sourceKey": null,
+   "country": "RU",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 비프 스트로가노프)",
+   "title_ko": "겨자를 넣은 스트로가노프식 소고기(1887)",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://commons.wikimedia.org/wiki/File:Beef_Stroganoff_Molokhovets_1887.png",
+   "attribution": null,
+   "original": {
+    "language": "ru",
+    "title": "Говядина по-строгоновски с горчицею",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-stroganoff-traditional",
+   "sourceKey": "WIKIBOOKS",
+   "country": "RU",
+   "skip": true,
+   "skipReason": "중복(이미 있는 출처 URL·같은 요리)",
+   "title_ko": "전통 비프 스트로가노프",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Traditional_Beef_Stroganoff",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Traditional Beef Stroganoff",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-russian-steak",
+   "sourceKey": "ALLIED1916",
+   "country": "RU",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "러시안 스테이크와 호스래디시 소스",
+   "summary_ko": "다진 소고기에 버터를 섞어 통통하게 빚어 굽고, 호스래디시와 머스터드를 넣은 크림 소스를 곁들이는 1916년 요리책의 러시아식 스테이크예요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "소고기",
+     "amount": "454g",
+     "note": "우둔 등, 다진 것",
+     "group": "스테이크"
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": "스테이크"
+    },
+    {
+     "name": "후추",
+     "amount": "약간",
+     "note": null,
+     "group": "스테이크"
+    },
+    {
+     "name": "버터",
+     "amount": "113g",
+     "note": null,
+     "group": "스테이크"
+    },
+    {
+     "name": "식용유",
+     "amount": "2큰술",
+     "note": null,
+     "group": "소스"
+    },
+    {
+     "name": "버터",
+     "amount": "1큰술",
+     "note": null,
+     "group": "소스"
+    },
+    {
+     "name": "밀가루",
+     "amount": "1½큰술",
+     "note": null,
+     "group": "소스"
+    },
+    {
+     "name": "양파즙",
+     "amount": "2작은술",
+     "note": null,
+     "group": "소스"
+    },
+    {
+     "name": "호스래디시",
+     "amount": "1작은술",
+     "note": "간 것",
+     "group": "소스"
+    },
+    {
+     "name": "머스터드",
+     "amount": "¼작은술",
+     "note": "갠 것",
+     "group": "소스"
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": "소스"
+    },
+    {
+     "name": "후추",
+     "amount": "약간",
+     "note": null,
+     "group": "소스"
+    },
+    {
+     "name": "육수",
+     "amount": "1½컵(360ml)",
+     "note": "또는 물",
+     "group": "소스"
+    },
+    {
+     "name": "생크림",
+     "amount": "¼컵(60ml)",
+     "note": null,
+     "group": "소스"
+    },
+    {
+     "name": "레몬즙",
+     "amount": "1작은술",
+     "note": null,
+     "group": "소스"
+    }
+   ],
+   "steps": [
+    "다진 고기에 소금과 후추를 뿌리고, 나무 주걱으로 버터를 조금씩 섞어 넣어요.",
+    "통통한 공 모양으로 빚어 아주 뜨겁게 달군 팬에서 앞뒤로 3분씩 구워요.",
+    "소스는 식용유, 버터, 밀가루, 양파즙, 호스래디시, 머스터드, 소금, 후추를 섞은 뒤 육수를 조금씩 넣으며 3분 끓여요.",
+    "불에서 내려 생크림과 레몬즙을 넣고 고기에 곁들여요."
+   ],
+   "tips": [
+    "다진 고기는 속까지 익혀야 안전해요. 두툼하게 빚었다면 불을 줄여 중심이 익을 때까지 더 구워요."
+   ],
+   "url": "https://www.gutenberg.org/ebooks/44947",
+   "attribution": "Grace Clergue Harrison · Gertrude Clergue 『Allied Cookery: British, French, Italian, Belgian, Russian』(1916) 러시아 요리편, Project Gutenberg #44947, 퍼블릭 도메인 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Allied Cookery (1916) — Russian Steak with Horseradish Sauce",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-sourcream-steak",
+   "sourceKey": "ALLIED1916",
+   "country": "RU",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "사워크림 비프스테이크 찜(러시아식)",
+   "summary_ko": "얇게 썬 소고기를 겉만 구워 양파와 함께 캐서롤에 담아 오븐에서 오래 익히고 사워크림을 붓는 1916년 요리책의 러시아식 찜이에요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "스테이크용 소고기",
+     "amount": "적당량",
+     "note": "얇게 썬 것",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "파프리카 가루",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "57g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "2개",
+     "note": "곱게 다진 것",
+     "group": null
+    },
+    {
+     "name": "육수",
+     "amount": "적당량",
+     "note": "또는 물",
+     "group": null
+    },
+    {
+     "name": "사워크림",
+     "amount": "1컵(240ml)",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "스테이크에 소금과 파프리카 가루로 간하고, 버터에 겉면만 색이 나게 구워요. 속까지 익히지는 않아요.",
+    "식탁에 그대로 낼 수 있는 캐서롤에 양파 절반을 깔고 스테이크를 올린 뒤 나머지 양파를 뿌려요.",
+    "팬에 남은 육즙에 육수나 물을 더해 고기가 절반쯤 잠기게 부어요.",
+    "뚜껑을 꼭 덮어 오븐에서 60~120분 익혀요.",
+    "내기 전에 사워크림 1컵을 부어요."
+   ],
+   "tips": [],
+   "url": "https://www.gutenberg.org/ebooks/44947",
+   "attribution": "Grace Clergue Harrison · Gertrude Clergue 『Allied Cookery: British, French, Italian, Belgian, Russian』(1916) 러시아 요리편, Project Gutenberg #44947, 퍼블릭 도메인 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Allied Cookery (1916) — Russian: Beefsteak with sour cream",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-pelmeni",
+   "sourceKey": "WIKIBOOKS_RU",
+   "country": "RU",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "펠메니(시베리아식 고기만두)",
+   "summary_ko": "소·양·돼지고기 세 가지를 섞은 소를 얇은 반죽에 싸서 삶는 러시아 시베리아식 만두예요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "밀가루",
+     "amount": "600g",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "달걀",
+     "amount": "2개",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "물",
+     "amount": "200ml",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "소금",
+     "amount": "1½작은술",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "소고기",
+     "amount": "450g",
+     "note": null,
+     "group": "소"
+    },
+    {
+     "name": "양고기",
+     "amount": "350g",
+     "note": null,
+     "group": "소"
+    },
+    {
+     "name": "돼지고기",
+     "amount": "200g",
+     "note": null,
+     "group": "소"
+    },
+    {
+     "name": "양파",
+     "amount": "큰 것 1개",
+     "note": "또는 중간 것 2개",
+     "group": "소"
+    },
+    {
+     "name": "생크림",
+     "amount": "50g",
+     "note": null,
+     "group": "소"
+    },
+    {
+     "name": "물",
+     "amount": "50ml",
+     "note": null,
+     "group": "소"
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": "소"
+    },
+    {
+     "name": "후추",
+     "amount": "약간",
+     "note": null,
+     "group": "소"
+    }
+   ],
+   "steps": [
+    "밀가루를 체에 쳐 큰 볼에 산처럼 쌓고, 가운데를 우묵하게 파서 물과 소금, 푼 달걀을 넣어요.",
+    "되직하게 반죽해 공 모양으로 만들고, 볼을 덮어 30~40분 둬요.",
+    "고기를 갈아 다진 양파, 생크림, 소금, 후추를 넣고 물을 조금씩 더해 가며 잘 치대요.",
+    "반죽을 2~3덩이로 나눠 하나씩 얇게 밀고 컵이나 작은 잔으로 동그랗게 찍어요. 나머지 반죽은 마르지 않게 볼로 덮어 둬요.",
+    "소를 올려 반달 모양으로 접고 양 끝을 겹쳐 붙여 둥근 모양을 만들어요. 밀가루를 뿌린 판에 늘어놓아요.",
+    "소금을 조금 넣은 끓는 물에 넣고 서로 붙지 않게 계속 저어요. 해바라기유 1큰술을 넣어도 좋아요.",
+    "물 위로 떠오르면 2~10분 더 삶아요. 클수록 오래 삶되 10분을 넘기지 않아요. 월계수 잎 1~2장(익으면 바로 건져요), 통후추, 딜, 마늘을 넣으면 향이 좋아요.",
+    "건져서 식초·후추·머스터드(정통 시베리아식) 또는 사워크림·버터와 함께 내요."
+   ],
+   "tips": [
+    "옛 방식은 반죽을 가는 줄로 밀어 호두 크기로 자른 뒤 작은 밀대로 하나씩 밀어요.",
+    "굽는 법: 정제하지 않은 기름을 두른 팬에 삶지 않은 펠메니를 넣고 10~15분 저어 가며 고르게 노릇해지도록 구워요."
+   ],
+   "url": "https://ru.wikibooks.org/wiki/Рецепт:Пельмени",
+   "attribution": "Wikibooks 「Рецепт:Пельмени」 기여자(편집 기록: https://ru.wikibooks.org/w/index.php?title=Рецепт:Пельмени&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "ru",
+    "title": "Пельмени (Рецепт:Пельмени)",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-blini-1",
+   "sourceKey": "ALLIED1916",
+   "country": "RU",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 블리니)",
+   "title_ko": "효모 블리니(1916)",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://www.gutenberg.org/ebooks/44947",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Blini",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-blini-2",
+   "sourceKey": "WIKIBOOKS",
+   "country": "RU",
+   "skip": true,
+   "skipReason": "중복(이미 있는 출처 URL·같은 요리)",
+   "title_ko": "블리니 20~25장",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Bliny",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Bliny",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-blini-3",
+   "sourceKey": "WIKIBOOKS_RU",
+   "country": "RU",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 블리니)",
+   "title_ko": "2인분 우유 블리니",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://ru.wikibooks.org/wiki/Рецепт:Блины",
+   "attribution": null,
+   "original": {
+    "language": "ru",
+    "title": "Блины",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-tvorog",
+   "sourceKey": "WIKIBOOKS",
+   "country": "RU",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "트보로크(러시아식 생치즈) 만들기",
+   "summary_ko": "우유에 버터밀크를 섞어 실온에서 걸쭉하게 굳힌 뒤 살짝 데워 유청을 빼는 러시아식 생치즈예요. 시르니키 같은 요리에 써요.",
+   "servings": null,
+   "course": "PRESERVE",
+   "category": "FERMENTATION",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "우유",
+     "amount": "2(비율)",
+     "note": "버터밀크의 2배",
+     "group": null
+    },
+    {
+     "name": "버터밀크",
+     "amount": "1(비율)",
+     "note": "배양 버터밀크",
+     "group": null
+    }
+   ],
+   "steps": [
+    "냄비에 우유와 버터밀크를 2:1 비율로 섞고 뚜껑을 덮어요.",
+    "실온에 1~2일 두어 묽은 요거트처럼 걸쭉해지게 해요.",
+    "끓이지 말고 약한 불에 살짝 데워 유청과 커드(응고된 덩어리)가 분리되게 해요.",
+    "면포에 부어 걸러요.",
+    "더 마른 트보로크를 원하면 면포째 1~12시간 매달아 물기를 빼요."
+   ],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Tvorog_(Russian_Farmer_Cheese)",
+   "attribution": "Wikibooks 「Cookbook:Tvorog (Russian Farmer Cheese)」 기여자(편집 기록: https://en.wikibooks.org/w/index.php?title=Cookbook:Tvorog_(Russian_Farmer_Cheese)&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Tvorog (Russian Farmer Cheese)",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-syrniki",
+   "sourceKey": "WIKIBOOKS",
+   "country": "RU",
+   "skip": true,
+   "skipReason": "중복(이미 있는 출처 URL·같은 요리)",
+   "title_ko": "시르니키",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Sirniki_(Russian_Cheese_Fritters)",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Sirniki (Russian Cheese Fritters)",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-salade-russe-dubois",
+   "sourceKey": null,
+   "country": "RU",
+   "skip": true,
+   "skipReason": "원문 분량 없음·레시피 출처 페이지 URL 없음",
+   "title_ko": "살라드 뤼스(뒤부아 1856)",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": null,
+   "attribution": null,
+   "original": {
+    "language": "fr",
+    "title": "Salade russe (Urbain Dubois, La Cuisine classique, 1856, №1184)",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-salade-russe-escoffier",
+   "sourceKey": null,
+   "country": "RU",
+   "skip": true,
+   "skipReason": "원문 분량 없음·레시피 출처 페이지 URL 없음",
+   "title_ko": "살라드 뤼스(에스코피에 1903)",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": null,
+   "attribution": null,
+   "original": {
+    "language": "fr",
+    "title": "Salade russe (Auguste Escoffier, Le Guide culinaire, 1903)",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-russian-salad-armenian",
+   "sourceKey": "WIKIBOOKS",
+   "country": "RU",
+   "skip": true,
+   "skipReason": "중복(이미 있는 출처 URL)",
+   "title_ko": "아르메니아식 러시안 샐러드",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Russian_Salad",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Russian Salad",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-waffle-cake",
+   "sourceKey": "WIKIBOOKS",
+   "country": "RU",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "러시아식 와플 케이크(연유 캐러멜 와플 케이크)",
+   "summary_ko": "아주 얇게 구운 와플 사이사이에 캐러멜이 된 연유와 버터 크림을 발라 쌓는 러시아식 케이크예요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "BAKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "달걀",
+     "amount": "6개",
+     "note": null,
+     "group": "와플"
+    },
+    {
+     "name": "설탕",
+     "amount": "1컵(240ml)",
+     "note": null,
+     "group": "와플"
+    },
+    {
+     "name": "버터",
+     "amount": "200g",
+     "note": "녹인 것",
+     "group": "와플"
+    },
+    {
+     "name": "중력분",
+     "amount": "1컵(240ml)",
+     "note": null,
+     "group": "와플"
+    },
+    {
+     "name": "가당 연유",
+     "amount": "1캔(390g)",
+     "note": null,
+     "group": "캐러멜 크림"
+    },
+    {
+     "name": "버터",
+     "amount": "150g",
+     "note": null,
+     "group": "캐러멜 크림"
+    }
+   ],
+   "steps": [
+    "볼에 달걀과 설탕을 넣고, 밀가루에 이어 녹인 버터를 조금씩 넣으며 섞어요.",
+    "와플 틀을 예열해 바닥을 겨우 덮을 만큼 반죽을 붓고 중간 갈색이 될 때까지 약 2분 구워요. 반죽이 떨어질 때까지 반복하고 식혀요.",
+    "뜯지 않은 연유 캔을 냄비에 넣고 캔 위로 몇 cm 잠기게 물을 부어요. 끓으면 120~180분 뭉근히 끓이고, 물이 줄면 계속 보충해요.",
+    "캔을 완전히 식혀요. 뜨거울 때는 절대 열지 마세요.",
+    "캐러멜이 된 연유를 버터와 섞어요.",
+    "포일 위에 와플 한 장, 캐러멜 크림, 와플 순으로 번갈아 쌓아요.",
+    "포일로 감싸 냉장고에 몇 시간 둔 뒤 와플 무늬를 따라 잘라 내요."
+   ],
+   "tips": [
+    "원문 경고: 물이 졸아 캔이 과열되면 터질 수 있어요. 캔이 늘 물에 잠겨 있게 해요.",
+    "아주 얇은 소련식 와플 틀(사각형 권장)이 필요해요."
+   ],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Russian-style_Waffle_Cake",
+   "attribution": "Wikibooks 「Cookbook:Russian-style Waffle Cake」 기여자(편집 기록: https://en.wikibooks.org/w/index.php?title=Cookbook:Russian-style_Waffle_Cake&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Russian-style Waffle Cake",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-kvass",
+   "sourceKey": "WIKIBOOKS",
+   "country": "RU",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 크바스)",
+   "title_ko": "전통 수제 크바스",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Kvass",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Kvass",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "ru-kissel",
+   "sourceKey": "ALLIED1916",
+   "country": "RU",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "키셀(러시아식 과일 시럽 전분 디저트)",
+   "summary_ko": "과일 시럽에 감자전분을 풀어 걸쭉한 크림처럼 익히는 러시아 디저트예요. 따뜻하게도 차갑게도 먹어요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "과일 시럽",
+     "amount": "3컵(720ml)",
+     "note": "아무 과일이나, 진하면 물을 조금 더해요",
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "취향껏",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "바닐라",
+     "amount": "취향껏",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "감자전분",
+     "amount": "½컵(120ml)",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "생크림",
+     "amount": "적당량",
+     "note": null,
+     "group": "곁들임"
+    },
+    {
+     "name": "슈거파우더",
+     "amount": "적당량",
+     "note": null,
+     "group": "곁들임"
+    }
+   ],
+   "steps": [
+    "시럽(진하면 물 조금), 설탕, 바닐라, 감자전분을 고루 섞어요.",
+    "중탕 냄비에 올려 저으며 아주 걸쭉한 크림 농도가 될 때까지 익혀요.",
+    "뜨겁게 또는 차갑게 해서 생크림과 슈거파우더를 곁들여 내요."
+   ],
+   "tips": [],
+   "url": "https://www.gutenberg.org/ebooks/44947",
+   "attribution": "Grace Clergue Harrison · Gertrude Clergue 『Allied Cookery: British, French, Italian, Belgian, Russian』(1916) 러시아 요리편, Project Gutenberg #44947, 퍼블릭 도메인 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Allied Cookery (1916) — Russian: Kissel",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "de-koenigsberger-klopse",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 쾨니히스베르거 클롭세)",
+   "title_ko": "쾨니히스베르거 클롭세 (케이퍼 크림소스 미트볼)",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Königsberger_Klopse",
+   "attribution": null,
+   "original": {
+    "language": "de",
+    "title": "Königsberger Klopse",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "de-kartoffelpuffer",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "카르토펠푸퍼(독일식 감자전)",
+   "summary_ko": "날감자와 양파를 갈아 달걀과 밀가루로 묶어 기름에 바삭하게 부치는 독일식 감자전이에요. 라이베쿠헨이라고도 불러요.",
+   "servings": 3,
+   "course": "SIDE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "감자",
+     "amount": "1kg",
+     "note": "날것",
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "큰 것 1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "3개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "중력분",
+     "amount": "4큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "1작은술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "후추",
+     "amount": "1꼬집",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "넛멕",
+     "amount": "1꼬집",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": "부침용",
+     "group": null
+    }
+   ],
+   "steps": [
+    "감자 껍질을 벗기고 양파와 함께 강판에 갈아요.",
+    "나머지 재료를 모두 넣고 섞어요.",
+    "팬에 기름을 두르고 반죽을 타원형으로 3장씩 올려 양면을 바삭하게 부쳐요."
+   ],
+   "tips": [
+    "전통적으로 사과소스와 함께 먹고, 지역에 따라 자두잼이나 사탕무 시럽을 곁들여요.",
+    "밀가루 대신 감자전분, 옥수수전분, 빵가루, 물에 불린 빵으로 반죽을 묶어도 돼요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Kartoffelpuffer",
+   "attribution": "Wikibooks 「Kochbuch/ Kartoffelpuffer」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Kartoffelpuffer&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Kartoffelpuffer",
+    "ingredients": [
+     "1 kg rohe Kartoffeln",
+     "1 große Zwiebel",
+     "3 Eier",
+     "4 EL Weizenmehl",
+     "1 TL Salz",
+     "eine Prise Pfeffer",
+     "eine Prise Muskat",
+     "Öl zum Ausbacken"
+    ],
+    "steps": [
+     "Geschälte Kartoffeln und Zwiebel reiben.",
+     "Alle anderen Zutaten zugeben und vermischen.",
+     "Traditionell werden in einer Pfanne je 3 ovale Fladen mit Öl von beiden Seiten knusprig gebraten."
+    ]
+   }
+  },
+  {
+   "id": "de-semmelknoedel",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 젬멜크뇌델)",
+   "title_ko": "젬멜크뇌델 (빵 경단)",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Semmelknödel",
+   "attribution": null,
+   "original": {
+    "language": "de",
+    "title": "Semmelknödel",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "de-spaetzle",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 슈페츨레)",
+   "title_ko": "슈페츨레 (슈바벤식 달걀 국수)",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Spätzle",
+   "attribution": null,
+   "original": {
+    "language": "de",
+    "title": "Spätzle",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "de-kaesspaetzle",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 치즈 슈페츨레)",
+   "title_ko": "캐스슈페츨레 (치즈 슈페츨레)",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Kässpätzle",
+   "attribution": null,
+   "original": {
+    "language": "de",
+    "title": "Kässpätzle",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "de-bratkartoffeln",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "브라트카르토펠른(독일식 감자볶음)",
+   "summary_ko": "감자를 겹치지 않게 펼쳐 노릇하게 굽듯 볶고 양파·베이컨·허브를 더하는 독일 가정식 감자 요리예요.",
+   "servings": 2,
+   "course": "SIDE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "감자",
+     "amount": "약 800g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": "또는 정제 버터, 마가린, 라드",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "후추",
+     "amount": "약간",
+     "note": "간 것",
+     "group": null
+    },
+    {
+     "name": "베이컨",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "허브",
+     "amount": "취향껏",
+     "note": "보통 마조람, 오레가노·파슬리·파프리카 가루도 좋아요",
+     "group": null
+    },
+    {
+     "name": "캐러웨이 씨",
+     "amount": "약간",
+     "note": "선택, 통째",
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "2개",
+     "note": "선택",
+     "group": null
+    }
+   ],
+   "steps": [
+    "날감자는 껍질을 벗겨 2cm 크기로 깍둑 썰거나 0.5cm 이하 두께로 썰어 씻어요. 삶은 감자는 두툼하게 썰어요.",
+    "뜨겁게 달군 팬에 기름을 넣어요.",
+    "감자를(원하면 캐러웨이 씨와 함께) 겹치지 않게 펼쳐 넣고 뒤집어 가며 약 10분 볶아요.",
+    "날감자라면 팬을 10분 정도 덮어 두었다가 뚜껑을 열고 계속 볶아요. 칼끝으로 찔러 익었는지 확인해요.",
+    "필요하면 기름을 더 넣어요.",
+    "감자가 거의 익으면 양파를 넣어요. 양파가 타지 않게 해요.",
+    "감자 모든 면이 노릇해지면 다 익은 거예요. 이때 소금과 후추로 간해요.",
+    "원하면 베이컨과 생허브를 넣어요.",
+    "메인 요리로 낼 때는 달걀 2개를 풀어 뜨거운 팬에 넣고 고루 섞어요."
+   ],
+   "tips": [
+    "날감자를 무쇠 팬에 정제 버터로 볶으면 가장 바삭해요.",
+    "밀가루를 조금 뿌리면 더 바삭해져요. 파프리카 가루는 너무 뜨거운 불에 두지 않아요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Bratkartoffeln",
+   "attribution": "Wikibooks 「Kochbuch/ Bratkartoffeln」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Bratkartoffeln&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Bratkartoffeln",
+    "ingredients": [
+     "ca. 800 g Kartoffeln für zwei Personen",
+     "Pflanzenöl, Butterschmalz, Margarine oder Schmalz",
+     "etwas Salz",
+     "gemahlener Pfeffer",
+     "Speck",
+     "Zwiebeln",
+     "Kräuter nach Belieben (i. d. R. Majoran, auch Oregano, Petersilie, Paprika)",
+     "eventuell Kümmel (ganz)",
+     "eventuell zwei Eier"
+    ],
+    "steps": [
+     "Rohe Kartoffeln: schälen, in ca. 2 cm große Würfel oder höchstens 0,5 cm dicke Scheiben schneiden, waschen. Gare Kartoffeln: grob in dicke Scheiben schneiden.",
+     "Bratfett in die heiße Pfanne geben.",
+     "Die Kartoffeln ggf. mit dem Kümmel in die Pfanne geben und ca. 10 Minuten braten, dabei wenden – nebeneinander, nicht übereinander.",
+     "Bei rohen Kartoffeln die Pfanne ca. 10 Min. abdecken, danach offen weiterbraten; mit einer Messerspitze den Gargrad prüfen.",
+     "Eventuell mehr Fett dazugeben.",
+     "Wenn die Kartoffeln fast gar sind, die Zwiebeln hinzugeben (nicht schwarz werden lassen).",
+     "Sind die Kartoffeln an allen Seiten goldbraun, sind sie gar – erst jetzt salzen und pfeffern.",
+     "Falls gewünscht Speck und frische Kräuter hinzugeben.",
+     "Als Hauptgericht: zwei verquirlte Eier in der heißen Pfanne unterheben."
+    ]
+   }
+  },
+  {
+   "id": "de-zwiebelkuchen",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "츠비벨쿠헨(독일식 양파 베이컨 파이)",
+   "summary_ko": "이스트 반죽 위에 볶은 양파와 베이컨을 깔고 크렘 프레슈 달걀물을 부어 굽는 독일 양파 파이예요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "BAKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "중력분",
+     "amount": "250g",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "생이스트",
+     "amount": "½큐브(약 21g)",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "설탕",
+     "amount": "약간",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "우유",
+     "amount": "125ml",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "마가린",
+     "amount": "3큰술",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "베이컨",
+     "amount": "200g",
+     "note": "삼겹 부위(슈페크)",
+     "group": "토핑"
+    },
+    {
+     "name": "양파",
+     "amount": "750g",
+     "note": null,
+     "group": "토핑"
+    },
+    {
+     "name": "캐러웨이 씨",
+     "amount": "약간",
+     "note": null,
+     "group": "토핑"
+    },
+    {
+     "name": "후추",
+     "amount": "약간",
+     "note": null,
+     "group": "토핑"
+    },
+    {
+     "name": "우유",
+     "amount": "125ml",
+     "note": null,
+     "group": "토핑"
+    },
+    {
+     "name": "크렘 프레슈",
+     "amount": "300g",
+     "note": "또는 슈만트(사워크림)",
+     "group": "토핑"
+    },
+    {
+     "name": "넛멕",
+     "amount": "약간",
+     "note": null,
+     "group": "토핑"
+    },
+    {
+     "name": "달걀",
+     "amount": "3개",
+     "note": null,
+     "group": "토핑"
+    }
+   ],
+   "steps": [
+    "볼에 밀가루를 담아요.",
+    "가운데에 이스트를 부숴 넣고 설탕, 우유와 섞어 예비 반죽을 만들어요.",
+    "덮어서 따뜻한 곳에 약 15분 두어 부풀려요.",
+    "마가린과 소금을 넣고 매끄럽게 반죽해요.",
+    "다시 덮어 약 15분 부풀려요.",
+    "베이컨은 잘게 깍둑 썰고, 양파는 링 모양으로 썰어요.",
+    "팬에 양파를 넣고 투명해질 때까지 익혀요.",
+    "캐러웨이 씨, 소금, 후추로 간하고 식혀요.",
+    "이스트 반죽을 밀어 기름 바른 스프링폼 틀에 깔고 가장자리까지 끌어올려요.",
+    "베이컨과 양파 소를 반죽 위에 고루 펴요.",
+    "우유, 달걀, 크렘 프레슈를 섞고 소금, 후추, 넛멕으로 간해 양파 위에 부어요.",
+    "200°C(팬 오븐 180°C)로 예열한 오븐에서 가장자리가 바삭하고 노릇해질 때까지 30~40분 구워요."
+   ],
+   "tips": [
+    "미지근할 때 가장 맛있고, 데워 먹거나 냉동해도 돼요.",
+    "마가린 대신 식용유나 버터를 써도 되고, 양파 대신 양배추로도 만들어요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Zwiebelkuchen",
+   "attribution": "Wikibooks 「Kochbuch/ Zwiebelkuchen」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Zwiebelkuchen&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Zwiebelkuchen",
+    "ingredients": [
+     "250 g Mehl",
+     "1/2 Würfel frische Hefe",
+     "etwas Zucker",
+     "1/8 Liter Milch",
+     "3 EL Margarine",
+     "Salz",
+     "200 g durchwachsener Speck",
+     "750 g Zwiebeln",
+     "Kümmel",
+     "Pfeffer",
+     "1/8 Liter Milch",
+     "300 g Crème fraîche oder Schmand",
+     "Muskatnuss",
+     "3 Eier"
+    ],
+    "steps": [
+     "Mehl in eine Schüssel geben.",
+     "Hefe in die Mitte bröckeln, mit Zucker und Milch zu einem Vorteig vermischen.",
+     "Abgedeckt an einem warmen Ort ca. 15 Minuten gehen lassen.",
+     "Margarine und Salz zugeben, zu einem glatten Teig verarbeiten.",
+     "Nochmals abgedeckt ca. 15 Minuten gehen lassen.",
+     "Speck fein würfeln, Zwiebeln in Ringe schneiden.",
+     "Die Zwiebeln in einer Pfanne glasig dünsten.",
+     "Mit Kümmel, Salz und Pfeffer abschmecken; Masse abkühlen lassen.",
+     "Hefeteig ausrollen, eine gefettete Springform damit auslegen (Teig am Rand hochziehen).",
+     "Die Speck-Zwiebel-Masse auf dem Teigboden verteilen.",
+     "Milch, Eier und Crème fraîche verschlagen, mit Salz, Pfeffer und Muskat abschmecken; über die Zwiebeln geben.",
+     "Im vorgeheizten Backofen (200 °C, Umluft 180 °C) backen, bis der Rand knusprig goldbraun ist (ca. 30–40 Min.)."
+    ]
+   }
+  },
+  {
+   "id": "de-gruene-sauce",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 감자와 그린 소스)",
+   "title_ko": "그뤼네 조스 (헤센식 7가지 허브 소스)",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Grüne_Sauce",
+   "attribution": null,
+   "original": {
+    "language": "de",
+    "title": "Grüne Sauce (Frankfurter Art)",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "de-streuselkuchen",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "슈트로이젤쿠헨(독일식 크럼블 케이크)",
+   "summary_ko": "크바르크를 넣은 촉촉한 반죽 위에 과일이나 푸딩을 펴고 버터 소보로(슈트로이젤)를 뿌려 굽는 독일 판 케이크예요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "BAKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "중력분",
+     "amount": "250g",
+     "note": null,
+     "group": "케이크 바닥"
+    },
+    {
+     "name": "설탕",
+     "amount": "100g",
+     "note": null,
+     "group": "케이크 바닥"
+    },
+    {
+     "name": "크바르크(독일식 생치즈)",
+     "amount": "250g",
+     "note": null,
+     "group": "케이크 바닥"
+    },
+    {
+     "name": "달걀",
+     "amount": "3개",
+     "note": null,
+     "group": "케이크 바닥"
+    },
+    {
+     "name": "소금",
+     "amount": "1꼬집",
+     "note": null,
+     "group": "케이크 바닥"
+    },
+    {
+     "name": "베이킹파우더",
+     "amount": "1봉지(약 15g)",
+     "note": null,
+     "group": "케이크 바닥"
+    },
+    {
+     "name": "바닐라 설탕",
+     "amount": "1봉지(약 8g)",
+     "note": null,
+     "group": "케이크 바닥"
+    },
+    {
+     "name": "식용유",
+     "amount": "조금",
+     "note": null,
+     "group": "케이크 바닥"
+    },
+    {
+     "name": "우유",
+     "amount": "조금",
+     "note": null,
+     "group": "케이크 바닥"
+    },
+    {
+     "name": "빵가루",
+     "amount": "적당량",
+     "note": "원문 재료 목록에만 있어요",
+     "group": "케이크 바닥"
+    },
+    {
+     "name": "푸딩 가루",
+     "amount": "1봉지",
+     "note": "바닐라 또는 크림 맛, 또는 과일(파인애플·사과·체리·자두·살구·복숭아)",
+     "group": "토핑"
+    },
+    {
+     "name": "설탕",
+     "amount": "100g",
+     "note": null,
+     "group": "슈트로이젤"
+    },
+    {
+     "name": "버터",
+     "amount": "125g",
+     "note": "또는 마가린",
+     "group": "슈트로이젤"
+    },
+    {
+     "name": "중력분",
+     "amount": "200g",
+     "note": null,
+     "group": "슈트로이젤"
+    },
+    {
+     "name": "시나몬 가루",
+     "amount": "1작은술",
+     "note": "취향껏",
+     "group": "슈트로이젤"
+    }
+   ],
+   "steps": [
+    "케이크 바닥: 달걀과 설탕을 핸드믹서로 거품이 나게 휘핑하고 크바르크를 섞어요.",
+    "밀가루, 베이킹파우더, 바닐라 설탕을 넣어 섞고 소금 1꼬집으로 간해요. 식용유와 우유를 조금씩 넣어 너무 묽지 않게 농도를 맞춰요.",
+    "토핑: 과일을 반죽 위에 고루 펴거나, 푸딩을 봉지 설명대로 끓여 잠시 식힌 뒤 굽지 않은 반죽 위에 펴 발라요.",
+    "슈트로이젤: 버터와 설탕을 손으로 치대고 밀가루를 조금씩 넣어 작은 소보로 알갱이를 만든 뒤 토핑 위에 뿌려요.",
+    "오븐을 180~200°C로 15분 예열하고 30~45분 구워요."
+   ],
+   "tips": [
+    "갓 휘핑한 생크림과 함께 내요.",
+    "푸딩을 넣으면 더 촉촉하고, 냉동 보관도 돼요.",
+    "바닥 반죽 대신 이스트 반죽을 써도 돼요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Streuselkuchen",
+   "attribution": "Wikibooks 「Kochbuch/ Streuselkuchen」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Streuselkuchen&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Streuselkuchen",
+    "ingredients": [
+     "250 g Mehl",
+     "100 g Zucker",
+     "250 g Quark",
+     "3 Eier",
+     "Salz",
+     "1 Päckchen Backpulver",
+     "1 Päckchen Vanillezucker",
+     "Schluck Öl",
+     "Schluck Milch",
+     "Paniermehl",
+     "(alternativ Hefeteig)",
+     "1 Packung Pudding (Vanille oder Sahne) oder Obst (Ananas, Äpfel, Kirschen, Pflaumen, Aprikosen, Pfirsiche)",
+     "100 g Zucker",
+     "125 g Butter oder Margarine",
+     "200 g Mehl",
+     "nach Geschmack 1 TL Zimt"
+    ],
+    "steps": [
+     "Kuchenboden: Eier und Zucker mit dem Mixer schaumig rühren, Quark unterrühren, dann Mehl, Backpulver und Vanillezucker untermischen und mit einer Prise Salz abschmecken. Mit je einem Schluck Öl und Milch die Konsistenz einstellen (nicht zu flüssig).",
+     "Belag: Obst gleichmäßig verteilen – oder Pudding nach Anleitung kochen, kurz abkühlen lassen und über den ungebackenen Teig streichen.",
+     "Streusel: Butter und Zucker mit den Händen verkneten, nach und nach Mehl zugeben, bis kleine Streusel entstehen; über den Belag streuen.",
+     "Backen: Ofen eine Viertelstunde auf 180–200 °C vorheizen; Backzeit 30–45 Minuten."
+    ]
+   }
+  },
+  {
+   "id": "de-birnen-bohnen-speck",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "비르넨 보넨 운트 슈페크(배·그린빈·베이컨 스튜)",
+   "summary_ko": "베이컨을 삶은 국물에 그린빈과 통배를 넣어 끓이는 북독일 함부르크 지방의 여름 냄비 요리예요.",
+   "servings": 4,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "베이컨",
+     "amount": "4장(약 500~750g)",
+     "note": "삼겹 부위 덩어리(슈페크)",
+     "group": null
+    },
+    {
+     "name": "그린빈",
+     "amount": "500g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "조림용 배",
+     "amount": "4개",
+     "note": "없으면 단단한 배",
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "큰 것 1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "밀가루",
+     "amount": "1큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "세이보리(허브)",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "넛멕",
+     "amount": "약간",
+     "note": "선택",
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "1L",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "베이컨과 다진 양파를 물에 넣고 20분 끓여요. 그동안 그린빈을 다듬어 씻고, 원하면 먹기 좋게 꺾어요. 배는 꼭지째 통으로 두고 꽃받침 쪽만 떼어내요.",
+    "그린빈과 세이보리를 넣고 15분 더 끓여요.",
+    "배를 스튜 위나 안에 올리고(완전히 잠기지 않아도 돼요) 15분 더 끓여요.",
+    "내기 직전에 밀가루를 물이나 국물 조금에 풀어 넣고 다시 끓여 걸쭉하게 해요."
+   ],
+   "tips": [
+    "‘베른 본 운 슈페크’, ‘그뢰너 하인’이라고도 불러요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Birnen,_Bohnen_und_Speck",
+   "attribution": "Wikibooks 「Kochbuch/ Birnen, Bohnen und Speck」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Birnen,_Bohnen_und_Speck&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Birnen, Bohnen und Speck",
+    "ingredients": [
+     "Vier Scheiben Bauchspeck (ca. 1/2–3/4 kg)",
+     "500 g Bohnschoten (grüne Bohnen)",
+     "4 Kochbirnen; alternativ feste Birnen",
+     "1 große Zwiebel",
+     "1 EL Mehl",
+     "Gewürze: Bohnenkraut; ev. Muskat",
+     "1 l Wasser"
+    ],
+    "steps": [
+     "Den Speck mit der zerhackten Zwiebel im Wasser 20 Minuten kochen. Währenddessen die Bohnschoten putzen, waschen und ev. in mundgerechte Stücke brechen. Die Birnen ganz lassen, einschließlich Stiel; nur die Blütenreste entfernen.",
+     "Bohnschoten und Bohnenkraut hinzugeben und weitere 15 Minuten kochen.",
+     "Die Birnen auf/in den Eintopf legen (sie müssen nicht völlig eingetaucht sein) und weitere 15 Minuten kochen.",
+     "Kurz vor dem Servieren das Mehl mit etwas Wasser oder Eintopfflüssigkeit verquirlen, einrühren und durch erneutes Aufkochen binden."
+    ]
+   }
+  },
+  {
+   "id": "de-rote-gruetze",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "로테 그뤼체(북독일식 붉은 베리 디저트)",
+   "summary_ko": "붉은 베리류를 설탕과 끓여 전분으로 걸쭉하게 만든 북독일 여름 디저트예요. 바닐라 소스나 크림을 곁들여요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "붉은 과일",
+     "amount": "1kg",
+     "note": "여러 가지 섞어서, 생과 또는 냉동",
+     "group": null
+    },
+    {
+     "name": "비정제 설탕",
+     "amount": "1컵(약 250ml)",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "과일주스",
+     "amount": "1컵(약 250ml)",
+     "note": "사과주스나 적포도주스",
+     "group": null
+    },
+    {
+     "name": "옥수수전분",
+     "amount": "수북이 1큰술",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "큰 냄비에 과일과 설탕을 넣고 끓여요. 뚜껑을 연 채 거품기로 자주 저으며 걸쭉해질 때까지 약 15분 끓여요.",
+    "전분을 과일주스에 풀어 넣고 한 번 더 잠깐 끓여요.",
+    "그릇에 담아 식혀요.",
+    "바닐라 소스, 생크림이나 우유를 곁들여 내요."
+   ],
+   "tips": [
+    "레드커런트, 라즈베리, 블랙베리, 구스베리, 체리, 딸기 등 생과나 냉동 과일 모두 좋아요.",
+    "냉장고에서 며칠 보관할 수 있어요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Rote_Grütze",
+   "attribution": "Wikibooks 「Kochbuch/ Rote Grütze」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Rote_Grütze&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Rote Grütze",
+    "ingredients": [
+     "1 kg gemischte rote Früchte",
+     "1 Becher Rohrzucker",
+     "1 Becher Fruchtsaft (z. B. Apfelsaft oder roter Traubensaft)",
+     "1 gehäufter Esslöffel Speisestärke"
+    ],
+    "steps": [
+     "Die Früchte mit dem Zucker in einem großen Topf aufkochen. Topf offen lassen und oft mit dem Schneebesen durchrühren. Etwa 15 Minuten kochen, bis eine sämige Konsistenz erreicht ist.",
+     "Die Stärke mit dem Fruchtsaft verquirlen und einrühren. Nochmals kurz aufkochen.",
+     "In eine Schüssel abfüllen und erkalten lassen.",
+     "Mit Vanillesauce, Sahne oder Milch servieren."
+    ]
+   }
+  },
+  {
+   "id": "de-maedchenroete",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "메트헨뢰테(레드커런트 거품 디저트)",
+   "summary_ko": "달걀흰자 거품에 레드커런트 주스와 설탕을 넣고 젤라틴으로 굳히는 슐레스비히홀슈타인 지방의 분홍빛 디저트예요.",
+   "servings": 5,
+   "course": "DESSERT",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "레드커런트 주스",
+     "amount": "500ml",
+     "note": "또는 레드·블랙커런트 반반",
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "400g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀흰자",
+     "amount": "5개",
+     "note": "큰 달걀",
+     "group": null
+    },
+    {
+     "name": "판젤라틴",
+     "amount": "12장",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "바닐라 소스",
+     "amount": "1L",
+     "note": "갓 만든 것",
+     "group": "곁들임"
+    }
+   ],
+   "steps": [
+    "크고 넓은 도자기나 유리 그릇을 냉장고에 넣어 미리 차갑게 해요.",
+    "큰 볼에 달걀흰자를 휘핑하면서 설탕과 주스를 번갈아 조금씩 넣어 부피가 크게 늘어나게 해요.",
+    "주스 마지막 ½컵(120ml)은 남겨 둬요. 젤라틴을 찬물에 5분 불려 꼭 짠 뒤 남겨 둔 주스에 넣고 데워 녹여요.",
+    "녹인 젤라틴을 거품 반죽에 조금씩 떨어뜨리며 핸드믹서로 잘 휘핑해요.",
+    "차갑게 해 둔 그릇에 담아 덮고 단단해질 때까지 냉장고에서 몇 시간 굳혀요. 그동안 바닐라 소스도 차갑게 해 둬요."
+   ],
+   "tips": [
+    "양을 반으로 줄일 때는 달걀흰자를 2개보다 3개, 젤라틴은 6장보다 조금 많이 쓰는 게 좋아요.",
+    "익히지 않은 달걀흰자를 쓰므로 살균 달걀을 쓰면 더 안전해요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Mädchenröte",
+   "attribution": "Wikibooks 「Kochbuch/ Mädchenröte」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Mädchenröte&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Mädchenröte",
+    "ingredients": [
+     "1/2 Liter Saft von roten Johannisbeeren (alternativ halb rote, halb schwarze)",
+     "400 g Zucker",
+     "5 Eiweiß (von großen Eiern)",
+     "12 Blatt Gelatine",
+     "dazu: 1 Liter frisch zubereitete Vanillesauce"
+    ],
+    "steps": [
+     "Eine große Keramik- oder Glasschüssel im Kühlschrank vorkühlen.",
+     "Eiweiß in einer großen Rührschüssel schlagen, abwechselnd Zucker und Saft portionsweise während des Rührens hinzufügen, so dass die Masse stark an Volumen zunimmt.",
+     "Die letzte 1/2 Tasse Saft zurückhalten; Gelatine 5 Minuten in kaltem Wasser einweichen, ausdrücken und im restlichen Saft erwärmen, bis sie sich auflöst.",
+     "Die aufgelöste Gelatine in die Schaummasse tröpfeln und gut mit dem Rührgerät schlagen.",
+     "In die vorgekühlte Schüssel füllen, abdecken und einige Stunden kühl stellen, bis die Masse steif ist. Parallel die Vanillesauce kühlen."
+    ]
+   }
+  },
+  {
+   "id": "de-zimtsterne",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 침트슈테르네)",
+   "title_ko": "침트슈테르네 (시나몬 별 쿠키)",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Zimtsterne",
+   "attribution": null,
+   "original": {
+    "language": "de",
+    "title": "Zimtsterne",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "de-hefezopf",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "헤페초프(독일식 땋은 효모빵)",
+   "summary_ko": "우유와 버터를 넣은 달콤한 이스트 반죽을 세 갈래로 땋아 우박설탕을 뿌려 굽는 독일 빵이에요.",
+   "servings": null,
+   "course": "BREAD",
+   "category": "BAKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "달걀",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀노른자",
+     "amount": "1개",
+     "note": "윗면용",
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "2큰술",
+     "note": "또는 연유, 윗면용",
+     "group": null
+    },
+    {
+     "name": "우유",
+     "amount": "300ml",
+     "note": "미지근한 것",
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "80g",
+     "note": "또는 마가린",
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "20ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "바닐라 설탕",
+     "amount": "1봉지(약 8g)",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "100g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "중력분",
+     "amount": "600g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "생이스트",
+     "amount": "½봉지(약 21g)",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "우박설탕(펄 슈거)",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "모든 재료를 실온에 꺼내 둬요.",
+    "버터를 살짝 데워 녹여요.",
+    "미지근한 우유에 설탕, 바닐라 설탕, 식용유, 녹인 버터를 넣어요.",
+    "이스트를 부숴 넣고 덮어서 약 15분 둬요.",
+    "밀가루 약 400g을 볼에 체 쳐 담고 가운데를 우묵하게 파요.",
+    "달걀과 이스트 섞은 것을 넣어 반죽하고, 남은 밀가루를 조금씩 넣어 가며 반죽해요.",
+    "반죽을 같은 무게로 3등분해 길게 밀고, 가운데부터 양쪽으로 땋아요.",
+    "유산지 위에 올려 덮고 약 30분 부풀려요. 그동안 오븐을 180°C(위아래 열)로 예열해요.",
+    "달걀노른자에 연유나 물을 섞어 빵에 바르고 우박설탕을 뿌려요.",
+    "노릇해질 때까지 20~25분 굽고, 꼬치로 찔러 익었는지 확인해요. 식힘망에서 식혀요."
+   ],
+   "tips": [
+    "건포도를 넣으려면 미리 물(또는 럼)에 약 24시간 불려요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Hefezopf",
+   "attribution": "Wikibooks 「Kochbuch/ Hefezopf」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Hefezopf&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Hefezopf",
+    "ingredients": [
+     "1 Ei",
+     "1 Eigelb",
+     "2 EL Wasser oder Kondensmilch",
+     "300 ml lauwarme Milch",
+     "80 g Butter oder Margarine",
+     "20 ml Öl",
+     "1 P. Vanillezucker",
+     "100 g Zucker",
+     "600 g Mehl",
+     "1/2 P. Frischhefe",
+     "Hagelzucker"
+    ],
+    "steps": [
+     "Alle Zutaten auf Zimmertemperatur bringen.",
+     "Butter bzw. Margarine leicht erwärmen (flüssig).",
+     "Der lauwarmen Milch Zucker, Vanillezucker, Öl und flüssige Butter zugeben.",
+     "Die Hefe dazubröseln und ca. 15 Min. abgedeckt gehen lassen.",
+     "Etwa 400 g Mehl in eine Schüssel sieben, eine Vertiefung formen.",
+     "Ei und Hefemasse hineingeben und verkneten; schrittweise das restliche Mehl einarbeiten.",
+     "Teig in drei gleich schwere Stücke teilen, zu Strängen rollen und von der Mitte aus in beide Richtungen flechten.",
+     "Auf Backpapier ca. eine halbe Stunde abgedeckt gehen lassen; Ofen auf etwa 180 °C (Ober-/Unterhitze) vorheizen.",
+     "Eigelb mit Kondensmilch bzw. Wasser verrühren, Zopf bestreichen und mit Hagelzucker bestreuen.",
+     "Etwa 20–25 Minuten goldgelb backen; Garprobe mit der Backnadel. Auf dem Gitter auskühlen lassen."
+    ]
+   }
+  },
+  {
+   "id": "de-leberknoedel",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "레버크뇌델(슐레지엔식 돼지 간 경단 수프)",
+   "summary_ko": "돼지 간과 양파, 빵을 갈아 만든 반죽을 작은 경단으로 떠서 육수에 익히는 슐레지엔식 수프 건더기예요.",
+   "servings": null,
+   "course": "SOUP",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "돼지 간",
+     "amount": "250~500g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "딱딱한 빵(브뢰트헨)",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "약간",
+     "note": "부드러운 것",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "후추",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "넛멕",
+     "amount": "약간",
+     "note": "갓 간 것",
+     "group": null
+    },
+    {
+     "name": "빵가루",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "육수",
+     "amount": "적당량",
+     "note": "경단을 익힐 국물",
+     "group": null
+    }
+   ],
+   "steps": [
+    "간을 양파, 빵과 함께 고기 분쇄기에 갈아요.",
+    "달걀, 버터, 양념, 빵가루를 넣고 꽤 단단한 반죽이 될 때까지 잘 섞어요.",
+    "작은 숟가락을 뜨거운 육수에 담갔다가 반죽을 떠서 작은 경단을 육수에 넣고, 5~8분 은근히 익혀요."
+   ],
+   "tips": [
+    "전통적으로 사골 육수로 끓인 채소 수프에 넓적한 국수와 함께 넣어 먹어요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Leberknödel",
+   "attribution": "Wikibooks 「Kochbuch/ Leberknödel」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Leberknödel&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Leberknödel (schlesisch)",
+    "ingredients": [
+     "250–500 g Leber vom Schwein",
+     "1 Ei",
+     "1 Zwiebel",
+     "1 hartes Brötchen",
+     "etwas weiche Butter",
+     "Salz, Pfeffer, frisch geriebene Muskatnuss",
+     "Semmelbrösel"
+    ],
+    "steps": [
+     "Die Leber mit der Zwiebel und dem Brötchen durch den Fleischwolf drehen.",
+     "Ei, Butter, Gewürze und Semmelbrösel dazugeben und gut durchrühren, bis eine ziemlich feste Masse entsteht.",
+     "Mit einem Teelöffel kleine Knödel in die Brühe geben (den Löffel vorher in die heiße Brühe tauchen) und etwa 5–8 Minuten ziehen lassen."
+    ]
+   }
+  },
+  {
+   "id": "de-pfitzauf",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "피츠아우프(슈바벤식 부푼 달걀 과자)",
+   "summary_ko": "달걀과 우유가 듬뿍 든 묽은 반죽을 작은 틀에 반만 채워 구우면 틀 위로 크게 부풀어 오르는 슈바벤 지방 과자예요. 1904년 요리책 분량을 따랐어요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "BAKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "중력분",
+     "amount": "250g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "5개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "우유",
+     "amount": "250ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "우유",
+     "amount": "250ml",
+     "note": "데운 것",
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "60g",
+     "note": "녹인 것",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "적당량",
+     "note": "뿌리는 용",
+     "group": null
+    }
+   ],
+   "steps": [
+    "밀가루 250g에 달걀 5개와 우유 250ml를 넣고 매끄럽게 섞어요.",
+    "녹인 버터 60g, 소금 약간, 데운 우유 250ml를 더해 섞어요.",
+    "오븐을 225°C(팬 오븐 180°C)로 예열해요.",
+    "버터를 바른 작은 틀에 반죽을 절반 정도만 채워요. 약 10개가 나와요.",
+    "틀을 오븐 맨 아래 칸에 넣고 30~45분 구워요. 굽는 동안 오븐 문을 열지 않아요.",
+    "설탕을 뿌려 바로 내요."
+   ],
+   "tips": [
+    "전용 피츠아우프 틀(유약 바른 도기) 대신 컵을 써도 돼요.",
+    "1840년판: 밀가루 ½파운드(약 250g)를 찬 우유 250ml에 풀고 달걀 4개와 소금·설탕 1큰술을 넣어요. 매끄러워지면 버터 60g을 녹인 끓는 우유 250ml를 저으며 부어요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Pfitzauf",
+   "attribution": "Wikibooks 「Kochbuch/ Pfitzauf」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Pfitzauf&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Pfitzauf (Rezepte von 1840 und 1904)",
+    "ingredients": [
+     "1/2 Pfund Mehl",
+     "1/2 Ltr. Milch",
+     "4 ganze Eier",
+     "60 gr. Butter",
+     "2 Esslöffel Zucker/Salz",
+     "250 g Mehl",
+     "5 Eier",
+     "1/4 Liter Milch + 1/4 Liter erwärmte Milch",
+     "60 g Butter",
+     "etwas Salz",
+     "Zucker zum Bestreuen"
+    ],
+    "steps": [
+     "1840: Das Mehl wird mit 1/4 Ltr. Milch kalt angerührt, die 4 Eier nebst 1 Essl. Salz u. Zucker daran. Ist der Teig glatt gerührt, schüttet man den anderen 1/4 Milch kochend unter Umrühren daran. Das Fett wird in der kochenden Milch zergehen lassen. Die Förmchen müssen gut eingefettet sein und dürfen nur stark halb gefüllt werden. Diese Masse gibt 10 Stück.",
+     "1904: 250 g Mehl werden mit 5 Eiern und 1/4 Liter Milch angerührt, 60 g Butter, die man zergehen läßt, etwas Salz und noch 1/4 Liter erwärmte Milch dazu gegeben, hierauf fülle man bestrichene Förmchen damit, backe sie im Ofen gelb und bestreue sie mit Zucker. Die Formen dürfen nur zur Hälfte gefüllt werden, so dass man etwa 10 Stück erhält.",
+     "Backen (heutige Angabe der Seite): Elektroofen 225 °C, Umluft 180 °C vorheizen; Formen auf die unterste Schiene; 30–45 Min. backen, Ofen nicht öffnen; sofort servieren."
+    ]
+   }
+  },
+  {
+   "id": "de-heyl-gulasch",
+   "sourceKey": "HEYL1905",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "굴라시(1905년 독일 가정식 소고기 찜)",
+   "summary_ko": "깍둑 썬 소고기를 양파와 함께 지진 뒤 캐러웨이를 넣고 3시간 뭉근히 졸이는 1905년 독일 가정 요리책의 굴라시예요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "소고기",
+     "amount": "140g",
+     "note": "기름과 뼈 없는 것",
+     "group": null
+    },
+    {
+     "name": "캐러웨이 씨",
+     "amount": "1g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "기름",
+     "amount": "10g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "흰 후추",
+     "amount": "½작은술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "밀가루",
+     "amount": "5g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "10g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "5g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "뜨거운 물",
+     "amount": "125ml",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "깨끗이 씻은 소고기를 사방 1.5cm로 깍둑 썰어요. 양파도 깍둑 썰어 토기 냄비에 기름과 함께 넣고 부드러워질 때까지 익혀요.",
+    "고기를 양파에 넣고 살짝 갈색이 날 때까지 천천히 익힌 뒤 밀가루를 뿌리고 소금 1꼬집을 넣어요.",
+    "밀가루가 익으면 뜨거운 물을 붓고 캐러웨이 씨를 넣은 뒤 뚜껑을 덮어요.",
+    "냄비를 자주 흔들고 물을 조금씩 보태며 약한 불에서 180분 천천히 졸여요.",
+    "필요하면 기름을 걷어내고 후추를 넣은 뒤 소스 농도를 확인해 담아요."
+   ],
+   "tips": [
+    "남은 찜 고기나 삶은 소고기의 마른 조각, 자투리로 만들어도 맛있어요.",
+    "원문은 ‘혼자 요리하는 사람을 위한 요리’라고 소개해요."
+   ],
+   "url": "https://www.gutenberg.org/ebooks/13921",
+   "attribution": "Hedwig Heyl 『Volks-Kochbuch』(1905), Project Gutenberg #13921, 퍼블릭 도메인(저자 1934년 사망) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Gulasch (Heyl 1905)",
+    "ingredients": [
+     "140 g Rindfleisch ohne Fett und Knochen",
+     "1 g Kuemmel",
+     "10 g Fett",
+     "1/2 Teel. weisser Pfeffer",
+     "5 g Mehl",
+     "10 g Zwiebeln",
+     "5 g Salz",
+     "1/8 l heisses Wasser"
+    ],
+    "steps": [
+     "Vorbereitung: Das sauber gewaschene Rindfleisch wird in 1-1/2 cm grosse Wuerfel geschnitten, die Zwiebel gewuerfelt und in einem irdenen Topf in Fett weich geschmort.",
+     "Zubereitung: Das Fleisch tut man zu den geduensteten Zwiebelwuerfeln, bratet es langsam durch, bis es etwas gebraeunt ist, staeubt Mehl darueber und gibt 1 Prise Salz dazu.",
+     "Ist das Mehl gar, so fuellt man heisses Wasser darauf, fuegt vorbereiteten Kuemmel hinzu, verschliesst den Topf und laesst das Gericht 3 Stunden unter oefterem Umschuetteln und Hinzufuegen von etwas Wasser langsam schmoren, entfettet, wenn noetig, fuegt Pfeffer hinzu, prueft die Seimigkeit der Sauce und richtet das Gericht an.",
+     "Auch Ueberreste, besonders trockene Stuecke und Abschnitte von Schmorbraten oder Rindfleisch verwendet man fuer diese schmackhafte und kraeftige Speise."
+    ]
+   }
+  },
+  {
+   "id": "de-heyl-bouletten",
+   "sourceKey": "HEYL1905",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "불레텐(1905년 독일식 고기 완자 패티)",
+   "summary_ko": "남은 익힌 고기를 곱게 다져 빵과 달걀로 묶어 납작하게 빚어 지지는 1905년 요리책의 알뜰 요리예요. 길게 빚어 익히면 ‘팔셔 하제’가 돼요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "익힌 고기",
+     "amount": "125g",
+     "note": "기름기 적은 자투리",
+     "group": null
+    },
+    {
+     "name": "그리벤(돼지비계 튀김)",
+     "amount": "20g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "묵은 빵(브뢰트헨)",
+     "amount": "½개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "½개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "후추",
+     "amount": "1꼬집",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "5g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "빵가루",
+     "amount": "½큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "기름",
+     "amount": "15g",
+     "note": "또는 마가린",
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "아주 조금(칼끝 정도)",
+     "note": "간 것",
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "125ml",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "빵 겉껍질을 강판에 긁어내고 잘게 뜯어 냄비에 넣은 뒤 물 125ml를 부어요.",
+    "기름기 적은 익힌 고기와 그리벤을 도마에서 칼로 곱게 다져요.",
+    "물기를 꼭 짠 빵에 달걀, 소금, 후추, 간 양파를 넣어 잘 섞고, 다진 고기와 고루 섞어 간을 봐요.",
+    "팬에 기름이나 마가린을 연기가 살짝 날 만큼 달궈요.",
+    "고기 반죽을 같은 크기 4개로 빚어 납작하게 누르고, 칼등으로 비스듬한 격자무늬를 낸 뒤 빵가루를 묻혀요.",
+    "뜨거운 기름에 앞뒤로 천천히 6분 동안 보기 좋은 색이 나게 굽고, 팬의 기름을 끼얹어 담아요."
+   ],
+   "tips": [
+    "어떤 고기로도 만들 수 있고 생고기를 써도 돼요. 생고기라면 속까지 완전히 익혀요.",
+    "반죽 전체를 길쭉한 빵 모양으로 빚어 냄비에서 30분 익히면 ‘팔셔 하제(가짜 토끼, 미트로프)’가 돼요."
+   ],
+   "url": "https://www.gutenberg.org/ebooks/13921",
+   "attribution": "Hedwig Heyl 『Volks-Kochbuch』(1905), Project Gutenberg #13921, 퍼블릭 도메인(저자 1934년 사망) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Bouletten / Falscher Hase (Heyl 1905)",
+    "ingredients": [
+     "125 g Fleischreste",
+     "20 g Grieben",
+     "1/2 altes Broetchen",
+     "1/2 Ei",
+     "1 Prise Pfeffer",
+     "5 g Salz",
+     "1/2 Essl. geriebene Semmel",
+     "15 g Fett oder Margarine",
+     "1 Messerspitze geriebene Zwiebeln",
+     "1/8 l Wasser"
+    ],
+    "steps": [
+     "Vorbereitung: Das Broetchen wird abgerieben, zerkleinert, in einen Topf getan und 1/8 l Wasser darauf gegossen. Mageres gekochtes Fleisch und Grieben werden auf einem Holzbrett mit dem Wiegemesser fein gewiegt. In einem Napf wird das ausgedrueckte Broetchen mit Ei, Salz, Pfeffer und geriebener Zwiebel gut verruehrt, mit der gewiegten Masse genau vermischt und abgeschmeckt.",
+     "Zubereitung: Fett oder Margarine werden in einer Pfanne dampfend gemacht, aus der Fleischmasse 4 gleich grosse Kloesse geformt, plattgedrueckt, mit dem Messerruecken schraege Vierecke aufgedrueckt, in geriebener Semmel gewaelzt, waehrend 6 Minuten auf beiden Seiten langsam in dampfendem Fett zu schoener Farbe gebraten und mit dem Fett uebergossen angerichtet.",
+     "Bemerkung: Man kann jede Art Fleisch, besonders auch rohes, dazu verwenden, auch die ganze Masse zu einem laenglichen Brote formen und 1/2 Stunde in einem Topfe schmoren als Falscher Hase."
+    ]
+   }
+  },
+  {
+   "id": "de-heyl-linsensuppe",
+   "sourceKey": "HEYL1905",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "렌틸콩 수프(1905년 독일 가정식, 강낭콩·완두로도)",
+   "summary_ko": "불린 렌틸콩(또는 강낭콩·말린 완두)에 소고기와 셀러리를 넣어 2시간 끓이고 볶은 밀가루로 걸쭉하게 마무리하는 1905년 요리책의 콩 수프예요.",
+   "servings": null,
+   "course": "SOUP",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "렌틸콩",
+     "amount": "250g",
+     "note": "또는 강낭콩, 말린 완두",
+     "group": null
+    },
+    {
+     "name": "베이킹소다",
+     "amount": "1꼬집",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "셀러리악",
+     "amount": "1큰술",
+     "note": "깍둑 썬 것",
+     "group": null
+    },
+    {
+     "name": "소고기",
+     "amount": "250g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "1큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "셀러리 잎",
+     "amount": "1작은술",
+     "note": "다진 것, 또는 리크",
+     "group": null
+    },
+    {
+     "name": "후추",
+     "amount": "1꼬집",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "½큰술",
+     "note": "깍둑 썬 것",
+     "group": null
+    },
+    {
+     "name": "밀가루",
+     "amount": "½큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "2L",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "전날 저녁에 콩을 물에 불려요.",
+    "불린 콩에 찬물 1L와 베이킹소다를 넣고 데운 뒤 물을 따라 버려요.",
+    "소고기, 셀러리악, 소금, 물 1L를 넣고 뚜껑을 꼭 덮어 120분 천천히 끓여요.",
+    "작은 팬에 양파, 다진 셀러리 잎, 밀가루를 볶다가 수프를 몇 숟가락 넣어 풀고, 냄비 전체에 넣어 한소끔 끓여요.",
+    "후추로 간을 맞춰요. 고기는 따로 담아 내요."
+   ],
+   "tips": [
+    "소고기 대신 블루트부르스트(선지 소시지) 125g을 넣어도 돼요."
+   ],
+   "url": "https://www.gutenberg.org/ebooks/13921",
+   "attribution": "Hedwig Heyl 『Volks-Kochbuch』(1905), Project Gutenberg #13921, 퍼블릭 도메인(저자 1934년 사망) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Bohnen-, Linsen- oder Erbsensuppe (Heyl 1905)",
+    "ingredients": [
+     "250 g Bohnen, Linsen oder Erbsen",
+     "1 Prise Natron",
+     "1 Essl. Selleriewuerfel",
+     "250 g Rindfleisch",
+     "1 Essl. Salz",
+     "1 Teel. gewiegtes Selleriekraut oder Porree",
+     "1 Prise Pfeffer",
+     "1/2 Essl. Zwiebelwuerfel",
+     "1/2 Essl. Mehl",
+     "2 l Wasser"
+    ],
+    "steps": [
+     "Vorbereitung: Die Bohnen, Linsen oder Erbsen werden Abends vorher nach Vorschrift eingeweicht.",
+     "Zubereitung: Die Huelsenfruechte werden mit 1 l kaltem Wasser und Natron aufgesetzt, erhitzt und abgegossen. Rindfleisch, Selleriewuerfel, Salz und 1 l Wasser werden zu den Huelsenfruechten getan, der Topf wird fest verschlossen und der Inhalt langsam 2 Stunden gekocht.",
+     "In einem Schaelchen schwitzt man die Zwiebeln, das gewiegte Kraut und das Mehl, fuegt einige Loeffel Suppe hinzu und verkocht die Mehlschwitze mit dem ganzen Gericht, welches man mit Pfeffer abschmeckt. Das Fleisch richtet man besonders an.",
+     "Bemerkung: Anstatt Rindfleisch kann man 125 g Blutwurst zu der Suppe gebrauchen."
+    ]
+   }
+  },
+  {
+   "id": "gb-fish-and-chips",
+   "sourceKey": "WIKIBOOKS",
+   "country": "GB",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "피시 앤 칩스",
+   "summary_ko": "흰살생선에 바삭한 튀김옷을 입혀 튀기고 두툼한 감자튀김을 곁들이는 영국 대표 요리예요. 레몬과 몰트 식초를 뿌려 먹어요.",
+   "servings": 4,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "중력분",
+     "amount": "125g",
+     "note": null,
+     "group": "생선"
+    },
+    {
+     "name": "옥수수전분",
+     "amount": "125g",
+     "note": null,
+     "group": "생선"
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": "생선"
+    },
+    {
+     "name": "찬물",
+     "amount": "적당량",
+     "note": "반죽 농도가 될 만큼",
+     "group": "생선"
+    },
+    {
+     "name": "흰살생선 필레",
+     "amount": "4장",
+     "note": "대구·해덕·아귀 등 살이 결대로 부서지는 생선",
+     "group": "생선"
+    },
+    {
+     "name": "감자",
+     "amount": "4개",
+     "note": "분질 감자(마리스 파이퍼 등)",
+     "group": "감자튀김"
+    },
+    {
+     "name": "식용유",
+     "amount": "1L",
+     "note": "튀김용",
+     "group": "감자튀김"
+    },
+    {
+     "name": "굵은 소금",
+     "amount": "약간",
+     "note": null,
+     "group": "감자튀김"
+    },
+    {
+     "name": "레몬",
+     "amount": "1개",
+     "note": "웨지로 썰기",
+     "group": "곁들임"
+    },
+    {
+     "name": "파슬리",
+     "amount": "1줄기",
+     "note": null,
+     "group": "곁들임"
+    },
+    {
+     "name": "굵은 소금",
+     "amount": "약간",
+     "note": null,
+     "group": "곁들임"
+    },
+    {
+     "name": "몰트 식초",
+     "amount": "적당량",
+     "note": null,
+     "group": "곁들임"
+    }
+   ],
+   "steps": [
+    "튀김기에 기름을 180°C로 데워요. 빵 조각을 넣었을 때 15초 만에 노릇해지면 돼요.",
+    "감자 껍질을 벗겨 두툼한 웨지 모양으로 썰어요. 여러 번에 나눠 바삭하고 노릇해질 때까지 6~8분 튀겨요.",
+    "건져서 키친타월에 기름을 빼고 굵은 소금을 뿌려 따뜻하게 둬요.",
+    "볼에 중력분, 옥수수전분, 소금을 넣고 찬물을 조금씩 부으며 거품기로 저어 튀김 반죽을 만들어요.",
+    "생선을 두툼하게 잘라 반죽을 입혀요.",
+    "생선 크기에 따라 5~6분씩 나눠 튀기고, 건져서 키친타월에 기름을 빼요.",
+    "생선과 감자튀김을 접시에 담고 레몬 웨지와 파슬리를 곁들여요. 갈색 종이나 신문지 위에 올려 내도 좋아요.",
+    "소금과 식초를 뿌려요. 보통 레몬은 생선 위에 짜고, 식초는 감자튀김에 뿌려요."
+   ],
+   "tips": [
+    "튀김은 위험할 수 있어요. 영국에서는 튀김 냄비가 주택 화재의 주요 원인이고, 뜨거운 기름이 넘치면 심한 화상을 입을 수 있어요.",
+    "피클, 양파 절임, 타르타르 소스, 달걀 절임, 머시 피(으깬 완두)와 함께 내기도 해요."
+   ],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Fish_and_Chips",
+   "attribution": "Wikibooks 「Cookbook:Fish and Chips」 기여자(편집 기록: https://en.wikibooks.org/w/index.php?title=Cookbook:Fish_and_Chips&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Fish and Chips",
+    "ingredients": [
+     "Fish",
+     "125 g (4 oz) plain flour",
+     "125 g (4 oz) corn flour (cornstarch)",
+     "Salt",
+     "Enough cold water to form a batter",
+     "4 cod/haddock/monkfish (or any other suitable flaky fish) fillets",
+     "Chips",
+     "4 white potatoes, Maris Piper preferably",
+     "1 litre (1¾ pint) vegetable oil for deep-frying",
+     "Sea salt",
+     "Serving",
+     "1 lemon, wedged",
+     "Sprig of parsley, to garnish",
+     "Sea salt",
+     "Malt vinegar"
+    ],
+    "steps": [
+     "Preheat the vegetable oil in a deep fryer to 180°C (350°F), or until a cube of bread browns in 15 seconds when added to the oil.",
+     "Peel the potatoes and cut into thick wedges. Deep-fry the potatoes in batches for 6–8 minutes or until they are crisp and golden.",
+     "Remove from the oil, and drain on kitchen paper. Sprinkle with sea salt and keep warm.",
+     "In a bowl, whisk together the plain flour, corn flour, salt, and enough cold water to form a batter.",
+     "Cut the fish into thick slices, then coat in the batter.",
+     "Deep fry the fish in batches for 5–6 minutes, depending on the size of the fish. Remove and drain on kitchen paper.",
+     "Transfer the fish and chips to serving plates and garnish with lemon wedges and sprig of parsley. Or place on brown paper or newsprint.",
+     "Top with salt and/or vinegar. Typically the lemon wedges are squeezed over the fish and the vinegar is sprinkled on the chips. Also can be served with pickles, pickled onions, tartar sauce, pickled eggs, and mushy peas."
+    ]
+   }
+  },
+  {
+   "id": "gb-york",
+   "sourceKey": "WIKIBOOKS",
+   "country": "GB",
+   "skip": true,
+   "skipReason": "중복(이미 있는 출처 URL·같은 요리)",
+   "title_ko": "요크셔 푸딩",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Yorkshire_Pudding",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Yorkshire Pudding",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "gb-toad-in-the-hole",
+   "sourceKey": "WIKIBOOKS",
+   "country": "GB",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "토드 인 더 홀(소시지 요크셔 푸딩 구이)",
+   "summary_ko": "뜨겁게 달군 팬에 구운 소시지 위로 요크셔 푸딩 반죽을 부어 부풀려 굽는 영국 가정식이에요.",
+   "servings": 4,
+   "course": "MAIN",
+   "category": "BAKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "소시지",
+     "amount": "250g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "1큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "중력분",
+     "amount": "140g",
+     "note": null,
+     "group": "요크셔 푸딩 반죽"
+    },
+    {
+     "name": "달걀",
+     "amount": "4개(200g)",
+     "note": null,
+     "group": "요크셔 푸딩 반죽"
+    },
+    {
+     "name": "우유",
+     "amount": "200ml",
+     "note": null,
+     "group": "요크셔 푸딩 반죽"
+    },
+    {
+     "name": "소금",
+     "amount": "¼작은술",
+     "note": null,
+     "group": "요크셔 푸딩 반죽"
+    },
+    {
+     "name": "후추",
+     "amount": "¼작은술",
+     "note": null,
+     "group": "요크셔 푸딩 반죽"
+    }
+   ],
+   "steps": [
+    "요크셔 푸딩 반죽을 만들어요. 밀가루를 체에 쳐 볼에 담고 달걀을 넣어 매끄럽게 섞은 뒤, 우유를 조금씩 넣으며 잘 섞고 소금과 후추로 간해요.",
+    "오븐을 200°C로 예열해요.",
+    "로스팅 팬에 소시지와 기름을 넣고 10분 구워요. 소시지가 익는 동안 팬도 뜨겁게 달궈져요.",
+    "뜨거운 팬에 반죽을 부어요. 찬 반죽이 들어가면서 기름이 지글거려야 해요.",
+    "오븐에서 40~45분 구워요. 반죽이 부풀어 갈색이 날 때까지는 오븐 문을 열지 마세요. 겉은 바삭하고 속은 단단해야 해요.",
+    "꺼내서 뜨겁게 내요."
+   ],
+   "tips": [
+    "원문은 ‘요크셔 푸딩 반죽 1회분’이라고만 적혀 있어, 같은 Wikibooks 「Cookbook:Yorkshire Pudding」의 반죽 분량을 옮겼어요.",
+    "보통 매시드 포테이토, 채소, 그레이비나 브라운 소스와 함께 내요.",
+    "반죽에 찬물을 조금 섞어 굽기도 해요.",
+    "금속 팬이 가장 좋아요. 반죽을 미리 만들어 냉장고에 두세요."
+   ],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Toad_in_the_Hole",
+   "attribution": "Wikibooks 「Cookbook:Toad in the Hole」 기여자(편집 기록: https://en.wikibooks.org/w/index.php?title=Cookbook:Toad_in_the_Hole&action=history), CC BY-SA 4.0 · 반죽: Wikibooks 「Cookbook:Yorkshire Pudding」(https://en.wikibooks.org/wiki/Cookbook:Yorkshire_Pudding) — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Toad in the Hole",
+    "ingredients": [
+     "250 g sausage links",
+     "1 recipe Yorkshire pudding batter, uncooked",
+     "1 tbsp oil"
+    ],
+    "steps": [
+     "Preheat the oven to 200°C.",
+     "Bake the sausages with the oil in a roasting pan for 10 minutes. This cooks the sausages and allows the pan to heat up.",
+     "Add batter to the hot pan. The oil should sizzle as the cold batter is added to the pan.",
+     "Bake in the oven for about 40–45 minutes. The oven door must not be opened while the batter is baking; once the crust has risen and browned, you can open the oven. The outside should be crispy and the inside should be firm.",
+     "Remove and serve hot."
+    ]
+   }
+  },
+  {
+   "id": "gb-bangers-and-mash",
+   "sourceKey": "WIKIBOOKS",
+   "country": "GB",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "뱅어스 앤 매시(소시지와 으깬 감자)",
+   "summary_ko": "영국식 소시지를 약한 불에서 천천히 굽고 버터와 우유로 부드럽게 으깬 감자를 곁들이는 영국 펍 요리예요.",
+   "servings": 2,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "영국식 소시지",
+     "amount": "4~6개",
+     "note": "1인 2~3개, 정육점 소시지",
+     "group": null
+    },
+    {
+     "name": "감자",
+     "amount": "중~대 4개",
+     "note": "1인 2개, 분질 감자",
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "조금",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "적당량",
+     "note": "또는 마가린",
+     "group": null
+    },
+    {
+     "name": "우유",
+     "amount": "조금",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "크고 두꺼운 프라이팬을 중불에 올리고, 원하면 식용유를 조금 둘러 데워요.",
+    "소시지를 한 겹으로 올려 1분쯤 굽고 뒤집기를 반복해 전체에 살짝 색을 내요.",
+    "5분쯤 지나면 불을 약하게 줄이고, 5~10분마다 뒤집으며 25분 더 아주 천천히 구워요(아주 약한 불이면 60분까지). 속까지 분홍빛 없이 완전히 익었는지 확인해요.",
+    "감자는 껍질을 벗겨 1~2cm 두께로 썰어 끓는 물에 넣고 15분 세게 삶아요.",
+    "칼이나 포크가 쉽게 들어가면 체에 밭쳐 물기를 빼고, 불을 끈 큰 냄비에 다시 담아요.",
+    "버터를 넉넉히 한 조각, 우유를 조금 넣고 감자 으깨개로 으깨요."
+   ],
+   "tips": [
+    "순서: 내기 30분 전 소시지 굽기 시작 → 25분 전 감자 삶기 → 20분 전 양파 그레이비 시작 → 5분 전 감자 으깨기.",
+    "소시지를 포크로 찌르지 마세요. 맛있는 육즙만 빠져나가요."
+   ],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Bangers_and_Mash",
+   "attribution": "Wikibooks 「Cookbook:Bangers and Mash」 기여자(편집 기록: https://en.wikibooks.org/w/index.php?title=Cookbook:Bangers_and_Mash&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Bangers and Mash",
+    "ingredients": [
+     "2–3 good British butcher’s sausages per person",
+     "2 medium-to-large potatoes per person (Maris Piper potatoes are good)",
+     "A little vegetable oil",
+     "Some butter or margarine",
+     "A splash of milk"
+    ],
+    "steps": [
+     "Timeline: 30 mins before serving start the sausages; 25 mins before, peel/slice and boil potatoes; 20 mins before, start the onion gravy; 5 mins before, mash the potatoes.",
+     "Bangers: Put a large heavy frying pan on a hob over a medium heat. Put in a little vegetable oil (if desired) and let it warm up.",
+     "Place the sausages in a single layer. Fry a minute or so, turn, fry another minute, turn again, to get a bit of colour all over.",
+     "After 5 minutes or so, turn the heat right down to low. Fry very gently for the next 25 minutes, turning every 5 or 10 minutes (up to about an hour on very low heat). Make sure the sausages are cooked all the way through (no pinkness should remain).",
+     "Mash: Peel the potatoes and chop into pieces around 1 or 2 cm thick. Add to a large pan of boiling water and boil vigorously for 15 minutes.",
+     "When soft enough that a knife/fork goes in easily, drain in a colander and return to the big pan (off the heat).",
+     "Add a generous knob of butter and a splash of milk, and mash with a potato masher."
+    ]
+   }
+  },
+  {
+   "id": "gb-hotpot",
+   "sourceKey": "WIKIBOOKS",
+   "country": "GB",
+   "skip": true,
+   "skipReason": "중복(이미 있는 출처 URL·같은 요리)",
+   "title_ko": "랭커셔 핫팟",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Lancashire_Hotpot",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Lancashire Hotpot",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "gb-breakfast",
+   "sourceKey": "WIKIBOOKS",
+   "country": "GB",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 풀 잉글리시 브렉퍼스트)",
+   "title_ko": "잉글리시 브렉퍼스트",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:English_Breakfast",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "English Breakfast",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "gb-steak-and-ale-pie",
+   "sourceKey": "WIKIBOOKS",
+   "country": "GB",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "스테이크 앤 에일 파이(소고기 맥주 파이)",
+   "summary_ko": "소고기를 에일 맥주와 육수에 허브를 넣어 부드럽게 졸인 뒤 퍼프 페이스트리를 덮어 굽는 영국 파이예요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "BAKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "스튜용 소고기",
+     "amount": "900g",
+     "note": "실온에 둔 것",
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "중간 것 1개",
+     "note": "껍질 벗겨 깍둑썰기",
+     "group": null
+    },
+    {
+     "name": "중력분",
+     "amount": "1큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "우스터소스",
+     "amount": "1큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "허브",
+     "amount": "1줌",
+     "note": "신선한 타임·마조람과 다진 파슬리",
+     "group": null
+    },
+    {
+     "name": "잉글리시 머스터드",
+     "amount": "1작은술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "월계수 잎",
+     "amount": "1장",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "통후추",
+     "amount": "약간",
+     "note": "굵게 간 것",
+     "group": null
+    },
+    {
+     "name": "소고기 육수",
+     "amount": "150ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "에일 맥주",
+     "amount": "125ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "퍼프 페이스트리",
+     "amount": "450g",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "소고기를 사방 2.5cm 크기로 깍둑 썰어요.",
+    "냄비에 기름을 데우고 양파를 색이 나지 않게 볶아요.",
+    "실온의 소고기를 넣고 중간 갈색이 될 때까지 익혀요.",
+    "밀가루를 넣어 저으며 진한 갈색이 될 때까지 약 1분 볶아요.",
+    "우스터소스, 타임, 마조람, 머스터드, 월계수 잎, 소금, 후추를 넣어요.",
+    "소고기 육수와 에일을 천천히 붓고 끓여요.",
+    "소고기가 거의 부드러워질 때까지 약 90분 은근히 끓여요.",
+    "오븐을 200°C로 예열해요.",
+    "고기를 불에서 내려 기름을 걷어내고, 간을 맞춘 뒤 다진 파슬리를 넣어요.",
+    "파이 그릇(또는 1인용 그릇)에 담고 페이스트리를 덮어 가장자리를 다듬어요.",
+    "페이스트리가 잘 부풀고 노릇해질 때까지 20~25분 구워요."
+   ],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Steak_and_Ale_Pie",
+   "attribution": "Wikibooks 「Cookbook:Steak and Ale Pie」 기여자(편집 기록: https://en.wikibooks.org/w/index.php?title=Cookbook:Steak_and_Ale_Pie&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Steak and Ale Pie",
+    "ingredients": [
+     "900 g (2 lb) good beef stewing steak, at room temperature",
+     "Vegetable oil",
+     "1 medium onion, peeled and diced",
+     "1 tbsp (15 ml) plain flour",
+     "1 tbsp Worcestershire sauce",
+     "1 handful fresh thyme, marjoram and chopped parsley",
+     "1 tsp (5 ml) English mustard",
+     "1 bay leaf",
+     "Salt",
+     "Cracked black pepper",
+     "150 ml beef stock",
+     "125 ml ale",
+     "450 g puff pastry"
+    ],
+    "steps": [
+     "Cut the beef into cubes about 2.5 cm square.",
+     "Heat oil in a saucepan and fry the onion, without letting it colour.",
+     "Add beef (at room temperature) and cook until medium brown.",
+     "Stir in the flour and cook until dark brown (about 1 minute).",
+     "Add Worcestershire sauce, thyme, marjoram, mustard, bay leaf and seasoning.",
+     "Slowly add beef stock and ale, then bring to the boil.",
+     "Simmer gently until beef is almost tender, approximately 1½ hours.",
+     "Preheat oven to 200°C.",
+     "Remove meat from heat, skim off any fat, adjust seasoning and add fresh chopped parsley.",
+     "Place in pie dish or individual dishes. Cover with the pastry and trim edges.",
+     "Bake for 20–25 minutes or until pastry is well-risen and golden brown."
+    ]
+   }
+  },
+  {
+   "id": "gb-victoria",
+   "sourceKey": "WIKIBOOKS",
+   "country": "GB",
+   "skip": true,
+   "skipReason": "중복(이미 있는 출처 URL·같은 요리)",
+   "title_ko": "빅토리아 샌드위치 케이크",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Victoria_Sandwich",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Victoria Sandwich",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "gb-trifle",
+   "sourceKey": "WIKIBOOKS",
+   "country": "GB",
+   "skip": true,
+   "skipReason": "중복(이미 있는 출처 URL·같은 요리)",
+   "title_ko": "트라이플",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Trifle",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Trifle",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "gb-cullen",
+   "sourceKey": "WIKIBOOKS",
+   "country": "GB",
+   "skip": true,
+   "skipReason": "중복(이미 있는 출처 URL·같은 요리)",
+   "title_ko": "컬런 스킹크 (훈제 해덕 감자 수프)",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Cullen_Skink_(Haddock_and_Potato_Soup)",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Cullen Skink",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "gb-rarebit",
+   "sourceKey": "WIKIBOOKS",
+   "country": "GB",
+   "skip": true,
+   "skipReason": "중복(이미 있는 출처 URL·같은 요리)",
+   "title_ko": "웰시 레어빗",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Welsh_Rarebit",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Welsh Rarebit",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "gb-welshcakes",
+   "sourceKey": "WIKIBOOKS",
+   "country": "GB",
+   "skip": true,
+   "skipReason": "중복(이미 있는 출처 URL·같은 요리)",
+   "title_ko": "웰시 케이크",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Welsh_Cakes",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Welsh Cakes (Picau ar y maen)",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "gb-b-york",
+   "sourceKey": "BEETON1861",
+   "country": "GB",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 요크셔 푸딩)",
+   "title_ko": "요크셔 푸딩 — 1861년 원조판",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://www.gutenberg.org/ebooks/10136",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Yorkshire Pudding, to serve with hot Roast Beef (No. 1384)",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "gb-bakewell-pudding-1861",
+   "sourceKey": "BEETON1861",
+   "country": "GB",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "베이크웰 푸딩(1861년 비턴 부인판)",
+   "summary_ko": "페이스트리에 잼을 두껍게 펴고 달걀노른자·버터·아몬드로 만든 진한 필링을 부어 굽는 잉글랜드 더비셔의 디저트예요.",
+   "servings": 5,
+   "course": "DESSERT",
+   "category": "BAKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "퍼프 페이스트리",
+     "amount": "113g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "5개",
+     "note": "노른자 5개와 흰자 1개만 써요",
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "170g",
+     "note": "체 친 것",
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "113g",
+     "note": "녹인 것",
+     "group": null
+    },
+    {
+     "name": "아몬드",
+     "amount": "28g",
+     "note": "곱게 빻은 것",
+     "group": null
+    },
+    {
+     "name": "잼",
+     "amount": "적당량",
+     "note": "아무 잼이나",
+     "group": null
+    }
+   ],
+   "steps": [
+    "파이 그릇에 페이스트리를 얇게 깔고, 그 위에 잼을 1.3cm 두께로 펴요.",
+    "볼에 달걀노른자 5개와 흰자 1개를 넣고 잘 풀어요.",
+    "체 친 설탕, 녹인 버터, 곱게 빻은 아몬드를 넣어요.",
+    "고루 섞일 때까지 잘 저은 뒤 잼 위에 부어요.",
+    "중간 온도(약 180°C) 오븐에서 60분 구워요."
+   ],
+   "tips": [
+    "원문의 ‘중간 온도 오븐(moderate oven)’은 오늘날 약 180°C에 해당해요.",
+    "간단판(No. 1243): 빵가루 약 425ml, 우유 약 570ml, 달걀 4개, 설탕 57g, 버터 85g, 빻은 아몬드 28g, 잼. 파이 그릇 바닥에 빵가루를 깔고 잼을 편 뒤, 우유와 달걀에 설탕·버터·아몬드를 섞어 붓고 중간 온도 오븐에서 60분 구워요."
+   ],
+   "url": "https://www.gutenberg.org/ebooks/10136",
+   "attribution": "Isabella Beeton 『The Book of Household Management』(1861) No. 1242, Project Gutenberg #10136, 퍼블릭 도메인 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Bakewell Pudding — Very Rich (No. 1242)",
+    "ingredients": [
+     "¼ lb of puff-paste",
+     "5 eggs",
+     "6 oz of sugar",
+     "¼ lb of butter",
+     "1 oz of almonds",
+     "Jam"
+    ],
+    "steps": [
+     "Cover a dish with thin paste, and put over this a layer of any kind of jam, ½ inch thick.",
+     "Put the yolks of 5 eggs into a basin with the white of 1, and beat these well.",
+     "Add the sifted sugar, the butter, which should be melted, and the almonds, which should be well pounded.",
+     "Beat all together until well mixed, then pour it into the dish over the jam, and bake for an hour in a moderate oven."
+    ]
+   }
+  },
+  {
+   "id": "gb-b-scotch",
+   "sourceKey": "BEETON1861",
+   "country": "GB",
+   "skip": true,
+   "skipReason": "따라 할 수 없음(포스미트 No. 417 레시피가 빠져 있음)",
+   "title_ko": "스카치 에그",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://www.gutenberg.org/ebooks/10136",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Scotch Eggs (No. 1666)",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "gb-b-rarebit",
+   "sourceKey": "BEETON1861",
+   "country": "GB",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 웰시 래빗)",
+   "title_ko": "웰시 레어빗 — 1861년판",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://www.gutenberg.org/ebooks/10136",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Toasted Cheese, or Welsh Rare-bit (No. 1652)",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "gb-b-bubble",
+   "sourceKey": "BEETON1861",
+   "country": "GB",
+   "skip": true,
+   "skipReason": "중복(같은 요리 이름: 버블 앤 스퀵)",
+   "title_ko": "버블 앤 스퀵 — 1861년판(남은 고기 요리)",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://www.gutenberg.org/ebooks/10136",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Bubble-and-Squeak (No. 616)",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "gb-b-bakewell2",
+   "sourceKey": "BEETON1861",
+   "country": "GB",
+   "skip": true,
+   "skipReason": "문서에서 제외 표시된 항목(본문 없음)",
+   "title_ko": null,
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://www.gutenberg.org/ebooks/10136",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Bakewell Pudding (No. 1243)",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "fr-ratatouille-1",
+   "sourceKey": "WIKIBOOKS",
+   "country": "FR",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 라타투이)",
+   "title_ko": "라타투이",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Ratatouille_I",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Ratatouille I",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "fr-boeuf-bourguignon",
+   "sourceKey": "WIKIBOOKS",
+   "country": "FR",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 뵈프 부르기뇽)",
+   "title_ko": "뵈프 부르기뇽",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Boeuf_Bourguignon",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Boeuf Bourguignon",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "fr-onion-soup",
+   "sourceKey": "WIKIBOOKS",
+   "country": "FR",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 프렌치 어니언 수프)",
+   "title_ko": "프렌치 어니언 수프",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:French_Onion_Soup",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "French Onion Soup",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "fr-croque-monsieur",
+   "sourceKey": "WIKIBOOKS",
+   "country": "FR",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 크로크무슈)",
+   "title_ko": "크로크 무슈",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Croque_Monsieur",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Croque Monsieur",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "fr-tarte-tatin",
+   "sourceKey": "WIKIBOOKS_FR",
+   "country": "FR",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 타르트 타탱)",
+   "title_ko": "타르트 타탱",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://fr.wikibooks.org/wiki/Livre_de_cuisine/Tarte_Tatin",
+   "attribution": null,
+   "original": {
+    "language": "fr",
+    "title": "Tarte Tatin (Recette 1)",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "fr-gratin-dauphinois",
+   "sourceKey": "WIKIBOOKS_FR",
+   "country": "FR",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 감자 그라탱)",
+   "title_ko": "그라탱 도피누아",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://fr.wikibooks.org/wiki/Livre_de_cuisine/Gratin_dauphinois",
+   "attribution": null,
+   "original": {
+    "language": "fr",
+    "title": "Gratin dauphinois",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "fr-coq-au-vin",
+   "sourceKey": "WIKIBOOKS_FR",
+   "country": "FR",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 코코뱅)",
+   "title_ko": "코코뱅",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://fr.wikibooks.org/wiki/Livre_de_cuisine/Coq_au_vin",
+   "attribution": null,
+   "original": {
+    "language": "fr",
+    "title": "Coq au vin",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "fr-crepe-suzette",
+   "sourceKey": "WIKIBOOKS_FR",
+   "country": "FR",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "크레프 쉬제트(오렌지 버터 소스 크레프)",
+   "summary_ko": "오렌지·레몬 향을 입힌 버터 소스에 크레프를 적셔 접고, 오렌지 리큐어로 플랑베해 내는 프랑스 디저트예요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "COOKING",
+   "adultOnly": true,
+   "ingredients": [
+    {
+     "name": "크레프",
+     "amount": "3장",
+     "note": "미리 부친 것",
+     "group": null
+    },
+    {
+     "name": "각설탕",
+     "amount": "60g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "60g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "오렌지",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "레몬",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "오렌지 리큐어",
+     "amount": "100ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "10g",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "각설탕 30g은 오렌지 1개 껍질에, 나머지 30g은 레몬 1개 껍질에 모서리를 문질러 향을 입혀요.",
+    "문지르지 않은 오렌지와 레몬은 껍질을 얇게 벗겨 제스트를 만들어요.",
+    "과일을 모두 즙을 짜고, 각설탕을 즙에 넣어 으깨 녹여요.",
+    "팬에 버터를 녹이고 제스트를 넣어 3분 익혀요.",
+    "과일즙을 넣고 3분 더 익혀요.",
+    "크레프 한 장을 팬에 올려 소스를 적시고, 뒤집어 4등분으로 접어요.",
+    "남은 크레프도 같은 방법으로 하고, 접은 크레프는 팬에 그대로 둬요.",
+    "불에서 내려 리큐어를 붓고 불을 붙여 플랑베한 뒤 설탕을 뿌려요.",
+    "뜨겁게 내요."
+   ],
+   "tips": [
+    "플랑베는 선택 사항이에요. 하지 않으면 술기운이 더 많이 남아요.",
+    "플랑베할 때는 꼭 불에서 내린 팬에 술을 붓고, 주변의 불붙기 쉬운 물건을 치워요."
+   ],
+   "url": "https://fr.wikibooks.org/wiki/Livre_de_cuisine/Crêpe_Suzette",
+   "attribution": "Wikibooks 「Livre de cuisine/Crêpe Suzette」 기여자(편집 기록: https://fr.wikibooks.org/w/index.php?title=Livre_de_cuisine/Crêpe_Suzette&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "fr",
+    "title": "Crêpe Suzette",
+    "ingredients": [
+     "3 crêpes",
+     "60 g de sucre en morceaux",
+     "60 g de beurre",
+     "2 oranges",
+     "2 citrons",
+     "10 cl de liqueur d’orange",
+     "10 g de sucre en poudre"
+    ],
+    "steps": [
+     "Frotter les arêtes de 30 g de morceaux de sucre sur une orange et 30 g sur un citron ;",
+     "Zester l’orange et le citron non utilisés ;",
+     "Presser les fruits, écraser les sucres dans le jus ;",
+     "Fondre le beurre dans une poêle, ajouter les zestes, cuire 3 min ;",
+     "Ajouter le jus des fruits, cuire 3 min ;",
+     "Déposer une crêpe, l’imprégner, la tourner et la plier en 4 ;",
+     "Renouveler l’opération, en laissant les crêpes dans la poêle ;",
+     "Hors du feu verser la liqueur, flamber et saupoudrer de sucre en poudre ;",
+     "Servir chaud."
+    ]
+   }
+  },
+  {
+   "id": "es-bonito-con-tomate",
+   "sourceKey": "EUSKADI",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "보니토 콘 토마테(가다랑어 토마토 조림)",
+   "summary_ko": "볶은 양파와 마늘에 보니토(날개다랑어)를 익히고, 곱게 거른 토마토소스에 다시 끓이는 바스크 해안 지방 요리예요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "보니토(날개다랑어)",
+     "amount": "750g",
+     "note": "토막",
+     "group": null
+    },
+    {
+     "name": "토마토",
+     "amount": "1kg",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "1쪽",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "올리브유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "1꼬집",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "질그릇 냄비(또는 두꺼운 냄비)에 올리브유를 두르고 잘게 썬 양파 2개와 마늘 1쪽을 볶아요.",
+    "양파가 익으면 보니토 토막을 넣어요. 1인 2조각이 기준이에요.",
+    "보니토를 건져 두고, 껍질을 벗겨 깍둑 썬 토마토를 넣어요. 소금으로 간하고 설탕을 1꼬집 넣어요.",
+    "익은 소스를 체에 내려 곱게 만들어요.",
+    "고운 소스를 냄비에 다시 붓고 보니토를 올려 한소끔 끓여요."
+   ],
+   "tips": [],
+   "url": "https://turismoa.euskadi.eus/contenidos/j_gastronomia/0000002960_j1_rec_turismo/es_2960/data/2960_openData.xml",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi» 「Bonito con Tomate」, CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Bonito con Tomate",
+    "ingredients": [
+     "Bonito: 750 grs.",
+     "Tomates: 1 kg.",
+     "1 diente de ajo",
+     "2 cebollas",
+     "Aceite de oliva"
+    ],
+    "steps": [
+     "En una cazuela de barro se pone a sofreir en aceite de oliva dos cebollas y un diente de ajo troceados finito. Cuando esté se añaden rodajas de bonito (dos por persona). Se retira de la cazuela el bonito y se añade tomate pelado y troceado en dados. Se sazona y se le añade una pizca de azúcar. Se pasa por el pasador hasta obtener una salsa fina, que se vierte en la cazuela y sobre la que se coloca el bonito, dándole un hervor."
+    ]
+   }
+  },
+  {
+   "id": "es-cuajada",
+   "sourceKey": "EUSKADI",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "쿠아하다(바스크식 우유 응유 디저트)",
+   "summary_ko": "끓였다 식힌 우유에 레닛을 넣어 작은 그릇에서 굳히고 꿀을 뿌려 먹는 바스크 지방의 소박한 디저트예요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "우유",
+     "amount": "1L",
+     "note": "염소젖이 가장 좋고, 소 전유도 돼요",
+     "group": null
+    },
+    {
+     "name": "레닛(응유효소)",
+     "amount": "1큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "꿀",
+     "amount": "적당량",
+     "note": null,
+     "group": "곁들임"
+    }
+   ],
+   "steps": [
+    "우유를 끓어오를 때까지 데운 뒤 불에서 내려요.",
+    "미지근하게 식으면 레닛을 넣고 잘 저어요.",
+    "1인용 토기 컵이나 작은 그릇에 나눠 담아요.",
+    "차갑게 굳혀 꿀을 곁들여 내요."
+   ],
+   "tips": [],
+   "url": "https://turismoa.euskadi.eus/contenidos/j_gastronomia/0000002962_j1_rec_turismo/es_2962/data/2962_openData.xml",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi» 「Cuajada」, CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Cuajada",
+    "ingredients": [
+     "1 lt. de Leche",
+     "1 cucharada de Cuajo de Leche"
+    ],
+    "steps": [
+     "La leche más adecuada para hacerlo es la de cabra, pero puede hacerse con leche entera de vaca. Poner la leche hasta que hierva, momento en el que se retira del fuego. Cuando baja hasta una temperatura tibia añadimos el cuajo. Se remueve bien y se reparte en vasos de barro individuales. Se sirve frío acompañado de miel."
+    ]
+   }
+  },
+  {
+   "id": "es-txipirones-en-su-tinta",
+   "sourceKey": "EUSKADI",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "치피로네스 엔 수 틴타(바스크식 꼴뚜기 먹물 조림)",
+   "summary_ko": "양파·토마토·빵으로 만든 먹물 소스를 곱게 걸러 작은 꼴뚜기를 넣고 끓이는 바스크 대표 해산물 요리예요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "꼴뚜기(치피론)",
+     "amount": "500g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "꼴뚜기 먹물",
+     "amount": "2봉",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "토마토",
+     "amount": "1개",
+     "note": "잘 익은 것",
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "큰 것 2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "1쪽",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "화이트와인",
+     "amount": "1잔",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마른 빵",
+     "amount": "1조각",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "올리브유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "올리브유를 넉넉히 두른 냄비에 다진 양파, 얇게 썬 마늘, 곱게 다진 토마토를 넣고 양파가 무를 때까지 볶아요.",
+    "다진 마른 빵을 넣고 몇 분 볶아 고르게 어우러지게 해요.",
+    "먹물을 화이트와인에 풀어 냄비에 넣고 30분 끓여요.",
+    "그동안 꼴뚜기를 손질해요. 원하면 다리를 다져 몸통 속에 채워요.",
+    "소스가 다 끓으면 채소 거름기(파사푸레)에 내려 크림처럼 부드럽게 만들어요.",
+    "꼴뚜기를 소스에 넣고 약 20분 끓여요."
+   ],
+   "tips": [],
+   "url": "https://turismoa.euskadi.eus/contenidos/j_gastronomia/0000002963_j1_rec_turismo/es_2963/data/2963_openData.xml",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi» 「Txipirones en su tinta」, CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Txipirones en su tinta",
+    "ingredients": [
+     "500 gr de txipirones",
+     "2 sobres de tinta de txipirón",
+     "1 tomate maduro",
+     "2 cebollas grandes",
+     "1 diente de ajo",
+     "1 vaso de vino blanco",
+     "1 trozo de pan duro",
+     "Aceite de oliva",
+     "Sal"
+    ],
+    "steps": [
+     "Se sofríe en una cazuela bañada de aceite de oliva la cebolla picada, el ajo laminado y el tomate picado fino. Dejamos que se poche la cebolla. A continuación añadimos a la cazuela el pan duro picado, y se deja unos minutos hasta conseguir una masa homogénea. Mezclamos la tinta de los txipirones con el vino blanco y lo añadimos a la cazuela. Dejar cocer durante media hora. Mientras, podemos ir limpiando los txipirones. Si decidimos rellenarlos con sus propias patas, las picamos y las introducimos en el cuerpo del txipirón. Cuando se haya cocido la salsa, pasar por el pasapuré, para conseguir que sea cremosa. Añadimos los txipirones a la cazuela y dejamos cocer unos 20 minutos. Solo te queda chuparte los dedos."
+    ]
+   }
+  },
+  {
+   "id": "es-alubias-con-sacramentos",
+   "sourceKey": "EUSKADI",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "알루비아스 콘 사크라멘토스(톨로사 강낭콩 고기 스튜)",
+   "summary_ko": "톨로사 검은 강낭콩을 채소와 끓이고 돼지갈비·초리소·모르시야 같은 ‘사크라멘토스(곁들임 고기)’와 함께 내는 바스크 콩 요리예요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "톨로사 강낭콩",
+     "amount": "300g",
+     "note": "또는 알라바 얼룩콩",
+     "group": null
+    },
+    {
+     "name": "돼지갈비",
+     "amount": "200g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "돼지비계(토시노)",
+     "amount": "100g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "초리소",
+     "amount": "150g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "모르시야(양파 넣은 순대 소시지)",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "어린 양파(세보예타)",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "풋피망",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "리크(서양 대파)",
+     "amount": "1대",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "2쪽",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "엑스트라버진 올리브유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "이바라 고추 절임",
+     "amount": "적당량",
+     "note": null,
+     "group": "곁들임"
+    }
+   ],
+   "steps": [
+    "콩은 전날 물에 불려요.",
+    "돼지갈비와 비계를 소금 1꼬집 넣은 물에 넣고 압력솥에서 30분 삶은 뒤 건져 둬요.",
+    "다른 냄비에 모르시야와 초리소를 소금 1꼬집 넣은 물에 넣고 약불에서 40분 삶아요.",
+    "어린 양파, 풋피망, 리크를 다져 솥에 올리브유를 조금 두르고 무르게 볶아요.",
+    "불린 콩의 물기를 빼서 넣고 물을 잠기게 부어 간한 뒤, 뚜껑을 덮어 약 30분 끓여요.",
+    "콩에 고기와 소시지를 모두 곁들이고 이바라 고추 절임을 함께 내요."
+   ],
+   "tips": [
+    "강낭콩은 덜 익으면 배탈이 날 수 있어요. 일반 냄비로 끓인다면 콩이 완전히 부드러워질 때까지 더 끓여요."
+   ],
+   "url": "https://turismoa.euskadi.eus/contenidos/j_gastronomia/0000002966_j1_rec_turismo/es_2966/data/2966_openData.xml",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi» 「Alubias con sacramentos」, CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Alubias con sacramentos",
+    "ingredients": [
+     "300 g de Alubia de Tolosa o Pinta de Álava",
+     "200 g de costilla de cerdo",
+     "100 g de tocino",
+     "150 g de chorizo",
+     "1 morcilla de cebolla",
+     "1 cebolleta",
+     "1 pimiento verde",
+     "1 puerro",
+     "2 dientes de ajo",
+     "Guindillas de Ibarra",
+     "Aceite de oliva virgen",
+     "Sal"
+    ],
+    "steps": [
+     "Poner las alubias en remojo el día anterior. Cocer la costilla y el tocino con agua y una pizca de sal durante 30 minutos en la olla a presión. Escurrir y reservar. Aparte, se pone a cocer la morcilla y el chorizo en una cazuela con agua y una pizca de sal durante 40 minutos y a fuego suave. Picar la cebolleta, el pimiento verde y el puerro, llevándolo a pochar en la olla con un poco de aceite. Escurrimos y agregamos las alubias. Cubrir con agua, sazonamos y tapamos, dejando unos 30 minutos. Las alubias se sirven con todos sus sacramentos. Unas guindillas de Ibarra son el complemento ideal."
+    ]
+   }
+  },
+  {
+   "id": "es-angulas",
+   "sourceKey": "EUSKADI",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "앙굴라스(실뱀장어 마늘 기름 조림)",
+   "summary_ko": "뜨거운 올리브유에 마늘과 고추를 넣고 실뱀장어를 재빨리 익혀 냄비째 내는 바스크 전통 요리예요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "실뱀장어(앙굴라)",
+     "amount": "250g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "엑스트라버진 올리브유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "1쪽",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "건고추(긴디야)",
+     "amount": "1조각",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "작은 질그릇 냄비에 올리브유, 얇게 썬 마늘, 고추를 넣고 센 불에 올려요.",
+    "기름이 끓으면 실뱀장어 250g을 넣고 나무 포크로 계속 뒤적여요.",
+    "잠깐 끓인 뒤 냄비째 내요. 1인용 냄비에 나눠 담으면 보기 좋아요."
+   ],
+   "tips": [],
+   "url": "https://turismoa.euskadi.eus/contenidos/j_gastronomia/0000002968_j1_rec_turismo/es_2968/data/2968_openData.xml",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi» 「Angulas al estilo tradicional」, CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Angulas al estilo tradicional",
+    "ingredients": [
+     "250 grs. de angulas",
+     "Aceite de Oliva virgen",
+     "1 diente de ajo",
+     "1 trozo de guindilla"
+    ],
+    "steps": [
+     "Se coloca a fuego vivo en una cazuela de barro pequeña aceite de oliva virgen, junto a un diente de ajo, troceado en láminas y un trozo de guindilla. Cuando hierva se añade un cuarto de kilo de angulas, que deben revolverse de forma continua con un tenedor de madera. Tras un corto hervor, se sirven directamente en la cazuela. Una bonita manera de presentación es en cazuela individual por cada comensal."
+    ]
+   }
+  },
+  {
+   "id": "es-txangurro",
+   "sourceKey": "EUSKADI",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "창구로(바스크식 게살 그라탱)",
+   "summary_ko": "삶은 거미게 살을 양파·리크·토마토 소스와 브랜디에 버무려 등딱지에 담고 빵가루를 얹어 굽는 바스크 요리예요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "거미게(센토요)",
+     "amount": "1마리",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "1큰술",
+     "note": "다진 것",
+     "group": null
+    },
+    {
+     "name": "토마토",
+     "amount": "1큰술",
+     "note": "껍질 벗겨 썬 것",
+     "group": null
+    },
+    {
+     "name": "리크(서양 대파)",
+     "amount": "½큰술",
+     "note": "다진 것",
+     "group": null
+    },
+    {
+     "name": "올리브유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "브랜디",
+     "amount": "조금",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "빵가루",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "적당량",
+     "note": "삶는 물용",
+     "group": null
+    }
+   ],
+   "steps": [
+    "게를 소금물에 넣고, 물이 끓기 시작한 때부터 15분 삶아요.",
+    "기름에 다진 양파와 리크를 볶다가, 익어 가면 토마토를 넣고 뭉개질 때까지 약 15분 익혀요.",
+    "게를 갈라 나온 즙을 소스 냄비에 붓고 브랜디를 조금 넣어 잘 섞어요.",
+    "다리는 망치로 깨고, 다리와 몸통에서 살을 큼직하게 발라 소스와 섞어 잠깐 끓여요.",
+    "게 등딱지에 담고 버터와 빵가루를 얹어 오븐에서 노릇하게 구워요."
+   ],
+   "tips": [],
+   "url": "https://turismoa.euskadi.eus/contenidos/j_gastronomia/0000002969_j1_rec_turismo/es_2969/data/2969_openData.xml",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi» 「Txangurro」, CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Txangurro",
+    "ingredients": [
+     "1 Centollo.",
+     "1 cucharada de cebolla.",
+     "1 cucharada de tomate.",
+     "1/2 cucharada de puerro.",
+     "Aceite de Oliva",
+     "Brandy",
+     "Pan rallado",
+     "Mantequilla"
+    ],
+    "steps": [
+     "Cocer el centollo en agua con sal durante un cuarto de hora contado desde que empieza a hervir. Por otro lado se pone a sofreír en aceite la cebolla y el puerro picados. A medida que van haciéndose, se añade el tomate pelado y cortado en trozos, y se deja hacer hasta que se deshaga, aproximadamente un cuarto de hora. Se abre el txangurro y su jugo se vierte en la cazuela de la salsa. Se le echa un chorrito de Brandy y se mezcla todo muy bien. Se extrae la carne en trozos grandes de las patas (abriéndolas con un mazo) y el cuerpo. Se mezcla con la salsa y se le da un hervor corto. Se vierte en el caparazón y, cubierto con un poco de mantequilla y de pan rallado se gratina en el horno."
+    ]
+   }
+  },
+  {
+   "id": "es-merluza-salsa-verde",
+   "sourceKey": "EUSKADI",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "메를루사 엔 살사 베르데(헤이크 바지락 그린소스)",
+   "summary_ko": "마늘과 파슬리, 생선 육수로 만든 초록 소스에 두툼한 헤이크 토막과 바지락을 익히는 바스크 생선 요리예요.",
+   "servings": 4,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "헤이크(메를루사)",
+     "amount": "4토막",
+     "note": "두툼한 것",
+     "group": null
+    },
+    {
+     "name": "바지락",
+     "amount": "250g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "생선 육수",
+     "amount": "125ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "화이트와인",
+     "amount": "2큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "4쪽",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "파슬리",
+     "amount": "적당량",
+     "note": "다진 것",
+     "group": null
+    },
+    {
+     "name": "밀가루",
+     "amount": "1큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "올리브유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "바지락을 소금물에 60분 담가 해감해요.",
+    "마늘 껍질을 벗겨 곱게 다져요. 냄비에 올리브유를 데우고 마늘을 살짝 노릇하게 볶아요.",
+    "밀가루 1큰술을 넣어 30초 볶은 뒤 와인과 생선 육수(뜨거운 것이 좋아요)를 부어요.",
+    "다진 파슬리를 넣고 생선 토막을 올려, 냄비를 흔들며 한 면당 3분씩 익혀요.",
+    "바지락을 넣고 소스가 걸쭉하게 어우러질 때까지 냄비를 계속 흔들어요."
+   ],
+   "tips": [],
+   "url": "https://turismoa.euskadi.eus/contenidos/j_gastronomia/0000002970_j1_rec_turismo/es_2970/data/2970_openData.xml",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi» 「Merluza en salsa verde」, CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Merluza en salsa verde",
+    "ingredients": [
+     "4 rodajas de merluza gruesas",
+     "250 gramos de almejas",
+     "125 ml de caldo de pescado",
+     "2 cucharadas de vino blanco",
+     "4 dientes de ajo",
+     "Perejil picado",
+     "Harina",
+     "Aceite de oliva",
+     "Sal"
+    ],
+    "steps": [
+     "Dejar las almejas en remojo con sal y agua durante 1 hora, para que suelten toda la sal. Pelar los dientes de ajo y picarlos finos. En una cazuela echar el aceite y poner a calentar. Añadir los ajos y que se tuesten un poquito. Luego una cuchara de harina y dejarla medio minuto. Echar el vino y el caldo de pescado, caliente mejor. Añadir el perejil picado y poner las rodajas en la cazuela. Con tres minutos de cocción por cada lado, meneando la cazuela, vale. Echar las almejas y seguir moviendo la cazuela, hasta conseguir que la salsa ligue. En poco tiempo el plato estará listo. Verás qué delicia."
+    ]
+   }
+  },
+  {
+   "id": "es-zurrukutuna",
+   "sourceKey": "EUSKADI",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "수루쿠투나(바스크식 대구 빵 수프)",
+   "summary_ko": "염장 대구와 구운 빵, 초리세로 고추를 육수에 으깨듯 끓이고 달걀을 올려 익히는 바스크 지방의 진한 수프예요.",
+   "servings": 4,
+   "course": "SOUP",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "염장 대구",
+     "amount": "400g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "풋피망",
+     "amount": "250g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "초리세로 고추(말린 붉은 고추)",
+     "amount": "8개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "4쪽",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "구운 빵",
+     "amount": "200g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "4개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "육수",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "파슬리",
+     "amount": "약간",
+     "note": "다진 것",
+     "group": null
+    }
+   ],
+   "steps": [
+    "대구는 전날부터 물을 세 번 갈아 가며 담가 소금기를 빼요.",
+    "초리세로 고추도 5시간 이상 물에 불려 과육을 긁어 둬요.",
+    "질그릇 냄비에 다진 마늘을 노릇하게 볶고, 곱게 다진 피망을 넣어 무르게 익혀요.",
+    "잘게 찢은 대구, 고추 과육, 구운 빵을 넣고 육수를 조금 부어 덮어요.",
+    "익는 동안 섞고 으깨 걸쭉한 반죽처럼 만들어요.",
+    "마무리 직전에 달걀을 풀지 않고 올리고, 다진 파슬리를 뿌린 뒤 달걀이 익을 때까지 불에 둬요."
+   ],
+   "tips": [],
+   "url": "https://turismoa.euskadi.eus/contenidos/j_gastronomia/0000002971_j1_rec_turismo/es_2971/data/2971_openData.xml",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi» 「Zurrukutuna」, CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Zurrukutuna",
+    "ingredients": [
+     "400 grs. de bacalao",
+     "250 grs. de pimiento verde",
+     "8 pimientos choriceros",
+     "4 dientes de ajo",
+     "200 grs. de pan tostado",
+     "4 huevos",
+     "Caldo",
+     "Perejil"
+    ],
+    "steps": [
+     "El bacalao se ha tenido previamente en remojo desde el día anterior cambiando el agua tres veces para desalarlo. Los pimientos choriceros también deben haber estado en remojo durante al menos 5 horas para extraer la carne. En una cazuela de barro ponemos a dorar el ajo picado. Cuando esté añadimos el pimiento verde, picado fino. Cuando esté blando se añade el bacalao desmigado, la carne de los pimientos choriceros y el pan tostado, cubierto con un poco de caldo. A medida que se va haciendo se mezcla y aplasta para que se vaya convirtiendo en una masa. Poco antes de terminar se añaden los huevos sin batir para que se hagan sobre la masa. Sobre los huevos se espolvorea una pizca de perejil picado y se deja sobre el fuego hasta que se hagan los huevos."
+    ]
+   }
+  },
+  {
+   "id": "es-sukalki",
+   "sourceKey": "EUSKADI",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "수칼키(바스크식 소고기 감자 스튜)",
+   "summary_ko": "지진 소고기를 채소와 초리세로 고추, 화이트와인에 졸이고 감자를 넣어 마무리하는 바스크 가정식 스튜예요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "스튜용 소고기",
+     "amount": "1.5kg",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "감자",
+     "amount": "1.5kg",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "3쪽",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "적양파",
+     "amount": "큰 것 1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "당근",
+     "amount": "3개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "리크(서양 대파)",
+     "amount": "1대",
+     "note": "흰 부분",
+     "group": null
+    },
+    {
+     "name": "초리세로 고추 과육",
+     "amount": "3개분",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "토마토소스",
+     "amount": "3큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "드라이 화이트와인",
+     "amount": "1잔",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "육수",
+     "amount": "적당량",
+     "note": "또는 뜨거운 물",
+     "group": null
+    }
+   ],
+   "steps": [
+    "센 불에 올린 팬에 기름과 마늘 3쪽을 넣고, 마늘에 색이 나면 건져요. 간한 고기 토막을 넣어 노릇하게 지져요.",
+    "고기를 건지고, 지진 기름을 걸러 냄비에 옮겨요.",
+    "약불에서 곱게 다진 양파, 리크, 당근을 넣고 간해서 나무 주걱으로 가끔 저으며 반쯤 노릇해질 때까지 천천히 볶아요.",
+    "토마토소스와 고추 과육을 넣고 10분 둬요.",
+    "고기를 넣고 화이트와인을 뿌려 눌어붙지 않게 천천히 익혀요. 필요하면 육수나 뜨거운 물을 더해요.",
+    "고기가 거의 부드러워지면 건지고, 채소 국물은 체에 걸러요.",
+    "냄비에 거른 국물과 칼로 끊듯 부순 감자를 넣고 3분 볶은 뒤, 고기와 육수(또는 뜨거운 물)를 잠기게 부어요.",
+    "감자가 익을 무렵 불을 끄고 뚜껑을 덮어 10~15분 뜸을 들인 뒤 내요."
+   ],
+   "tips": [],
+   "url": "https://turismoa.euskadi.eus/contenidos/j_gastronomia/0000002972_j1_rec_turismo/es_2972/data/2972_openData.xml",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi» 「Sukalki」, CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Sukalki",
+    "ingredients": [
+     "1 Kg. y 1/2 de carne para guisar",
+     "1 Kg. y 1/2 de patatas",
+     "3 dientes de ajo",
+     "1 cebolla roja grande",
+     "3 zanahorias",
+     "1 puerro (la parte blanca)",
+     "3 pimientos choriceros (la pulpa)",
+     "3 cucharadas de tomate hecho",
+     "1 vaso de vino blanco seco",
+     "Aceite",
+     "Sal"
+    ],
+    "steps": [
+     "Poner una sartén a fuego vivo con el aceite y los tres dientes de ajo. Cuando éstos estén tomando color, se retiran y se añade la carne cortada en trozos y sazonada, que se deja hasta que aparezca dorada. Una vez dorada, se retira la carne y se cuela el aceite que hemos utilizado para freír la carne. Colocar en una cazuela el aceite colado y a fuego lento incorporar la cebolla, el puerro y las zanahorias, todos ellos pelados y picados finamente. Sazonar. Dejar pochar pausadamente, moviendo con una espátula de madera de vez en cuando hasta que toda la verdura esté medio dorada. Incorporar el tomate hecho y la pulpa de los pimientos choriceros. Dejar unos 10 minutos. Agregar los trozos de carne a la cazuela de las verduras y rociarla con el vino blanco seco. Procurar que se haga despacio, vigilando para que no se pegue. Añadir caldo o agua caliente si es necesario. Cuando la carne está a punto de ablandarse, retirarla de la cazuela. El caldo de las verduras pasarlo por un colador o chino. Incorporar a la cazuela el caldo y las patatas cascadas. Reogarlas durante unos 3 minutos moviendo con la espátula. Agregar los trozos de carne y el caldo o agua caliente hasta cubrir el guiso. Cuando las patatas vayan a obtener su punto, apagar el fuego. Dejar la cazuela tapada en reposo durante 10 o 15 minutos antes de servir."
+    ]
+   }
+  },
+  {
+   "id": "es-bacalao-vizcaina",
+   "sourceKey": "EUSKADI",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "바칼라오 아 라 비스카이나(비스카야식 대구 붉은 고추 소스)",
+   "summary_ko": "소금기를 뺀 대구를 양파와 초리세로 고추로 만든 진한 붉은 소스에 올려 익히는 비스카야 지방 요리예요.",
+   "servings": 4,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "염장 대구 등살",
+     "amount": "4토막",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "적양파",
+     "amount": "3개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "2쪽",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "초리세로 고추(말린 붉은 고추)",
+     "amount": "10개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "리크(서양 대파)",
+     "amount": "1대",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "밀가루",
+     "amount": "몇 작은술",
+     "note": "또는 마른 빵 3조각",
+     "group": null
+    },
+    {
+     "name": "올리브유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "대구는 약 24시간 물에 담그고 물을 자주 갈아 소금기를 빼요.",
+    "팬 바닥을 덮을 만큼 올리브유를 두르고 잘게 썬 양파를 약불에서 무르게 볶다가, 노릇해지기 시작하면 마늘과 다진 리크를 넣어요.",
+    "소스를 걸쭉하게 하려고 빵 조각이나 밀가루 몇 작은술을 넣어요.",
+    "고추는 씨를 빼고 씻어 찬물에 담갔다가 끓여 물을 버리고, 다시 찬물에 넣어 끓인 뒤 껍질은 버리고 과육만 긁어 소스에 넣어요.",
+    "모두 체에 내려 곱게 만들어요. 블렌더는 쓰지 않아요.",
+    "대구를 껍질이 위로 오게 소스 위에 올리고 약불에서 몇 분 익혀요."
+   ],
+   "tips": [],
+   "url": "https://turismoa.euskadi.eus/contenidos/j_gastronomia/0000002973_j1_rec_turismo/es_2973/data/2973_openData.xml",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi» 「Bacalao a la vizcaína」, CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Bacalao a la vizcaína",
+    "ingredients": [
+     "4 lomos de bacalao",
+     "3 cebollas moradas",
+     "2 dientes de ajo",
+     "10 pimientos choriceros",
+     "1 puerro",
+     "Harina o 3 rebanadas de pan duro",
+     "Aceite de oliva",
+     "Sal"
+    ],
+    "steps": [
+     "Previamente, poner en agua el bacalao durante unas 24 horas, cambiándola con frecuencia. Para la salsa, echamos en una sartén el aceite de oliva hasta cubrir el fondo. Se corta la cebolla en trocitos pequeños, se pocha a fuego lento y, cuando empieza a dorar, se añaden los ajos y el puerro picado. Añadimos el pan troceado o unas cucharaditas de harina para ligar la salsa. Para los pimientos: tras quitarles las semillas, los lavamos y dejamos en remojo con agua fría. Llevamos a ebullición y tiramos esa agua. Los ponemos en agua fría nuevamente y llevamos a hervir. Ya están listos para sacar toda la carne desechando la piel, que añadiremos a la salsa. Pasamos todo por el chino (nunca con la batidora), para conseguir un punto de finura. Colocamos el bacalao sobre la salsa con la piel hacia arriba, dejando a fuego bajo unos pocos minutos... y a saborearlo."
+    ]
+   }
+  },
+  {
+   "id": "es-patatas-con-chorizo",
+   "sourceKey": "EUSKADI",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "파타타스 콘 초리소(리오하식 감자 초리소 스튜)",
+   "summary_ko": "볶은 양파와 피망에 초리소와 훈제 파프리카를 넣고 감자를 끓이는 스페인 라리오하 지방의 감자 스튜예요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "감자",
+     "amount": "1kg",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "요리용 초리소",
+     "amount": "500g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "2쪽",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "홍피망",
+     "amount": "½개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "이탈리아 풋고추",
+     "amount": "1개",
+     "note": "순한 것",
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "500ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "훈제 파프리카 가루",
+     "amount": "1작은술",
+     "note": "라 베라산, 단맛 또는 매운맛",
+     "group": null
+    },
+    {
+     "name": "올리브유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "후추",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "월계수 잎",
+     "amount": null,
+     "note": "원문 재료 목록엔 없지만 조리 과정에 나와요",
+     "group": null
+    }
+   ],
+   "steps": [
+    "양파, 풋고추, 홍피망을 아주 곱게 다져요.",
+    "냄비에 기름을 조금 두르고 양파와 피망을 넣어 소금·후추로 간하고 월계수 잎을 넣어 약불에서 약 15분 볶아요.",
+    "그동안 감자 껍질을 벗겨 칼로 끊듯 썰고, 초리소는 둥글게 썰어 냄비에 넣고 몇 번 뒤적여요.",
+    "파프리카 가루 1작은술을 넣고 살짝 섞어요.",
+    "원하는 양만큼 물을 붓고 약 10분 끓여요.",
+    "감자를 넣고 중불에서 20분 끓인 뒤 소금과 후추로 간을 맞춰 내요."
+   ],
+   "tips": [],
+   "url": "https://turismoa.euskadi.eus/contenidos/j_gastronomia/0000002974_j1_rec_turismo/es_2974/data/2974_openData.xml",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi» 「Patatas con chorizo」, CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Patatas con chorizo",
+    "ingredients": [
+     "1 kg patatas",
+     "500 g de chorizos para cocinar",
+     "2 dientes ajo",
+     "1 cebolla",
+     "1/2 pimiento rojo",
+     "1 pimiento verde italiano",
+     "500 ml de agua",
+     "Pimentón dulce o picante de la vera",
+     "Aceite de oliva",
+     "Pimienta negra molida",
+     "Sal"
+    ],
+    "steps": [
+     "Picamos muy finos la cebolla, el pimiento verde y el rojo. En una cazuela con un poco de aceite echamos la cebolla y los pimientos, salpimentamos y agregamos el laurel. Dejamos pochar a fuego lento unos 15 minutos. Mientras, se pelan las patatas y las partimos; cortamos el chorizo en rodajas y lo añadimos dando unas vueltas. Agregamos una cucharadita de pimentón, removiendo un poco. Se echa el agua según la cantidad que se desee, dejando hervir unos 10 minutos. Agregamos las patatas y llevamos a hervir durante 20 minutos a un fuego medio. Probamos para ver la intensidad de sal y pimienta... y a la mesa."
+    ]
+   }
+  },
+  {
+   "id": "es-goxua",
+   "sourceKey": "EUSKADI",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "고슈아(바스크식 크림 캐러멜 디저트)",
+   "summary_ko": "시럽에 적신 스펀지케이크와 휘핑크림, 커스터드를 겹치고 윗면을 캐러멜로 그을리는 바스크 디저트예요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "스펀지케이크 시트",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "휘핑크림",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "커스터드 크림",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "시럽",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "시나몬 가루",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "스펀지케이크와 크림, 커스터드는 직접 만드는 게 가장 좋지만 기성품을 써도 돼요.",
+    "스펀지케이크를 시럽에 적셔요.",
+    "케이크를 지름 한 뼘 크기의 원판 5장으로 잘라요.",
+    "휘핑크림을 둥글게 짠 위에 케이크 원판을 올리고, 커스터드로 덮은 뒤 설탕과 시나몬을 뿌려요.",
+    "불에 달군 팬 바닥으로 윗면을 지져 캐러멜 층을 만들어요."
+   ],
+   "tips": [],
+   "url": "https://turismoa.euskadi.eus/contenidos/j_gastronomia/0000002975_j1_rec_turismo/es_2975/data/2975_openData.xml",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi» 「Goxua」, CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Goxua",
+    "ingredients": [
+     "Bizcocho Plancha",
+     "Nata Montada",
+     "Crema pastelera",
+     "Almíbar",
+     "Azúcar y canela"
+    ],
+    "steps": [
+     "Aunque lo ideal es hacer de forma casera tanto el bizcocho como la nata y la crema, hoy en día estos elementos pueden adquirirse ya hechos. Empapamos el bizcocho de almíbar. Cortamos el bizcocho en cinco discos de un palmo de diámetro. Para preparar las raciones de goxua colocamos los discos de bizcocho sobre un botón de nata y los cubrimos de crema pastelera, sobre la que espolvorearemos azúcar y canela. Después debemos quemar la superficie con la base de una sartén calentada al fuego, para que el bizcocho quede recubierto de caramelo."
+    ]
+   }
+  },
+  {
+   "id": "es-pastel-vasco",
+   "sourceKey": "EUSKADI",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "파스텔 바스코(바스크 커스터드 케이크)",
+   "summary_ko": "버터 반죽 사이에 건포도와 말린 살구를 섞은 커스터드를 채워 굽는 바스크 지방 케이크예요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "BAKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "달걀",
+     "amount": "1개",
+     "note": "윗면용",
+     "group": null
+    },
+    {
+     "name": "달걀노른자",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "200g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "중력분",
+     "amount": "250g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "200g",
+     "note": "틀용 조금 더",
+     "group": null
+    },
+    {
+     "name": "레몬 제스트",
+     "amount": "½개분",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "쿠앵트로(오렌지 리큐어)",
+     "amount": "조금",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "건포도",
+     "amount": "1줌",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "말린 살구",
+     "amount": "1줌",
+     "note": "다진 것",
+     "group": null
+    },
+    {
+     "name": "커스터드 크림",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "거품기로 설탕과 버터, 밀가루와 노른자, 레몬 반 개 분량의 제스트, 쿠앵트로 조금을 순서대로 넣어 폭신하게 섞어요.",
+    "분리형 원형 틀에 버터를 바르고 밀가루를 뿌린 뒤 반죽을 얇게 깔아 식혀요.",
+    "다진 말린 살구 한 줌과 건포도 한 줌을 커스터드에 섞어요.",
+    "커스터드를 틀에 붓고 남은 반죽으로 덮어요.",
+    "붓으로 달걀물을 바르고 높은 온도의 오븐에서 45분 구워요."
+   ],
+   "tips": [],
+   "url": "https://turismoa.euskadi.eus/contenidos/j_gastronomia/0000002976_j1_rec_turismo/es_2976/data/2976_openData.xml",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi» 「Pastel Vasco」, CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Pastel Vasco",
+    "ingredients": [
+     "1 huevo",
+     "2 yemas de huevo",
+     "200 grs. de azúcar",
+     "250 grs. de harina",
+     "200 grs. de mantequilla",
+     "Ralladura de limón",
+     "Cointreau",
+     "Pasas",
+     "Orejones",
+     "Crema Pastelera"
+    ],
+    "steps": [
+     "Con una batidora de varillas conseguir una mezcla esponjosa con el azúcar y la mantequilla, la harina y las yemas de huevo, la ralladura de medio limón y un chorro de cointreau, añadidos en este orden. Cubrir de mantequilla y harina un molde redondo y desmontable. Luego cubrirlo con una capa fina de masa y dejar que se enfríe. Por otro lado mezclar un puñado de orejones picados y otro de pasas con la crema pastelera. Verter la mezcla resultante sobre el molde preparado previamente y cubrirlo con más masa. Usar un pincel para cubrir la el pastel con huevo batido y hornear a temperatura alta durante 45 minutos."
+    ]
+   }
+  },
+  {
+   "id": "es-intxaursaltsa",
+   "sourceKey": "EUSKADI",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "인차우르살차(바스크식 호두 우유 크림)",
+   "summary_ko": "시나몬 향을 우린 우유에 간 호두와 설탕을 넣어 오래 졸여 만드는 바스크 지방의 크리스마스 디저트예요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "호두",
+     "amount": "500g",
+     "note": "껍데기째",
+     "group": null
+    },
+    {
+     "name": "시나몬 스틱",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "6큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "우유",
+     "amount": "1.5L",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "민트 잎",
+     "amount": "약간",
+     "note": "장식용",
+     "group": null
+    }
+   ],
+   "steps": [
+    "우유 절반에 시나몬 스틱을 넣고 끓으면 5분 우린 뒤 스틱을 걸러 내요.",
+    "호두를 까서 절반을 설탕과 함께 절구나 분쇄기로 곱게 갈아요. 곱게 갈수록 부드러워요.",
+    "간 호두와 설탕을 우유 냄비에 넣고, 끓기 시작하면 약하게 보글거리는 상태로 10분 동안 거품기로 계속 저어요.",
+    "약불에서 약 80분 끓이며 가끔 저어요. 졸아드는 만큼 남은 우유를 더해 짙은 갈색 크림으로 만들어요.",
+    "불에서 내려 한 김 식힌 뒤 남은 호두를 갈아 올리고 민트 잎으로 장식해요. 차갑게, 미지근하게, 따뜻하게 모두 먹을 수 있어요."
+   ],
+   "tips": [],
+   "url": "https://turismoa.euskadi.eus/contenidos/j_gastronomia/0000002979_j1_rec_turismo/es_2979/data/2979_openData.xml",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi» 「Intxaursaltsa」, CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Intxaursaltsa",
+    "ingredients": [
+     "500 gr de nueces",
+     "Ramita de canela",
+     "6 cucharadas de azúcar",
+     "1,5 litros de leche",
+     "Hoja de menta (para decorar)"
+    ],
+    "steps": [
+     "Se cuece la mitad de la leche con una ramita de canela y cuando rompa a hervir dejar infusionar 5 minutos. Colar para eliminar el palo. Se cascan las nueces y se saca el fruto. Trituraremos en un mortero, o en una picadora, la mitad de esos frutos junto con el azúcar. Cuanto más molidas queden las nueces más fina resultará la intxaursaltsa. Añadir a la cazuela con la leche la nuez molida con el azúcar. Cuando empiece a hervir, remover constantemente con unas varillas de mano durante 10 minutos mientras borbotea suavemente. Se deja cocer todo a fuego lento durante unos 80 minutos, removiendo de vez en cuando. A medida que se evapore el líquido, vamos añadiendo la leche restante hasta que quede una crema espesa con un color tostado. Retira del fuego y deja que se temple. Se sirve adornada con el resto de nueces peladas molidas y con una hoja de menta. Se puede tomar fría, templada o caliente, según tu gusto."
+    ]
+   }
+  },
+  {
+   "id": "es-bacalao-pil-pil",
+   "sourceKey": "EUSKADI",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "바칼라오 알 필필(바스크식 대구 올리브유 소스)",
+   "summary_ko": "대구에서 나온 젤라틴과 올리브유를 냄비를 흔들어 유화시켜 걸쭉한 소스를 만드는 바스크 대표 요리예요.",
+   "servings": 4,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "염장 대구",
+     "amount": "4토막",
+     "note": "가시 뺀 것",
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "4쪽",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "엑스트라버진 올리브유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "대구는 전날부터 물을 세 번 갈아 가며 소금기를 빼고, 비늘을 긁어 깨끗한 천으로 물기를 닦아요.",
+    "질그릇 냄비를 중불에 올려 올리브유와 얇게 썬 마늘을 넣고, 색이 나기 시작하면 마늘을 건져 둬요.",
+    "대구 4토막을 넣고 튀기지 말고 7~8분 은근히 익혀 부드럽게 해요.",
+    "다른 냄비에 대구를 껍질이 위로 오게 옮기고 뜨거운 기름 2큰술을 끼얹어 2~3분 둬요.",
+    "약불에 올려 한 김 식은 나머지 기름을 조금씩 더하며 냄비를 원을 그리듯 흔들어요. 끓으면 소스가 분리되니 주의해요.",
+    "소스가 젤리처럼 진해지면 완성이에요. 껍질이 위로 오게 담고 소스로 반쯤 덮은 뒤 남겨 둔 마늘을 올려요."
+   ],
+   "tips": [],
+   "url": "https://turismoa.euskadi.eus/contenidos/j_gastronomia/0000002980_j1_rec_turismo/es_2980/data/2980_openData.xml",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi» 「Bacalao al Pil Pil」, CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Bacalao al Pil Pil",
+    "ingredients": [
+     "4 trozos de bacalao sin espinas",
+     "4 dientes de ajo",
+     "Aceite de oliva virgen"
+    ],
+    "steps": [
+     "El bacalao se ha tenido previamente en remojo desde el día anterior cambiando el agua tres veces para desalarlo. Desescamar y secar después con un paño limpio. Colocar una cazuela de barro a fuego medio con el aceite de oliva y los dientes de ajo en láminas. Cuando empiecen a tomar color, retirarlos y reservar. Echar las cuatro tajadas de bacalao, que se dejarán cocer suavemente (nunca freír) durante unos siete u ocho minutos aproximadamente, hasta que el bacalao se ablande. Entonces, retirar la cazuela y pasar este bacalao a otra cazuela, siempre con la piel para arriba y con dos cucharadas del aceite caliente. Dejarlo durante dos o tres minutos para que sude el bacalao. Transcurridos, poner la cazuela sobre una plancha o un fuego bajo y ligar la salsa, añadiendo el aceite restante que ya habrá templado. Ha de moverse en círculos con cuidado de que no se rompa el bacalao y de que no hierva, ya que esto haría que se nos cortara la salsa. A medida de que movamos la cazuela, la salsa irá engordando hasta alcanzar una textura gelatinosa, momento en el cual el plato estará listo. Servir con la piel de los lomos de bacalao arriba y cubierto de una salsa que ha de tapar parcialmente los trozos. Encima de cada lomo colocar unas doradas láminas de ajo que habíamos reservado."
+    ]
+   }
+  },
+  {
+   "id": "es-chuletillas-sarmiento",
+   "sourceKey": "EUSKADI",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "출레티야스 알 사르미엔토(포도나무 가지 숯불 어린 양갈비)",
+   "summary_ko": "포도나무 가지로 피운 숯불에 올리브유를 바른 어린 양갈비를 굽는 스페인 리오하 지방 요리예요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "어린 양갈비",
+     "amount": "1인 5대",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "올리브유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "포도나무 가지(사르미엔토)로 피운 센 숯불 위에 석쇠를 올려요.",
+    "양갈비는 올리브유에 재워 둬요.",
+    "숯이 준비되면 소금을 뿌려 석쇠에 올리고, 겉은 바삭하고 속은 분홍빛이 돌 때까지 구워요."
+   ],
+   "tips": [],
+   "url": "https://turismoa.euskadi.eus/contenidos/j_gastronomia/0000002981_j1_rec_turismo/es_2981/data/2981_openData.xml",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi» 「Chuletillas al sarmiento」, CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Chuletillas al sarmiento",
+    "ingredients": [
+     "5 chuletillas de cordero por persona",
+     "Aceite de Oliva",
+     "Sal"
+    ],
+    "steps": [
+     "Debemos hacer las chuletillas en una parrilla colocada sobre las brasas vivas de un fuego hecho a base de sarmientos de vid. Debemos tener las chuletillas en aceite de oliva. Cuando la brasa esté lista las salamos y las colocamos sobre la parrilla hasta que quede hecha en el exterior y rosada en el interior, consiguiendo una textura crujiente y tierna a la vez."
+    ]
+   }
+  },
+  {
+   "id": "es-caracoles",
+   "sourceKey": "EUSKADI",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "카라콜레스(바스크식 달팽이 조림)",
+   "summary_ko": "해감한 식용 달팽이를 향채와 삶은 뒤, 초리세로 고추와 하몽으로 만든 소스에 조리는 바스크 요리예요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "식용 달팽이",
+     "amount": "2kg",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "리크(서양 대파)",
+     "amount": "2대",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "어린 양파(세보예타)",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "건고추(긴디야)",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "하몽 비계",
+     "amount": "100g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "하몽",
+     "amount": "50g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "초리세로 고추(말린 붉은 고추)",
+     "amount": "6개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "튀긴 빵",
+     "amount": "50g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "화이트와인",
+     "amount": "1잔",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "파슬리",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "달팽이는 그물이나 알맞은 용기에 며칠 두어 속을 비우는 해감을 해요.",
+    "마른 달팽이를 물에 넣고 덮어 하루 둔 뒤 5~6번 씻어 완전히 깨끗하게 해요.",
+    "냄비에 물과 리크, 어린 양파, 고추, 와인 1잔, 파슬리, 소금을 넣고 달팽이를 약 90분 삶아요.",
+    "따로 다진 양파와 하몽 비계, 빵, 고추 과육을 볶아 채소 거름기에 내려 소스를 만들어요.",
+    "질그릇 냄비에 소스를 붓고 깍둑 썬 하몽과 달팽이를 넣어 30분 더 익혀요."
+   ],
+   "tips": [],
+   "url": "https://turismoa.euskadi.eus/contenidos/j_gastronomia/0000002982_j1_rec_turismo/es_2982/data/2982_openData.xml",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi» 「Caracoles」, CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Caracoles",
+    "ingredients": [
+     "2 kg de caracoles",
+     "2 puerros",
+     "2 cebolletas",
+     "1 guindilla",
+     "2 cebollas",
+     "100 g de tocino de jamón",
+     "50 g de jamón",
+     "6 pimientos choriceros",
+     "50 g de pan frito",
+     "Vino blanco, aceite, perejil, agua y sal"
+    ],
+    "steps": [
+     "Los caracoles deben estar limpios, para lo cual han tenido que pasar unos días purgando dentro de una red o en un recipiente adecuado, con el fin de facilitar su lavado posterior. Como se habrán quedado secos, los metemos en agua y los mantenemos tapados durante un día. A continuación, los lavamos 5 ó 6 veces hasta que queden totalmente limpios. Una vez lavados, los cocemos en una olla con agua junto con los puerros, las cebolletas, la guindilla, un vaso de vino, perejil y sal, durante unos noventa minutos. Aparte hacemos una salsa pasando por un pasapuré el resultado de sofreir la cebolla picada, el tocino, el pan y la carne de los pimientos choriceros. Vertemos esta salsa en una cazuela de barro y se le agrega el jamón cortado en taquitos y los caracoles y se terminan de hacer en ella durante media hora."
+    ]
+   }
+  },
+  {
+   "id": "es-gilda",
+   "sourceKey": "EUSKADI",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "힐다(안초비 올리브 고추 꼬치 핀초)",
+   "summary_ko": "올리브와 염장 안초비, 식초에 절인 이바라 고추를 이쑤시개에 꽂은 바스크 바의 대표 핀초예요.",
+   "servings": null,
+   "course": "SIDE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "이바라 고추 식초 절임",
+     "amount": "1꼬치당 1~2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "안초비 필레",
+     "amount": "1꼬치당 1장",
+     "note": "염장, 베르메오·게타리아산",
+     "group": null
+    },
+    {
+     "name": "올리브",
+     "amount": "1꼬치당 1알",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "올리브유",
+     "amount": "약간",
+     "note": "좋은 것",
+     "group": null
+    },
+    {
+     "name": "이쑤시개",
+     "amount": "꼬치 수만큼",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "이쑤시개 하나에 올리브, 염장 안초비, 식초에 절인 이바라 고추 1~2개를 번갈아 꽂아요.",
+    "마지막은 올리브로 끝내요."
+   ],
+   "tips": [
+    "재료 품질이 맛을 좌우하니 좋은 재료를 골라요.",
+    "이름은 리타 헤이워스가 나온 영화 「길다」에서 따왔어요."
+   ],
+   "url": "https://turismoa.euskadi.eus/contenidos/j_gastronomia/0000090701_j1_rec_turismo/es_90701/data/90701_openData.xml",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi» 「Gilda」, CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Gilda",
+    "ingredients": [
+     "Guindillas de Ibarra",
+     "Filetes de anchoa de Bermeo o Getaria",
+     "Aceitunas",
+     "Aceite de oliva con denominación Euskolabel"
+    ],
+    "steps": [
+     "El pintxo por antonomasia en Euskadi, el aperitivo de todo bar, es la Gilda. Algo que en principio es sencillo. Sólo se necesita un palillo, una aceituna, una anchoa en salazón y una o dos guindillas de Ibarra en vinagre. El pintxo perfecto. Adopta el nombre por la película Gilda donde Rita Hayworth, salada y picante, se despoja de un guante mientras canta “Put the blame on Mame”. Hay que elegir materia prima de la mejor calidad para tener éxito. Montaje: Alternamos los productos en el palillo procurando terminar con la aceituna."
+    ]
+   }
+  },
+  {
+   "id": "es-marmitako",
+   "sourceKey": "EUSKADI",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "마르미타코(바스크식 가다랑어 감자 스튜)",
+   "summary_ko": "피망과 토마토로 낸 소스에 감자를 끓이고 마지막에 보니토를 넣어 뜸으로 익히는 바스크 어부들의 냄비 요리예요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "보니토(날개다랑어)",
+     "amount": "500g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "감자",
+     "amount": "1kg",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "풋피망",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "홍피망",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "초리세로 고추(말린 붉은 고추)",
+     "amount": "2개",
+     "note": "과육",
+     "group": null
+    },
+    {
+     "name": "토마토",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "2쪽",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "올리브유",
+     "amount": "조금",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "적당량",
+     "note": "또는 보니토 자투리로 낸 육수",
+     "group": null
+    }
+   ],
+   "steps": [
+    "냄비에 기름을 조금 두르고 다진 양파와 마늘을 볶아요.",
+    "양파가 무르면 다진 피망과 초리세로 고추 과육을 넣고, 이어서 껍질 벗겨 썬 토마토를 넣어요.",
+    "잘 볶아지면 깍둑 썬 감자를 넣고 물이나 보니토 자투리로 낸 육수를 잠기게 부어요.",
+    "끓여서 간을 해요.",
+    "감자가 익으면 간한 보니토 깍둑살을 넣고 뚜껑을 덮어요. 잠시 뒤 불을 끄고 10분 뜸을 들여 생선을 마저 익혀요."
+   ],
+   "tips": [],
+   "url": "https://turismoa.euskadi.eus/contenidos/j_gastronomia/0000090721_j1_rec_turismo/es_90721/data/90721_openData.xml",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi» 「Marmitako」, CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Marmitako",
+    "ingredients": [
+     "½ kg. de bonito",
+     "1 kg de patata",
+     "2 cebollas",
+     "2 pimientos verdes",
+     "2 pimientos rojos",
+     "2 pimientos choriceros",
+     "2 tomates",
+     "2 dientes de ajo",
+     "Aceite de oliva y sal"
+    ],
+    "steps": [
+     "Se pone a rehogar en una cazuela la cebolla picada y el ajo con un poco de aceite. Cuando esté blanda se añaden los pimientos picados y la carne de los pimientos choriceros. Posteriormente se añaden los tomates cortados y pelados. Cuando esté todo bien rehogado se añaden la patata cortada en dados y se cubre con agua o caldo hecho de cocer los despojos del bonito. Se pone a hervir y se sazona. Cuando esté hecho se introduce el bonito, cortado en dados y sazonado, se tapa la cazuela y pasados unos instantes se apaga el fuego y se deja reposar durante diez minutos para que el bonito termine de hacerse."
+    ]
+   }
+  },
+  {
+   "id": "es-paella-valenciana",
+   "sourceKey": "WIKIBOOKS",
+   "country": "ES",
+   "skip": true,
+   "skipReason": "중복(이미 있는 출처 URL·같은 요리)",
+   "title_ko": "파에야 발렌시아나",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Paella_Valenciana",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Paella Valenciana",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "es-paella-marisco",
+   "sourceKey": "WIKIBOOKS",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "파에야 데 마리스코(해산물 파에야)",
+   "summary_ko": "게와 새우 머리로 낸 육수에 오징어·새우·홍합·랑구스틴을 넣어 바닥에 누룽지가 생기게 익히는 발렌시아식 해산물 파에야예요.",
+   "servings": 6,
+   "course": "RICE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "게",
+     "amount": "300g",
+     "note": null,
+     "group": "육수"
+    },
+    {
+     "name": "새우 머리",
+     "amount": "300g",
+     "note": null,
+     "group": "육수"
+    },
+    {
+     "name": "월계수 잎",
+     "amount": "1장",
+     "note": null,
+     "group": "육수"
+    },
+    {
+     "name": "마늘",
+     "amount": "4~5쪽",
+     "note": "통째",
+     "group": "육수"
+    },
+    {
+     "name": "양파",
+     "amount": "500g",
+     "note": "4등분",
+     "group": "육수"
+    },
+    {
+     "name": "물",
+     "amount": "4L",
+     "note": null,
+     "group": "육수"
+    },
+    {
+     "name": "홍합",
+     "amount": "12개",
+     "note": "살아 있는 것, 수염 제거",
+     "group": "파에야"
+    },
+    {
+     "name": "토마토",
+     "amount": "400g",
+     "note": "간 것",
+     "group": "파에야"
+    },
+    {
+     "name": "오징어 몸통",
+     "amount": "400g",
+     "note": "깍둑썰기",
+     "group": "파에야"
+    },
+    {
+     "name": "새우",
+     "amount": "400g",
+     "note": "손질한 것",
+     "group": "파에야"
+    },
+    {
+     "name": "발렌시아 쌀",
+     "amount": "400g",
+     "note": null,
+     "group": "파에야"
+    },
+    {
+     "name": "랑구스틴(노르웨이 바닷가재)",
+     "amount": "8마리",
+     "note": null,
+     "group": "파에야"
+    },
+    {
+     "name": "올리브유",
+     "amount": "6큰술",
+     "note": null,
+     "group": "파에야"
+    },
+    {
+     "name": "마늘",
+     "amount": "2쪽",
+     "note": "다진 것",
+     "group": "파에야"
+    },
+    {
+     "name": "스위트 파프리카 가루",
+     "amount": "1큰술",
+     "note": null,
+     "group": "파에야"
+    },
+    {
+     "name": "사프란",
+     "amount": "8~10가닥",
+     "note": "또는 식용 색소 1½작은술",
+     "group": "파에야"
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": "파에야"
+    }
+   ],
+   "steps": [
+    "육수 재료를 물에 넣고 2L가 될 때까지 졸이며 가끔 국자로 눌러 맛을 뺀 뒤 걸러요.",
+    "파에야 팬에 기름을 데워 홍합을 넣고 뚜껑을 덮어, 입이 벌어지면 꺼내 둬요.",
+    "랑구스틴에 소금을 1꼬집씩 뿌려 지진 뒤 꺼내요.",
+    "오징어를 2분, 새우를 2분, 마늘을 1분 순서로 볶아요.",
+    "간 토마토를 넣고 4분 볶아 소프리토를 만들어요.",
+    "쌀을 넣어 소프리토를 고루 입히고 파프리카 가루를 넣어 2분 볶아요.",
+    "육수 2L와 사프란을 넣고 섞어 3분 끓이고 간을 봐요.",
+    "랑구스틴과 홍합을 다시 올려 계속 익혀요.",
+    "20분쯤 지나면 쌀을 맛보기 시작하고, 10분마다 불을 조금씩 줄여요. 전체 30~60분 걸려요.",
+    "쌀이 알 덴테로 촉촉하되 국물은 없고 바닥에 누룽지가 생기면 완성이에요. 흰 천을 덮어(포일은 쓰지 않아요) 5분 둬요."
+   ],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Paella_de_Marisco",
+   "attribution": "Wikibooks 「Cookbook:Paella de Marisco」 기여자(편집 기록: https://en.wikibooks.org/w/index.php?title=Cookbook:Paella_de_Marisco&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Paella de Marisco",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "es-arroz-negro",
+   "sourceKey": "WIKIBOOKS",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "아로스 네그로(오징어 먹물 쌀 요리)",
+   "summary_ko": "오징어와 고추를 볶아 생선 육수와 오징어 먹물로 까맣게 익히는 발렌시아식 쌀 요리예요.",
+   "servings": 6,
+   "course": "RICE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "오징어",
+     "amount": "약 1.36kg",
+     "note": "깍둑썰기",
+     "group": "파에야"
+    },
+    {
+     "name": "큐바넬 고추(순한 풋고추)",
+     "amount": "454g",
+     "note": null,
+     "group": "파에야"
+    },
+    {
+     "name": "마늘",
+     "amount": "6쪽",
+     "note": "다진 것",
+     "group": "파에야"
+    },
+    {
+     "name": "발렌시아 쌀",
+     "amount": "2컵(480ml)",
+     "note": null,
+     "group": "파에야"
+    },
+    {
+     "name": "오징어 먹물",
+     "amount": "3작은술",
+     "note": null,
+     "group": "파에야"
+    },
+    {
+     "name": "스위트 파프리카 가루",
+     "amount": "1큰술",
+     "note": null,
+     "group": "파에야"
+    },
+    {
+     "name": "굵은 소금",
+     "amount": "1큰술",
+     "note": null,
+     "group": "파에야"
+    },
+    {
+     "name": "올리브유",
+     "amount": "적당량",
+     "note": null,
+     "group": "파에야"
+    },
+    {
+     "name": "게",
+     "amount": "227g",
+     "note": null,
+     "group": "육수"
+    },
+    {
+     "name": "빙어",
+     "amount": "227g",
+     "note": "또는 생선 머리",
+     "group": "육수"
+    },
+    {
+     "name": "양파",
+     "amount": "1개",
+     "note": null,
+     "group": "육수"
+    },
+    {
+     "name": "피망",
+     "amount": "1개",
+     "note": null,
+     "group": "육수"
+    },
+    {
+     "name": "마늘",
+     "amount": "3쪽",
+     "note": null,
+     "group": "육수"
+    },
+    {
+     "name": "월계수 잎",
+     "amount": "2장",
+     "note": null,
+     "group": "육수"
+    },
+    {
+     "name": "물",
+     "amount": "약 3.8L",
+     "note": null,
+     "group": "육수"
+    }
+   ],
+   "steps": [
+    "육수: 양파와 피망을 4등분해 나머지 육수 재료와 함께 약 30분 끓이며 가끔 눌러 맛을 뺀 뒤 걸러요.",
+    "파에야 팬 바닥을 덮을 만큼 기름을 두르고 중불에 데워요.",
+    "고추에 소금 1작은술을 넣어 부드럽게 볶고, 오징어를 넣어 2분 볶아요.",
+    "마늘을 넣어 갈색이 나게 볶고, 쌀을 넣어 기름을 고루 입혀요.",
+    "파프리카 가루를 넣고 15초 이내로 볶은 뒤 바로 육수 4컵(960ml)을 부어요.",
+    "먹물을 넣어 잘 섞고, 끓으면 2분 약하게 끓이며 간을 봐요.",
+    "20분쯤 지나면 쌀을 맛보기 시작하고, 10분마다 불을 조금씩 줄여요.",
+    "쌀이 알 덴테로 살짝 촉촉하고 바닥에 누룽지가 생기면 불에서 내려 흰 천을 덮고 5분 둬요."
+   ],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Arroz_Negro_(Valencian_Squid_Rice)",
+   "attribution": "Wikibooks 「Cookbook:Arroz Negro (Valencian Squid Rice)」 기여자(편집 기록: https://en.wikibooks.org/w/index.php?title=Cookbook:Arroz_Negro_(Valencian_Squid_Rice)&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Arroz Negro (Valencian Squid Rice)",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "es-gazpacho",
+   "sourceKey": "WIKIBOOKS",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "가스파초(안달루시아식 차가운 토마토 수프)",
+   "summary_ko": "토마토, 피망, 오이, 마늘, 묵은 빵을 올리브유·식초와 함께 갈아 차갑게 먹는 안달루시아 여름 수프예요.",
+   "servings": null,
+   "course": "SOUP",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "흰 빵",
+     "amount": "50g",
+     "note": "2~3일 묵은 것, 선택(빼면 묽어져요)",
+     "group": null
+    },
+    {
+     "name": "토마토",
+     "amount": "450g",
+     "note": "껍질 벗겨 4등분",
+     "group": null
+    },
+    {
+     "name": "풋피망",
+     "amount": "225g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "오이",
+     "amount": "½개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "1쪽",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "½개",
+     "note": "순한 스페인 양파",
+     "group": null
+    },
+    {
+     "name": "와인 식초",
+     "amount": "1큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "올리브유",
+     "amount": "2큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "고추",
+     "amount": "¼개",
+     "note": "선택",
+     "group": null
+    },
+    {
+     "name": "고수",
+     "amount": "약간",
+     "note": "선택",
+     "group": null
+    },
+    {
+     "name": "얼음물",
+     "amount": "240ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "굵은 소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "후추",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "얼음",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "토마토",
+     "amount": "1개",
+     "note": null,
+     "group": "고명"
+    },
+    {
+     "name": "풋피망",
+     "amount": "½개",
+     "note": null,
+     "group": "고명"
+    },
+    {
+     "name": "오이",
+     "amount": "¼개",
+     "note": null,
+     "group": "고명"
+    },
+    {
+     "name": "빵",
+     "amount": "적당량",
+     "note": null,
+     "group": "고명"
+    }
+   ],
+   "steps": [
+    "빵을 쓴다면 찢어서 30분 물에 불린 뒤 꼭 짜요.",
+    "빵, 토마토, 피망, 오이, 마늘, 양파, 식초, 올리브유, 고추, 고수, 물을 블렌더에 넣고 채소 알갱이가 조금 느껴질 정도로만 갈아요.",
+    "얼음을 넣은 큰 그릇에 붓고 소금과 후추로 간해요.",
+    "고명용 빵은 깍둑 썰어 올리브유에 노릇하게 굽고, 고명 채소는 잘게 썰어 작은 그릇에 따로 담아요.",
+    "차갑게 내어 각자 고명을 얹어 먹어요."
+   ],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Gazpacho",
+   "attribution": "Wikibooks 「Cookbook:Gazpacho」 기여자(편집 기록: https://en.wikibooks.org/w/index.php?title=Cookbook:Gazpacho&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Gazpacho",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "es-salmorejo",
+   "sourceKey": "WIKIBOOKS",
+   "country": "ES",
+   "skip": true,
+   "skipReason": "중복(이미 있는 출처 URL·같은 요리)",
+   "title_ko": "살모레호 (코르도바식 토마토 빵 크림 수프)",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Salmorejo_(Spanish_Tomato_Garlic_Purée)",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Salmorejo (Spanish Tomato Garlic Purée)",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "es-spanish-potato-omelette",
+   "sourceKey": "WIKIBOOKS",
+   "country": "ES",
+   "skip": true,
+   "skipReason": "중복(이미 있는 출처 URL·같은 요리)",
+   "title_ko": "토르티야 데 파타타스 (스페인식 감자 오믈렛)",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Spanish_Potato_Omelette",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Spanish Potato Omelette",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "es-gambas-al-ajillo",
+   "sourceKey": "WIKIBOOKS",
+   "country": "ES",
+   "skip": true,
+   "skipReason": "중복(이미 있는 출처 URL·같은 요리)",
+   "title_ko": "감바스 알 아히요",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Gambas_al_Ajillo_(Garlic_Shrimp)",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Gambas al Ajillo (Garlic Shrimp)",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "es-fabes-con-almejas",
+   "sourceKey": "WIKIBOOKS",
+   "country": "ES",
+   "skip": true,
+   "skipReason": "중복(이미 있는 출처 URL·같은 요리)",
+   "title_ko": "파베스 콘 알메하스 (아스투리아스 흰콩 바지락 스튜)",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Fabes_con_Almejas_(Spanish_Beans_with_Clams)",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Fabes con Almejas (Spanish Beans with Clams)",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "es-tarta-de-santiago",
+   "sourceKey": "WIKIBOOKS",
+   "country": "ES",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 타르타 데 산티아고)",
+   "title_ko": "타르타 데 산티아고 (갈리시아 아몬드 케이크)",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Tarta_de_Santiago",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Tarta de Santiago",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "es-omelette-breadcrumbs",
+   "sourceKey": "WIKIBOOKS",
+   "country": "ES",
+   "skip": true,
+   "skipReason": "중복(이미 있는 출처 URL·같은 요리)",
+   "title_ko": "토르티야 데 판 라야도 (말라가식 빵가루 오믈렛)",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Omelette_of_Breadcrumbs",
+   "attribution": null,
+   "original": {
+    "language": "en",
+    "title": "Cookbook:Omelette of Breadcrumbs",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "es-pisto-calleja",
+   "sourceKey": "CALLEJA",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "피스토(스페인식 채소 볶음과 달걀)",
+   "summary_ko": "토마토, 애호박, 피망, 작은 양파를 수분이 날아갈 때까지 볶고 달걀을 풀어 섞는 스페인 가정식이에요. 옛 요리책 『라 메호르 코시네라』에 실린 간단한 방법이에요.",
+   "servings": null,
+   "course": "SIDE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "토마토",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "애호박",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "피망",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "작은 양파",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": "볶음용",
+     "group": null
+    }
+   ],
+   "steps": [
+    "토마토, 애호박, 피망, 작은 양파를 기름에 볶아요.",
+    "채소의 수분이 날아가면 달걀을 풀어 넣고 잘 섞어 익혀요."
+   ],
+   "tips": [],
+   "url": "https://www.gutenberg.org/ebooks/8870",
+   "attribution": "Saturnino Calleja 『La Mejor Cocinera. Recetas de cocina』, Project Gutenberg #8870, 퍼블릭 도메인 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Pisto",
+    "ingredients": [],
+    "steps": [
+     "PISTO.--Fríanse tomates, calabacines, pimientos y cebollitas; cuando se ha evaporado el agua se baten unos huevos y se revuelven bien."
+    ]
+   }
+  },
+  {
+   "id": "es-cocido-calleja",
+   "sourceKey": "CALLEJA",
+   "country": "ES",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "코시도(스페인식 고기 채소 냄비 요리)",
+   "summary_ko": "소고기, 뼈, 초리소, 하몽, 닭과 뿌리채소를 물에 넣고 약한 불에서 4시간 끓이는 스페인 냄비 요리예요. 12인분 기준이에요.",
+   "servings": 12,
+   "course": "SOUP",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "물",
+     "amount": "4L",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소고기",
+     "amount": "500g",
+     "note": "비육우",
+     "group": null
+    },
+    {
+     "name": "뼈",
+     "amount": "1개",
+     "note": "맛이 잘 우러나는 좋은 것",
+     "group": null
+    },
+    {
+     "name": "초리소",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "하몽",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "당근",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "암탉",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "리크(서양 대파)",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "파슬리",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "순무",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "감자",
+     "amount": "적당량",
+     "note": "선택",
+     "group": null
+    },
+    {
+     "name": "사프란",
+     "amount": "몇 가닥",
+     "note": "선택",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "큰 냄비에 물 4L를 붓고 소고기, 뼈, 초리소, 하몽, 당근, 닭, 리크, 파슬리, 순무, 양파를 넣어요.",
+    "거품을 잘 걷어 내고 간을 맞춰 약한 불에서 약 240분 끓여요.",
+    "사프란을 몇 가닥 넣으면 국물이 황금빛이 나요."
+   ],
+   "tips": [
+    "감자를 넣으면 좋지만 국물이 탁해지니 빼거나 따로 삶아도 돼요."
+   ],
+   "url": "https://www.gutenberg.org/ebooks/8870",
+   "attribution": "Saturnino Calleja 『La Mejor Cocinera. Recetas de cocina』, Project Gutenberg #8870, 퍼블릭 도메인 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "es",
+    "title": "Cocido",
+    "ingredients": [],
+    "steps": [
+     "COCIDO.--Para doce personas se necesitan cuatro litros de agua, que se pone con medio kilo de cebón, un buen hueso, chorizo, jamón, zanahorias, gallina, puerro, perejil, nabos y cebollas (la patata es muy buena en el cocido, pero puede suprimirse porque pone el caldo blanco y ordinario, o si se quiere, se cuece aparte); ha de cocer a fuego lento, unas cuatro horas, bien espumado y sazonado. Con unas hebras de azafrán sale muy doradito."
+    ]
+   }
+  },
+  {
+   "id": "es-tortilla-calleja",
+   "sourceKey": "CALLEJA",
+   "country": "ES",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 토르티야 데 파타타스)",
+   "title_ko": "토르티야 데 파타타스 (1900년대 초 원형)",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://www.gutenberg.org/ebooks/8870",
+   "attribution": null,
+   "original": {
+    "language": "es",
+    "title": "Tortilla de patatas",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "es-bacalao-vizcaina-calleja",
+   "sourceKey": "CALLEJA",
+   "country": "ES",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 이 파일의 바칼라오 아 라 비스카이나)",
+   "title_ko": "바칼라오 아 라 비스카이나 (고서판)",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://www.gutenberg.org/ebooks/8870",
+   "attribution": null,
+   "original": {
+    "language": "es",
+    "title": "Bacalao a la vizcaína",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "es-calamares-tinta-calleja",
+   "sourceKey": "CALLEJA",
+   "country": "ES",
+   "skip": true,
+   "skipReason": "중복(같은 요리: 이 파일의 치피로네스 엔 수 틴타)",
+   "title_ko": "칼라마레스 엔 수 틴타 (고서판)",
+   "summary_ko": null,
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://www.gutenberg.org/ebooks/8870",
+   "attribution": null,
+   "original": {
+    "language": "es",
+    "title": "Calamares en su tinta",
+    "ingredients": [],
+    "steps": []
+   }
+  }
+ ]
+}

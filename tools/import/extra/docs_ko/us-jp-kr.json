@@ -1,0 +1,521 @@
+{
+ "sources": [
+  {
+   "key": "BASED",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "based.cooking",
+   "url": "https://based.cooking/",
+   "license": "퍼블릭 도메인(Unlicense)",
+   "attribution": "based.cooking 기여자 — github.com/lukesmithxyz/based.cooking — 솥담이 한국어로 옮기고 정리함(가공)"
+  }
+ ],
+ "recipes": [
+  {
+   "id": "us-based-apple-pie",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-apple-pie 「애플파이」)",
+   "title_ko": "애플파이",
+   "url": "https://based.cooking/apple-pie/",
+   "original": {
+    "language": "en",
+    "title": "Apple Pie"
+   }
+  },
+  {
+   "id": "us-based-sweet-potato-fries",
+   "sourceKey": "BASED",
+   "country": "ZZ",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-sweet-potato-fries 「고구마 오븐 구이(고구마튀김)」)",
+   "title_ko": "고구마 오븐 구이(고구마튀김)",
+   "url": "https://based.cooking/sweet-potato-fries/",
+   "original": {
+    "language": "en",
+    "title": "Basic Sweet Potato Fries Recipe"
+   }
+  },
+  {
+   "id": "us-based-basic-waffles",
+   "sourceKey": "BASED",
+   "country": "ZZ",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-basic-waffles 「기본 와플」)",
+   "title_ko": "기본 와플",
+   "url": "https://based.cooking/basic-waffles/",
+   "original": {
+    "language": "en",
+    "title": "Basic Waffles"
+   }
+  },
+  {
+   "id": "us-based-chocolate-chip-cookies",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-chocolate-chip-cookies 「초코칩 쿠키」)",
+   "title_ko": "초코칩 쿠키",
+   "url": "https://based.cooking/chocolate-chip-cookies/",
+   "original": {
+    "language": "en",
+    "title": "Chocolate Chip Cookies"
+   }
+  },
+  {
+   "id": "us-based-country-skillet",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-country-skillet 「컨트리 브렉퍼스트 스킬릿(감자 베이컨 달걀 볶음)」)",
+   "title_ko": "컨트리 브렉퍼스트 스킬릿(감자 베이컨 달걀 볶음)",
+   "url": "https://based.cooking/country-skillet/",
+   "original": {
+    "language": "en",
+    "title": "Country Breakfast Skillet"
+   }
+  },
+  {
+   "id": "us-based-eggs-benedict",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-eggs-benedict 「에그 베네딕트」)",
+   "title_ko": "에그 베네딕트",
+   "url": "https://based.cooking/eggs-benedict/",
+   "original": {
+    "language": "en",
+    "title": "Eggs Benedict"
+   }
+  },
+  {
+   "id": "us-based-french-toast",
+   "sourceKey": "BASED",
+   "country": "FR",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-french-toast 「프렌치토스트」)",
+   "title_ko": "프렌치토스트",
+   "url": "https://based.cooking/french-toast/",
+   "original": {
+    "language": "en",
+    "title": "French Toast"
+   }
+  },
+  {
+   "id": "us-based-kettlecorn",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-kettlecorn 「케틀콘(달콤짭짤 팝콘)」)",
+   "title_ko": "케틀콘(달콤짭짤 팝콘)",
+   "url": "https://based.cooking/kettlecorn/",
+   "original": {
+    "language": "en",
+    "title": "Kettle Corn"
+   }
+  },
+  {
+   "id": "us-based-meatloaf",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-meatloaf 「미트로프(오븐에 구운 고기 덩어리)」)",
+   "title_ko": "미트로프(오븐에 구운 고기 덩어리)",
+   "url": "https://based.cooking/meatloaf/",
+   "original": {
+    "language": "en",
+    "title": "Meatloaf"
+   }
+  },
+  {
+   "id": "us-based-pancake",
+   "sourceKey": "BASED",
+   "country": "ZZ",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-pancake 「팬케이크」)",
+   "title_ko": "팬케이크",
+   "url": "https://based.cooking/pancake/",
+   "original": {
+    "language": "en",
+    "title": "Pancake"
+   }
+  },
+  {
+   "id": "us-based-smoked-turkey",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-smoked-turkey 「훈제 칠면조(숯불 그릴)」)",
+   "title_ko": "훈제 칠면조(숯불 그릴)",
+   "url": "https://based.cooking/smoked-turkey/",
+   "original": {
+    "language": "en",
+    "title": "Smoked Turkey"
+   }
+  },
+  {
+   "id": "us-based-tomato-flavored-hamburger-macaroni",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-tomato-flavored-hamburger-macaroni 「토마토 소고기 마카로니」)",
+   "title_ko": "토마토 소고기 마카로니",
+   "url": "https://based.cooking/tomato-flavored-hamburger-macaroni/",
+   "original": {
+    "language": "en",
+    "title": "Tomato Flavored Hamburger and Macaroni"
+   }
+  },
+  {
+   "id": "us-based-baby-back-ribs",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-baby-back-ribs 「베이비 백 립(훈연 돼지갈비)」)",
+   "title_ko": "베이비 백 립(훈연 돼지갈비)",
+   "url": "https://based.cooking/baby-back-ribs/",
+   "original": {
+    "language": "en",
+    "title": "Baby Back Ribs"
+   }
+  },
+  {
+   "id": "us-based-banana-bread",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-banana-bread 「바나나 브레드」)",
+   "title_ko": "바나나 브레드",
+   "url": "https://based.cooking/banana-bread/",
+   "original": {
+    "language": "en",
+    "title": "Banana Bread"
+   }
+  },
+  {
+   "id": "us-based-stroganoff",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-stroganoff 「비프 스트로가노프(미국식)」)",
+   "title_ko": "비프 스트로가노프(미국식)",
+   "url": "https://based.cooking/stroganoff/",
+   "original": {
+    "language": "en",
+    "title": "Beef Stroganoff"
+   }
+  },
+  {
+   "id": "us-based-beef-tips",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-beef-tips 「사워크림 으깬 감자를 곁들인 소고기 그레이비 조림」)",
+   "title_ko": "사워크림 으깬 감자를 곁들인 소고기 그레이비 조림",
+   "url": "https://based.cooking/beef-tips/",
+   "original": {
+    "language": "en",
+    "title": "Beef Tips in Gravy on Sour Cream Mashed Potatoes"
+   }
+  },
+  {
+   "id": "us-based-blueberry-muffins",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-blueberry-muffins 「블루베리 머핀」)",
+   "title_ko": "블루베리 머핀",
+   "url": "https://based.cooking/blueberry-muffins/",
+   "original": {
+    "language": "en",
+    "title": "Blueberry Muffins"
+   }
+  },
+  {
+   "id": "us-based-butter-biscuits",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-butter-biscuits 「옛날식 버터 비스킷」)",
+   "title_ko": "옛날식 버터 비스킷",
+   "url": "https://based.cooking/butter-biscuits/",
+   "original": {
+    "language": "en",
+    "title": "Butter Biscuits"
+   }
+  },
+  {
+   "id": "us-based-cheesy-potatoe-bake",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-cheesy-potatoe-bake 「치즈 감자 그라탱」)",
+   "title_ko": "치즈 감자 그라탱",
+   "url": "https://based.cooking/cheesy-potatoe-bake/",
+   "original": {
+    "language": "en",
+    "title": "Cheesy Potato Bake"
+   }
+  },
+  {
+   "id": "us-based-chicken-biscuit-potpie",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-chicken-biscuit-potpie 「치킨 비스킷 팟파이」)",
+   "title_ko": "치킨 비스킷 팟파이",
+   "url": "https://based.cooking/chicken-biscuit-potpie/",
+   "original": {
+    "language": "en",
+    "title": "Chicken Biscuit Potpie Recipe"
+   }
+  },
+  {
+   "id": "us-based-chicken-wings",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-chicken-wings 「버팔로 치킨윙」)",
+   "title_ko": "버팔로 치킨윙",
+   "url": "https://based.cooking/chicken-wings/",
+   "original": {
+    "language": "en",
+    "title": "Chicken Wings"
+   }
+  },
+  {
+   "id": "us-based-chili-con-carne",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-chili-con-carne 「칠리 콘 카르네(매콤한 소고기 콩 스튜)」)",
+   "title_ko": "칠리 콘 카르네(매콤한 소고기 콩 스튜)",
+   "url": "https://based.cooking/chili-con-carne/",
+   "original": {
+    "language": "en",
+    "title": "Chili Con Carne"
+   }
+  },
+  {
+   "id": "us-based-clam-chowder",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-clam-chowder 「클램 차우더(조개 크림수프)」)",
+   "title_ko": "클램 차우더(조개 크림수프)",
+   "url": "https://based.cooking/clam-chowder/",
+   "original": {
+    "language": "en",
+    "title": "Clam Chowder"
+   }
+  },
+  {
+   "id": "us-based-coleslaw",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-coleslaw 「코울슬로(양배추 샐러드)」)",
+   "title_ko": "코울슬로(양배추 샐러드)",
+   "url": "https://based.cooking/coleslaw/",
+   "original": {
+    "language": "en",
+    "title": "Coleslaw"
+   }
+  },
+  {
+   "id": "us-based-hamburger-patties-all-beef",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-hamburger-patties-all-beef 「소고기 100% 햄버거 패티」)",
+   "title_ko": "소고기 100% 햄버거 패티",
+   "url": "https://based.cooking/hamburger-patties-all-beef/",
+   "original": {
+    "language": "en",
+    "title": "Hamburger Patties"
+   }
+  },
+  {
+   "id": "us-based-hamburger-patties",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-hamburger-patties 「빵가루 햄버거 패티」)",
+   "title_ko": "빵가루 햄버거 패티",
+   "url": "https://based.cooking/hamburger-patties/",
+   "original": {
+    "language": "en",
+    "title": "Hamburger Patties"
+   }
+  },
+  {
+   "id": "us-based-loaded-mexican-rice",
+   "sourceKey": "BASED",
+   "country": "MX",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-loaded-mexican-rice 「듬뿍 멕시칸 라이스(콩·고기를 넣은 볶음밥)」)",
+   "title_ko": "듬뿍 멕시칸 라이스(콩·고기를 넣은 볶음밥)",
+   "url": "https://based.cooking/loaded-mexican-rice/",
+   "original": {
+    "language": "en",
+    "title": "Loaded Mexican Rice"
+   }
+  },
+  {
+   "id": "us-based-maque-choux",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-maque-choux 「막슈(케이준식 옥수수 토마토 볶음)」)",
+   "title_ko": "막슈(케이준식 옥수수 토마토 볶음)",
+   "url": "https://based.cooking/maque-choux/",
+   "original": {
+    "language": "en",
+    "title": "Maque Choux"
+   }
+  },
+  {
+   "id": "us-based-mexican-meat-loaf",
+   "sourceKey": "BASED",
+   "country": "MX",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-mexican-meat-loaf 「멕시칸 미트로프(살사 콩 고기 구이)」)",
+   "title_ko": "멕시칸 미트로프(살사 콩 고기 구이)",
+   "url": "https://based.cooking/mexican-meat-loaf/",
+   "original": {
+    "language": "en",
+    "title": "Mexican Meat Loaf"
+   }
+  },
+  {
+   "id": "us-based-oatmeal-cookies",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-oatmeal-cookies 「오트밀 쿠키」)",
+   "title_ko": "오트밀 쿠키",
+   "url": "https://based.cooking/oatmeal-cookies/",
+   "original": {
+    "language": "en",
+    "title": "Oatmeal Cookies"
+   }
+  },
+  {
+   "id": "us-based-perfect-potato-salad",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-perfect-potato-salad 「감자 샐러드(요구르트 드레싱)」)",
+   "title_ko": "감자 샐러드(요구르트 드레싱)",
+   "url": "https://based.cooking/perfect-potato-salad/",
+   "original": {
+    "language": "en",
+    "title": "Perfect Potato Salad"
+   }
+  },
+  {
+   "id": "us-based-popcorn",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-popcorn 「냄비 팝콘」)",
+   "title_ko": "냄비 팝콘",
+   "url": "https://based.cooking/popcorn/",
+   "original": {
+    "language": "en",
+    "title": "Popcorn"
+   }
+  },
+  {
+   "id": "us-based-sardine-cakes",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-sardine-cakes 「정어리 동그랑땡(정어리 케이크)」)",
+   "title_ko": "정어리 동그랑땡(정어리 케이크)",
+   "url": "https://based.cooking/sardine-cakes/",
+   "original": {
+    "language": "en",
+    "title": "Sardine Cakes"
+   }
+  },
+  {
+   "id": "us-based-savory-squash",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-savory-squash 「블루치즈 버터넛 호박 퓌레」)",
+   "title_ko": "블루치즈 버터넛 호박 퓌레",
+   "url": "https://based.cooking/savory-squash/",
+   "original": {
+    "language": "en",
+    "title": "Savory Squash"
+   }
+  },
+  {
+   "id": "us-based-shrimp-and-chicken-jambalaya",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-shrimp-and-chicken-jambalaya 「새우 닭고기 잠발라야(케이준식 볶음밥)」)",
+   "title_ko": "새우 닭고기 잠발라야(케이준식 볶음밥)",
+   "url": "https://based.cooking/shrimp-and-chicken-jambalaya/",
+   "original": {
+    "language": "en",
+    "title": "Shrimp and Chicken Jambalaya"
+   }
+  },
+  {
+   "id": "us-based-shrimp-and-grits",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-shrimp-and-grits 「새우 그리츠(치즈 옥수수죽과 새우)」)",
+   "title_ko": "새우 그리츠(치즈 옥수수죽과 새우)",
+   "url": "https://based.cooking/shrimp-and-grits/",
+   "original": {
+    "language": "en",
+    "title": "Shrimp and Grits"
+   }
+  },
+  {
+   "id": "us-based-gumbo-shrimp-and-sausage",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-gumbo-shrimp-and-sausage 「새우 소시지 검보」)",
+   "title_ko": "새우 소시지 검보",
+   "url": "https://based.cooking/gumbo-shrimp-and-sausage/",
+   "original": {
+    "language": "en",
+    "title": "Shrimp and Sausage Gumbo"
+   }
+  },
+  {
+   "id": "us-based-southern-biscuits",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-southern-biscuits 「남부식 비스킷(미국식 버터 스콘)」)",
+   "title_ko": "남부식 비스킷(미국식 버터 스콘)",
+   "url": "https://based.cooking/southern-biscuits/",
+   "original": {
+    "language": "en",
+    "title": "Southern Biscuits"
+   }
+  },
+  {
+   "id": "us-based-bean-salad",
+   "sourceKey": "BASED",
+   "country": "US",
+   "skip": true,
+   "skipReason": "중복: 이미 등록된 based.cooking 레시피(WD-BASED-bean-salad 「세 가지 콩 샐러드」)",
+   "title_ko": "세 가지 콩 샐러드",
+   "url": "https://based.cooking/bean-salad/",
+   "original": {
+    "language": "en",
+    "title": "Three Bean Salad"
+   }
+  }
+ ]
+}
