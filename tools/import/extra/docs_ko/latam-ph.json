@@ -427,7 +427,7 @@
    "servings": 6,
    "course": "RICE",
    "category": "COOKING",
-   "adultOnly": false,
+   "adultOnly": true,
    "ingredients": [
     {
      "name": "오리",
@@ -468,7 +468,7 @@
     {
      "name": "피스코",
      "amount": "작은 잔 1잔",
-     "note": "페루 포도 증류주",
+     "note": "페루 포도 브랜디",
      "group": null
     },
     {
