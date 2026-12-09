@@ -4,7 +4,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { countryName, coverLabel, regionLabel, getLocale, nutritionSourceLabel, serverWord, withRecipeText, coverNote, levelLabel, safetyLabel, t, won, themeLabel, themeEmoji, type Ingredient, type Product, type RecipeDetail, type ReportTarget } from "@sotdam/shared";
+import { countryName, coverLabel, regionLabel, getLocale, nutritionSourceLabel, serverWord, withRecipeText, RECIPE_AUTO_TRANSLATE, coverNote, levelLabel, safetyLabel, t, won, themeLabel, themeEmoji, type Ingredient, type Product, type RecipeDetail, type ReportTarget } from "@sotdam/shared";
 import { api, errorKind } from "@/lib/api";
 import { track } from "@/lib/events";
 import { haptic } from "@/lib/haptics";
@@ -96,7 +96,7 @@ function AdultGate() {
 function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fromCache: boolean; paid: boolean; reload: () => void }) {
   // 화면 언어가 한국어가 아니면 레시피 내용도 그 언어로(AI 번역 — 서버가 한 번 만들어 두고 다시 쓴다)
   const loc = getLocale();
-  const wantText = loc !== "ko" && !base.locked;
+  const wantText = RECIPE_AUTO_TRANSLATE && loc !== "ko" && !base.locked;
   const tr = useAsync(() => (wantText ? api.recipes.text(base.id, loc) : Promise.resolve(null)), [base.id, loc, wantText]);
   const [showOriginal, setShowOriginal] = useState(false);
   const r = wantText && !showOriginal ? withRecipeText(base, tr.data) : base;
@@ -638,12 +638,16 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
                         {t("라이선스: {license}", { license: src.license })}
                       </Text>
                     ) : null}
-                    {src.coverCredit ? (
+                    {src.coverCredit?.match === "AI" ? (
+                      <Text variant="caption" color={p.muted}>
+                        {coverLabel(src.coverCredit, t)} · {coverNote(src.coverCredit, t)} · {src.coverCredit.author}
+                      </Text>
+                    ) : src.coverCredit?.sourceUrl ? (
                       <Text
                         variant="caption"
                         color={p.muted}
                         accessibilityRole="link"
-                        onPress={() => Linking.openURL(src.coverCredit!.sourceUrl).catch(() => undefined)}
+                        onPress={() => Linking.openURL(src.coverCredit!.sourceUrl!).catch(() => undefined)}
                       >
                         {coverLabel(src.coverCredit, t)} · {coverNote(src.coverCredit, t)} · {src.coverCredit.author} · {src.coverCredit.license} · {src.coverCredit.site} ↗
                       </Text>

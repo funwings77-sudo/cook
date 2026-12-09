@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import type { MealSlot, Product, RecipeDetail, SafetyTag } from "@sotdam/shared";
-import { safetyLabel, scaleGrams, serverWord, won, t, themeLabel, themeEmoji, coverLabel, coverNote, regionLabel, getLocale, intlLocale, withRecipeText } from "@sotdam/shared";
+import { safetyLabel, scaleGrams, serverWord, won, t, themeLabel, themeEmoji, coverLabel, coverNote, regionLabel, getLocale, intlLocale, withRecipeText, RECIPE_AUTO_TRANSLATE } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { errorKind, errorMessage, type ErrorKind } from "@/lib/errors";
@@ -89,7 +89,7 @@ function matchesPantry(name: string, pantry: string[]) {
 function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChanged: () => void }) {
   // 화면 언어가 한국어가 아니면 레시피 내용(제목·설명·재료·단계·팁·크리에이터 이름)도 그 언어로(AI 번역, 한 번 만들면 서버가 다시 쓴다)
   const loc = getLocale();
-  const wantText = loc !== "ko" && !base.locked;
+  const wantText = RECIPE_AUTO_TRANSLATE && loc !== "ko" && !base.locked;
   const tr = useAsync(() => api.recipes.text(base.id, loc), [base.id, loc], wantText);
   const [showOriginal, setShowOriginal] = useState(false);
   const r = wantText && !showOriginal ? withRecipeText(base, tr.data) : base;
@@ -440,7 +440,12 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
           {source.translated && " · " + (source.kind === "PUBLIC_DOMAIN" ? t("퍼블릭 도메인 레시피를 솥담이 번역했어요") : t("원문을 솥담이 우리말로 옮기고 정리했어요"))}
           {source.url && <> · <a href={source.url} target="_blank" rel="noreferrer noopener" className="font-semibold underline">{t("출처 보기 ↗")}</a></>}
           {source.kind === "OPEN_LICENSE" && <> · {t("라이선스: {license}", { license: source.license })} · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noreferrer noopener" className="font-semibold underline">CC BY-SA 4.0</a></>}
-          {source.coverCredit && (
+          {source.coverCredit?.match === "AI" && (
+            <span className="mt-1.5 block">
+              <span className="font-bold text-fg">{coverLabel(source.coverCredit, t)}</span> · {coverNote(source.coverCredit, t)} · {source.coverCredit.author}
+            </span>
+          )}
+          {source.coverCredit && source.coverCredit.match !== "AI" && source.coverCredit.sourceUrl && (
             <span className="mt-1.5 block">
               <span className="font-bold text-fg">{coverLabel(source.coverCredit, t)}</span> · {coverNote(source.coverCredit, t)} · {source.coverCredit.author} · {source.coverCredit.licenseUrl
                 ? <a href={source.coverCredit.licenseUrl} target="_blank" rel="noreferrer noopener" className="underline">{source.coverCredit.license}</a>

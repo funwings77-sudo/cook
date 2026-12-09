@@ -24,7 +24,7 @@ export interface CoverCredit {
   author: string;
   license: string; // 예: "CC BY-SA 4.0", "Public domain"
   licenseUrl?: string;
-  sourceUrl: string; // 위키미디어 공용 파일 페이지
+  sourceUrl?: string; // 위키미디어 공용 파일 페이지 (AI 생성 이미지는 없음)
   site: string; // "Wikimedia Commons"
   match?: "SAME" | "SIMILAR" | "AI"; // 같은 요리 사진 · 비슷한 요리(dish) 사진 · AI로 만든 이미지
   dish?: string; // SIMILAR 일 때 사진 속 요리 이름
@@ -89,6 +89,12 @@ export interface RecipeText {
 }
 
 /** 레시피 본문에 번역을 덧입힌다(분량·사진·번호 등 나머지는 그대로). 수가 맞지 않는 칸은 본문을 둔다 */
+/**
+ * 레시피 내용(제목·재료·단계…)을 화면 언어로 자동 번역해 보여 줄지. 2026-12-09 사용자 결정: 지금은 번역하지 않고 원문 그대로 —
+ * 화면 글자(버튼·메뉴)만 고른 언어로. 미리 번역을 넣으면 true 로 바꾼다(서버 PretranslatedTextImporter · api.recipes.text 는 그대로 둠).
+ */
+export const RECIPE_AUTO_TRANSLATE = false;
+
 export function withRecipeText(r: RecipeDetail, x: RecipeText | null | undefined): RecipeDetail {
   if (!x || x.source !== "AI") return r;
   const steps = x.steps.length === r.steps.length
@@ -106,9 +112,9 @@ export function withRecipeText(r: RecipeDetail, x: RecipeText | null | undefined
   };
 }
 
-/** 요리 나라 → 그 나라 말(화면 언어 12개 안에서). 모르면 원문 언어, 그것도 없으면 한국어 */
+/** 요리 나라 → 그 나라 말(화면 언어 안에서). 모르면 원문 언어, 그것도 없으면 한국어 */
 const COUNTRY_LANG: Record<string, string> = {
-  KR: "ko", KP: "ko", JP: "ja", CN: "zh", TW: "zh", HK: "zh", SG: "zh",
+  KR: "ko", KP: "ko", JP: "ja", CN: "zh", TW: "zh-Hant", HK: "zh-Hant", MO: "zh-Hant", SG: "zh", IN: "hi", PH: "fil",
   US: "en", GB: "en", IE: "en", AU: "en", NZ: "en", CA: "en", ZA: "en",
   IT: "it", SM: "it", FR: "fr", BE: "fr", MC: "fr", DE: "de", AT: "de", CH: "de",
   ES: "es", MX: "es", AR: "es", CO: "es", PE: "es", CL: "es", VE: "es", CU: "es", EC: "es", GT: "es", BO: "es", UY: "es", PY: "es", DO: "es", PR: "es", SV: "es", HN: "es", NI: "es", CR: "es", PA: "es",

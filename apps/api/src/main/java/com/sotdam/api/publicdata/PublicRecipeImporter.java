@@ -375,17 +375,30 @@ public class PublicRecipeImporter {
         }
     }
 
-    /** 참고 사진 출처: 사진이 서버 안 공용 사진 폴더에 있고 원본 주소가 위키미디어일 때만(다른 주소는 버린다) */
+    /** 위키미디어 밖에서 받은 실제 사진의 원본 주소로 받아 주는 곳(나라별 출처 문서에서 라이선스를 확인한 곳만) */
+    static final List<String> PHOTO_HOSTS = List.of("https://www.pref.yamanashi.jp/", "https://github.com/Anduin2017/HowToCook/");
+
+    /** 참고 사진 출처: 사진이 서버 안 공용 사진 폴더에 있고 원본 주소가 위키미디어(또는 PHOTO_HOSTS)일 때만(다른 주소는 버린다) */
     static RecipeDtos.CoverCredit coverCredit(PublicRecipeFile.Item it) {
         var c = it.coverCredit();
-        if (c == null || it.cover() == null || !it.cover().startsWith("/seed/public/commons/")) return null;
-        if (c.license() == null || c.license().isBlank() || c.sourceUrl() == null || !c.sourceUrl().startsWith("https://commons.wikimedia.org/")) return null;
+        if (c == null || it.cover() == null) return null;
+        // AI 생성 이미지: 우리 서버에 둔 사본이고 'AI 생성'으로만 표시한다(링크·라이선스 없음)
+        if (it.cover().startsWith("/seed/public/ai/") && "AI".equals(c.match()))
+            return new RecipeDtos.CoverCredit(cut(c.author() == null || c.author().isBlank() ? "AI" : c.author().trim(), 80), "AI", null, null,
+                    cut(c.site() == null || c.site().isBlank() ? "AI" : c.site().trim(), 40), "AI", null);
+        // commons/: 위키백과 대표 사진 · photos/: 나라별 출처 문서에서 찾은 실제 사진(Wikibooks 원문 사진, 야마나시현 CC BY 사진 등)
+        boolean photos = it.cover().startsWith("/seed/public/photos/");
+        if (!it.cover().startsWith("/seed/public/commons/") && !photos) return null;
+        if (c.license() == null || c.license().isBlank() || c.sourceUrl() == null) return null;
+        boolean commons = c.sourceUrl().startsWith("https://commons.wikimedia.org/");
+        if (!commons && !(photos && PHOTO_HOSTS.stream().anyMatch(c.sourceUrl()::startsWith))) return null;
         String lu = c.licenseUrl();
         String licUrl = lu != null && (lu.startsWith("https://creativecommons.org/") || lu.startsWith("http://creativecommons.org/")
                 || lu.startsWith("https://commons.wikimedia.org/") || lu.startsWith("https://en.wikipedia.org/")) ? lu.replaceFirst("^http:", "https:") : null;
         String match = "SIMILAR".equals(c.match()) ? "SIMILAR" : "SAME";
+        String site = commons ? "Wikimedia Commons" : cut(c.site() == null || c.site().isBlank() ? "출처" : c.site().trim(), 40);
         return new RecipeDtos.CoverCredit(cut(c.author() == null || c.author().isBlank() ? "작자 미상" : c.author().trim(), 200), cut(c.license().trim(), 60),
-                licUrl, cut(c.sourceUrl(), 300), "Wikimedia Commons", match,
+                licUrl, cut(c.sourceUrl(), 300), site, match,
                 "SIMILAR".equals(match) && c.dish() != null && !c.dish().isBlank() ? cut(c.dish().trim(), 80) : null);
     }
 }
