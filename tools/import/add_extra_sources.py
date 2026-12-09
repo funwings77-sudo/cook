@@ -736,6 +736,8 @@ def apply_doc_photo(rec: dict) -> bool:
         path = os.path.join(EXTRA, "doc_covers.json")
         _DOC_COVERS = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
     c = _DOC_COVERS.get(rec["originalId"])
+    if c and c.get("how", "").startswith("yamanashi"):  # 야마나시 사진은 fetch_regional_photos.py(지역 공식 사진)가 같은 요리로 붙인다
+        return False
     if rec.get("cover") or not c or not os.path.isfile(os.path.join(PHOTOS_DIR, c["file"])):
         return False
     author = commons_author(c.get("author")) if c.get("site") == "Wikimedia Commons" else (c.get("author") or "").strip()[:80] or None

@@ -149,7 +149,7 @@ def similar_ok(lang: str, name: str, hit: dict, cache: dict) -> bool:
     cats = cache.get(f"c:{lang}:{page}") or []
     if any(INGREDIENT_CAT.search(c) for c in cats):  # 재료(채소·콩·작물) 문서
         return False
-    return any(DISH_CAT[lang].search(c) for c in cats)
+    return any(DISH_CAT.get(lang, FOOD_CAT[lang]).search(c) for c in cats)
 
 
 def commons_category(query: str, cache: dict):
@@ -212,6 +212,21 @@ FOOD_CAT = {
     "ja": re.compile(r"料理|食品|菓子|食べ物|飲料|調味料|麺|寿司|鍋|汁物|漬物|郷土食|餅|パン|野菜|果物|魚介|丼|粥|ソース|スープ|デザート|食材|惣菜"),
     "en": re.compile(r"(?i)cuisine|dishes|\bfoods?\b|soups|sauces|desserts|breads|cakes|cookies|biscuits|pastries|condiments|beverages|\bdrinks|salads|snacks|stews|noodles|pasta|confectioner|spice|vegetable|fruit|seafood|\bmeat|cheese|appetizers|porridge|dumplings|\bpies\b|sandwiches|culinary|herbs|\bcooking|fried|baked goods|puddings|curries|rice dishes|street food"),
 }
+# 나라별 출처 문서에서 들여온 레시피(중국어·튀르키예어·러시아어 … 원문) — 그 말 위키백과에서도 찾는다(2026-12-09)
+FOOD_CAT.update({
+    "zh": re.compile(r"菜|料理|食品|小吃|點心|点心|麵|面食|湯|汤|粥|甜品|糕|餅|饼|飲品|饮品|醬|酱|飯|饭|飲食|饮食"),
+    "tr": re.compile(r"(?i)mutfa|yemek|çorba|tatlı|ekmek|börek|kebap|pilav|meze|içecek|hamur"),
+    "ru": re.compile(r"(?i)кухня|блюда|супы|выпечка|десерты|напитки|закуски|каши|пироги|соусы|хлеб|кулинар"),
+    "de": re.compile(r"(?i)küche|speise|gericht|suppe|backware|kuchen|dessert|getränk|soße|sauce|brot|eintopf|lebensmittel"),
+    "es": re.compile(r"(?i)gastronom|platos|sopas|postres|panes|bebidas|salsas|comida|cocina|dulces|tapas|guisos"),
+    "fr": re.compile(r"(?i)cuisine|plat|soupe|dessert|pâtisserie|boisson|sauce|pain|gastronomie|spécialité"),
+    "pt": re.compile(r"(?i)culinária|pratos|sopas|doces|sobremesas|pães|bebidas|molhos|comida|gastronomia"),
+    "th": re.compile(r"อาหาร|ขนม|เครื่องดื่ม|แกง|ก๋วยเตี๋ยว"),
+    "tl": re.compile(r"(?i)pagkain|lutuin|ulam|kakanin|panghimagas|inumin|cuisine|dishes"),
+})
+ORIG_LANGS = ("en", "ja") + tuple(k for k in FOOD_CAT if k not in ("ko", "ja", "en"))
+WIKI_LANGS = ("ko",) + ORIG_LANGS
+
 BAD_FILE = re.compile(r"(?i)\.svg$|\bmap\b|location|locator|logo|flag|coat[_ ]of[_ ]arms|signature|portrait|_cropped_\d")
 
 
@@ -293,8 +308,10 @@ def candidates(r: dict, maff_ja: dict) -> list[tuple[str, str]]:
         ja = maff_ja[r["originalId"]]
         out += [("ja", ja), ("ja", strip(ja))]
     ot = (r.get("original") or {}).get("title")
-    if ot and r.get("source", {}).get("originalLanguage", "en") == "en":
-        out += [("en", ot), ("en", strip(ot))]
+    ol = (r.get("source") or {}).get("originalLanguage", "en")
+    ol = {"zh-Hant": "zh", "zh-TW": "zh", "fil": "tl"}.get(ol, ol)
+    if ot and ol in ORIG_LANGS and ol != "ja":
+        out += [(ol, ot), (ol, strip(ot))]
     seen, res = set(), []
     for lang, name in out:
         if name and (lang, name) not in seen:
@@ -316,10 +333,10 @@ def main() -> None:
     print("targets", len(targets), flush=True)
     cand = {r["originalId"]: candidates(r, maff_ja) for r in targets}
     # ① 정확히 맞는 문서
-    for lang in ("ko", "ja", "en"):
+    for lang in WIKI_LANGS:
         exact(lang, [n for cs in cand.values() for l, n in cs if l == lang], cache)
     print("exact lookups done", flush=True)
-    for lang in ("ko", "ja", "en"):  # 맞은 문서의 분류 — 음식 문서가 아니면 다음 이름으로 넘어간다
+    for lang in WIKI_LANGS:  # 맞은 문서의 분류 — 음식 문서가 아니면 다음 이름으로 넘어간다
         categories(lang, sorted({cache[f"x:{l}:{n}"]["page"] for cs in cand.values() for l, n in cs if l == lang and cache.get(f"x:{l}:{n}")}), cache)
     print("categories done", flush=True)
     pick = {}
@@ -348,7 +365,7 @@ def main() -> None:
         if n % 100 == 0:
             print("search", n, "/", len(miss), "picked", len(pick), flush=True)
     # 음식 문서인지(분류) — 사람·지명·동음이의 문서의 사진을 거른다
-    for lang in ("ko", "ja", "en"):
+    for lang in WIKI_LANGS:
         categories(lang, sorted({p["page"] for p in pick.values() if p["lang"] == lang}), cache)
     before = len(pick)
     pick = {oid: p for oid, p in pick.items() if is_food(p["lang"], p["page"], cache)}
@@ -365,7 +382,7 @@ def main() -> None:
             if h:
                 sim_hits[oid] = (lang, name, h)
                 break
-    for lang in ("ko", "ja", "en"):
+    for lang in WIKI_LANGS:
         categories(lang, sorted({h["page"] for l, n, h in sim_hits.values() if l == lang}), cache)
     n_sim = 0
     for oid, (lang, name, h) in sim_hits.items():
