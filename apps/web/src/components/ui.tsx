@@ -113,7 +113,7 @@ export function ChipLink({ children, href, className = "", icon }: { children: R
  * 섹션 사이 굵은 띠(DESIGN §14.1): 화면 폭 끝까지 8px, 바깥 바탕색. 카드 대신 이 띠로 묶음을 나눈다.
  */
 export function SectionBand({ className = "" }: { className?: string }) {
-  return <div aria-hidden className={`-mx-[18px] my-2 h-2 bg-[var(--sd-color-bg-layer-basement)] ${className}`} />;
+  return <div aria-hidden className={`-mx-5 my-2 h-2 bg-[var(--sd-color-bg-layer-basement)] ${className}`} />;
 }
 
 /** 묶음 메뉴(DESIGN §14.4): 머리글(굵게) + 아이콘·이름 줄(높이 52, 카드 없음). 오른쪽에 숫자·배지를 둘 수 있다 */
@@ -179,7 +179,7 @@ export function Headline({ soft, strong, as: Tag = "h1", className = "", id }: {
 
 /** 화면 바탕: 좌우 18px, 아래는 떠 있는 탭 막대만큼 비운다. */
 export function Screen({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <main className={`anim-fade w-full px-[18px] pb-32 pt-3 ${className}`}>{children}</main>;
+  return <main className={`anim-fade w-full px-5 pb-32 pt-3 ${className}`}>{children}</main>;
 }
 
 /** 면 카드(예전 이름 GlassCard) */
@@ -187,11 +187,14 @@ export function GlassCard({ children, className = "", as: Tag = "div" }: { child
   return <Tag className={`glass rounded-[18px] p-4 ${className}`}>{children}</Tag>;
 }
 
+/** 섹션 제목(DESIGN §15 에디토리얼): 위 가는 선 + 넉넉한 여백 + 명조 제목, 오른쪽 '더보기'. */
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
-    <div className="mb-2 mt-7 flex items-center justify-between gap-3">
-      <h2 className="sd-text-section">{children}</h2>
-      {action}
+    <div className="mb-4 mt-12 border-t border-sd-stroke pt-6">
+      <div className="flex items-end justify-between gap-3">
+        <h2 className="sd-text-section">{children}</h2>
+        {action}
+      </div>
     </div>
   );
 }

@@ -256,10 +256,10 @@ export function CookNowClient() {
           {/* 어떤 요리(음식 종류·조리법) — 고르지 않아도 돼요 */}
           <div className="mt-4" role="group" aria-labelledby="kind-label">
             <p id="kind-label" className="mb-2 text-[15px] font-bold">{t("어떤 요리가 좋아요?")} <span className="text-[13px] font-normal text-muted">{t("고르지 않아도 돼요")}</span></p>
-            <div className="no-scrollbar -mx-[18px] flex gap-2 overflow-x-auto px-[18px] pb-1" aria-label={t("음식 종류")}>
+            <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1" aria-label={t("음식 종류")}>
               {MAIN_COURSES.map((c) => <Chip key={c} selected={course === c} onClick={() => setCourse(course === c ? null : c)}>{courseLabel[c]}</Chip>)}
             </div>
-            <div className="no-scrollbar -mx-[18px] mt-2 flex gap-2 overflow-x-auto px-[18px] pb-1" aria-label={t("조리법")}>
+            <div className="no-scrollbar -mx-5 mt-2 flex gap-2 overflow-x-auto px-5 pb-1" aria-label={t("조리법")}>
               {COOKING_METHODS.map((m) => <Chip key={m} selected={method === m} onClick={() => setMethod(method === m ? null : m)}>{cookingMethodLabel[m]}</Chip>)}
             </div>
           </div>

@@ -68,9 +68,9 @@ export function AiChat() {
   }
 
   return (
-    <main className="anim-fade flex min-h-dvh flex-col px-[18px] pb-32">
+    <main className="anim-fade flex min-h-dvh flex-col px-5 pb-32">
       {/* 머리: 뒤로 · 둥근 ✦ + 솥담 AI + 대화 가능 · ⋯ */}
-      <header className="sticky-band sticky top-0 z-30 -mx-[18px] flex min-h-16 items-center gap-3 px-[18px] py-2">
+      <header className="sticky-band sticky top-0 z-30 -mx-5 flex min-h-16 items-center gap-3 px-5 py-2">
         <BackCircle fallback="/" />
         <div className="flex min-w-0 flex-1 items-center justify-center gap-2.5">
           <span aria-hidden className="accent-soft flex h-10 w-10 shrink-0 items-center justify-center rounded-full"><SparkleIcon size={20} /></span>
@@ -116,7 +116,7 @@ export function AiChat() {
       </div>
 
       {/* 입력 알약 + 주황 보내기 */}
-      <div className="in-col fixed bottom-0 z-30 bg-gradient-to-t from-[var(--sky-bottom)] via-[var(--sky-bottom)] to-transparent px-[18px] pb-4 pt-6" style={{ paddingBottom: "max(16px, env(safe-area-inset-bottom))" }}>
+      <div className="in-col fixed bottom-0 z-30 bg-gradient-to-t from-[var(--sky-bottom)] via-[var(--sky-bottom)] to-transparent px-5 pb-4 pt-6" style={{ paddingBottom: "max(16px, env(safe-area-inset-bottom))" }}>
         <form onSubmit={submit} className="flex items-center gap-2">
           <label className="glass flex h-14 flex-1 items-center rounded-full px-5 focus-within:border-sage">
             <span className="sr-only">{t("질문 적기")}</span>

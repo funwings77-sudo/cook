@@ -77,8 +77,8 @@ export function HomeClient() {
           </span>
         </Link>
         <div className="min-w-0 flex-1 leading-tight">
-          <h1 id="home-title" className="truncate text-[24px] font-extrabold tracking-[-0.03em]">{t("오늘의 레시피")}</h1>
-          <p className="mt-0.5 truncate text-[13px] text-muted">{name ? t("{name}님을 위한 오늘의 한 끼", { name }) : t("오늘 추천하는 한 끼")}</p>
+          <p className="eyebrow truncate">{name ? t("{name}님을 위한 오늘의 한 끼", { name }) : t("오늘 추천하는 한 끼")}</p>
+          <h1 id="home-title" className="mt-1 truncate font-serif text-[28px] font-bold tracking-[-0.025em]">{t("오늘의 레시피")}</h1>
         </div>
         <IconCircle label={t("솥담 AI에게 물어보기")} href="/ai" className="!border-0 !bg-transparent text-sage"><SparkleIcon size={22} /></IconCircle>
         <IconCircle label={unread ? t("알림, 안 읽은 알림 {n}개", { n: unread }) : t("알림")} href={user ? "/notifications" : "/login?next=/notifications"} dot={unread > 0} className="!border-0 !bg-transparent"><BellIcon size={23} /></IconCircle>
@@ -87,7 +87,7 @@ export function HomeClient() {
       {/* 오늘의 추천 카드 */}
       <section aria-labelledby="home-featured" className="mt-3">
         <h2 id="home-featured" className="sr-only">{t("오늘의 추천")}</h2>
-        {loading ? <Skeleton className="aspect-[16/14] w-full rounded-[18px]" />
+        {loading ? <Skeleton className="aspect-[4/5] w-full rounded-[18px]" />
           : feed.error ? <ErrorState error={feed.error} onRetry={feed.reload} compact />
           : featured ? <FeaturedCard r={featured} />
           : <EmptyState title={t("추천할 레시피를 준비하고 있어요")} />}
@@ -104,7 +104,7 @@ export function HomeClient() {
       </Link>
 
       {/* 분류 칩 줄 */}
-      <div className="no-scrollbar -mx-[18px] mt-2 flex gap-2 overflow-x-auto px-[18px]" role="group" aria-label={t("분류")}>
+      <div className="no-scrollbar -mx-5 mt-2 flex gap-2 overflow-x-auto px-5" role="group" aria-label={t("분류")}>
         <Chip selected={!cat} onClick={() => setCatKey(null)}>{t("전체")}</Chip>
         {HOME_CATS.map((c) => <Chip key={c.key} selected={catKey === c.key} onClick={() => setCatKey(catKey === c.key ? null : c.key)}>{t(c.label)}</Chip>)}
       </div>
@@ -134,7 +134,7 @@ export function HomeClient() {
         <>
           <section aria-labelledby="home-quick">
             <SectionTitle><span id="home-quick">{t("바로 가기")}</span></SectionTitle>
-            <nav aria-labelledby="home-quick" className="no-scrollbar -mx-[18px] grid auto-cols-max grid-flow-col grid-rows-2 gap-x-2 overflow-x-auto px-[18px]">
+            <nav aria-labelledby="home-quick" className="no-scrollbar -mx-5 grid auto-cols-max grid-flow-col grid-rows-2 gap-x-2 overflow-x-auto px-5">
               {quick.map((l) => <ChipLink key={l.href} href={l.href} icon={l.emoji}>{t(l.label)}</ChipLink>)}
             </nav>
           </section>
@@ -156,22 +156,22 @@ export function HomeClient() {
 /** 오늘의 추천 카드(DESIGN §12.2): 위 사진(16:10) + 왼쪽 아래 '추천' 배지 / 아래 판: 굵은 제목 + 한 줄 + "♥ 저장" */
 function FeaturedCard({ r }: { r: RecipeCard }) {
   return (
-    <div className="card overflow-hidden !rounded-[18px]">
-      <Link href={`/recipes/${r.slug}`} className="relative block aspect-[16/10] overflow-hidden rounded-t-[22px]">
+    <div>
+      {/* 잡지 표지처럼: 세로 사진 위 아래쪽 그라데이션에 머리말 + 명조 큰 제목 */}
+      <Link href={`/recipes/${r.slug}`} className="sd-press relative block aspect-[4/5] overflow-hidden rounded-[18px]">
         <Cover src={r.coverUrl} alt="" category={r.category} iconSize={56} eager dish={r} />
-        <span className="accent-soft absolute bottom-3 left-3 rounded-full bg-[#2a1a10]/80 px-3 py-1 text-[13px] font-bold backdrop-blur">{t("추천")}</span>
+        <span aria-hidden className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
         <span className="absolute right-3 top-3 flex flex-col items-end gap-1">
           {r.access !== "FREE" && <span className="on-photo rounded-full px-2.5 py-1 text-[12px] font-bold">{r.access === "PAID" ? t("유료") : t("구독")}</span>}
           {r.sponsor && <SponsorBadge sponsor={r.sponsor} overlay />}
         </span>
+        <span className="absolute inset-x-0 bottom-0 p-5">
+          <span className="block text-[12px] font-semibold uppercase tracking-[0.16em] text-white/80">{t("오늘의 추천")}</span>
+          <span className="text-on-photo mt-2 line-clamp-2 block font-serif text-[30px] font-bold leading-[1.15] tracking-[-0.025em]">{r.title}</span>
+          <span className="mt-2 block truncate text-[14px] text-white/80">{oneLine(r)}</span>
+        </span>
       </Link>
-      <div className="flex items-center gap-3 px-4 py-3">
-        <Link href={`/recipes/${r.slug}`} className="min-w-0 flex-1">
-          <p className="truncate text-[19px] font-extrabold tracking-[-0.02em]">{r.title}</p>
-          <p className="mt-0.5 truncate text-[14px] text-muted">{oneLine(r)}</p>
-        </Link>
-        <SavePill r={r} />
-      </div>
+      <div className="mt-3 flex justify-end"><SavePill r={r} /></div>
     </div>
   );
 }
@@ -218,7 +218,7 @@ function V3Sections({ feed }: { feed: HomeFeed }) {
           <SectionTitle action={more("/seasonal")}><span id="home-seasonal">{t("{month}월 제철", { month: s.month })}{s.solarTerm ? ` · ${solarTermText(s.solarTerm).name}` : ""}</span></SectionTitle>
           {s.solarTerm && <p className="mb-3 text-[15px] text-muted">{solarTermText(s.solarTerm).description}</p>}
           {s.ingredients.length > 0 && (
-            <div className="no-scrollbar -mx-[18px] mb-4 flex gap-2 overflow-x-auto px-[18px]">
+            <div className="no-scrollbar -mx-5 mb-4 flex gap-2 overflow-x-auto px-5">
               {s.ingredients.slice(0, 8).map((i) => (
                 <ChipLink key={i.slug} href={`/ingredients/${encodeURIComponent(i.slug)}`}>{ingredientName(i)}</ChipLink>
               ))}

@@ -62,7 +62,7 @@ export function ShopClient() {
       <div className="mt-4">
         <>
           {cats.length > 1 && (
-            <div className="no-scrollbar -mx-[18px] flex gap-2 overflow-x-auto px-[18px]">
+            <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5">
               <Chip selected={cat === null} onClick={() => setCat(null)}>{t("모두")}</Chip>
               {cats.map((c) => <Chip key={c} selected={cat === c} onClick={() => setCat(c)}>{catLabel[c]}</Chip>)}
             </div>

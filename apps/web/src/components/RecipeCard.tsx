@@ -109,23 +109,23 @@ export function RateTime({ rating, minutes, className = "" }: { rating?: number;
 }
 
 /**
- * 격자 레시피 카드(DESIGN §12.2): 면 카드(모서리 18) — 위 사진(4:3, 글자 없음) / 아래 굵은 제목 1줄 + "★ 4.8 · ⏱ 25분".
+ * 격자 레시피 카드(DESIGN §15 에디토리얼): 상자 없이 — 세로 사진(4:5, 모서리 14) / 아래 명조 제목 2줄 + "★ 4.8 · ⏱ 25분".
  * 저장 하트·잠금·협찬 배지는 사진 위 작은 원/알약.
  */
 export function RecipeCardView({ r, q }: { r: Card; q?: string }) {
   const hasExtra = r.haveCount !== undefined || r.costPerServingKrw !== undefined || (r.cookPhotoCount ?? 0) > 0 || (r.diets?.length ?? 0) > 0;
   return (
     <div className="relative h-full">
-      <Link href={`/recipes/${r.slug}`} className="card sd-press block h-full overflow-hidden">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-t-[18px]">
+      <Link href={`/recipes/${r.slug}`} className="sd-press block h-full">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-[14px]">
           <Cover src={r.coverUrl} alt="" category={r.category} dish={r} />
           <div className="absolute left-2 top-2 flex flex-col items-start gap-1">
             <AccessBadge r={r} />
             {r.sponsor && <SponsorBadge sponsor={r.sponsor} overlay />}
           </div>
         </div>
-        <div className="px-3 pb-3 pt-2.5">
-          <h3 className="truncate text-[15px] font-bold leading-snug">
+        <div className="pb-2 pt-3">
+          <h3 className="line-clamp-2 font-serif text-[17px] font-bold leading-[1.3] tracking-[-0.02em]">
             {highlight(r.title, q)}
             {r.verified && <span className="ml-1 inline-flex items-center align-[-2px] text-ok-soft" aria-label={t("전문가 검수")}><ShieldIcon size={13} /></span>}
           </h3>
@@ -168,7 +168,7 @@ export function RecipeRowView({ r, q }: { r: Card; q?: string }) {
           )}
         </div>
         <div className="flex min-w-0 flex-1 flex-col">
-          <h3 className="line-clamp-2 text-t5 font-medium text-sd-fg">
+          <h3 className="line-clamp-2 font-serif text-[18px] font-bold leading-[1.3] tracking-[-0.02em] text-sd-fg">
             {highlight(r.title, q)}
             {r.verified && <span className="ml-1 inline-flex items-center align-[-2px] text-ok-soft" aria-label={t("전문가 검수")}><ShieldIcon size={13} /></span>}
           </h3>

@@ -40,7 +40,7 @@ export function FeedGrid({ items, q, layout = "grid" }: { items: (RecipeCard | A
     );
   }
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className="grid grid-cols-2 gap-x-4 gap-y-6">
       {shown.map((it) => isAd(it)
         ? <AdCardView key={`ad-${it.impressionId}`} ad={it} onClick={onAdClick} />
         : <RecipeCardView key={it.id} r={it} q={q} />)}

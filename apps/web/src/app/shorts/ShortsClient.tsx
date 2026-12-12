@@ -49,7 +49,7 @@ export function ShortsClient() {
 
   if (!items.length) {
     return (
-      <main className="mx-auto max-w-md px-[18px] pb-32 pt-3">
+      <main className="mx-auto max-w-md px-5 pb-32 pt-3">
         <PageHead title={t("숏폼")} soft={t("짧게 보고")} strong={t("바로 따라 해요")} />
         <div className="mt-6">
           {loading || (!error && !done) ? <div className="skeleton aspect-[9/16] w-full rounded-[18px]" aria-busy="true" aria-label={t("불러오는 중이에요")} />

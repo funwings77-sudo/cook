@@ -140,7 +140,7 @@ export function Headline({ soft, strong, style }: { soft?: string; strong: strin
   return (
     <View style={style} accessible accessibilityRole="header" accessibilityLabel={soft ? `${soft} ${strong}` : strong}>
       {soft ? (
-        <Text variant="displaySoft" color={p.muted}>
+        <Text variant="displaySoft" color={p.accent} style={{ marginBottom: 8 }}>
           {soft}
         </Text>
       ) : null}

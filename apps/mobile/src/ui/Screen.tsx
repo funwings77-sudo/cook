@@ -91,8 +91,10 @@ export function Screen({ title, subtitle, headline, topTitle, topBar, back, righ
 }
 
 export function Section({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
+  const p = usePalette();
   return (
     <View style={styles.section}>
+      <View style={[styles.hairline, { backgroundColor: p.line }]} />
       <View style={styles.sectionHead}>
         <Text variant="h2" accessibilityRole="header" style={{ flex: 1 }}>
           {title}
@@ -109,6 +111,8 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: space.screenX, gap: 18 },
   header: { gap: 6, paddingTop: 4 },
   footer: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: space.screenX, paddingTop: 10 },
-  section: { gap: space.block, marginTop: 10 },
-  sectionHead: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 32 },
+  // 잡지처럼: 섹션 위 가는 선 + 넉넉한 여백
+  section: { gap: space.block, marginTop: 28 },
+  hairline: { height: StyleSheet.hairlineWidth, marginBottom: 10 },
+  sectionHead: { flexDirection: "row", alignItems: "flex-end", gap: 8, minHeight: 32 },
 });

@@ -30,7 +30,7 @@ export const RecipeCardView = memo(function RecipeCardView({ r }: { r: RecipeCar
   const rating = r.rating ? r.rating.toFixed(1) : null;
   const meta = `${countryName[r.country] ?? r.country} · ${minutesLabel(r.minutes)} · ${levelLabel[r.level]}`;
   return (
-    <View style={[styles.card, glass(p)]}>
+    <View style={styles.card}>
       <Pressable
         onPress={open}
         accessibilityRole="button"
@@ -54,7 +54,7 @@ export const RecipeCardView = memo(function RecipeCardView({ r }: { r: RecipeCar
           ) : null}
         </View>
         <View style={styles.info}>
-          <Text variant="bodyBold" numberOfLines={1} style={styles.title}>
+          <Text variant="bodyBold" numberOfLines={2} style={styles.title}>
             {r.title}
           </Text>
           <Text variant="caption" color={p.muted} numberOfLines={1}>
@@ -319,18 +319,18 @@ export const AdCardView = memo(function AdCardView({ ad }: { ad: AdSlot }) {
 });
 
 const styles = StyleSheet.create({
-  card: { flex: 1, borderRadius: r5.small, overflow: "hidden" },
+  card: { flex: 1 },
   press: { gap: 0 },
-  title: { fontSize: 16, lineHeight: 22 },
+  title: { fontFamily: fonts.serif, fontSize: 17, lineHeight: 22, letterSpacing: -0.3 },
   heart: { position: "absolute", top: 7, right: 7 },
-  cover: { width: "100%", aspectRatio: 4 / 3 },
-  info: { paddingHorizontal: 12, paddingTop: 10, paddingBottom: 12, gap: 2 },
+  cover: { width: "100%", aspectRatio: 4 / 5, borderRadius: 14, overflow: "hidden" },
+  info: { paddingTop: 10, paddingBottom: 8, gap: 3 },
   lock: { position: "absolute", top: 10, left: 10, flexDirection: "row", alignItems: "center", gap: 4, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 3 },
   sponsor: { position: "absolute", left: 6, right: 6, bottom: 6 },
   adLabel: { position: "absolute", top: 10, right: 10, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 2, backgroundColor: "rgba(255,255,255,0.92)" },
   hero: { borderRadius: r5.card, overflow: "hidden" },
   today: { borderRadius: r5.card, overflow: "hidden" },
-  todayImg: { width: "100%", aspectRatio: 16 / 10 },
+  todayImg: { width: "100%", aspectRatio: 4 / 5 },
   todayBadges: { position: "absolute", left: 12, bottom: 12, right: 12, flexDirection: "row", flexWrap: "wrap", gap: 6, alignItems: "center" },
   todayPanel: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, paddingVertical: 14 },
   savePill: { flexDirection: "row", alignItems: "center", gap: 5, minHeight: 40, borderRadius: 999, borderWidth: 1.5, paddingHorizontal: 14 },
@@ -346,7 +346,7 @@ const styles = StyleSheet.create({
   rowThumb: { width: 108, height: 108, borderRadius: 8, overflow: "hidden" },
   rowLock: { position: "absolute", top: 6, left: 6, width: 22, height: 22, borderRadius: 11, alignItems: "center", justifyContent: "center" },
   rowInfo: { flex: 1, minWidth: 0, gap: 2 },
-  rowTitle: { fontFamily: fonts.medium, fontSize: 16, lineHeight: 22 },
+  rowTitle: { fontFamily: fonts.serif, fontSize: 17, lineHeight: 23, letterSpacing: -0.3 },
   rowFoot: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 8 },
   rowHeart: { position: "absolute", top: 12, right: -6 },
   lockInline: { flexDirection: "row", alignItems: "center", gap: 4, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 3 },

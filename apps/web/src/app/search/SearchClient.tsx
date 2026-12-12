@@ -153,7 +153,7 @@ export function SearchClient() {
           <p className="mt-0.5 text-[13px] text-muted">{t("재료·요리 이름, 초성으로도 찾아요")}</p>
         </div>
       </header>
-      <div className="sticky-band sticky top-0 z-30 -mx-[18px] px-[18px] pb-2 pt-2">
+      <div className="sticky-band sticky top-0 z-30 -mx-5 px-5 pb-2 pt-2">
         <h2 className="sr-only">{t("레시피 찾기")}</h2>
         <div className="glass flex h-12 items-center gap-2 rounded-full pl-4 pr-0 focus-within:border-sage">
           <SearchIcon size={20} className="shrink-0 text-muted" />
@@ -206,7 +206,7 @@ export function SearchClient() {
         </div>
       )}
       {mode === "country" && (
-        <div className="no-scrollbar -mx-[18px] mt-4 flex gap-2 overflow-x-auto px-[18px]">
+        <div className="no-scrollbar -mx-5 mt-4 flex gap-2 overflow-x-auto px-5">
           <Chip selected={!ctry} onClick={() => { setCtry(null); setRegion(null); }}>
             {t("전체")}{countries.data && <span className="text-[13px] opacity-70">{countryTotal.toLocaleString(intlLocale())}</span>}
           </Chip>

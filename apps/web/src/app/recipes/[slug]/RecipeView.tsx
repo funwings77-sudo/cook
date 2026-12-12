@@ -42,7 +42,7 @@ export function RecipeView({ slug, initial, initialError }: { slug: string; init
     if (live.loading || !ready) return <RecipeSkeleton />;
     const kind = live.error ? errorKind(live.error) : initialError;
     return (
-      <main className="px-[18px] pb-32 pt-3">
+      <main className="px-5 pb-32 pt-3">
         <TopBar title={t("레시피")} />
         <div className="mt-4">
           {kind === "adult" ? (
@@ -66,7 +66,7 @@ function RecipeSkeleton() {
       <div className="relative h-[42vh] max-h-[440px] min-h-[280px] bg-[var(--photo-placeholder)]">
         <div className="absolute left-[18px] top-3"><BackCircle photo fallback="/" /></div>
       </div>
-      <div className="space-y-3 px-[18px] pt-4">
+      <div className="space-y-3 px-5 pt-4">
         <div className="flex gap-2"><Skeleton className="h-12 w-28 rounded-full" /><Skeleton className="h-12 w-32 rounded-full" /><Skeleton className="h-12 w-28 rounded-full" /></div>
         <Skeleton className="h-8 w-2/3 rounded-full" />
         <Skeleton className="h-48" />
@@ -219,7 +219,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
         <Cover src={r.coverUrl} alt={r.title} category={r.category} iconSize={84} eager dish={r} />
         <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent" />
         <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/40 to-transparent" />
-        <div className="absolute inset-x-0 top-0 flex items-center justify-between px-[18px] pt-3" style={{ paddingTop: "max(12px, env(safe-area-inset-top))" }}>
+        <div className="absolute inset-x-0 top-0 flex items-center justify-between px-5 pt-3" style={{ paddingTop: "max(12px, env(safe-area-inset-top))" }}>
           <div className="flex gap-2">
             <BackCircle photo fallback="/" />
             <IconCircle photo label={t("홈으로")} href="/"><HomeIcon size={21} /></IconCircle>
@@ -229,7 +229,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
             <IconCircle photo label={saved ? t("저장 빼기") : t("저장하기")} pressed={saved} onClick={toggleSave} className={saved ? "text-sage" : ""}><HeartIcon size={22} filled={saved} /></IconCircle>
           </div>
         </div>
-        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 px-[18px] pb-3">
+        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 px-5 pb-3">
           <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-[12px] font-bold">
             {r.sponsor && <SponsorBadge sponsor={r.sponsor} overlay />}
             {r.verified && <span className="on-photo inline-flex min-h-7 items-center gap-1 rounded-full px-2.5"><ShieldIcon size={13} /> {t("전문가 검수")}</span>}
@@ -240,7 +240,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
         </div>
       </header>
 
-      <div className="px-[18px]">
+      <div className="px-5">
       {wantText && (
         <p className="mt-3 flex flex-wrap items-center gap-x-2 text-[13px] text-muted" aria-live="polite">
           {tr.loading ? t("레시피를 이 언어로 옮기는 중이에요…")
@@ -253,7 +253,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
             : t("지금은 이 언어로 옮기지 못해 한국어로 보여요")}
         </p>
       )}
-      <h1 className="mt-4 text-[26px] font-extrabold leading-tight tracking-[-0.02em]" lang={r === base ? "ko" : loc}>{r.title}</h1>
+      <h1 className="mt-5 font-serif text-[32px] font-bold leading-[1.18] tracking-[-0.025em]" lang={r === base ? "ko" : loc}>{r.title}</h1>
       <p className="mt-1 text-[14px] text-muted">
         {o?.title ? <span lang={o.language}>{o.title}</span> : <><span aria-hidden>{flag(r.country)}</span> {country(r.country)}{r.region ? ` · ${regionLabel(r.region)}` : ""}</>}
         {" · "}{t("{n}인분", { n: r.servings })}
@@ -302,7 +302,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
       )}
 
       {/* 보조 행동 줄(작은 테두리 알약) */}
-      <nav aria-label={t("이 레시피로 할 수 있는 일")} className="no-scrollbar -mx-[18px] flex gap-2 overflow-x-auto px-[18px]">
+      <nav aria-label={t("이 레시피로 할 수 있는 일")} className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5">
         <ActionPill onClick={openPlan} icon={<PlusIcon size={16} />}>{t("식단에 넣기")}</ActionPill>
         <ActionPill onClick={() => openHelper(null)} icon={<SparkleIcon size={16} />} dialog>{t("AI에게 묻기")}</ActionPill>
         <ActionPill onClick={addToShoppingList} icon={<CartIcon size={16} />} disabled={shopBusy}>{shopBusy ? t("담는 중…") : t("장보기")}</ActionPill>
@@ -334,7 +334,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
       {/* 재료 카드 */}
       <section className="card mt-5 px-4 pb-2 pt-3" aria-labelledby="ing-title">
         <div className="flex items-center justify-between gap-2">
-          <h2 id="ing-title" className="text-[18px] font-extrabold">{t("재료")} <span lang="en" className="text-[13px] font-semibold text-faint">Ingredients</span></h2>
+          <h2 id="ing-title" className="font-serif text-[22px] font-bold">{t("재료")} <span lang="en" className="ml-1 font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-faint">Ingredients</span></h2>
           <div className="flex items-center" role="group" aria-label={t("인분")}>
             <button type="button" aria-label={t("1인분 줄이기")} disabled={servings <= 1} onClick={() => setServings((s) => Math.max(1, s - 1))} className="flex h-12 w-10 items-center justify-center text-muted disabled:opacity-30"><MinusIcon size={16} /></button>
             <span className="min-w-[72px] text-center text-[14px] font-bold text-sage" aria-live="polite">{t("{n}인분 기준", { n: servings })}</span>
@@ -397,12 +397,12 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
 
       {/* 조리 순서 카드 목록 */}
       <section className="mt-6" aria-labelledby="steps-title">
-        <h2 id="steps-title" className="text-[18px] font-extrabold">{t("조리 순서")} <span className="text-[13px] font-semibold text-muted">{r.locked ? t("앞 2단계 미리 보기") : t("{n}단계", { n: r.steps.length })}</span></h2>
+        <h2 id="steps-title" className="font-serif text-[22px] font-bold">{t("조리 순서")} <span className="ml-1 font-sans text-[13px] font-semibold text-muted">{r.locked ? t("앞 2단계 미리 보기") : t("{n}단계", { n: r.steps.length })}</span></h2>
         <ol className="mt-3 space-y-2.5">
           {steps.map((s, i) => (
             <li key={s.order}>
               <Link href={`/recipes/${r.slug}/cook?step=${s.order}`} aria-label={t("{n}단계부터 요리 모드로 보기", { n: s.order })} className="card flex items-start gap-3 p-3.5 pr-2">
-                <span aria-hidden className="w-7 shrink-0 pt-0.5 text-[17px] font-extrabold tabular-nums text-sage">{String(s.order).padStart(2, "0")}</span>
+                <span aria-hidden className="w-8 shrink-0 font-serif text-[22px] font-bold leading-none tabular-nums text-sage">{String(s.order).padStart(2, "0")}</span>
                 {s.imageUrl && <span className="h-14 w-14 shrink-0 overflow-hidden rounded-[12px]"><Cover src={s.imageUrl} alt="" category={r.category} iconSize={20} /></span>}
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] leading-relaxed">{s.text}</span>
@@ -430,7 +430,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
           <section className="card mt-4 flex gap-3 p-4" aria-labelledby="tips-title">
             <span aria-hidden className="accent-soft flex h-9 w-9 shrink-0 items-center justify-center rounded-full"><BulbIcon size={18} /></span>
             <div className="min-w-0 flex-1">
-              <h2 id="tips-title" className="text-[16px] font-extrabold">{t("요리 팁")}</h2>
+              <h2 id="tips-title" className="font-serif text-[18px] font-bold">{t("요리 팁")}</h2>
               <ul className="mt-1 space-y-1.5">
                 {r.tips.map((tip, i) => <li key={i} className="text-[14px] leading-relaxed text-muted">{tip}</li>)}
               </ul>
@@ -694,7 +694,7 @@ function Similar({ recipeId }: { recipeId: number }) {
   if (q.error || (q.data && !q.data.length)) return null;
   return (
     <section className="mt-10" aria-labelledby="similar-title">
-      <h2 id="similar-title" className="mb-3 text-[18px] font-extrabold">{t("비슷한 레시피")}</h2>
+      <h2 id="similar-title" className="mb-4 font-serif text-[22px] font-bold">{t("비슷한 레시피")}</h2>
       {q.loading ? <CardGridSkeleton count={2} /> : <FeedGrid items={q.data ?? []} />}
     </section>
   );
@@ -704,7 +704,7 @@ function Similar({ recipeId }: { recipeId: number }) {
 function BottomActionBar({ r, servings, href, label, saved, onToggleSave }: { r: RecipeDetail; servings: number; href: string; label: string; saved: boolean; onToggleSave: () => void }) {
   return (
     <div className="in-col fixed bottom-0 z-30 border-t border-sd-stroke bg-sd-layer" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
-      <div className="flex h-[72px] items-center gap-3 px-[18px]">
+      <div className="flex h-[72px] items-center gap-3 px-5">
         <button type="button" onClick={onToggleSave} aria-pressed={saved} aria-label={saved ? t("{title} 저장 빼기", { title: r.title }) : t("{title} 저장하기", { title: r.title })}
           className={`sd-press-icon -ml-3 flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${saved ? "text-sd-fg-brand" : "text-sd-fg-muted"}`}>
           <HeartIcon size={24} filled={saved} />

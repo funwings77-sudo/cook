@@ -26,7 +26,7 @@ export function SeasonalClient() {
   return (
     <Screen>
       <PageHead title={t("제철")} soft={t("{m}월에 맛있는", { m: month })} strong={t("제철 음식과 재료")} sub={t("절기에 맞춰 먹던 음식과 지금 맛있는 재료를 모았어요.")} />
-      <div className="no-scrollbar -mx-[18px] mt-5 flex gap-2 overflow-x-auto px-[18px]" role="group" aria-label={t("달 고르기")}>
+      <div className="no-scrollbar -mx-5 mt-5 flex gap-2 overflow-x-auto px-5" role="group" aria-label={t("달 고르기")}>
         {MONTHS.map((m) => (
           <button key={m} type="button" onClick={() => setMonth(m)} aria-pressed={month === m}
             className={`min-h-12 min-w-12 shrink-0 rounded-full px-3 text-[15px] font-semibold ${month === m ? "bg-sage text-on-sage" : "bg-stone"}`}>{t("{m}월", { m })}</button>

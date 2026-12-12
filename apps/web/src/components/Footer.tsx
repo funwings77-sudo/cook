@@ -9,7 +9,7 @@ export function Footer() {
   const path = usePathname();
   if (isFocusMode(path)) return null;
   return (
-    <footer className="px-[18px] pb-28 text-[12px] leading-relaxed text-muted">
+    <footer className="px-5 pb-28 text-[12px] leading-relaxed text-muted">
       <div className="glass space-y-2 rounded-[18px] p-4">
         <p className="font-serif text-[16px] font-bold text-fg">솥담</p>
         <ul className="space-y-1">

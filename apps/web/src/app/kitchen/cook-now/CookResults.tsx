@@ -36,7 +36,7 @@ function SortBar({ sort, setSort }: { sort: CookSort; setSort: (s: CookSort) => 
   return (
     <div className="mt-4">
       <p id="sort-label" className="text-[13px] font-bold text-muted">{t("정렬")}</p>
-      <div role="radiogroup" aria-labelledby="sort-label" className="no-scrollbar -mx-[18px] flex gap-2 overflow-x-auto px-[18px]">
+      <div role="radiogroup" aria-labelledby="sort-label" className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5">
         {SORTS.map((k) => (
           <button key={k} type="button" role="radio" aria-checked={sort === k} onClick={() => setSort(k)} className="group inline-flex min-h-12 shrink-0 items-center">
             <span className={`inline-flex h-9 items-center whitespace-nowrap rounded-full border px-4 text-[14px] font-semibold ${sort === k ? "border-sage bg-sage text-on-sage" : "border-line text-muted group-hover:text-fg"}`}>{sortLabel[k]}</span>
