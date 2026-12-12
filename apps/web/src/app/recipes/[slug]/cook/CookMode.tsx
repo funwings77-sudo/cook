@@ -18,6 +18,7 @@ import { ArrowLeft, ArrowRight, CameraIcon, MicIcon, SpeakerIcon, SparkleIcon, S
 import { AiHelperSheet } from "@/components/AiHelper";
 import { Checklist } from "@/components/Checklist";
 import { errorMessage } from "@/lib/errors";
+import { BackOrLink, backOrPush } from "@/components/TopBar";
 
 interface Timer { id: string; label: string; total: number; endsAt: number | null; left: number; done: boolean }
 
@@ -38,7 +39,7 @@ export function CookMode({ slug }: { slug: string }) {
             <p className="text-cook-muted">{t("잠시 뒤에 다시 해 봐요.")}</p>
             <div className="flex gap-3">
               <button type="button" onClick={q.reload} className="min-h-14 rounded-[28px] bg-cook-card px-6 font-bold">{t("다시 해 보기")}</button>
-              <Link href={`/recipes/${slug}`} className="flex min-h-14 items-center rounded-[28px] bg-cook-card px-6 font-bold">{t("레시피로")}</Link>
+              <BackOrLink href={`/recipes/${slug}`} className="flex min-h-14 items-center rounded-[28px] bg-cook-card px-6 font-bold">{t("레시피로")}</BackOrLink>
             </div>
           </>
         )}
@@ -215,7 +216,7 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
     return (
       <div className="in-col fixed inset-y-0 z-50 flex flex-col items-center justify-center gap-4 bg-cook-bg p-8 text-center text-cook-text">
         <p className="text-2xl font-extrabold">{t("아직 단계가 없는 레시피예요")}</p>
-        <Link href={`/recipes/${r.slug}`} className="flex min-h-14 items-center rounded-[28px] bg-cook-card px-6 font-bold">{t("레시피로 돌아가기")}</Link>
+        <BackOrLink href={`/recipes/${r.slug}`} className="flex min-h-14 items-center rounded-[28px] bg-cook-card px-6 font-bold">{t("레시피로 돌아가기")}</BackOrLink>
       </div>
     );
   }
@@ -231,7 +232,7 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
     <div className="in-col fixed inset-y-0 z-50 flex flex-col bg-cook-bg text-cook-text">
       {/* 위: 닫기 · 진행 · 음성 */}
       <div className="flex items-center gap-3 px-4 pt-[max(1rem,env(safe-area-inset-top))]">
-        <button type="button" aria-label={t("요리 모드 닫기")} onClick={() => router.push(`/recipes/${r.slug}`)} className="flex h-12 w-12 items-center justify-center rounded-full bg-cook-card"><XIcon /></button>
+        <button type="button" aria-label={t("요리 모드 닫기")} onClick={() => backOrPush(router, `/recipes/${r.slug}`)} className="flex h-12 w-12 items-center justify-center rounded-full bg-cook-card"><XIcon /></button>
         <div className="flex flex-1 gap-1" role="progressbar" aria-valuemin={1} aria-valuemax={total} aria-valuenow={idx + 1} aria-label={t("{total}단계 중 {n}단계", { total, n: idx + 1 })}>
           {steps.map((_, i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= idx ? "bg-cook-text" : "bg-cook-line"}`} />)}
         </div>
@@ -462,7 +463,7 @@ function Complete({ recipe: r }: { recipe: RecipeDetail }) {
         )}
 
         <div className="mt-10 grid grid-cols-2 gap-3">
-          <Link href={`/recipes/${r.slug}`} className="flex min-h-14 items-center justify-center rounded-[28px] bg-cook-card font-bold">{t("레시피 보기")}</Link>
+          <BackOrLink href={`/recipes/${r.slug}`} className="flex min-h-14 items-center justify-center rounded-[28px] bg-cook-card font-bold">{t("레시피 보기")}</BackOrLink>
           <Link href="/" className="flex min-h-14 items-center justify-center rounded-[28px] bg-cook-text font-bold text-cook-bg">{t("홈으로")}</Link>
         </div>
       </div>

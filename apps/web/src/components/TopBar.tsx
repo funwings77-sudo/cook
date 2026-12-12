@@ -67,6 +67,28 @@ export function useTrackNavigation() {
 }
 
 /**
+ * 바로 앞 화면이 href 이면 브라우저 기록으로 돌아가고(기록이 쌓이지 않게), 아니면 href 로 연다.
+ * 요리 모드에서 '레시피로' 나갈 때 쓴다 — push 하면 레시피 화면의 '뒤로'가 다시 요리 모드로 간다.
+ */
+export function backOrPush(router: { back: () => void; push: (href: string) => void }, href: string) {
+  const norm = (s: string) => { try { return decodeURIComponent(s).replace(/\/$/, ""); } catch { return s; } };
+  if (visited.length > 1 && norm(visited[visited.length - 2]) === norm(href)) router.back();
+  else router.push(href);
+}
+
+/** backOrPush 를 쓰는 링크(새 탭 열기·주소 복사는 보통 링크처럼 된다) */
+export function BackOrLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
+  const router = useRouter();
+  return (
+    <Link href={href} className={className} onClick={(e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      backOrPush(router, href);
+    }}>{children}</Link>
+  );
+}
+
+/**
  * 이전 화면이 솥담 안에 있는지: 이번 방문에서 지나온 화면이 있거나(앱 안 이동),
  * 새로 고침·전체 새로 불러오기 뒤라도 바로 앞 페이지가 같은 사이트였으면 브라우저 기록으로 돌아간다.
  */
