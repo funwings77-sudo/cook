@@ -1,0 +1,2666 @@
+{
+ "sources": [
+  {
+   "key": "WIKIBOOKS_DE",
+   "kind": "OPEN_LICENSE",
+   "name": "Wikibooks Kochbuch (독일어)",
+   "url": "https://de.wikibooks.org/wiki/Kochbuch",
+   "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+   "attribution": "Wikibooks 「Kochbuch」 기여자(de.wikibooks.org), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)"
+  }
+ ],
+ "recipes": [
+  {
+   "id": "de-bentheimer-moppen",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "벤트하이머 모펜(캐러웨이 크리스마스 쿠키)",
+   "summary_ko": "독일 벤트하임 지방, 특히 쉬트로프 일대의 크리스마스 과자예요. 캐러웨이 맛이 강한 쿠키예요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "BAKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "밀가루",
+     "amount": "500g",
+     "note": "독일 Type 405(박력분에 가까운 일반 밀가루)",
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "375g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "250g",
+     "note": "녹여서",
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "캐러웨이 씨",
+     "amount": "3큰술",
+     "note": "원문 3 EL",
+     "group": null
+    }
+   ],
+   "steps": [
+    "밀가루에 캐러웨이 씨를 섞어요.",
+    "설탕, 달걀, 녹인 버터를 넣고 모두 치대어 반죽을 만들어요. 반죽이 꽤 기름진 게 정상이에요.",
+    "반죽을 지름 약 5cm 굵기의 막대 모양으로 밀어 냉장고에 넣어요.",
+    "굳은 반죽을 얇게 썰어요.",
+    "175°C에서 약 10분, 쿠키가 노릇해질 때까지 구워요."
+   ],
+   "tips": [
+    "너무 오래 굽지 마세요. 캐러웨이가 써져요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Bentheimer_Moppen",
+   "attribution": "Wikibooks 「Kochbuch/ Bentheimer Moppen」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Bentheimer_Moppen&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Bentheimer Moppen",
+    "ingredients": [
+     "500 g Mehl (Weizenmehl Typ 405)",
+     "375 g Zucker",
+     "250 g Butter",
+     "2 Eier",
+     "3 EL Kümmel"
+    ],
+    "steps": [
+     "Mehl mit dem Kümmel mischen, Zucker, Eier und geschmolzene Butter dazugeben, alles zu einem Knetteig verarbeiten. Es ist normal, dass der Teig relativ fettig ist.",
+     "Den Teig zu einer etwa 5 cm durchmessenden Wurst ausrollen und diese in den Kühlschrank geben.",
+     "Dann dünne Scheiben von der Rolle abschneiden, und diese bei 175° Celsius ca. 10 min, bis die Plätzchen goldbraun sind backen.",
+     "Achtung: nicht zu lange backen, da der Kümmel sonst bitter wird."
+    ]
+   }
+  },
+  {
+   "id": "de-berliner-pfannkuchen",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "베를리너(자두잼 독일 도넛)",
+   "summary_ko": "독일에서 섣달그믐과 사육제 때 즐겨 먹는 튀김 빵이에요. 이 판은 자두잼(플라우멘무스)을 넣어요.",
+   "servings": 15,
+   "course": "DESSERT",
+   "category": "BAKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "밀가루",
+     "amount": "500g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "우유",
+     "amount": "125ml",
+     "note": "원문 1/8 l",
+     "group": null
+    },
+    {
+     "name": "생이스트",
+     "amount": "42g",
+     "note": "1팩",
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "100g",
+     "note": "녹여서",
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "100g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "2개",
+     "note": "원문 재료 목록에는 있지만 조리법에는 넣는 때가 나오지 않아요",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "1꼬집",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "레몬 껍질",
+     "amount": "레몬 1/2개분",
+     "note": "갈아서",
+     "group": null
+    },
+    {
+     "name": "튀김용 기름",
+     "amount": "적당량",
+     "note": "코코넛 지방이나 라드",
+     "group": null
+    },
+    {
+     "name": "자두잼(플라우멘무스)",
+     "amount": "적당량",
+     "note": "조리법에 나옴",
+     "group": null
+    },
+    {
+     "name": "바닐라 빈",
+     "amount": "1개",
+     "note": "튀김 기름에 넣음, 조리법에 나옴",
+     "group": null
+    },
+    {
+     "name": "슈거파우더",
+     "amount": "적당량",
+     "note": "조리법에 나옴",
+     "group": null
+    }
+   ],
+   "steps": [
+    "밀가루에 우유 절반, 설탕, 녹인 버터(35°C보다 뜨겁지 않게)를 고르게 섞어요.",
+    "남은 우유 절반에 이스트를 풀고 소금과 간 레몬 껍질을 넣어요.",
+    "두 반죽을 합쳐 매끈하게 치대요. 약 15개 분량이에요. 손으로 적어도 10분은 치대야 나중에 잘 부풀어요(반죽기는 잘 맞지 않아요).",
+    "반죽을 공 모양으로 만들어 1시간 발효해요.",
+    "반죽을 약 0.5cm 두께로 밀고, 작은술로 자두잼을 조금씩 올린 뒤 같은 두께의 반죽을 한 장 더 덮어요.",
+    "잼 주위를 둥근 틀이나 컵으로 동그랗게 찍어 내요.",
+    "찍어 낸 반죽을 유산지 위에서 약 2시간, 주먹만 하게 부풀 때까지 발효해요. 라디에이터나 오븐 안처럼 따뜻한 곳은 피하세요. 반죽이 너무 따뜻해지면 나중에 쉽게 꺼져요.",
+    "튀김 기름에 바닐라 빈을 넣고 끓는 온도까지 데워요.",
+    "남은 반죽 조각으로 온도를 확인해요. 넣자마자 위로 떠오르고 30초 안에 갈색이 되면 알맞아요.",
+    "도넛을 양면 고르게 진한 갈색으로 튀겨요.",
+    "식으면 슈거파우더를 뿌려요."
+   ],
+   "tips": [],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Berliner_Pfannkuchen",
+   "attribution": "Wikibooks 「Kochbuch/ Berliner Pfannkuchen」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Berliner_Pfannkuchen&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Berliner Pfannkuchen",
+    "ingredients": [
+     "500 g Mehl",
+     "1/8 l Milch",
+     "Packung Frischhefe (42g)",
+     "100 g Butter",
+     "100 g Zucker",
+     "2 Eier",
+     "Prise Salz",
+     "Schale von 1/2 Zitrone",
+     "Fett zum Ausbacken"
+    ],
+    "steps": [
+     "Das Mehl mit der Hälfte der Milch, dem Zucker und der verflüssigten Butter (nicht wärmer als 35 °C) gleichmäßig vermengen. In der anderen Hälfte der Milch die Hefe auflösen, das Salz und die geriebene Zitronenschale hinzugeben. Beides zusammenführen und daraus einen glatten Teig kneten, der für rund fünfzehn Pfannkuchen reichen wird.",
+     "Rührmaschinen sind nur bedingt geeignet, der Teig sollte mit der Hand mindestens 10 Minuten durchgeknetet werden - je mehr Arbeit in diesen Schritt gesteckt wird, desto besser wird der Pfannkuchen später aufgehen. Den resultierenden Teig zu einer Kugel formen und eine Stunde gehen lassen. Hernach auf ungefähr einen halben Zentimeter Dicke ausrollen, kleine Häufchen Pflaumenmus mit einem Teelöffel heraufgeben und mit einer zweiten gleich dicken Teigschicht bedecken. Nun um die Pflaumenmushaufen herum rund ausstechen (Ausstechform oder Glas verwenden).",
+     "Die resultierenden Pfannkuchen-Rohlinge etwa zwei Stunden auf Backpapier gehen lassen, bis sich etwa faustgroße Pfannkuchen-Rohlinge gebildet haben. (Dies nach Möglichkeit nicht auf der Heizung oder im Backofen, denn je wärmer der Teig während der Gehzeit wird, desto leichter fällt er anschließend wieder in sich zusammen.) Anschließend Fett (Kokosfett oder Schweineschmalz) zusammen mit einer Vanilleschote bis zum Sieden erhitzen. Mit kleineren Teigresten testen, ob das Fett heiß genug ist (der Teig muss direkt nach dem Hereingeben oben schwimmen und in weniger als einer halben Minute braun werden). So dies der Fall ist, die Pfannkuchen gleichmäßig von beiden Seiten darin dunkelbraun ausbacken und nach dem Abkühlen mit Puderzucker bestreuen."
+    ]
+   }
+  },
+  {
+   "id": "de-bremer-bunte-finken",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "브레멘 분테 핑켄(흰강낭콩 돼지고기 채소 스튜)",
+   "summary_ko": "북독일 브레멘의 가정식 스튜로, 흰강낭콩과 돼지고기, 채소, 감자를 한 냄비에 끓여요.",
+   "servings": null,
+   "course": "SOUP",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "흰강낭콩(말린 것)",
+     "amount": "250g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "돼지고기",
+     "amount": "400g",
+     "note": "원문 재료 목록은 구이용 돼지고기(Schweinebraten), 조리법은 삼겹살(Schweinebauch)",
+     "group": null
+    },
+    {
+     "name": "당근",
+     "amount": "200g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "대파(리크)",
+     "amount": "200g",
+     "note": "원문 Lauch",
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "그린빈",
+     "amount": "200g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "감자",
+     "amount": "500g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "조미료(가루 양념)",
+     "amount": "적당량",
+     "note": "원문 Streuwürze",
+     "group": null
+    },
+    {
+     "name": "파슬리",
+     "amount": "큰 1단",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금·후추",
+     "amount": "약간",
+     "note": "조리법에 나옴",
+     "group": null
+    }
+   ],
+   "steps": [
+    "흰강낭콩을 하룻밤 물에 불려요.",
+    "다음 날 불린 물째로 끓여요. 돼지고기를 넣고 소금으로 간한 뒤 60분 끓여요.",
+    "당근, 리크, 양파를 손질해 씻고 작게 깍둑썰어요(리크는 채 썰어요). 냄비에 넣고 30분 더 끓여요.",
+    "그사이 그린빈을 씻어 심을 떼고 잘게 썰어요. 감자는 껍질을 벗겨 깍둑썰어요. 둘 다 넣고 25분 함께 끓여요.",
+    "고기를 건져 채 썰고 다시 냄비에 넣어요. 소금, 후추, 가루 양념으로 간을 맞춰요.",
+    "씻은 파슬리를 다져 내기 직전에 뿌려요."
+   ],
+   "tips": [],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Bremer_bunte_Finken",
+   "attribution": "Wikibooks 「Kochbuch/ Bremer bunte Finken」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Bremer_bunte_Finken&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Bremer bunte Finken",
+    "ingredients": [
+     "250 g weiße Bohnen",
+     "400 g Schweinebraten",
+     "200 g Möhren",
+     "200 g Lauch",
+     "2 Zwiebeln",
+     "200 g grüne Bohnen",
+     "500 g Kartoffeln",
+     "Streuwürze",
+     "1 Bund großes Petersilie"
+    ],
+    "steps": [
+     "Weiße Bohnen über Nacht einweichen.",
+     "Am nächsten Tag mit dem Einweichwasser zum Kochen bringen. Schweinebauch hineingeben. Salzen. 60 Minuten kochen lassen.",
+     "Möhren, Lauch und Zwiebel putzen. Waschen. In kleine Würfel (Lauch in Streifen ) schneiden. Auch hineingeben. Noch 30 Minuten kochen.",
+     "In der Zwischenzeit die grünen Bohnen waschen, fädeln und kleinschneiden. Kartoffeln schälen und würfeln. Beides 25 Minuten mitkochen lassen.",
+     "Fleisch rausnehmen. In Streifen schneiden. Wieder hineingeben. Mit Salz, Pfeffer und Streuwürze abschmecken. Gewaschene Petersilie hacken. Vor dem Servieren darüberstreuen."
+    ]
+   }
+  },
+  {
+   "id": "de-cellischer-kuchen",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": true,
+   "skipReason": "따라 할 수 없음: 바닥 반죽은 다른 문서(효모 반죽)를 가리키기만 하고, 세몰리나 죽·설탕·아몬드 등 분량이 없어요.",
+   "title_ko": null,
+   "summary_ko": null,
+   "servings": null,
+   "course": null,
+   "category": null,
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Cellischer_Kuchen",
+   "attribution": null,
+   "original": {
+    "language": "de",
+    "title": "Cellischer Kuchen",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "de-eierpfannkuchen",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "아이어판쿠헨(독일식 달걀 팬케이크)",
+   "summary_ko": "독일에서 그냥 판쿠헨이나 아이어쿠헨이라고도 부르는 간단한 달걀 팬케이크의 기본 반죽이에요.",
+   "servings": 4,
+   "course": "DESSERT",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "달걀",
+     "amount": "6개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "밀가루",
+     "amount": "500g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "우유",
+     "amount": "250~500ml",
+     "note": "원하는 농도에 따라",
+     "group": null
+    },
+    {
+     "name": "물 또는 탄산수",
+     "amount": "적당량",
+     "note": "원하는 농도에 따라",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "6꼬집",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "20g",
+     "note": "선택, 1큰술",
+     "group": null
+    },
+    {
+     "name": "부침용 기름",
+     "amount": "적당량",
+     "note": "물기 없는 쇼트닝, 식용유 또는 버터기름",
+     "group": null
+    }
+   ],
+   "steps": [
+    "액체 재료(달걀, 우유, 물)를 잘 섞고 소금과 설탕을 녹여요.",
+    "밀가루를 넣어 묽은 생크림 정도의 농도로 만들어요. 팬에서 흘려 펼 수 있되 너무 묽지 않게 해요.",
+    "반죽을 20~30분 쉬게 해요.",
+    "팬을 충분히 달군 뒤 붓으로 기름을 얇게 발라요(코팅 팬이면 생략해도 돼요). 기름이 연기 날 만큼 뜨거워지지 않게 해요.",
+    "국자로 반죽을 떠 넣고 팬을 돌리거나 주걱으로 바닥 전체에 고르게 펴요.",
+    "윗면이 버터 치즈처럼 굳어 보이면 뒤집고, 기름을 조금 더 넣어 양면이 연한 갈색이 되게 구워요."
+   ],
+   "tips": [
+    "잼·과일·슈거파우더 등으로 단맛을 더할 거면 반죽에 설탕을 넣지 않아도 돼요. 설탕이 들어가면 쉽게 타요.",
+    "달걀 하나당 밀가루 100~125g, 우유 100ml, 설탕 1작은술로 잡고, 밀가루 250~500g에 소금 1작은술(깎아서)을 넣으면 양을 조절하기 쉬워요.",
+    "우유 일부를 탄산수로 바꾸면 더 폭신하고, 생크림으로 바꾸면 더 부드러워요.",
+    "노른자만 반죽에 넣고 흰자는 굽기 직전에 단단히 거품 내 살살 섞으면 더 도톰해져요.",
+    "잼, 사과퓌레, 계피 설탕, 과일, 생크림이나 버섯·햄·치즈·시금치 등 짭짤한 속을 곁들여요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Eierpfannkuchen",
+   "attribution": "Wikibooks 「Kochbuch/ Eierpfannkuchen」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Eierpfannkuchen&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Pfannkuchen-Grundrezept",
+    "ingredients": [
+     "6 Eier",
+     "500 g Mehl",
+     "250 - 500 ml Milch (je nach gewünschter Konsistenz)",
+     "Wasser oder Mineralwasser (je nach gewünschter Konsistenz)",
+     "6 Prisen Salz",
+     "Wahlweise 20 g Zucker (= 1 Esslöffel)",
+     "Zum Herausbacken: wasserfreies Backfett, Öl oder Butterschmalz"
+    ],
+    "steps": [
+     "Zwecks besserer Vermischung werden meist die flüssigen Zutaten intensiv vermischt, darin Salz und Zucker aufgelöst und dann die Flüssigkeit mit Mehl bis zur Konsistenz von flüssiger Sahne eingedickt (der Teig soll sich durch Rinnen in der Pfanne verteilen lassen, soll aber nicht zu dünnflüssig sein).",
+     "Grundsätzlich sollte der Teig nach dem Anrühren 20 - 30 Minuten ruhen.",
+     "Die zum Herausbacken am Herd verwendeten Pfannen werden zuerst gut erhitzt und dann meist mit Speiseöl oder zerlassenem Speisefett mithilfe eines Backpinsels ausgepinselt. Bei Pfannen, die mit Antihaftbeschichtung ausgekleidet sind, kann auf die Zugabe von Fett als Trennmittel verzichtet werden.",
+     "Zur Bereitung von möglichst dünnen Fladen wird der zähflüssige Teig mithilfe eines Schöpflöffels punktförmig aufgegeben und dann durch Schwenken der Pfanne oder mithilfe eines Teigschabers über den gesamten Pfannenboden verteilt und weiter erhitzt. Sobald die Teigoberfläche wie die von Butterkäse aussieht, wird der Teigfladen mithilfe eines Pfannenwenders gewendet.",
+     "Dabei etwas Fett zugeben und von der zweiten Seite fertigbacken, so dass beide Seiten hellbraun sind."
+    ]
+   }
+  },
+  {
+   "id": "de-frankfurter-apfelkuchen",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "프랑크푸르트 사과 케이크(커스터드 사과 타르트)",
+   "summary_ko": "헤센 지방의 사과 케이크로, 버터 반죽에 신 사과를 깔고 바닐라 크림을 부어 구워요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "BAKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "밀가루",
+     "amount": "300g",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "달걀노른자",
+     "amount": "1개",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "설탕",
+     "amount": "200g",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "빵가루",
+     "amount": "적당량",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "레몬 껍질",
+     "amount": "레몬 1/2개분",
+     "note": "왁스 처리 안 한 레몬, 갈아서",
+     "group": "반죽"
+    },
+    {
+     "name": "소금",
+     "amount": "1꼬집",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "버터",
+     "amount": "200g",
+     "note": null,
+     "group": "반죽"
+    },
+    {
+     "name": "신 사과",
+     "amount": "1.5kg",
+     "note": null,
+     "group": "토핑"
+    },
+    {
+     "name": "우유",
+     "amount": "250ml",
+     "note": "원문 1/4 Liter",
+     "group": "크림"
+    },
+    {
+     "name": "생크림",
+     "amount": "250ml",
+     "note": "원문 1/4 Liter",
+     "group": "크림"
+    },
+    {
+     "name": "설탕",
+     "amount": "150g",
+     "note": null,
+     "group": "크림"
+    },
+    {
+     "name": "달걀노른자",
+     "amount": "3개",
+     "note": null,
+     "group": "크림"
+    },
+    {
+     "name": "바닐라 빈",
+     "amount": "1/2개",
+     "note": "씨만 긁어서",
+     "group": "크림"
+    },
+    {
+     "name": "전분",
+     "amount": "30g",
+     "note": null,
+     "group": "크림"
+    }
+   ],
+   "steps": [
+    "볼에 밀가루를 붓고 가운데를 우묵하게 파서 노른자, 설탕, 레몬 껍질, 소금을 넣어요. 버터를 작게 잘라 가장자리에 놓아요.",
+    "바깥에서 안쪽으로 모두 잘 치대고 1시간 차게 둬요.",
+    "기름 바른 스프링폼 틀에 반죽 절반을 바닥에 깔고, 나머지로 옆면을 둘러요.",
+    "바닥에 빵가루를 뿌리고, 껍질 벗겨 4등분한 사과를 촘촘히 올려요.",
+    "우유 3/4, 생크림, 설탕, 바닐라 씨를 끓여요.",
+    "전분과 노른자를 남은 우유에 풀어 끓는 냄비에 붓고 계속 저으며 걸쭉하게 끓여요.",
+    "뜨거울 때 사과 위에 붓고, 예열한 오븐 180°C에서 약 1시간 구워요."
+   ],
+   "tips": [],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Frankfurter_Apfelkuchen",
+   "attribution": "Wikibooks 「Kochbuch/ Frankfurter Apfelkuchen」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Frankfurter_Apfelkuchen&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Frankfurter Apfelkuchen",
+    "ingredients": [
+     "Für den Teig",
+     "300 g Mehl",
+     "1 Eigelb",
+     "200 g Zucker",
+     "Paniermehl",
+     "1/2 unbehandelte Zitrone, davon die abgeriebene Schale",
+     "Prise Salz",
+     "200 g Butter",
+     "Für den Belag",
+     "1.500 g saure Äpfel",
+     "Für die Creme",
+     "1/4 Liter Milch",
+     "1/4 Liter Sahne",
+     "150 g Zucker",
+     "3 Eigelb",
+     "1/2 Vanillestange, davon das ausgekratzte Vanillemark",
+     "30 g Stärkemehl"
+    ],
+    "steps": [
+     "Mehl in Schüssel streuen, in die Mitte eine Vertiefung formen und Eigelb, Zucker, Zitronenschale und Salz hineingeben. Butterflöckchen auf dem Rand verteilen. Alles von außen nach innen gut verarbeiten, danach 1 Stunde kühl stellen.",
+     "Eine Hälfte des Teigs in einer gefetteten Springform auslegen, mit der anderen den Rand auskleiden. Boden mit Paniermehl bestreuen und dicht mit geschälten und geviertelten Äpfeln belegen.",
+     "3/4 der Milch, Sahne, Zucker und Vanillemark aufkochen. Stärke und Eigelb mit der restlichen Milch verrühren, in die kochende Flüssigkeit gießen und dick kochen lassen. Ständig rühren! Heiß auf den Apfelkuchen gießen und im vorgeheizten Ofen bei 180 ° rund 1 Stunde backen."
+    ]
+   }
+  },
+  {
+   "id": "de-fuddelsuppe",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "푸델주페(비트겐슈타인식 국수 달걀 수프)",
+   "summary_ko": "독일 비트겐슈타인 지방의 수프로, 버터에 볶은 국수와 양파를 육수에 끓이고 달걀을 풀어 넣어요.",
+   "servings": null,
+   "course": "SOUP",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "수프용 국수",
+     "amount": "300~450ml",
+     "note": "원문 2~3 Tassen",
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "중간 크기 2~3개",
+     "note": "채 썰어서",
+     "group": null
+    },
+    {
+     "name": "수프용 채소 또는 잘게 썬 당근",
+     "amount": "75ml",
+     "note": "원문 1/2 Tasse",
+     "group": null
+    },
+    {
+     "name": "고형 육수",
+     "amount": "2개",
+     "note": "또는 과립 육수(수프 1~2L 분량)",
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "큰 한 덩이",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "1~2L",
+     "note": "따뜻한 물",
+     "group": null
+    },
+    {
+     "name": "후추·소금·육두구",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "중간 크기 냄비에 버터를 넣고 채 썬 양파와 국수를 볶아요. 양파가 투명해지고 국수가 살짝 구워질 때까지 볶되, 국수가 갈색이 되지 않게 해요.",
+    "따뜻한 물 1~2L를 붓고 고형 육수나 과립 육수를 넣어요.",
+    "수프용 채소를 넣어요.",
+    "한 번 끓어오르면 약불로 줄여 국수와 채소가 익을 때까지 5~6분 뭉근히 둬요.",
+    "달걀을 풀어 숟가락으로 섞어 넣고 5분 더 뭉근히 둬요.",
+    "후추, 소금, 육두구로 간을 맞춰요."
+   ],
+   "tips": [
+    "회색 빵이나 시골 빵에 버터를 발라 곁들여요.",
+    "달걀을 많이 넣을수록 수프가 걸쭉해지는데, 그래도 맛있어요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Fuddelsuppe",
+   "attribution": "Wikibooks 「Kochbuch/ Fuddelsuppe」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Fuddelsuppe&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Fuddelsuppe",
+    "ingredients": [
+     "2 - 3 Tassen Suppennudeln",
+     "2 - 3 mittelgroße Zwiebeln, in Streifen geschnitten",
+     "1/2 Tasse Suppengemüse oder kleingehackte Stücke Möhren",
+     "2 Suppenwürfel, alternativ gekörnte Brühe (für 1-2 Liter Suppe)",
+     "1 großer Stich Butter",
+     "Eier nach Bedarf"
+    ],
+    "steps": [
+     "In einem mittelgroßen Topf werden die in Scheiben geschnittenen Zwiebeln und die Nudeln mit dem Stich Butter angeschwitzt bis die Zwiebeln glasig und/oder die Nudeln angeröstet sind. Die Zwiebeln sollten nicht mehr knackig sein.",
+     "Achtung: die Nudeln nicht braun werden lassen.",
+     "Das Ganze mit ca. 1-2 Liter warmem Wasser ablöschen und die Brühwürfel, bzw. die gekörnte Brühe dazugeben.",
+     "Das Suppengemüse zugeben.",
+     "Die Suppe kurz aufkochen und dann bei kleiner Flamme ziehen lassen (ca. 5-6 Min), bis Nudeln und Gemüse gar sind.",
+     "Nun die Eier zerschlagen und mit einem Löffel unterheben und noch mal 5 Min. ziehen lassen.",
+     "Jetzt noch die Suppe mit gemahlenem Pfeffer, Salz und Muskat abschmecken."
+    ]
+   }
+  },
+  {
+   "id": "de-foertchen",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "푀르트헨(슐레스비히홀슈타인식 동그란 팬 과자)",
+   "summary_ko": "슐레스비히홀슈타인의 전통 밀가루 과자로, 반구 모양 홈이 파인 전용 팬에 구워요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "밀가루",
+     "amount": "250g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "우유",
+     "amount": "250ml",
+     "note": "원문 1/4 l",
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "150g",
+     "note": "녹여서",
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "4개",
+     "note": "노른자와 흰자 나눠서",
+     "group": null
+    },
+    {
+     "name": "레몬",
+     "amount": "1개",
+     "note": "즙과 간 껍질",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "2큰술",
+     "note": "원문 2 EL",
+     "group": null
+    },
+    {
+     "name": "굽기용 기름",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "우유, 밀가루, 설탕, 소금, 녹인 버터, 노른자 4개를 잘 섞어요.",
+    "레몬즙과 간 레몬 껍질을 넣어요.",
+    "흰자를 단단히 거품 내 살살 섞어요.",
+    "푀르트헨 팬(반구형 홈이 있는 팬)에 기름을 바르고 달궈요.",
+    "숟가락으로 반죽을 홈마다 나눠 담고 양면을 노릇하게 구워요."
+   ],
+   "tips": [
+    "사과퓌레, 자두잼, 사과, 씨 뺀 말린 자두를 속으로 넣어도 좋아요. 반쯤 익은 반죽에 속을 넣은 뒤 뒤집어요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Förtchen",
+   "attribution": "Wikibooks 「Kochbuch/ Förtchen」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Förtchen&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Förtchen",
+    "ingredients": [
+     "250 g Mehl",
+     "1/4 l Milch",
+     "150 g Butter",
+     "4 Eier",
+     "Saft und geriebene Schale einer Zitrone",
+     "Salz",
+     "2 EL Zucker",
+     "Fett zum Backen"
+    ],
+    "steps": [
+     "Milch, Mehl, Zucker, Salz, die geschmolzene Butter und die 4 Eigelb gut verrühren. Zitronensaft und die geriebene Schale hinzufügen. Den steif geschlagenen Eischnee unterziehen.",
+     "Die Förtchenpfanne ausfetten und erhitzen. Mit einem Löffel portionsweise Teig in die Vertiefungen der Pfanne füllen und von beiden Seiten goldgelb backen."
+    ]
+   }
+  },
+  {
+   "id": "de-hamelner-rattenschwaenze",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "하멜른 쥐꼬리(돼지 안심 채소 소스 볶음)",
+   "summary_ko": "하멜른의 식당 '라텐펭어하우스'에서 나온 요리로, 돼지 안심을 가늘게 썰어 볶아 채소 소스에 넣어요.",
+   "servings": 2,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "돼지 안심",
+     "amount": "400g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "100g",
+     "note": "50g씩 나눠서",
+     "group": null
+    },
+    {
+     "name": "브라운 소스(고기 소스)",
+     "amount": "250ml",
+     "note": "원문 1/4 l Bratensauce",
+     "group": null
+    },
+    {
+     "name": "파프리카 속을 채운 올리브",
+     "amount": "5개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양송이 갓",
+     "amount": "10개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "미니 옥수수",
+     "amount": "4개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "토마토",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "큰 것 1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "빨간 파프리카",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "라인 화이트 와인",
+     "amount": "50ml",
+     "note": "원문 5 cl",
+     "group": null
+    },
+    {
+     "name": "레드 와인",
+     "amount": "50ml",
+     "note": "원문 5 cl",
+     "group": null
+    },
+    {
+     "name": "생크림",
+     "amount": "50ml",
+     "note": "원문 5 cl",
+     "group": null
+    },
+    {
+     "name": "머스터드",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "우스터소스",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "케첩",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "타바스코",
+     "amount": "약간",
+     "note": "조리법에 나옴",
+     "group": null
+    },
+    {
+     "name": "소금·후추",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "포트와인",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "칼바도스(사과 브랜디)",
+     "amount": "약간",
+     "note": "플랑베용",
+     "group": null
+    }
+   ],
+   "steps": [
+    "돼지 안심을 길게 채 썰어요.",
+    "올리브, 양송이, 미니 옥수수는 얇게 썰어요. 토마토는 껍질을 벗겨 깍둑썰고, 양파는 잘게 다지고, 파프리카는 가늘게 채 썰어요.",
+    "팬에 버터 50g을 녹여 양파를 윤기 나게 볶아요.",
+    "레드 와인과 화이트 와인을 넣고 약 1/3로 졸여요.",
+    "올리브, 양송이, 미니 옥수수, 토마토, 파프리카를 넣고 뭉근히 익혀요.",
+    "브라운 소스를 넣어 섞고 머스터드, 타바스코, 우스터소스, 케첩, 소금, 갓 간 후추로 간을 맞춰요. 생크림과 포트와인으로 마무리해요.",
+    "다른 팬에 버터 50g을 넣고 안심을 볶은 뒤 칼바도스로 플랑베해요. 소금과 갓 간 후추로 살짝 간해요.",
+    "볶은 안심을 소스에 넣고 잠시 어우러지게 둔 뒤 내요."
+   ],
+   "tips": [
+    "알알이 흩어지는 쌀밥과 제철 샐러드를 곁들여요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Hamelner_Rattenschwänze",
+   "attribution": "Wikibooks 「Kochbuch/ Hamelner Rattenschwänze」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Hamelner_Rattenschwänze&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Hamelner Rattenschwänze",
+    "ingredients": [
+     "400 g Schweinefilet",
+     "100 g Butter",
+     "1/4 l Bratensauce",
+     "5 mit Paprika gefüllte Oliven",
+     "10 Champignonköpfe",
+     "4 Maiskölbchen",
+     "2 Tomaten",
+     "1 große Zwiebel",
+     "1 rote Tomatenpaprikaschote",
+     "5 cl Rheinwein",
+     "5 cl Rotwein",
+     "5 cl süße Sahne",
+     "Senf",
+     "Worcestershiresauce",
+     "Ketchup",
+     "Salz",
+     "Pfeffer",
+     "Portwein",
+     "Calvados"
+    ],
+    "steps": [
+     "Das Schweinefilet in lange Streifen schneiden",
+     "Oliven, Champignons und Maiskölbchen in Scheiben schneiden.",
+     "Die Tomaten schälen und in Würfel schneiden.",
+     "Die Zwiebel in feine Würfel schneiden.",
+     "Die Paprikaschote in feine Streifen schneiden.",
+     "In einer Pfanne 50 g Butter schmelzen und die Zwiebelwürfel darin glacieren. Danach Rot- und Weißwein hinzugeben und einkochen lassen (bis auf etwa 1/3). Danach werden Oliven, Champignons, Maiskölbchen, Tomatenwürfel und Paprikastreifen hinzugegeben und geschmort. Die Bratensoße einrühren und mit Senf, Tabasco, Worcestershiresoße, Ketchup, Salz und frisch gemahlenem Pfeffer abschmecken. Mit Sahne und Portwein abrunden.",
+     "In einer zweiten Pfanne die Filetstreifen in 50 g Butter braten und mit Calvados flambieren. Mit Salz und frisch gemahlenem Pfeffer leicht würzen. Die gebratenen und flambierten Schweinefiletstreifen in die Sauce geben, etwas durchziehen lassen und servieren."
+    ]
+   }
+  },
+  {
+   "id": "de-hutzelbrot",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": true,
+   "skipReason": "출처 기준: 1917년 이후 책(Trudl Kirchdorfer «Bayerische Spezialitäten»)을 출처로 달았어요.",
+   "title_ko": null,
+   "summary_ko": null,
+   "servings": null,
+   "course": null,
+   "category": null,
+   "adultOnly": false,
+   "ingredients": [],
+   "steps": [],
+   "tips": [],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Hutzelbrot",
+   "attribution": null,
+   "original": {
+    "language": "de",
+    "title": "Hutzelbrot",
+    "ingredients": [],
+    "steps": []
+   }
+  },
+  {
+   "id": "de-huehnerbrust-rahmwirsing",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "닭가슴살과 크림 사보이양배추, 감자 퓌레",
+   "summary_ko": "오븐에 익힌 닭가슴살을 아삭한 사워크림 사보이양배추 위에 올리고, 감자 퓌레를 곁들이는 간단한 요리예요.",
+   "servings": 2,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "닭가슴살",
+     "amount": "2쪽",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "감자",
+     "amount": "큰 것 5개",
+     "note": "찰감자(삶아도 부서지지 않는 품종)",
+     "group": null
+    },
+    {
+     "name": "기름진 베이컨",
+     "amount": "큰 1장",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "사보이양배추",
+     "amount": "1통",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "사워크림",
+     "amount": "150ml",
+     "note": "원문 1 Tasse",
+     "group": null
+    },
+    {
+     "name": "올리브유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "우유",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "육두구 가루, 후추, 파프리카 가루, 소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "생크림",
+     "amount": "약간",
+     "note": "선택",
+     "group": null
+    }
+   ],
+   "steps": [
+    "사보이양배추의 겉잎, 심, 굵은 잎맥을 떼고 가늘고 짧게 채 썰어요.",
+    "베이컨을 깍둑썰어 웍에서 기름이 나오게 볶고 올리브유를 넣어요.",
+    "양배추를 조금씩 넣으며 계속 뒤적여요. 아삭함이 남도록 너무 오래 익히지 않아요.",
+    "육두구, 후추, 소금을 넣고 사워크림으로 마무리해요.",
+    "감자는 껍질을 벗겨 토막 내 찜기에 쪄요.",
+    "물기를 따라 버리고 우유와 원하면 생크림을 조금 넣어요.",
+    "감자 매셔로 으깨 부드러운 퓌레를 만들어요. 너무 되면 우유를 더 넣고 육두구로 간해요.",
+    "닭가슴살에 올리브유를 살짝 바르고 원하는 대로 양념해요.",
+    "오븐 팬에 포일을 깔고 닭가슴살을 200°C 오븐에서 20분 조금 못 되게 익혀요.",
+    "양배추 위에 닭가슴살을 올리고 감자 퓌레를 한 숟갈 곁들여요."
+   ],
+   "tips": [],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Hühnerbrust_auf_Rahmwirsing_mit_Kartoffelpüree",
+   "attribution": "Wikibooks 「Kochbuch/ Hühnerbrust auf Rahmwirsing mit Kartoffelpüree」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Hühnerbrust_auf_Rahmwirsing_mit_Kartoffelpüree&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Hühnerbrust auf Rahmwirsing mit Kartoffelpüree",
+    "ingredients": [
+     "2 Stück Hühnerbrust",
+     "5 große festkochende Kartoffeln",
+     "1 große Scheibe fetter Speck",
+     "1 Kopf Wirsing",
+     "1 Tasse Sauerrahm",
+     "Olivenöl",
+     "Milch",
+     "gemahlene Muskatnuß, Pfeffer, Paprika, Salz"
+    ],
+    "steps": [
+     "Die Hüllblätter, den Strunk und die groben Blattrippen entfernen, Wirsing in feine kurze Streifen schneiden.",
+     "Speck würfeln, im Wok auslassen, Olivenöl hinzugeben.",
+     "Den Wirsing nach und nach hinzugeben, dabei ständig wenden. Nicht zu lange schmoren lassen, das Gemüse soll knackig bleiben.",
+     "Muskat, Pfeffer und Salz hinzugeben, mit Sauerrahm abziehen.",
+     "Kartoffeln schälen, in Stücke schneiden und im Dampftopf garen",
+     "Nach dem Abgießen des Kochwassers Milch und nach Belieben auch etwas Sahne zu den Kartoffeln geben",
+     "Die Kartoffeln mit einem Kartoffelstampfer gut durcharbeiten, bis sie zu einen lockeren Püree geworden sind, dabei ggf. Milch nachgießen, damit das Püree nicht zu trocken wird.",
+     "Mit Muskat abwürzen",
+     "Die Hühnerbrust leicht mit Olivenöl bestreichen und nach Belieben würzen",
+     "Folie auf ein Backblech legen und die Hühnerbrust im Backofen bei 200° knapp 20 Minuten „auf den Punkt“ garen"
+    ]
+   }
+  },
+  {
+   "id": "de-kartoffelpfanne-forelle",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "송어 감자 꼬투리완두 팬 볶음",
+   "summary_ko": "깍둑썬 감자를 양파와 익히고 생선, 꼬투리완두, 꿀, 아몬드를 넣어 한 팬에 만드는 요리예요.",
+   "servings": 2,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "양파",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "해바라기유 또는 카놀라유",
+     "amount": "2큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "감자",
+     "amount": "큰 것 6개",
+     "note": "깍둑썰어서",
+     "group": null
+    },
+    {
+     "name": "송어 또는 대구류(세이스)",
+     "amount": "2토막",
+     "note": "냉동도 되지만 생물이 가장 좋아요",
+     "group": null
+    },
+    {
+     "name": "꼬투리완두",
+     "amount": "한 줌",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "꿀",
+     "amount": "1큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "구운 아몬드",
+     "amount": "1큰술",
+     "note": "다져서",
+     "group": null
+    },
+    {
+     "name": "고춧가루(칠리)",
+     "amount": "칼끝으로 2번",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "양파를 기름에 살짝 볶아요.",
+    "깍둑썬 감자를 넣고 5분 익혀요.",
+    "토막 낸 생선을 넣고 뚜껑을 덮어 약 1분 더 익혀요.",
+    "꼬투리완두를 넣어 뜨거워지면 꿀, 다진 아몬드, 칠리를 넣어요.",
+    "소금으로 간을 맞춰요."
+   ],
+   "tips": [],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Kartoffelpfanne_mit_Forelle_und_Erbsenschoten",
+   "attribution": "Wikibooks 「Kochbuch/ Kartoffelpfanne mit Forelle und Erbsenschoten」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Kartoffelpfanne_mit_Forelle_und_Erbsenschoten&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Kartoffelpfanne mit Forelle und Erbsenschoten",
+    "ingredients": [
+     "1 Zwiebel",
+     "2 Esslöffel Sonnenblumen- oder Rapsöl",
+     "6 große Kartoffeln",
+     "2 Stück Forelle oder Seelachs (tiefgekühlt), am besten frisch",
+     "1 Hand Erbsenschoten",
+     "1 Esslöffel Honig",
+     "1 Esslöffel gehackte, geröstete Mandeln",
+     "2 Messerspitzen Chili",
+     "Salz"
+    ],
+    "steps": [
+     "Die Zwiebel mit dem Öl leicht anschwitzen. Die in Würfel geschnittenen Kartoffeln hinzufügen und 5 min dünsten.",
+     "Dann den in Stücke geschnitten Fisch hinzufügen und ca 1 min weiter dünsten (Deckel drauf!!!). Dann die Erbsenschoten dazu, heiß werden lassen und dann den Honig, die gehackten Mandeln und den Chili hinzufügen. Mit Salz abschmecken."
+    ]
+   }
+  },
+  {
+   "id": "de-kirschenmichel",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "키르셴미헬(슈바벤식 체리 빵 푸딩)",
+   "summary_ko": "묵은 빵을 달걀 우유에 적셔 체리나 사과, 자두와 켜켜이 담아 구운 슈바벤 지방의 디저트예요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "BAKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "묵은 작은 빵(브뢰첸) 또는 러스크",
+     "amount": "8개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "우유",
+     "amount": "약 750ml",
+     "note": "빵이 마른 정도에 따라",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "1꼬집",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "레몬 껍질",
+     "amount": "약간",
+     "note": "갈아서",
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "60~80g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "2~3개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "즙 많은 사과 또는 검붉은 체리, 자두",
+     "amount": "750g~1kg",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "건포도",
+     "amount": "50g",
+     "note": "사과를 쓸 때",
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "30g",
+     "note": "굽기용",
+     "group": null
+    }
+   ],
+   "steps": [
+    "빵을 얇게 썰어요.",
+    "우유, 소금, 간 레몬 껍질, 설탕, 달걀을 잘 풀어 썬 빵에 붓고 스며들게 둬요.",
+    "사과는 껍질을 벗겨 얇게 썰고, 체리나 자두는 잘 씻어 물기를 빼요. 건포도는 씻어 뜨거운 물을 부었다가 물기를 빼요.",
+    "기름 바른 오븐 그릇에 적신 빵과 과일(원하면 건포도도)을 번갈아 켜켜이 담고 맨 위는 빵으로 덮어요. 아니면 빵 반죽과 과일을 섞어 담아도 돼요.",
+    "남은 달걀 우유를 붓고 버터를 조금씩 떼어 올려요.",
+    "예열한 200°C 오븐에서 30~45분 구워요."
+   ],
+   "tips": [],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Kirschenmichel",
+   "attribution": "Wikibooks 「Kochbuch/ Kirschenmichel」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Kirschenmichel&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Kirschenmichel",
+    "ingredients": [
+     "8 alte Brötchen oder Zwieback",
+     "etwa ¾l Milch (je nach Alter der Semmeln)",
+     "1 Prise Salz",
+     "Zitronenschale",
+     "60-80g Zucker",
+     "2-3 Eier",
+     "¾-1kg saftige Äpfel oder dunkle Kirschen, Zwetschgen",
+     "50g Rosinen (bei Äpfeln)",
+     "zum Backen: 30g Butter"
+    ],
+    "steps": [
+     "Brötchen in Scheiben schneiden",
+     "Milch, Salz, abgeriebene Zitronenschale, Zucker und Eier gut verschlagen, über geschnittene Brötchen gießen, durchziehen lassen.",
+     "Äpfel schälen, in feine Scheiben schneiden oder Kirschen bzw. Zwetschgen gut waschen, abtropfen lassen, Rosinen waschen, brühen, abtropfen lassen.",
+     "In gefettete Auflaufform abwechselnd eine Lage eingeweichte Brötchen, eine Lage vorbereitetes Obst und evtl. Weinbeeren geben, oberste Lage Brötchen; oder Brötchenmasse mit Obst gemischt einfüllen.",
+     "Rest der Eiermilch darüber gießen, mit Butterflocken belegen, in vorgeheizter Röhre (200°C) etwa ½-¾ Stunde backen."
+    ]
+   }
+  },
+  {
+   "id": "de-krautspaetzle",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "크라우트슈패츨레(자우어크라우트 치즈 슈패츨레)",
+   "summary_ko": "알고이와 슈바벤 지방의 가정식으로, 슈패츨레 사이에 치즈와 베이컨 넣은 자우어크라우트를 켜켜이 넣고 볶은 양파를 올려요.",
+   "servings": null,
+   "course": "NOODLE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "밀가루",
+     "amount": "1kg",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "10개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "육두구",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "적당량",
+     "note": "조리법에 나옴",
+     "group": null
+    },
+    {
+     "name": "향이 진한 베르크케제(산악 치즈)",
+     "amount": "적당량",
+     "note": "갈아서",
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "베이컨",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "자우어크라우트",
+     "amount": "1캔",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "후추",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "밀가루에 달걀, 소금, 육두구, 물을 넣고 끈기 있는 반죽을 만들어 약 30분 쉬게 해요.",
+    "양파를 썰어 노릇하게 볶아요.",
+    "자우어크라우트를 냄비에 데우고, 베이컨을 볶아 자우어크라우트에 섞어요.",
+    "큰 냄비에 물을 끓여요. 반죽을 슈패츨레 강판이나 체로 조금씩 끓는 물에 밀어 넣어요.",
+    "떠오르는 슈패츨레를 거름망 국자로 건져 볼에 담아요.",
+    "슈패츨레 켜 사이사이에 간 치즈와 자우어크라우트를 뿌려요.",
+    "내기 전에 볶은 양파를 올리고, 소금과 후추로 간을 맞춰요."
+   ],
+   "tips": [
+    "초록 샐러드를 곁들이면 좋아요.",
+    "치즈 슈패츨레(케스슈패츨레)를 먹고 남은 것으로 만들기도 해요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Krautspätzle",
+   "attribution": "Wikibooks 「Kochbuch/ Krautspätzle」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Krautspätzle&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Krautspätzle",
+    "ingredients": [
+     "1 kg Mehl",
+     "10 Eier",
+     "Salz",
+     "Muskat",
+     "Würziger Bergkäse",
+     "Zwiebeln",
+     "Speck",
+     "1 Dose Sauerkraut"
+    ],
+    "steps": [
+     "Das Mehl mit den Eiern, Salz und Muskat und Wasser einen zähflüssigen Teig kneten und ca. 30 min. ruhen lassen.",
+     "Nun die Zwiebeln schneiden und goldbraun anbraten.",
+     "Das Sauerkraut in einem Topf erhitzen und den Speck anbraten und unter das Sauerkraut geben.",
+     "Einen Topf mit Wasser aufsetzen und das Wasser zum Kochen bringen. Den Teig nach und nach über ein Knöpfle-Hobel oder -Sieb in das kochende Wasser drücken. Die aufsteigenden Spätzle mit einem Schaumkelle in eine Schüssel abschöpfen.",
+     "Zwischen die Spätzlelagen den geriebenen Käse und das Sauerkraut streuen. Vor dem Servieren die Spätzle noch mit den geschmorten Zwiebeln garnieren. Nach Belieben mit Pfeffer und Salz abschmecken."
+    ]
+   }
+  },
+  {
+   "id": "de-koelscher-kaviar",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "쾰셔 카비아(쾰른식 블러드소시지 안주)",
+   "summary_ko": "쾰른 지방 음식으로, 익힌 블러드소시지(플뢴츠)를 잘게 썰어 양파와 호밀빵, 버터와 함께 내요.",
+   "servings": null,
+   "course": "SIDE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "익힌 블러드소시지(플뢴츠)",
+     "amount": "200g",
+     "note": "좋은 것으로",
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "호밀빵(뢰겔헨)",
+     "amount": "1개",
+     "note": "쾰른식 작은 호밀빵",
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "적당량",
+     "note": "빵에 바를 만큼",
+     "group": null
+    }
+   ],
+   "steps": [
+    "블러드소시지 껍질을 벗기고 아주 작게 깍둑썰어요.",
+    "양파 껍질을 벗겨 얇게 링으로 썰어요.",
+    "블러드소시지와 양파를 접시에 담고 호밀빵, 버터와 함께 내요."
+   ],
+   "tips": [],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Kölscher_Kaviar",
+   "attribution": "Wikibooks 「Kochbuch/ Kölscher Kaviar」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Kölscher_Kaviar&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Kölscher Kaviar",
+    "ingredients": [
+     "200 g gute Flönz (gekochte Blutwurst)",
+     "1 Zwiebel",
+     "1 Röggelchen",
+     "Butter zum Bestreichen"
+    ],
+    "steps": [
+     "Die Blutwurst häuten und in sehr kleine Würfel schneiden. Die Zwiebel schälen und in dünne Ringe schneiden. Blutwurst und Zwiebelringe auf einem Teller anrichten. Mit dem Röggelchen und der Butter servieren."
+    ]
+   }
+  },
+  {
+   "id": "de-neujahrshoernchen-ostfriesland",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "노이야르스회른헨(동프리지아식 새해 와플 콘)",
+   "summary_ko": "북독일, 특히 동프리지아에서 새해 첫날 먹는 얇은 와플을 콘 모양으로 만 과자예요. 이 판은 동프리지아식 각설탕(클룬체스) 반죽이에요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "BAKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "클룬체스(굵은 얼음설탕)",
+     "amount": "500g",
+     "note": "일반 설탕으로 바꿔도 돼요",
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "1L",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "250g",
+     "note": "원문 1/2 Pfund",
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "3개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "밀가루",
+     "amount": "500g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "카다멈, 계피, 아니스",
+     "amount": "취향껏",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "클룬체스, 물 1L, 버터를 데워 설탕과 버터를 녹여요.",
+    "식힌 뒤 달걀 3개와 밀가루 500g을 넣고 섞어 반죽해요.",
+    "카다멈, 계피, 아니스로 취향껏 향을 내요.",
+    "반죽을 하룻밤 서늘한 곳에 둬요.",
+    "아주 얇은 와플을 굽는 전용 틀에 구워요. 반죽은 아주 묽어야 하니 필요하면 설탕물로 늘려요."
+   ],
+   "tips": [
+    "새해에는 콘 모양으로 말아 생크림을 채워 먹어요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Neujahrshörnchen",
+   "attribution": "Wikibooks 「Kochbuch/ Neujahrshörnchen」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Neujahrshörnchen&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Noch ein Rezept für den Waffelteig aus Ostfriesland",
+    "ingredients": [
+     "500g Kluntjes (alternativ kann auch Zucker genommen werden)",
+     "1 Ltr Wasser",
+     "1/2 Pfund Butter",
+     "3 Eiern",
+     "500 g Mehl",
+     "Als Gewürze: Kardamom, Zimt und Anis nach Belieben."
+    ],
+    "steps": [
+     "500g Kluntjes (alternativ kann auch Zucker genommen werden), 1 Ltr Wasser und 1/2 Pfund Butter erwärmen, so dass die Kluntjes und die Butter schmelzen.",
+     "Abkühlen lassen. Dann mit 3 Eiern und 500 g Mehl zu einem Teig verrühren.",
+     "Als Gewürze: Kardamom, Zimt und Anis nach Belieben.",
+     "Der Teig muss dann über Nacht kühl stehen.",
+     "Wichtig: Die Waffeln werden in speziellen Eisen gebacken, die sehr sehr dünne Waffeln erzeugen. Der Teig muss besonders dünn sein, also ggf. mit Zuckerwasser verlängern."
+    ]
+   }
+  },
+  {
+   "id": "de-neujahrskuchen-muensterland",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "노이야르스쿠헨(뮌스터란트식 새해 와플 콘)",
+   "summary_ko": "뮌스터란트 지방의 새해 과자로, 갈색 얼음설탕 반죽을 아주 얇게 구워 콘 모양으로 말고 생크림을 채워요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "BAKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "갈색 얼음설탕(칸디스)",
+     "amount": "500g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "1L",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "400g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "3개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "밀가루",
+     "amount": "650g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "생크림",
+     "amount": "적당량",
+     "note": "채움용, 조리법에 나옴",
+     "group": null
+    }
+   ],
+   "steps": [
+    "냄비에 따뜻한 물을 담아 불에 올리고 얼음설탕을 녹여요.",
+    "볼에 버터와 달걀을 넣고 거품이 일도록 저은 뒤 밀가루를 넣어요.",
+    "설탕물을 따뜻할 때 반죽에 부어 섞어요.",
+    "콘 와플 틀에 반죽을 아주 얇게 구워요.",
+    "구운 와플을 콘 모양으로 말고, 나중에 생크림을 채워요."
+   ],
+   "tips": [],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Neujahrshörnchen",
+   "attribution": "Wikibooks 「Kochbuch/ Neujahrshörnchen」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Neujahrshörnchen&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Rezept für Neujahrskuchen aus dem Münsterland",
+    "ingredients": [
+     "500g brauner Kandis",
+     "1 Ltr Wasser",
+     "400g Butter",
+     "3 Eier",
+     "650g Mehl"
+    ],
+    "steps": [
+     "Kandis in warmen Wasser auflösen (Topf auf der Herdplatte).",
+     "Butter und Eier in einer Schüssel schaumig rühren, dann Mehl dazugeben. Das Kandiswasser wird warm in den Teig eingerührt.",
+     "Der Teig wird im Hörncheneisen hauchdünn gebacken und dann zu Hörnchen gedreht, die später mit Sahne gefüllt werden."
+    ]
+   }
+  },
+  {
+   "id": "de-nonnenfuerzchen",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "논넨퓌르츠헨(슈바벤식 슈 반죽 튀김 과자)",
+   "summary_ko": "슈바벤과 알고이에서 사육제 때 즐겨 먹는 과자로, 슈 반죽을 작게 떠서 튀기고 설탕을 묻혀요.",
+   "servings": 4,
+   "course": "DESSERT",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "소금",
+     "amount": "1꼬집",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "250ml",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "슈거파우더",
+     "amount": "25g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "버터 또는 마가린",
+     "amount": "50g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "전분",
+     "amount": "25g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "레몬 껍질",
+     "amount": "레몬 1개분",
+     "note": "왁스 처리 안 한 레몬, 갈아서",
+     "group": null
+    },
+    {
+     "name": "밀가루",
+     "amount": "125g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "4개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "튀김용 식물성 기름",
+     "amount": "2kg",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "굵은 설탕",
+     "amount": "50g",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "물에 소금, 슈거파우더, 버터를 넣고 끓여요.",
+    "냄비를 불에서 내려 밀가루, 전분, 레몬 껍질을 넣고 저어요.",
+    "다시 불에 올려 반죽이 한 덩어리로 뭉칠 때까지 저어요.",
+    "반죽을 볼에 옮기고 바로 달걀 1개를 넣어 힘껏 저어요.",
+    "반죽을 조금 식힌 뒤 남은 달걀을 하나씩 넣으며 저어요.",
+    "튀김기에 기름을 180°C로 데워요.",
+    "작은술 2개로(중간중간 뜨거운 물에 담가 가며) 반죽을 작은 공 모양으로 떠서 하나씩 넣고 약 3분, 노릇하게 튀겨요.",
+    "거름망 국자로 건져 키친타월에 기름을 빼요.",
+    "뜨거울 때 설탕에 굴려 바로 내요."
+   ],
+   "tips": [],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Nonnenfürzchen",
+   "attribution": "Wikibooks 「Kochbuch/ Nonnenfürzchen」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Nonnenfürzchen&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Nonnenfürzchen",
+    "ingredients": [
+     "1 Prise Salz",
+     "250 ml Wasser",
+     "25 g Puderzucker",
+     "50 g Butter oder Margarine",
+     "25 g Stärke",
+     "abgeriebene Schale einer unbehandelten Zitrone",
+     "125 g Mehl",
+     "4 Eier",
+     "2 kg Pflanzenfett zum Ausbacken",
+     "50 g grober Zucker"
+    ],
+    "steps": [
+     "Das Wasser mit dem Salz, dem Puderzucker und dem Fett aufkochen. Den Topf von der Feuerstelle nehmen und das Mehl mit Stärke und Zitronenschale hineinrühren. Den Topf zurück auf den Herd stellen und die Masse so lange rühren, bis sich ein Kloß gebildet hat. Zu dem Teig, in eine Schüssel, sofort 1 Ei geben und kräftig rühren. Den Teig etwas auskühlen lassen, dann nacheinander die restlichen Eier unterrühren. Das Fett in einer Friteuse auf 180 °C erhitzen. Mit Hilfe von 2 Teelöffeln (zwischendrin immer wieder in heißes Wasser tauchen) vom Teig kleine Kugeln abstechen und nacheinander im heißen Fett ca. 3 Minuten goldbraun backen. Das Gebäck mit einem Schaumlöffel herausnehmen und auf Küchenkrepp abtropfen lassen. Noch heiß im Zucker wenden und servieren."
+    ]
+   }
+  },
+  {
+   "id": "de-potthucke",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "포트후케(자우어란트식 감자 소시지 오븐 구이)",
+   "summary_ko": "자우어란트 지방의 감자 요리로, 간 감자 반죽에 훈제 소시지와 베이컨을 넣어 오븐에 구워요. 예전에는 서민 음식이었어요.",
+   "servings": 5,
+   "course": "MAIN",
+   "category": "BAKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "감자",
+     "amount": "1.4kg",
+     "note": "2.5L 오븐 그릇 기준",
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "3개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "밀가루",
+     "amount": "150g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "훈제 삼겹 베이컨",
+     "amount": "50g",
+     "note": "잘게 깍둑썰어서",
+     "group": null
+    },
+    {
+     "name": "훈제 메트부르스트(소시지)",
+     "amount": "4개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "4작은술",
+     "note": "원문 4 Tl.",
+     "group": null
+    },
+    {
+     "name": "후추·육두구",
+     "amount": "취향껏",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "적당량",
+     "note": "그릇에 바를 만큼, 조리법에 나옴",
+     "group": null
+    }
+   ],
+   "steps": [
+    "감자와 양파 껍질을 벗겨 강판에 갈아요. 달걀과 밀가루를 넣고 섞어요.",
+    "감자 반죽을 소금, 후추, 육두구로 간하고, 잘게 썬 메트부르스트를 넣어 섞어요.",
+    "오븐 그릇에 버터를 꼭 발라요. 안 바르면 바닥에 눌어붙어요.",
+    "감자 반죽을 담아요. 소시지 조각이 튀어나오면 눌러 넣어요(밖에 나오면 딱딱해져요).",
+    "잘게 썬 베이컨을 위에 뿌려요.",
+    "예열한 오븐에서 200°C 위아래 열로 90~110분 구워요. 반죽 높이(약 4~8cm)에 따라 시간이 달라요."
+   ],
+   "tips": [
+    "그대로 먹거나, 조금 식혀 2cm 두께로 썰어 팬에 양면을 바삭하게 구워 먹어요.",
+    "하루 전에 만들어 두었다가 썰어 구우면 더 맛있어요. 남은 것은 냉동해도 돼요.",
+    "소시지를 통째로 넣으면 썰었을 때 단면이 보기 좋아요. 소시지 대신 베이컨을 두 배로 넣어도 돼요.",
+    "반죽이 조금 부푸니 그릇을 가득 채우지 말고 2cm쯤 남겨요.",
+    "10인분이면 재료와 그릇(5L)을 두 배로, 15인분이면 세 배(7L)로 해요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Potthucke",
+   "attribution": "Wikibooks 「Kochbuch/ Potthucke」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Potthucke&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Potthucke",
+    "ingredients": [
+     "2,5l Größe der ofenfesten Form",
+     "1,4kg Kartoffeln",
+     "3 Eier",
+     "2 Zwiebeln",
+     "150g Mehl",
+     "50g geräucherter durchwachsener Speck",
+     "4 Mettwürstchen/geräucherte Mettenden",
+     "4 Tl. Salz",
+     "Pfeffer und Muskatnuss nach Geschmack"
+    ],
+    "steps": [
+     "Kartoffeln und Zwiebeln schälen und reiben. Eier und Mehl zugeben und vermengen.",
+     "Den Kartoffelteig mit Salz, Pfeffer und Muskatnuss würzen, kleingeschnittene Mettwurst zugeben und vermengen.",
+     "Eine ofenfeste Form mit Butter einfetten. (Nicht vergessen, sonst gibt es im wörtlichen Sinne Potthucke!) Kartoffelteig hinein füllen.",
+     "Wenn Mettwurststückchen herausstehen, untertauchen. Sie werden sonst hart. Kleingewürfelten durchwachsenen Speck darüber streuen.",
+     "Im vorgeheizten Backofen bei 200 Grad Celsius, Ober- und Unterhitze ca. 90-110 Minuten backen. Je nach Höhe der Form/des Teiges. (ca. 4-8 cm Höhe)"
+    ]
+   }
+  },
+  {
+   "id": "de-rheinische-muscheln",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "라인식 홍합찜",
+   "summary_ko": "홍합을 라인 지방식으로 뿌리채소, 화이트 와인, 향신료와 함께 쪄요.",
+   "servings": null,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "홍합",
+     "amount": "2kg",
+     "note": "원문 4 Pfund",
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "중간 크기 4~5개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "리크(서양 대파)",
+     "amount": "1대",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "셀러리악",
+     "amount": "1/2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "당근",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "150ml",
+     "note": "원문 1 Tasse",
+     "group": null
+    },
+    {
+     "name": "화이트 와인",
+     "amount": "150ml",
+     "note": "원문 1 Tasse",
+     "group": null
+    },
+    {
+     "name": "굵은 후추",
+     "amount": "2큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "월계수 잎",
+     "amount": "1~2장",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "정향",
+     "amount": "2~3개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "1/2작은술 조금 못 되게",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "양파는 링으로, 나머지 채소는 얇게 썰어요.",
+    "홍합을 흐르는 찬물에 깨끗이 씻어요. 입이 벌어져 있고 톡톡 두드려도 닫히지 않는 것은 골라내요. 꼭 닫힌 홍합만 써요. 열린 홍합은 이미 죽어 상했을 수 있고 심한 식중독을 일으킬 수 있어요.",
+    "큰 냄비에 모두 넣고, 양파 일부는 홍합 위에 올려요.",
+    "뚜껑을 덮고 위의 양파가 익고 홍합이 모두 입을 열 때까지 6~10분 끓여요.",
+    "익힌 뒤에도 닫혀 있는 홍합은 억지로 열지 말고 버려요.",
+    "국물, 뿌리채소와 함께 우묵한 접시에 담아요."
+   ],
+   "tips": [
+    "빈 홍합 껍데기를 집게처럼 써서 살과 채소를 집어 먹어요.",
+    "버터를 바르고 소금을 뿌린 흑빵이나 품퍼니켈을 곁들여요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Rheinische_Muscheln",
+   "attribution": "Wikibooks 「Kochbuch/ Rheinische Muscheln」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Rheinische_Muscheln&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Rheinische Muscheln",
+    "ingredients": [
+     "4 Pfund Miesmuscheln",
+     "4-5 mittelgroße Zwiebeln",
+     "eine Stange Lauch",
+     "1/2 Sellerieknolle",
+     "2 Karotten",
+     "1 Tasse Wasser",
+     "1 Tasse Weißwein",
+     "2 Eßl. groben Pfeffer",
+     "1-2 Lorbeerblätter",
+     "2-3 Gewürznelken",
+     "knapp 1/2 Tl. Salz"
+    ],
+    "steps": [
+     "Die Zwiebeln in Ringe und das restliche Gemüse in Scheibchen schneiden.",
+     "Die Muscheln unter fließendem kalten Wasser gründlich reinigen. Alle Muscheln, die nicht geschlossen sind und sich auch nach einigem klopfen nicht schließen aussortieren. Wichtig ist, das nur geschlossene Muscheln verwendet werden. Offene Muscheln sind bereits tot und können verdorben sein, was eine gefährliche Vergiftung zur Folge haben kann.",
+     "Alles in einen großen Topf werfen, einen Teil der Zwiebeln oben auf die Muscheln und bei geschlossenem Deckel köcheln, bis die Zwiebeln oben gar sind, bzw. alle Muscheln geöffnet sind. Dies dauert ca. 6-10 Minuten.",
+     "Auf tiefen Tellern mit dem Sud und dem Wurzelgemüse servieren. Eine leere Muschelschale als Pinzette benutzen um das Muschelfleisch und das Gemüse zu greifen.",
+     "Nach dem Kochen noch geschlossene Muscheln nicht gewaltsam öffnen, sondern aussortieren und wegwerfen."
+    ]
+   }
+  },
+  {
+   "id": "de-schmalznudeln",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "슈말츠누델른(바이에른식 효모 튀김 과자)",
+   "summary_ko": "전통 튀김 과자로, 예전에는 돼지기름에 튀겼어요. 버터기름을 섞어 튀기면 향이 더 좋아져요.",
+   "servings": null,
+   "course": "DESSERT",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "밀가루",
+     "amount": "250g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "생이스트",
+     "amount": "1/2개(약 21g)",
+     "note": "원문 ½ Würfel",
+     "group": null
+    },
+    {
+     "name": "미지근한 우유",
+     "amount": "약간",
+     "note": "조리법에서는 4큰술",
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "2큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "50g",
+     "note": "녹여서",
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "2개",
+     "note": "노른자와 흰자 나눠서",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "1꼬집",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "건포도",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "덧밀가루",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "튀김용 기름",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "계피 설탕",
+     "amount": "적당량",
+     "note": "뿌리기용",
+     "group": null
+    }
+   ],
+   "steps": [
+    "도구와 재료는 되도록 모두 실온에 둬요.",
+    "볼에 밀가루를 곱게 체 쳐 담고 가운데를 우묵하게 파서 이스트를 부숴 넣어요.",
+    "미지근한 우유 4큰술을 넣어요. 너무 뜨거우면 이스트가 죽으니 주의해요. 원문에는 여기에 '1~2작은술을 더 섞는다'고만 되어 있어요.",
+    "볼 가장자리 밀가루는 건드리지 않게 가운데만 섞어 사전 반죽을 만들어요.",
+    "따뜻한 곳에서 데운 행주를 덮고 두 배로 부풀 때까지 둬요.",
+    "그사이 노른자와 버터를 거품이 일 때까지 젓고 소금을 조금 넣어요.",
+    "부푼 반죽과 노른자 버터를 합치고 밀가루를 섞어요. 반죽이 볼에서 떨어지고 기포가 생길 때까지 볼 안에서 쳐 대요.",
+    "건포도와 단단히 거품 낸 흰자를 살살 섞고, 다시 두 배로 부풀 때까지 발효해요.",
+    "숟가락으로 반죽을 작게 떼어 밀가루 뿌린 나무 도마에 올리고, 행주를 덮어 따뜻한 곳에서 약 30분 발효해요.",
+    "뜨거운 기름에 넣고 한 번 뒤집어 튀겨요.",
+    "기름을 잘 빼고 계피 설탕을 뿌려 바로 내요."
+   ],
+   "tips": [],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Schmalznudeln",
+   "attribution": "Wikibooks 「Kochbuch/ Schmalznudeln」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Schmalznudeln&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Schmalznudeln",
+    "ingredients": [
+     "250 g Mehl",
+     "½ Würfel Hefe",
+     "ein wenig lauwarme Milch",
+     "2 Esslöffel Zucker",
+     "50 g Butter, (geschmolzen)",
+     "2 Eier, (getrennt)",
+     "eine Prise Salz",
+     "Rosinen",
+     "Mehl, für die Arbeitsfläche",
+     "Fett, zum Frittieren",
+     "Zimtzucker, zum Bestäuben"
+    ],
+    "steps": [
+     "Alle Kochutensilien und auch die kompletten Zutaten sollten nach Möglichkeit Zimmertemperatur haben. In eine Schüssel das Mehl fein einsieben und in der Mitte eine Mulde bilden um hier die Hefe einzubröckeln. Zudem noch 4 EL lauwarmer Milch hinzufügen. Zum Ansetzen der Hefe sollte die Flüssigkeit nicht zu warm sein, denn sonst wird die Hefe abgetötet. Zusätzlich werden noch 1-2 Teelöffel angerührt. Es sollte aber so angerührt werden, dass das Mehl am Rand der Schüssel nicht berührt wird. Den angerührten Teig nennt man Vorteig. Diesen Teig an einer warmen Stelle mit einem vorgewärmten Küchentuch bedecken bis der Teig das doppelte seiner ursprünglichen Größe hat.",
+     "In der Zwischenzeit bis der Teig gegangen ist nehme man ein Eigelb und verrühre dies mit Butter, solange bis es schaumig wird. Eine kleine Prise Salz zufügen.",
+     "Den gegangenen Teig und die angerührte schaumige Masse zusammenfügen und mit etwas Mehl vermengen. Den Teig so lange in der Schüssel schlagen bis er sich von dieser löst und Blasen wirft.",
+     "Jetzt die Rosinen und das steif geschlagene Eiweiß unterheben und den Teig erneut gehen lassen, bis er seine Größe verdoppelt hat.",
+     "Hat der Teig seine gewünschte Größe erreicht trennt man mit Hilfe eines Löffels kleine Nudeln ab, die man dann auf ein bestäubtes Holzbrett legt. Die abgestochenen Nudeln mit einem Küchentuch bedecken und an einer warmen Stelle ca. 30 Minuten lang gehen lassen.",
+     "Die Nudeln anschließend in heißem Fett ausbacken und dabei einmal umdrehen. Anschließend die Nudeln gut abtropfen lassen und mit etwas Zimtzucker bestreuen und sofort servieren."
+    ]
+   }
+  },
+  {
+   "id": "de-sonneberger-kloesse",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "조네베르크식 감자 경단(조네베르거 클뢰세)",
+   "summary_ko": "튀링겐 조네베르크 지방의 감자 경단이에요. 생감자 간 것에 끓는 감자죽을 부어 반죽하는 조네베르크 집안 방식(루처)의 레시피예요.",
+   "servings": 4,
+   "course": "SIDE",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "감자",
+     "amount": "4kg",
+     "note": "껍질 벗겨서",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "40g",
+     "note": "20g은 감자죽에",
+     "group": null
+    },
+    {
+     "name": "감자 전분",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "약 1L",
+     "note": "감자죽용(조리 과정에 나옴)",
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "4L",
+     "note": "경단 익힘용(조리 과정에 나옴)",
+     "group": null
+    }
+   ],
+   "steps": [
+    "껍질 벗긴 감자의 약 3분의 2를 깍둑썰어 물 약 1L에 소금 20g을 넣고 묽은 감자죽이 되도록 푹 끓여요. 눌어붙지 않게 주의해요.",
+    "나머지 껍질 벗긴 감자는 차갑거나 미지근한 물을 조금 담은 그릇에 대고 강판에 갈아요. 감자가 붉은 갈색으로 변하지 않도록 빨리 갈아요.",
+    "간 생감자를 면포나, 더 좋게는 질기고 촘촘한 면 주머니에 담아요. 주머니째 잠깐 물에 적신 뒤 손으로 꽉 비틀어 짜고, 감자 압착기로 물기를 완전히 짜내요. 짜낸 물을 받아 두면 바닥에 감자 전분이 가라앉아요.",
+    "물기를 뺀 가루 같은 간 감자를 주머니에서 꺼내 넉넉한 그릇에 담고 손으로 살살 풀어요. 이때 감자죽은 이미 끓는 상태로 준비돼 있어야 해요. 오래 기다리면 간 감자가 변색해 반죽이 회색이 돼요(맛은 그대로예요).",
+    "그릇의 간 감자에 펄펄 끓는 감자죽을 두세 번에 나눠 부어 데치고, 크고 튼튼한 거품기로 저으며 쳐서 쭉 늘어나고 그릇 벽에서 떨어지는, 간 감자 알갱이가 없는 반죽을 만들어요. 젓는 동안 소금으로 간을 더 맞춰도 돼요.",
+    "전분을 넣어요. 필요하면 반죽에서 쩝쩝 소리가 날 때까지 감자 전분을 조금 더 넣어요. 다 된 반죽은 부드럽고 약간 끈적이며 모양을 잡기 좋아요.",
+    "경단을 빚어 뜨겁지만 절대 끓지 않는 물 4L가 담긴 큰 냄비에 넣고 약한 불에서 10분 동안 익혀요.",
+    "소스를 넉넉히 곁들여 내요."
+   ],
+   "tips": [
+    "이 분량은 4~5명이 먹기에 알맞아요.",
+    "감자죽이 충분히 뜨겁지 않으면 반죽에 간 감자 알갱이가 남아요.",
+    "남은 경단은 식혀서 썰어 팬에 구워 다른 끼니로 먹어요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Sonneberger_Klöße",
+   "attribution": "Wikibooks 「Kochbuch/ Sonneberger Klöße」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Sonneberger_Klöße&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Sonneberger Klöße nach Sonneberger Hausrezept (Rutscher)",
+    "ingredients": [
+     "4 kg Kartoffeln, 40 g Salz, Kartoffelstärke."
+    ],
+    "steps": [
+     "Ungefähr zwei Drittel der geschälten Kartoffeln in Würfel schneiden und in ca. 1 l Wasser unter Zugabe von 20 g Salz zu einem flüssigen Kartoffelbrei verkochen (Nicht anbrennen lassen!). Die restlichen geschälten Kartoffeln in eine Schüssel mit etwas kaltem bis lauwarmem Wasser reiben (Das Reiben muss schnell erfolgen, damit die Kartoffeln sich nicht rotbraun verfärben!). Die geriebenen rohen Kartoffeln in ein Leinentuch oder besser in ein reißfestes feinporiges Leinensäckchen geben. Das gefüllte Säckchen kurz wässern, von Hand gut auswringen und danach mit der Kloßpresse das Wasser vollständig auspressen. (Wer das Wasser auffängt, erhält die sich darin niederschlagende Karoffelstärke.)",
+     "Die trockenen, mehlartigen Kartoffelreiber dem Säckchen entnehmen, in eine geräumige Schüssel geben und von Hand etwas auflockern. (Der flüssige Kartoffelbrei sollte jetzt schon kochend zur Weiterverarbeitung bereitstehen, da sich bei einer längeren Wartezeit die Reiber verfärben und der spätere Kloßteig - ohne an Geschmack zu verlieren - grau und unansehnlich wird!)",
+     "Die Reiber in der Schüssel mit dem flüssigen, kochendheißen Kartoffelbrei übergießen, das heißt in zwei bis drei Etappen brühen, und alles mit einem großen, stabilen Quirl verrühren und schlagen bis ein sich ziehender und sich von der Schüsselwand lösender, reiberfreier Kloßteig vorliegt. Während des Rührens und Schlagens kann der Kloßteig mit Salz noch nachgewürzt und abgeschmeckt werden. Jetzt die Stärke zugeben. Gegebenenfalls etwas extra Kartoffelstärke zugeben, bis der Teig hörbar schmatzt. Der fertige Teig ist weich, leicht klebrig, gut formbar und schmeckt schon sehr gut. (War der Kartoffelbrei zum Brühen nicht heiß genug, dann finden sich im Kloßteig noch Reiberreste und der Sonneberger Experte wendet sich mit Grausen ab!)",
+     "Die Klöße in einen großen Topf mit 4 l heißem, keinesfalls kochendem Wasser einlegen und bei leichter Hitze 10 Minuten ziehen lassen. Anschließend mit viel Soße servieren. Die Kloßmenge sollte für vier bis fünf Personen ausreichen. Bleiben ausnahmsweise mal Klöße übrig, dann werden sie später kalt in Scheiben geschnitten und in der Pfanne geröstet zu einer neuen Mahlzeit gereicht."
+    ]
+   }
+  },
+  {
+   "id": "de-struwen",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "슈트루벤(베스트팔렌식 건포도 이스트 반죽 부침)",
+   "summary_ko": "건포도를 넣은 이스트 반죽을 한 숟가락씩 기름에 부친 베스트팔렌 음식이에요. 뮌스터란트에서 성금요일에 전통적으로 먹어요.",
+   "servings": 10,
+   "course": "MAIN",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "밀가루",
+     "amount": "2kg",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "달걀",
+     "amount": "10개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "우유",
+     "amount": "1L",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "이스트",
+     "amount": "3봉지(60g)",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "건포도",
+     "amount": "600g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "식용유",
+     "amount": "적당량",
+     "note": "부침용(조리 과정에 나옴)",
+     "group": null
+    }
+   ],
+   "steps": [
+    "재료를 모두 써서 이스트 반죽을 만들어요.",
+    "반죽을 따뜻한 곳에 1시간 두어 부풀려요.",
+    "반죽을 1큰술 크기씩 떠서 뜨거운 기름을 두른 팬에 넣고 양면을 노릇하게 부쳐요.",
+    "조린 배를 곁들여 내요."
+   ],
+   "tips": [
+    "반죽할 때는 먼저 밀가루와 달걀을 매끄럽게 치댄 다음 우유를 조금씩 넣으면서 계속 매끄럽게 저어요. 건포도는 맨 마지막에 섞어요.",
+    "슈트루벤은 꽤 퍽퍽해서 콩포트나 과일을 꼭 곁들여요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Struwen",
+   "attribution": "Wikibooks 「Kochbuch/ Struwen」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Struwen&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Westfälischer Struwen",
+    "ingredients": [
+     "2 kg Mehl",
+     "10 Eier",
+     "1l Milch",
+     "3 Päckchen Hefe (60g)",
+     "600g Rosinen"
+    ],
+    "steps": [
+     "Einen Hefeteig aus den angegebenen Zutaten herstellen. Den Teig eine Stunde an einem warmen Ort gehen lassen. Portionen von einer Esslöffelgröße in einer Pfanne mit heißem Öl von beiden Seiten goldbraun backen.",
+     "Mit eingekochten Birnen als Beilage servieren."
+    ]
+   }
+  },
+  {
+   "id": "de-westfaelische-goetterspeise-1",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "베스트팔렌식 괴터슈파이제 I(품퍼니켈 사과 생크림 디저트)",
+   "summary_ko": "간 품퍼니켈(베스트팔렌 호밀 통곡 빵)과 헤이즐넛, 마카롱 부스러기를 휘핑크림에 섞은 베스트팔렌 전통 디저트예요.",
+   "servings": 6,
+   "course": "DESSERT",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "사과",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "생크림",
+     "amount": "500ml",
+     "note": "휘핑용",
+     "group": null
+    },
+    {
+     "name": "슈거파우더",
+     "amount": "30g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "품퍼니켈",
+     "amount": "100g",
+     "note": "갈아서",
+     "group": null
+    },
+    {
+     "name": "헤이즐넛",
+     "amount": "75g",
+     "note": "갈아서",
+     "group": null
+    },
+    {
+     "name": "마카롱(아몬드 머랭 과자)",
+     "amount": "100g",
+     "note": "부숴서",
+     "group": null
+    },
+    {
+     "name": "체리",
+     "amount": "24개",
+     "note": "씨 빼서",
+     "group": null
+    }
+   ],
+   "steps": [
+    "사과는 껍질을 벗기고 4등분해 씨 부분을 도려내요. 얇게 썰어 아주 적은 물에 익힌 뒤 체에 밭쳐 물기를 빼요.",
+    "생크림에 슈거파우더를 넣고 단단하게 휘핑해요. 간 품퍼니켈, 헤이즐넛, 마카롱 부스러기를 넣고 살살 섞어요.",
+    "유리 그릇에 담고 체리로 장식해요.",
+    "내기 전에 냉장고에 1시간 이상 넣어 아주 차갑게 해요."
+   ],
+   "tips": [
+    "품퍼니켈은 거칠게 간 호밀로 만든 베스트팔렌 전통 통곡 빵이에요. 베스트팔렌식 괴터슈파이제에는 어느 레시피든 품퍼니켈이 들어가요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Westfälische_Götterspeise",
+   "attribution": "Wikibooks 「Kochbuch/ Westfälische Götterspeise」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Westfälische_Götterspeise&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Westfälische Götterspeise I",
+    "ingredients": [
+     "2 Äpfel",
+     "1/2 Liter Schlagsahne",
+     "30 g Puderzucker",
+     "100 g Pumpernickel, gerieben",
+     "75 g Haselnüsse, gerieben",
+     "100 g Makronen, zerbröselt",
+     "24 Kirschen, entsteint"
+    ],
+    "steps": [
+     "Die Äpfel schälen, vierteln, Kerngehäuse entfernen. Äpfel dann in dünne Scheiben schneiden und in sehr wenig Wasser garen, dann in einem Sieb abtropfen lassen.",
+     "Die Sahne mit dem Puderzucker fest schlagen. Den geriebenen Pumpernickel, die Nüsse und die Makronenbrösel unterheben.",
+     "Die Masse in einer Glasschüssel anrichten und mit Kirschen garnieren.",
+     "Die westfälische Götterspeise vor dem Servieren für mindestens 1 Stunde in den Kühlschrank stellen und ganz kalt werden lassen."
+    ]
+   }
+  },
+  {
+   "id": "de-westfaelische-goetterspeise-2",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "베스트팔렌식 괴터슈파이제 II(럼 품퍼니켈 베리 크바르크 디저트)",
+   "summary_ko": "럼을 뿌린 품퍼니켈 위에 베리 콩포트와 바닐라·레몬 크바르크 크림을 얹은 베스트팔렌식 차가운 디저트예요.",
+   "servings": 4,
+   "course": "DESSERT",
+   "category": "COOKING",
+   "adultOnly": true,
+   "ingredients": [
+    {
+     "name": "품퍼니켈",
+     "amount": "250g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "럼",
+     "amount": "40ml",
+     "note": "원문 4cl",
+     "group": null
+    },
+    {
+     "name": "숲 베리 과일 소스",
+     "amount": "250ml",
+     "note": "병제품",
+     "group": null
+    },
+    {
+     "name": "레몬즙",
+     "amount": "2큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "냉동 믹스 베리",
+     "amount": "500g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "저지방 크바르크",
+     "amount": "500g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "바닐라 빈",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "레몬",
+     "amount": "1개",
+     "note": "왁스 처리 안 한 것",
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "3큰술",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "생크림",
+     "amount": "1L",
+     "note": "휘핑용",
+     "group": null
+    }
+   ],
+   "steps": [
+    "품퍼니켈을 유리 그릇에 아주 곱게 부숴 넣고 럼을 뿌린 뒤 덮어 둬요.",
+    "과일 소스에 레몬즙을 넣고 데운 다음, 베리를 넣어 가장 약한 불에서 해동해요. 절대 끓이지 않아요. 콩포트를 식혀요.",
+    "크바르크에 긁어낸 바닐라 씨, 간 레몬 껍질, 설탕을 넣고 섞어요. 생크림을 단단하게 휘핑해 크바르크에 살살 섞어요.",
+    "품퍼니켈 위에 베리를 올리고 크바르크 크림을 부어요.",
+    "낼 때까지 차갑게 둬요."
+   ],
+   "tips": [
+    "되도록 차갑게 해서 내요.",
+    "럼을 익히지 않고 그대로 써서 알코올이 남아요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Westfälische_Götterspeise",
+   "attribution": "Wikibooks 「Kochbuch/ Westfälische Götterspeise」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Westfälische_Götterspeise&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Westfälische Götterspeise II",
+    "ingredients": [
+     "250 g Pumpernickel",
+     "4 cl Rum",
+     "250 ml Waldbeerensoße (Glas)",
+     "2 EL Zitronensaft",
+     "500 g gemischte TK-Beerenfrüchte",
+     "500 g Magerquark",
+     "1 Vanilleschote",
+     "1 unbehandelte Zitrone",
+     "3 EL Zucker",
+     "1 Liter Schlagsahne"
+    ],
+    "steps": [
+     "Den Pumpernickel sehr fein in eine Glasschale bröseln, mit dem Rum beträufeln und zudecken.",
+     "Fruchtsoße mit dem Zitronensaft erwärmen, die Beeren darin auf Stufe 1 oder Automatik-Kochstelle 4 - 5 auftauen, aber auf keinen Fall kochen lassen. Das Kompott abkühlen lassen.",
+     "Den Quark mit ausgekratztem Vanillemark, abgeriebene Zitronenschale und Zucker verrühren. Sahne steif schlagen und unter den Quark ziehen.",
+     "Beeren auf den Pumpernickel geben und mit der Quarkmasse begießen.",
+     "Quarkspeise bis zum Servieren kalt stellen."
+    ]
+   }
+  },
+  {
+   "id": "de-westfaelisches-blindhuhn-1",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "베스트팔렌식 블린트훈 I(흰강낭콩 베이컨 과일 채소 스튜)",
+   "summary_ko": "흰강낭콩, 당근, 감자, 베이컨에 사과와 배를 넣어 끓이는 베스트팔렌 지방의 한 냄비 스튜예요.",
+   "servings": 4,
+   "course": "SOUP",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "흰강낭콩",
+     "amount": "250g",
+     "note": "말린 것",
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "1.5L",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "삼겹 베이컨",
+     "amount": "300g",
+     "note": "덩어리",
+     "group": null
+    },
+    {
+     "name": "그린빈",
+     "amount": "300g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "감자",
+     "amount": "300g",
+     "note": "삶아도 잘 부서지지 않는 품종",
+     "group": null
+    },
+    {
+     "name": "신맛 나는 사과",
+     "amount": "250g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "배",
+     "amount": "250g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "당근",
+     "amount": "적당량",
+     "note": "원문 재료 목록엔 없고 조리 과정에만 나옴",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "흰 후추",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "한 꼬집",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "식초",
+     "amount": "약간",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "파슬리",
+     "amount": "1단",
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    "전날 저녁 흰강낭콩을 씻어 찬물 1.5L에 하룻밤 불려요.",
+    "다음 날 콩을 불린 물째로 90분 동안 끓여요.",
+    "끓이기 시작하고 30분이 지나면 베이컨을 덩어리째 넣고 끝까지 함께 끓여요.",
+    "그동안 당근을 다듬고 씻어 동그랗게 썰고, 그린빈은 다듬어 꺾어 두고, 감자는 껍질을 벗기고 씻어 깍둑썰어 둬요.",
+    "사과와 배는 4등분해 껍질을 벗기고 씨 부분을 도려내요.",
+    "콩을 60분 끓였으면 당근, 그린빈, 감자, 사과, 배를 넣고 소금, 후추, 설탕으로 간한 뒤 남은 30분 동안 함께 익혀요.",
+    "다 익으면 베이컨을 꺼내 썰어요. 필요하면 식초를 조금 넣어 간을 맞추고, 큰 그릇에 옮겨 담아 베이컨 조각을 올려요.",
+    "마지막으로 다진 파슬리를 뿌려요."
+   ],
+   "tips": [
+    "파슬리 대신 세이보리(보넨크라우트) 잎을 뿌려도 돼요."
+   ],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Westfälisches_Blindhuhn",
+   "attribution": "Wikibooks 「Kochbuch/ Westfälisches Blindhuhn」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Westfälisches_Blindhuhn&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Westfälisches Blindhuhn I",
+    "ingredients": [
+     "250 g Weiße Bohnen",
+     "1 1/2 Liter Wasser",
+     "300 g Durchwachsener Speck",
+     "300 g Grüne Bohnen",
+     "300 g Kartoffeln,vorwiegend festkochend",
+     "250 g Säuerliche Äpfel",
+     "250 g Birnen",
+     "Salz",
+     "Weißer Pfeffer",
+     "1 Prise Zucker",
+     "Etwas Essig",
+     "1 Bund Petersilie"
+    ],
+    "steps": [
+     "Die weißen Bohnen am Vorabend waschen und über Nacht in dem kalten Wasser einweichen. Am nächsten Tag die Bohnen in ihrem Einweichwasser gut neunzig Minuten kochen.",
+     "Nach einer Kochzeit von 30 Minuten als erstes den Speck im Stück zugeben und bis zum Schluss mitkochen lassen.",
+     "In der Zwischenzeit die Mohrrüben putzen, waschen und in Scheiben schneiden, die grünen Bohnen putzen und brechen, die Kartoffeln schälen und waschen, anschließend in Würfel schneiden. Beiseite stellen.",
+     "Anschließend die Äpfel und Birnen vierteln, schälen und die Kerngehäuse entfernen.",
+     "Wenn die Bohnen 60 Minuten gekocht haben, Mohrrüben, grüne Bohnen, Kartoffeln, Äpfel und Birnen hinzufügen und die restlichen 30 Minuten mitgaren, nachdem der ganze Eintopf noch mit Salz, Pfeffer und Zucker gewürzt wurde. Nach Ende der Garzeit den Speck herausnehmen und in Scheiben schneiden. Den Eintopf eventuell noch mit ein wenig Essig nachwürzen, zum Servieren in eine große Schüssel umfüllen und mit den Speckscheiben belegen.",
+     "Zum Schluss noch gehackte Petersilie - oder nach Geschmack auch Bohnenkrautblättchen darüberstreuen."
+    ]
+   }
+  },
+  {
+   "id": "de-westfaelisches-blindhuhn-3",
+   "sourceKey": "WIKIBOOKS_DE",
+   "country": "DE",
+   "skip": false,
+   "skipReason": null,
+   "title_ko": "베스트팔렌식 블린트훈 III(재료를 따로 익혀 합치는 콩 베이컨 스튜)",
+   "summary_ko": "흰강낭콩과 베이컨을 세이보리와 함께 삶고, 당근·그린빈·감자·배·사과를 따로 익혀 마지막에 합치는 베스트팔렌식 스튜예요.",
+   "servings": 4,
+   "course": "SOUP",
+   "category": "COOKING",
+   "adultOnly": false,
+   "ingredients": [
+    {
+     "name": "그린빈",
+     "amount": "500g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "말린 흰강낭콩",
+     "amount": "200g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "세이보리(보넨크라우트)",
+     "amount": "1단",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "당근",
+     "amount": "250g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "삼겹 베이컨",
+     "amount": "400g",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "작은 감자",
+     "amount": "4개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "요리용 배",
+     "amount": "2개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "사과",
+     "amount": "1개",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "적당량",
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "후추",
+     "amount": "적당량",
+     "note": "갓 간 것",
+     "group": null
+    }
+   ],
+   "steps": [
+    "말린 콩을 넉넉한 찬물에 하룻밤 불려요.",
+    "다음 날 콩을 세이보리, 반으로 가른 베이컨과 함께 냄비에 안쳐요. 물은 콩 위로 3cm쯤 올라오게 부어요.",
+    "물이 끓으면 소금을 조금 넣고 1시간쯤 아주 약하게 끓여요. 그때도 콩이 무르지 않으면 조금 더 끓여요.",
+    "그동안 당근을 씻어 다듬고 길게 4등분한 뒤 3cm 길이로 썰어요. 콩 냄비에 넣고 15분쯤 끓여, 익었지만 아직 씹히는 맛이 있을 때 건져요.",
+    "콩이 익으면 국물을 체에 걸러 그릇에 받아 두고, 세이보리는 버려요. 베이컨은 껍질을 잘라 내고 고기를 길쭉하게 썰어요.",
+    "그린빈을 씻어 양 끝을 자르고 2~3cm 길이로 썬 뒤, 소금을 넣고 끓는 물에 3분 데쳐 건져 찬물에 헹궈요.",
+    "감자는 껍질을 벗겨 1cm 크기로 깍둑썰어 그린빈과 함께 콩 삶은 국물에 넣고 끓으면 5분 끓여요.",
+    "그동안 배를 껍질 벗기고 씨를 빼 1cm 크기로 썰어 넣고 함께 끓여요. 사과도 같은 방법으로 손질해 넣고 콩과 감자가 무를 때까지 끓여요(처음부터 모두 합쳐 10분쯤 걸려요).",
+    "마지막으로 모든 재료를 큰 냄비에 합쳐 다시 한 번 뜨겁게 데우고 5분 동안 맛이 배게 둬요. 갓 간 후추와 필요하면 소금으로 간을 맞춰요."
+   ],
+   "tips": [],
+   "url": "https://de.wikibooks.org/wiki/Kochbuch/_Westfälisches_Blindhuhn",
+   "attribution": "Wikibooks 「Kochbuch/ Westfälisches Blindhuhn」 기여자(편집 기록: https://de.wikibooks.org/w/index.php?title=Kochbuch/_Westfälisches_Blindhuhn&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+   "original": {
+    "language": "de",
+    "title": "Westfälisches Blindhuhn III",
+    "ingredients": [
+     "500 g grüne Bohnen",
+     "200 g getrocknete weiße Bohnenkerne",
+     "1 Bund Bohnenkraut",
+     "250 g Möhren",
+     "400 g durchwachsener Speck",
+     "4 kleine Kartoffeln",
+     "2 Kochbirnen",
+     "1 Apfel",
+     "Salz",
+     "Pfeffer"
+    ],
+    "steps": [
+     "Die getrockneten Bohnen über Nacht in reichlich kaltem Wasser einweichen, am nächsten Tag diese Bohnen zusammen mit dem Bohnenkraut und dem in zwei Hälften geteilten Speck aufsetzen - das Wasser sollte ungefähr 3 cm über den Bohnen stehen.",
+     "Sobald das Wasser kocht, etwas salzen und die Bohnen etwa eine Stunde lang ganz leicht köcheln lassen, wenn sie dann noch nicht weich sind, eben noch etwas länger.",
+     "In der Zwischenzeit die Möhren waschen und putzen, längs vierteln und quer in etwa 3 cm lange Stücke schneiden und für etwa 15 Minuten mit den weißen Bohnen köcheln lassen, wenn sie gar, aber noch bissfest sind, aus dem Sud herausfischen.",
+     "Wenn die weißen Bohnen gar sind, den Sud durch ein Sieb abgießen und in einer Schüssel auffangen, Bohnenkraut wegwerfen, vom Speck die Schwarte abschneiden und das Fleisch in längliche Streifen schneiden.",
+     "Nun die grünen Bohnen waschen, an beiden Seiten die Spitzen abschneiden, dann die Bohnen in 2 bis 3 cm lange Stücke schneiden und in kochendem, gesalzenen Wasser etwa 3 Minuten blanchieren, also heftig durchkochen, dann abgießen und mit viel kaltem Wasser abschrecken.",
+     "Die Kartoffeln schälen und in etwa 1 cm große Würfel schneiden und zusammen mit den grünen Bohnen im Kochwasser der weißen Bohnen aufsetzen und zum Kochen bringen, 5 Minuten kochen lassen.",
+     "Bis dahin die Birnen schälen, entkernen und ebenfalls in Stücke von 1 cm Kantenlänge schneiden und zu den Bohnen geben, mitkochen lassen. Dann den Apfel genau wie die Birne vorbereiten und mitkochen lassen bis Bohnen und Kartoffeln weich sind (das vom Anfang dauert insgesamt etwa 10 Minuten).",
+     "Zum Schluss alle Zutaten in einem großen Topf vermischen, alles noch einmal zusammen heiß werden und 5 Minuten lang durchziehen lassen, herzhaft mit frisch gemahlenem Pfeffer und evtl. noch etwas Salz abschmecken"
+    ]
+   }
+  }
+ ]
+}
