@@ -31,6 +31,7 @@ export const SparkleIcon = (p: P) => (<svg {...base(p)}><path d="M12 3l1.8 5.2L1
 export const ShareIcon = (p: P) => (<svg {...base(p)}><circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4" /></svg>);
 export const PlayIcon = (p: P) => (<svg {...base(p)}><path d="M8 5.5v13l10-6.5z" fill="currentColor" /></svg>);
 export const ChatIcon = (p: P) => (<svg {...base(p)}><path d="M4 5h16v11H9l-5 4z" /></svg>);
+export const ListIcon = (p: P) => (<svg {...base(p)}><rect x="3" y="5" width="6" height="6" rx="1.5" /><rect x="3" y="13" width="6" height="6" rx="1.5" /><path d="M12 7h9M12 15h9" /></svg>);
 export const GridIcon = (p: P) => (<svg {...base(p)}><rect x="4" y="4" width="7" height="7" rx="2" /><rect x="13" y="4" width="7" height="7" rx="2" /><rect x="4" y="13" width="7" height="7" rx="2" /><rect x="13" y="13" width="7" height="7" rx="2" /></svg>);
 export const ArrowUpRight = (p: P) => (<svg {...base(p)}><path d="M7 17L17 7M8 7h9v9" /></svg>);
 export const FlameIcon = (p: P) => (<svg {...base(p)}><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2-4.6.3 1.6 1.2 2.6 2.2 2.6C10.6 8.6 11.2 5.5 12 3z" /></svg>);

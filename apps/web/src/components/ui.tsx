@@ -109,6 +109,49 @@ export function ChipLink({ children, href, className = "", icon }: { children: R
   );
 }
 
+/**
+ * 섹션 사이 굵은 띠(DESIGN §14.1): 화면 폭 끝까지 8px, 바깥 바탕색. 카드 대신 이 띠로 묶음을 나눈다.
+ */
+export function SectionBand({ className = "" }: { className?: string }) {
+  return <div aria-hidden className={`-mx-[18px] my-2 h-2 bg-[var(--sd-color-bg-layer-basement)] ${className}`} />;
+}
+
+/** 묶음 메뉴(DESIGN §14.4): 머리글(굵게) + 아이콘·이름 줄(높이 52, 카드 없음). 오른쪽에 숫자·배지를 둘 수 있다 */
+export function MenuList({ title, items }: { title?: string; items: { href: string; icon: ReactNode; label: string; right?: ReactNode }[] }) {
+  return (
+    <section aria-label={title} className="py-3">
+      {title && <h2 className="pb-1 pt-1 text-t5 font-bold">{title}</h2>}
+      <ul>
+        {items.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} className="sd-press -mx-2 flex min-h-[52px] items-center gap-3.5 rounded-r3 px-2 text-t5 hover:bg-[var(--sd-color-bg-transparent-pressed)]">
+              <span aria-hidden className="flex w-6 justify-center text-[19px] leading-none">{l.icon}</span>
+              <span className="min-w-0 flex-1 truncate">{l.label}</span>
+              {l.right}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** 바로가기 원 3~4개(DESIGN §14.4): 주황 옅은 원(56) 안 그림 + 아래 이름 */
+export function ShortcutRow({ items }: { items: { href: string; icon: ReactNode; label: string }[] }) {
+  return (
+    <ul className="grid py-3" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
+      {items.map((s) => (
+        <li key={s.href}>
+          <Link href={s.href} className="group flex flex-col items-center gap-2 py-1 text-t3 font-medium text-sd-fg">
+            <span aria-hidden className="sd-press-inner flex h-14 w-14 items-center justify-center rounded-full bg-sd-brand-weak text-[24px] text-sd-fg-brand">{s.icon}</span>
+            {s.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** 작은 알약(난이도·인분·별점 등) */
 export function Tag({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <span className={`glass inline-flex min-h-8 items-center gap-1 rounded-full px-3 py-0.5 text-[13px] font-semibold ${className}`}>{children}</span>;

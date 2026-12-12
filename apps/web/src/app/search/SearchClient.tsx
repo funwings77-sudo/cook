@@ -13,7 +13,7 @@ import { country, flag } from "@/lib/format";
 import { Chip, Screen, SecondaryButton, SectionTitle } from "@/components/ui";
 import { CardGridSkeleton, EmptyState, ErrorState } from "@/components/states";
 import { FeedGrid } from "@/components/FeedGrid";
-import { ChevronRight, ClockIcon, FilterIcon, FridgeIcon, MinusIcon, PlusIcon, SearchIcon, SparkleIcon, XIcon } from "@/components/Icons";
+import { ChevronRight, ClockIcon, FilterIcon, FridgeIcon, GridIcon, ListIcon, MinusIcon, PlusIcon, SearchIcon, SparkleIcon, XIcon } from "@/components/Icons";
 import { ALLERGENS, COOKING_METHODS, COURSES, DIETS, KCAL_LIMITS, MAIN_COURSES, allergenLabel, cookingMethodLabel, courseLabel, dietLabel, recipeSourceLabel } from "@/lib/labels";
 import { EstimateTag } from "@/components/v3ui";
 import { won } from "@sotdam/shared";
@@ -35,6 +35,10 @@ export function SearchClient() {
   const { user, ready } = useAuth();
 
   const [q, setQ] = useState(sp.get("q") ?? "");
+  // 결과 보기: 목록 줄(기본, DESIGN §14.2) 또는 2열 카드. 고른 것은 기기에 기억한다
+  const [layout, setLayout] = useState<"list" | "grid">("list");
+  useEffect(() => { try { if (localStorage.getItem("sotdam.searchLayout") === "grid") setLayout("grid"); } catch {} }, []);
+  function chooseLayout(l: "list" | "grid") { setLayout(l); try { localStorage.setItem("sotdam.searchLayout", l); } catch {} }
   const [mode, setMode] = useState<Mode>((sp.get("mode") as Mode) ?? null);
   const [ctry, setCtry] = useState<string | null>(sp.get("country"));
   const [maxMinutes, setMax] = useState<number | null>(sp.get("maxMinutes") ? Number(sp.get("maxMinutes")) : null);
@@ -295,8 +299,18 @@ export function SearchClient() {
         </>
       ) : results.data ? (
         <>
-          <p className="mb-3 mt-6 text-[15px] text-muted">{t("{n}개를 찾았어요", { n: results.data.total })}{servings ? " · " + t("재료비는 {n}명 기준으로 다시 계산했어요(추정)", { n: servings }) : ""}{maxKcal || sort === "KCAL_ASC" ? " · " + t("열량을 모르는 레시피는 빼거나 뒤로 보냈어요") : ""}</p>
-          <FeedGrid items={shownItems} q={dq} />
+          <div className="mb-1 mt-6 flex items-start justify-between gap-2">
+            <p className="pt-3 text-[15px] text-muted">{t("{n}개를 찾았어요", { n: results.data.total })}{servings ? " · " + t("재료비는 {n}명 기준으로 다시 계산했어요(추정)", { n: servings }) : ""}{maxKcal || sort === "KCAL_ASC" ? " · " + t("열량을 모르는 레시피는 빼거나 뒤로 보냈어요") : ""}</p>
+            <div role="group" aria-label={t("보기 방식")} className="flex shrink-0">
+              {(["list", "grid"] as const).map((l) => (
+                <button key={l} type="button" onClick={() => chooseLayout(l)} aria-pressed={layout === l} aria-label={l === "list" ? t("목록으로 보기") : t("카드로 보기")}
+                  className={`sd-press-icon flex h-12 w-12 items-center justify-center rounded-full ${layout === l ? "text-sd-fg" : "text-sd-fg-subtle"}`}>
+                  {l === "list" ? <ListIcon size={20} /> : <GridIcon size={20} />}
+                </button>
+              ))}
+            </div>
+          </div>
+          <FeedGrid items={shownItems} q={dq} layout={layout} />
           {canMore && (
             <div className="mt-5 flex flex-col items-center gap-2">
               <SecondaryButton onClick={loadMore} disabled={moreBusy} className="w-full">

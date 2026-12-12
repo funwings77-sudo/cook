@@ -149,6 +149,59 @@ export function RecipeCardView({ r, q }: { r: Card; q?: string }) {
   );
 }
 
+/**
+ * 목록 줄 레시피(DESIGN §14.2): 카드 없이 화면 폭 그대로 — 왼쪽 정사각 사진(108, 모서리 8) / 오른쪽 제목 2줄(보통 굵기)
+ * → 나라 · 난이도(옅게) → 시간(굵게, 주황) → 오른쪽 아래 별점·인증 수. 줄 사이는 가는 선(감싸는 목록이 그린다).
+ */
+export function RecipeRowView({ r, q }: { r: Card; q?: string }) {
+  const meta = [`${flag(r.country)} ${country(r.country)}`, level(r.level), r.region].filter(Boolean).join(" · ");
+  return (
+    <div className="relative">
+      <Link href={`/recipes/${r.slug}`} className="sd-press flex gap-4 py-4 pr-10">
+        <div className="relative h-[108px] w-[108px] shrink-0 overflow-hidden rounded-r2">
+          <Cover src={r.coverUrl} alt="" category={r.category} dish={r} />
+          {(r.access !== "FREE" || r.sponsor) && (
+            <div className="absolute left-1.5 top-1.5 flex flex-col items-start gap-1">
+              <AccessBadge r={r} />
+              {r.sponsor && <SponsorBadge sponsor={r.sponsor} overlay />}
+            </div>
+          )}
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <h3 className="line-clamp-2 text-t5 font-medium text-sd-fg">
+            {highlight(r.title, q)}
+            {r.verified && <span className="ml-1 inline-flex items-center align-[-2px] text-ok-soft" aria-label={t("전문가 검수")}><ShieldIcon size={13} /></span>}
+          </h3>
+          <p className="mt-0.5 truncate text-t3 text-sd-fg-subtle">{meta}</p>
+          <p className="mt-1 flex items-center gap-1 text-t5 font-bold text-sd-fg-brand"><ClockIcon size={15} /> {minutesText(r.minutes)}</p>
+          {r.haveCount !== undefined && <p className="mt-0.5 text-t3 font-semibold text-ok-soft">{t("{total}개 중 {have}개 있어요", { total: r.totalIngredients, have: r.haveCount })}</p>}
+          <p className="mt-auto flex items-center justify-end gap-2 pt-1 text-t3 text-sd-fg-muted">
+            {r.rating > 0 && <span className="inline-flex items-center gap-0.5"><StarIcon size={13} filled className="text-star" />{r.rating.toFixed(1)}</span>}
+            {(r.cookPhotoCount ?? 0) > 0 && <span>{t("인증 {n}", { n: r.cookPhotoCount })}</span>}
+            <CostText krw={r.costPerServingKrw} />
+          </p>
+        </div>
+      </Link>
+      <SaveHeart r={r} small className="absolute -right-2 top-2" />
+    </div>
+  );
+}
+
+/** 목록 줄 광고 — 줄 모양 그대로, 항상 '광고' 표기 */
+export function AdRowView({ ad, onClick }: { ad: AdSlot; onClick: (ad: AdSlot) => void }) {
+  return (
+    <button type="button" onClick={() => onClick(ad)} className="sd-press flex w-full gap-4 py-4 text-left">
+      <span className="relative block h-[108px] w-[108px] shrink-0 overflow-hidden rounded-r2">
+        <Cover src={ad.imageUrl} alt={ad.title} food={false} dish={{ title: ad.title }} />
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="line-clamp-2 text-t5 font-medium">{ad.title}</span>
+        <span className="mt-0.5 truncate text-t3 text-sd-fg-subtle">{ad.label ?? t("광고")} · {serverWord(ad.advertiser)}</span>
+      </span>
+    </button>
+  );
+}
+
 export function isAd(x: Card | AdSlot): x is AdSlot { return (x as AdSlot).kind === "AD"; }
 
 /** 피드에 섞이는 광고 카드 — 격자 카드와 같은 모양, 항상 '광고' 표기. */

@@ -15,7 +15,7 @@ import { country, flag, level, minutesText } from "@/lib/format";
 import { Cover } from "@/components/Cover";
 import { PaywallSheet } from "@/components/PaywallSheet";
 import { Sheet } from "@/components/Sheet";
-import { CheckBox, Chip, IconCircle, PrimaryButton, SecondaryButton, TimePill, TopBar } from "@/components/ui";
+import { CheckBox, Chip, IconCircle, PrimaryButton, SecondaryButton, TimePill, TopBar, buttonCls } from "@/components/ui";
 import { BackCircle } from "@/components/TopBar";
 import { AiHelperSheet, type HelperTopic } from "@/components/AiHelper";
 import { MEAL_SLOTS, langLabel, mealSlotLabel } from "@/lib/labels";
@@ -517,12 +517,8 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
 
       </div>
 
-      {/* 화면 아래 고정 '요리 시작'(하단 탭 대신, 높이 56·모서리 16) */}
-      <div className="in-col pointer-events-none fixed bottom-0 z-30 bg-gradient-to-t from-[var(--sky-bottom)] via-[var(--sky-bottom)]/90 to-transparent px-[18px] pb-4 pt-6" style={{ paddingBottom: "max(16px, env(safe-area-inset-bottom))" }}>
-        <Link href={`/recipes/${r.slug}/cook`} className="shadow-tab pointer-events-auto flex h-14 w-full items-center justify-center gap-2 rounded-[16px] bg-sage text-[17px] font-bold text-on-sage">
-          <PlayIcon size={18} /> {startLabel}
-        </Link>
-      </div>
+      {/* 화면 아래 고정 막대(DESIGN §14.3): 저장 ♡ | 세로 선 | 시간·인분(두 줄) | 오른쪽 '요리 시작'. 하단 탭 대신 */}
+      <BottomActionBar r={r} servings={servings} saved={saved} onToggleSave={toggleSave} href={`/recipes/${r.slug}/cook`} label={startLabel} />
 
       {toast && <div className="in-col pointer-events-none fixed bottom-[96px] z-40 flex justify-center px-4"><div role="status" className="anim-fade w-fit rounded-full bg-inverse px-5 py-3 text-[15px] font-semibold text-inverse-fg shadow-soft">{toast}</div></div>}
 
@@ -693,5 +689,27 @@ function Similar({ recipeId }: { recipeId: number }) {
       <h2 id="similar-title" className="mb-3 text-[18px] font-extrabold">{t("비슷한 레시피")}</h2>
       {q.loading ? <CardGridSkeleton count={2} /> : <FeedGrid items={q.data ?? []} />}
     </section>
+  );
+}
+
+/** 상세 화면 아래 고정 막대: 위 가는 선 + 바탕색 면(높이 72) */
+function BottomActionBar({ r, servings, href, label, saved, onToggleSave }: { r: RecipeDetail; servings: number; href: string; label: string; saved: boolean; onToggleSave: () => void }) {
+  return (
+    <div className="in-col fixed bottom-0 z-30 border-t border-sd-stroke bg-sd-layer" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+      <div className="flex h-[72px] items-center gap-3 px-[18px]">
+        <button type="button" onClick={onToggleSave} aria-pressed={saved} aria-label={saved ? t("{title} 저장 빼기", { title: r.title }) : t("{title} 저장하기", { title: r.title })}
+          className={`sd-press-icon -ml-3 flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${saved ? "text-sd-fg-brand" : "text-sd-fg-muted"}`}>
+          <HeartIcon size={24} filled={saved} />
+        </button>
+        <span aria-hidden className="h-8 w-px shrink-0 bg-[var(--sd-color-stroke-neutral-muted)]" />
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-t6 font-bold">{r.minutesEstimated ? t("약") + " " : ""}{minutesText(r.minutes)}</p>
+          <p className="truncate text-t3 text-sd-fg-subtle">{t("{n}인분", { n: servings })} · {level(r.level)}</p>
+        </div>
+        <Link href={href} className={buttonCls("brandSolid", "medium", "shrink-0 rounded-r2 px-5 text-t5")}>
+          <PlayIcon size={16} /> {label}
+        </Link>
+      </div>
+    </div>
   );
 }

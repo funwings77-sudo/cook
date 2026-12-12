@@ -13,11 +13,11 @@ import { useAsync } from "@/lib/hooks";
 import { readSettings, writeSettings, type LocalSettings } from "@/lib/storage";
 import { dateText } from "@/lib/format";
 import { CONSOLE_URL } from "@/lib/config";
-import { Chip, Field, Headline, IconCircle, Screen, SecondaryButton, SectionTitle, TopBar, inputCls } from "@/components/ui";
+import { Chip, Field, Headline, IconCircle, MenuList, Screen, SecondaryButton, SectionBand, SectionTitle, ShortcutRow, TopBar, inputCls } from "@/components/ui";
 import { moreLinks } from "@/components/Nav";
 import { ErrorState, LoginPrompt, Skeleton } from "@/components/states";
 import { Sheet } from "@/components/Sheet";
-import { BellIcon, XIcon } from "@/components/Icons";
+import { BellIcon, ChevronRight, XIcon } from "@/components/Icons";
 import { useUnreadCount } from "@/lib/notifications";
 import { TeamBanner } from "@/components/TeamBanner";
 
@@ -37,6 +37,7 @@ export function MeClient() {
         <TopBar back={false} title={t("나")} />
         <Headline className="mt-2" soft={t("반가워요,")} strong={t("솥담에 오셨네요")} />
         <div className="mt-6"><LoginPrompt what={t("못 먹는 재료, 구독, 성인 확인을 관리할 수 있어요")} next="/me" /></div>
+        <SectionBand className="mt-6" />
         <MoreLinks />
         <div className="mt-6"><LocalPrefs /></div>
       </Screen>
@@ -46,21 +47,34 @@ export function MeClient() {
   return (
     <Screen>
       <TopBar back={false} title={t("나")} right={<IconCircle label={t("알림")} href="/notifications"><BellIcon size={22} /></IconCircle>} />
-      <div className="glass mt-3 flex items-center gap-4 rounded-[18px] p-4 shadow-soft">
-        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-sage font-serif text-2xl font-bold text-on-sage ring-2 ring-white/10">{user.displayName.slice(0, 1)}</span>
+      {/* 프로필 줄(DESIGN §14.4): 카드 없이 원(64) + 이름 + 옅은 한 줄 */}
+      <div className="flex items-center gap-4 py-3">
+        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-sd-neutral-weak text-2xl font-bold text-sd-fg">{user.displayName.slice(0, 1)}</span>
         <div className="min-w-0 flex-1">
-          <p className="text-[13px] text-muted">{t("안녕하세요,")}</p>
-          <h1 className="truncate text-[24px] font-extrabold tracking-[-0.03em]">{t("{name}님", { name: user.displayName })}</h1>
-          <p className="text-[13px] text-muted">{user.email} · {planName[user.plan] ?? user.plan}{user.adultVerified ? ` · ${t("성인 확인 완료")}` : ""}</p>
+          <h1 className="truncate text-t8 font-bold tracking-[-0.02em]">{t("{name}님", { name: user.displayName })}</h1>
+          <p className="truncate text-t3 text-sd-fg-subtle">{user.email}{user.adultVerified ? ` · ${t("성인 확인 완료")}` : ""}</p>
         </div>
       </div>
+      {/* 구독 안내 점선 상자 */}
+      <a href="#subscription" className="sd-press flex min-h-12 items-center justify-between gap-3 rounded-r3 border border-dashed border-sd-stroke-brand px-4 py-3">
+        <span className="text-t4 font-bold text-sd-fg-brand">{planName[user.plan] ?? user.plan}</span>
+        <span className="flex min-w-0 items-center gap-1 text-t3 text-sd-fg-muted"><span className="truncate">{user.plan === "FREE" ? t("구독하면 광고 없이 모든 레시피를 볼 수 있어요") : t("구독 관리")}</span><ChevronRight size={14} /></span>
+      </a>
+      <ShortcutRow items={[
+        { href: "/me/collections", icon: "📦", label: t("레시피 박스") },
+        { href: "/shopping", icon: "🛒", label: t("장보기") },
+        { href: "/plan", icon: "🗓️", label: t("식단") },
+      ]} />
       <TeamBanner />
+      <SectionBand />
       <QuickLinks />
+      <SectionBand />
       <MoreLinks />
       {isCreator && <a href={CONSOLE_URL} className="mt-3 flex min-h-12 items-center justify-between rounded-[18px] glass px-5 font-bold">{t("크리에이터 스튜디오 열기")} <span aria-hidden>↗</span></a>}
 
+      <SectionBand className="mt-4" />
       <Preferences />
-      <SubscriptionBox />
+      <div id="subscription" className="scroll-mt-4"><SubscriptionBox /></div>
       <AdultVerification />
       <SectionTitle>{t("이 기기 설정")}</SectionTitle>
       <LocalPrefs />
@@ -73,17 +87,12 @@ export function MeClient() {
 function QuickLinks() {
   const { user } = useAuth();
   const unread = useUnreadCount(!!user);
-  const row = "flex min-h-14 items-center justify-between gap-3 px-5 font-bold";
   return (
-    <ul className="glass mt-6 divide-y divide-line rounded-[18px] shadow-soft">
-      <li>
-        <Link href="/notifications" className={row}>
-          <span className="flex items-center gap-3"><BellIcon size={20} /> {t("알림")}</span>
-          {unread > 0 ? <span className="rounded-full bg-olive px-2 text-[13px] leading-6 text-white">{t("안 읽은 알림 {n}", { n: unread > 99 ? "99+" : unread })}</span> : <span aria-hidden className="text-muted">›</span>}
-        </Link>
-      </li>
-      <li><Link href="/me/payments" className={row}><span className="flex items-center gap-3"><span aria-hidden className="w-5 text-center">🧾</span> {t("내 결제 내역")}</span><span aria-hidden className="text-muted">›</span></Link></li>
-    </ul>
+    <MenuList title={t("나의 활동")} items={[
+      { href: "/notifications", icon: <BellIcon size={20} />, label: t("알림"),
+        right: unread > 0 ? <span className="rounded-full bg-sd-brand-solid px-2 text-t3 font-bold leading-6 text-sd-fg-on-brand">{t("안 읽은 알림 {n}", { n: unread > 99 ? "99+" : unread })}</span> : undefined },
+      { href: "/me/payments", icon: "🧾", label: t("내 결제 내역") },
+    ]} />
   );
 }
 
@@ -114,16 +123,12 @@ function MoreLinks() {
   const rest = moreLinks.filter((l) => !listed.has(l.href));
   if (rest.length) groups.push({ title: t("둘러보기"), links: rest.map((l) => ({ href: l.href, emoji: l.emoji, label: t(l.label) })) });
   return (
-    <div className="mt-4 grid gap-4">
-      {groups.map((g) => (
-        <section key={g.title} aria-label={g.title}>
-          <h2 className="mb-1.5 px-1 text-[14px] font-bold text-muted">{g.title}</h2>
-          <ul className="glass grid grid-cols-2 gap-1 rounded-[18px] p-1.5 shadow-soft">
-            {g.links.map((l) => (
-              <li key={l.href}><Link href={l.href} className="flex min-h-14 items-center gap-2 rounded-[18px] px-3 text-[15px] font-semibold hover:bg-glass-strong"><span aria-hidden>{l.emoji}</span>{l.label}</Link></li>
-            ))}
-          </ul>
-        </section>
+    <div>
+      {groups.map((g, i) => (
+        <div key={g.title}>
+          {i > 0 && <SectionBand />}
+          <MenuList title={g.title} items={g.links.map((l) => ({ href: l.href, icon: l.emoji, label: l.label }))} />
+        </div>
       ))}
     </div>
   );
