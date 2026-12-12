@@ -10,6 +10,7 @@ import { CONSOLE_URL } from "@/lib/config";
 import { Field, PrimaryButton, Screen, inputCls } from "@/components/ui";
 import { safeNext } from "../login/LoginForm";
 import { PageHead } from "@/components/v3ui";
+import { SnsLogin } from "@/components/SnsLogin";
 import { t } from "@sotdam/shared";
 
 export function SignupForm() {
@@ -43,6 +44,7 @@ export function SignupForm() {
         {err && <p role="alert" className="text-[15px] font-semibold">{err}</p>}
         <PrimaryButton type="submit" disabled={busy}>{busy ? t("만드는 중…") : t("가입하기")}</PrimaryButton>
       </form>
+      <SnsLogin next={next} />
 
       <div className="mt-8 rounded-[18px] bg-stone p-5">
         <p className="font-bold">{t("레시피를 올리거나 가게를 운영해요?")}</p>

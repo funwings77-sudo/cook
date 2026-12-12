@@ -56,6 +56,9 @@ sotdam:
     instant-web-checkout: false
   web-base-url: ${SOTDAM_WEB_URL}
   files-base-url: ${SOTDAM_FILES_URL}
+  oauth:
+    # 운영: 화면과 같은 도메인의 /api/v1 로 돌아온다
+    callback-base: ${SOTDAM_OAUTH_CALLBACK_BASE:${SOTDAM_WEB_URL}}
   pg:
     dev-gateway: false
   revenuecat:

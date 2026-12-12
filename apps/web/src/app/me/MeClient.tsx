@@ -52,7 +52,7 @@ export function MeClient() {
         <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-sd-neutral-weak text-2xl font-bold text-sd-fg">{user.displayName.slice(0, 1)}</span>
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-t8 font-bold tracking-[-0.02em]">{t("{name}님", { name: user.displayName })}</h1>
-          <p className="truncate text-t3 text-sd-fg-subtle">{user.email}{user.adultVerified ? ` · ${t("성인 확인 완료")}` : ""}</p>
+          <p className="truncate text-t3 text-sd-fg-subtle">{user.email.endsWith("@sns.sotdam.invalid") ? t("SNS 간편 로그인 계정") : user.email}{user.adultVerified ? ` · ${t("성인 확인 완료")}` : ""}</p>
         </div>
       </div>
       {/* 구독 안내 점선 상자 */}

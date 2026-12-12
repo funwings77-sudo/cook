@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { t } from "@sotdam/shared";
-import { errorMessage } from "@/lib/api";
-import { login, signup } from "@/lib/session";
-import { PrimaryButton, TextButton } from "@/ui/Button";
+import { api, errorMessage } from "@/lib/api";
+import { login, loginWithSns, signup } from "@/lib/session";
+import { PrimaryButton, SecondaryButton, TextButton } from "@/ui/Button";
 import { Screen } from "@/ui/Screen";
 import { Text } from "@/ui/Text";
 import { fonts, glass, radius, size, usePalette } from "@/ui/theme";
@@ -19,6 +19,24 @@ export default function Login() {
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+
+  // SNS 간편 로그인: 서버에 키가 있는 서비스만
+  const [sns, setSns] = useState<string[]>([]);
+  const [snsBusy, setSnsBusy] = useState<string | null>(null);
+  useEffect(() => {
+    api.auth.oauthProviders().then(setSns).catch(() => setSns([]));
+  }, []);
+  const snsLogin = async (provider: string) => {
+    setSnsBusy(provider);
+    setErr(null);
+    try {
+      if ((await loginWithSns(provider)) === "ok") router.back();
+    } catch (e) {
+      setErr(errorMessage(e));
+    } finally {
+      setSnsBusy(null);
+    }
+  };
 
   const valid = /\S+@\S+\.\S+/.test(email) && password.length >= 8 && (mode === "login" || name.trim().length > 0);
   const submit = async () => {
@@ -77,12 +95,35 @@ export default function Login() {
               {err}
             </Text>
           ) : null}
+          {sns.filter((k) => SNS_NAMES[k]).length > 0 ? (
+            <View style={{ gap: 10, marginTop: 8 }} accessibilityLabel={t("간편 로그인")}>
+              <Text variant="caption" color={p.muted} style={{ textAlign: "center" }}>
+                {t("간편 로그인")}
+              </Text>
+              {sns.filter((k) => SNS_NAMES[k]).map((k) => (
+                <SecondaryButton
+                  key={k}
+                  label={snsBusy === k ? t("이동하는 중…") : SNS_NAMES[k]()}
+                  onPress={() => void snsLogin(k)}
+                  disabled={snsBusy !== null}
+                />
+              ))}
+            </View>
+          ) : null}
           <TextButton label={mode === "login" ? t("처음이에요 — 가입하기") : t("이미 계정이 있어요 — 로그인")} onPress={() => setMode(mode === "login" ? "signup" : "login")} />
         </View>
       </Screen>
     </KeyboardAvoidingView>
   );
 }
+
+/** 서비스 버튼 글자(상표 로고는 쓰지 않는다). */
+const SNS_NAMES: Record<string, () => string> = {
+  kakao: () => t("카카오로 계속하기"),
+  naver: () => t("네이버로 계속하기"),
+  google: () => t("Google로 계속하기"),
+  line: () => t("LINE으로 계속하기"),
+};
 
 const styles = StyleSheet.create({
   input: { minHeight: size.buttonH, borderRadius: radius.small, paddingHorizontal: 16, fontSize: 16, fontFamily: fonts.regular },

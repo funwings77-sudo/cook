@@ -1,4 +1,8 @@
 import { router } from "expo-router";
+import * as Crypto from "expo-crypto";
+import * as WebBrowser from "expo-web-browser";
+import { t } from "@sotdam/shared";
+import { API_URL } from "./config";
 import type { AuthResponse, User } from "@sotdam/shared";
 import { api, errorKind, setApiToken } from "./api";
 import { keys, tokenStore } from "./storage";
@@ -75,6 +79,38 @@ async function afterAuth(res: AuthResponse) {
 
 export async function login(email: string, password: string) {
   await afterAuth(await api.auth.login({ email, password }));
+}
+
+/** SNS 간편 로그인(카카오 · 네이버 · 구글 · LINE): 서버가 연 로그인 화면을 앱 안 브라우저로 띄우고,
+ *  sotdam://auth?code=… 로 돌아오면 이 기기만 아는 verifier 와 함께 로그인 토큰으로 바꾼다.
+ *  돌려주는 값: "ok" · "cancelled", 그 밖의 실패는 Error. */
+export async function loginWithSns(provider: string): Promise<"ok" | "cancelled"> {
+  const verifier = b64url(Crypto.getRandomBytes(32));
+  const challenge = (await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, verifier, { encoding: Crypto.CryptoEncoding.BASE64 }))
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const q = `client=app&challenge=${encodeURIComponent(challenge)}`;
+  const res = await WebBrowser.openAuthSessionAsync(`${API_URL}/auth/oauth/${provider}/start?${q}`, SNS_RETURN);
+  if (res.type !== "success") return "cancelled";
+  const params = new URL(res.url.replace(/^sotdam:\/\//, "https://app.local/")).searchParams;
+  const code = params.get("code");
+  const error = params.get("error");
+  if (error === "cancelled") return "cancelled";
+  if (!code) throw new Error(error === "suspended" ? t("이용이 정지된 계정이에요. 고객센터에 문의해 주세요.") : t("SNS 로그인에 실패했어요. 잠시 뒤 다시 시도해 주세요."));
+  await afterAuth(await api.auth.oauthExchange({ code, verifier }));
+  return "ok";
+}
+
+const SNS_RETURN = "sotdam://auth";
+
+function b64url(bytes: Uint8Array): string {
+  const abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  let out = "";
+  for (let i = 0; i < bytes.length; i += 3) {
+    const n = (bytes[i] << 16) | ((bytes[i + 1] ?? 0) << 8) | (bytes[i + 2] ?? 0);
+    const chars = [abc[(n >> 18) & 63], abc[(n >> 12) & 63], abc[(n >> 6) & 63], abc[n & 63]];
+    out += chars.slice(0, Math.min(4, Math.ceil(((bytes.length - i) * 8) / 6))).join("");
+  }
+  return out;
 }
 
 export async function signup(email: string, password: string, displayName: string) {

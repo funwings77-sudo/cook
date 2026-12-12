@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/auth";
 import { errorKind, errorMessage } from "@/lib/errors";
 import { Field, PrimaryButton, Screen, inputCls } from "@/components/ui";
 import { PageHead } from "@/components/v3ui";
+import { SnsLogin } from "@/components/SnsLogin";
 import { t } from "@sotdam/shared";
 
 export function safeNext(n: string | null): string {
@@ -43,6 +44,7 @@ export function LoginForm() {
         {err && <p role="alert" className="text-[15px] font-semibold">{err}</p>}
         <PrimaryButton type="submit" disabled={busy}>{busy ? t("들어가는 중…") : t("로그인")}</PrimaryButton>
       </form>
+      <SnsLogin next={next} />
       <p className="mt-6 text-center text-[15px] text-muted">
         {t("처음이에요?")} <Link href={`/signup${next !== "/" ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-bold text-fg underline">{t("가입하기")}</Link>
       </p>

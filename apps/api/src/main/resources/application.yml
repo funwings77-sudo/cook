@@ -44,6 +44,14 @@ sotdam:
     instant-web-checkout: ${SOTDAM_INSTANT_CHECKOUT:false}
   web-base-url: ${SOTDAM_WEB_URL:http://localhost:3000}
   files-base-url: ${SOTDAM_FILES_URL:http://localhost:8080}
+  oauth:
+    # SNS 간편 로그인. 각 서비스 개발자 화면에 돌아올 주소 {callback-base}/api/v1/auth/oauth/{kakao|naver|google|line}/callback 을 등록한다.
+    # client-id 가 비어 있는 서비스는 꺼진다(버튼도 안 보인다). secret 은 서버 .env 에만 둔다.
+    callback-base: ${SOTDAM_OAUTH_CALLBACK_BASE:http://localhost:8080}
+    kakao: { client-id: "${KAKAO_REST_API_KEY:}", client-secret: "${KAKAO_CLIENT_SECRET:}" }
+    naver: { client-id: "${NAVER_CLIENT_ID:}", client-secret: "${NAVER_CLIENT_SECRET:}" }
+    google: { client-id: "${GOOGLE_CLIENT_ID:}", client-secret: "${GOOGLE_CLIENT_SECRET:}" }
+    line: { client-id: "${LINE_CHANNEL_ID:}", client-secret: "${LINE_CHANNEL_SECRET:}" }
   pg:
     # 토스페이먼츠 키(테스트 키 test_ck_/test_sk_ 또는 운영 키). 비우면 DEV 결제(실제 청구 없음)
     toss-client-key: ${TOSS_CLIENT_KEY:}

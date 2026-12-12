@@ -33,6 +33,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/v1/health").permitAll()
                 .requestMatchers(HttpMethod.POST, "/internal/backup").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/auth/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/auth/oauth/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/billing/webhooks/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/home", "/api/v1/recipes", "/api/v1/recipes/*",
                         "/api/v1/billing/plans", "/api/v1/classes", "/api/v1/classes/*", "/api/v1/experiences",

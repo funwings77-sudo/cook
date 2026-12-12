@@ -61,6 +61,10 @@ export function createApi(opts: ClientOptions) {
     auth: {
       signup: (b: { email: string; password: string; displayName: string; asRole?: "CREATOR" | "BUSINESS" }) => post<AuthResponse>("/auth/signup", b),
       login: (b: { email: string; password: string }) => post<AuthResponse>("/auth/login", b),
+      /** SNS 간편 로그인: 켜진 서비스(kakao · naver · google · line) */
+      oauthProviders: () => get<string[]>("/auth/oauth/providers"),
+      /** SNS 로그인에서 돌아온 일회용 code 를, 시작할 때 만든 verifier 로 로그인 토큰과 바꾼다 */
+      oauthExchange: (b: { code: string; verifier: string }) => post<AuthResponse>("/auth/oauth/exchange", b),
       me: () => get<User>("/me"),
       verifyAdult: (b: { birthDate: string; name: string }) => post<User>("/me/adult-verification", b),
       preferences: (b: Partial<Pick<User, "avoidIngredients" | "unit">>) => put<User>("/me/preferences", b),

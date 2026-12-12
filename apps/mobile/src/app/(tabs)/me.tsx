@@ -102,7 +102,7 @@ export default function Me() {
       {/* DESIGN.md 14.4: 프로필 줄 → 구독 점선 상자 → 바로가기 원 → 띠로 나눈 묶음 메뉴 */}
       <View>
         {user ? (
-          <ProfileRow initial={user.displayName.slice(0, 1)} title={t("{name}님", { name: user.displayName })} sub={user.email} />
+          <ProfileRow initial={user.displayName.slice(0, 1)} title={t("{name}님", { name: user.displayName })} sub={user.email.endsWith("@sns.sotdam.invalid") ? t("SNS 간편 로그인 계정") : user.email} />
         ) : (
           <ProfileRow title={t("로그인 · 가입")} sub={t("로그인하지 않아도 쓸 수 있어요")} onPress={() => requireLogin(t("로그인하면 저장한 레시피가 계정에 남아요."))} />
         )}
