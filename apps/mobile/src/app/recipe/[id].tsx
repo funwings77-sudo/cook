@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Linking, Pressable, ScrollView, Share, StyleSheet, View, useWindowDimensions } from "react-native";
+import { Linking, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -17,6 +17,7 @@ import { MealAddSheet } from "@/features/recipe/RecipeV6";
 import { IngredientGuidesCard, RecipePairingsCard, RecipeToolsCard } from "@/features/recipe/RecipeV4";
 import { CouponChips, SponsorBadge } from "@/ui/V4";
 import { CollectionSheet } from "@/features/CollectionSheet";
+import { ShareSheet, recipeWebUrl } from "@/features/ShareSheet";
 import { ReportSheet } from "@/features/ReportSheet";
 import { RecipeBadges } from "@/ui/Badges";
 import { Chip } from "@/ui/Chip";
@@ -172,9 +173,11 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
     router.push({ pathname: "/cook/[id]", params: { id: String(r.id), servings: String(servings) } });
   };
 
+  // 공유 시트(X · Facebook · 카카오톡 · LINE · Instagram · URL 복사) — 웹 주소로 공유한다(받는 사람은 앱이 없어도 열린다)
+  const [shareOpen, setShareOpen] = useState(false);
   const share = () => {
     haptic.tap();
-    Share.share({ message: `${r.title}\n${r.summary}\nsotdam://recipe/${r.id}` }).catch(() => undefined);
+    setShareOpen(true);
   };
   const heroH = Math.round(height * 0.42);
   const src = r.source;
@@ -768,6 +771,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
         </Pressable>
       </View>
 
+      <ShareSheet visible={shareOpen} onClose={() => setShareOpen(false)} url={recipeWebUrl(r.slug)} title={r.title} text={r.summary || undefined} />
       <UnlockSheet
         target={{ kind: "RECIPE", id: r.id, title: r.title, priceKrw: r.priceKrw, canBuyOne: r.access === "PAID" }}
         visible={unlock}

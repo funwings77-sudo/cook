@@ -17,6 +17,7 @@ import { PaywallSheet } from "@/components/PaywallSheet";
 import { Sheet } from "@/components/Sheet";
 import { CheckBox, Chip, IconCircle, PrimaryButton, SecondaryButton, TimePill, TopBar, buttonCls } from "@/components/ui";
 import { BackCircle } from "@/components/TopBar";
+import { ShareSheet } from "@/components/ShareSheet";
 import { AiHelperSheet, type HelperTopic } from "@/components/AiHelper";
 import { MEAL_SLOTS, langLabel, mealSlotLabel } from "@/lib/labels";
 import { CardGridSkeleton, EmptyState, ErrorState, Skeleton } from "@/components/states";
@@ -183,13 +184,16 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
   }
 
   const steps = r.locked ? r.steps.slice(0, 2) : r.steps;
-  async function share() {
-    const url = typeof window !== "undefined" ? window.location.href : "";
-    try {
-      if (navigator.share) await navigator.share({ title: r.title, url });
-      else { await navigator.clipboard.writeText(url); setToast(t("주소를 복사했어요.")); }
-    } catch { /* 공유를 닫았을 때 */ }
-  }
+  // 공유 시트(X · Facebook · 카카오톡 · LINE · Instagram · URL 복사). 주소는 쿼리 없는 레시피 주소
+  const [shareOpen, setShareOpen] = useState(false);
+  function share() { setShareOpen(true); }
+  const origin = typeof window !== "undefined" ? window.location.origin : "";
+  const shareTarget = {
+    url: `${origin}/recipes/${r.slug}`,
+    title: r.title,
+    text: r.summary || undefined,
+    imageUrl: r.coverUrl ? (r.coverUrl.startsWith("http") ? r.coverUrl : `${origin}${r.coverUrl}`) : null,
+  };
 
   const haveN = r.ingredients.filter((i) => matchesPantry(i.name, pantryItems)).length;
   const source = r.source;
@@ -533,6 +537,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
       <SubstituteSheet recipeId={r.id} ingredient={subFor} onClose={() => setSubFor(null)} />
       <CollectionsSheet open={boxOpen} onClose={() => setBoxOpen(false)} recipeId={r.id} onToast={setToast} />
       <AiHelperSheet open={helperOpen} onClose={() => setHelperOpen(false)} recipe={r} initialTopic={helperTopic} />
+      <ShareSheet open={shareOpen} onClose={() => setShareOpen(false)} target={shareTarget} onToast={setToast} />
       <PlanSheet open={planOpen} onClose={() => setPlanOpen(false)} recipe={r} servings={servings} onToast={setToast} />
     </article>
   );
