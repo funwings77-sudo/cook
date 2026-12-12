@@ -213,7 +213,10 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
           <Cover uri={r.coverUrl} category={r.category} dish={r} emojiSize={64} style={StyleSheet.absoluteFill} placeholderColor={dominant(r)} />
           <View style={[styles.topScrim, { height: insets.top + 90 }]} pointerEvents="none" />
           <View style={[styles.heroBar, { top: insets.top + 6 }]}>
-            <IconCircle icon="chevron-back" label={t("이전")} tone="scrim" onPress={goBack} />
+            <View style={{ flexDirection: "row", gap: 8 }}>
+              <IconCircle icon="chevron-back" label={t("이전")} tone="scrim" onPress={goBack} />
+              <IconCircle icon="home-outline" label={t("홈으로")} tone="scrim" onPress={() => router.navigate("/")} />
+            </View>
             <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? t("저장 취소") : t("저장")} tone="scrim" color={saved ? p.accent : "#ffffff"} onPress={toggleSave} />
           </View>
           <View style={styles.heroBadges} pointerEvents="none">

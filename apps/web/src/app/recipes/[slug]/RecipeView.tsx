@@ -21,7 +21,7 @@ import { AiHelperSheet, type HelperTopic } from "@/components/AiHelper";
 import { MEAL_SLOTS, langLabel, mealSlotLabel } from "@/lib/labels";
 import { CardGridSkeleton, EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { FeedGrid } from "@/components/FeedGrid";
-import { BulbIcon, CartIcon, ChevronDown, ChevronRight, ClockIcon, FlameIcon, HeartIcon, LockIcon, MinusIcon, PlayIcon, PlusIcon, ShareIcon, ShieldIcon, SparkleIcon, StarIcon, SwapIcon } from "@/components/Icons";
+import { BulbIcon, CartIcon, HomeIcon, ChevronDown, ChevronRight, ClockIcon, FlameIcon, HeartIcon, LockIcon, MinusIcon, PlayIcon, PlusIcon, ShareIcon, ShieldIcon, SparkleIcon, StarIcon, SwapIcon } from "@/components/Icons";
 import { ReportButton } from "@/components/ReportSheet";
 import { CollectionsSheet, NoteEditor, NutritionCard, RecipeBadges, SubstituteSheet, amountFor, canShowGrams, type UnitMode } from "./RecipeExtras";
 import { CookReviews } from "./CookReviews";
@@ -216,7 +216,10 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
         <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent" />
         <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/40 to-transparent" />
         <div className="absolute inset-x-0 top-0 flex items-center justify-between px-[18px] pt-3" style={{ paddingTop: "max(12px, env(safe-area-inset-top))" }}>
-          <BackCircle photo fallback="/" />
+          <div className="flex gap-2">
+            <BackCircle photo fallback="/" />
+            <IconCircle photo label={t("홈으로")} href="/"><HomeIcon size={21} /></IconCircle>
+          </div>
           <div className="flex gap-2">
             <IconCircle photo label={t("공유하기")} onClick={share}><ShareIcon size={21} /></IconCircle>
             <IconCircle photo label={saved ? t("저장 빼기") : t("저장하기")} pressed={saved} onClick={toggleSave} className={saved ? "text-sage" : ""}><HeartIcon size={22} filled={saved} /></IconCircle>
