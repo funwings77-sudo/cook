@@ -9,7 +9,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import * as SystemUI from "expo-system-ui";
 import { useFonts } from "expo-font";
 import { NotoSansKR_400Regular, NotoSansKR_500Medium, NotoSansKR_700Bold, NotoSansKR_800ExtraBold } from "@expo-google-fonts/noto-sans-kr";
-import { NotoSerifKR_700Bold } from "@expo-google-fonts/noto-serif-kr";
+import { NotoSerifKR_600SemiBold } from "@expo-google-fonts/noto-serif-kr";
 import { color, ember, onLocaleChange, pickLocale, setLocale, type AppLocale } from "@sotdam/shared";
 import { prefsStore } from "@/lib/prefs";
 import { hydrateOffline } from "@/lib/offline";
@@ -48,7 +48,7 @@ export default function RootLayout() {
     NotoSansKR_500Medium,
     NotoSansKR_700Bold,
     NotoSansKR_800ExtraBold,
-    NotoSerifKR_700Bold,
+    NotoSerifKR_600SemiBold,
   });
 
   useEffect(() => {

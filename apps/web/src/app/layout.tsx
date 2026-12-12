@@ -11,7 +11,7 @@ import { serverI18n, serverLocale } from "@/lib/serverLocale";
 import { brandName, ogLocale, TITLE_SEP } from "@/lib/localeShared";
 
 const sans = Noto_Sans_KR({ subsets: ["latin"], weight: ["400", "500", "700", "800"], variable: "--font-noto-sans", display: "swap" });
-const serif = Noto_Serif_KR({ subsets: ["latin"], weight: ["700"], variable: "--font-noto-serif", display: "swap" });
+const serif = Noto_Serif_KR({ subsets: ["latin"], weight: ["600"], variable: "--font-noto-serif", display: "swap" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, st } = await serverI18n();

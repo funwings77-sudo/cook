@@ -84,7 +84,7 @@ export function SecondaryButton({ children, href, onClick, disabled, type = "but
  * 누르면 안쪽 알약만 0.95로 줄어든다.
  */
 const chipCls = (selected?: boolean) =>
-  `sd-press-inner inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-t4 font-semibold ${selected ? "border-sd-stroke-brand bg-sd-brand-solid text-sd-fg-on-brand" : "border-sd-stroke text-sd-fg-muted group-hover:text-sd-fg group-active:bg-[var(--sd-color-bg-transparent-pressed)]"}`;
+  `sd-press-inner inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-t4 font-semibold ${selected ? "border-transparent bg-[var(--sd-color-bg-neutral-solid)] text-[var(--sd-color-fg-on-neutral-solid)]" : "border-sd-stroke text-sd-fg-muted group-hover:text-sd-fg group-active:bg-[var(--sd-color-bg-transparent-pressed)]"}`;
 
 export function Chip({ children, selected, onClick, className = "", icon }: { children: ReactNode; selected?: boolean; onClick?: () => void; className?: string; icon?: ReactNode }) {
   return (

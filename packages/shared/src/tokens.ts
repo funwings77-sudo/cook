@@ -30,10 +30,12 @@ export const radius = { device: 36, sheet: 28, button: 28, card: 22, chip: 20, s
 
 /** v6.1 화면 스타일(DESIGN.md 12장): 따뜻한 갈색 바탕 + 주황 강조. 11장 dine의 색을 대신한다. */
 export const ember = {
-  bg: "#1a1411", bgBottom: "#120e0c", surface: "#241c18", surface2: "#2e2520", line: "rgba(255,236,220,0.10)",
-  text: "#f6efe9", muted: "#b3a69c", faint: "#857870",
-  accent: "#f26a1b", onAccent: "#ffffff", accentSoft: "rgba(242,106,27,0.14)", star: "#f5a524",
-  sage: "#8fb07c", tomato: "#ff6b4a", backdrop: "#0a0807",
+  // v7.1 럭스(DESIGN §16): 더 깊은 따뜻한 검정 + 아이보리 + 샴페인 금빛(gold)
+  bg: "#15110e", bgBottom: "#0d0a08", surface: "#1e1915", surface2: "#29221c", line: "rgba(232,214,182,0.11)",
+  text: "#f3ece1", muted: "#b0a294", faint: "#84776b",
+  accent: "#f26a1b", onAccent: "#ffffff", accentSoft: "rgba(242,106,27,0.14)", star: "#cfae74",
+  gold: "#cfae74", ivory: "#f3ece1", onIvory: "#15110e",
+  sage: "#8fb07c", tomato: "#ff6b4a", backdrop: "#080605",
   photoPlaceholder: "#2a2018",
   appWidth: 440,
 } as const;

@@ -29,6 +29,11 @@ export type Palette = {
   accentSoft: string;
   /** 별점 */
   star: string;
+  /** 샴페인 금빛(머리말 · 고른 탭 · 단계 번호) */
+  gold: string;
+  /** 고른 칩 바탕(아이보리)과 그 위 글자 */
+  ivory: string;
+  onIvory: string;
   /** '있어요'·성공 체크(v6 sage 초록) */
   success: string;
   surface: string;
@@ -68,6 +73,9 @@ const dark: Palette = {
   onAccent: ember.onAccent,
   accentSoft: ember.accentSoft,
   star: ember.star,
+  gold: ember.gold,
+  ivory: ember.ivory,
+  onIvory: ember.onIvory,
   success: ember.sage,
   surface: ember.surface,
   surface2: ember.surface2,
@@ -149,7 +157,7 @@ export const fonts = {
   medium: "NotoSansKR_500Medium",
   bold: "NotoSansKR_700Bold",
   heavy: "NotoSansKR_800ExtraBold",
-  serif: "NotoSerifKR_700Bold",
+  serif: "NotoSerifKR_600SemiBold",
 } as const;
 
 /** 카드 그림자: 어두운 바탕에서는 아주 옅게만(테두리가 면을 나눈다). */

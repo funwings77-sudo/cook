@@ -70,7 +70,7 @@ export function SavePill({ r }: { r: Card }) {
   return (
     <button type="button" onClick={toggle} aria-pressed={saved} aria-label={saved ? t("{title} 저장 빼기", { title: r.title }) : t("{title} 저장하기", { title: r.title })}
       className="group flex min-h-12 shrink-0 items-center">
-      <span className={`sd-press-inner inline-flex h-9 items-center gap-1.5 rounded-full border border-sage px-3.5 text-[14px] font-bold ${saved ? "bg-sage text-on-sage" : "text-sage"}`}>
+      <span className={`sd-press-inner inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--sd-color-stroke-gold)] px-3.5 text-[14px] font-bold ${saved ? "bg-[var(--gold)] text-[var(--sd-color-fg-on-neutral-solid)]" : "text-[var(--gold)]"}`}>
         <HeartIcon size={15} filled={saved} /> {saved ? t("저장됨") : t("저장")}
       </span>
     </button>

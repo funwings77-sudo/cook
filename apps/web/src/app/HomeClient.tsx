@@ -77,10 +77,10 @@ export function HomeClient() {
           </span>
         </Link>
         <div className="min-w-0 flex-1 leading-tight">
-          <p className="eyebrow truncate">{name ? t("{name}님을 위한 오늘의 한 끼", { name }) : t("오늘 추천하는 한 끼")}</p>
+          <p className="eyebrow flex items-center gap-2 truncate"><span aria-hidden className="gold-rule shrink-0" />{name ? t("{name}님을 위한 오늘의 한 끼", { name }) : t("오늘 추천하는 한 끼")}</p>
           <h1 id="home-title" className="mt-1 truncate font-serif text-[28px] font-bold tracking-[-0.025em]">{t("오늘의 레시피")}</h1>
         </div>
-        <IconCircle label={t("솥담 AI에게 물어보기")} href="/ai" className="!border-0 !bg-transparent text-sage"><SparkleIcon size={22} /></IconCircle>
+        <IconCircle label={t("솥담 AI에게 물어보기")} href="/ai" className="!border-0 !bg-transparent text-[var(--gold)]"><SparkleIcon size={22} /></IconCircle>
         <IconCircle label={unread ? t("알림, 안 읽은 알림 {n}개", { n: unread }) : t("알림")} href={user ? "/notifications" : "/login?next=/notifications"} dot={unread > 0} className="!border-0 !bg-transparent"><BellIcon size={23} /></IconCircle>
       </header>
 
@@ -166,8 +166,8 @@ function FeaturedCard({ r }: { r: RecipeCard }) {
           {r.sponsor && <SponsorBadge sponsor={r.sponsor} overlay />}
         </span>
         <span className="absolute inset-x-0 bottom-0 p-5">
-          <span className="block text-[12px] font-semibold uppercase tracking-[0.16em] text-white/80">{t("오늘의 추천")}</span>
-          <span className="text-on-photo mt-2 line-clamp-2 block font-serif text-[30px] font-bold leading-[1.15] tracking-[-0.025em]">{r.title}</span>
+          <span className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--gold)]"><span aria-hidden className="gold-rule" />{t("오늘의 추천")}</span>
+          <span className="text-on-photo mt-3 line-clamp-2 block font-serif text-[32px] font-semibold leading-[1.15] tracking-[-0.025em]">{r.title}</span>
           <span className="mt-2 block truncate text-[14px] text-white/80">{oneLine(r)}</span>
         </span>
       </Link>

@@ -29,15 +29,15 @@ export const Chip = memo(function Chip({
       hitSlop={{ top: 5, bottom: 5 }}
       style={({ pressed }) => [
         styles.chip,
-        selected ? { backgroundColor: p.accent, borderColor: p.accent, borderWidth: 1 } : { backgroundColor: "transparent", borderColor: p.line, borderWidth: 1 },
+        selected ? { backgroundColor: p.ivory, borderColor: p.ivory, borderWidth: 1 } : { backgroundColor: "transparent", borderColor: p.line, borderWidth: 1 },
         press(pressed, "sm", 0.8),
       ]}
     >
       {emoji ? <Text style={styles.emoji}>{emoji}</Text> : null}
-      <Text variant="bodyBold" color={selected ? p.onAccent : p.muted} style={{ fontSize: 15 }}>
+      <Text variant="bodyBold" color={selected ? p.onIvory : p.muted} style={{ fontSize: 15 }}>
         {label}
       </Text>
-      {check && selected ? <Ionicons name="checkmark" size={18} color={p.onAccent} /> : null}
+      {check && selected ? <Ionicons name="checkmark" size={18} color={p.onIvory} /> : null}
     </Pressable>
   );
 });

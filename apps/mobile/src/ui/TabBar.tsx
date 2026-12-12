@@ -41,7 +41,7 @@ export const FloatingTabBar = memo(function FloatingTabBar({ state, emitter, nav
             }
           };
           const badge = tab.name === "me" && !!unread;
-          const fg = focused ? p.accent : p.muted;
+          const fg = focused ? p.gold : p.muted;
           return (
             <Pressable
               key={route.key}

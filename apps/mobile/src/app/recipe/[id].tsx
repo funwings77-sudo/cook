@@ -493,7 +493,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
               accessibilityLabel={`${t("{n}단계", { n: s.order })}. ${s.text}${s.timerSeconds ? `. ${t("타이머 {time}", { time: minutesLabel(Math.max(1, Math.round(s.timerSeconds / 60))) })}` : ""}. ${t("눌러서 요리 모드로")}`}
               style={({ pressed }) => [styles.stepCard, glass(p), { opacity: pressed ? 0.8 : 1 }]}
             >
-              <Text style={[styles.stepNum, { color: p.accent }]}>{String(s.order).padStart(2, "0")}</Text>
+              <Text style={[styles.stepNum, { color: p.gold }]}>{String(s.order).padStart(2, "0")}</Text>
               {s.imageUrl ? <Cover uri={s.imageUrl} category={r.category} style={styles.stepImg} rounded={12} /> : null}
               <View style={{ flex: 1, gap: 4 }}>
                 <Text variant="body">{s.text}</Text>
@@ -812,7 +812,7 @@ const styles = StyleSheet.create({
   sponsor: { flexDirection: "row", alignItems: "center", gap: 8, borderRadius: r5.pill, paddingHorizontal: 12, paddingVertical: 8, marginLeft: 46, marginBottom: 8 },
   adTag: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 6 },
   stepCard: { flexDirection: "row", alignItems: "center", gap: 12, borderRadius: r5.small, padding: 14, minHeight: 72 },
-  stepNum: { fontFamily: fonts.heavy, fontSize: 20, lineHeight: 26, minWidth: 28, alignSelf: "flex-start", marginTop: 1 },
+  stepNum: { fontFamily: fonts.serif, fontSize: 22, lineHeight: 28, minWidth: 28, alignSelf: "flex-start", marginTop: 1 },
   stepImg: { width: 56, height: 56, alignSelf: "flex-start" },
   tipCard: { flexDirection: "row", gap: 12, borderRadius: r5.small, padding: 16, alignItems: "flex-start" },
   tipImg: { width: 64, height: 64 },

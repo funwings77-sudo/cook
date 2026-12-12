@@ -402,7 +402,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
           {steps.map((s, i) => (
             <li key={s.order}>
               <Link href={`/recipes/${r.slug}/cook?step=${s.order}`} aria-label={t("{n}단계부터 요리 모드로 보기", { n: s.order })} className="card flex items-start gap-3 p-3.5 pr-2">
-                <span aria-hidden className="w-8 shrink-0 font-serif text-[22px] font-bold leading-none tabular-nums text-sage">{String(s.order).padStart(2, "0")}</span>
+                <span aria-hidden className="w-8 shrink-0 font-serif text-[22px] font-semibold leading-none tabular-nums text-[var(--gold)]">{String(s.order).padStart(2, "0")}</span>
                 {s.imageUrl && <span className="h-14 w-14 shrink-0 overflow-hidden rounded-[12px]"><Cover src={s.imageUrl} alt="" category={r.category} iconSize={20} /></span>}
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] leading-relaxed">{s.text}</span>
