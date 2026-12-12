@@ -159,6 +159,7 @@ public class PublicRecipeImporter {
             Integer n = tx.execute(s -> em.createQuery("update Recipe r set r.status = 'HIDDEN', r.rejectReason = :why where r.sourceOriginalId in :ids")
                     .setParameter("why", "공개 레시피 파일에서 빠짐(중복·변환 규칙 변경)").setParameter("ids", gone).executeUpdate());
             removed = n == null ? 0 : n;
+            com.sotdam.api.recipe.RecipeIndex.invalidate(); // 일괄 수정은 엔티티 리스너를 거치지 않는다
         }
         if (counts[0] + counts[1] + removed > 0 || candidates.count() == 0) rebuildCandidates(items);
 

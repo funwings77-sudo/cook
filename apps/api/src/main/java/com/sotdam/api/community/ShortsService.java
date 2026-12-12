@@ -66,7 +66,8 @@ public class ShortsService {
         Long vid = viewer == null ? null : viewer.getId();
         List<Item> steps = new ArrayList<>();
         Map<Long, Recipe> published = new HashMap<>();
-        List<Recipe> list = new ArrayList<>(recipes.findByStatus("PUBLISHED"));
+        // 단계 영상이 있는 공개 레시피만 읽는다(전체 레시피를 통째로 읽지 않게)
+        List<Recipe> list = new ArrayList<>(recipes.findAllById(recipes.findPublishedIdsWithLoopVideo()));
         list.sort((a, b) -> {
             int c = (b.getPublishedAt() == null ? a.getPublishedAt() == null ? 0 : -1 : a.getPublishedAt() == null ? 1 : b.getPublishedAt().compareTo(a.getPublishedAt()));
             return c != 0 ? c : Long.compare(b.getId(), a.getId());
@@ -82,7 +83,13 @@ public class ShortsService {
             }
         }
         List<Item> cookItems = new ArrayList<>();
-        for (CookLog c : cooks.findTop500ByPublicReviewTrueAndHiddenFalseAndVideoFileIdIsNotNullOrderByCookedAtDesc()) {
+        List<CookLog> cookLogs = cooks.findTop500ByPublicReviewTrueAndHiddenFalseAndVideoFileIdIsNotNullOrderByCookedAtDesc();
+        java.util.Set<Long> need = new java.util.HashSet<>();
+        for (CookLog c : cookLogs) if (!published.containsKey(c.getRecipeId())) need.add(c.getRecipeId());
+        for (Recipe r : recipes.findAllById(need)) {
+            if ("PUBLISHED".equals(r.getStatus()) && RecipeFacts.visibleTo(r, viewer)) published.put(r.getId(), r);
+        }
+        for (CookLog c : cookLogs) {
             Recipe r = published.get(c.getRecipeId());
             if (r != null) cookItems.add(new Item("COOK:" + c.getId(), "COOK", r, c, null));
         }

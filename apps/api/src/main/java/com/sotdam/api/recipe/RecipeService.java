@@ -58,6 +58,9 @@ public class RecipeService {
     private final EntitlementService entitlements;
     private final UserRepository users;
 
+    @org.springframework.beans.factory.annotation.Autowired
+    private RecipeIndex index;
+
     public RecipeService(RecipeRepository recipes, RecipeMapper mapper, EntitlementService entitlements, UserRepository users) {
         this.recipes = recipes;
         this.mapper = mapper;
@@ -161,17 +164,20 @@ public class RecipeService {
     }
 
     /** 볼 수 있는 공개 레시피 후보(성인·못 먹는 재료 필터). 수만 건이 넘으면 OpenSearch more_like_this로 옮긴다. */
-    private List<Recipe> visibleCandidates(User viewer) {
+    /** 보는 사람에게 보이는 공개 레시피 색인(성인 전용·피하는 재료 거름) — 고르기는 색인으로, 보여 줄 것만 DB 에서 읽는다 */
+    private List<RecipeIndex.Row> visibleCandidates(User viewer) {
         boolean adult = viewer != null && viewer.isAdultVerified();
-        List<String> avoid = viewer == null ? List.of() : viewer.getAvoidIngredients();
-        Specification<Recipe> spec = (root, cq, cb) -> {
-            List<Predicate> ps = new ArrayList<>();
-            ps.add(cb.equal(root.get("status"), "PUBLISHED"));
-            if (!adult) ps.add(cb.isFalse(root.get("adultOnly")));
-            for (String a : avoid) ps.add(cb.notLike(root.get("ingredientNames"), "%" + a.toLowerCase() + "%"));
-            return cb.and(ps.toArray(Predicate[]::new));
-        };
-        return recipes.findAll(spec);
+        List<String> avoid = viewer == null ? List.of() : viewer.getAvoidIngredients().stream().map(String::toLowerCase).toList();
+        return index.published().stream()
+                .filter(r -> adult || !r.adultOnly())
+                .filter(r -> avoid.stream().noneMatch(a -> r.ingredientNames().contains(a)))
+                .toList();
+    }
+
+    static java.util.Set<String> ingredientSet(String names) {
+        java.util.Set<String> out = new java.util.HashSet<>();
+        for (String x : names.split("[|]")) if (!x.isBlank()) out.add(x);
+        return out;
     }
 
     static java.util.Set<String> ingredientSet(Recipe r) {
@@ -181,6 +187,16 @@ public class RecipeService {
     }
 
     /** 재료 겹침(자카드) 60% + 같은 분류 20% + 같은 나라 10% + 같은 난이도 10% */
+    /** 재료 겹침(자카드) 60% + 같은 분류 20% + 같은 나라 10% + 같은 난이도 10% (색인 한 줄과 비교) */
+    static double similarity(Recipe a, java.util.Set<String> x, RecipeIndex.Row b) {
+        var y = ingredientSet(b.ingredientNames());
+        var inter = new java.util.HashSet<>(x); inter.retainAll(y);
+        var union = new java.util.HashSet<>(x); union.addAll(y);
+        double jac = union.isEmpty() ? 0 : (double) inter.size() / union.size();
+        return 0.6 * jac + (a.getCategory().equals(b.category()) ? 0.2 : 0) + (a.getCountry().equals(b.country()) ? 0.1 : 0)
+                + (a.getDifficulty().equals(b.difficulty()) ? 0.1 : 0);
+    }
+
     static double similarity(Recipe a, Recipe b) {
         var x = ingredientSet(a); var y = ingredientSet(b);
         var inter = new java.util.HashSet<>(x); inter.retainAll(y);
@@ -195,9 +211,13 @@ public class RecipeService {
         User viewer = viewerId == null ? null : users.findById(viewerId).orElse(null);
         List<String> pantry = viewer == null ? List.of() : viewer.getPantry();
         int n = Math.min(Math.max(size, 1), 12);
-        return visibleCandidates(viewer).stream().filter(r -> !r.getId().equals(base.getId()))
-                .sorted(Comparator.comparingDouble((Recipe r) -> similarity(base, r)).reversed().thenComparing(Recipe::getRatingSum, Comparator.reverseOrder()))
-                .limit(n).map(r -> mapper.card(r, pantry)).toList();
+        var x = ingredientSet(base);
+        record Scored(RecipeIndex.Row r, double s) {}
+        List<Long> ids = visibleCandidates(viewer).stream().filter(r -> r.id() != base.getId())
+                .map(r -> new Scored(r, similarity(base, x, r)))
+                .sorted(Comparator.comparingDouble(Scored::s).reversed().thenComparing(sc -> sc.r().ratingSum(), Comparator.reverseOrder()))
+                .limit(n).map(sc -> sc.r().id()).toList();
+        return index.load(recipes, ids).stream().map(r -> mapper.card(r, pantry)).toList();
     }
 
     /** 글자 2개 묶음(bigram) 겹침 비율(Dice) */
@@ -223,14 +243,15 @@ public class RecipeService {
         String k = q == null ? "" : q.replace(" ", "").toLowerCase();
         String kCho = Chosung.isChosungQuery(k) ? k : Chosung.of(k);
         List<String> tokens = q == null ? List.of() : java.util.Arrays.stream(q.toLowerCase().split("[ \t]+")).filter(t -> t.length() >= 1).toList();
-        List<Recipe> all = visibleCandidates(viewer);
-        record Scored(Recipe r, double s) {}
-        List<RecipeDtos.RecipeCard> hits = all.stream().map(r -> {
-            String t = r.getTitle().replace(" ", "").toLowerCase();
-            double s = dice(k, t) + 0.6 * dice(kCho, r.getTitleChosung());
-            for (String tok : tokens) if (r.getIngredientNames().contains("|" + tok) ) s += 0.4;
+        List<RecipeIndex.Row> all = visibleCandidates(viewer);
+        record Scored(RecipeIndex.Row r, double s) {}
+        List<Long> ids = all.stream().map(r -> {
+            String t = r.title().replace(" ", "").toLowerCase();
+            double s = dice(k, t) + 0.6 * dice(kCho, r.titleChosung());
+            for (String tok : tokens) if (r.ingredientNames().contains("|" + tok) ) s += 0.4;
             return new Scored(r, s);
-        }).filter(x -> x.s() >= 0.25).sorted(Comparator.comparingDouble(Scored::s).reversed()).limit(n).map(x -> mapper.card(x.r(), pantry)).toList();
+        }).filter(x -> x.s() >= 0.25).sorted(Comparator.comparingDouble(Scored::s).reversed()).limit(n).map(x -> x.r().id()).toList();
+        List<RecipeDtos.RecipeCard> hits = index.load(recipes, ids).stream().map(r -> mapper.card(r, pantry)).toList();
         if (!hits.isEmpty()) return hits;
         return search(new Query(null, null, null, null, null, null, "POPULAR", 0, n), viewerId).items();
     }

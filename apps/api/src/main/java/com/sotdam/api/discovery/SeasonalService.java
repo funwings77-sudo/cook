@@ -59,6 +59,8 @@ public class SeasonalService {
     private final GuideService guides;
 
     private final com.sotdam.api.publicdata.IngredientGuides monthGuides;
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.sotdam.api.recipe.RecipeIndex index;
 
     public SeasonalService(IngredientService ingredients, RecipeRepository recipes, RecipeMapper mapper, UserRepository users, GuideService guides,
                            com.sotdam.api.publicdata.IngredientGuides monthGuides) {
@@ -131,19 +133,21 @@ public class SeasonalService {
         boolean adult = adult(viewerId);
         Set<String> slugs = new HashSet<>();
         seasonal.forEach(i -> slugs.add(i.slug()));
-        record Hit(Recipe r, int n) {}
+        record Hit(com.sotdam.api.recipe.RecipeIndex.Row r, int n) {}
         List<Hit> hits = new ArrayList<>();
-        for (Recipe r : recipes.findByStatus("PUBLISHED")) {
-            if (r.isAdultOnly() && !adult) continue;
-            String s = r.getIngredientSlugs() == null ? "" : r.getIngredientSlugs();
+        // 가벼운 색인에서 고르고, 보여 줄 몇 개만 DB 에서 읽는다(전체 레시피를 통째로 읽지 않게)
+        for (var r : index.published()) {
+            if (r.adultOnly() && !adult) continue;
+            String s = r.ingredientSlugs();
             int n = 0;
             for (String slug : slugs) if (s.contains("|" + slug + "|")) n++;
             if (n > 0) hits.add(new Hit(r, n));
         }
         // 사진 있는 레시피 먼저(목록이 그림 표지로만 채워지지 않게), 그다음 제철 재료를 많이 쓰는 순
-        return hits.stream().sorted(Comparator.comparingInt((Hit h) -> -h.r().getHasCover()).thenComparing(Comparator.comparingInt(Hit::n).reversed())
-                        .thenComparing(h -> -h.r().rating()).thenComparing(h -> h.r().getId()))
-                .limit(limit).map(Hit::r).toList();
+        List<Long> ids = hits.stream().sorted(Comparator.comparingInt((Hit h) -> -h.r().hasCover()).thenComparing(Comparator.comparingInt(Hit::n).reversed())
+                        .thenComparing(h -> -h.r().rating()).thenComparing(h -> h.r().id()))
+                .limit(limit).map(h -> h.r().id()).toList();
+        return index.load(recipes, ids);
     }
 
     @Transactional(readOnly = true)
@@ -160,9 +164,11 @@ public class SeasonalService {
         boolean adult = viewerId != null && users.findById(viewerId).map(User::isAdultVerified).orElse(false);
         var foods = monthGuides.foodsOfMonth(m);
         var ids = monthGuides.recipeIdsOfMonth(m);
-        List<RecipeDtos.RecipeCard> monthCards = ids.isEmpty() ? List.of() : recipes.findByStatus("PUBLISHED").stream()
-                .filter(r -> r.getSourceOriginalId() != null && ids.contains(r.getSourceOriginalId()) && (adult || !r.isAdultOnly()))
-                .sorted(Comparator.comparingInt((Recipe r) -> -r.getHasCover()).thenComparing(Recipe::getSourceOriginalId)).limit(24).map(r -> mapper.card(r, null)).toList();
+        List<Long> monthIds = ids.isEmpty() ? List.of() : index.published().stream()
+                .filter(r -> r.sourceOriginalId() != null && ids.contains(r.sourceOriginalId()) && (adult || !r.adultOnly()))
+                .sorted(Comparator.comparingInt((com.sotdam.api.recipe.RecipeIndex.Row r) -> -r.hasCover()).thenComparing(com.sotdam.api.recipe.RecipeIndex.Row::sourceOriginalId))
+                .limit(24).map(com.sotdam.api.recipe.RecipeIndex.Row::id).toList();
+        List<RecipeDtos.RecipeCard> monthCards = index.load(recipes, monthIds).stream().map(r -> mapper.card(r, null)).toList();
         return new SeasonalFeed(m, terms, seasonal, cards, guides.related(words, viewerId, 6),
                 com.sotdam.api.brew.SeasonalDrinks.forMonth(m, adult), foods, monthCards,
                 foods.isEmpty() && monthCards.isEmpty() ? null : monthGuides.source());

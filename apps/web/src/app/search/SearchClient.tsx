@@ -90,13 +90,13 @@ export function SearchClient() {
     router.replace(s ? `${pathname}?${s}` : pathname, { scroll: false });
   }, [dq, mode, ctry, maxMinutes, cat, lvl, exclude, diets, allergenFree, maxCost, course, servings, region, theme, hideSponsored, method, maxKcal, source, sort, router, pathname]);
 
-  const regions = useAsync(() => api.recipes.regions(ctry ?? undefined), [ctry], ready && mode === "country" && !!ctry);
-  const countries = useAsync(() => api.recipes.countries(), [], ready && mode === "country");
+  const regions = useAsync(() => api.recipes.regions(ctry ?? undefined), [ctry], ready && mode === "country" && !!ctry, `regions:${ctry}`);
+  const countries = useAsync(() => api.recipes.countries(), [], ready && mode === "country", "countries");
   // 레시피가 있는 나라만, 많은 순(목록을 못 받으면 원래 순서로 다 보인다)
   const countryList = countries.data ? countries.data.filter((x) => x.count > 0 && (countryName[x.country] || x.country === "ZZ")).map((x) => x.country).sort((a, b) => Number(a === "ZZ") - Number(b === "ZZ")) : Object.keys(countryName);
   const countryCount = new Map((countries.data ?? []).map((x) => [x.country, x.count]));
   const countryTotal = (countries.data ?? []).reduce((n, x) => n + x.count, 0);
-  const themes = useAsync(() => api.recipes.themes(ctry ?? undefined), [ctry], ready && mode === "theme");
+  const themes = useAsync(() => api.recipes.themes(ctry ?? undefined), [ctry], ready && mode === "theme", `themes:${ctry ?? ""}`);
   const active = !!(dq || mode === "country" || ctry || region || theme || maxMinutes || cat || lvl || extraCount || (mode === "have" && have.length));
   const query: RecipeQuery & RecipeQueryV3 = {
     q: dq || undefined, country: ctry ?? undefined, maxMinutes: maxMinutes ?? undefined,

@@ -42,7 +42,7 @@ const quick = [
 export function HomeClient() {
   const { user, ready } = useAuth();
   const unread = useUnreadCount(ready && !!user);
-  const feed = useAsync(() => api.home(), [user?.id], ready);
+  const feed = useAsync(() => api.home(), [user?.id], ready, `home:${user?.id ?? ""}`);
   const [local, setLocal] = useState<CookProgress | null>(null);
   useEffect(() => setLocal(latestCookProgress()), []);
 
@@ -50,7 +50,7 @@ export function HomeClient() {
   const cat = HOME_CATS.find((c) => c.key === catKey) ?? null;
   const picks = useAsync(
     () => api.recipes.list({ sort: "VERIFIED", ...cat!.query, size: 6 }),
-    [catKey], !!cat,
+    [catKey], !!cat, `home-cat:${catKey}`,
   );
 
   const recommended = feed.data ? feed.data.recommended.filter((x): x is RecipeCard => !isAd(x)) : [];

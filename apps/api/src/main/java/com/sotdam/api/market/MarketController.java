@@ -56,6 +56,8 @@ public class MarketController {
 
     @org.springframework.beans.factory.annotation.Autowired(required = false)
     private com.sotdam.api.discovery.IngredientService ingredients;
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.sotdam.api.recipe.RecipeIndex index;
 
     public MarketController(ProductQueries productQueries, CommerceRepos.Products products, RecipeRepository recipes, RecipeMapper mapper, UserRepository users,
                             B2b.Guard guard, NotificationService notifications, BrandInsightService insights) {
@@ -97,12 +99,12 @@ public class MarketController {
         boolean adult = adult();
         Map<String, long[]> counts = new LinkedHashMap<>();
         Map<String, String[]> keys = new LinkedHashMap<>();
-        for (Recipe r : recipes.findByStatus("PUBLISHED")) {
-            if (r.getRegion() == null || r.getRegion().isBlank() || (!adult && r.isAdultOnly())) continue;
-            if (country != null && !country.isBlank() && !country.equalsIgnoreCase(r.getCountry())) continue;
-            String k = r.getCountry() + "|" + r.getRegion();
+        for (var r : index.published()) {
+            if (r.region() == null || r.region().isBlank() || (!adult && r.adultOnly())) continue;
+            if (country != null && !country.isBlank() && !country.equalsIgnoreCase(r.country())) continue;
+            String k = r.country() + "|" + r.region();
             counts.computeIfAbsent(k, x -> new long[1])[0]++;
-            keys.putIfAbsent(k, new String[]{r.getCountry(), r.getRegion()});
+            keys.putIfAbsent(k, new String[]{r.country(), r.region()});
         }
         List<RegionCount> out = new ArrayList<>();
         counts.forEach((k, v) -> out.add(new RegionCount(keys.get(k)[0], keys.get(k)[1], v[0])));
@@ -118,9 +120,9 @@ public class MarketController {
     public List<CountryCount> countries() {
         boolean adult = adult();
         Map<String, long[]> counts = new LinkedHashMap<>();
-        for (Recipe r : recipes.findByStatus("PUBLISHED")) {
-            if (r.getCountry() == null || r.getCountry().isBlank() || (!adult && r.isAdultOnly())) continue;
-            counts.computeIfAbsent(r.getCountry().toUpperCase(Locale.ROOT), x -> new long[1])[0]++;
+        for (var r : index.published()) {
+            if (r.country().isBlank() || (!adult && r.adultOnly())) continue;
+            counts.computeIfAbsent(r.country().toUpperCase(Locale.ROOT), x -> new long[1])[0]++;
         }
         List<CountryCount> out = new ArrayList<>();
         counts.forEach((k, v) -> out.add(new CountryCount(k, v[0])));
@@ -137,9 +139,9 @@ public class MarketController {
         boolean adult = adult();
         Map<String, long[]> counts = new LinkedHashMap<>();
         for (String c : com.sotdam.api.recipe.RecipeThemes.CODES) counts.put(c, new long[1]);
-        for (Recipe r : recipes.findByStatus("PUBLISHED")) {
-            if (!adult && r.isAdultOnly()) continue;
-            if (country != null && !country.isBlank() && !country.equalsIgnoreCase(r.getCountry())) continue;
+        for (var r : index.published()) {
+            if (!adult && r.adultOnly()) continue;
+            if (country != null && !country.isBlank() && !country.equalsIgnoreCase(r.country())) continue;
             for (String t : r.themeList()) { long[] c = counts.get(t); if (c != null) c[0]++; }
         }
         List<ThemeCount> out = new ArrayList<>();

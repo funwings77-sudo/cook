@@ -14,6 +14,7 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "recipes")
+@EntityListeners(RecipeIndex.Listener.class)
 @Getter
 @Setter
 public class Recipe {
