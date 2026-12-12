@@ -2,7 +2,7 @@ import { memo, type ReactNode } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, type StyleProp, type ViewStyle } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Text } from "./Text";
-import { color, glass, r5, size, usePalette } from "./theme";
+import { color, glass, r5, size, press, usePalette } from "./theme";
 
 type PrimaryProps = {
   label: string;
@@ -32,7 +32,8 @@ export const PrimaryButton = memo(function PrimaryButton({ label, onPress, disab
       onPress={onPress}
       style={({ pressed }) => [
         styles.primary,
-        { backgroundColor: bg, height: large ? size.buttonHLg : size.buttonH, opacity: disabled ? 0.45 : pressed ? 0.85 : 1 },
+        { backgroundColor: bg, height: large ? size.buttonHLg : size.buttonH, opacity: disabled ? 0.45 : 1 },
+        !disabled && press(pressed, "md"),
         style,
       ]}
     >
@@ -60,6 +61,7 @@ export const SecondaryButton = memo(function SecondaryButton({ label, onPress, i
         // fg를 직접 주는 곳은 요리 모드: 옅은 밝은 면
         fg ? { backgroundColor: pressed ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.08)", borderWidth: 1, borderColor: "rgba(255,255,255,0.14)" } : glass(p, pressed),
         { opacity: disabled ? 0.45 : 1 },
+        !disabled && press(pressed, "md"),
         style,
       ]}
     >
@@ -105,7 +107,7 @@ export function IconButton({
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
-      style={({ pressed }) => [styles.icon, bg ? { backgroundColor: bg } : glass(p), { opacity: pressed ? 0.7 : 1 }]}
+      style={({ pressed }) => [styles.icon, bg ? { backgroundColor: bg } : glass(p), press(pressed, "icon")]}
     >
       {children ?? (icon ? <Ionicons name={icon} size={22} color={fg ?? p.text} /> : null)}
     </Pressable>

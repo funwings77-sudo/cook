@@ -69,8 +69,8 @@ export function SavePill({ r }: { r: Card }) {
   const { saved, toggle } = useSaved(r);
   return (
     <button type="button" onClick={toggle} aria-pressed={saved} aria-label={saved ? t("{title} 저장 빼기", { title: r.title }) : t("{title} 저장하기", { title: r.title })}
-      className="flex min-h-12 shrink-0 items-center">
-      <span className={`inline-flex h-9 items-center gap-1.5 rounded-full border border-sage px-3.5 text-[14px] font-bold ${saved ? "bg-sage text-on-sage" : "text-sage"}`}>
+      className="group flex min-h-12 shrink-0 items-center">
+      <span className={`sd-press-inner inline-flex h-9 items-center gap-1.5 rounded-full border border-sage px-3.5 text-[14px] font-bold ${saved ? "bg-sage text-on-sage" : "text-sage"}`}>
         <HeartIcon size={15} filled={saved} /> {saved ? t("저장됨") : t("저장")}
       </span>
     </button>
@@ -81,7 +81,7 @@ export function SaveHeart({ r, className = "", small }: { r: Card; className?: s
   const { saved, toggle } = useSaved(r);
   return (
     <button type="button" onClick={toggle} aria-pressed={saved} aria-label={saved ? t("{title} 저장 빼기", { title: r.title }) : t("{title} 저장하기", { title: r.title })}
-      className={small ? `flex h-12 w-12 items-center justify-center ${className}` : `on-photo flex h-12 w-12 items-center justify-center rounded-full ${saved ? "text-sage" : ""} ${className}`}>
+      className={small ? `sd-press-icon flex h-12 w-12 items-center justify-center ${className}` : `sd-press-icon on-photo flex h-12 w-12 items-center justify-center rounded-full ${saved ? "text-sage" : ""} ${className}`}>
       {small
         ? <span className={`on-photo flex h-8 w-8 items-center justify-center rounded-full ${saved ? "text-sage" : ""}`}><HeartIcon size={16} filled={saved} /></span>
         : <HeartIcon size={20} filled={saved} />}
@@ -116,7 +116,7 @@ export function RecipeCardView({ r, q }: { r: Card; q?: string }) {
   const hasExtra = r.haveCount !== undefined || r.costPerServingKrw !== undefined || (r.cookPhotoCount ?? 0) > 0 || (r.diets?.length ?? 0) > 0;
   return (
     <div className="relative h-full">
-      <Link href={`/recipes/${r.slug}`} className="card block h-full overflow-hidden">
+      <Link href={`/recipes/${r.slug}`} className="card sd-press block h-full overflow-hidden">
         <div className="relative aspect-[4/3] overflow-hidden rounded-t-[18px]">
           <Cover src={r.coverUrl} alt="" category={r.category} dish={r} />
           <div className="absolute left-2 top-2 flex flex-col items-start gap-1">
@@ -154,7 +154,7 @@ export function isAd(x: Card | AdSlot): x is AdSlot { return (x as AdSlot).kind 
 /** 피드에 섞이는 광고 카드 — 격자 카드와 같은 모양, 항상 '광고' 표기. */
 export function AdCardView({ ad, onClick }: { ad: AdSlot; onClick: (ad: AdSlot) => void }) {
   return (
-    <button type="button" onClick={() => onClick(ad)} className="card block h-full w-full overflow-hidden text-left">
+    <button type="button" onClick={() => onClick(ad)} className="card sd-press block h-full w-full overflow-hidden text-left">
       <span className="relative block aspect-[4/3] overflow-hidden rounded-t-[18px]">
         <Cover src={ad.imageUrl} alt={ad.title} food={false} dish={{ title: ad.title }} />
         <span className="absolute left-2 top-2 rounded-full bg-inverse px-2.5 py-1 text-[12px] font-bold text-inverse-fg">{ad.label ?? t("광고")}</span>

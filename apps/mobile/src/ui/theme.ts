@@ -1,7 +1,7 @@
-import { Platform, type ViewStyle } from "react-native";
-import { color, dine, ember, radius, sky, space, size } from "@sotdam/shared";
+import { AccessibilityInfo, Platform, type ViewStyle } from "react-native";
+import { color, dine, ember, radius, sky, space, size, sdButton, sdColor, sdDimension, sdDuration, sdFontSize, sdLineHeight, sdRadius, sdSpacing } from "@sotdam/shared";
 
-export { color, dine, ember, radius, sky, space, size };
+export { color, dine, ember, radius, sky, space, size, sdButton, sdColor, sdDimension, sdDuration, sdFontSize, sdLineHeight, sdRadius, sdSpacing };
 
 /**
  * v6.1 팔레트(DESIGN.md 12장 "따뜻한 갈색 식탁 + 주황"): 항상 어두움.
@@ -160,3 +160,19 @@ export const floatingShadow: ViewStyle =
   Platform.OS === "ios"
     ? { shadowColor: "#000", shadowOpacity: 0.5, shadowRadius: 18, shadowOffset: { width: 0, height: 12 } }
     : { elevation: 14 };
+
+/*
+ * 누름 반응(DESIGN §13.3): 눌린 동안 살짝 줄어들고 아주 조금 흐려진다 — 웹 .sd-press 와 같은 비율.
+ * sm = 칩·작은 버튼 0.95, md = 카드·큰 버튼 0.97, icon = 원형 아이콘 0.9.
+ * 기기 설정 '동작 줄이기'가 켜져 있으면 줄어들지 않고 흐려지기만 한다.
+ */
+let reduceMotion = false;
+AccessibilityInfo.isReduceMotionEnabled?.().then((v) => { reduceMotion = !!v; }).catch(() => {});
+AccessibilityInfo.addEventListener?.("reduceMotionChanged", (v: boolean) => { reduceMotion = !!v; });
+
+const pressScale = { sm: 0.95, md: 0.97, icon: 0.9, card: 0.98 } as const;
+export type PressKind = keyof typeof pressScale;
+export function press(pressed: boolean, kind: PressKind = "md", dim = 0.88): ViewStyle {
+  if (!pressed) return {};
+  return reduceMotion ? { opacity: dim } : { opacity: Math.max(dim, 0.9), transform: [{ scale: pressScale[kind] }] };
+}

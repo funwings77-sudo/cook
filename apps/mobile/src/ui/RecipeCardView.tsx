@@ -9,7 +9,7 @@ import { useToggleSave } from "@/lib/saveRecipe";
 import { flavorLabel } from "@/lib/v4labels";
 import { Cover } from "./Cover";
 import { Text } from "./Text";
-import { fonts, glass, heroFade, r5, scrimCircle, usePalette } from "./theme";
+import { fonts, glass, heroFade, r5, scrimCircle, press, usePalette } from "./theme";
 import { SponsorBadge } from "./V4";
 import { IconCircle, TimePill } from "./V5";
 import { SoftBadge } from "./V6";
@@ -35,7 +35,7 @@ export const RecipeCardView = memo(function RecipeCardView({ r }: { r: RecipeCar
         onPress={open}
         accessibilityRole="button"
         accessibilityLabel={`${r.sponsor ? t("광고, {brand} 협찬, ", { brand: r.sponsor.brand }) : ""}${r.title}, ${meta}${rating ? t(", 별점 {rating}", { rating }) : ""}${r.access !== "FREE" ? t(", 잠김") : ""}`}
-        style={({ pressed }) => [styles.press, { opacity: pressed ? 0.85 : 1 }]}
+        style={({ pressed }) => [styles.press, press(pressed, "card")]}
       >
         <View>
           <Cover uri={r.coverUrl} category={r.category} dish={r} style={styles.cover} placeholderColor={dominant(r)} />
@@ -97,7 +97,7 @@ export const RecipeHeroCard = memo(function RecipeHeroCard({ r, width }: { r: Re
         onPress={open}
         accessibilityRole="button"
         accessibilityLabel={`${r.sponsor ? t("광고, {brand} 협찬, ", { brand: r.sponsor.brand }) : ""}${r.title}, ${minutesLabel(r.minutes)}${rating ? t(", 별점 {rating}", { rating }) : ""}${r.access !== "FREE" ? t(", 잠김") : ""}`}
-        style={({ pressed }) => [StyleSheet.absoluteFill, { opacity: pressed ? 0.92 : 1 }]}
+        style={({ pressed }) => [StyleSheet.absoluteFill, press(pressed, "card", 0.92)]}
       >
         <Cover uri={r.coverUrl} category={r.category} dish={r} style={StyleSheet.absoluteFill} placeholderColor={dominant(r)} />
         <View style={[StyleSheet.absoluteFill, heroFade("strong"), { top: "38%" }]} pointerEvents="none" />
@@ -154,7 +154,7 @@ export const TodayCard = memo(function TodayCard({ r }: { r: RecipeCard }) {
         onPress={open}
         accessibilityRole="button"
         accessibilityLabel={`${t("오늘의 추천, ")}${r.sponsor ? t("광고, {brand} 협찬, ", { brand: r.sponsor.brand }) : ""}${r.title}, ${minutesLabel(r.minutes)}${rating ? t(", 별점 {rating}", { rating }) : ""}${r.access !== "FREE" ? t(", 잠김") : ""}`}
-        style={({ pressed }) => ({ opacity: pressed ? 0.9 : 1 })}
+        style={({ pressed }) => press(pressed, "card", 0.9)}
       >
         <View>
           <Cover uri={r.coverUrl} category={r.category} dish={r} style={styles.todayImg} placeholderColor={dominant(r)} />
@@ -192,7 +192,7 @@ export const TodayCard = memo(function TodayCard({ r }: { r: RecipeCard }) {
           accessibilityState={{ selected: saved }}
           accessibilityLabel={saved ? t("{title} 저장 취소", { title: r.title }) : t("{title} 저장", { title: r.title })}
           hitSlop={{ top: 4, bottom: 4 }}
-          style={({ pressed }) => [styles.savePill, { borderColor: p.accent, backgroundColor: saved ? p.accent : "transparent", opacity: pressed ? 0.8 : 1 }]}
+          style={({ pressed }) => [styles.savePill, { borderColor: p.accent, backgroundColor: saved ? p.accent : "transparent", }, press(pressed, "sm", 0.8)]}
         >
           <Ionicons name={saved ? "heart" : "heart-outline"} size={16} color={saved ? p.onAccent : p.accent} />
           <Text variant="bodyBold" color={saved ? p.onAccent : p.accent} style={{ fontSize: 15 }}>

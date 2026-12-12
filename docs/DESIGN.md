@@ -219,3 +219,53 @@ Cowork에서 가져온 원칙(우리 토큰으로 다시 만듦)
   - 출처가 정하는 테마(정밀 레시피·급식 메뉴·명절·향토)는 가져오기가 붙이고, 나머지는 제목·분류·지역 규칙(RecipeThemes)으로 저장할 때마다 다시 정한다.
 - **추가 출처**: 한식진흥원 정밀레시피(밥류, 공공누리 1유형) · aT 공공급식 팁(같은 이름 레시피에 '급식 팁'·1인 제공량) · 일본 농림수산성 「うちの郷土料理」(PDL1.0, 47개 현을 '지역'으로, 사진 없음) · 세계김치연구소 김치 레시피(사실만, 문장은 솥담이 새로 씀) · 급식 메뉴 중 cook에 없던 요리는 '솥담 작성' 레시피로.
   - 출처 띠: 번역·정리한 레시피는 "원문을 솥담이 우리말로 옮기고 정리했어요".
+
+## 13. 토큰 3층 · 누름 반응 (2026-12-12, 사용자 요청: SEED Design 정밀 분석 후 적용)
+
+SEED Design(Apache-2.0, © 당근마켓)의 **구조**를 옮겼다 — 색 값·글꼴·로고·이름은 솥담 것 그대로(출처 `docs/THIRD_PARTY_NOTICES.md`). 12장의 화면 배치·색은 바뀌지 않는다. 바뀐 것은 값을 붙이는 방식과 손에 닿는 반응이다.
+
+### 13.1 토큰 3층
+| 층 | 무엇 | 예 | 위치 |
+|---|---|---|---|
+| 1 단계 | 숫자 계단만 | `x4`=16px · `r4`=16px · `t5`=16px · `d3`=150ms | `sdDimension` `sdRadius` `sdFontSize` `sdDuration` · CSS `--sd-dimension-*` 등 |
+| 2 의미 | 바탕·글자·선 × 역할 × 상태 | `bg.brandSolid` · `bg.brandSolidPressed` · `fg.neutralMuted` · `stroke.neutralWeak` | `sdColor` · CSS `--sd-color-bg-*` `--sd-color-fg-*` `--sd-color-stroke-*` |
+| 3 부품 | 부품마다 정한 값 | `sdButton.large` = 높이 56·좌우 24·모서리 16·글자 t6 | `sdButton` · 웹 `ActionButton` |
+- 화면 코드는 2·3층 이름을 쓴다. `#f26a1b` 같은 값을 직접 쓰지 않는다. 예전 변수(`--sage` `--glass` `--muted` …)는 2층을 가리키는 별명으로 남아 있다.
+- 역할: neutral(대부분) · brand(지금 눌러야 할 한 곳) · positive('있어요') · warning(별점) · informative · **safety(안전 안내 전용 — 지우기에도 쓰지 않는다, §2)**.
+- 상태: 모든 채움 색은 `…Pressed` 짝이 있다. 꺼짐은 `bg.disabled` + `fg.disabled`(투명도로 흐리게 하지 않는다).
+- 글자 크기 계단 t1(11)~t14(48). 화면 글자 12px 미만 금지(§1)라 t1은 배지 숫자에만. rem 단위라 '글자 크게' 설정과 함께 커진다.
+- Tailwind 이름: `text-t5` `rounded-r4` `shadow-s2` `bg-sd-brand-solid` `text-sd-fg-muted` `border-sd-stroke` `ease-enter` 등.
+
+### 13.2 그림자 3단
+s1 살짝 뜸 · s2 떠 있는 카드·주요 버튼 · s3 가장 위(탭 막대·시트). 그 밖에는 그림자 없이 면 색과 테두리로 나눈다(§4).
+
+### 13.3 누름 반응(가장 중요 — "버튼 반응이 느리다"의 답)
+- 손가락이 닿는 순간 부품이 줄어든다(150ms, 곡선 pressed-scale). 서버 응답을 기다리기 전에 '눌렸다'가 보인다.
+- 비율은 크기별: 카드 0.98 · 큰 버튼 0.97 · 칩·작은 버튼·탭 0.95 · 원형 아이콘 0.9. 큰 것은 덜, 작은 것은 더 준다.
+- 웹: `.sd-press` `.sd-press-sm` `.sd-press-icon`, 칩은 안쪽 알약만 `.sd-press-inner`. `.card`·`.glass` 로 된 링크·버튼은 자동 0.98.
+- 앱: `press(pressed, "md" | "sm" | "icon" | "card")`(ui/theme.ts).
+- 모든 링크·버튼에 `touch-action: manipulation` — 두 번 눌러 확대를 기다리는 지연을 없앤다. 회색 탭 번쩍임도 없앤다.
+- '동작 줄이기' 설정이면 줄어들지 않는다(웹 prefers-reduced-motion, 앱 AccessibilityInfo).
+
+### 13.4 움직임 곡선
+| 이름 | 값 | 쓰임 |
+|---|---|---|
+| easing | (0.35, 0, 0.35, 1) | 색·테두리 바뀜(150ms) |
+| enter | (0, 0, 0.15, 1) | 시트 올라오기(280ms)·나타나기(200ms) |
+| exit | (0.35, 0, 1, 1) | 닫히기 |
+| enter-expressive | (0.03, 0.4, 0.1, 1) | 완성 축하 |
+| pressed-scale | (0, 0, 0.15, 1) | 누름 반응 |
+움직임은 여전히 두 가지(시트·축하)와 누름 반응뿐이다.
+
+### 13.5 버튼 체계(웹 `ActionButton`, 토큰 `sdButton`)
+| 종류 | 쓰임 |
+|---|---|
+| brandSolid | 지금 눌러야 할 한 곳(요리 시작·보내기). 화면당 1곳 |
+| neutralSolid | 밝은 반전 — 두 번째 주요 버튼 |
+| neutralWeak | 대부분의 보조 행동(기본값) |
+| brandOutline · neutralOutline | 테두리만. Solid와 한 줄에 섞지 않는다 |
+| ghost | 글자만 |
+크기: xsmall 32 · small 40 · medium 48 · large 56 · xlarge 64. 48보다 작은 크기는 바깥 터치 칸을 48로 넓힌다(§1). large 이상은 모서리 16, 그 아래는 알약. 불러오는 중이면 글자 앞에 돌아가는 원 + `aria-busy`. `PrimaryButton`=brandSolid large, `SecondaryButton`=neutralWeak medium.
+
+### 13.6 칩
+보이는 높이 36(터치 48), 글자 t4, 칩 사이 8(`spacing.betweenChips`). 선택 = brandSolid 채움, 아니면 테두리 + muted 글자. 누르면 안쪽 알약만 0.95.

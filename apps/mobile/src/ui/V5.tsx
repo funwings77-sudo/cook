@@ -5,7 +5,7 @@ import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
 import { t } from "@sotdam/shared";
 import { Text } from "./Text";
-import { fonts, glass, r5, scrimCircle, size, usePalette } from "./theme";
+import { fonts, glass, r5, scrimCircle, size, press, usePalette } from "./theme";
 
 /** 화면 공통 부품 — v6 스타일(DESIGN.md 11.4): 원형 아이콘 버튼 · 상단 막대 · 세리프 제목 · 검색 알약 · 시간 알약 · 면 카드. */
 
@@ -50,7 +50,7 @@ export const IconCircle = memo(function IconCircle({
       accessibilityLabel={badge ? t("{label} {n}개", { label, n: badge }) : dot ? t("{label}, 새 소식 있음", { label }) : label}
       onPress={onPress}
       hitSlop={d < size.touchMin ? (size.touchMin - d) / 2 : undefined}
-      style={({ pressed }) => [styles.circle, { width: d, height: d, borderRadius: d / 2 }, bg, { opacity: pressed ? 0.7 : 1 }]}
+      style={({ pressed }) => [styles.circle, { width: d, height: d, borderRadius: d / 2 }, bg, press(pressed, "icon")]}
     >
       <Ionicons name={icon} size={Math.round(d * 0.46)} color={fg} />
       {dot && !badge ? <View style={[styles.dot, { backgroundColor: p.accent, borderColor: p.surface }]} /> : null}
@@ -187,7 +187,7 @@ export function SearchPill({
       accessibilityRole="button"
       accessibilityLabel={filterOn ? t("거르기 닫기") : t("거르기")}
       accessibilityState={{ expanded: !!filterOn }}
-      style={({ pressed }) => [styles.searchBtn, filterOn && { backgroundColor: p.accentSoft }, { opacity: pressed ? 0.7 : 1 }]}
+      style={({ pressed }) => [styles.searchBtn, filterOn && { backgroundColor: p.accentSoft }, press(pressed, "icon")]}
     >
       <Ionicons name={filterOn ? "funnel" : "funnel-outline"} size={19} color={filterOn ? p.accent : p.text} />
     </Pressable>
@@ -198,7 +198,7 @@ export function SearchPill({
       accessibilityRole="button"
       accessibilityLabel={`AI ${suggestLabel}`}
       hitSlop={4}
-      style={({ pressed }) => [styles.suggest, { backgroundColor: p.accent, opacity: pressed ? 0.8 : 1 }]}
+      style={({ pressed }) => [styles.suggest, { backgroundColor: p.accent }, press(pressed, "md", 0.8)]}
     >
       <Text variant="bodyBold" color={p.onAccent} style={{ fontSize: 15 }}>
         ✦ {suggestLabel}
@@ -226,7 +226,7 @@ export function SearchPill({
             onPress={onSubmit ?? onPress}
             accessibilityRole="button"
             accessibilityLabel={t("찾기")}
-            style={({ pressed }) => [styles.searchBtn, { backgroundColor: p.accent, opacity: pressed ? 0.8 : 1 }]}
+            style={({ pressed }) => [styles.searchBtn, { backgroundColor: p.accent }, press(pressed, "icon", 0.8)]}
           >
             <Ionicons name="arrow-forward" size={20} color={p.onAccent} />
           </Pressable>
@@ -236,7 +236,7 @@ export function SearchPill({
   }
   return (
     <View style={[styles.search, glass(p)]}>
-      <Pressable onPress={onPress} accessibilityRole="search" accessibilityLabel={inputLabel ?? placeholder} style={({ pressed }) => [styles.searchPress, { opacity: pressed ? 0.8 : 1 }]}>
+      <Pressable onPress={onPress} accessibilityRole="search" accessibilityLabel={inputLabel ?? placeholder} style={({ pressed }) => [styles.searchPress, press(pressed, "card", 0.8)]}>
         {icon}
         <Text variant="body" color={p.muted} numberOfLines={1} style={{ flex: 1 }}>
           {placeholder}
@@ -298,7 +298,7 @@ export function ListRow({
       disabled={!onPress}
       accessibilityRole={onPress ? "button" : undefined}
       accessibilityLabel={sub ? `${label}, ${sub}` : label}
-      style={({ pressed }) => [styles.row, !last && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: p.divider }, { opacity: pressed ? 0.7 : 1 }]}
+      style={({ pressed }) => [styles.row, !last && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: p.divider }, press(pressed, "card", 0.7)]}
     >
       {icon ? (
         <View style={[styles.rowIcon, { backgroundColor: p.glassStrong }]}>

@@ -13,7 +13,7 @@ import { t } from "@sotdam/shared";
 export function IconCircle({ label, href, onClick, children, dot, pressed, className = "", photo }: {
   label: string; href?: string; onClick?: () => void; children: ReactNode; dot?: boolean; pressed?: boolean; className?: string; photo?: boolean;
 }) {
-  const cls = `${photo ? "on-photo" : "glass text-fg"} relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${className}`;
+  const cls = `${photo ? "on-photo" : "glass text-fg"} sd-press-icon relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${className}`;
   const inner = (
     <>
       {children}

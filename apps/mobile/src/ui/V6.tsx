@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { t } from "@sotdam/shared";
 import { Text } from "./Text";
-import { fonts, glass, r5, size, space, usePalette } from "./theme";
+import { fonts, glass, r5, size, space, press, usePalette } from "./theme";
 
 /** v6.1 부품(DESIGN.md 12.2): 섹션 머리 · 행동 알약 · 정보 타일 · 체크박스 · 주황 옅은 배지 · 진행 원. */
 
@@ -39,7 +39,7 @@ export function ActionPill({ label, icon, glyph, onPress, accent, done }: { labe
       accessibilityRole="button"
       accessibilityLabel={label}
       hitSlop={{ top: 4, bottom: 4 }}
-      style={({ pressed }) => [styles.action, accent ? { backgroundColor: p.accent } : { borderWidth: 1, borderColor: p.line, backgroundColor: pressed ? p.surface : "transparent" }, { opacity: pressed ? 0.85 : 1 }]}
+      style={({ pressed }) => [styles.action, accent ? { backgroundColor: p.accent } : { borderWidth: 1, borderColor: p.line, backgroundColor: pressed ? p.surface : "transparent" }, press(pressed, "md", 0.85)]}
     >
       {glyph ? (
         <Text style={{ color: accent ? p.onAccent : p.accent, fontSize: 16, fontWeight: "700" }}>{glyph}</Text>

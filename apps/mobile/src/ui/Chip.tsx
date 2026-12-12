@@ -2,7 +2,7 @@ import { memo } from "react";
 import { Pressable, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Text } from "./Text";
-import { r5, size, usePalette } from "./theme";
+import { r5, size, press, usePalette } from "./theme";
 
 /** 분류 칩(v6.1, DESIGN.md 12.2): 선택 = orange 채움 흰 글자, 나머지 = 투명 + line 테두리 muted 글자. */
 export const Chip = memo(function Chip({
@@ -30,7 +30,7 @@ export const Chip = memo(function Chip({
       style={({ pressed }) => [
         styles.chip,
         selected ? { backgroundColor: p.accent, borderColor: p.accent, borderWidth: 1 } : { backgroundColor: "transparent", borderColor: p.line, borderWidth: 1 },
-        { opacity: pressed ? 0.75 : 1 },
+        press(pressed, "sm", 0.8),
       ]}
     >
       {emoji ? <Text style={styles.emoji}>{emoji}</Text> : null}

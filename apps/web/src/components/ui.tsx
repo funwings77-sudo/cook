@@ -4,37 +4,92 @@ import { ChevronRight, ClockIcon } from "./Icons";
 import { t } from "@sotdam/shared";
 export { IconCircle, TopBar, SearchPill, Greeting } from "./TopBar";
 
+/*
+ * 버튼 체계(DESIGN §13.5): 종류(variant) × 크기(size). 값은 packages/shared/src/tokens.ts 의 sdButton·sdColor.
+ * - brandSolid  : 지금 눌러야 할 한 곳(주황). 화면당 1곳
+ * - neutralSolid: 밝은 반전 — 같은 화면의 두 번째 주요 버튼
+ * - neutralWeak : 대부분의 보조 행동(면 색)
+ * - brandOutline / neutralOutline : 테두리만. Solid 와 한 줄에 섞지 않는다
+ * - ghost       : 글자만
+ * 크기: xsmall 32 · small 40 · medium 48 · large 56 · xlarge 64. 48보다 작은 것은 터치 칸을 48로 넓힌다.
+ */
+export type ButtonVariant = "brandSolid" | "neutralSolid" | "neutralWeak" | "brandOutline" | "neutralOutline" | "ghost";
+export type ButtonSize = "xsmall" | "small" | "medium" | "large" | "xlarge";
+
+const variantCls: Record<ButtonVariant, string> = {
+  brandSolid: "bg-sd-brand-solid text-sd-fg-on-brand hover:bg-[var(--sd-color-bg-brand-solid-pressed)] active:bg-[var(--sd-color-bg-brand-solid-pressed)]",
+  neutralSolid: "bg-sd-neutral-solid text-sd-fg-on-neutral hover:bg-[var(--sd-color-bg-neutral-solid-pressed)] active:bg-[var(--sd-color-bg-neutral-solid-pressed)]",
+  neutralWeak: "border border-sd-stroke bg-sd-floating text-sd-fg hover:bg-sd-neutral-weak active:bg-sd-neutral-weak",
+  brandOutline: "border border-sd-stroke-brand text-sd-fg-brand hover:bg-sd-brand-weak active:bg-sd-brand-weak",
+  neutralOutline: "border border-sd-stroke-muted text-sd-fg hover:bg-[var(--sd-color-bg-transparent-pressed)] active:bg-[var(--sd-color-bg-transparent-pressed)]",
+  ghost: "text-sd-fg hover:bg-[var(--sd-color-bg-transparent-pressed)] active:bg-[var(--sd-color-bg-transparent-pressed)]",
+};
+const sizeCls: Record<ButtonSize, string> = {
+  xsmall: "sd-press-sm h-8 gap-1 rounded-full px-3.5 text-t3",
+  small: "sd-press-sm h-10 gap-1 rounded-full px-4 text-t4",
+  medium: "sd-press h-12 gap-1.5 rounded-full px-5 text-t5",
+  large: "sd-press h-14 gap-2 rounded-r4 px-6 text-t6",
+  xlarge: "sd-press h-16 gap-2 rounded-r4 px-6 text-t6",
+};
+/** 보이는 높이가 48보다 작은 버튼은 바깥에 투명한 터치 칸(48)을 둔다 */
+const needsHitArea = (s: ButtonSize) => s === "xsmall" || s === "small";
+
+export function buttonCls(variant: ButtonVariant = "neutralWeak", size: ButtonSize = "medium", extra = "") {
+  return `inline-flex items-center justify-center whitespace-nowrap text-center font-bold disabled:bg-sd-disabled disabled:text-sd-fg-disabled disabled:border-transparent aria-disabled:pointer-events-none aria-disabled:opacity-50 ${variantCls[variant]} ${sizeCls[size]} ${extra}`;
+}
+
+export function ActionButton({ children, href, onClick, variant = "neutralWeak", size = "medium", disabled, loading, type = "button", className = "", label, full }: {
+  children: ReactNode; href?: string; onClick?: () => void; variant?: ButtonVariant; size?: ButtonSize; disabled?: boolean; loading?: boolean;
+  type?: "button" | "submit"; className?: string; label?: string; full?: boolean;
+}) {
+  const inner = loading ? <><Spinner />{children}</> : children;
+  const cls = buttonCls(variant, size, `${full ? "w-full" : ""} ${needsHitArea(size) ? "" : className}`);
+  const el = href && !disabled
+    ? <Link href={href} className={cls} aria-label={label}>{inner}</Link>
+    : <button type={type} onClick={onClick} disabled={disabled || loading} aria-busy={loading || undefined} aria-label={label} className={cls}>{inner}</button>;
+  if (!needsHitArea(size)) return el;
+  return <span className={`inline-flex min-h-12 items-center ${full ? "w-full" : ""} ${className}`}>{el}</span>;
+}
+
+/** 버튼 안 돌아가는 원(불러오는 중) */
+export function Spinner({ size = 16 }: { size?: number }) {
+  return <span aria-hidden className="inline-block animate-spin rounded-full border-2 border-current border-r-transparent" style={{ width: size, height: size }} />;
+}
+
 /**
- * 주요 버튼(DESIGN §12): 주황 채움 + 흰 굵은 글자, 모서리 16, 높이 56(large 64). 화면당 1~2곳만.
- * accent={false} = 면 색 버튼(같은 화면의 두 번째 주요 버튼).
+ * 주요 버튼: brandSolid large(56, xlarge 64), 모서리 16. 화면당 1~2곳만.
+ * accent={false} = 같은 화면의 두 번째 주요 버튼(neutralWeak).
  */
 export function PrimaryButton({ children, href, onClick, accent = true, disabled, type = "button", className = "", large }: {
   children: ReactNode; href?: string; onClick?: () => void; accent?: boolean; disabled?: boolean;
   type?: "button" | "submit"; className?: string; large?: boolean;
 }) {
-  const tone = accent ? "bg-sage text-on-sage" : "glass text-fg";
-  const cls = `inline-flex ${large ? "h-16" : "h-14"} w-full items-center justify-center gap-2 rounded-[16px] ${tone} px-6 text-center text-[17px] font-bold shadow-soft transition-opacity disabled:opacity-50 ${className}`;
-  if (href) return <Link href={href} className={cls}>{children}</Link>;
-  return <button type={type} onClick={onClick} disabled={disabled} className={cls}>{children}</button>;
+  return (
+    <ActionButton href={href} onClick={onClick} disabled={disabled} type={type} full
+      variant={accent ? "brandSolid" : "neutralWeak"} size={large ? "xlarge" : "large"} className={`text-[17px] shadow-s2 ${className}`}>
+      {children}
+    </ActionButton>
+  );
 }
 
-/** 보조 버튼: 테두리 알약 */
+/** 보조 버튼: neutralWeak medium(48) 알약 */
 export function SecondaryButton({ children, href, onClick, disabled, type = "button", className = "" }: {
   children: ReactNode; href?: string; onClick?: () => void; disabled?: boolean; type?: "button" | "submit"; className?: string;
 }) {
-  const cls = `glass inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-bold text-fg disabled:opacity-50 ${className}`;
-  if (href) return <Link href={href} className={cls}>{children}</Link>;
-  return <button type={type} onClick={onClick} disabled={disabled} className={cls}>{children}</button>;
+  return <ActionButton href={href} onClick={onClick} disabled={disabled} type={type} variant="neutralWeak" size="medium" className={`text-[15px] ${className}`}>{children}</ActionButton>;
 }
 
 /**
- * 분류 칩(DESIGN §12.2): 보이는 높이 36 알약, 터치 칸 48. 선택 = 주황 채움 흰 글자, 나머지 = 투명 + 테두리 + muted 글자.
- * icon: 작은 그림문자.
+ * 분류 칩(DESIGN §12.2·§13.6): 보이는 높이 36 알약, 터치 칸 48. 선택 = 주황 채움 흰 글자, 나머지 = 투명 + 테두리 + muted 글자.
+ * 누르면 안쪽 알약만 0.95로 줄어든다.
  */
+const chipCls = (selected?: boolean) =>
+  `sd-press-inner inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-t4 font-semibold ${selected ? "border-sd-stroke-brand bg-sd-brand-solid text-sd-fg-on-brand" : "border-sd-stroke text-sd-fg-muted group-hover:text-sd-fg group-active:bg-[var(--sd-color-bg-transparent-pressed)]"}`;
+
 export function Chip({ children, selected, onClick, className = "", icon }: { children: ReactNode; selected?: boolean; onClick?: () => void; className?: string; icon?: ReactNode }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={selected} className={`group inline-flex min-h-12 shrink-0 items-center ${className}`}>
-      <span className={`inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-[14px] font-semibold transition-colors ${selected ? "border-sage bg-sage text-on-sage" : "border-line text-muted group-hover:text-fg"}`}>
+      <span className={chipCls(selected)}>
         {icon && <span aria-hidden className="text-[15px] leading-none">{icon}</span>}
         {children}
       </span>
@@ -46,7 +101,7 @@ export function Chip({ children, selected, onClick, className = "", icon }: { ch
 export function ChipLink({ children, href, className = "", icon }: { children: ReactNode; href: string; className?: string; icon?: ReactNode }) {
   return (
     <Link href={href} className={`group inline-flex min-h-12 shrink-0 items-center ${className}`}>
-      <span className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-line px-4 text-[14px] font-semibold text-fg group-hover:border-sage">
+      <span className={`${chipCls(false)} text-sd-fg group-hover:border-sd-stroke-brand`}>
         {icon && <span aria-hidden className="text-[15px] leading-none">{icon}</span>}
         {children}
       </span>
@@ -92,7 +147,7 @@ export function GlassCard({ children, className = "", as: Tag = "div" }: { child
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
     <div className="mb-2 mt-7 flex items-center justify-between gap-3">
-      <h2 className="text-[18px] font-extrabold tracking-[-0.02em]">{children}</h2>
+      <h2 className="sd-text-section">{children}</h2>
       {action}
     </div>
   );
@@ -112,7 +167,7 @@ export const inputCls = "h-14 w-full rounded-[16px] border border-line bg-glass 
 /** 섹션 오른쪽 "더보기 ›"(muted) */
 export function MoreLink({ href, children = t("더보기") }: { href: string; children?: ReactNode }) {
   return (
-    <Link href={href} className="inline-flex min-h-12 items-center gap-0.5 pl-3 text-[14px] font-semibold text-muted hover:text-fg">
+    <Link href={href} className="sd-press-sm inline-flex min-h-12 items-center gap-0.5 pl-3 text-t4 font-semibold text-sd-fg-muted hover:text-sd-fg">
       {children} <ChevronRight size={16} />
     </Link>
   );
@@ -121,7 +176,7 @@ export function MoreLink({ href, children = t("더보기") }: { href: string; ch
 /** 주황 체크박스(보이는 크기 22, 터치 48은 감싸는 줄이 맡는다) */
 export function CheckBox({ checked }: { checked: boolean }) {
   return (
-    <span aria-hidden className={`flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-[6px] border-2 ${checked ? "border-sage bg-sage text-on-sage" : "border-[#6b5d54]"}`}>
+    <span aria-hidden className={`flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-[6px] border-2 transition-colors duration-150 ${checked ? "border-sd-stroke-brand bg-sd-brand-solid text-sd-fg-on-brand" : "border-sd-stroke-contrast"}`}>
       {checked && <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5 9-10" /></svg>}
     </span>
   );

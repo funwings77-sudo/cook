@@ -7,7 +7,7 @@ import { t, tk } from "@sotdam/shared";
 import { haptic } from "@/lib/haptics";
 import { useUnread } from "@/lib/inbox";
 import { Text } from "./Text";
-import { floatingShadow, fonts, r5, size, usePalette } from "./theme";
+import { floatingShadow, fonts, r5, size, press, usePalette } from "./theme";
 
 /** 탭 막대에 보이는 5칸. '내 주방'(kitchen)은 탭 경로로 남겨 두되 막대에는 없다(나·홈에서 연다). */
 export const TABS: { name: string; label: string; icon: keyof typeof Ionicons.glyphMap; iconOn: keyof typeof Ionicons.glyphMap }[] = [
@@ -49,7 +49,7 @@ export const FloatingTabBar = memo(function FloatingTabBar({ state, emitter, nav
               accessibilityRole="tab"
               accessibilityState={{ selected: focused }}
               accessibilityLabel={badge ? t("{label}, 새 알림 {n}개", { label: t(tab.label), n: unread }) : t(tab.label)}
-              style={({ pressed }) => [styles.item, { opacity: pressed ? 0.7 : 1 }]}
+              style={({ pressed }) => [styles.item, press(pressed, "sm", 0.7)]}
             >
               <View>
                 <Ionicons name={focused ? tab.iconOn : tab.icon} size={22} color={fg} />

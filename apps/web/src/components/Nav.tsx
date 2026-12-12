@@ -69,7 +69,7 @@ export function Nav() {
           const aria = badge ? (unread > 99 ? t("{label}, 안 읽은 알림 99개 넘게", { label: t(label) }) : t("{label}, 안 읽은 알림 {n}개", { label: t(label), n: unread })) : undefined;
           return (
             <Link key={href} href={href} aria-current={on ? "page" : undefined} aria-label={aria}
-              className={`relative flex h-14 flex-col items-center justify-center gap-0.5 rounded-full transition-colors duration-200 ${on ? "text-sage" : "text-muted hover:text-fg"}`}>
+              className={`sd-press-sm relative flex h-14 flex-col items-center justify-center gap-0.5 rounded-full ${on ? "text-sage" : "text-muted hover:text-fg"}`}>
               <Icon size={22} strokeWidth={on ? 2.4 : 2} />
               <span className={`whitespace-nowrap text-[11px] leading-none tracking-[-0.02em] ${on ? "font-bold" : "font-medium"}`}>{t(label)}</span>
               {badge && <span aria-hidden className="absolute right-[26%] top-2 h-2.5 w-2.5 rounded-full bg-sage ring-2 ring-[var(--glass)]" />}

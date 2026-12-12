@@ -82,6 +82,141 @@ export const type = {
 
 export const motion = { sheetMs: 280, celebrateMs: 900, easing: "cubic-bezier(.2,.8,.2,1)" } as const;
 
+/*
+ * ───────── 토큰 3층 (DESIGN.md 13장) ─────────
+ * 1층 단계(scale): 숫자 계단만. 화면 코드는 되도록 2층을 쓴다.
+ * 2층 의미(semantic): 바탕(bg)·글자(fg)·선(stroke) × 역할(neutral·brand·positive·warning·informative·safety) × 상태(pressed·disabled).
+ * 3층 부품(component): 버튼 크기·칩 높이처럼 부품마다 정한 값(sdButton 등).
+ * 계단·이름 짓는 방식·움직임 곡선은 SEED Design(Apache-2.0, © 당근마켓)의 Rootage 토큰 구조를 참고했다 — docs/THIRD_PARTY_NOTICES.md.
+ * 색 값은 솥담 것(ember)이고, 당근의 브랜드 색·글꼴·로고는 쓰지 않는다.
+ */
+
+/** 1층: 간격 계단(4px 기반, 0.5 = 2px). 이름의 숫자 × 4 = px */
+export const sdDimension = {
+  x0_5: 2, x1: 4, x1_5: 6, x2: 8, x2_5: 10, x3: 12, x3_5: 14, x4: 16, x4_5: 18, x5: 20, x6: 24, x7: 28, x8: 32,
+  x9: 36, x10: 40, x12: 48, x13: 52, x14: 56, x16: 64,
+} as const;
+
+/** 간격의 '뜻' — 화면 좌우 여백 등은 계단 숫자 대신 이 이름으로 */
+export const sdSpacing = {
+  gutter: 18, // 화면 좌우(솥담은 18 — DESIGN §4)
+  betweenChips: sdDimension.x2,
+  componentY: sdDimension.x3, // 따로 정하지 않은 부품 사이 세로 간격
+  sectionY: sdDimension.x7, // 섹션 사이
+  navToTitle: sdDimension.x5,
+  betweenText: sdDimension.x1_5,
+  screenBottom: 128, // 떠 있는 탭 막대만큼
+} as const;
+
+/** 1층: 모서리 계단 */
+export const sdRadius = { r1: 4, r1_5: 6, r2: 8, r3: 12, r3_5: 14, r4: 16, r4_5: 18, r5: 20, r5_5: 22, r7: 28, r9: 36, full: 9999 } as const;
+
+/** 1층: 시간 계단(ms) */
+export const sdDuration = { d1: 50, d2: 100, d3: 150, d4: 200, d5: 250, d6: 300, colorTransition: 150, pressedScale: 150, sheet: 280 } as const;
+
+/** 1층: 움직임 곡선(cubic-bezier 네 수) */
+export const sdEasing = {
+  linear: [0, 0, 1, 1],
+  easing: [0.35, 0, 0.35, 1], // 색·상태 바뀜
+  enter: [0, 0, 0.15, 1], // 들어오기(시트·토스트)
+  exit: [0.35, 0, 1, 1], // 나가기
+  enterExpressive: [0.03, 0.4, 0.1, 1], // 축하처럼 눈에 띄게
+  exitExpressive: [0.35, 0, 0.95, 0.55],
+  pressedScale: [0, 0, 0.15, 1], // 눌렀을 때 줄어들기
+} as const;
+export const sdCubic = (k: keyof typeof sdEasing) => `cubic-bezier(${sdEasing[k].join(",")})`;
+
+/** 1층: 글자 크기 계단(px). 화면 글자 크기 설정(--text-scale)에 따라 함께 커진다 */
+export const sdFontSize = {
+  t1: 11, t2: 12, t3: 13, t4: 14, t5: 16, t6: 18, t7: 20, t8: 22, t9: 24, t10: 26, t11: 28, t12: 32, t13: 40, t14: 48,
+} as const;
+/** 글자 크기마다 짝이 되는 줄 높이(px) */
+export const sdLineHeight = {
+  t1: 15, t2: 16, t3: 18, t4: 19, t5: 22, t6: 24, t7: 27, t8: 30, t9: 32, t10: 35, t11: 38, t12: 43, t13: 53, t14: 64,
+} as const;
+export const sdFontWeight = { regular: 400, medium: 500, bold: 700, heavy: 800 } as const;
+
+/** 1층: 그림자 3단(어두운 화면 기준) — s1 살짝 뜸 · s2 떠 있는 카드 · s3 가장 위(탭 막대·시트) */
+export const sdShadow = {
+  s1: "0 1px 4px rgba(0,0,0,0.5)",
+  s2: "0 2px 10px rgba(0,0,0,0.68)",
+  s3: "0 4px 16px rgba(0,0,0,0.8)",
+} as const;
+
+/** 눌렀을 때 줄어드는 비율 — 부품 크기에 따라(작은 것은 더 줄고 큰 것은 덜 준다). 움직임 줄이기 설정이면 1 */
+export function sdPressScale(widthPx: number, heightPx: number): number {
+  const area = Math.max(1, widthPx * heightPx);
+  if (area <= 48 * 48) return 0.92;
+  if (area <= 160 * 56) return 0.96;
+  if (area <= 360 * 64) return 0.97;
+  return 0.985;
+}
+
+/**
+ * 2층: 의미 색(솥담 ember 값). 같은 뜻에는 같은 이름만 쓴다.
+ * - brand = 지금 눌러야 할 한 곳(주황, 화면당 1~2곳)
+ * - safety = 불·칼·뜨거움·날고기 안내 전용(DESIGN §2: 다른 용도 금지). 지우기 같은 되돌릴 수 없는 일에는 쓰지 않는다
+ */
+export const sdColor = {
+  bg: {
+    layerBasement: "#0a0807", // 기둥 바깥
+    layerDefault: "#1a1411", // 앱 바탕(위)
+    layerDefaultBottom: "#120e0c", // 앱 바탕(아래)
+    layerFloating: "#241c18", // 카드·입력·시트
+    layerFloatingPressed: "#2e2520",
+    neutralWeak: "#2e2520", // 칩·타일 안 칸
+    neutralWeakPressed: "#3a2f29",
+    neutralSolid: "#f6efe9", // 반전(밝은) 버튼
+    neutralSolidPressed: "#ddd3cb",
+    brandSolid: "#f26a1b",
+    brandSolidPressed: "#d95a10",
+    brandWeak: "rgba(242,106,27,0.14)",
+    brandWeakPressed: "rgba(242,106,27,0.24)",
+    positiveWeak: "rgba(143,176,124,0.16)",
+    warningWeak: "rgba(245,165,36,0.16)",
+    safetyWeak: "rgba(255,107,74,0.14)",
+    disabled: "#2a221d",
+    overlay: "rgba(0,0,0,0.6)",
+    onPhoto: "rgba(10,10,10,0.45)",
+    transparentPressed: "rgba(255,236,220,0.06)",
+  },
+  fg: {
+    neutral: "#f6efe9",
+    neutralMuted: "#b3a69c",
+    neutralSubtle: "#857870",
+    onNeutralSolid: "#1a1411",
+    brand: "#ff8a45", // 어두운 바탕 위 주황 글자(작은 글자 대비 확보)
+    onBrandSolid: "#ffffff",
+    positive: "#8fb07c",
+    warning: "#f5a524", // 별점
+    informative: "#8fb8de",
+    safety: "#ff6b4a",
+    disabled: "#6b5d54",
+    placeholder: "#857870",
+  },
+  stroke: {
+    neutralWeak: "rgba(255,236,220,0.10)", // 테두리·구분선
+    neutralMuted: "rgba(255,236,220,0.18)",
+    neutralContrast: "#6b5d54", // 체크박스 빈 칸 테두리
+    brandSolid: "#f26a1b",
+    brandWeak: "rgba(242,106,27,0.4)",
+    safety: "#ff6b4a",
+    focusRing: "#ff9a5c",
+  },
+} as const;
+
+/** 3층: 버튼 크기 — 솥담은 터치 칸 48 이상을 지킨다(DESIGN §1). 보이는 높이가 48보다 작으면 터치 칸을 따로 넓힌다 */
+export const sdButton = {
+  xsmall: { height: 32, paddingX: sdDimension.x3_5, gap: sdDimension.x1, font: "t3", radius: sdRadius.full, icon: 14 },
+  small: { height: 40, paddingX: sdDimension.x4, gap: sdDimension.x1, font: "t4", radius: sdRadius.full, icon: 16 },
+  medium: { height: 48, paddingX: sdDimension.x5, gap: sdDimension.x1_5, font: "t5", radius: sdRadius.full, icon: 18 },
+  large: { height: 56, paddingX: sdDimension.x6, gap: sdDimension.x2, font: "t6", radius: sdRadius.r4, icon: 20 },
+  xlarge: { height: 64, paddingX: sdDimension.x6, gap: sdDimension.x2, font: "t6", radius: sdRadius.r4, icon: 22 },
+} as const;
+export type SdButtonSize = keyof typeof sdButton;
+/** 버튼 종류: brandSolid(화면당 1곳) · neutralSolid(밝은 반전, 두 번째 주요) · neutralWeak(대부분의 보조) · brandOutline · neutralOutline · ghost(글자만) */
+export type SdButtonVariant = "brandSolid" | "neutralSolid" | "neutralWeak" | "brandOutline" | "neutralOutline" | "ghost";
+
 export const levelLabel = localized({ EASY: "쉬움", MEDIUM: "보통", CHALLENGE: "도전" } as const);
 export const themeLabel = localized({
   LOCAL: "향토요리", FESTIVE: "명절·행사 음식", ONE_BOWL: "한 그릇 요리", KIMCHI: "김치", PRESERVE: "저장·발효 음식",
