@@ -79,6 +79,89 @@ export const RecipeCardView = memo(function RecipeCardView({ r }: { r: RecipeCar
   );
 });
 
+/**
+ * 목록 줄 레시피(DESIGN.md 14.2): 카드 없이 화면 폭 그대로 — 왼쪽 정사각 사진 108(모서리 8) /
+ * 오른쪽 제목 2줄(보통 굵기) → 나라 · 난이도 · 지역(옅게) → 시간(굵게, 주황) → 오른쪽 아래 별점.
+ * 줄 사이 가는 선은 목록(ItemSeparator)이 그린다.
+ */
+export const RecipeRowView = memo(function RecipeRowView({ r }: { r: RecipeCard }) {
+  const p = usePalette();
+  const open = useCallback(() => openRecipe(r.id), [r.id]);
+  const { saved, toggle } = useToggleSave(r);
+  const rating = r.rating ? r.rating.toFixed(1) : null;
+  const meta = [countryName[r.country] ?? r.country, levelLabel[r.level], r.region].filter(Boolean).join(" · ");
+  return (
+    <View style={styles.row}>
+      <Pressable
+        onPress={open}
+        accessibilityRole="button"
+        accessibilityLabel={`${r.sponsor ? t("광고, {brand} 협찬, ", { brand: r.sponsor.brand }) : ""}${r.title}, ${meta}, ${minutesLabel(r.minutes)}${rating ? t(", 별점 {rating}", { rating }) : ""}${r.access !== "FREE" ? t(", 잠김") : ""}`}
+        style={({ pressed }) => [styles.rowPress, press(pressed, "card")]}
+      >
+        <View style={styles.rowThumb}>
+          <Cover uri={r.coverUrl} category={r.category} dish={r} style={StyleSheet.absoluteFill} placeholderColor={dominant(r)} />
+          {r.access !== "FREE" ? (
+            <View style={[styles.rowLock, { backgroundColor: scrimCircle }]}>
+              <Ionicons name="lock-closed" size={11} color="#ffffff" />
+            </View>
+          ) : null}
+        </View>
+        <View style={styles.rowInfo}>
+          <Text variant="body" numberOfLines={2} style={styles.rowTitle}>
+            {r.title}
+          </Text>
+          <Text variant="caption" color={p.faint} numberOfLines={1}>
+            {meta}
+          </Text>
+          <Text variant="bodyBold" color={p.accent} style={{ marginTop: 2 }}>
+            ⏱ {minutesLabel(r.minutes)}
+          </Text>
+          {r.haveCount !== undefined ? (
+            <Text variant="caption" color={p.success} style={{ fontFamily: fonts.bold }} numberOfLines={1}>
+              {t("{total}개 중 {have}개 있어요", { total: r.totalIngredients, have: r.haveCount })}
+            </Text>
+          ) : null}
+          <View style={{ flex: 1 }} />
+          {rating || r.sponsor ? (
+            <View style={styles.rowFoot}>
+              {r.sponsor ? <SponsorBadge sponsor={r.sponsor} /> : null}
+              {rating ? (
+                <Text variant="caption" color={p.muted}>
+                  <Text variant="caption" color={p.star}>{"★ "}</Text>
+                  {rating}
+                </Text>
+              ) : null}
+            </View>
+          ) : null}
+        </View>
+      </Pressable>
+      <View style={styles.rowHeart}>
+        <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? t("{title} 저장 취소", { title: r.title }) : t("{title} 저장", { title: r.title })} onPress={toggle} size={34} tone="scrim" color={saved ? p.accent : "#ffffff"} />
+      </View>
+    </View>
+  );
+});
+
+/** 목록 줄 광고: 줄 모양 그대로, 항상 '광고' 표기 */
+export const AdRowView = memo(function AdRowView({ ad }: { ad: AdSlot }) {
+  const p = usePalette();
+  const onPress = useCallback(() => {
+    api.ads.click(ad.impressionId).catch(() => undefined);
+    if (ad.landingRecipeId) openRecipe(ad.landingRecipeId);
+  }, [ad]);
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={t("광고, {advertiser}, {title}", { advertiser: serverWord(ad.advertiser), title: ad.title })} style={({ pressed }) => [styles.rowPress, press(pressed, "card")]}>
+      <View style={styles.rowThumb}>
+        <Cover uri={ad.imageUrl} style={StyleSheet.absoluteFill} dish={{ title: ad.title }} />
+      </View>
+      <View style={styles.rowInfo}>
+        <Text variant="body" numberOfLines={2} style={styles.rowTitle}>{ad.title}</Text>
+        <Text variant="caption" color={p.faint} numberOfLines={1}>{t("광고 · {advertiser}", { advertiser: serverWord(ad.advertiser) })}</Text>
+      </View>
+    </Pressable>
+  );
+});
+
 /** 서버가 사진 평균색을 주면 그것으로 자리를 채운다(필드가 없으면 따뜻한 갈색). */
 export const dominant = (r: object) => (r as { dominantColor?: string }).dominantColor;
 
@@ -258,5 +341,13 @@ const styles = StyleSheet.create({
   heroTitle: { fontSize: 26, lineHeight: 31 },
   go: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center" },
   heroHeart: { position: "absolute", top: 8, right: 8 },
+  row: { position: "relative" },
+  rowPress: { flexDirection: "row", gap: 16, paddingVertical: 16, paddingRight: 36 },
+  rowThumb: { width: 108, height: 108, borderRadius: 8, overflow: "hidden" },
+  rowLock: { position: "absolute", top: 6, left: 6, width: 22, height: 22, borderRadius: 11, alignItems: "center", justifyContent: "center" },
+  rowInfo: { flex: 1, minWidth: 0, gap: 2 },
+  rowTitle: { fontFamily: fonts.medium, fontSize: 16, lineHeight: 22 },
+  rowFoot: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 8 },
+  rowHeart: { position: "absolute", top: 12, right: -6 },
   lockInline: { flexDirection: "row", alignItems: "center", gap: 4, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 3 },
 });

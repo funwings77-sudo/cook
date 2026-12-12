@@ -34,7 +34,7 @@ import { SecondaryButton, TextButton } from "@/ui/Button";
 import { Cover } from "@/ui/Cover";
 import { EmptyState, ErrorState, OfflineBanner, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { fonts, glass, r5, size, skyBg, space, usePalette } from "@/ui/theme";
+import { fonts, glass, press, r5, size, skyBg, space, usePalette } from "@/ui/theme";
 import { goBack, IconCircle, TopBar } from "@/ui/V5";
 import { ActionPill, CheckBox, SectionHead, SoftBadge } from "@/ui/V6";
 import { dominant } from "@/ui/RecipeCardView";
@@ -734,16 +734,32 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
         </View>
       </ScrollView>
 
-      {/* 화면 아래 고정 orange 큰 버튼 "요리 시작"(높이 56, 모서리 16) */}
-      <View style={[styles.ctaWrap, { paddingBottom: insets.bottom + 12, backgroundColor: p.bgBottom, borderTopColor: p.line }]}>
+      {/* 화면 아래 고정 막대(DESIGN.md 14.3): 저장 ♡ | 세로 선 | 시간·인분·난이도 | 오른쪽 '요리 시작' */}
+      <View style={[styles.ctaWrap, { paddingBottom: insets.bottom, backgroundColor: p.bg, borderTopColor: p.line }]}>
+        <Pressable
+          onPress={toggleSave}
+          accessibilityRole="button"
+          accessibilityState={{ selected: saved }}
+          accessibilityLabel={saved ? t("저장 취소") : t("저장")}
+          style={({ pressed }) => [styles.barHeart, press(pressed, "icon")]}
+        >
+          <Ionicons name={saved ? "heart" : "heart-outline"} size={26} color={saved ? p.accent : p.muted} />
+        </Pressable>
+        <View style={[styles.barDivider, { backgroundColor: p.line }]} />
+        <View style={styles.barInfo}>
+          <Text variant="h2" numberOfLines={1}>{timeLabel}</Text>
+          <Text variant="caption" color={p.faint} numberOfLines={1}>
+            {t("{n}인분", { n: servings })} · {levelLabel[r.level]}
+          </Text>
+        </View>
         <Pressable
           onPress={start}
           accessibilityRole="button"
           accessibilityLabel={r.locked ? t("잠금 풀고 요리 시작") : t("요리 시작")}
-          style={({ pressed }) => [styles.cta, { backgroundColor: p.accent, opacity: pressed ? 0.88 : 1 }]}
+          style={({ pressed }) => [styles.cta, { backgroundColor: p.accent }, press(pressed, "md")]}
         >
-          <Ionicons name={r.locked ? "lock-closed" : "flame"} size={20} color={p.onAccent} />
-          <Text variant="button" color={p.onAccent} numberOfLines={1}>
+          <Ionicons name={r.locked ? "lock-closed" : "flame"} size={18} color={p.onAccent} />
+          <Text variant="bodyBold" color={p.onAccent} numberOfLines={1}>
             {r.locked ? t("잠금 풀고 요리 시작") : t("요리 시작")}
           </Text>
         </Pressable>
@@ -800,8 +816,11 @@ const styles = StyleSheet.create({
   product: { flexDirection: "row", alignItems: "center", gap: 10, borderRadius: r5.small, padding: 10 },
   productImg: { width: 56, height: 56 },
   tipRow: { flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 16, marginTop: 8 },
-  ctaWrap: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: space.screenX, paddingTop: 10, borderTopWidth: StyleSheet.hairlineWidth },
-  cta: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, height: 56, borderRadius: 16 },
+  ctaWrap: { position: "absolute", left: 0, right: 0, bottom: 0, flexDirection: "row", alignItems: "center", gap: 12, minHeight: 72, paddingHorizontal: space.screenX, borderTopWidth: StyleSheet.hairlineWidth },
+  cta: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, height: 48, borderRadius: 8, paddingHorizontal: 18 },
+  barHeart: { width: 48, height: 48, marginLeft: -12, alignItems: "center", justifyContent: "center", borderRadius: 24 },
+  barDivider: { width: StyleSheet.hairlineWidth, height: 32 },
+  barInfo: { flex: 1, minWidth: 0 },
   info: { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 5, paddingHorizontal: 4 },
 });
 

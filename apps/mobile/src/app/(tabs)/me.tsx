@@ -20,6 +20,7 @@ import { PrimaryButton, SecondaryButton, TextButton } from "@/ui/Button";
 import { Chip } from "@/ui/Chip";
 import { Screen, Section } from "@/ui/Screen";
 import { Text } from "@/ui/Text";
+import { DashedNotice, MenuList, ProfileRow, SectionBand, ShortcutRow } from "@/ui/Lists";
 import { glass, radius, size, usePalette } from "@/ui/theme";
 
 const PLAN_NAME = localized({ FREE: "무료", PLUS: "플러스", FAMILY: "패밀리", MASTER: "마스터" } as const);
@@ -97,85 +98,89 @@ export default function Me() {
   const webChannel = s?.channel === "WEB_PG";
 
   return (
-    <Screen tabs topTitle={t("나")} headline={{ soft: user ? t("{name}님의", { name: user.displayName }) : t("나의"), strong: t("솥담 공간") }}>
-      <View style={[styles.card, glass(p)]}>
+    <Screen tabs topTitle={t("나")}>
+      {/* DESIGN.md 14.4: 프로필 줄 → 구독 점선 상자 → 바로가기 원 → 띠로 나눈 묶음 메뉴 */}
+      <View>
         {user ? (
-          <>
-            <Text variant="h2">{t("{name}님", { name: user.displayName })}</Text>
-            <Text variant="caption" color={p.muted}>
-              {user.email}
-            </Text>
-          </>
+          <ProfileRow initial={user.displayName.slice(0, 1)} title={t("{name}님", { name: user.displayName })} sub={user.email} />
         ) : (
-          <>
-            <Text variant="bodyBold">{t("로그인하지 않아도 쓸 수 있어요")}</Text>
-            <Text variant="body" color={p.muted}>
-              {t("저장하고 기록하려면 로그인해요.")}
-            </Text>
-            <SecondaryButton label={t("로그인 · 가입")} icon="log-in-outline" onPress={() => requireLogin(t("로그인하면 저장한 레시피가 계정에 남아요."))} />
-          </>
+          <ProfileRow title={t("로그인 · 가입")} sub={t("로그인하지 않아도 쓸 수 있어요")} onPress={() => requireLogin(t("로그인하면 저장한 레시피가 계정에 남아요."))} />
         )}
-      </View>
+        <DashedNotice
+          label={PLAN_NAME[user?.plan ?? "FREE"]}
+          text={!user || user.plan === "FREE" ? t("구독하면 광고 없이 모든 레시피를 볼 수 있어요") : t("구독 관리")}
+          onPress={() => (!user || user.plan === "FREE" ? router.push("/paywall") : webChannel ? undefined : manage())}
+        />
+        <ShortcutRow
+          items={[
+            { icon: "file-tray-stacked-outline", label: t("레시피 박스"), onPress: need(t("레시피 박스는 로그인하면 쓸 수 있어요."), () => router.push("/collections")) },
+            { icon: "cart-outline", label: t("장보기"), onPress: () => router.push("/shopping") },
+            { icon: "calendar-outline", label: t("식단"), onPress: () => router.navigate("/plan") },
+          ]}
+        />
 
-      {team.data ? (
-        <View style={[styles.card, glass(p)]} accessibilityLiveRegion="polite">
-          <Text variant="bodyBold">{team.data.status === "ACTIVE" ? t("{studio} 팀 이용권", { studio: team.data.studio }) : t("{studio}에서 팀 이용권에 초대했어요", { studio: team.data.studio })}</Text>
-          <Text variant="caption" color={p.muted}>
-            {team.data.status === "ACTIVE"
-              ? t("클래스를 모두 볼 수 있어요 · {date}까지", { date: dayLabel(team.data.expiresAt) })
-              : t("받으면 {date}까지 클래스를 모두 볼 수 있어요. 회사에서 내 진도와 수료 여부를 볼 수 있어요.", { date: dayLabel(team.data.expiresAt) })}
-          </Text>
-          {team.data.status === "ACTIVE" ? (
-            <SecondaryButton label={t("클래스 보기")} icon="play-circle-outline" onPress={() => router.push("/classes")} />
-          ) : (
-            <PrimaryButton label={t("초대 받기")} onPress={acceptTeam} loading={teamBusy} />
-          )}
-          {teamMsg ? (
-            <Text variant="body" color={p.muted} accessibilityRole="alert">
-              {teamMsg}
+        {team.data ? (
+          <View style={[styles.card, glass(p), { marginBottom: 8 }]} accessibilityLiveRegion="polite">
+            <Text variant="bodyBold">{team.data.status === "ACTIVE" ? t("{studio} 팀 이용권", { studio: team.data.studio }) : t("{studio}에서 팀 이용권에 초대했어요", { studio: team.data.studio })}</Text>
+            <Text variant="caption" color={p.muted}>
+              {team.data.status === "ACTIVE"
+                ? t("클래스를 모두 볼 수 있어요 · {date}까지", { date: dayLabel(team.data.expiresAt) })
+                : t("받으면 {date}까지 클래스를 모두 볼 수 있어요. 회사에서 내 진도와 수료 여부를 볼 수 있어요.", { date: dayLabel(team.data.expiresAt) })}
             </Text>
-          ) : null}
-        </View>
-      ) : null}
+            {team.data.status === "ACTIVE" ? (
+              <SecondaryButton label={t("클래스 보기")} icon="play-circle-outline" onPress={() => router.push("/classes")} />
+            ) : (
+              <PrimaryButton label={t("초대 받기")} onPress={acceptTeam} loading={teamBusy} />
+            )}
+            {teamMsg ? (
+              <Text variant="body" color={p.muted} accessibilityRole="alert">
+                {teamMsg}
+              </Text>
+            ) : null}
+          </View>
+        ) : null}
 
-      <View style={[styles.list, glass(p)]}>
-        <Row icon="restaurant-outline" label={t("내 주방 · 저장한 레시피 · 장보기")} onPress={() => router.navigate("/kitchen")} />
-        <View style={[styles.divider, { backgroundColor: p.divider }]} />
-        <Row icon="sparkles-outline" label={t("솥담 AI에게 물어보기")} onPress={() => router.push("/ai")} />
-        <View style={[styles.divider, { backgroundColor: p.divider }]} />
-        <Row icon="file-tray-stacked-outline" label={t("레시피 박스")} onPress={need(t("레시피 박스는 로그인하면 쓸 수 있어요."), () => router.push("/collections"))} />
-        <View style={[styles.divider, { backgroundColor: p.divider }]} />
-        <Row icon="create-outline" label={t("내 레시피")} onPress={need(t("내 레시피는 로그인하면 쓸 수 있어요."), () => router.push("/my-recipes"))} />
-        <View style={[styles.divider, { backgroundColor: p.divider }]} />
-        <Row icon="people-outline" label={t("팔로우")} onPress={() => router.push("/following")} />
-        <View style={[styles.divider, { backgroundColor: p.divider }]} />
-        <Row icon="chatbubbles-outline" label={t("커뮤니티")} onPress={() => router.push("/community")} />
-        <View style={[styles.divider, { backgroundColor: p.divider }]} />
-        <Row icon="briefcase-outline" label={t("채용")} onPress={() => router.push("/jobs")} />
-        <View style={[styles.divider, { backgroundColor: p.divider }]} />
-        <Row icon="ribbon-outline" label={t("수료 확인서")} onPress={need(t("수료 확인서는 로그인하면 볼 수 있어요."), () => router.push("/certificates"))} />
-      </View>
-
-      <View style={[styles.list, glass(p)]}>
-        <Row icon="tv-outline" label={t("라이브")} onPress={() => router.push("/lives")} />
-        <View style={[styles.divider, { backgroundColor: p.divider }]} />
-        <Row icon="newspaper-outline" label={t("매거진")} onPress={() => router.push("/magazine")} />
-        <View style={[styles.divider, { backgroundColor: p.divider }]} />
-        <Row icon="gift-outline" label={t("체험단")} onPress={() => router.push("/testers")} />
-        <View style={[styles.divider, { backgroundColor: p.divider }]} />
-        <Row icon="ticket-outline" label={t("내 쿠폰")} onPress={need(t("쿠폰은 로그인하면 볼 수 있어요."), () => router.push("/coupons"))} />
-        <View style={[styles.divider, { backgroundColor: p.divider }]} />
-        <Row icon="wine-outline" label={t("시음 기록")} onPress={need(t("시음 기록은 로그인하면 쓸 수 있어요."), () => router.push("/tastings"))} />
-      </View>
-
-      <View style={[styles.list, glass(p)]}>
-        <Row icon="notifications-outline" label={t("알림")} badge={unread} onPress={() => (user ? router.push("/inbox") : requireLogin(t("알림은 로그인하면 볼 수 있어요.")))} />
-        <View style={[styles.divider, { backgroundColor: p.divider }]} />
-        <Row icon="receipt-outline" label={t("주문 · 예약 내역")} onPress={() => (user ? router.push("/orders") : requireLogin(t("내역은 로그인하면 볼 수 있어요.")))} />
-        <View style={[styles.divider, { backgroundColor: p.divider }]} />
-        <Row icon="bag-outline" label={t("장바구니")} badge={cartCount} onPress={() => router.push("/cart")} />
-        <View style={[styles.divider, { backgroundColor: p.divider }]} />
-        <Row icon="images-outline" label={t("사진·레시피 출처")} onPress={() => router.push("/credits")} />
+        <SectionBand />
+        <MenuList
+          title={t("나의 활동")}
+          items={[
+            { icon: "notifications-outline", label: t("알림"), badge: unread, onPress: () => (user ? router.push("/inbox") : requireLogin(t("알림은 로그인하면 볼 수 있어요."))) },
+            { icon: "receipt-outline", label: t("주문 · 예약 내역"), onPress: () => (user ? router.push("/orders") : requireLogin(t("내역은 로그인하면 볼 수 있어요."))) },
+            { icon: "bag-outline", label: t("장바구니"), badge: cartCount, onPress: () => router.push("/cart") },
+          ]}
+        />
+        <SectionBand />
+        <MenuList
+          title={t("내 부엌")}
+          items={[
+            { icon: "restaurant-outline", label: t("내 주방 · 저장한 레시피 · 장보기"), onPress: () => router.navigate("/kitchen") },
+            { icon: "sparkles-outline", label: t("솥담 AI에게 물어보기"), onPress: () => router.push("/ai") },
+            { icon: "create-outline", label: t("내 레시피"), onPress: need(t("내 레시피는 로그인하면 쓸 수 있어요."), () => router.push("/my-recipes")) },
+            { icon: "people-outline", label: t("팔로우"), onPress: () => router.push("/following") },
+            { icon: "wine-outline", label: t("시음 기록"), onPress: need(t("시음 기록은 로그인하면 쓸 수 있어요."), () => router.push("/tastings")) },
+          ]}
+        />
+        <SectionBand />
+        <MenuList
+          title={t("배움·일")}
+          items={[
+            { icon: "chatbubbles-outline", label: t("커뮤니티"), onPress: () => router.push("/community") },
+            { icon: "briefcase-outline", label: t("채용"), onPress: () => router.push("/jobs") },
+            { icon: "ribbon-outline", label: t("수료 확인서"), onPress: need(t("수료 확인서는 로그인하면 볼 수 있어요."), () => router.push("/certificates")) },
+            { icon: "tv-outline", label: t("라이브"), onPress: () => router.push("/lives") },
+          ]}
+        />
+        <SectionBand />
+        <MenuList
+          title={t("혜택·체험")}
+          items={[
+            { icon: "ticket-outline", label: t("내 쿠폰"), onPress: need(t("쿠폰은 로그인하면 볼 수 있어요."), () => router.push("/coupons")) },
+            { icon: "gift-outline", label: t("체험단"), onPress: () => router.push("/testers") },
+            { icon: "newspaper-outline", label: t("매거진"), onPress: () => router.push("/magazine") },
+            { icon: "images-outline", label: t("사진·레시피 출처"), onPress: () => router.push("/credits") },
+          ]}
+        />
+        <SectionBand />
       </View>
 
       <Section title={t("구독")}>
@@ -289,26 +294,6 @@ export default function Me() {
         onCancel={() => setConfirmLogout(false)}
       />
     </Screen>
-  );
-}
-
-function Row({ icon, label, badge, onPress }: { icon: keyof typeof Ionicons.glyphMap; label: string; badge?: number; onPress: () => void }) {
-  const p = usePalette();
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={badge ? t("{label}, {n}개", { label, n: badge }) : label} style={styles.navRow}>
-      <Ionicons name={icon} size={22} color={p.accent} />
-      <Text variant="body" style={{ flex: 1 }}>
-        {label}
-      </Text>
-      {badge ? (
-        <View style={[styles.badge, { backgroundColor: p.surface2 }]}>
-          <Text variant="caption" color={p.text}>
-            {badge > 99 ? "99+" : badge}
-          </Text>
-        </View>
-      ) : null}
-      <Ionicons name="chevron-forward" size={20} color={p.muted} />
-    </Pressable>
   );
 }
 

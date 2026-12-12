@@ -18,11 +18,12 @@ import { useIsAdult, useIsPaid } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { Chip } from "@/ui/Chip";
 import { CardGrid } from "@/ui/CardGrid";
-import { AdCardView, RecipeCardView } from "@/ui/RecipeCardView";
+import { AdCardView, AdRowView, RecipeCardView, RecipeRowView } from "@/ui/RecipeCardView";
+import { readJson, writeJson } from "@/lib/storage";
 import { TAB_BAR_SPACE } from "@/ui/Screen";
 import { CardGridSkeleton, EmptyState, ErrorState, OfflineBanner } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { fonts, glass, r5, size, skyBg, space, usePalette } from "@/ui/theme";
+import { fonts, glass, press, r5, size, skyBg, space, usePalette } from "@/ui/theme";
 import { Headline, TopBar } from "@/ui/V5";
 
 type Mode = "have" | "country" | "time" | "theme" | null;
@@ -34,6 +35,10 @@ const sourceLabel = localized({ PUBLIC: "공개 레시피", CREATOR: "크리에�
 export default function Search() {
   const p = usePalette();
   const insets = useSafeAreaInsets();
+  // 결과 보기: 목록 줄(기본, DESIGN.md 14.2) 또는 2열 카드. 고른 것은 기기에 기억한다
+  const [layout, setLayout] = useState<"list" | "grid">("list");
+  useEffect(() => { void readJson<"list" | "grid">(LAYOUT_KEY, "list").then(setLayout); }, []);
+  const chooseLayout = useCallback((l: "list" | "grid") => { setLayout(l); void writeJson(LAYOUT_KEY, l); }, []);
   const paid = useIsPaid();
   const adult = useIsAdult();
   const pantry = usePantry();
@@ -142,9 +147,13 @@ export default function Search() {
   );
 
   const renderItem = useCallback(
-    ({ item }: { item: FeedItem }) => <View style={styles.cell}>{isAd(item) ? <AdCardView ad={item} /> : <RecipeCardView r={item} />}</View>,
-    [],
+    ({ item }: { item: FeedItem }) =>
+      layout === "list"
+        ? <View style={styles.listCell}>{isAd(item) ? <AdRowView ad={item} /> : <RecipeRowView r={item} />}</View>
+        : <View style={styles.cell}>{isAd(item) ? <AdCardView ad={item} /> : <RecipeCardView r={item} />}</View>,
+    [layout],
   );
+  const hasResults = !!query && !res.loading && !res.error && realCount > 0;
 
   const header = (
     <View style={{ gap: space.blockLg, paddingBottom: 16, paddingHorizontal: 6 }}>
@@ -289,6 +298,26 @@ export default function Search() {
           {similar.data ? <CardGrid items={visibleCards(similar.data, adult, true).slice(0, 3)} /> : similar.loading ? <CardGridSkeleton count={2} /> : null}
         </View>
       ) : null}
+      {hasResults && res.data ? (
+        <View style={styles.resultHead}>
+          <Text variant="body" color={p.muted} style={{ flex: 1 }}>
+            {t("{n}개를 찾았어요", { n: res.data.total })}
+          </Text>
+          {(["list", "grid"] as const).map((l) => (
+            <Pressable
+              key={l}
+              onPress={() => chooseLayout(l)}
+              accessibilityRole="button"
+              accessibilityState={{ selected: layout === l }}
+              accessibilityLabel={l === "list" ? t("목록으로 보기") : t("카드로 보기")}
+              hitSlop={4}
+              style={({ pressed }) => [styles.layoutBtn, press(pressed, "icon")]}
+            >
+              <Ionicons name={l === "list" ? "list" : "grid-outline"} size={20} color={layout === l ? p.text : p.faint} />
+            </Pressable>
+          ))}
+        </View>
+      ) : null}
       {!query ? (
         <Text variant="body" color={p.muted}>
           {t("이름을 쓰거나, 위 세 가지 중 하나로 찾아보세요.")}
@@ -301,9 +330,11 @@ export default function Search() {
     <View style={[{ flex: 1, paddingTop: insets.top }, skyBg(p)]}>
       <OfflineBanner />
       <FlashList
-        data={query && !res.loading && !res.error && realCount > 0 ? items : []}
+        key={layout}
+        data={hasResults ? items : []}
         renderItem={renderItem}
-        numColumns={2}
+        numColumns={layout === "list" ? 1 : 2}
+        ItemSeparatorComponent={layout === "list" ? () => <View style={[styles.sep, { backgroundColor: p.line }]} /> : undefined}
         keyExtractor={(it) => (isAd(it) ? `ad-${it.impressionId}` : String(it.id))}
         getItemType={(it) => (isAd(it) ? "ad" : "recipe")}
         ListHeaderComponent={header}
@@ -462,6 +493,8 @@ function BigTile({ icon, label, on, onPress }: { icon: keyof typeof Ionicons.gly
   );
 }
 
+const LAYOUT_KEY = "sotdam.searchLayout.v1";
+
 const styles = StyleSheet.create({
   aiCard: { flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 18, padding: 12, minHeight: 64 },
   aiIcon: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, alignItems: "center", justifyContent: "center" },
@@ -472,6 +505,10 @@ const styles = StyleSheet.create({
   tile: { flex: 1, minHeight: 96, borderRadius: r5.small, alignItems: "center", justifyContent: "center", gap: 6, padding: 8 },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   cell: { flex: 1, paddingHorizontal: 6, paddingBottom: 12 },
+  listCell: { paddingHorizontal: 6 },
+  sep: { height: StyleSheet.hairlineWidth, marginHorizontal: 6 },
+  resultHead: { flexDirection: "row", alignItems: "center", gap: 2 },
+  layoutBtn: { width: 48, height: 48, alignItems: "center", justifyContent: "center", borderRadius: 24 },
   switchRow: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: size.touchMin },
   filterRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   filterBtn: { flexDirection: "row", alignItems: "center", gap: 6, borderRadius: r5.pill, paddingHorizontal: 16, minHeight: size.touchMin },
