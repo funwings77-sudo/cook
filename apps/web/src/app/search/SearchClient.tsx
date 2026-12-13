@@ -206,7 +206,7 @@ export function SearchClient() {
         </div>
       )}
       {mode === "country" && (
-        <div className="no-scrollbar -mx-5 mt-4 flex gap-2 overflow-x-auto px-5">
+        <div className="mt-3 flex flex-wrap gap-x-2" aria-label={t("나라")}>
           <Chip selected={!ctry} onClick={() => { setCtry(null); setRegion(null); }}>
             {t("전체")}{countries.data && <span className="text-[13px] opacity-70">{countryTotal.toLocaleString(intlLocale())}</span>}
           </Chip>
