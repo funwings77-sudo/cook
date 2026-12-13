@@ -189,7 +189,7 @@ export function SearchPill({
       accessibilityState={{ expanded: !!filterOn }}
       style={({ pressed }) => [styles.searchBtn, filterOn && { backgroundColor: p.accentSoft }, press(pressed, "icon")]}
     >
-      <Ionicons name={filterOn ? "funnel" : "funnel-outline"} size={19} color={filterOn ? p.accent : p.text} />
+      <Ionicons name={filterOn ? "funnel" : "funnel-outline"} size={19} color={filterOn ? p.gold : p.text} />
     </Pressable>
   ) : null;
   const suggest = onSuggest ? (
@@ -218,7 +218,7 @@ export function SearchPill({
           onSubmitEditing={onSubmit}
           autoFocus={autoFocus}
           accessibilityLabel={inputLabel ?? placeholder}
-          selectionColor={p.accent}
+          selectionColor={p.gold}
           style={[styles.searchInput, { color: p.text }]}
         />
         {filter ?? suggest ?? (
@@ -261,7 +261,7 @@ export function TimePill({ label, icon = "time-outline", tone = "sage", small }:
   const fg = tone === "sage" ? "#ffffff" : tone === "accent" ? p.onAccent : p.text;
   return (
     <View style={[styles.pill, small && styles.pillSmall, bg]}>
-      {icon ? <Ionicons name={icon} size={small ? 13 : 15} color={tone === "white" && icon.startsWith("star") ? p.accent : fg} /> : null}
+      {icon ? <Ionicons name={icon} size={small ? 13 : 15} color={tone === "white" && icon.startsWith("star") ? p.gold : fg} /> : null}
       <Text variant="caption" color={fg} style={{ fontFamily: fonts.bold }} numberOfLines={1}>
         {label}
       </Text>

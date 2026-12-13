@@ -121,7 +121,7 @@ export default function Home() {
           <Pressable onPress={() => router.navigate("/me")} accessibilityRole="button" accessibilityLabel={user ? t("{name}님, 내 정보", { name: user.displayName }) : t("내 정보")} style={styles.avatarHit}>
             <View style={[styles.avatar, glass(p, true)]}>
               {user ? (
-                <Text variant="bodyBold" color={p.accent}>
+                <Text variant="bodyBold" color={p.gold}>
                   {Array.from(user.displayName.trim())[0] ?? t("나")}
                 </Text>
               ) : (
@@ -130,14 +130,17 @@ export default function Home() {
             </View>
           </Pressable>
           <View style={{ flex: 1 }} accessible accessibilityRole="header" accessibilityLabel={`${t("오늘의 레시피.")} ${sub}`}>
-            <Text variant="title" numberOfLines={1} style={{ fontSize: 24, lineHeight: 30 }}>
+            <View style={styles.eyebrowRow}>
+              <View style={[styles.goldRule, { backgroundColor: p.gold }]} />
+              <Text variant="eyebrow" color={p.gold} numberOfLines={1} style={{ flexShrink: 1 }}>
+                {sub}
+              </Text>
+            </View>
+            <Text variant="title" numberOfLines={1} style={{ fontSize: 26, lineHeight: 32, marginTop: 2 }}>
               {t("오늘의 레시피")}
             </Text>
-            <Text variant="caption" color={p.muted} numberOfLines={1}>
-              {sub}
-            </Text>
           </View>
-          <IconCircle icon="sparkles-outline" label={t("솥담 AI에게 물어보기")} onPress={() => router.push("/ai")} color={p.accent} />
+          <IconCircle icon="sparkles-outline" label={t("솥담 AI에게 물어보기")} onPress={() => router.push("/ai")} color={p.gold} />
           <IconCircle icon="notifications-outline" label={t("알림")} dot={!!unread} onPress={() => router.push("/inbox")} />
         </View>
       }
@@ -206,8 +209,8 @@ export default function Home() {
           accessibilityLabel={t("냉장고털기, 우리 집 재료로 만들 수 있는 요리 보기")}
           style={({ pressed }) => [styles.batch, glass(p), { opacity: pressed ? 0.85 : 1 }]}
         >
-          <View style={[styles.fridgeIcon, { backgroundColor: p.accentSoft, borderColor: p.accent }]}>
-            <Ionicons name="snow-outline" size={20} color={p.accent} />
+          <View style={[styles.fridgeIcon, { backgroundColor: p.accentSoft, borderColor: p.gold }]}>
+            <Ionicons name="snow-outline" size={20} color={p.gold} />
           </View>
           <View style={{ flex: 1 }}>
             <Text variant="bodyBold">{t("냉장고털기")}</Text>
@@ -363,7 +366,9 @@ function LinkChip({ icon, label, onPress }: { icon: keyof typeof Ionicons.glyphM
 }
 
 const styles = StyleSheet.create({
-  head: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 60 },
+  head: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 64 },
+  eyebrowRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  goldRule: { width: 20, height: 1 },
   avatarHit: { width: size.touchMin, height: size.touchMin, alignItems: "center", justifyContent: "center" },
   avatar: { width: 44, height: 44, borderRadius: 22, overflow: "hidden", alignItems: "center", justifyContent: "center" },
   filter: { borderRadius: r5.small, padding: 14, gap: 8 },

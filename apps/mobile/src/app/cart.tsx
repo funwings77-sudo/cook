@@ -104,7 +104,7 @@ export default function Cart() {
           </Text>
           <TextButton
             label={t("되돌리기")}
-            color={p.accent}
+            color={p.gold}
             onPress={() => {
               restoreCartItem(undo);
               setUndo(null);

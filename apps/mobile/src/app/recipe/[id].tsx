@@ -220,7 +220,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
               <IconCircle icon="chevron-back" label={t("이전")} tone="scrim" onPress={goBack} />
               <IconCircle icon="home-outline" label={t("홈으로")} tone="scrim" onPress={() => router.navigate("/")} />
             </View>
-            <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? t("저장 취소") : t("저장")} tone="scrim" color={saved ? p.accent : "#ffffff"} onPress={toggleSave} />
+            <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? t("저장 취소") : t("저장")} tone="scrim" color={saved ? p.gold : "#ffffff"} onPress={toggleSave} />
           </View>
           <View style={styles.heroBadges} pointerEvents="none">
             <SponsorBadge sponsor={r.sponsor} overlay />
@@ -284,7 +284,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
                 <Text variant="caption" style={{ fontFamily: fonts.bold, flexShrink: 1 }} numberOfLines={1}>
                   {creatorName}
                 </Text>
-                {r.creator.verified && !system ? <Ionicons name="checkmark-circle" size={14} color={p.accent} /> : null}
+                {r.creator.verified && !system ? <Ionicons name="checkmark-circle" size={14} color={p.gold} /> : null}
                 <Ionicons name="chevron-forward" size={14} color={p.muted} />
               </Pressable>
             ) : null}
@@ -406,7 +406,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
               <Pressable accessibilityRole="button" accessibilityLabel={t("인분 줄이기")} onPress={() => setServings((s) => Math.max(1, s - 1))} hitSlop={4} style={[styles.stepBtn, { backgroundColor: p.surface2 }]}>
                 <Ionicons name="remove" size={18} color={p.text} />
               </Pressable>
-              <Text variant="caption" color={p.accent} accessibilityLabel={t("{n}인분 기준", { n: servings })} style={{ fontFamily: fonts.bold, minWidth: 64, textAlign: "center" }}>
+              <Text variant="caption" color={p.gold} accessibilityLabel={t("{n}인분 기준", { n: servings })} style={{ fontFamily: fonts.bold, minWidth: 64, textAlign: "center" }}>
                 {t("{n}인분 기준", { n: servings })}
               </Text>
               <Pressable accessibilityRole="button" accessibilityLabel={t("인분 늘리기")} onPress={() => setServings((s) => Math.min(20, s + 1))} hitSlop={4} style={[styles.stepBtn, { backgroundColor: p.surface2 }]}>
@@ -749,7 +749,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
           accessibilityLabel={saved ? t("저장 취소") : t("저장")}
           style={({ pressed }) => [styles.barHeart, press(pressed, "icon")]}
         >
-          <Ionicons name={saved ? "heart" : "heart-outline"} size={26} color={saved ? p.accent : p.muted} />
+          <Ionicons name={saved ? "heart" : "heart-outline"} size={26} color={saved ? p.gold : p.muted} />
         </Pressable>
         <View style={[styles.barDivider, { backgroundColor: p.line }]} />
         <View style={styles.barInfo}>
@@ -836,7 +836,7 @@ function InfoCell({ icon, label }: { icon: keyof typeof Ionicons.glyphMap; label
   const p = usePalette();
   return (
     <View style={styles.info}>
-      <Ionicons name={icon} size={16} color={p.accent} />
+      <Ionicons name={icon} size={16} color={p.gold} />
       <Text variant="caption" style={{ fontFamily: fonts.bold }} numberOfLines={1} adjustsFontSizeToFit>
         {label}
       </Text>

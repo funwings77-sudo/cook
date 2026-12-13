@@ -73,7 +73,7 @@ export function Screen({ title, subtitle, headline, topTitle, topBar, back, righ
             { paddingBottom: (tabs ? TAB_BAR_SPACE : 32) + (footer ? 80 : 0) + insets.bottom },
             contentStyle,
           ]}
-          refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor={p.accent} colors={[p.accent]} progressBackgroundColor={p.surface} /> : undefined}
+          refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor={p.gold} colors={[p.gold]} progressBackgroundColor={p.surface} /> : undefined}
           keyboardShouldPersistTaps="handled"
         >
           {header}

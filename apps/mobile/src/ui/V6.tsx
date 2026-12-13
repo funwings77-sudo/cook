@@ -42,9 +42,9 @@ export function ActionPill({ label, icon, glyph, onPress, accent, done }: { labe
       style={({ pressed }) => [styles.action, accent ? { backgroundColor: p.accent } : { borderWidth: 1, borderColor: p.line, backgroundColor: pressed ? p.surface : "transparent" }, press(pressed, "md", 0.85)]}
     >
       {glyph ? (
-        <Text style={{ color: accent ? p.onAccent : p.accent, fontSize: 16, fontWeight: "700" }}>{glyph}</Text>
+        <Text style={{ color: accent ? p.onAccent : p.gold, fontSize: 16, fontWeight: "700" }}>{glyph}</Text>
       ) : icon ? (
-        <Ionicons name={done ? "checkmark" : icon} size={17} color={accent ? fg : done ? p.success : p.accent} />
+        <Ionicons name={done ? "checkmark" : icon} size={17} color={accent ? fg : done ? p.success : p.gold} />
       ) : null}
       <Text variant="bodyBold" color={fg} style={{ fontSize: 14 }} numberOfLines={1}>
         {label}
@@ -105,9 +105,9 @@ export function CheckBox({ checked, size: d = 22 }: { checked: boolean; size?: n
 export function SoftBadge({ label, icon, onPhoto }: { label: string; icon?: IconName; onPhoto?: boolean }) {
   const p = usePalette();
   return (
-    <View style={[styles.soft, { backgroundColor: onPhoto ? "rgba(26,20,17,0.78)" : p.accentSoft, borderColor: p.accent }]}>
-      {icon ? <Ionicons name={icon} size={13} color={p.accent} /> : null}
-      <Text variant="caption" color={p.accent} style={{ fontFamily: fonts.bold }} numberOfLines={1}>
+    <View style={[styles.soft, { backgroundColor: onPhoto ? "rgba(26,20,17,0.78)" : p.accentSoft, borderColor: p.gold }]}>
+      {icon ? <Ionicons name={icon} size={13} color={p.gold} /> : null}
+      <Text variant="caption" color={p.gold} style={{ fontFamily: fonts.bold }} numberOfLines={1}>
         {label}
       </Text>
     </View>

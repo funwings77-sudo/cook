@@ -172,7 +172,7 @@ export default function Search() {
           style={[styles.input, { color: p.text }]}
           accessibilityLabel={t("레시피 검색")}
           clearButtonMode="while-editing"
-          selectionColor={p.accent}
+          selectionColor={p.gold}
         />
         <Pressable
           onPress={() => setQ(text.trim())}
@@ -189,8 +189,8 @@ export default function Search() {
         accessibilityLabel={t("AI에게 물어보기. 가진 재료·보관법·대체 재료를 물어봐요")}
         style={({ pressed }) => [styles.aiCard, glass(p), { opacity: pressed ? 0.85 : 1 }]}
       >
-        <View style={[styles.aiIcon, { backgroundColor: p.accentSoft, borderColor: p.accent }]}>
-          <Text style={{ color: p.accent, fontSize: 18, lineHeight: 22 }}>✦</Text>
+        <View style={[styles.aiIcon, { backgroundColor: p.accentSoft, borderColor: p.gold }]}>
+          <Text style={{ color: p.gold, fontSize: 18, lineHeight: 22 }}>✦</Text>
         </View>
         <View style={{ flex: 1 }}>
           <Text variant="bodyBold">{t("AI에게 물어보기")}</Text>

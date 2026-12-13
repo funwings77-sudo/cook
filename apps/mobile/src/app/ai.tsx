@@ -272,8 +272,8 @@ export default function AiChatScreen() {
       <View style={styles.head}>
         <IconCircle icon="chevron-back" label={t("이전")} onPress={goBack} />
         <View style={styles.headMid}>
-          <View style={[styles.logo, { backgroundColor: p.accentSoft, borderColor: p.accent }]} importantForAccessibility="no-hide-descendants">
-            <Text style={{ color: p.accent, fontSize: 18, lineHeight: 22, fontFamily: fonts.bold }}>✦</Text>
+          <View style={[styles.logo, { backgroundColor: p.accentSoft, borderColor: p.gold }]} importantForAccessibility="no-hide-descendants">
+            <Text style={{ color: p.gold, fontSize: 18, lineHeight: 22, fontFamily: fonts.bold }}>✦</Text>
           </View>
           <View>
             <Text variant="bodyBold" accessibilityRole="header">
@@ -316,10 +316,10 @@ export default function AiChatScreen() {
                   accessibilityRole="button"
                   accessibilityState={{ selected: on, disabled: busy }}
                   accessibilityLabel={t(s.label)}
-                  style={({ pressed }) => [styles.suggest, { borderColor: on ? p.accent : p.line, backgroundColor: on ? p.accentSoft : "transparent", opacity: pressed ? 0.75 : 1 }]}
+                  style={({ pressed }) => [styles.suggest, { borderColor: on ? p.gold : p.line, backgroundColor: on ? p.accentSoft : "transparent", opacity: pressed ? 0.75 : 1 }]}
                 >
-                  <Ionicons name={s.icon} size={16} color={on ? p.accent : p.muted} />
-                  <Text variant="bodyBold" color={on ? p.accent : p.text} numberOfLines={1} style={{ fontSize: 14, flexShrink: 1 }}>
+                  <Ionicons name={s.icon} size={16} color={on ? p.gold : p.muted} />
+                  <Text variant="bodyBold" color={on ? p.gold : p.text} numberOfLines={1} style={{ fontSize: 14, flexShrink: 1 }}>
                     {t(s.label)}
                   </Text>
                 </Pressable>
@@ -361,7 +361,7 @@ export default function AiChatScreen() {
               onSubmitEditing={() => void send(q)}
               returnKeyType="send"
               accessibilityLabel={t("AI에게 물어보기")}
-              selectionColor={p.accent}
+              selectionColor={p.gold}
               style={[styles.inputText, { color: p.text }]}
             />
           </View>
@@ -488,10 +488,10 @@ function BotAnswer({ m, onOpen, onPick }: { m: Extract<Msg, { role: "bot" }>; on
         ) : null}
         {m.more ? (
           <Pressable onPress={m.more.onPress} accessibilityRole="button" style={styles.more}>
-            <Text variant="bodyBold" color={p.accent} style={{ fontSize: 15 }}>
+            <Text variant="bodyBold" color={p.gold} style={{ fontSize: 15 }}>
               {m.more.label}
             </Text>
-            <Ionicons name="chevron-forward" size={16} color={p.accent} />
+            <Ionicons name="chevron-forward" size={16} color={p.gold} />
           </Pressable>
         ) : null}
       </Bubble>

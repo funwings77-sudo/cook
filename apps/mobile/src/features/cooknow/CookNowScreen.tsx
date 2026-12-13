@@ -422,11 +422,11 @@ function ItemChip({ e, onPress, onRemove }: { e: PantryEntry; onPress: () => voi
   const soon = left !== undefined && left <= 3;
   const detail = [e.qty != null ? `${e.qty}${e.unit ?? ""}` : "", due ?? ""].filter(Boolean).join(" · ");
   return (
-    <View style={[styles.item, glass(p), soon && { borderColor: p.accent }]}>
+    <View style={[styles.item, glass(p), soon && { borderColor: p.gold }]}>
       <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${e.name}${detail ? `, ${detail}` : ""}. ${t("눌러서 양·기한 고치기")}`} style={styles.itemMain}>
         <Text variant="bodyBold">{e.name}</Text>
         {detail ? (
-          <Text variant="caption" color={soon ? p.accent : p.muted}>
+          <Text variant="caption" color={soon ? p.gold : p.muted}>
             {detail}
           </Text>
         ) : null}

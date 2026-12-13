@@ -195,7 +195,7 @@ export default function Shopping() {
           </Text>
           <TextButton
             label={t("되돌리기")}
-            color={p.accent}
+            color={p.gold}
             onPress={() => {
               restoreShoppingItems(undo.items);
               setUndo(null);

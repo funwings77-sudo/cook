@@ -220,7 +220,7 @@ export function SwitchRow({ label, sub, value, onChange }: { label: string; sub?
           </Text>
         ) : null}
       </View>
-      <Switch value={value} onValueChange={onChange} accessibilityLabel={label} trackColor={{ true: p.sage, false: p.divider }} />
+      <Switch value={value} onValueChange={onChange} accessibilityLabel={label} trackColor={{ true: p.gold, false: p.divider }} />
     </View>
   );
 }

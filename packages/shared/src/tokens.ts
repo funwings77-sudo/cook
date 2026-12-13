@@ -33,7 +33,7 @@ export const ember = {
   // v7.1 럭스(DESIGN §16): 더 깊은 따뜻한 검정 + 아이보리 + 샴페인 금빛(gold)
   bg: "#15110e", bgBottom: "#0d0a08", surface: "#1e1915", surface2: "#29221c", line: "rgba(232,214,182,0.11)",
   text: "#f3ece1", muted: "#b0a294", faint: "#84776b",
-  accent: "#f26a1b", onAccent: "#ffffff", accentSoft: "rgba(242,106,27,0.14)", star: "#cfae74",
+  accent: "#f26a1b", onAccent: "#ffffff", accentSoft: "rgba(207,174,116,0.12)", star: "#cfae74",
   gold: "#cfae74", ivory: "#f3ece1", onIvory: "#15110e",
   sage: "#8fb07c", tomato: "#ff6b4a", backdrop: "#080605",
   photoPlaceholder: "#2a2018",

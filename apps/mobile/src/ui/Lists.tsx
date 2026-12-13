@@ -60,7 +60,7 @@ export const ShortcutRow = memo(function ShortcutRow({ items }: { items: { icon:
       {items.map((s) => (
         <Pressable key={s.label} onPress={s.onPress} accessibilityRole="button" accessibilityLabel={s.label} style={({ pressed }) => [styles.shortcut, press(pressed, "sm")]}>
           <View style={[styles.circle, { backgroundColor: p.accentSoft }]}>
-            <Ionicons name={s.icon} size={24} color={p.accent} />
+            <Ionicons name={s.icon} size={24} color={p.gold} />
           </View>
           <Text variant="caption" numberOfLines={1}>
             {s.label}
@@ -105,8 +105,8 @@ export function ProfileRow({ initial, title, sub, onPress, right }: { initial?: 
 export function DashedNotice({ label, text, onPress }: { label: string; text: string; onPress: () => void }) {
   const p = usePalette();
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${label}, ${text}`} style={({ pressed }) => [styles.dashed, { borderColor: p.accent }, press(pressed, "card")]}>
-      <Text variant="bodyBold" color={p.accent} style={{ fontSize: 14 }}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${label}, ${text}`} style={({ pressed }) => [styles.dashed, { borderColor: p.gold }, press(pressed, "card")]}>
+      <Text variant="bodyBold" color={p.gold} style={{ fontSize: 14 }}>
         {label}
       </Text>
       <View style={styles.dashedRight}>

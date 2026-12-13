@@ -12,7 +12,6 @@ import { Text } from "./Text";
 import { fonts, glass, heroFade, r5, scrimCircle, press, usePalette } from "./theme";
 import { SponsorBadge } from "./V4";
 import { IconCircle, TimePill } from "./V5";
-import { SoftBadge } from "./V6";
 
 /** 카드 아래 정보 판의 한 줄 설명: 맛·특징(있으면) 또는 나라·난이도. */
 export function recipeDescriptor(r: RecipeCard) {
@@ -73,7 +72,7 @@ export const RecipeCardView = memo(function RecipeCardView({ r }: { r: RecipeCar
         </View>
       </Pressable>
       <View style={styles.heart}>
-        <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? t("{title} 저장 취소", { title: r.title }) : t("{title} 저장", { title: r.title })} onPress={toggle} size={34} tone="scrim" color={saved ? p.accent : "#ffffff"} />
+        <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? t("{title} 저장 취소", { title: r.title }) : t("{title} 저장", { title: r.title })} onPress={toggle} size={34} tone="scrim" color={saved ? p.gold : "#ffffff"} />
       </View>
     </View>
   );
@@ -113,7 +112,7 @@ export const RecipeRowView = memo(function RecipeRowView({ r }: { r: RecipeCard 
           <Text variant="caption" color={p.faint} numberOfLines={1}>
             {meta}
           </Text>
-          <Text variant="bodyBold" color={p.accent} style={{ marginTop: 2 }}>
+          <Text variant="bodyBold" color={p.gold} style={{ marginTop: 2 }}>
             ⏱ {minutesLabel(r.minutes)}
           </Text>
           {r.haveCount !== undefined ? (
@@ -136,7 +135,7 @@ export const RecipeRowView = memo(function RecipeRowView({ r }: { r: RecipeCard 
         </View>
       </Pressable>
       <View style={styles.rowHeart}>
-        <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? t("{title} 저장 취소", { title: r.title }) : t("{title} 저장", { title: r.title })} onPress={toggle} size={34} tone="scrim" color={saved ? p.accent : "#ffffff"} />
+        <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? t("{title} 저장 취소", { title: r.title }) : t("{title} 저장", { title: r.title })} onPress={toggle} size={34} tone="scrim" color={saved ? p.gold : "#ffffff"} />
       </View>
     </View>
   );
@@ -216,7 +215,7 @@ export const RecipeHeroCard = memo(function RecipeHeroCard({ r, width }: { r: Re
         </View>
       </Pressable>
       <View style={styles.heroHeart}>
-        <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? t("{title} 저장 취소", { title: r.title }) : t("{title} 저장", { title: r.title })} onPress={toggle} tone="scrim" color={saved ? p.accent : "#ffffff"} />
+        <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? t("{title} 저장 취소", { title: r.title }) : t("{title} 저장", { title: r.title })} onPress={toggle} tone="scrim" color={saved ? p.gold : "#ffffff"} />
       </View>
     </View>
   );
@@ -232,53 +231,53 @@ export const TodayCard = memo(function TodayCard({ r }: { r: RecipeCard }) {
   const { saved, toggle } = useToggleSave(r);
   const rating = r.rating ? r.rating.toFixed(1) : null;
   return (
-    <View style={[styles.today, glass(p)]}>
+    <View>
       <Pressable
         onPress={open}
         accessibilityRole="button"
         accessibilityLabel={`${t("오늘의 추천, ")}${r.sponsor ? t("광고, {brand} 협찬, ", { brand: r.sponsor.brand }) : ""}${r.title}, ${minutesLabel(r.minutes)}${rating ? t(", 별점 {rating}", { rating }) : ""}${r.access !== "FREE" ? t(", 잠김") : ""}`}
-        style={({ pressed }) => press(pressed, "card", 0.9)}
+        style={({ pressed }) => [styles.today, press(pressed, "card", 0.9)]}
       >
-        <View>
-          <Cover uri={r.coverUrl} category={r.category} dish={r} style={styles.todayImg} placeholderColor={dominant(r)} />
-          <View style={styles.todayBadges} pointerEvents="none">
-            <SoftBadge label={t("추천")} icon="sparkles" onPhoto />
-            {r.sponsor ? <SponsorBadge sponsor={r.sponsor} overlay /> : null}
-            {r.access !== "FREE" ? (
-              <View style={[styles.lockInline, { backgroundColor: scrimCircle }]}>
-                <Ionicons name="lock-closed" size={12} color="#ffffff" />
-                <Text variant="caption" color="#ffffff">
-                  {r.access === "PAID" && r.priceKrw ? won(r.priceKrw) : t("구독")}
-                </Text>
-              </View>
-            ) : null}
+        <Cover uri={r.coverUrl} category={r.category} dish={r} style={styles.todayImg} placeholderColor={dominant(r)} />
+        {/* v7.1 표지: 사진 아래쪽 검은 그라데이션 위에 금빛 머리말 + 명조 큰 제목 */}
+        <View style={styles.todayFade} pointerEvents="none" />
+        <View style={styles.todayTop} pointerEvents="none">
+          {r.sponsor ? <SponsorBadge sponsor={r.sponsor} overlay /> : null}
+          {r.access !== "FREE" ? (
+            <View style={[styles.lockInline, { backgroundColor: scrimCircle }]}>
+              <Ionicons name="lock-closed" size={12} color="#ffffff" />
+              <Text variant="caption" color="#ffffff">
+                {r.access === "PAID" && r.priceKrw ? won(r.priceKrw) : t("구독")}
+              </Text>
+            </View>
+          ) : null}
+        </View>
+        <View style={styles.todayText} pointerEvents="none">
+          <View style={styles.eyebrowRow}>
+            <View style={[styles.goldRule, { backgroundColor: p.gold }]} />
+            <Text variant="eyebrow" color={p.gold}>
+              {t("오늘의 추천")}
+            </Text>
           </View>
+          <Text variant="display" color="#ffffff" numberOfLines={2} style={styles.todayTitle}>
+            {r.title}
+          </Text>
+          <Text variant="caption" color="rgba(255,255,255,0.82)" numberOfLines={1}>
+            {rating ? `★ ${rating} · ` : ""}⏱ {minutesLabel(r.minutes)} · {recipeDescriptor(r)}
+          </Text>
         </View>
       </Pressable>
       <View style={styles.todayPanel}>
-        <Pressable onPress={open} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ flex: 1, gap: 2 }}>
-          <Text variant="h2" numberOfLines={1} style={{ fontSize: 19 }}>
-            {r.title}
-          </Text>
-          <Text variant="caption" color={p.muted} numberOfLines={1}>
-            {rating ? (
-              <Text variant="caption" color={p.star}>
-                {"★ "}
-              </Text>
-            ) : null}
-            {rating ? `${rating} · ` : ""}⏱ {minutesLabel(r.minutes)} · {recipeDescriptor(r)}
-          </Text>
-        </Pressable>
         <Pressable
           onPress={toggle}
           accessibilityRole="button"
           accessibilityState={{ selected: saved }}
           accessibilityLabel={saved ? t("{title} 저장 취소", { title: r.title }) : t("{title} 저장", { title: r.title })}
           hitSlop={{ top: 4, bottom: 4 }}
-          style={({ pressed }) => [styles.savePill, { borderColor: p.accent, backgroundColor: saved ? p.accent : "transparent", }, press(pressed, "sm", 0.8)]}
+          style={({ pressed }) => [styles.savePill, { borderColor: p.gold, backgroundColor: saved ? p.gold : "transparent" }, press(pressed, "sm", 0.8)]}
         >
-          <Ionicons name={saved ? "heart" : "heart-outline"} size={16} color={saved ? p.onAccent : p.accent} />
-          <Text variant="bodyBold" color={saved ? p.onAccent : p.accent} style={{ fontSize: 15 }}>
+          <Ionicons name={saved ? "heart" : "heart-outline"} size={16} color={saved ? p.onIvory : p.gold} />
+          <Text variant="bodyBold" color={saved ? p.onIvory : p.gold} style={{ fontSize: 15 }}>
             {saved ? t("저장됨") : t("저장")}
           </Text>
         </Pressable>
@@ -329,11 +328,16 @@ const styles = StyleSheet.create({
   sponsor: { position: "absolute", left: 6, right: 6, bottom: 6 },
   adLabel: { position: "absolute", top: 10, right: 10, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 2, backgroundColor: "rgba(255,255,255,0.92)" },
   hero: { borderRadius: r5.card, overflow: "hidden" },
-  today: { borderRadius: r5.card, overflow: "hidden" },
+  today: { borderRadius: 18, overflow: "hidden" },
   todayImg: { width: "100%", aspectRatio: 4 / 5 },
-  todayBadges: { position: "absolute", left: 12, bottom: 12, right: 12, flexDirection: "row", flexWrap: "wrap", gap: 6, alignItems: "center" },
-  todayPanel: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, paddingVertical: 14 },
-  savePill: { flexDirection: "row", alignItems: "center", gap: 5, minHeight: 40, borderRadius: 999, borderWidth: 1.5, paddingHorizontal: 14 },
+  todayFade: { position: "absolute", left: 0, right: 0, top: 0, bottom: 0, backgroundImage: "linear-gradient(180deg, rgba(0,0,0,0) 38%, rgba(0,0,0,0.35) 62%, rgba(0,0,0,0.82) 100%)" },
+  todayTop: { position: "absolute", left: 14, top: 14, right: 14, flexDirection: "row", flexWrap: "wrap", gap: 6, alignItems: "center" },
+  todayText: { position: "absolute", left: 20, right: 20, bottom: 20, gap: 8 },
+  todayTitle: { fontSize: 30, lineHeight: 36 },
+  eyebrowRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  goldRule: { width: 24, height: 1 },
+  todayPanel: { flexDirection: "row", justifyContent: "flex-end", paddingTop: 10 },
+  savePill: { flexDirection: "row", alignItems: "center", gap: 5, minHeight: 40, borderRadius: 999, borderWidth: 1, paddingHorizontal: 14 },
   heroTop: { flexDirection: "row", gap: 6, padding: 14 },
   heroBottom: { position: "absolute", left: 0, right: 0, bottom: 0, padding: 16, gap: 8 },
   heroBadges: { flexDirection: "row", flexWrap: "wrap", gap: 6 },

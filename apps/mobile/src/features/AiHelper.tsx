@@ -253,7 +253,7 @@ export function AiHelperSheet({ visible, onClose, recipe, initial }: { visible: 
                   accessibilityLabel={t(x.label)}
                   style={({ pressed }) => [styles.qChip, { backgroundColor: p.surface2, opacity: pressed ? 0.75 : 1 }]}
                 >
-                  <Ionicons name={x.icon} size={16} color={p.accent} />
+                  <Ionicons name={x.icon} size={16} color={p.gold} />
                   <Text variant="bodyBold" style={{ fontSize: 15 }}>
                     {t(x.label)}
                   </Text>
@@ -272,7 +272,7 @@ export function AiHelperSheet({ visible, onClose, recipe, initial }: { visible: 
                 onSubmitEditing={ask}
                 returnKeyType="send"
                 accessibilityLabel={t("AI 도우미에게 물어보기")}
-                selectionColor={p.accent}
+                selectionColor={p.gold}
                 style={[styles.inputText, { color: p.text }]}
               />
               <Pressable
@@ -319,10 +319,10 @@ function AnswerView({ a, recipe, onSub }: { a: Answer; recipe?: RecipeDetail; on
           ) : null}
           {a.more ? (
             <Pressable onPress={a.more.onPress} accessibilityRole="button" style={styles.more}>
-              <Text variant="bodyBold" color={p.accent}>
+              <Text variant="bodyBold" color={p.gold}>
                 {a.more.label}
               </Text>
-              <Ionicons name="chevron-forward" size={16} color={p.accent} />
+              <Ionicons name="chevron-forward" size={16} color={p.gold} />
             </Pressable>
           ) : null}
         </>

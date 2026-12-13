@@ -104,7 +104,7 @@ export default function CollectionDetail() {
           </Text>
           <TextButton
             label={t("되돌리기")}
-            color={p.accent}
+            color={p.gold}
             onPress={undoRemove}
           />
         </View>

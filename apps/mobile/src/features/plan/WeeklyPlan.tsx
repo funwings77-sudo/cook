@@ -174,7 +174,7 @@ export function WeeklyPlan({ back }: { back?: boolean }) {
                 const isToday = d === today;
                 return (
                   <View key={d} style={[styles.dayHead, { width: col }]} accessible accessibilityLabel={`${t("{wd}요일 {d}일", { wd: t(WEEKDAYS[i]), d: parse(d).getDate() })}${isToday ? t(", 오늘") : ""}`}>
-                    <Text variant="caption" color={isToday ? p.accent : p.muted} style={isToday ? { fontFamily: fonts.bold } : undefined}>
+                    <Text variant="caption" color={isToday ? p.gold : p.muted} style={isToday ? { fontFamily: fonts.bold } : undefined}>
                       {t(WEEKDAYS[i])}
                     </Text>
                     <Text variant="bodyBold" color={isToday ? p.text : p.muted} style={{ fontSize: 15 }}>
@@ -190,8 +190,8 @@ export function WeeklyPlan({ back }: { back?: boolean }) {
             {MEAL_SLOTS.map((slot) => {
               const current = isThisWeek && slot === nowSlot;
               return (
-                <View key={slot} style={[styles.slotCard, glass(p), current && { borderColor: p.accent, borderWidth: 1.5 }]}>
-                  <Text variant="caption" color={current ? p.accent : p.muted} style={styles.slotLabel}>
+                <View key={slot} style={[styles.slotCard, glass(p), current && { borderColor: p.gold, borderWidth: 1.5 }]}>
+                  <Text variant="caption" color={current ? p.gold : p.muted} style={styles.slotLabel}>
                     {mealSlotLabel[slot]}
                     {current ? t(" · 지금") : ""}
                   </Text>
@@ -270,7 +270,7 @@ export function WeeklyPlan({ back }: { back?: boolean }) {
           <Text variant="body" style={{ flex: 1 }} numberOfLines={1}>
             {t("{title}을(를) 뺐어요", { title: undo.recipe.title })}
           </Text>
-          <TextButton label={t("되돌리기")} color={p.accent} onPress={restore} />
+          <TextButton label={t("되돌리기")} color={p.gold} onPress={restore} />
         </View>
       ) : null}
 
@@ -411,7 +411,7 @@ function CellSheet({ cell, onClose, onRemove, onAdded }: { cell: Cell | null; on
             placeholder={t("레시피 이름으로 찾기")}
             placeholderTextColor={p.muted}
             accessibilityLabel={t("넣을 레시피 찾기")}
-            selectionColor={p.accent}
+            selectionColor={p.gold}
             style={[styles.searchInput, { color: p.text }]}
           />
         </View>
@@ -444,8 +444,8 @@ function CellSheet({ cell, onClose, onRemove, onAdded }: { cell: Cell | null; on
                   {r.sponsor ? t(" · 광고 · {brand}", { brand: r.sponsor.brand }) : ""}
                 </Text>
               </View>
-              <View style={[styles.addPill, { borderColor: p.accent }]}>
-                <Text variant="caption" color={p.accent} style={{ fontFamily: fonts.bold }}>
+              <View style={[styles.addPill, { borderColor: p.gold }]}>
+                <Text variant="caption" color={p.gold} style={{ fontFamily: fonts.bold }}>
                   {busyId === r.id ? t("넣는 중") : t("+ 넣기")}
                 </Text>
               </View>
@@ -524,10 +524,10 @@ export function ShoppingCard() {
         </Text>
       )}
       <Pressable onPress={() => router.push("/shopping")} accessibilityRole="button" accessibilityLabel={t("장보기 리스트 전체 보기")} style={styles.shopMore}>
-        <Text variant="bodyBold" color={p.accent} style={{ fontSize: 15 }}>
+        <Text variant="bodyBold" color={p.gold} style={{ fontSize: 15 }}>
           {items.length > shown.length ? t("{n}개 더 · 전체 보기", { n: items.length - shown.length }) : t("전체 보기")}
         </Text>
-        <Ionicons name="chevron-forward" size={16} color={p.accent} />
+        <Ionicons name="chevron-forward" size={16} color={p.gold} />
       </Pressable>
     </View>
   );

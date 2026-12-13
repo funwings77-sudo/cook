@@ -203,8 +203,8 @@ const CookRow = memo(function CookRow({ c }: { c: CookableRecipe }) {
                 </Text>
               </View>
             ) : c.tier === "ALMOST" ? (
-              <View style={[styles.tier, { backgroundColor: p.accentSoft, borderColor: p.accent }]}>
-                <Text variant="caption" color={p.accent} style={{ fontFamily: fonts.bold }}>
+              <View style={[styles.tier, { backgroundColor: p.accentSoft, borderColor: p.gold }]}>
+                <Text variant="caption" color={p.gold} style={{ fontFamily: fonts.bold }}>
                   {t("조금만 사면")}
                 </Text>
               </View>
@@ -280,7 +280,7 @@ function IngredientLine({ i }: { i: IngredientMatch }) {
     i.status === "HAVE"
       ? { name: "checkmark-circle" as const, color: p.success, label: t("있어요") }
       : i.status === "SUBSTITUTE"
-        ? { name: "swap-horizontal" as const, color: p.accent, label: t("대신 쓸 수 있어요") }
+        ? { name: "swap-horizontal" as const, color: p.gold, label: t("대신 쓸 수 있어요") }
         : i.status === "STAPLE"
           ? { name: "ellipse-outline" as const, color: p.muted, label: t("기본 양념") }
           : { name: "close-circle" as const, color: color.tomato, label: t("없어요") };
@@ -321,8 +321,8 @@ function Badge({ label, tone }: { label: string; tone?: "warn" | "miss" }) {
   const p = usePalette();
   const bg = tone === "warn" ? p.accentSoft : tone === "miss" ? "rgba(255,255,255,0.10)" : p.glassStrong;
   return (
-    <View style={[styles.badge, { backgroundColor: bg }, tone === "warn" && { borderWidth: 1, borderColor: p.accent }]}>
-      <Text variant="caption" color={tone === "warn" ? p.accent : p.text} numberOfLines={1}>
+    <View style={[styles.badge, { backgroundColor: bg }, tone === "warn" && { borderWidth: 1, borderColor: p.gold }]}>
+      <Text variant="caption" color={tone === "warn" ? p.gold : p.text} numberOfLines={1}>
         {label}
       </Text>
     </View>

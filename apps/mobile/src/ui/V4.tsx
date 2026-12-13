@@ -56,9 +56,9 @@ export function TesterBadge() {
 export function StatusPill({ label, tone = "plain" }: { label: string; tone?: "plain" | "ok" | "dark" }) {
   const p = usePalette();
   const bg = tone === "ok" ? p.olive : tone === "dark" ? p.accentSoft : p.surface;
-  const fg = tone === "ok" ? p.onOlive : tone === "dark" ? p.accent : p.text;
+  const fg = tone === "ok" ? p.onOlive : tone === "dark" ? p.gold : p.text;
   return (
-    <View style={[styles.tag, { backgroundColor: bg, borderColor: tone === "dark" ? p.accent : bg }]}>
+    <View style={[styles.tag, { backgroundColor: bg, borderColor: tone === "dark" ? p.gold : bg }]}>
       <Text variant="caption" color={fg} style={styles.bold} numberOfLines={1}>
         {label}
       </Text>
