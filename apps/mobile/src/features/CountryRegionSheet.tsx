@@ -41,6 +41,10 @@ export function CountryRegionSheet({ visible, onClose, countries, total, country
   }, [visible]);
   const regionList = useAsync(() => api.recipes.regions(draftCountry), [draftCountry], visible && !!draftCountry);
   const num = (n: number) => n.toLocaleString(intlLocale());
+  // 적용하면 보일 레시피 수(나라 · 지역 기준)
+  const regionTotal = draftRegions.reduce((n, r) => n + (regionList.data?.find((x) => x.region === r)?.count ?? 0), 0);
+  const countryCount = countries.find((x) => x.country === draftCountry)?.count;
+  const applyCount = !draftCountry ? total : draftRegions.length ? (regionList.data ? regionTotal : null) : countryCount != null && countryCount >= 0 ? countryCount : null;
 
   const pickCountry = (c: string | undefined) => {
     setDraftCountry(c);
@@ -93,7 +97,7 @@ export function CountryRegionSheet({ visible, onClose, countries, total, country
       <View style={[styles.footer, { borderTopColor: p.line }]}>
         <SecondaryButton label={t("처음부터")} onPress={() => pickCountry(undefined)} style={{ flex: 1 }} />
         <PrimaryButton
-          label={t("적용하기")}
+          label={applyCount != null ? `${t("적용하기")} ${num(applyCount)}` : t("적용하기")}
           onPress={() => {
             onApply(draftCountry, draftCountry ? draftRegions : []);
             onClose();

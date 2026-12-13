@@ -30,6 +30,7 @@ import org.springframework.web.multipart.MultipartFile;
 public class StorageService {
     public interface Files_ extends JpaRepository<StoredFile, String> {
         Optional<StoredFile> findByStorageKey(String storageKey);
+        long countByPurposeAndCreatedAtAfter(String purpose, Instant since);
     }
 
     public static final Set<String> PURPOSES = Set.of("RECIPE_COVER", "RECIPE_STEP", "COOK_PHOTO", "AVATAR", "PRODUCT", "EXPERIENCE",
@@ -37,7 +38,8 @@ public class StorageService {
             "BATCH_PHOTO", "ASSIGNMENT", // v3 B3
             "COOK_VIDEO", "COMMUNITY", "IMPORT_IMAGE", "GUIDE", // v3 B2
             "TASTING", // v4 S2 시음 기록 사진(비공개)
-            "LIVE_COVER", "MAGAZINE", "TESTER_REVIEW", "PRODUCT_REVIEW"); // v4 S1 라이브 표지·매거진(스튜디오·마스터, 공개) · 체험단·구매자 리뷰 사진(공개)
+            "LIVE_COVER", "MAGAZINE", "TESTER_REVIEW", "PRODUCT_REVIEW", // v4 S1 라이브 표지·매거진(스튜디오·마스터, 공개) · 체험단·구매자 리뷰 사진(공개)
+            "STEP_VIDEO"); // AI 로 만든 조리 단계 영상(서버가 만든다 · 공개)
     // 서명 URL로만 열리는 개인 파일. COOK_VIDEO도 비공개 기록일 수 있어 서명(공개 후기·숏폼 응답마다 새 서명 URL을 내려줌).
     // COMMUNITY(Q&A 사진)·GUIDE(가이드 그림)는 공개 URL.
     private static final Set<String> PRIVATE = Set.of("COOK_PHOTO", "LESSON_VIDEO", "BATCH_PHOTO", "ASSIGNMENT", "COOK_VIDEO", "IMPORT_IMAGE",
@@ -87,6 +89,22 @@ public class StorageService {
         catch (IOException e) { throw new IllegalStateException("파일 저장 실패", e); }
         StoredFile f = new StoredFile();
         f.setId(id); f.setOwnerId(ownerId); f.setPurpose(purpose); f.setStorageKey(key); f.setContentType(type); f.setBytes(file.getSize());
+        files.save(f);
+        return new Stored(id, urlFor(f), purpose, type, f.getBytes());
+    }
+
+    /** 서버가 만든 파일(AI 단계 영상 등)을 저장한다. 올리기 경로가 아니라 검사 대신 형식만 확인한다 */
+    @Transactional
+    public Stored storeGenerated(long ownerId, String purpose, byte[] data) {
+        if (purpose == null || !PURPOSES.contains(purpose)) throw new IllegalArgumentException("purpose");
+        String type = sniff(java.util.Arrays.copyOf(data, Math.min(16, data.length)));
+        if (type == null) throw new IllegalArgumentException("알 수 없는 파일 형식");
+        String id = UUID.randomUUID().toString().replace("-", "");
+        String key = UUID.randomUUID().toString().replace("-", "") + "." + EXT.get(type);
+        try { Files.write(root.resolve(key), data); }
+        catch (IOException e) { throw new IllegalStateException("파일 저장 실패", e); }
+        StoredFile f = new StoredFile();
+        f.setId(id); f.setOwnerId(ownerId); f.setPurpose(purpose); f.setStorageKey(key); f.setContentType(type); f.setBytes(data.length);
         files.save(f);
         return new Stored(id, urlFor(f), purpose, type, f.getBytes());
     }

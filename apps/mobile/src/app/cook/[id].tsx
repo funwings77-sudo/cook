@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Alert, BackHandler, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { useKeepAwake } from "expo-keep-awake";
+import { useVideoPlayer, VideoView } from "expo-video";
 import * as Speech from "expo-speech";
 import { StatusBar } from "expo-status-bar";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -339,7 +340,13 @@ function CookMode({ r }: { r: RecipeDetail }) {
             {/* 단계 사진이 있으면 그것, 없으면 완성 사진(또는 그림 표지): 무엇을 만드는지 늘 보이게 */}
             <View style={styles.visual}>
               <Cover uri={s.imageUrl || r.coverUrl} category={r.category} dish={r} emojiSize={44} style={StyleSheet.absoluteFill} />
-              {!s.imageUrl ? (
+              {/* 단계 영상(크리에이터 영상 또는 AI 영상)이 있으면 사진 위에서 소리 없이 반복 */}
+              {s.loopVideoUrl ? <StepLoop key={s.loopVideoUrl} url={s.loopVideoUrl} label={t("{n}단계 영상", { n: step + 1 })} /> : null}
+              {s.loopVideoUrl?.endsWith("#ai") ? (
+                <View style={styles.visualTag}>
+                  <Text variant="caption" color="#fff">{t("AI로 만든 영상")}</Text>
+                </View>
+              ) : !s.imageUrl && !s.loopVideoUrl ? (
                 <View style={styles.visualTag}>
                   <Text variant="caption" color="#fff">{r.coverUrl ? t("완성 모습") : t("완성 그림")}</Text>
                 </View>
@@ -496,3 +503,13 @@ const styles = StyleSheet.create({
   nav: { flexDirection: "row", gap: 10, paddingHorizontal: space.screenX, paddingTop: 8 },
   prev: { flex: 1, height: size.buttonHLg, borderRadius: radius.button, backgroundColor: color.cookCard, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6 },
 });
+
+/** 조리 단계 반복 영상(소리 없음). 불러오지 못하면 아래 사진이 그대로 보인다 */
+function StepLoop({ url, label }: { url: string; label: string }) {
+  const player = useVideoPlayer(url.replace(/#ai$/, ""), (pl) => {
+    pl.loop = true;
+    pl.muted = true;
+    pl.play();
+  });
+  return <VideoView player={player} style={StyleSheet.absoluteFill} contentFit="cover" nativeControls={false} accessibilityLabel={label} />;
+}

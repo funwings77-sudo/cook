@@ -29,6 +29,9 @@ export function CountryRegionSheet({ open, onClose, countries, counts, total, ct
   useEffect(() => { if (open) { setDraftCtry(ctry); setDraftRegions(regions); } }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
   const regionList = useAsync(() => api.recipes.regions(draftCtry ?? undefined), [draftCtry], open && !!draftCtry, `regions:${draftCtry}`);
   const num = (n: number) => n.toLocaleString(intlLocale());
+  // 적용하면 보일 레시피 수(나라 · 지역 기준 — 다른 거르기는 따로 줄어든다)
+  const regionTotal = draftRegions.reduce((n, r) => n + (regionList.data?.find((x) => x.region === r)?.count ?? 0), 0);
+  const applyCount = !draftCtry ? total : draftRegions.length ? (regionList.data ? regionTotal : null) : (counts.get(draftCtry) ?? null);
 
   function pickCountry(c: string | null) {
     setDraftCtry(c);
@@ -75,7 +78,9 @@ export function CountryRegionSheet({ open, onClose, countries, counts, total, ct
 
       <div className="sticky -bottom-10 -mx-6 mt-6 flex gap-3 border-t border-sd-stroke bg-paper px-6 pb-2 pt-4">
         <SecondaryButton onClick={() => pickCountry(null)} className="flex-1">{t("처음부터")}</SecondaryButton>
-        <PrimaryButton onClick={() => { onApply(draftCtry, draftCtry ? draftRegions : []); onClose(); }} className="flex-[2]">{t("적용하기")}</PrimaryButton>
+        <PrimaryButton onClick={() => { onApply(draftCtry, draftCtry ? draftRegions : []); onClose(); }} className="flex-[2]">
+          {t("적용하기")}{applyCount != null && <span className="ml-1.5 tabular-nums opacity-80">{num(applyCount)}</span>}
+        </PrimaryButton>
       </div>
     </Sheet>
   );

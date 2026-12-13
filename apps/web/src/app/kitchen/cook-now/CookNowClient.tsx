@@ -18,6 +18,7 @@ import { Sheet } from "@/components/Sheet";
 import { Skeleton } from "@/components/states";
 import { FridgeIcon, MinusIcon, PlusIcon, XIcon } from "@/components/Icons";
 import { CookResults } from "./CookResults";
+import { IngredientPickerSheet } from "./IngredientPickerSheet";
 
 /** 화면 안의 재료 한 줄: 서버 모양(PantryEntry) + 알아보기 상태 */
 export type Item = PantryEntry & {
@@ -233,7 +234,7 @@ export function CookNowClient() {
           </div>
 
           <section id="zone-panel" role="tabpanel" aria-label={zoneLabel[tab]} className="card mt-3 p-4">
-            <ItemInput zone={tab} onAddTexts={addTexts} onPick={addPicked} />
+            <ItemInput zone={tab} onAddTexts={addTexts} onPick={addPicked} have={(n) => items.some((x) => same(x.name, n))} />
 
             {tab === "SEASONING" && (
               <SeasoningPanel items={items} assumeBasics={assumeBasics} setAssumeBasics={setAssumeBasics} onToggle={(n) => toggleName(n, "SEASONING")} />
@@ -310,8 +311,9 @@ export function CookNowClient() {
 }
 
 // ───────── 입력창: 자동 완성 + 자유 입력 + 여러 개 붙여 넣기 ─────────
-function ItemInput({ zone, onAddTexts, onPick }: { zone: PantryZone; onAddTexts: (t: string[], z: PantryZone) => void; onPick: (i: { slug?: string; name: string }, z: PantryZone) => void }) {
+function ItemInput({ zone, onAddTexts, onPick, have }: { zone: PantryZone; onAddTexts: (t: string[], z: PantryZone) => void; onPick: (i: { slug?: string; name: string }, z: PantryZone) => void; have: (name: string) => boolean }) {
   const [text, setText] = useState("");
+  const [picker, setPicker] = useState(false);
   const [focus, setFocus] = useState(false);
   const dq = useDebounced(text.trim(), 250);
   const sugg = useAsync(() => api.ingredients.search(dq, 6), [dq], dq.length > 0 && !/[,\n]/.test(dq));
@@ -341,6 +343,14 @@ function ItemInput({ zone, onAddTexts, onPick }: { zone: PantryZone; onAddTexts:
         <button type="submit" aria-label={t("넣기")} disabled={!text.trim()} className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-sage text-on-sage disabled:opacity-40"><PlusIcon size={22} /></button>
       </form>
       <p className="mt-1.5 px-1 text-[12px] text-muted">{t("쉼표나 줄바꿈으로 여러 개를 한 번에 붙여 넣어도 돼요.")}</p>
+      {/* 직접 적기 말고, 레시피에 쓰인 재료 목록에서 여러 개 고르기 */}
+      <button type="button" onClick={() => setPicker(true)} aria-haspopup="dialog"
+        className="sd-press mt-2 flex min-h-12 w-full items-center justify-between gap-2 rounded-[16px] border border-sd-stroke px-4 text-left text-[15px] font-semibold">
+        <span>📖 {t("레시피 재료에서 고르기")}</span>
+        <span aria-hidden className="text-muted">›</span>
+      </button>
+      <IngredientPickerSheet open={picker} onClose={() => setPicker(false)} zoneName={zoneLabel[zone]} seasoning={zone === "SEASONING"} have={have}
+        onAdd={(ps) => ps.forEach((i) => onPick(i, zone))} />
       {focus && list.length > 0 && (
         <ul id="ing-suggest" role="listbox" aria-label={t("재료 사전에서 찾은 것")} className="absolute inset-x-0 top-[60px] z-20 overflow-hidden rounded-[18px] bg-paper shadow-soft ring-1 ring-line">
           {list.map((ing) => (

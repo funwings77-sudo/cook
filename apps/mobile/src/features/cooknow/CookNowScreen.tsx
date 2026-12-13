@@ -29,6 +29,7 @@ import { Text } from "@/ui/Text";
 import { fonts, glass, r5, size, usePalette } from "@/ui/theme";
 import { GlassCard, IconCircle } from "@/ui/V5";
 import { CookNowResults } from "@/features/cooknow/Results";
+import { IngredientPickerSheet } from "@/features/cooknow/IngredientPickerSheet";
 import { dueLabel, ItemSheet, OptionsSheet, SwitchRow } from "@/features/cooknow/Sheets";
 
 const QUICK = [tk("달걀"), tk("두부"), tk("양파"), tk("대파"), tk("김치"), tk("감자"), tk("돼지고기"), tk("밥")];
@@ -51,6 +52,7 @@ export function CookNowScreen({ back }: { back?: boolean }) {
 
   const [zone, setZone] = useState<PantryZone>("FRIDGE");
   const [text, setText] = useState("");
+  const [picker, setPicker] = useState(false);
   const [suggest, setSuggest] = useState<IngredientInfo[]>([]);
   const [recog, setRecog] = useState<Recog | null>(null);
   const [recogBusy, setRecogBusy] = useState(false);
@@ -289,6 +291,16 @@ export function CookNowScreen({ back }: { back?: boolean }) {
             ))}
           </View>
         ) : null}
+        {/* 직접 적기 말고, 레시피에 쓰인 재료 목록에서 여러 개 고르기 */}
+        <SecondaryButton label={t("레시피 재료에서 고르기")} icon="book-outline" onPress={() => setPicker(true)} />
+        <IngredientPickerSheet
+          visible={picker}
+          onClose={() => setPicker(false)}
+          zoneName={t(ZONES.find((z) => z.key === zone)?.label ?? "")}
+          seasoning={zone === "SEASONING"}
+          have={(n) => entries.some((e) => e.name.trim().toLowerCase() === n.trim().toLowerCase())}
+          onAdd={(ps) => ps.forEach((i) => addOne(i.name, i.slug))}
+        />
         {recogBusy ? <Skeleton height={56} radius={r5.small} /> : null}
         {recog ? <RecogCard recog={recog} onPick={pickCandidate} onClose={() => setRecog(null)} /> : null}
       </View>

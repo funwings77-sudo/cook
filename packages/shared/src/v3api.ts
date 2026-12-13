@@ -34,6 +34,8 @@ export function v3Endpoints({ get, post, put, patch, del }: Http) {
     },
     ingredients: {
       search: (q: string, size = 20) => get<IngredientInfo[]>("/ingredients", { q, size }),
+      /** 레시피에 많이 쓰인 재료(공개 레시피 수 순) — 냉장고털기 재료 고르기 */
+      popular: (size = 120) => get<{ slug: string; name: string; group: IngredientInfo["group"]; count: number }[]>("/ingredients/popular", { size }),
       get: (slug: string) => get<IngredientInfo>(`/ingredients/${encodeURIComponent(slug)}`),
       compare: (slug: string) => get<PriceCompare>(`/ingredients/${encodeURIComponent(slug)}/products`),
       packaged: (slug: string, size = 12) => get<FoodProductPage>(`/ingredients/${encodeURIComponent(slug)}/packaged`, { size }),

@@ -271,8 +271,14 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
       <div className="flex-1 overflow-y-auto px-5 pb-4 pt-6">
         <div className="anim-fade mx-auto w-full max-w-2xl" key={idx}>
           {step.loopVideoUrl && !badVideo.has(step.loopVideoUrl) ? (
-            <video src={step.loopVideoUrl} autoPlay loop muted playsInline onError={() => setBadVideo((s) => new Set(s).add(step.loopVideoUrl!))}
-              className="mb-5 aspect-video w-full rounded-[22px] bg-cook-card object-cover" />
+            <figure className="relative mb-5 aspect-video w-full overflow-hidden rounded-[22px] bg-cook-card">
+              <video src={step.loopVideoUrl} poster={step.imageUrl || r.coverUrl || undefined} autoPlay loop muted playsInline
+                aria-label={t("{n}단계 영상", { n: idx + 1 })}
+                onError={() => setBadVideo((s) => new Set(s).add(step.loopVideoUrl!))}
+                className="h-full w-full object-cover" />
+              {/* AI 로 만든 단계 영상은 늘 그렇다고 알린다(#ai 표지) */}
+              {step.loopVideoUrl.endsWith("#ai") && <figcaption className="absolute bottom-2 left-2 rounded-full bg-black/55 px-3 py-1 text-[13px] font-semibold text-white">{t("AI로 만든 영상")}</figcaption>}
+            </figure>
           ) : (
             // 단계 사진이 있으면 그것, 없으면 완성 사진(또는 그림 표지)을 보여 무엇을 만드는지 늘 보이게
             <figure className="relative mb-5 aspect-video w-full overflow-hidden rounded-[22px] bg-cook-card">

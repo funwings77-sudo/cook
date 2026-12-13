@@ -17,15 +17,17 @@ public class DiscoveryController {
     private final RankingService ranking;
     private final GuideService guides;
     private final RecipeDerivation derivation;
+    private final com.sotdam.api.recipe.RecipeIndex index;
 
     public DiscoveryController(IngredientService ingredients, ProductInfoService productInfo, SeasonalService seasonal, RankingService ranking,
-                               GuideService guides, RecipeDerivation derivation) {
+                               GuideService guides, RecipeDerivation derivation, com.sotdam.api.recipe.RecipeIndex index) {
         this.ingredients = ingredients;
         this.productInfo = productInfo;
         this.seasonal = seasonal;
         this.ranking = ranking;
         this.guides = guides;
         this.derivation = derivation;
+        this.index = index;
     }
 
     private static Long viewer() { return CurrentUser.idOptional().orElse(null); }
@@ -35,6 +37,22 @@ public class DiscoveryController {
     @GetMapping("/ingredients")
     public List<IngredientInfo> searchIngredients(@RequestParam(required = false) String q, @RequestParam(defaultValue = "20") int size) {
         return ingredients.search(q, Math.min(size, 100));
+    }
+
+    public record PopularIngredient(String slug, String name, String group, long count) {}
+
+    /** 레시피에 많이 쓰인 재료(공개 레시피 수 순) — 냉장고털기 '재료 고르기' 시트 */
+    @GetMapping("/ingredients/popular")
+    public List<PopularIngredient> popularIngredients(@RequestParam(defaultValue = "120") int size) {
+        java.util.Map<String, long[]> counts = new java.util.HashMap<>();
+        for (var r : index.published()) {
+            if (r.adultOnly() || r.ingredientSlugs() == null) continue;
+            for (String s : r.ingredientSlugs().split("\\|")) if (!s.isBlank()) counts.computeIfAbsent(s, k -> new long[1])[0]++;
+        }
+        List<PopularIngredient> out = new java.util.ArrayList<>();
+        counts.forEach((slug, c) -> ingredients.find(slug).ifPresent(i -> out.add(new PopularIngredient(i.slug(), i.name(), i.group(), c[0]))));
+        out.sort(java.util.Comparator.comparingLong(PopularIngredient::count).reversed().thenComparing(PopularIngredient::name));
+        return out.subList(0, Math.min(out.size(), Math.max(1, Math.min(size, 300))));
     }
 
     @GetMapping("/ingredients/{slug}")

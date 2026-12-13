@@ -115,6 +115,7 @@ function ShortItem({ s: initial, index, muted, setMuted, reduced, onVisible }: {
     <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-black text-white">
       <video ref={ref} src={s.videoUrl} poster={s.posterUrl} loop playsInline muted={muted} preload="metadata" onClick={togglePlay}
         className="h-full w-full object-cover" aria-label={s.caption} />
+      {s.videoUrl?.endsWith("#ai") && <span className="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-[13px] font-semibold">{t("AI로 만든 영상")}</span>}
       {!playing && (
         <button type="button" onClick={togglePlay} aria-label={t("재생")} className="absolute inset-0 m-auto flex h-16 w-16 items-center justify-center rounded-full bg-black/50 text-2xl">▶</button>
       )}
