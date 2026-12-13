@@ -76,7 +76,7 @@ export default function Search() {
   // 지역은 쉼표로 여러 곳(같은 나라 안)
   const regionList = filters.region ? filters.region.split(",").filter(Boolean) : [];
   const [regionSheet, setRegionSheet] = useState(false);
-  const countries = useAsync(() => api.recipes.countries(), [], mode === "country");
+  const countries = useAsync(() => api.recipes.countries(), [], mode === "country" || regionSheet);
   // 레시피가 있는 나라만, 많은 순(못 받으면 원래 순서로 다)
   const countryList = countries.data ? countries.data.filter((x) => x.count > 0 && (countryName[x.country] || x.country === "ZZ")).sort((a, b) => Number(a.country === "ZZ") - Number(b.country === "ZZ")) : Object.keys(countryName).map((c) => ({ country: c, count: -1 }));
   // 테마별(향토요리·정밀 레시피…) 레시피 수
@@ -88,13 +88,26 @@ export default function Search() {
     return () => clearTimeout(id);
   }, [text]);
 
+  // 고른 나라 · 지역 요약 칩(누르면 지운다)
+  const placeChip = country ? (
+            <Chip
+              emoji={flagEmoji(country)}
+              label={`${countryName[country] ?? t("기타")}${regionList.length ? ` · ${regionList.length > 1 ? t("{first} 외 {n}곳", { first: regionLabel(regionList[0]), n: regionList.length - 1 }) : regionLabel(regionList[0])}` : ""}`}
+              trailing="close"
+              accessibilityLabel={t("나라·지역 필터 지우기")}
+              selected
+              onPress={() => { setCountry(undefined); setFilters((f) => ({ ...f, region: undefined })); }}
+            />
+  ) : null;
+
   const query: (RecipeQuery & RecipeQueryV3) | null = useMemo(() => {
-    const base: RecipeQuery & RecipeQueryV3 = { q: q || undefined, size: 30, ...filters };
+    // 나라 · 지역은 결과 머리글의 거르기로도 고르므로 어느 찾기 방식에서든 들어간다
+    const base: RecipeQuery & RecipeQueryV3 = { q: q || undefined, size: 30, ...filters, country };
     if (mode === "have") return pantry.length ? { ...base, have: pantry } : null;
-    if (mode === "country") return country ? { ...base, country } : base; // 전체: 모든 나라
-    if (mode === "time") return maxMinutes ? { ...base, maxMinutes } : q ? base : null;
-    if (mode === "theme") return theme ? { ...base, theme } : q ? base : null;
-    return q || filterCount ? base : null;
+    if (mode === "country") return base; // 전체: 모든 나라
+    if (mode === "time") return maxMinutes ? { ...base, maxMinutes } : q || country ? base : null;
+    if (mode === "theme") return theme ? { ...base, theme } : q || country ? base : null;
+    return q || filterCount || country ? base : null;
   }, [q, mode, pantry, country, maxMinutes, theme, filters, filterCount]);
 
   const res = useAsync(
@@ -261,16 +274,7 @@ export default function Search() {
           />
           {/* 나라 · 지역 거르기: 바텀시트에서 나라 하나 + 지역 여러 곳 */}
           <Chip icon="options-outline" label={t("나라·지역")} onPress={() => setRegionSheet(true)} />
-          {country ? (
-            <Chip
-              emoji={flagEmoji(country)}
-              label={`${countryName[country] ?? t("기타")}${regionList.length ? ` · ${regionList.length > 1 ? t("{first} 외 {n}곳", { first: regionLabel(regionList[0]), n: regionList.length - 1 }) : regionLabel(regionList[0])}` : ""}`}
-              trailing="close"
-              accessibilityLabel={t("나라·지역 필터 지우기")}
-              selected
-              onPress={() => { setCountry(undefined); setFilters((f) => ({ ...f, region: undefined })); }}
-            />
-          ) : null}
+          {placeChip}
         </View>
       ) : null}
       <CountryRegionSheet
@@ -322,8 +326,20 @@ export default function Search() {
               <Ionicons name={l === "list" ? "list" : "grid-outline"} size={20} color={layout === l ? p.text : p.faint} />
             </Pressable>
           ))}
+          {/* 나라 · 지역 거르기(어느 찾기 방식에서든) */}
+          <Pressable
+            onPress={() => setRegionSheet(true)}
+            accessibilityRole="button"
+            accessibilityLabel={country ? `${t("나라·지역 고르기")}, ${countryName[country] ?? t("기타")}${regionList.length ? ` · ${regionList.map(regionLabel).join(", ")}` : ""}` : t("나라·지역 고르기")}
+            hitSlop={4}
+            style={({ pressed }) => [styles.layoutBtn, press(pressed, "icon")]}
+          >
+            <Ionicons name="options-outline" size={20} color={country ? p.gold : p.faint} />
+            {country ? <View style={[styles.filterDot, { backgroundColor: p.gold }]} /> : null}
+          </Pressable>
         </View>
       ) : null}
+      {country && mode !== "country" ? <View style={styles.wrap}>{placeChip}</View> : null}
       {!query ? (
         <Text variant="body" color={p.muted}>
           {t("이름을 쓰거나, 위 세 가지 중 하나로 찾아보세요.")}
@@ -510,6 +526,7 @@ const styles = StyleSheet.create({
   tiles: { flexDirection: "row", gap: 10 },
   tile: { flex: 1, minHeight: 96, borderRadius: r5.small, alignItems: "center", justifyContent: "center", gap: 6, padding: 8 },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  filterDot: { position: "absolute", right: 9, top: 9, width: 7, height: 7, borderRadius: 4 },
   cell: { flex: 1, paddingHorizontal: 6, paddingBottom: 12 },
   listCell: { paddingHorizontal: 6 },
   sep: { height: StyleSheet.hairlineWidth, marginHorizontal: 6 },

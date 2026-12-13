@@ -98,11 +98,22 @@ export function SearchClient() {
     router.replace(s ? `${pathname}?${s}` : pathname, { scroll: false });
   }, [dq, mode, ctry, maxMinutes, cat, lvl, exclude, diets, allergenFree, maxCost, course, servings, region, theme, hideSponsored, method, maxKcal, source, sort, router, pathname]);
 
-  const countries = useAsync(() => api.recipes.countries(), [], ready && mode === "country", "countries");
+  const countries = useAsync(() => api.recipes.countries(), [], ready && (mode === "country" || regionSheet), "countries");
   // 레시피가 있는 나라만, 많은 순(목록을 못 받으면 원래 순서로 다 보인다)
   const countryList = countries.data ? countries.data.filter((x) => x.count > 0 && (countryName[x.country] || x.country === "ZZ")).map((x) => x.country).sort((a, b) => Number(a === "ZZ") - Number(b === "ZZ")) : Object.keys(countryName);
   const countryCount = new Map((countries.data ?? []).map((x) => [x.country, x.count]));
   const countryTotal = (countries.data ?? []).reduce((n, x) => n + x.count, 0);
+  // 고른 나라 · 지역 요약 칩(✕ 로 지우기) — '나라로' 칩 줄과 결과 머리글 아래에 함께 쓴다
+  const placeChip = ctry ? (
+            <button type="button" onClick={() => { setCtry(null); setRegion(null); }} aria-label={t("나라·지역 필터 지우기")}
+              className="group inline-flex min-h-12 shrink-0 items-center">
+              <span className="sd-press-inner inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--sd-color-bg-neutral-solid)] px-4 text-t4 font-semibold text-[var(--sd-color-fg-on-neutral-solid)]">
+                <span aria-hidden>{flag(ctry)}</span>{country(ctry)}
+                {regionList.length > 0 && <span>· {regionList.length > 1 ? t("{first} 외 {n}곳", { first: regionLabel(regionList[0]), n: regionList.length - 1 }) : regionLabel(regionList[0])}</span>}
+                <XIcon size={14} />
+              </span>
+            </button>
+  ) : null;
   const themes = useAsync(() => api.recipes.themes(ctry ?? undefined), [ctry], ready && mode === "theme", `themes:${ctry ?? ""}`);
   const active = !!(dq || mode === "country" || ctry || region || theme || maxMinutes || cat || lvl || extraCount || (mode === "have" && have.length));
   const query: RecipeQuery & RecipeQueryV3 = {
@@ -143,7 +154,7 @@ export function SearchClient() {
 
   function pickMode(m: Mode) {
     setMode(mode === m ? null : m);
-    if (m !== "country") { setCtry(null); setRegion(null); }
+    // 나라 · 지역은 결과 머리글의 거르기로도 고르므로 찾기 방식을 바꿔도 남긴다(✕ 로 지운다)
     if (m !== "time") setMax(null);
     if (m !== "theme") setTheme(null);
   }
@@ -217,16 +228,7 @@ export function SearchClient() {
           <Chip selected={false} onClick={() => setRegionSheet(true)} icon={<FilterIcon size={15} />}>
             {t("나라·지역")}
           </Chip>
-          {ctry && (
-            <button type="button" onClick={() => { setCtry(null); setRegion(null); }} aria-label={t("나라·지역 필터 지우기")}
-              className="group inline-flex min-h-12 shrink-0 items-center">
-              <span className="sd-press-inner inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--sd-color-bg-neutral-solid)] px-4 text-t4 font-semibold text-[var(--sd-color-fg-on-neutral-solid)]">
-                <span aria-hidden>{flag(ctry)}</span>{country(ctry)}
-                {regionList.length > 0 && <span>· {regionList.length > 1 ? t("{first} 외 {n}곳", { first: regionLabel(regionList[0]), n: regionList.length - 1 }) : regionLabel(regionList[0])}</span>}
-                <XIcon size={14} />
-              </span>
-            </button>
-          )}
+          {ctry && placeChip}
         </div>
       )}
       <CountryRegionSheet
@@ -312,8 +314,16 @@ export function SearchClient() {
                   {l === "list" ? <ListIcon size={20} /> : <GridIcon size={20} />}
                 </button>
               ))}
+              {/* 나라 · 지역 거르기(어느 찾기 방식에서든) */}
+              <button type="button" onClick={() => setRegionSheet(true)} aria-haspopup="dialog"
+                aria-label={ctry ? `${t("나라·지역 고르기")}, ${country(ctry)}${regionList.length ? ` · ${regionList.map(regionLabel).join(", ")}` : ""}` : t("나라·지역 고르기")}
+                className={`sd-press-icon relative flex h-12 w-12 items-center justify-center rounded-full ${ctry ? "text-[var(--gold)]" : "text-sd-fg-subtle"}`}>
+                <FilterIcon size={20} />
+                {ctry && <span aria-hidden className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-[var(--gold)]" />}
+              </button>
             </div>
           </div>
+          {ctry && mode !== "country" && <div className="-mt-1 mb-1 flex flex-wrap">{placeChip}</div>}
           <FeedGrid items={shownItems} q={dq} layout={layout} />
           {canMore && (
             <div className="mt-5 flex flex-col items-center gap-2">
