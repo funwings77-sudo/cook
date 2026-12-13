@@ -239,7 +239,8 @@
   --radius-chip: 999px;
   --radius-small: 14px;
 
-  --font-sans: var(--font-noto-sans), "Noto Sans KR", system-ui, sans-serif;
+  /* Apple 기기는 기기 이모지, 그 밖(Windows 는 국기를 글자로 그린다)은 Noto Color Emoji */
+  --font-sans: var(--font-noto-sans), "Noto Sans KR", "Apple Color Emoji", var(--font-noto-emoji), system-ui, sans-serif;
   /* v7 에디토리얼(DESIGN §15): 제목은 명조(Noto Serif KR · OFL), 본문은 고딕 */
   --font-serif: var(--font-noto-serif), "Noto Serif KR", "Nanum Myeongjo", serif;
 }

@@ -13,6 +13,7 @@ import { country, flag } from "@/lib/format";
 import { Chip, Screen, SecondaryButton, SectionTitle } from "@/components/ui";
 import { CardGridSkeleton, EmptyState, ErrorState } from "@/components/states";
 import { FeedGrid } from "@/components/FeedGrid";
+import { CountryRegionSheet } from "@/components/CountryRegionSheet";
 import { ChevronRight, ClockIcon, FilterIcon, FridgeIcon, GridIcon, ListIcon, MinusIcon, PlusIcon, SearchIcon, SparkleIcon, XIcon } from "@/components/Icons";
 import { ALLERGENS, COOKING_METHODS, COURSES, DIETS, KCAL_LIMITS, MAIN_COURSES, allergenLabel, cookingMethodLabel, courseLabel, dietLabel, recipeSourceLabel } from "@/lib/labels";
 import { EstimateTag } from "@/components/v3ui";
@@ -54,6 +55,9 @@ export function SearchClient() {
   const [servings, setServings] = useState<number | null>(sp.get("servings") ? Number(sp.get("servings")) : null);
   // v4 향토 지역 · 협찬 빼기
   const [region, setRegion] = useState<string | null>(sp.get("region"));
+  // 지역은 쉼표로 여러 곳(같은 나라 안)
+  const regionList = region ? region.split(",").filter(Boolean) : [];
+  const [regionSheet, setRegionSheet] = useState(false);
   // 테마(향토요리·정밀 레시피…)
   const [theme, setTheme] = useState<RecipeTheme | null>((sp.get("theme") as RecipeTheme) ?? null);
   const [hideSponsored, setHideSponsored] = useState(sp.get("sponsored") === "false");
@@ -94,7 +98,6 @@ export function SearchClient() {
     router.replace(s ? `${pathname}?${s}` : pathname, { scroll: false });
   }, [dq, mode, ctry, maxMinutes, cat, lvl, exclude, diets, allergenFree, maxCost, course, servings, region, theme, hideSponsored, method, maxKcal, source, sort, router, pathname]);
 
-  const regions = useAsync(() => api.recipes.regions(ctry ?? undefined), [ctry], ready && mode === "country" && !!ctry, `regions:${ctry}`);
   const countries = useAsync(() => api.recipes.countries(), [], ready && mode === "country", "countries");
   // 레시피가 있는 나라만, 많은 순(목록을 못 받으면 원래 순서로 다 보인다)
   const countryList = countries.data ? countries.data.filter((x) => x.count > 0 && (countryName[x.country] || x.country === "ZZ")).map((x) => x.country).sort((a, b) => Number(a === "ZZ") - Number(b === "ZZ")) : Object.keys(countryName);
@@ -206,35 +209,36 @@ export function SearchClient() {
         </div>
       )}
       {mode === "country" && (
-        <div className="mt-3 flex flex-wrap gap-x-2" aria-label={t("나라")}>
+        <div className="mt-3 flex flex-wrap items-center gap-x-2" aria-label={t("나라")}>
           <Chip selected={!ctry} onClick={() => { setCtry(null); setRegion(null); }}>
             {t("전체")}{countries.data && <span className="text-[13px] opacity-70">{countryTotal.toLocaleString(intlLocale())}</span>}
           </Chip>
-          {countryList.map((c) => (
-            <Chip key={c} selected={ctry === c} onClick={() => { setCtry(ctry === c ? null : c); setRegion(null); }}>
-              <span aria-hidden>{flag(c)}</span>{country(c)}{countryCount.has(c) && <span className="text-[13px] opacity-70">{countryCount.get(c)!.toLocaleString(intlLocale())}</span>}
-            </Chip>
-          ))}
+          {/* 나라 · 지역 거르기: 바텀시트에서 나라 하나 + 지역 여러 곳 */}
+          <Chip selected={false} onClick={() => setRegionSheet(true)} icon={<FilterIcon size={15} />}>
+            {t("나라·지역")}
+          </Chip>
+          {ctry && (
+            <button type="button" onClick={() => { setCtry(null); setRegion(null); }} aria-label={t("나라·지역 필터 지우기")}
+              className="group inline-flex min-h-12 shrink-0 items-center">
+              <span className="sd-press-inner inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--sd-color-bg-neutral-solid)] px-4 text-t4 font-semibold text-[var(--sd-color-fg-on-neutral-solid)]">
+                <span aria-hidden>{flag(ctry)}</span>{country(ctry)}
+                {regionList.length > 0 && <span>· {regionList.length > 1 ? t("{first} 외 {n}곳", { first: regionLabel(regionList[0]), n: regionList.length - 1 }) : regionLabel(regionList[0])}</span>}
+                <XIcon size={14} />
+              </span>
+            </button>
+          )}
         </div>
       )}
-      {mode === "country" && ctry && (
-        <div className="mt-3" aria-label={t("향토 지역")}>
-          <p className="mb-2 text-[15px] font-bold">{t("{country} 안에서 지역 고르기", { country: country(ctry) })}</p>
-          {regions.loading ? <p className="text-[15px] text-muted">{t("지역을 불러오는 중이에요…")}</p>
-            : regions.error ? <ErrorState compact error={regions.error} onRetry={regions.reload} />
-            : !regions.data?.length ? <p className="text-[15px] text-muted">{t("이 나라는 아직 지역별로 나눈 레시피가 없어요.")}</p>
-            : (
-              <div className="flex flex-wrap gap-2">
-                <Chip selected={!region} onClick={() => setRegion(null)}>{t("모든 지역")}</Chip>
-                {regions.data.map((r) => (
-                  <Chip key={r.region} selected={region === r.region} onClick={() => setRegion(region === r.region ? null : r.region)}>
-                    {regionLabel(r.region)} <span className="text-[13px] opacity-70">{r.count}</span>
-                  </Chip>
-                ))}
-              </div>
-            )}
-        </div>
-      )}
+      <CountryRegionSheet
+        open={regionSheet}
+        onClose={() => setRegionSheet(false)}
+        countries={countryList}
+        counts={countryCount}
+        total={countries.data ? countryTotal : null}
+        ctry={ctry}
+        regions={regionList}
+        onApply={(c, rs) => { setCtry(c); setRegion(rs.length ? rs.join(",") : null); }}
+      />
       {mode === "theme" && (
         <div className="mt-4" aria-label={t("테마")}>
           {themes.loading ? <p className="text-[15px] text-muted">{t("테마를 불러오는 중이에요…")}</p>

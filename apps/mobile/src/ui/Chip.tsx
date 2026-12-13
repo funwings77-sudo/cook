@@ -10,12 +10,20 @@ export const Chip = memo(function Chip({
   selected,
   onPress,
   emoji,
+  icon,
+  trailing,
+  accessibilityLabel,
   check,
 }: {
   label: string;
   selected?: boolean;
   onPress?: () => void;
   emoji?: string;
+  /** 앞 아이콘(거르기 등) */
+  icon?: keyof typeof Ionicons.glyphMap;
+  /** 뒤 아이콘(지우기 ✕ 등) */
+  trailing?: keyof typeof Ionicons.glyphMap;
+  accessibilityLabel?: string;
   check?: boolean;
 }) {
   const p = usePalette();
@@ -23,7 +31,7 @@ export const Chip = memo(function Chip({
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected: !!selected }}
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel ?? label}
       onPress={onPress}
       disabled={!onPress}
       hitSlop={{ top: 5, bottom: 5 }}
@@ -33,11 +41,13 @@ export const Chip = memo(function Chip({
         press(pressed, "sm", 0.8),
       ]}
     >
+      {icon ? <Ionicons name={icon} size={16} color={selected ? p.onIvory : p.text} /> : null}
       {emoji ? <Text style={styles.emoji}>{emoji}</Text> : null}
       <Text variant="bodyBold" color={selected ? p.onIvory : p.muted} style={{ fontSize: 15 }}>
         {label}
       </Text>
       {check && selected ? <Ionicons name="checkmark" size={18} color={p.onIvory} /> : null}
+      {trailing ? <Ionicons name={trailing} size={16} color={selected ? p.onIvory : p.muted} /> : null}
     </Pressable>
   );
 });

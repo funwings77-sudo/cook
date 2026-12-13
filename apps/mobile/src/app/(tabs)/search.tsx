@@ -17,6 +17,7 @@ import { isAd, visibleCards, withAd, type FeedItem } from "@/lib/recipes";
 import { useIsAdult, useIsPaid } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { Chip } from "@/ui/Chip";
+import { CountryRegionSheet, flagEmoji } from "@/features/CountryRegionSheet";
 import { CardGrid } from "@/ui/CardGrid";
 import { AdCardView, AdRowView, RecipeCardView, RecipeRowView } from "@/ui/RecipeCardView";
 import { readJson, writeJson } from "@/lib/storage";
@@ -72,7 +73,9 @@ export default function Search() {
     (filters.region ? 1 : 0) + (filters.sponsored === false ? 1 : 0) +
     (filters.cookingMethod ? 1 : 0) + (filters.maxKcal ? 1 : 0) + (filters.source ? 1 : 0) + (filters.sort === "KCAL_ASC" ? 1 : 0);
   // 나라를 고르면 그 나라의 향토 지역(레시피 수와 함께)
-  const regions = useAsync(() => api.recipes.regions(country), [country], mode === "country" && !!country);
+  // 지역은 쉼표로 여러 곳(같은 나라 안)
+  const regionList = filters.region ? filters.region.split(",").filter(Boolean) : [];
+  const [regionSheet, setRegionSheet] = useState(false);
   const countries = useAsync(() => api.recipes.countries(), [], mode === "country");
   // 레시피가 있는 나라만, 많은 순(못 받으면 원래 순서로 다)
   const countryList = countries.data ? countries.data.filter((x) => x.count > 0 && (countryName[x.country] || x.country === "ZZ")).sort((a, b) => Number(a.country === "ZZ") - Number(b.country === "ZZ")) : Object.keys(countryName).map((c) => ({ country: c, count: -1 }));
@@ -231,7 +234,7 @@ export default function Search() {
             filters.source ? t("{source}만", { source: sourceLabel[filters.source] }) : "",
             filters.sort === "KCAL_ASC" ? t("열량 낮은 순") : "",
             filters.servings ? t("{n}인분 기준", { n: filters.servings }) : "",
-            filters.region ? t("{region} 향토", { region: regionLabel(filters.region) }) : "",
+            filters.region ? t("{region} 향토", { region: regionList.map(regionLabel).join(", ") }) : "",
             filters.sponsored === false ? t("협찬 레시피 빼고") : "",
           ]
             .filter(Boolean)
@@ -256,26 +259,29 @@ export default function Search() {
             selected={!country}
             onPress={() => { setCountry(undefined); setFilters((f) => ({ ...f, region: undefined })); }}
           />
-          {countryList.map(({ country: c, count }) => (
-            <Chip key={c} label={`${countryName[c] ?? t("기타")}${count >= 0 ? ` ${count.toLocaleString(intlLocale())}` : ""}`} selected={country === c} onPress={() => { setCountry(country === c ? undefined : c); setFilters((f) => ({ ...f, region: undefined })); }} />
-          ))}
+          {/* 나라 · 지역 거르기: 바텀시트에서 나라 하나 + 지역 여러 곳 */}
+          <Chip icon="options-outline" label={t("나라·지역")} onPress={() => setRegionSheet(true)} />
+          {country ? (
+            <Chip
+              emoji={flagEmoji(country)}
+              label={`${countryName[country] ?? t("기타")}${regionList.length ? ` · ${regionList.length > 1 ? t("{first} 외 {n}곳", { first: regionLabel(regionList[0]), n: regionList.length - 1 }) : regionLabel(regionList[0])}` : ""}`}
+              trailing="close"
+              accessibilityLabel={t("나라·지역 필터 지우기")}
+              selected
+              onPress={() => { setCountry(undefined); setFilters((f) => ({ ...f, region: undefined })); }}
+            />
+          ) : null}
         </View>
       ) : null}
-      {mode === "country" && country && regions.data?.length ? (
-        <View style={{ gap: 8 }}>
-          <Text variant="bodyBold">{t("지역으로 좁히기")}</Text>
-          <View style={styles.wrap}>
-            {regions.data.map((r) => (
-              <Chip
-                key={r.region}
-                label={`${regionLabel(r.region)} ${r.count}`}
-                selected={filters.region === r.region}
-                onPress={() => setFilters((f) => ({ ...f, region: f.region === r.region ? undefined : r.region }))}
-              />
-            ))}
-          </View>
-        </View>
-      ) : null}
+      <CountryRegionSheet
+        visible={regionSheet}
+        onClose={() => setRegionSheet(false)}
+        countries={countryList}
+        total={countries.data ? countries.data.reduce((n, x) => n + x.count, 0) : null}
+        country={country}
+        regions={regionList}
+        onApply={(c, rs) => { setCountry(c); setFilters((f) => ({ ...f, region: rs.length ? rs.join(",") : undefined })); }}
+      />
       {mode === "theme" && themes.data?.length ? (
         <View style={styles.wrap}>
           {themes.data.map((x) => (

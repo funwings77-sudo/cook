@@ -142,6 +142,10 @@ class V4CommerceTest {
         long kfr = recipeId("kimchi-fried-rice");
         assertThat(call("PUT", "/studio/recipes/" + kfr + "/region", creator, Map.of("region", "전라도")).status()).isEqualTo(204);
         assertThat(ok(call("GET", "/recipes/kimchi-fried-rice", null, null)).get("region").asText()).isEqualTo("전라도");
+        // 지역 여러 개(쉼표): 둘 중 하나라도 맞으면
+        JsonNode multi = ok(call("GET", "/recipes?region=" + enc("경상도,전라도"), null, null));
+        assertThat(multi.get("items").size()).isEqualTo(2);
+        assertThat(multi.toString()).contains("doenjang-stew", "kimchi-fried-rice");
         assertThat(call("PUT", "/studio/recipes/" + kfr + "/region", login("baker@sotdam.dev"), Map.of("region", "x")).status()).isEqualTo(404);
 
         // 도구 + 마켓 주방용품 연결

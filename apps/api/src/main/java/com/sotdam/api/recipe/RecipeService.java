@@ -111,7 +111,12 @@ public class RecipeService {
                 if (f.maxCostKrw() != null) ps.add(cb.le(root.get("costPerServingKrw"), f.maxCostKrw()));
                 if (f.course() != null && !f.course().isBlank()) ps.add(cb.equal(root.get("course"), f.course().trim().toUpperCase()));
                 // v4(S1): 향토 지역 · 협찬 레시피 빼기(sponsored=false)
-                if (f.region() != null && !f.region().isBlank()) ps.add(cb.equal(root.get("region"), f.region().trim()));
+                // 지역은 쉼표로 여러 개(같은 나라 안 다중 선택) — 하나라도 맞으면 보인다
+                if (f.region() != null && !f.region().isBlank()) {
+                    List<String> rs = java.util.Arrays.stream(f.region().split(",")).map(String::trim).filter(s -> !s.isEmpty()).distinct().limit(30).toList();
+                    if (rs.size() == 1) ps.add(cb.equal(root.get("region"), rs.get(0)));
+                    else if (!rs.isEmpty()) ps.add(root.get("region").in(rs));
+                }
                 if (Boolean.FALSE.equals(f.sponsored())) ps.add(cb.isNull(root.get("sponsorBriefId")));
                 if (Boolean.TRUE.equals(f.sponsored())) ps.add(cb.isNotNull(root.get("sponsorBriefId")));
                 // v6: 조리법 · 열량 상한(공식 열량, 없으면 추정 1인분 열량 — 모르는 레시피는 빠진다) · 출처
