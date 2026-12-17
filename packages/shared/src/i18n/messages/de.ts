@@ -159,6 +159,7 @@ const m: Record<string, string> = {
   "AI가 제안했어요": "Von KI vorgeschlagen",
   "AI가 제안했어요. 맛과 식감이 조금 달라질 수 있어요.": "Von KI vorgeschlagen. Geschmack und Textur können etwas abweichen.",
   "AI로 만든 영상": "KI-generiertes Video",
+  "AI로 만든 그림": "KI-generiertes Bild",
   "AI에게 묻기": "KI fragen",
   "AI에게 물어보기": "KI fragen",
   "AI에게 물어보기. 가진 재료·보관법·대체 재료를 물어봐요": "KI fragen: zu Zutaten, Lagerung oder Ersatz",

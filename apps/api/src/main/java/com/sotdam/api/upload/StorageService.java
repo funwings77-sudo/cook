@@ -39,7 +39,10 @@ public class StorageService {
             "COOK_VIDEO", "COMMUNITY", "IMPORT_IMAGE", "GUIDE", // v3 B2
             "TASTING", // v4 S2 시음 기록 사진(비공개)
             "LIVE_COVER", "MAGAZINE", "TESTER_REVIEW", "PRODUCT_REVIEW", // v4 S1 라이브 표지·매거진(스튜디오·마스터, 공개) · 체험단·구매자 리뷰 사진(공개)
-            "STEP_VIDEO"); // AI 로 만든 조리 단계 영상(서버가 만든다 · 공개)
+            "STEP_VIDEO", // AI 로 만든 조리 단계 영상(서버가 만든다 · 공개)
+            "STEP_IMAGE"); // AI 로 만든 조리 단계 그림(서버가 만든다 · 공개)
+    /** 서버만 만드는 파일: 올리기로는 받지 않는다 */
+    private static final Set<String> SERVER_ONLY = Set.of("STEP_VIDEO", "STEP_IMAGE");
     // 서명 URL로만 열리는 개인 파일. COOK_VIDEO도 비공개 기록일 수 있어 서명(공개 후기·숏폼 응답마다 새 서명 URL을 내려줌).
     // COMMUNITY(Q&A 사진)·GUIDE(가이드 그림)는 공개 URL.
     private static final Set<String> PRIVATE = Set.of("COOK_PHOTO", "LESSON_VIDEO", "BATCH_PHOTO", "ASSIGNMENT", "COOK_VIDEO", "IMPORT_IMAGE",
@@ -73,6 +76,7 @@ public class StorageService {
     @Transactional
     public Stored store(long ownerId, boolean studio, String purpose, MultipartFile file) {
         if (purpose == null || !PURPOSES.contains(purpose)) throw ApiException.invalid("purpose가 올바르지 않아요");
+        if (SERVER_ONLY.contains(purpose)) throw ApiException.invalid("purpose가 올바르지 않아요");
         if (STUDIO_ONLY.contains(purpose) && !studio) throw ApiException.forbidden("크리에이터·사업자만 올릴 수 있는 파일이에요");
         if (file == null || file.isEmpty()) throw ApiException.invalid("파일이 비어 있어요");
         boolean video = VIDEO_PURPOSES.contains(purpose);
@@ -108,6 +112,9 @@ public class StorageService {
         files.save(f);
         return new Stored(id, urlFor(f), purpose, type, f.getBytes());
     }
+
+    /** 내려받은 바이트의 형식(jpg · png · webp · heic · mp4, 모르면 null) */
+    public static String sniffType(byte[] data) { return sniff(java.util.Arrays.copyOf(data, Math.min(16, data.length))); }
 
     /** 파일 머리 바이트로 형식 판별 */
     static String sniff(byte[] h) {

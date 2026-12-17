@@ -212,6 +212,7 @@ public class StepVideoService {
 
     private Optional<Image> fetchImage(String url) {
         try {
+            url = url.replaceFirst("#.*$", ""); // AI 단계 그림의 "#ai" 표지는 뺀다
             if (!url.startsWith("http://") && !url.startsWith("https://")) return Optional.empty();
             HttpResponse<byte[]> res = http.send(HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(20)).GET().build(), HttpResponse.BodyHandlers.ofByteArray());
             if (res.statusCode() / 100 != 2 || res.body().length == 0 || res.body().length > 8 * 1024 * 1024) return Optional.empty();

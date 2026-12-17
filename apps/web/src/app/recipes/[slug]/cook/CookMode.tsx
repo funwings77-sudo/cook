@@ -283,6 +283,7 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
             // 단계 사진이 있으면 그것, 없으면 완성 사진(또는 그림 표지)을 보여 무엇을 만드는지 늘 보이게
             <figure className="relative mb-5 aspect-video w-full overflow-hidden rounded-[22px] bg-cook-card">
               <Cover src={step.imageUrl || r.coverUrl} alt={step.imageUrl ? t("{n}단계 사진", { n: idx + 1 }) : t("{title} 완성 사진", { title: r.title })} category={r.category} dish={r} iconSize={48} eager />
+              {step.imageUrl?.endsWith("#ai") && <figcaption className="absolute bottom-2 left-2 rounded-full bg-black/55 px-3 py-1 text-[13px] font-semibold text-white">{t("AI로 만든 그림")}</figcaption>}
               {!step.imageUrl && <figcaption className="absolute bottom-2 left-2 rounded-full bg-black/55 px-3 py-1 text-[13px] font-semibold text-white">{r.coverUrl ? t("완성 모습") : t("완성 그림")}</figcaption>}
             </figure>
           )}

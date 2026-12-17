@@ -4,6 +4,13 @@ import type { PublicImportStatus, RecipeCredit, RecipeText } from "./v6";
 
 export interface StepVideoStatus { enabled: boolean; model: string; dailyLimit: number; today: number; running: boolean; made: number; failed: number; lastError: string | null }
 
+export interface StepImageStatus {
+  enabled: boolean; model: string; dailyLimit: number; today: number; running: boolean;
+  /** 지금 하는 일: recipe(레시피 하나) · all(모든 레시피) · nightly(새벽) — 쉬면 null */
+  job: "recipe" | "all" | "nightly" | null; current: string | null;
+  jobMade: number; jobMax: number; jobRecipes: number; made: number; failed: number; lastError: string | null;
+}
+
 export function v6Endpoints({ get, post }: Http) {
   return {
     recipes: {
@@ -24,6 +31,14 @@ export function v6Endpoints({ get, post }: Http) {
       stepVideos: () => get<StepVideoStatus>("/master/step-videos"),
       /** 레시피 하나의 영상 없는 단계를 바로 만들기(뒤에서 · 한 번에 하나) */
       makeStepVideos: (id: number) => post<{ started: boolean; recipeId: number }>(`/master/recipes/${id}/step-videos`),
+      /** AI 조리 단계 그림: 상태(지금 작업 · 진행 · 오늘 만든 수 · 오류) */
+      stepImages: () => get<StepImageStatus>("/master/step-images"),
+      /** 레시피 하나의 사진 없는 단계를 모두 그리기(뒤에서) */
+      makeStepImages: (id: number) => post<{ started: boolean; recipeId: number }>(`/master/recipes/${id}/step-images`),
+      /** 모든 공개 레시피의 사진 없는 단계 그리기(별점 많은 순 · max 장까지) */
+      makeAllStepImages: (max: number) => post<{ started: boolean; max: number }>(`/master/step-images/all?max=${max}`),
+      /** 지금 작업 멈추기(만드는 한 장은 끝낸다) */
+      stopStepImages: () => post<{ stopping: boolean }>("/master/step-images/stop"),
     },
   };
 }

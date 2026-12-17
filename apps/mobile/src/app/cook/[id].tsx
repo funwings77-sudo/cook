@@ -346,6 +346,10 @@ function CookMode({ r }: { r: RecipeDetail }) {
                 <View style={styles.visualTag}>
                   <Text variant="caption" color="#fff">{t("AI로 만든 영상")}</Text>
                 </View>
+              ) : s.imageUrl?.endsWith("#ai") && !s.loopVideoUrl ? (
+                <View style={styles.visualTag}>
+                  <Text variant="caption" color="#fff">{t("AI로 만든 그림")}</Text>
+                </View>
               ) : !s.imageUrl && !s.loopVideoUrl ? (
                 <View style={styles.visualTag}>
                   <Text variant="caption" color="#fff">{r.coverUrl ? t("완성 모습") : t("완성 그림")}</Text>
