@@ -313,12 +313,12 @@ export function SearchSuggest({ text, setText, onSearch, onBrowse, onClose }: {
                 <Text style={s.label} accessibilityRole="header">{t("재료")}</Text>
                 {shownAc.ingredients.map((x) => (
                   <Pressable key={x.slug} onPress={() => search(x.name)} accessibilityRole="button"
-                    accessibilityLabel={`${x.name}, ${t("레시피 {n}개", { n: x.recipeCount })}`}
+                    accessibilityLabel={`${x.alias ? `${x.alias}, ${x.name}` : x.name}, ${t("레시피 {n}개", { n: x.recipeCount })}`}
                     style={({ pressed }) => [s.row, { paddingVertical: 6 }, press(pressed, "sm")]}>
                     <View style={[s.thumb, { borderRadius: 24 }]}><Cover category={undefined} dish={{ title: x.name }} style={StyleSheet.absoluteFill} /></View>
                     <View style={{ flex: 1, minWidth: 0 }}>
-                      <Hl text={x.name} q={q} color={p.gold} base={s.rowText} />
-                      <Text variant="caption" color={p.faint} style={{ fontSize: 13 }}>{t("레시피 {n}개", { n: x.recipeCount.toLocaleString(intlLocale()) })}</Text>
+                      <Hl text={x.alias || x.name} q={q} color={p.gold} base={s.rowText} />
+                      <Text variant="caption" color={p.faint} style={{ fontSize: 13 }} numberOfLines={1}>{x.alias ? `${x.name} · ` : ""}{t("레시피 {n}개", { n: x.recipeCount.toLocaleString(intlLocale()) })}</Text>
                     </View>
                   </Pressable>
                 ))}

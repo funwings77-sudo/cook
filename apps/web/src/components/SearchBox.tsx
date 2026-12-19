@@ -378,8 +378,8 @@ export function SearchBox({ value, onChange, onSearch, onBrowse, trailing, autoF
                     <div key={x.slug} id={id} role="option" aria-selected={activeId === id} onClick={() => search(x.name)} onPointerEnter={hover(id)} className={rowCls(id, "py-1.5")}>
                       <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full"><Cover alt="" dish={{ title: x.name }} food={false} iconSize={14} /></span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[16px]"><Hl text={x.name} q={q} /></span>
-                        <span className="block text-[13px] text-faint">{t("레시피 {n}개", { n: x.recipeCount.toLocaleString(intlLocale()) })}</span>
+                        <span className="block truncate text-[16px]"><Hl text={x.alias || x.name} q={q} /></span>
+                        <span className="block truncate text-[13px] text-faint">{x.alias ? `${x.name} · ` : ""}{t("레시피 {n}개", { n: x.recipeCount.toLocaleString(intlLocale()) })}</span>
                       </span>
                     </div>
                   );

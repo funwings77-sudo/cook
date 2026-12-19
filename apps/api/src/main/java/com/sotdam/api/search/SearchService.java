@@ -58,7 +58,8 @@ public class SearchService {
 
     // ───────── 응답 ─────────
     public record Hit(RecipeDtos.RecipeCard recipe, String match, String ingredient) {}
-    public record Ingredient(String slug, String name, long recipeCount) {}
+    /** alias: 대표 이름이 아니라 별칭으로 맞았을 때 그 별칭(화면에는 별칭을 제목으로, 대표 이름을 아래에) */
+    public record Ingredient(String slug, String name, long recipeCount, String alias) {}
     public record Autocomplete(String q, String lang, List<String> terms, List<Ingredient> ingredients, List<Hit> recipes, long total) {}
     /** change: UP · DOWN · SAME · NEW (filled 이면 null — 검색이 모자라 인기 레시피로 채운 말) */
     public record TrendTerm(int rank, String term, String change, int diff, boolean filled) {}
@@ -216,13 +217,11 @@ public class SearchService {
         boolean jq = !cho && jamoQuery(k);
         String kj = jq ? Jamo.of(k) : k;
 
-        // 재료: 사전의 모든 언어 별칭으로 맞추고, 화면 언어 이름으로 보여 준다
+        // 재료: 화면 언어의 이름 · 별칭으로만, 앞부분 · 낱말 첫머리부터(가운데는 두 글자부터). 다른 언어 별칭은 정확히 같을 때만
         String aliasSlug = !cho && ingredients != null ? ingredients.exactAliasSlug(shown) : null;
-        List<IngredientInfo> ingHits = !cho && ingredients != null ? ingredients.search(shown, 4) : List.of();
+        List<IngMatch> ingMatches = cho ? List.of() : matchIngredients(k, kj, jq, lang, shown, aliasSlug, 8);
         Map<String, String> ingName = new LinkedHashMap<>();
-        for (IngredientInfo i : ingHits) ingName.put(i.slug(), localName(i, lang));
-        if (aliasSlug != null && !ingName.containsKey(aliasSlug)) ingredients.find(aliasSlug).ifPresent(i -> ingName.put(i.slug(), localName(i, lang)));
-
+        for (IngMatch m : ingMatches) ingName.put(m.info().slug(), m.display());
         Map<Long, Integer> picks = pickCounts(lang);
         record Scored(Entry e, double s, String match, String ingredient) {}
         List<Scored> scored = new ArrayList<>();
@@ -262,11 +261,75 @@ public class SearchService {
             if (c != null) hits.add(new Hit(c, x.match(), x.ingredient()));
         }
         List<Ingredient> ings = new ArrayList<>();
-        for (var en : ingName.entrySet()) {
-            long cnt = ingCount.getOrDefault(en.getKey(), 0L);
-            if (cnt > 0 && ings.size() < 3) ings.add(new Ingredient(en.getKey(), en.getValue(), cnt));
-        }
+        // 맞은 정도 → 그 재료를 쓰는 레시피 수 순, 레시피가 없는 재료는 빼고 3개까지
+        ingMatches.stream()
+                .filter(m -> ingCount.getOrDefault(m.info().slug(), 0L) > 0)
+                .sorted(Comparator.comparingInt(IngMatch::score).reversed()
+                        .thenComparing(m -> ingCount.getOrDefault(m.info().slug(), 0L), Comparator.reverseOrder()))
+                .limit(3)
+                .forEach(m -> ings.add(new Ingredient(m.info().slug(), m.display(), ingCount.get(m.info().slug()), m.alias())));
         return new Autocomplete(shown, lang, termSuggestions(lang, k, kj, jq), ings, hits, total);
+    }
+
+    record IngMatch(IngredientInfo info, String display, String alias, int score) {}
+    /** 재료 한 개의 화면 언어 이름들: [0] 대표 이름, 나머지 그 언어 별칭 */
+    private record IngNames(IngredientInfo info, List<String> names, List<String> keys) {}
+    private record IngCache(long version, List<IngNames> list) {}
+    private final Map<String, IngCache> ingCache = new ConcurrentHashMap<>();
+
+    private List<IngNames> ingNames(String lang) {
+        long v = ingredients.version();
+        IngCache c = ingCache.get(lang);
+        if (c != null && c.version() == v) return c.list();
+        List<IngNames> out = new ArrayList<>();
+        for (IngredientInfo i : ingredients.all()) {
+            List<String> names = new ArrayList<>();
+            names.add(localName(i, lang));
+            List<String> al = i.aliases() == null ? null : i.aliases().get(lang);
+            if (al != null) for (String a : al) if (a != null && !a.isBlank() && !names.contains(a)) names.add(a);
+            out.add(new IngNames(i, List.copyOf(names), names.stream().map(SearchService::key).toList()));
+        }
+        List<IngNames> list = List.copyOf(out);
+        ingCache.put(lang, new IngCache(v, list));
+        return list;
+    }
+
+    /**
+     * 재료 맞추기(자동완성): 같음 100 · 앞부분 85 · 입력 중인 한글 앞부분 80 · 낱말 첫머리 70 · 가운데(두 글자부터) 45, 대표 이름이면 +5.
+     * 한 글자 검색은 대표 이름의 앞부분만(별칭 "비엔나소시지"가 "비"에 걸려 '소시지'가 뜨지 않게).
+     * 다른 언어 별칭은 검색어와 정확히 같을 때만(aliasSlug — 한국어 화면에서 "tofu" → 두부).
+     */
+    List<IngMatch> matchIngredients(String k, String kj, boolean jq, String lang, String shown, String aliasSlug, int limit) {
+        if (ingredients == null) return List.of();
+        boolean one = k.codePointCount(0, k.length()) == 1;
+        List<IngMatch> out = new ArrayList<>();
+        boolean aliasSeen = false;
+        for (IngNames n : ingNames(lang)) {
+            int best = 0; String hit = null;
+            for (int j = 0; j < n.names().size(); j++) {
+                if (one && j > 0) break;
+                String nk = n.keys().get(j);
+                if (nk.isEmpty()) continue;
+                int sc = nk.equals(k) ? 100 : nk.startsWith(k) ? 85
+                        : jq && Jamo.of(nk).startsWith(kj) ? 80
+                        : !one && wordStartIn(n.names().get(j), k) ? 70
+                        : !one && nk.contains(k) ? 45 : 0;
+                if (sc > 0 && j == 0) sc += 5;
+                if (sc > best) { best = sc; hit = n.names().get(j); }
+                if (j == 0 && sc > 0) break;   // 대표 이름에 들어 있으면 대표 이름으로(별칭 '비정제 설탕' 대신 흑설탕)
+            }
+            String display = n.names().get(0);
+            if (best == 0 && n.info().slug().equals(aliasSlug)) { best = 100; hit = shown; }
+            if (best == 0) continue;
+            if (n.info().slug().equals(aliasSlug)) aliasSeen = true;
+            out.add(new IngMatch(n.info(), display, hit.equals(display) ? null : hit, best));
+        }
+        if (aliasSlug != null && !aliasSeen) ingredients.find(aliasSlug).ifPresent(i -> {
+            String d = localName(i, lang);
+            out.add(new IngMatch(i, d, shown.equals(d) ? null : shown, 100));
+        });
+        out.sort(Comparator.comparingInt(IngMatch::score).reversed().thenComparing(m -> m.display().length()));
+        return out.size() > limit ? out.subList(0, limit) : out;
     }
 
     /** 재료 이름(화면 언어 별칭이 있으면 그 첫 이름) */

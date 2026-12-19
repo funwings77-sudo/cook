@@ -116,6 +116,31 @@ class SearchAutocompleteTest {
         assertThat(en.get("total").asLong()).isEqualTo(total);
     }
 
+    @Test @Order(3)
+    void 재료는_보이는_이름이_검색어와_맞아야_한다() {
+        // 한 글자: 대표 이름 앞부분만 — 별칭 "비엔나소시지"(소시지) · "비정제 설탕"(흑설탕) 때문에 엉뚱한 재료가 뜨지 않게
+        var one = service.matchIngredients("비", "비", false, "ko", "비", null, 8);
+        assertThat(one).allSatisfy(m -> {
+            assertThat(m.display()).startsWith("비");
+            assertThat(m.alias()).isNull();
+        });
+        assertThat(one).noneSatisfy(m -> assertThat(m.display()).isIn("소시지", "흑설탕"));
+        assertThat(service.matchIngredients("두", "두", false, "ko", "두", null, 8)).anySatisfy(m -> assertThat(m.display()).isEqualTo("두부"));
+        // 두 글자부터는 그 언어 별칭도 — 맞은 별칭을 같이 준다(화면은 별칭을 제목으로)
+        assertThat(service.matchIngredients("비엔", "비엔", false, "ko", "비엔", null, 8)).anySatisfy(m -> {
+            assertThat(m.display()).isEqualTo("소시지");
+            assertThat(m.alias()).isEqualTo("비엔나소시지");
+        });
+        // 낱말 가운데는 두 글자부터: "설탕" → 흑설탕(대표 이름)은 맞고, 한 글자 "탕"은 가운데로 맞지 않는다
+        assertThat(service.matchIngredients("설탕", "설탕", false, "ko", "설탕", null, 8)).anySatisfy(m -> { assertThat(m.display()).isEqualTo("흑설탕"); assertThat(m.alias()).isNull(); });
+        assertThat(service.matchIngredients("탕", "탕", false, "ko", "탕", null, 8)).noneSatisfy(m -> assertThat(m.display()).isEqualTo("흑설탕"));
+        // 다른 언어 별칭은 정확히 같을 때만: 한국어 화면 "tofu" → 두부, "tof" 는 아무것도
+        assertThat(service.matchIngredients("tofu", "tofu", false, "ko", "tofu", "tofu", 8)).anySatisfy(m -> assertThat(m.display()).isEqualTo("두부"));
+        assertThat(service.matchIngredients("tof", "tof", false, "ko", "tof", null, 8)).isEmpty();
+        // 영어 화면은 영어 이름으로: "sau" → sausage
+        assertThat(service.matchIngredients("sau", "sau", false, "en", "sau", null, 8)).anySatisfy(m -> assertThat(m.display()).isEqualTo("sausage"));
+    }
+
     @Test @Order(4)
     void 인기_검색어는_서로_다른_사람_수로_언어마다_센다() throws Exception {
         service.clearCaches();

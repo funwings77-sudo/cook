@@ -453,7 +453,8 @@ export interface RevenuePolicy {
 // ───────── 찾기 자동완성 · 인기 검색어(화면 언어별) ─────────
 /** 자동완성 레시피 한 줄: match — TITLE(제목) · CHOSUNG(초성) · INGREDIENT(재료, ingredient 에 그 재료 이름) */
 export interface SearchHit { recipe: RecipeCard; match: "TITLE" | "CHOSUNG" | "INGREDIENT"; ingredient?: string | null }
-export interface SearchIngredient { slug: string; name: string; recipeCount: number }
+/** alias: 대표 이름이 아니라 별칭으로 맞았을 때 맞은 별칭(예: "비엔" → 소시지, alias 비엔나소시지) */
+export interface SearchIngredient { slug: string; name: string; recipeCount: number; alias?: string | null }
 export interface SearchAutocomplete {
   q: string; lang: string;
   /** 많이 찾은 검색어 중 앞부분이 맞는 말(최대 3) */
