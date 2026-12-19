@@ -4,7 +4,7 @@ import type {
   AdSlot, Placement, StudioDashboard, Statement, MasterDashboard, RevenuePolicy, Category, Level,
   ApiError, Role, PurchaseKind, ClassLessons, LessonPlayback, MyOrder, MyBooking, CheckoutRequest, PaymentIntent,
   ConfirmPaymentRequest, ConfirmBillingRequest, StoreProducts, StorePurchaseRequest, DeviceRegistration, AppNotification,
-  UploadPurpose, Upload, CookLog, ClassLesson,
+  UploadPurpose, Upload, CookLog, ClassLesson, SearchAutocomplete, SearchTrending,
 } from "./types";
 import { v3Endpoints, mergeApi } from "./v3api";
 import { v4Endpoints } from "./v4api";
@@ -81,6 +81,13 @@ export function createApi(opts: ClientOptions) {
       similar: (id: number, size = 3) => get<RecipeCard[]>(`/recipes/${id}/similar`, { size }),
       /** 검색 결과가 0건일 때 보여 줄 비슷한 레시피 */
       suggest: (q: string, size = 3) => get<RecipeCard[]>("/recipes/suggest", { q, size }),
+    },
+    /** 찾기 자동완성 · 인기 검색어 · 기록(화면 언어별 — Accept-Language) */
+    search: {
+      autocomplete: (q: string, size = 6) => get<SearchAutocomplete>("/search/autocomplete", { q, size }),
+      trending: () => get<SearchTrending>("/search/trending"),
+      /** 검색어를 확정했을 때(엔터·제안 누름) 또는 검색으로 레시피를 골랐을 때(recipeId). 실패해도 화면은 그대로 */
+      log: (b: { q?: string; recipeId?: number }) => post<void>("/search/log", b),
     },
     cooks: {
       list: () => get<CookLog[]>("/me/cooks"),

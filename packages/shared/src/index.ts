@@ -17,3 +17,4 @@ export * from "./contentWords";
 export * from "./intents";
 export * from "./serverText";
 export * from "./notificationTemplates";
+export * from "./search";

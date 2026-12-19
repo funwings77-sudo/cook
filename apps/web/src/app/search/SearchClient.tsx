@@ -14,6 +14,7 @@ import { Chip, Screen, SecondaryButton, SectionTitle } from "@/components/ui";
 import { CardGridSkeleton, EmptyState, ErrorState } from "@/components/states";
 import { FeedGrid } from "@/components/FeedGrid";
 import { CountryRegionSheet } from "@/components/CountryRegionSheet";
+import { SearchBox, rememberPick } from "@/components/SearchBox";
 import { ChevronRight, ClockIcon, FilterIcon, FridgeIcon, GridIcon, ListIcon, MinusIcon, PlusIcon, SearchIcon, SparkleIcon, XIcon } from "@/components/Icons";
 import { ALLERGENS, COOKING_METHODS, COURSES, DIETS, KCAL_LIMITS, MAIN_COURSES, allergenLabel, cookingMethodLabel, courseLabel, dietLabel, recipeSourceLabel } from "@/lib/labels";
 import { EstimateTag } from "@/components/v3ui";
@@ -169,17 +170,14 @@ export function SearchClient() {
       </header>
       <div className="sticky-band sticky top-0 z-30 -mx-5 px-5 pb-2 pt-2">
         <h2 className="sr-only">{t("레시피 찾기")}</h2>
-        <div className="glass flex h-12 items-center gap-2 rounded-full pl-4 pr-0 focus-within:border-sage">
-          <SearchIcon size={20} className="shrink-0 text-muted" />
-          <label className="h-full flex-1">
-            <span className="sr-only">{t("레시피 이름이나 재료")}</span>
-            <input value={q} onChange={(e) => setQ(e.target.value)} type="search" inputMode="search" enterKeyHint="search"
-              placeholder={t("레시피나 재료를 검색하세요")} className="h-full w-full bg-transparent text-[15px] outline-none placeholder:text-muted" />
-          </label>
-          {q
-            ? <button type="button" aria-label={t("지우기")} onClick={() => setQ("")} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-fg"><XIcon size={20} /></button>
-            : <button type="button" aria-label={t("자세히 거르기")} aria-expanded={moreOpen} aria-controls="more-filters" onClick={() => setMoreOpen((o) => !o)} className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${moreOpen || extraCount ? "text-sage" : "text-fg"}`}><FilterIcon size={20} /></button>}
-        </div>
+        <SearchBox value={q} onChange={setQ} onSearch={(term) => setQ(term)} autoFocus={sp.get("focus") === "1"}
+          onBrowse={(b) => {
+            // 둘러보기: 테마는 '테마로', 음식 종류 · 조리법은 자세히 거르기 조건으로
+            if (b.kind === "theme") { setMode("theme"); setTheme(b.value as RecipeTheme); setMax(null); }
+            else if (b.kind === "course") setCourse(b.value);
+            else setMethod(b.value);
+          }}
+          trailing={<button type="button" aria-label={t("자세히 거르기")} aria-expanded={moreOpen} aria-controls="more-filters" onClick={() => setMoreOpen((o) => !o)} className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${moreOpen || extraCount ? "text-sage" : "text-fg"}`}><FilterIcon size={20} /></button>} />
       </div>
 
       {/* AI에게 물어보기 카드 */}
@@ -324,7 +322,16 @@ export function SearchClient() {
             </div>
           </div>
           {ctry && mode !== "country" && <div className="-mt-1 mb-1 flex flex-wrap">{placeChip}</div>}
-          <FeedGrid items={shownItems} q={dq} layout={layout} />
+          {/* 검색어로 찾은 결과에서 레시피를 고르면 최근 검색어 · 많이 찾는 레시피에 센다 */}
+          <div onClickCapture={(e) => {
+            if (!dq) return;
+            const a = (e.target as HTMLElement).closest("a[href^='/recipes/']");
+            const slug = a?.getAttribute("href")?.split("/")[2]?.split(/[?#]/)[0];
+            const hit = slug ? shownItems.find((x) => x.slug === decodeURIComponent(slug)) : undefined;
+            if (hit) rememberPick(dq, hit.id);
+          }}>
+            <FeedGrid items={shownItems} q={dq} layout={layout} />
+          </div>
           {canMore && (
             <div className="mt-5 flex flex-col items-center gap-2">
               <SecondaryButton onClick={loadMore} disabled={moreBusy} className="w-full">

@@ -449,3 +449,28 @@ export interface RevenuePolicy {
   cpcKrw: number;
   cpcookKrw: number;
 }
+
+// ───────── 찾기 자동완성 · 인기 검색어(화면 언어별) ─────────
+/** 자동완성 레시피 한 줄: match — TITLE(제목) · CHOSUNG(초성) · INGREDIENT(재료, ingredient 에 그 재료 이름) */
+export interface SearchHit { recipe: RecipeCard; match: "TITLE" | "CHOSUNG" | "INGREDIENT"; ingredient?: string | null }
+export interface SearchIngredient { slug: string; name: string; recipeCount: number }
+export interface SearchAutocomplete {
+  q: string; lang: string;
+  /** 많이 찾은 검색어 중 앞부분이 맞는 말(최대 3) */
+  terms: string[];
+  ingredients: SearchIngredient[];
+  recipes: SearchHit[];
+  /** 엔터로 찾았을 때의 결과 수(/recipes?q= 와 같은 기준) */
+  total: number;
+}
+/** change: UP·DOWN·SAME·NEW. filled=true 면 검색이 모자라 인기 레시피 이름으로 채운 말(순위 변화 없음) */
+export interface SearchTrendTerm { rank: number; term: string; change?: "UP" | "DOWN" | "SAME" | "NEW" | null; diff: number; filled: boolean }
+export interface SearchTrending {
+  lang: string;
+  /** SEARCHES: 최근 7일 검색 기준 · POPULAR: 아직 검색이 적어 인기 레시피로 고름 */
+  basis: "SEARCHES" | "POPULAR";
+  terms: SearchTrendTerm[];
+  /** 많이 찾는 레시피(최근 7일 검색으로 고른 사람 수 → 모자라면 많이 만든 레시피) */
+  recipes: RecipeCard[];
+  updatedAt: string;
+}

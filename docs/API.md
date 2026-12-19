@@ -116,6 +116,14 @@
 ### 비슷한 레시피 · 내 주문
 - `GET /recipes/{id}/similar?size=3` — 재료 겹침(자카드) 60% + 분류 20% + 나라 10% + 난이도 10%, 성인 필터 적용
 - `GET /recipes/suggest?q=&size=3` — 검색 0건일 때: 낱말·초성 부분 일치와 재료 이름 일치로 점수
+- **찾기 자동완성 · 인기 검색어**(로그인 선택, 화면 언어 = `Accept-Language` 별로 맞추고 센다)
+  - `GET /search/autocomplete?q=&size=6` → `{ q, lang, terms[], ingredients[{slug,name,recipeCount}], recipes[{recipe: RecipeCard, match: TITLE|CHOSUNG|INGREDIENT, ingredient?}], total }`.
+    제목(그 언어 번역 제목 + 한국어 원제목) 같음·앞부분·낱말 첫머리·가운데, 입력 중인 한글(자모: "김ㅊ"→김치, "달"→닭), 초성, 재료(사전의 다국어 별칭, 이름은 화면 언어로) 순.
+    `total` 은 `/recipes?q=` 결과 수와 같은 기준. `terms` 는 최근 30일 서로 다른 2명 이상이 찾았고 결과가 있는 말만.
+  - `GET /search/trending` → `{ lang, basis: SEARCHES|POPULAR, terms[{rank,term,change: UP|DOWN|SAME|NEW|null,diff,filled}], recipes: RecipeCard[], updatedAt }`.
+    최근 7일 서로 다른 사람 수(그 전 7일과 순위 비교). 모자라면 많이 만든 레시피 이름(그 언어 제목이 없으면 주재료 이름)으로 채우고 `filled: true`. 10분 캐시.
+  - `POST /search/log { q?, recipeId? }` → 204. 검색어 확정(QUERY) 또는 검색으로 레시피 고름(PICK). 같은 사람·같은 말은 30분에 한 번, 비로그인은 IP 대신 하루 단위 해시, 90일 뒤 삭제(`search_logs`, V17).
+  - 최근 검색어는 서버에 두지 않고 기기에만 저장(웹 localStorage · 앱 AsyncStorage, 15개, 끄기 가능).
 - `GET /me/orders` · `GET /me/bookings`
 
 ### v2 오류 코드 추가

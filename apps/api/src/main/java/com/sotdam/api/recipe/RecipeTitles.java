@@ -31,6 +31,12 @@ public class RecipeTitles {
         return m;
     }
 
+    /** 한 언어의 번역 제목 전부(id → 제목). 한국어면 빈 표 — 찾기가 화면 언어 제목으로도 맞추는 데 쓴다 */
+    public Map<Long, String> all(String lang) {
+        if (lang == null || "ko".equals(lang)) return Map.of();
+        return cache.computeIfAbsent(lang, this::load);
+    }
+
     /** 새 번역을 저장했을 때 */
     public void put(long recipeId, String lang, String title) {
         Map<Long, String> m = cache.get(lang);

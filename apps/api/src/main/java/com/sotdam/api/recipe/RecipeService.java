@@ -61,6 +61,27 @@ public class RecipeService {
     @org.springframework.beans.factory.annotation.Autowired
     private RecipeIndex index;
 
+    /** 화면 언어의 번역 제목 — 영어 화면에서 "kimchi stew"로도 김치찌개를 찾게 */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private RecipeTitles titles;
+
+    /** 화면 언어(한국어가 아닐 때) 번역 제목에 검색어가 들어 있는 레시피 id(많으면 앞 1000개) */
+    List<Long> localizedTitleIds(String q) {
+        if (titles == null || q == null || q.isBlank()) return List.of();
+        String lang = com.sotdam.api.ai.AiLang.requestLang();
+        if ("ko".equals(lang)) return List.of();
+        String k = com.sotdam.api.search.SearchService.key(q);
+        if (k.isEmpty()) return List.of();
+        List<Long> out = new ArrayList<>();
+        for (var e : titles.all(lang).entrySet()) {
+            if (e.getValue() != null && com.sotdam.api.search.SearchService.key(e.getValue()).contains(k)) {
+                out.add(e.getKey());
+                if (out.size() >= 1000) break;
+            }
+        }
+        return out;
+    }
+
     public RecipeService(RecipeRepository recipes, RecipeMapper mapper, EntitlementService entitlements, UserRepository users) {
         this.recipes = recipes;
         this.mapper = mapper;
@@ -77,6 +98,7 @@ public class RecipeService {
         boolean adult = viewer != null && viewer.isAdultVerified();
         List<String> avoid = viewer == null ? List.of() : viewer.getAvoidIngredients();
         List<String> pantry = q.have() != null && !q.have().isEmpty() ? q.have() : (viewer == null ? List.of() : viewer.getPantry());
+        List<Long> locIds = q.q() == null || Chosung.isChosungQuery(q.q().replace(" ", "")) ? List.of() : localizedTitleIds(q.q());
 
         Specification<Recipe> spec = (root, cq, cb) -> {
             List<Predicate> ps = new ArrayList<>();
@@ -89,13 +111,15 @@ public class RecipeService {
             if (q.q() != null && !q.q().isBlank()) {
                 String k = q.q().replace(" ", "");
                 if (Chosung.isChosungQuery(k)) ps.add(cb.like(root.get("titleChosung"), "%" + k + "%"));
-                else if (aliasSlug != null) ps.add(cb.or(
-                        cb.like(cb.function("replace", String.class, root.get("title"), cb.literal(" "), cb.literal("")), "%" + k + "%"),
-                        cb.like(root.get("ingredientNames"), "%" + k.toLowerCase() + "%"),
-                        cb.like(root.get("ingredientSlugs"), "%|" + aliasSlug + "|%")));
-                else ps.add(cb.or(
-                        cb.like(cb.function("replace", String.class, root.get("title"), cb.literal(" "), cb.literal("")), "%" + k + "%"),
-                        cb.like(root.get("ingredientNames"), "%" + k.toLowerCase() + "%")));
+                else {
+                    // 한국어 제목 · 재료 이름 · (다국어 별칭이 맞는) 재료 · 화면 언어 번역 제목
+                    List<Predicate> any = new ArrayList<>();
+                    any.add(cb.like(cb.function("replace", String.class, root.get("title"), cb.literal(" "), cb.literal("")), "%" + k + "%"));
+                    any.add(cb.like(root.get("ingredientNames"), "%" + k.toLowerCase() + "%"));
+                    if (aliasSlug != null) any.add(cb.like(root.get("ingredientSlugs"), "%|" + aliasSlug + "|%"));
+                    if (!locIds.isEmpty()) any.add(root.get("id").in(locIds));
+                    ps.add(cb.or(any.toArray(Predicate[]::new)));
+                }
             }
             for (String a : avoid) ps.add(cb.notLike(root.get("ingredientNames"), "%" + a.toLowerCase() + "%"));
             if (f != null) {
@@ -249,10 +273,13 @@ public class RecipeService {
         String kCho = Chosung.isChosungQuery(k) ? k : Chosung.of(k);
         List<String> tokens = q == null ? List.of() : java.util.Arrays.stream(q.toLowerCase().split("[ \t]+")).filter(t -> t.length() >= 1).toList();
         List<RecipeIndex.Row> all = visibleCandidates(viewer);
+        java.util.Map<Long, String> loc = titles == null ? java.util.Map.of() : titles.all(com.sotdam.api.ai.AiLang.requestLang());
         record Scored(RecipeIndex.Row r, double s) {}
         List<Long> ids = all.stream().map(r -> {
             String t = r.title().replace(" ", "").toLowerCase();
             double s = dice(k, t) + 0.6 * dice(kCho, r.titleChosung());
+            String lt = loc.get(r.id());
+            if (lt != null) s = Math.max(s, dice(k, com.sotdam.api.search.SearchService.key(lt)));
             for (String tok : tokens) if (r.ingredientNames().contains("|" + tok) ) s += 0.4;
             return new Scored(r, s);
         }).filter(x -> x.s() >= 0.25).sorted(Comparator.comparingDouble(Scored::s).reversed()).limit(n).map(x -> x.r().id()).toList();

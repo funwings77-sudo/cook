@@ -93,7 +93,7 @@ export function HomeClient() {
           : <EmptyState title={t("추천할 레시피를 준비하고 있어요")} />}
       </section>
 
-      <div className="mt-4"><SearchPill href="/search" filterHref="/search?filters=1" /></div>
+      <div className="mt-4"><SearchPill href="/search?focus=1" filterHref="/search?filters=1" /></div>
       <Link href="/kitchen/cook-now" className="card mt-2 flex items-center gap-3 p-3 pr-2">
         <span aria-hidden className="accent-soft flex h-11 w-11 shrink-0 items-center justify-center rounded-full"><FridgeIcon size={21} /></span>
         <span className="min-w-0 flex-1">

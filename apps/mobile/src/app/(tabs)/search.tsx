@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { router, useLocalSearchParams } from "expo-router";
-import { ActivityIndicator, Pressable, StyleSheet, Switch, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, Switch, View } from "react-native";
 import { FlashList } from "@shopify/flash-list";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -18,6 +18,7 @@ import { useIsAdult, useIsPaid } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { Chip } from "@/ui/Chip";
 import { CountryRegionSheet, flagEmoji } from "@/features/CountryRegionSheet";
+import { SearchSuggest } from "@/features/SearchSuggest";
 import { CardGrid } from "@/ui/CardGrid";
 import { AdCardView, AdRowView, RecipeCardView, RecipeRowView } from "@/ui/RecipeCardView";
 import { readJson, writeJson } from "@/lib/storage";
@@ -45,7 +46,8 @@ export default function Search() {
   const pantry = usePantry();
   const params = useLocalSearchParams<{ q?: string; mode?: string; focus?: string; country?: string; region?: string; theme?: string }>();
   const [text, setText] = useState("");
-  const inputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
+  // 검색 모드(자동완성 화면)
+  const [suggestOpen, setSuggestOpen] = useState(false);
   // 홈 입력창에서 넘어오면 그 말로 바로 찾는다
   useEffect(() => {
     if (params.q !== undefined) {
@@ -53,7 +55,7 @@ export default function Search() {
       setQ(params.q.trim());
     }
     if (params.mode === "have" || params.mode === "country" || params.mode === "time" || params.mode === "theme") setMode(params.mode);
-    if (params.focus) setTimeout(() => inputRef.current?.focus(), 250);
+    if (params.focus) setSuggestOpen(true);
     // 레시피 화면의 지역 칩에서 넘어오면 그 나라·지역으로
     if (params.country) setCountry(params.country);
     if (params.region) setFilters((f) => ({ ...f, region: params.region }));
@@ -175,29 +177,25 @@ export default function Search() {
     <View style={{ gap: space.blockLg, paddingBottom: 16, paddingHorizontal: 6 }}>
       <TopBar title={t("찾기")} />
       <Headline strong={t("무엇을 찾아볼까요?")} />
+      {/* 누르면 '검색 모드'(자동완성 · 최근 검색어 · 인기 검색어)가 화면 전체로 열린다 */}
       <View style={[styles.search, glass(p)]}>
-        <Ionicons name="search" size={20} color={p.muted} />
-        <TextInput
-          ref={inputRef}
-          value={text}
-          onChangeText={setText}
-          placeholder={t("요리 이름, 재료, 초성(ㄱㅊㅂㅇㅂ)")}
-          placeholderTextColor={p.muted}
-          returnKeyType="search"
-          onSubmitEditing={() => setQ(text.trim())}
-          style={[styles.input, { color: p.text }]}
-          accessibilityLabel={t("레시피 검색")}
-          clearButtonMode="while-editing"
-          selectionColor={p.gold}
-        />
         <Pressable
-          onPress={() => setQ(text.trim())}
-          accessibilityRole="button"
-          accessibilityLabel={t("찾기")}
-          style={({ pressed }) => [styles.searchBtn, { backgroundColor: p.accent, opacity: pressed ? 0.8 : 1 }]}
+          onPress={() => setSuggestOpen(true)}
+          accessibilityRole="search"
+          accessibilityLabel={text ? t("레시피 검색, 지금 검색어 {q}", { q: text }) : t("레시피 검색")}
+          accessibilityHint={t("누르면 자동완성과 최근 검색어가 열려요")}
+          style={styles.searchField}
         >
-          <Ionicons name="arrow-forward" size={20} color={p.onAccent} />
+          <Ionicons name="search" size={20} color={p.muted} />
+          <Text variant="body" color={text ? p.text : p.muted} numberOfLines={1} style={{ flex: 1 }}>
+            {text || t("레시피나 재료를 검색하세요")}
+          </Text>
         </Pressable>
+        {text ? (
+          <Pressable onPress={() => { setText(""); setQ(""); }} accessibilityRole="button" accessibilityLabel={t("지우기")} hitSlop={6} style={styles.searchBtn}>
+            <Ionicons name="close-circle" size={20} color={p.faint} />
+          </Pressable>
+        ) : null}
       </View>
       <Pressable
         onPress={() => router.push("/ai")}
@@ -376,6 +374,20 @@ export default function Search() {
           ) : null
         }
       />
+      {suggestOpen ? (
+        <SearchSuggest
+          text={text}
+          setText={setText}
+          onSearch={(term) => setQ(term)}
+          onBrowse={(b) => {
+            // 둘러보기: 테마는 '테마로', 음식 종류 · 조리법은 자세한 조건으로
+            if (b.kind === "theme") { setMode("theme"); setTheme(b.value as RecipeTheme); }
+            else if (b.kind === "course") setFilters((f) => ({ ...f, course: b.value }));
+            else setFilters((f) => ({ ...f, cookingMethod: b.value }));
+          }}
+          onClose={() => setSuggestOpen(false)}
+        />
+      ) : null}
       <FilterSheet visible={filterOpen} value={filters} avoid={avoid} onClose={() => setFilterOpen(false)} onApply={(f) => (setFilters(f), setFilterOpen(false))} />
     </View>
   );
@@ -522,6 +534,7 @@ const styles = StyleSheet.create({
   aiIcon: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, alignItems: "center", justifyContent: "center" },
   search: { height: 52, borderRadius: r5.pill, flexDirection: "row", alignItems: "center", gap: 10, paddingLeft: 18, paddingRight: 4 },
   searchBtn: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" },
+  searchField: { flex: 1, flexDirection: "row", alignItems: "center", gap: 10, minHeight: 52 },
   input: { flex: 1, fontSize: 16, fontFamily: fonts.regular, minHeight: size.touchMin },
   tiles: { flexDirection: "row", gap: 10 },
   tile: { flex: 1, minHeight: 96, borderRadius: r5.small, alignItems: "center", justifyContent: "center", gap: 6, padding: 8 },
