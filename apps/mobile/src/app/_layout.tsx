@@ -117,6 +117,7 @@ function App({ bg }: { bg: string }) {
           <Stack.Screen name="paywall" options={{ presentation: "modal" }} />
           <Stack.Screen name="login" options={{ presentation: "modal" }} />
           <Stack.Screen name="adult-verify" options={{ presentation: "modal" }} />
+          <Stack.Screen name="delete-account" options={{ presentation: "modal" }} />
           <Stack.Screen name="batch/new" options={{ presentation: "modal" }} />
           <Stack.Screen name="checkout-result" options={{ gestureEnabled: false, animation: "fade" }} />
           <Stack.Screen name="classes/[id]/lesson/[lessonId]" options={{ contentStyle: { backgroundColor: color.cookBg }, statusBarStyle: "light" }} />

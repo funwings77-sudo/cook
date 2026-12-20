@@ -280,7 +280,10 @@ export default function Me() {
       </Section>
 
       {user ? (
-        <TextButton label={t("로그아웃")} onPress={() => setConfirmLogout(true)} />
+        <>
+          <TextButton label={t("로그아웃")} onPress={() => setConfirmLogout(true)} />
+          <TextButton label={t("회원 탈퇴")} color={p.muted} onPress={() => router.push("/delete-account")} />
+        </>
       ) : null}
       <ConfirmSheet
         visible={confirmLogout}
