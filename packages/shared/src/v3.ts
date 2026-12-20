@@ -119,6 +119,42 @@ export interface RecipeDraft {
 export interface ImportResult { draft: RecipeDraft; source: "URL" | "TEXT" | "IMAGE"; engine: "STRUCTURED_DATA" | "RULES" | "AI"; warnings: string[] }
 export interface ImportRequest { url?: string; text?: string; imageUploadId?: string }
 
+// ───────── 사진 · 영상 · 영상 링크로 레시피 추출(AI · 작업으로 돌고 진행 상황을 묻는다) ─────────
+/** 근거(믿을 만한 순): 영상 속 말 · 사진/자막/연결된 레시피 글 · 영상 설명란 · 화면에 보임 · 추정 */
+export type ExtractEvidence = "SPOKEN" | "TEXT" | "DESCRIPTION" | "SEEN" | "ESTIMATED";
+export type ExtractSource = "PHOTO" | "VIDEO" | "LINK";
+export type ExtractKind = "DISH" | "WRITTEN" | "PACKAGE" | "INGREDIENTS" | "VIDEO" | "LINK";
+export type ExtractPhotoMode = "AUTO" | "DISH" | "WRITTEN";
+export interface ExtractCandidate { name: string; confidence: number; reason: string }
+/** draft.ingredients 와 같은 순서 · 같은 개수 */
+export interface ExtractIngredientMeta { name: string; evidence: ExtractEvidence; atSecond?: number; matchedSlug?: string; matchedName?: string }
+/** draft.steps 와 같은 순서 · 같은 개수 */
+export type ExtractHeat = "LOW" | "MEDIUM_LOW" | "MEDIUM" | "MEDIUM_HIGH" | "HIGH";
+/** draft.steps 와 같은 순서 · 같은 개수. heat: 불 세기 · cue: 다 됐는지 보는 기준(정밀 정리 때) */
+export interface ExtractStepMeta { order: number; evidence: ExtractEvidence; startSecond?: number; heat?: ExtractHeat; cue?: string }
+/** 조리 방식 분석(솥담에 없는 요리 · 정밀 정리 때) */
+export interface ExtractMethod { style: string; techniques: string[]; heatProfile: string; keyPoints: string[]; equipment: string[] }
+export interface ExtractResult {
+  draft: RecipeDraft; source: ExtractSource; kind: ExtractKind;
+  confidence: number; // 0~100
+  candidates: ExtractCandidate[];
+  ingredientMeta: ExtractIngredientMeta[]; stepMeta: ExtractStepMeta[];
+  observations: string[]; tips: string[];
+  similar: { id: number; slug: string; title: string }[];
+  warnings: string[];
+  video?: { durationSeconds: number; frames: number; transcribed: boolean };
+  link?: { platform: "YOUTUBE" | "TIKTOK" | "INSTAGRAM"; url: string; description: boolean; linkedRecipeUrl?: string; thumbnail: boolean };
+  canRetryWithHint: boolean; // 사진: 요리 이름을 고쳐 다시(1시간 안에는 횟수를 세지 않음)
+  counted: boolean; remaining: number;
+  novel: boolean; // 솥담에 같은 요리가 없어 재료 · 조리 방식을 한 번 더 정밀하게 정리함
+  method?: ExtractMethod;
+}
+export interface ExtractJob {
+  id: string; source: ExtractSource; status: "QUEUED" | "RUNNING" | "DONE" | "FAILED";
+  stage: string; progress: number; result?: ExtractResult; errorCode?: string; errorMessage?: string;
+}
+export interface ExtractPhotosRequest { uploadIds: string[]; dishHint?: string; mode?: ExtractPhotoMode }
+
 // ───────── AI 도우미(키 없으면 규칙 기반으로 동작) ─────────
 export interface AiPantryRecipeRequest { ingredients?: string[]; maxMinutes?: number; servings?: number; diets?: Diet[] }
 export interface AiPantryRecipeResult { matches: RecipeCard[]; idea?: RecipeDraft & { missing: string[] }; engine: "AI" | "RULES"; remaining: number }
@@ -129,7 +165,11 @@ export interface AiFermentHelpResult {
   disclaimer: string; // "사진·설명만으로는 확실하지 않아요. 곰팡이가 의심되면 버리세요"
 }
 export interface AiSubstituteResult { ingredient: string; options: Substitute[]; engine: "AI" | "RULES" }
-export interface AiUsage { plan: string; pantryRecipe: { used: number; limit: number }; fermentHelp: { used: number; limit: number }; import: { used: number; limit: number } }
+export interface AiUsage {
+  plan: string; pantryRecipe: { used: number; limit: number }; fermentHelp: { used: number; limit: number };
+  import: { used: number; limit: number }; // 사진 · 영상 링크(월)
+  importVideo?: { used: number; limit: number }; // 영상 파일(월)
+}
 
 // ───────── 커뮤니티(조리 인증·Q&A·전문가 상담·팔로우·신고) ─────────
 export interface PublicUser { id: number; displayName: string; avatarUrl?: string; badge?: "EXPERT" | "CREATOR" | "STAFF" }

@@ -32,7 +32,8 @@ import tools.jackson.databind.JsonNode;
 @Service
 public class AiService {
     public record Count(int used, int limit) {}
-    public record Usage(String plan, Count pantryRecipe, Count fermentHelp, @com.fasterxml.jackson.annotation.JsonProperty("import") Count importImage) {}
+    public record Usage(String plan, Count pantryRecipe, Count fermentHelp, @com.fasterxml.jackson.annotation.JsonProperty("import") Count importImage,
+                        Count importVideo) {}
 
     public record IdeaView(String title, String summary, Integer servings, Integer minutes, String category, String country, String course,
                            List<RecipeImporter.DraftIngredient> ingredients, List<RecipeImporter.DraftStep> steps, List<String> missing) {}
@@ -72,7 +73,9 @@ public class AiService {
         var p = usage.usage(uid, AiUsageService.PANTRY);
         var f = usage.usage(uid, AiUsageService.FERMENT);
         var i = usage.usage(uid, AiUsageService.IMPORT_IMAGE);
-        return new Usage(entitlements.planOf(uid), new Count(p.used(), p.limit()), new Count(f.used(), f.limit()), new Count(i.used(), i.limit()));
+        var v = usage.usage(uid, AiUsageService.IMPORT_VIDEO);
+        return new Usage(entitlements.planOf(uid), new Count(p.used(), p.limit()), new Count(f.used(), f.limit()), new Count(i.used(), i.limit()),
+                new Count(v.used(), v.limit()));
     }
 
     // ───────── 가진 재료로 레시피 ─────────

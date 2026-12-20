@@ -14,13 +14,16 @@ import org.springframework.transaction.annotation.Transactional;
 
 /**
  * AI 사용량 카운터(DB에 저장 — 서버를 다시 켜도 유지). 하루 단위(KST 날짜) 또는 한 달 단위(YYYY-MM).
- *  PANTRY_RECIPE·FERMENT_HELP: 하루 3·30·100회 / IMPORT_IMAGE: 월 3·30·100회
+ *  PANTRY_RECIPE·FERMENT_HELP: 하루 3·30·100회 / IMPORT_IMAGE: 월 3·30·100회 / IMPORT_VIDEO(영상으로 레시피): 월 2·20·60회
  */
 @Service
 public class AiUsageService {
     public static final String PANTRY = "PANTRY_RECIPE";
     public static final String FERMENT = "FERMENT_HELP";
     public static final String IMPORT_IMAGE = "IMPORT_IMAGE";
+    public static final String IMPORT_VIDEO = "IMPORT_VIDEO";
+
+    private static boolean monthly(String key) { return IMPORT_IMAGE.equals(key) || IMPORT_VIDEO.equals(key); }
 
     @Entity(name = "AiUsageCounter")
     @Table(name = "ai_usage")
@@ -50,10 +53,11 @@ public class AiUsageService {
         this.entitlements = entitlements;
     }
 
-    static String period(String key) { return IMPORT_IMAGE.equals(key) ? Months.currentYm() : Months.today().toString(); }
+    static String period(String key) { return monthly(key) ? Months.currentYm() : Months.today().toString(); }
 
     public int limit(long uid, String key) {
         String plan = entitlements.planOf(uid);
+        if (IMPORT_VIDEO.equals(key)) return PersonalLimits.importVideoMonthly(plan);
         return IMPORT_IMAGE.equals(key) ? PersonalLimits.importImageMonthly(plan) : PersonalLimits.aiDaily(plan);
     }
 
@@ -67,7 +71,7 @@ public class AiUsageService {
     public void check(long uid, String key) {
         Use u = usage(uid, key);
         if (u.used() >= u.limit()) {
-            String when = IMPORT_IMAGE.equals(key) ? "이번 달" : "오늘";
+            String when = monthly(key) ? "이번 달" : "오늘";
             throw ApiException.limit(when + " 쓸 수 있는 " + u.limit() + "회를 다 썼어요" + ("FREE".equals(entitlements.planOf(uid)) ? ". 구독하면 더 많이 쓸 수 있어요" : ""));
         }
     }

@@ -12,9 +12,16 @@ export const emptyDraft = (): RecipeDraft => ({ title: "", servings: 2, ingredie
 
 type StepRow = RecipeDraft["steps"][number];
 
+/** 가져온 내용의 근거 표시(이름이 그대로일 때만 — 고치면 사라진다). estimated: '추정'으로 강조 */
+export type IngredientHint = { label: string; estimated: boolean; matched?: string };
+
 /** 내 레시피 편집기: 가져온 초안을 고치거나 직접 쓴다. */
-export function RecipeEditor({ initial, onSave, busy, error, saveLabel = t("저장하기") }: {
+export function RecipeEditor({ initial, onSave, busy, error, saveLabel = t("저장하기"), ingredientHints, stepHints }: {
   initial: RecipeDraft; onSave: (d: RecipeDraft) => void; busy: boolean; error: unknown; saveLabel?: string;
+  /** 재료 이름 → 근거(추출한 레시피) */
+  ingredientHints?: Record<string, IngredientHint>;
+  /** 단계 글 → 짧은 표시(예: '영상 1:23') */
+  stepHints?: Record<string, string>;
 }) {
   const [d, setD] = useState<RecipeDraft>(initial);
   const set = <K extends keyof RecipeDraft>(k: K, v: RecipeDraft[K]) => setD((x) => ({ ...x, [k]: v }));
@@ -66,11 +73,18 @@ export function RecipeEditor({ initial, onSave, busy, error, saveLabel = t("저�
         <legend className="mb-2 text-[15px] font-bold">{t("재료")}</legend>
         <ul className="space-y-2">
           {d.ingredients.map((ing, i) => (
-            <li key={i} className="flex gap-2">
+            <li key={i} className="flex flex-wrap gap-2">
               <label className="min-w-0 flex-[2]"><span className="sr-only">{t("재료 {n} 이름", { n: i + 1 })}</span><input className={small} value={ing.name} onChange={(e) => setIng(i, { name: e.target.value })} placeholder={t("두부")} /></label>
               <label className="min-w-0 flex-1"><span className="sr-only">{t("재료 {n} 양", { n: i + 1 })}</span><input className={small} value={ing.household} onChange={(e) => setIng(i, { household: e.target.value })} placeholder={t("1모")} /></label>
               <label className="w-20"><span className="sr-only">{t("재료 {n} 그램", { n: i + 1 })}</span><input className={small} inputMode="decimal" value={ing.grams ?? ""} onChange={(e) => setIng(i, { grams: num(e.target.value) })} placeholder="g" /></label>
               <button type="button" aria-label={t("재료 {n} 빼기", { n: i + 1 })} onClick={() => set("ingredients", d.ingredients.filter((_, n) => n !== i))} className="flex h-12 w-12 shrink-0 items-center justify-center text-muted"><XIcon size={18} /></button>
+              {ingredientHints?.[ing.name] && (
+                <p className="basis-full pl-1 text-[12px] leading-5">
+                  <span className={`mr-1 inline-flex rounded-full px-2 font-bold ${ingredientHints[ing.name].estimated ? "bg-tile-butter" : "glass text-muted"}`}>{ingredientHints[ing.name].label}</span>
+                  {ingredientHints[ing.name].estimated && <span className="text-muted">{t("분량을 확인해 주세요")}</span>}
+                  {ingredientHints[ing.name].matched && <span className="ml-1 text-muted">· {t("솥담 재료: {name}", { name: ingredientHints[ing.name].matched! })}</span>}
+                </p>
+              )}
             </li>
           ))}
         </ul>
@@ -91,6 +105,7 @@ export function RecipeEditor({ initial, onSave, busy, error, saveLabel = t("저�
                 <label className="flex items-center gap-1 text-[14px] text-muted">{t("타이머(분)")}
                   <input className="h-12 w-16 rounded-[14px] border border-line bg-stone px-2 text-[15px] text-fg" inputMode="numeric"
                     value={s.timerSeconds ? Math.round(s.timerSeconds / 60) : ""} onChange={(e) => setStep(i, { timerSeconds: e.target.value ? Number(e.target.value) * 60 || undefined : undefined })} /></label>
+                {stepHints?.[s.text] && <span className="rounded-full glass px-2 text-[12px] font-bold leading-6 text-muted">{stepHints[s.text]}</span>}
                 <span className="flex-1" />
                 <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label={t("{n}단계 위로", { n: i + 1 })} className="h-12 w-12 disabled:opacity-30">↑</button>
                 <button type="button" onClick={() => move(i, 1)} disabled={i === d.steps.length - 1} aria-label={t("{n}단계 아래로", { n: i + 1 })} className="h-12 w-12 disabled:opacity-30">↓</button>

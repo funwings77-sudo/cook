@@ -60,7 +60,7 @@ public final class AiLang {
     }
 
     /** 시스템 프롬프트 끝에 붙이는 말 */
-    static String instruction(String lang) {
+    public static String instruction(String lang) {
         String name = NAMES.getOrDefault(lang, "Korean");
         return "\nIMPORTANT: Write every human-readable text field of your answer in " + name + "."
                 + ("ko".equals(lang) ? "" : " Do not answer in Korean unless the language above is Korean.");

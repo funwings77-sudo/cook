@@ -9,7 +9,7 @@
 #   0) 먼저 확인(읽기만): 지금 nginx -t · 4100~4102 포트 · 같은 도메인이 다른 nginx 파일에 있는지 · 디스크 · 메모리
 #   1) 시스템 사용자 sotdam · /srv/sotdam-releases · /srv/sotdam-shared(.env 640 root:sotdam — 비밀값은 여기서 만들어 넣는다) · /srv/sotdam-data
 #   2) Java 25 (Temurin JRE) — 없을 때만. 기본 'java' 는 바꾸지 않는다: 쓰는 곳은 /opt/sotdam-jre 링크 하나
-#   3) Node — 이미 있으면(Frogs 것) 그대로 쓴다 (올리지도 내리지도 않음). 없을 때만 Node 22
+#   3) Node — 이미 있으면(Frogs 것) 그대로 쓴다 (올리지도 내리지도 않음). 없을 때만 Node 22 · ffmpeg(영상 레시피 추출) 없을 때만
 #   4) systemd: sotdam-api · sotdam-web · sotdam-console · sotdam-backup(.timer) · sotdam-alert@ (켜기만 · 시작은 첫 배포)
 #   5) nginx: 따로 파일 /etc/nginx/sites-available/sotdam · snippets/sotdam-* · conf.d/sotdam-ratelimit.conf (nginx-apply.sh — nginx -t 가 되면 reload, 안 되면 되돌림)
 #   6) HTTPS 인증서 (EMAIL 이 있고 DNS 가 이 서버를 가리킬 때): certbot certonly --webroot (Frogs 인증서 · 설정은 건드리지 않는다)
@@ -163,8 +163,8 @@ else
   apt-get install -y nodejs
 fi
 
-# 작은 도구들 (없을 때만): envsubst · curl · python3(백업 확인 · 알림)
-for pkg in gettext-base curl python3 ca-certificates; do
+# 작은 도구들 (없을 때만): envsubst · curl · python3(백업 확인 · 알림) · ffmpeg(영상으로 레시피 가져오기 — 장면 · 소리 뽑기)
+for pkg in gettext-base curl python3 ca-certificates ffmpeg; do
   dpkg -s "$pkg" >/dev/null 2>&1 || apt-get install -y --no-install-recommends "$pkg"
 done
 

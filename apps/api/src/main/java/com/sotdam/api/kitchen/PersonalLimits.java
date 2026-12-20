@@ -18,6 +18,9 @@ public final class PersonalLimits {
     /** 사진으로 레시피 가져오기(AI): 월 3·30·100회 */
     public static int importImageMonthly(String plan) { return free(plan) ? 3 : master(plan) ? 100 : 30; }
 
+    /** 영상으로 레시피 가져오기(AI · 장면 + 음성 분석): 월 2·20·60회 */
+    public static int importVideoMonthly(String plan) { return free(plan) ? 2 : master(plan) ? 60 : 20; }
+
     /** 식단 제안 일수: FREE 1일, 구독 7일 */
     public static int suggestDays(String plan) { return free(plan) ? 1 : 7; }
 

@@ -51,6 +51,12 @@ public class ClaudeClient {
 
     public record Image(String mediaType, byte[] bytes) {}
 
+    /** 메시지 한 조각: 글(text) 또는 사진(image). 여러 장을 보낼 때 사진마다 앞에 짧은 이름표 글을 붙인다 */
+    public record Part(String text, Image image) {
+        public static Part text(String t) { return new Part(t, null); }
+        public static Part image(Image i) { return new Part(null, i); }
+    }
+
     /** 글만: 작은 모델 */
     public Optional<JsonNode> text(String system, String user, Map<String, Object> schema, int maxTokens) {
         return call(textModel, system, user, List.of(), schema, maxTokens, "low");
@@ -61,19 +67,39 @@ public class ClaudeClient {
         return call(visionModel, system, user, images, schema, maxTokens, "medium");
     }
 
+    /**
+     * 사진 여러 장 + 글 조각을 순서대로 보낸다(레시피 추출: 사진마다 이름표 → 사진 → 마지막에 지시).
+     * effort: low · medium · high · timeoutSeconds: 긴 영상 분석은 길게
+     */
+    public Optional<JsonNode> visionParts(String system, List<Part> parts, Map<String, Object> schema, int maxTokens, String effort, int timeoutSeconds) {
+        List<Map<String, Object>> content = new ArrayList<>();
+        for (Part p : parts) {
+            if (p.image() != null) content.add(imageBlock(p.image()));
+            else if (p.text() != null && !p.text().isBlank()) content.add(Map.of("type", "text", "text", p.text()));
+        }
+        return send(visionModel, system, content, schema, maxTokens, effort, timeoutSeconds);
+    }
+
+    private static Map<String, Object> imageBlock(Image img) {
+        return Map.of("type", "image", "source", Map.of("type", "base64", "media_type", img.mediaType(),
+                "data", Base64.getEncoder().encodeToString(img.bytes())));
+    }
+
     /** 서버 쪽 거절 대체(fallbacks)를 받는 모델(Opus 5.5·Sonnet 5.5·Fable 계열). Haiku는 지원하지 않음 */
     private static boolean supportsFallbacks(String model) {
         return model.startsWith("claude-opus-5") || model.startsWith("claude-sonnet-5-5") || model.startsWith("claude-fable-5");
     }
 
     private Optional<JsonNode> call(String model, String system, String user, List<Image> images, Map<String, Object> schema, int maxTokens, String effort) {
+        List<Map<String, Object>> content = new ArrayList<>();
+        for (Image img : images) content.add(imageBlock(img));
+        content.add(Map.of("type", "text", "text", user));
+        return send(model, system, content, schema, maxTokens, effort, images.isEmpty() ? 60 : 120);
+    }
+
+    private Optional<JsonNode> send(String model, String system, List<Map<String, Object>> content, Map<String, Object> schema, int maxTokens, String effort, int timeoutSeconds) {
         if (!enabled()) return Optional.empty();
         try {
-            List<Map<String, Object>> content = new ArrayList<>();
-            for (Image img : images)
-                content.add(Map.of("type", "image", "source", Map.of("type", "base64", "media_type", img.mediaType(),
-                        "data", Base64.getEncoder().encodeToString(img.bytes()))));
-            content.add(Map.of("type", "text", "text", user));
             Map<String, Object> body = new LinkedHashMap<>();
             body.put("model", model);
             body.put("max_tokens", maxTokens);
@@ -83,7 +109,7 @@ public class ClaudeClient {
             boolean fallbacks = supportsFallbacks(model);
             if (fallbacks) body.put("fallbacks", "default");
             HttpRequest.Builder req = HttpRequest.newBuilder(URI.create(baseUrl + "/v1/messages"))
-                    .timeout(Duration.ofSeconds(images.isEmpty() ? 60 : 120))
+                    .timeout(Duration.ofSeconds(timeoutSeconds))
                     .header("Content-Type", "application/json")
                     .header("x-api-key", apiKey)
                     .header("anthropic-version", API_VERSION);
@@ -126,4 +152,5 @@ public class ClaudeClient {
     public static Map<String, Object> integer() { return Map.of("type", "integer"); }
     public static Map<String, Object> arr(Map<String, Object> items) { return Map.of("type", "array", "items", items); }
     public static Map<String, Object> oneOf(String... values) { return Map.of("type", "string", "enum", List.of(values)); }
+    public static Map<String, Object> bool() { return Map.of("type", "boolean"); }
 }

@@ -293,7 +293,7 @@ public class RecipeImporter {
                 note == null || note.isBlank() ? null : note);
     }
 
-    static Integer timerOf(String text) {
+    public static Integer timerOf(String text) {
         Matcher h = Pattern.compile("([0-9]+)\\s*시간").matcher(text);
         Matcher m = Pattern.compile("([0-9]+)\\s*분(?!의)").matcher(text);
         Matcher s = Pattern.compile("([0-9]+)\\s*초").matcher(text);
@@ -306,7 +306,7 @@ public class RecipeImporter {
         return sec > 0 && sec <= 7 * 86400 ? sec : null;
     }
 
-    static String guessCategory(String title, List<DraftIngredient> ings) {
+    public static String guessCategory(String title, List<DraftIngredient> ings) {
         String all = (title + " " + String.join(" ", ings.stream().map(DraftIngredient::name).toList())).toLowerCase(Locale.ROOT);
         if (all.contains("누룩") || all.contains("막걸리") || all.contains("발효") || all.contains("콤부차")) return "FERMENTATION";
         if (all.contains("강력분") || all.contains("박력분") || all.contains("이스트") || all.contains("베이킹") || all.contains("flour") || all.contains("yeast")) return "BAKING";

@@ -186,6 +186,16 @@ node 는 Frogs 것이라 지우지 않는다.
 - 첫 마스터: `security/MasterBootstrap` (create-master.sh 가 쓴 파일을 한 번 읽고 지운다).
 - 화면 · 콘솔: `next.config.ts` 의 `output: "standalone"` (개발 서버에는 영향 없음). 공개 주소 `NEXT_PUBLIC_*` 는 deploy.sh 가 빌드할 때 넣는다. 화면의 서버 렌더링은 `SOTDAM_INTERNAL_API_URL`(127.0.0.1:4100)로 바로 부른다.
 
+## 사진 · 영상으로 레시피 가져오기 (apps/api `extract/`)
+
+- 화면: `/me/recipes/new` 의 **사진·촬영 · 영상 · 링크** 탭. 일은 모두 이 서버의 API 가 한다(화면은 Vercel 이어도 브라우저가 API 로 바로 올린다).
+- 필요한 것: `ANTHROPIC_API_KEY`(없으면 꺼짐) · **ffmpeg**(setup.sh 가 설치 — 영상 장면 · 소리 뽑기, 없으면 영상만 꺼짐).
+  선택: `OPENAI_API_KEY`(영상 속 말 받아 적기 — 없으면 분량 정확도가 떨어짐) · `YOUTUBE_API_KEY`(유튜브 설명란) · `META_OEMBED_TOKEN`(릴스 캡션). 설명은 env.example.
+- nginx: `/api/v1/me/recipes/extract/video` 만 310MB · 300초까지 받는다(nginx-sotdam-api.conf — 바꾼 뒤 `nginx-apply.sh` 다시).
+- 영상은 `/srv/sotdam-data/tmp/sotdam-extract/` 에 잠깐 두고 장면 · 소리를 뽑자마자 지운다. 한 번에 하나씩만 읽는다(기다리는 것 3개까지) — 디스크에 300MB 여유가 있어야 한다.
+- 작업 상태는 API 메모리에만 있다: 배포 · 재시작하면 읽던 작업은 사라진다(횟수는 성공해야 세므로 손해 없음).
+- 횟수(월): 사진 · 링크 3 · 30 · 100회 / 영상 2 · 20 · 60회(무료 · 구독 · 마스터).
+
 ## 알아 둘 것
 
 - 서버 한 대에 둘이 같이 돈다: 서버가 멈추면 둘 다 멈춘다. Google Cloud 디스크 스냅샷(Frogs 의 `frogs-daily`)은 같은 디스크라 SOTDAM 데이터도 함께 찍힌다.

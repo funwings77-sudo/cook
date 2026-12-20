@@ -1,7 +1,7 @@
 /** v3 엔드포인트 — createApi가 기존 네임스페이스에 합쳐서 내보낸다(api.recipes.ranking 처럼 쓰면 된다). */
 import type {
   IngredientInfo, SeasonalFeed, RankingEntry, Guide, GuideCard, GuideInput, GuideType, ShortsPage, ShoppingList, RecipeCollection,
-  RecipeNote, MealPlan, MealSlot, MealSuggestRequest, ImportRequest, ImportResult, RecipeDraft, AiPantryRecipeRequest, AiPantryRecipeResult,
+  RecipeNote, MealPlan, MealSlot, MealSuggestRequest, ImportRequest, ImportResult, RecipeDraft, ExtractJob, ExtractPhotosRequest, AiPantryRecipeRequest, AiPantryRecipeResult,
   AiFermentHelpRequest, AiFermentHelpResult, AiSubstituteResult, AiUsage, PublicCook, Board, Thread, ThreadDetail, Answer, ReportTarget, Report,
   CreatorPage, Submission, Certificate, Job, JobInput, JobApplication, JobRole, Employment, HiringStatus, Team, ApiKeyInfo, ApiUsage,
   NutritionAnalysis, CampaignReport, PriceCompare, RecipeQueryV3, ImageCredit, FoodProduct, FoodProductPage,
@@ -94,6 +94,11 @@ export function v3Endpoints({ get, post, put, patch, del }: Http) {
     myRecipes: {
       list: () => get<RecipeCard[]>("/me/recipes"),
       import: (b: ImportRequest) => post<ImportResult>("/me/recipes/import", b),
+      /** 사진(POST /uploads purpose=IMPORT_IMAGE 로 올린 id 1~4개)으로 추출 시작 → 작업. 영상 파일은 웹 lib/upload 의 uploadExtractVideo */
+      extractPhotos: (b: ExtractPhotosRequest) => post<ExtractJob>("/me/recipes/extract/photos", b),
+      /** 영상 공유 링크(유튜브 · 쇼츠 · 틱톡 · 릴스) — 영상은 내려받지 않고 제목 · 설명란 · 대표 이미지만 */
+      extractLink: (b: { url: string; dishHint?: string }) => post<ExtractJob>("/me/recipes/extract/link", b),
+      extractJob: (id: string) => get<ExtractJob>(`/me/recipes/extract/jobs/${encodeURIComponent(id)}`),
       create: (draft: RecipeDraft) => post<RecipeDetail>("/me/recipes", draft),
       update: (id: number, draft: RecipeDraft) => put<RecipeDetail>(`/me/recipes/${id}`, draft),
       remove: (id: number) => del<void>(`/me/recipes/${id}`),
