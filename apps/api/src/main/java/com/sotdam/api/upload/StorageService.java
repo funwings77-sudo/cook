@@ -150,6 +150,18 @@ public class StorageService {
 
     public Optional<String> urlForId(String id) { return find(id).map(this::urlFor); }
 
+    /** 파일과 기록을 지운다(회원 탈퇴 등). 없으면 조용히 넘어간다 */
+    public void delete(String id) {
+        find(id).ifPresent(f -> {
+            Path p = root.resolve(f.getStorageKey()).normalize();
+            if (p.startsWith(root)) {
+                try { Files.deleteIfExists(p); }
+                catch (IOException e) { throw new IllegalStateException("file not removed: " + f.getId(), e); }
+            }
+            files.delete(f);
+        });
+    }
+
     /** 서버 안에서 파일 내용 읽기(AI 사진 분석 등). 호출하는 쪽이 소유자 확인을 먼저 한다 */
     public byte[] readBytes(StoredFile f) {
         Path p = root.resolve(f.getStorageKey()).normalize();

@@ -33,8 +33,20 @@ public class JwtService {
     }
 
     @Bean
-    JwtDecoder jwtDecoder() {
-        return NimbusJwtDecoder.withSecretKey(key).macAlgorithm(MacAlgorithm.HS256).build();
+    JwtDecoder jwtDecoder(RevokedUsers revoked) {
+        NimbusJwtDecoder d = NimbusJwtDecoder.withSecretKey(key).macAlgorithm(MacAlgorithm.HS256).build();
+        // 탈퇴한 회원의 남은 토큰은 바로 무효(토큰은 72시간 유효라 그냥 두면 탈퇴 뒤에도 쓸 수 있다)
+        org.springframework.security.oauth2.core.OAuth2TokenValidator<org.springframework.security.oauth2.jwt.Jwt> notRevoked = jwt -> {
+            try {
+                if (revoked.contains(Long.parseLong(jwt.getSubject())))
+                    return org.springframework.security.oauth2.core.OAuth2TokenValidatorResult.failure(
+                            new org.springframework.security.oauth2.core.OAuth2Error("invalid_token", "account deleted", null));
+            } catch (NumberFormatException e) { /* 숫자 아닌 subject 는 다른 검증이 처리 */ }
+            return org.springframework.security.oauth2.core.OAuth2TokenValidatorResult.success();
+        };
+        d.setJwtValidator(new org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator<>(
+                org.springframework.security.oauth2.jwt.JwtValidators.createDefault(), notRevoked));
+        return d;
     }
 
     @Bean

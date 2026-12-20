@@ -68,6 +68,10 @@ export function createApi(opts: ClientOptions) {
       me: () => get<User>("/me"),
       verifyAdult: (b: { birthDate: string; name: string }) => post<User>("/me/adult-verification", b),
       preferences: (b: Partial<Pick<User, "avoidIngredients" | "unit">>) => put<User>("/me/preferences", b),
+      /** 회원 탈퇴: 비밀번호가 필요한지(소셜로만 가입하면 확인 글만) */
+      deletionInfo: () => get<{ needsPassword: boolean; confirmText: string }>("/me/deletion"),
+      /** 회원 탈퇴 — 되돌릴 수 없다 */
+      deleteAccount: (b: { password?: string; confirm: string }) => post<void>("/me/deletion", b),
     },
     home: () => get<HomeFeed>("/home"),
     recipes: {

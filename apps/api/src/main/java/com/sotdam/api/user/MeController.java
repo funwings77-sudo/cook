@@ -23,10 +23,12 @@ public class MeController {
     private final UsageLog.Repo usage;
     private final RecipeService recipes;
     private final com.sotdam.api.pantry.PantryEntryService pantryEntries;
+    private final AccountDeletionService deletion;
 
     public MeController(UserRepository users, UserViews views, EntitlementService entitlements, UsageLog.Repo usage, RecipeService recipes,
-                        com.sotdam.api.pantry.PantryEntryService pantryEntries) {
+                        com.sotdam.api.pantry.PantryEntryService pantryEntries, AccountDeletionService deletion) {
         this.pantryEntries = pantryEntries;
+        this.deletion = deletion;
         this.users = users;
         this.views = views;
         this.entitlements = entitlements;
@@ -35,6 +37,19 @@ public class MeController {
     }
 
     private User me() { return users.findById(CurrentUser.id()).orElseThrow(ApiException::unauthorized); }
+
+    /** 탈퇴할 때 비밀번호가 필요한지(소셜로만 가입한 계정은 '탈퇴'라고 적어 확인) */
+    public record DeletionInfo(boolean needsPassword, String confirmText) {}
+
+    @GetMapping("/deletion")
+    public DeletionInfo deletionInfo() { return new DeletionInfo(deletion.needsPassword(CurrentUser.id()), AccountDeletionService.CONFIRM_TEXT); }
+
+    public record DeleteBody(String password, String confirm) {}
+
+    /** 회원 탈퇴 — 되돌릴 수 없다. 개인정보를 지우고 남은 로그인 토큰을 막는다 */
+    @PostMapping("/deletion")
+    @org.springframework.web.bind.annotation.ResponseStatus(org.springframework.http.HttpStatus.NO_CONTENT)
+    public void delete(@RequestBody DeleteBody b) { deletion.delete(CurrentUser.id(), b.password(), b.confirm()); }
 
     @GetMapping
     @Transactional(readOnly = true)

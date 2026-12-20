@@ -32,6 +32,8 @@ public class User {
     private String unit = "HOUSEHOLD";
     private boolean suspended;
     private Instant createdAt = Instant.now();
+    /** 탈퇴 시각(탈퇴하면 개인정보를 지우고 이 값만 남긴다) */
+    private Instant deletedAt;
 
     public List<String> roleList() { return Arrays.stream(roles.split(",")).filter(s -> !s.isBlank()).toList(); }
     public boolean has(Role r) { return roleList().contains(r.name()); }

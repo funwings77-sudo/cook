@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Subscription } from "@sotdam/shared";
-import { t, localized } from "@sotdam/shared";
+import { t, localized, getLocale } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { errorMessage } from "@/lib/errors";
@@ -80,6 +80,7 @@ export function MeClient() {
       <LocalPrefs />
 
       <button type="button" onClick={() => { signOut(); router.push("/"); }} className="glass mt-10 min-h-14 w-full rounded-full font-bold">{t("로그아웃")}</button>
+      <DeleteAccount />
     </Screen>
   );
 }
@@ -313,5 +314,63 @@ function LocalPrefs() {
       </div>
       <p className="text-[13px] text-muted">{t("이 설정은 이 기기에만 저장돼요.")} <Link href="/safety" className="underline">{t("담금주 안전 수칙")}</Link></p>
     </div>
+  );
+}
+
+function DeleteAccount() {
+  const { signOut } = useAuth();
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [info, setInfo] = useState<{ needsPassword: boolean; confirmText: string } | null>(null);
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+
+  async function start() {
+    setOpen(true); setMsg(null); setPassword(""); setConfirm("");
+    try { setInfo(await api.auth.deletionInfo()); } catch (e) { setMsg(errorMessage(e)); }
+  }
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!info) return;
+    setBusy(true); setMsg(null);
+    try {
+      await api.auth.deleteAccount({ confirm: confirm.trim(), ...(info.needsPassword ? { password } : {}) });
+      signOut();
+      router.push("/?deleted=1");
+    } catch (e) { setMsg(errorMessage(e)); setBusy(false); }
+  }
+  // 한국어 화면은 '탈퇴', 다른 언어 화면은 'DELETE'(서버가 둘 다 받는다)
+  const word = getLocale() === "ko" ? (info?.confirmText ?? "탈퇴") : "DELETE";
+  return (
+    <>
+      <div className="mt-6 text-center">
+        <button type="button" onClick={start} className="min-h-12 px-4 text-[14px] text-muted underline">{t("회원 탈퇴")}</button>
+      </div>
+      <Sheet open={open} onClose={() => !busy && setOpen(false)} title={t("회원 탈퇴")}>
+        <form onSubmit={submit} className="space-y-4">
+          <p className="text-[15px] font-bold">{t("탈퇴하면 되돌릴 수 없어요.")}</p>
+          <ul className="list-disc space-y-1 pl-5 text-[14px]">
+            <li>{t("이메일·닉네임·생년월일과 냉장고·장보기·저장한 레시피·내 레시피·알림은 바로 지워져요.")}</li>
+            <li>{t("공개한 레시피·글·후기는 남고, 작성자가 '탈퇴한 회원'으로 바뀌어요. 먼저 지우고 싶으면 탈퇴 전에 지워 주세요.")}</li>
+            <li>{t("결제·주문 기록은 법에 따라 5년 동안 보관한 뒤 지워요.")}</li>
+            <li>{t("웹 정기 결제는 다음 결제부터 멈춰요. 앱 스토어 구독은 스토어에서 직접 해지해 주세요.")}</li>
+          </ul>
+          {info?.needsPassword && (
+            <Field label={t("비밀번호")}><input className={inputCls} type="password" required value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" /></Field>
+          )}
+          <Field label={t("확인을 위해 '{word}'라고 적어 주세요", { word })}>
+            <input className={inputCls} required value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="off" />
+          </Field>
+          {msg && <p role="alert" className="font-semibold text-tomato">{msg}</p>}
+          <div className="flex gap-2">
+            <SecondaryButton type="button" onClick={() => setOpen(false)} disabled={busy} className="flex-1">{t("그만두기")}</SecondaryButton>
+            <button type="submit" disabled={busy || !info || confirm.trim() !== word || (info.needsPassword && !password)}
+              className="min-h-14 flex-1 rounded-full bg-tomato font-bold text-white disabled:opacity-50">{busy ? t("탈퇴하는 중…") : t("탈퇴하기")}</button>
+          </div>
+        </form>
+      </Sheet>
+    </>
   );
 }
