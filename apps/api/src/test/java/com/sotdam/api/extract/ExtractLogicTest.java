@@ -14,6 +14,25 @@ class ExtractLogicTest {
 
     static int[] flat(int v) { int[] a = new int[576]; Arrays.fill(a, v); return a; }
 
+    static java.awt.image.BufferedImage solid(int rgb) {
+        var img = new java.awt.image.BufferedImage(64, 36, java.awt.image.BufferedImage.TYPE_INT_RGB);
+        for (int y = 0; y < 36; y++) for (int x = 0; x < 64; x++) img.setRGB(x, y, rgb);
+        return img;
+    }
+
+    @Test
+    void 밝기는_같고_색만_바뀐_장면도_고른다() {
+        var red = solid(0xFF0000); var green = solid(0x008000); // 밝기 76 · 75 — 흑백으로는 같은 장면
+        List<FrameSelector.Thumb> t = new java.util.ArrayList<>();
+        for (int i = 0; i < 20; i++) {
+            var img = i < 10 ? red : green;
+            t.add(new FrameSelector.Thumb(i, MediaTools.luma(img), MediaTools.chroma(img)));
+        }
+        assertThat(FrameSelector.diff(t.get(9).luma(), t.get(10).luma())).isLessThan(4);
+        assertThat(FrameSelector.diff(t.get(9), t.get(10))).isGreaterThan(50);
+        assertThat(FrameSelector.select(t, 8)).contains(10);
+    }
+
     @Test
     void 장면은_변화가_큰_곳과_마지막을_고르고_긴_정지구간도_채운다() {
         // 0~59초(1초 간격): 0~9 어두운 인트로(검은 화면), 10~19 장면 A, 20 에서 장면 B, 21~49 오래 끓이기(같은 화면), 50 에서 장면 C(완성)

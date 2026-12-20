@@ -360,11 +360,11 @@ public class RecipeExtractService {
         List<FrameSelector.Thumb> thumbs = new ArrayList<>();
         List<Path> files = new ArrayList<>();
         for (int i = 0; i < cands.size(); i++) {
-            thumbs.add(new FrameSelector.Thumb(Math.min(p.durationSeconds(), i / fps), MediaTools.luma(cands.get(i))));
+            thumbs.add(MediaTools.thumb(Math.min(p.durationSeconds(), i / fps), cands.get(i)));
             files.add(cands.get(i));
         }
         if (last != null) {
-            thumbs.add(new FrameSelector.Thumb(Math.max(0, p.durationSeconds() - 1), MediaTools.luma(last)));
+            thumbs.add(MediaTools.thumb(Math.max(0, p.durationSeconds() - 1), last));
             files.add(last);
         }
         if (thumbs.isEmpty()) throw ApiException.invalid("영상에서 장면을 뽑지 못했어요. 다른 영상으로 해 주세요");

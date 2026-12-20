@@ -15,8 +15,9 @@ import java.util.TreeSet;
 public final class FrameSelector {
     private FrameSelector() {}
 
-    /** 한 장면의 요약: 영상 속 시각(초)과 작은 흑백 그림(밝기 0~255) */
-    public record Thumb(double second, int[] luma) {
+    /** 한 장면의 요약: 영상 속 시각(초), 작은 흑백 그림(밝기 0~255), 작은 색 그림(Cb · Cr — 없으면 빈 배열) */
+    public record Thumb(double second, int[] luma, int[] chroma) {
+        public Thumb(double second, int[] luma) { this(second, luma, new int[0]); }
         double meanLuma() {
             long s = 0;
             for (int v : luma) s += v;
@@ -33,6 +34,11 @@ public final class FrameSelector {
         long s = 0;
         for (int i = 0; i < n; i++) s += Math.abs(a[i] - b[i]);
         return (double) s / n;
+    }
+
+    /** 두 장면의 차이: 밝기 차이와 색 차이 중 큰 쪽(밝기는 같고 색만 바뀐 장면도 잡는다) */
+    static double diff(Thumb a, Thumb b) {
+        return Math.max(diff(a.luma(), b.luma()), diff(a.chroma(), b.chroma()));
     }
 
     /** 고른 장면의 번호(0부터, 시간 순) */
@@ -55,7 +61,7 @@ public final class FrameSelector {
         List<Change> changes = new ArrayList<>();
         for (int i = 1; i < n; i++) {
             if (thumbs.get(i).meanLuma() < DARK) continue;
-            changes.add(new Change(i, diff(thumbs.get(i - 1).luma(), thumbs.get(i).luma())));
+            changes.add(new Change(i, diff(thumbs.get(i - 1), thumbs.get(i))));
         }
         changes.sort(Comparator.comparingDouble(Change::score).reversed());
         int sceneQuota = Math.max(2, want * 2 / 3);

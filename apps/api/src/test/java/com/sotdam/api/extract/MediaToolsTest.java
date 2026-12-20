@@ -66,8 +66,8 @@ class MediaToolsTest {
         assertThat(last).isNotNull();
 
         List<FrameSelector.Thumb> thumbs = new ArrayList<>();
-        for (int i = 0; i < cands.size(); i++) thumbs.add(new FrameSelector.Thumb(i / fps, MediaTools.luma(cands.get(i))));
-        thumbs.add(new FrameSelector.Thumb(probe.durationSeconds() - 1, MediaTools.luma(last)));
+        for (int i = 0; i < cands.size(); i++) thumbs.add(MediaTools.thumb(i / fps, cands.get(i)));
+        thumbs.add(MediaTools.thumb(probe.durationSeconds() - 1, last));
         List<Integer> pick = FrameSelector.select(thumbs, 8);
         assertThat(pick).hasSize(8).contains(thumbs.size() - 1);
         List<Double> secs = pick.stream().map(i -> thumbs.get(i).second()).toList();

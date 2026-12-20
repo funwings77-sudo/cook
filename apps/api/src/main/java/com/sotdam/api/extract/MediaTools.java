@@ -109,6 +109,32 @@ public class MediaTools {
         return img == null ? new int[0] : luma(img);
     }
 
+    /**
+     * 장면 비교용 작은 색 그림(16×9 · 칸마다 Cb, Cr 두 값). 밝기는 같고 색만 바뀌는 장면(예: 양념이 들어가 색이 변함)을 잡는다.
+     * 흑백만 보면 빨강(밝기 76)과 초록(75)처럼 다른 장면을 같은 장면으로 본다.
+     */
+    public static int[] chroma(BufferedImage img) {
+        int w = 16, h = 9;
+        BufferedImage small = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g = small.createGraphics();
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        g.drawImage(img, 0, 0, w, h, null);
+        g.dispose();
+        int[] out = new int[w * h * 2];
+        for (int y = 0, k = 0; y < h; y++) for (int x = 0; x < w; x++) {
+            int rgb = small.getRGB(x, y), r = (rgb >> 16) & 255, gr = (rgb >> 8) & 255, b = rgb & 255;
+            out[k++] = (int) Math.round(128 - 0.168736 * r - 0.331264 * gr + 0.5 * b);
+            out[k++] = (int) Math.round(128 + 0.5 * r - 0.418688 * gr - 0.081312 * b);
+        }
+        return out;
+    }
+
+    /** 한 장면을 한 번만 읽어 흑백 · 색 요약을 함께 만든다 */
+    public static FrameSelector.Thumb thumb(double second, Path jpg) throws IOException {
+        BufferedImage img = ImageIO.read(jpg.toFile());
+        return img == null ? new FrameSelector.Thumb(second, new int[0]) : new FrameSelector.Thumb(second, luma(img), chroma(img));
+    }
+
     /** 임시 폴더 통째로 지우기 */
     public static void deleteTree(Path dir) {
         if (dir == null || !Files.exists(dir)) return;
