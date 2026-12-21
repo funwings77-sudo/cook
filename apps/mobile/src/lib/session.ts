@@ -83,18 +83,19 @@ export async function login(email: string, password: string) {
 
 /** SNS 간편 로그인(카카오 · 네이버 · 구글 · LINE): 서버가 연 로그인 화면을 앱 안 브라우저로 띄우고,
  *  sotdam://auth?code=… 로 돌아오면 이 기기만 아는 verifier 와 함께 로그인 토큰으로 바꾼다.
- *  돌려주는 값: "ok" · "cancelled", 그 밖의 실패는 Error. */
-export async function loginWithSns(provider: string): Promise<"ok" | "cancelled"> {
+ *  돌려주는 값: "ok" · "cancelled" · "age"(처음 가입하는 계정인데 만 14세 이상 확인이 없음 → 확인 받고 over14 로 다시), 그 밖의 실패는 Error. */
+export async function loginWithSns(provider: string, over14 = false): Promise<"ok" | "cancelled" | "age"> {
   const verifier = b64url(Crypto.getRandomBytes(32));
   const challenge = (await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, verifier, { encoding: Crypto.CryptoEncoding.BASE64 }))
     .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  const q = `client=app&challenge=${encodeURIComponent(challenge)}`;
+  const q = `client=app&challenge=${encodeURIComponent(challenge)}&over14=${over14}`;
   const res = await WebBrowser.openAuthSessionAsync(`${API_URL}/auth/oauth/${provider}/start?${q}`, SNS_RETURN);
   if (res.type !== "success") return "cancelled";
   const params = new URL(res.url.replace(/^sotdam:\/\//, "https://app.local/")).searchParams;
   const code = params.get("code");
   const error = params.get("error");
   if (error === "cancelled") return "cancelled";
+  if (error === "age") return "age";
   if (!code) throw new Error(error === "suspended" ? t("이용이 정지된 계정이에요. 고객센터에 문의해 주세요.") : t("SNS 로그인에 실패했어요. 잠시 뒤 다시 시도해 주세요."));
   await afterAuth(await api.auth.oauthExchange({ code, verifier }));
   return "ok";
@@ -113,8 +114,8 @@ function b64url(bytes: Uint8Array): string {
   return out;
 }
 
-export async function signup(email: string, password: string, displayName: string) {
-  await afterAuth(await api.auth.signup({ email, password, displayName }));
+export async function signup(email: string, password: string, displayName: string, over14: boolean) {
+  await afterAuth(await api.auth.signup({ email, password, displayName, over14 }));
 }
 
 export async function logout() {

@@ -35,7 +35,11 @@ public class AuthController {
     }
 
     public record SignupBody(@Email @NotBlank String email, @NotBlank @Size(min = 8, max = 64) String password,
-                             @NotBlank @Size(max = 40) String displayName, String asRole) {}
+                             @NotBlank @Size(max = 40) String displayName, String asRole,
+                             /** 만 14세 이상 확인(「개인정보 보호법」 제22조의2: 만 14세 미만은 법정대리인 동의가 필요해 가입을 받지 않는다) */
+                             Boolean over14) {}
+
+    public static final String UNDER_14 = "만 14세 이상만 가입할 수 있어요";
 
     public record LoginBody(@NotBlank String email, @NotBlank String password) {}
 
@@ -45,6 +49,7 @@ public class AuthController {
     @ResponseStatus(HttpStatus.CREATED)
     @Transactional
     public AuthResponse signup(@Valid @RequestBody SignupBody b) {
+        if (!Boolean.TRUE.equals(b.over14())) throw ApiException.invalid(UNDER_14);
         if (users.findByEmailIgnoreCase(b.email()).isPresent()) throw ApiException.conflict("이미 가입한 이메일이에요");
         List<String> roles = new ArrayList<>(List.of(Role.USER.name()));
         if ("CREATOR".equals(b.asRole())) roles.add(Role.CREATOR.name());
@@ -54,6 +59,7 @@ public class AuthController {
         u.setPasswordHash(encoder.encode(b.password()));
         u.setDisplayName(b.displayName().trim());
         u.setRoleList(roles);
+        u.setAgeConfirmedAt(java.time.Instant.now());
         users.save(u);
         if (b.asRole() != null && roles.size() > 1) {
             CreatorProfile p = new CreatorProfile();

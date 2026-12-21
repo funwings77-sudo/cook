@@ -58,7 +58,7 @@ class V5CookableTest {
 
     String signup(String name, boolean adult) throws Exception {
         String email = name + "-" + UUID.randomUUID().toString().substring(0, 8) + "@test.dev";
-        String t = ok(call("POST", "/auth/signup", null, Map.of("email", email, "password", "sotdam1234!", "displayName", name))).get("accessToken").asText();
+        String t = ok(call("POST", "/auth/signup", null, Map.of("email", email, "password", "sotdam1234!", "displayName", name, "over14", true))).get("accessToken").asText();
         if (adult) ok(call("POST", "/me/adult-verification", t, Map.of("birthDate", "1990-01-01", "name", name)));
         return t;
     }

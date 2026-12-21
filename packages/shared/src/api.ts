@@ -59,7 +59,7 @@ export function createApi(opts: ClientOptions) {
   const http = { get, post, put, patch, del };
   return mergeApi(mergeApi(mergeApi(mergeApi({
     auth: {
-      signup: (b: { email: string; password: string; displayName: string; asRole?: "CREATOR" | "BUSINESS" }) => post<AuthResponse>("/auth/signup", b),
+      signup: (b: { email: string; password: string; displayName: string; asRole?: "CREATOR" | "BUSINESS"; over14?: boolean }) => post<AuthResponse>("/auth/signup", b),
       login: (b: { email: string; password: string }) => post<AuthResponse>("/auth/login", b),
       /** SNS 간편 로그인: 켜진 서비스(kakao · naver · google · line) */
       oauthProviders: () => get<string[]>("/auth/oauth/providers"),

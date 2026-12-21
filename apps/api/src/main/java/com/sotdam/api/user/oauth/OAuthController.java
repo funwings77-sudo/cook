@@ -55,7 +55,7 @@ public class OAuthController {
     private static final int MAX_PENDING = 20_000;
     static final String APP_RETURN = "sotdam://auth";
 
-    record Pending(String provider, String client, String next, String challenge, String browserNonce, Instant expires) {}
+    record Pending(String provider, String client, String next, String challenge, String browserNonce, boolean over14, Instant expires) {}
     record Handoff(long userId, String challenge, Instant expires) {}
     public record ExchangeBody(@NotBlank String code, @NotBlank String verifier) {}
 
@@ -94,6 +94,7 @@ public class OAuthController {
     @GetMapping("/{provider}/start")
     public ResponseEntity<Void> start(@PathVariable String provider, @RequestParam(defaultValue = "web") String client,
                                       @RequestParam String challenge, @RequestParam(required = false) String next,
+                                      @RequestParam(defaultValue = "false") boolean over14,
                                       HttpServletRequest req) {
         if (!providers.isEnabled(provider)) throw ApiException.notFound("로그인 방법");
         if (!client.equals("web") && !client.equals("app")) throw ApiException.invalid("client 는 web 또는 app 이에요");
@@ -102,7 +103,7 @@ public class OAuthController {
         if (pending.size() > MAX_PENDING) throw ApiException.limit("잠시 뒤 다시 시도해 주세요");
         String state = token();
         String nonce = token();
-        pending.put(state, new Pending(provider, client, safeNext(next), challenge, nonce, Instant.now().plus(STATE_TTL)));
+        pending.put(state, new Pending(provider, client, safeNext(next), challenge, nonce, over14, Instant.now().plus(STATE_TTL)));
         ResponseCookie cookie = ResponseCookie.from(COOKIE, nonce).httpOnly(true).secure(isHttps(req)).sameSite("Lax")
                 .path("/api/v1/auth/oauth").maxAge(STATE_TTL).build();
         return ResponseEntity.status(HttpStatus.FOUND).header(HttpHeaders.SET_COOKIE, cookie.toString())
@@ -131,7 +132,9 @@ public class OAuthController {
             return back(p, "failed", null);
         }
         if (profile.id() == null || profile.id().isBlank()) return back(p, "failed", null);
-        User u = tx.execute(s -> findOrCreate(provider, profile));
+        User u = tx.execute(s -> findOrCreate(provider, profile, p.over14()));
+        // 처음 가입하는 SNS 계정인데 만 14세 이상 확인이 없으면 계정을 만들지 않고 돌려보낸다(화면이 확인 뒤 다시 시작)
+        if (u == null) return back(p, "age", null);
         if (u.isSuspended()) return back(p, "suspended", null);
         sweep();
         String handoff = token();
@@ -154,14 +157,16 @@ public class OAuthController {
      * 이미 이은 SNS 계정이면 그 사용자. 아니면
      *  · 서비스가 '확인된 이메일'이라고 밝혔고 같은 이메일 계정이 있으면 그 계정에 잇는다(카카오 · 구글).
      *  · 그 밖에는 새로 가입시킨다. 이메일이 없거나 이미 쓰이고 있으면 로그인에 쓰지 않는 자리 이메일을 넣는다.
+     *    새로 가입하는데 만 14세 이상 확인(over14)이 없으면 아무것도 만들지 않고 null.
      */
-    User findOrCreate(String provider, OAuthProviders.Profile prof) {
+    User findOrCreate(String provider, OAuthProviders.Profile prof, boolean over14) {
         var linked = socials.findByProviderAndProviderUserId(provider, prof.id());
         if (linked.isPresent()) return users.findById(linked.get().getUserId()).orElseThrow();
         String email = prof.email() == null ? null : prof.email().trim().toLowerCase();
         User u = null;
         if (email != null && prof.emailVerified()) u = users.findByEmailIgnoreCase(email).orElse(null);
         if (u == null) {
+            if (!over14) return null;
             u = new User();
             boolean emailFree = email != null && users.findByEmailIgnoreCase(email).isEmpty();
             u.setEmail(emailFree ? email : provider + "." + prof.id() + "@sns.sotdam.invalid");
@@ -169,6 +174,7 @@ public class OAuthController {
             u.setPasswordHash(encoder.encode(token()));
             u.setDisplayName(displayName(prof.name()));
             u.setRoleList(List.of(Role.USER.name()));
+            u.setAgeConfirmedAt(Instant.now());
             users.save(u);
         }
         SocialAccount s = new SocialAccount();
@@ -191,14 +197,15 @@ public class OAuthController {
             String q = error != null ? "error=" + error : "code=" + handoff;
             return found(APP_RETURN + "?" + q);
         }
-        return redirectWeb(error, error == null ? handoff : null, p.next());
+        return redirectWeb(error, error == null ? handoff : null, p.next(), p.provider());
     }
 
-    private ResponseEntity<Void> redirectWeb(String error, String handoff) { return redirectWeb(error, handoff, "/"); }
+    private ResponseEntity<Void> redirectWeb(String error, String handoff) { return redirectWeb(error, handoff, "/", null); }
 
-    private ResponseEntity<Void> redirectWeb(String error, String handoff, String next) {
+    private ResponseEntity<Void> redirectWeb(String error, String handoff, String next, String provider) {
         // 주소 뒤 # 조각은 서버로 가지 않아 로그 · 리퍼러에 남지 않는다
         String frag = (error != null ? "error=" + error : "code=" + handoff) + "&next=" + URLEncoder.encode(next, StandardCharsets.UTF_8);
+        if ("age".equals(error) && provider != null) frag += "&provider=" + provider;
         return found(webBase + "/login/sns#" + frag);
     }
 

@@ -33,8 +33,8 @@ export function Footer() {
           <Link href="/guides">{t("가이드")}</Link>
           <Link href="/jobs">{t("채용")}</Link>
           <Link href="/credits">{t("사진·레시피 출처")}</Link>
-          <span>{t("이용약관")}</span>
-          <span>{t("개인정보처리방침")}</span>
+          <Link href="/terms">{t("이용약관")}</Link>
+          <Link href="/privacy">{t("개인정보처리방침")}</Link>
         </p>
         <p>© {new Date().getFullYear()} SOTDAM</p>
       </div>

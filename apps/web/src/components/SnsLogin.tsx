@@ -23,16 +23,17 @@ function b64url(bytes: Uint8Array): string {
 }
 
 /** 서비스로 보내기: verifier 는 이 탭(sessionStorage)에만 두고, 서버에는 그 해시(challenge)만 보낸다. */
-async function startOAuth(provider: string, next: string) {
+export async function startOAuth(provider: string, next: string, over14 = false) {
   const verifier = b64url(crypto.getRandomValues(new Uint8Array(32)));
   const challenge = b64url(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier))));
   sessionStorage.setItem(OAUTH_VERIFIER_KEY, verifier);
-  const q = new URLSearchParams({ client: "web", challenge, next });
+  // over14: 처음 가입하는 SNS 계정이면 서버가 만 14세 이상 확인을 요구한다(이미 있는 계정 로그인에는 쓰지 않음)
+  const q = new URLSearchParams({ client: "web", challenge, next, over14: String(over14) });
   window.location.assign(`${API_URL}/auth/oauth/${provider}/start?${q}`);
 }
 
 /** 로그인 · 가입 화면 아래 'SNS로 계속하기' 버튼들. 서버에 키가 있는 서비스만 보인다. */
-export function SnsLogin({ next }: { next: string }) {
+export function SnsLogin({ next, over14 = false }: { next: string; over14?: boolean }) {
   const [list, setList] = useState<string[] | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   useEffect(() => {
@@ -52,7 +53,7 @@ export function SnsLogin({ next }: { next: string }) {
             key={p}
             type="button"
             disabled={busy !== null}
-            onClick={() => { setBusy(p); startOAuth(p, next).catch(() => setBusy(null)); }}
+            onClick={() => { setBusy(p); startOAuth(p, next, over14).catch(() => setBusy(null)); }}
             className={buttonCls("neutralOutline", "large", "sd-press w-full gap-3")}
           >
             <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-full border border-sd-stroke bg-sd-neutral-weak text-[15px] font-extrabold text-sd-fg">

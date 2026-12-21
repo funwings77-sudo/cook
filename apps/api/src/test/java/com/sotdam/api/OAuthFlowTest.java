@@ -48,10 +48,12 @@ class OAuthFlowTest {
     }
 
     /** 시작해서 서비스로 보내질 때의 state 와 쿠키. */
-    String[] start(String provider, String client, String verifier) throws Exception {
+    String[] start(String provider, String client, String verifier) throws Exception { return start(provider, client, verifier, true); }
+
+    String[] start(String provider, String client, String verifier, boolean over14) throws Exception {
         when(providers.isEnabled(provider)).thenReturn(true);
         when(providers.authorizeUrl(eq(provider), any())).thenAnswer(a -> "https://provider.example/auth?state=" + a.getArgument(1));
-        var r = get("/auth/oauth/" + provider + "/start?client=" + client + "&next=%2Fme&challenge=" + s256(verifier), null);
+        var r = get("/auth/oauth/" + provider + "/start?client=" + client + "&next=%2Fme&challenge=" + s256(verifier) + (over14 ? "&over14=true" : ""), null);
         assertThat(r.statusCode()).as(r.body()).isEqualTo(302);
         String state = r.headers().firstValue("Location").orElseThrow().split("state=")[1];
         String cookie = r.headers().firstValue("Set-Cookie").orElseThrow().split(";")[0];
@@ -116,6 +118,29 @@ class OAuthFlowTest {
         assertThat(loc).startsWith("sotdam://auth?code=");
         JsonNode user = Json.MAPPER.readTree(exchange(loc.split("code=")[1], v).body()).get("user");
         assertThat(user.get("email").asText()).isNotEqualTo("user@sotdam.dev").endsWith("@sns.sotdam.invalid");
+    }
+
+    @Test
+    void 만14세_확인_없이는_새_계정을_만들지_않고_이미_있는_계정은_들어간다() throws Exception {
+        when(providers.fetchProfile(eq("kakao"), eq("young"), any())).thenReturn(new OAuthProviders.Profile("k-age-1", "sns-age@example.com", true, "새손님"));
+        String v = "d".repeat(50);
+        // 확인 없이 처음 가입 → 계정을 만들지 않고 age 로 돌려보냄(웹은 다시 시작할 서비스 이름도 함께)
+        String[] s = start("kakao", "web", v, false);
+        Map<String, String> f = fragment(get("/auth/oauth/kakao/callback?code=young&state=" + s[0], s[1]).headers().firstValue("Location").orElseThrow());
+        assertThat(f.get("error")).isEqualTo("age");
+        assertThat(f.get("provider")).isEqualTo("kakao");
+        assertThat(f).doesNotContainKey("code");
+        // 앱도 age
+        String[] sa = start("kakao", "app", v, false);
+        assertThat(get("/auth/oauth/kakao/callback?code=young&state=" + sa[0], sa[1]).headers().firstValue("Location").orElseThrow()).isEqualTo("sotdam://auth?error=age");
+        // 확인하고 가입 → 계정 생김
+        String[] s2 = start("kakao", "web", v, true);
+        String code = fragment(get("/auth/oauth/kakao/callback?code=young&state=" + s2[0], s2[1]).headers().firstValue("Location").orElseThrow()).get("code");
+        long id = Json.MAPPER.readTree(exchange(code, v).body()).get("user").get("id").asLong();
+        // 이미 이은 계정은 다음 로그인에서 확인을 다시 묻지 않는다
+        String[] s3 = start("kakao", "web", v, false);
+        String code3 = fragment(get("/auth/oauth/kakao/callback?code=young&state=" + s3[0], s3[1]).headers().firstValue("Location").orElseThrow()).get("code");
+        assertThat(Json.MAPPER.readTree(exchange(code3, v).body()).get("user").get("id").asLong()).isEqualTo(id);
     }
 
     @Test

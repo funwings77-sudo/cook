@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Platform, StyleSheet, Switch, TextInput, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { t } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
@@ -17,6 +17,9 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
+  // 만 14세 이상 확인(가입할 때만). SNS 로 처음 가입하는 계정도 이 확인이 있어야 서버가 계정을 만든다.
+  const [over14, setOver14] = useState(false);
+  const [ageAsk, setAgeAsk] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
@@ -30,7 +33,14 @@ export default function Login() {
     setSnsBusy(provider);
     setErr(null);
     try {
-      if ((await loginWithSns(provider)) === "ok") router.back();
+      const r = await loginWithSns(provider, over14);
+      if (r === "ok") router.back();
+      else if (r === "age") {
+        // 처음 가입하는 SNS 계정: 가입 화면으로 바꾸고 확인을 받은 뒤 같은 서비스로 다시
+        setMode("signup");
+        setAgeAsk(provider);
+        setErr(t("처음 가입하시네요. 만 14세 이상인지 확인한 뒤 다시 눌러 주세요."));
+      }
     } catch (e) {
       setErr(errorMessage(e));
     } finally {
@@ -38,13 +48,13 @@ export default function Login() {
     }
   };
 
-  const valid = /\S+@\S+\.\S+/.test(email) && password.length >= 8 && (mode === "login" || name.trim().length > 0);
+  const valid = /\S+@\S+\.\S+/.test(email) && password.length >= 8 && (mode === "login" || (name.trim().length > 0 && over14));
   const submit = async () => {
     setBusy(true);
     setErr(null);
     try {
       if (mode === "login") await login(email.trim(), password);
-      else await signup(email.trim(), password, name.trim());
+      else await signup(email.trim(), password, name.trim(), over14);
       router.back();
     } catch (e) {
       setErr(errorMessage(e));
@@ -90,6 +100,24 @@ export default function Login() {
             onChangeText={setPassword}
             accessibilityLabel={t("비밀번호")}
           />
+          {mode === "signup" ? (
+            <View style={[styles.age, glass(p)]}>
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text variant="bodyBold">{t("만 14세 이상이에요")}</Text>
+                <Text variant="caption" color={p.muted}>
+                  {t("가입하면 이용약관과 개인정보처리방침에 동의하는 것으로 봐요.")}
+                </Text>
+              </View>
+              <Switch
+                value={over14}
+                onValueChange={(v) => {
+                  setOver14(v);
+                  if (v && ageAsk) setErr(null);
+                }}
+                accessibilityLabel={t("만 14세 이상이에요")}
+              />
+            </View>
+          ) : null}
           {err ? (
             <Text variant="body" color={p.muted} accessibilityRole="alert">
               {err}
@@ -126,5 +154,6 @@ const SNS_NAMES: Record<string, () => string> = {
 };
 
 const styles = StyleSheet.create({
+  age: { flexDirection: "row", alignItems: "center", gap: 12, borderWidth: 1, borderRadius: radius.small, padding: 14, minHeight: size.buttonH },
   input: { minHeight: size.buttonH, borderRadius: radius.small, paddingHorizontal: 16, fontSize: 16, fontFamily: fonts.regular },
 });

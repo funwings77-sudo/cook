@@ -34,6 +34,8 @@ public class User {
     private Instant createdAt = Instant.now();
     /** 탈퇴 시각(탈퇴하면 개인정보를 지우고 이 값만 남긴다) */
     private Instant deletedAt;
+    /** 만 14세 이상이라고 확인한 시각(가입할 때) */
+    private Instant ageConfirmedAt;
 
     public List<String> roleList() { return Arrays.stream(roles.split(",")).filter(s -> !s.isBlank()).toList(); }
     public boolean has(Role r) { return roleList().contains(r.name()); }

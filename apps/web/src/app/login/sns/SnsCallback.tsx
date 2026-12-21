@@ -6,10 +6,11 @@ import { useEffect, useRef, useState } from "react";
 import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { OAUTH_VERIFIER_KEY } from "@/components/SnsLogin";
+import { OAUTH_VERIFIER_KEY, startOAuth } from "@/components/SnsLogin";
 import { Screen, buttonCls } from "@/components/ui";
 import { PageHead } from "@/components/v3ui";
 import { safeNext } from "../LoginForm";
+import { AgeConsent } from "@/components/AgeConsent";
 
 /** 서버가 #code=… 또는 #error=… 로 돌려보낸다. code 를 이 탭의 verifier 와 함께 로그인 토큰으로 바꾼다. */
 const ERRORS: Record<string, () => string> = {
@@ -23,6 +24,10 @@ export function SnsCallback() {
   const router = useRouter();
   const { signIn } = useAuth();
   const [err, setErr] = useState<string | null>(null);
+  // 처음 가입하는 SNS 계정인데 만 14세 이상 확인이 없어 돌아온 경우: 확인 뒤 같은 서비스로 다시 시작
+  const [age, setAge] = useState<{ provider: string; next: string } | null>(null);
+  const [checked, setChecked] = useState(false);
+  const [busy, setBusy] = useState(false);
   const done = useRef(false);
 
   useEffect(() => {
@@ -36,6 +41,11 @@ export function SnsCallback() {
     const verifier = sessionStorage.getItem(OAUTH_VERIFIER_KEY);
     sessionStorage.removeItem(OAUTH_VERIFIER_KEY);
     const error = h.get("error");
+    const provider = h.get("provider");
+    if (error === "age" && provider && /^[a-z]+$/.test(provider)) {
+      setAge({ provider, next });
+      return;
+    }
     if (error || !code || !verifier) {
       setErr((ERRORS[error ?? "expired"] ?? ERRORS.failed)());
       return;
@@ -44,6 +54,24 @@ export function SnsCallback() {
       .then((res) => { signIn(res); router.replace(next); })
       .catch(() => setErr(ERRORS.expired()));
   }, [router, signIn]);
+
+  if (age) {
+    return (
+      <Screen className="max-w-md">
+        <PageHead title={t("가입하기")} soft={t("처음 오셨네요")} strong={t("가입 전에 확인해 주세요")} sub={t("솥담은 만 14세 이상만 가입할 수 있어요.")} />
+        <AgeConsent checked={checked} onChange={setChecked} />
+        <button
+          type="button"
+          disabled={!checked || busy}
+          onClick={() => { setBusy(true); startOAuth(age.provider, age.next, true).catch(() => setBusy(false)); }}
+          className={buttonCls("brandSolid", "large", "sd-press mt-6 w-full")}
+        >
+          {busy ? t("이동하는 중…") : t("확인하고 가입하기")}
+        </button>
+        <Link href="/login" className={buttonCls("neutralOutline", "large", "sd-press mt-3 w-full")}>{t("취소")}</Link>
+      </Screen>
+    );
+  }
 
   return (
     <Screen className="max-w-md">

@@ -48,7 +48,7 @@ class AccountDeletionTest {
     }
 
     Res signup(String email) throws Exception {
-        return call("POST", "/auth/signup", null, Map.of("email", email, "password", "goodpass123", "displayName", "지울사람"));
+        return call("POST", "/auth/signup", null, Map.of("email", email, "password", "goodpass123", "displayName", "지울사람", "over14", true));
     }
 
     long count(String sql, long uid) { return jdbc.queryForObject(sql, Long.class, uid); }
@@ -123,5 +123,15 @@ class AccountDeletionTest {
         Res r = call("POST", "/me/deletion", token, Map.of("password", "goodpass123", "confirm", " delete "));
         assertThat(r.status()).as(String.valueOf(r.body())).isEqualTo(204);
         assertThat(call("GET", "/me", token, null).status()).isEqualTo(401);
+    }
+
+    @Test
+    @Order(4)
+    void 만14세_이상_확인이_없으면_가입하지_않는다() throws Exception {
+        Res r = call("POST", "/auth/signup", null, Map.of("email", "young@example.com", "password", "goodpass123", "displayName", "어린손님"));
+        assertThat(r.status()).isEqualTo(422);
+        assertThat(jdbc.queryForObject("select count(*) from users where email = 'young@example.com'", Long.class)).isZero();
+        JsonNode ok = ok(signup("young@example.com"));
+        assertThat(jdbc.queryForObject("select age_confirmed_at is not null from users where id = ?", Boolean.class, ok.get("user").get("id").asLong())).isTrue();
     }
 }

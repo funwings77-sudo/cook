@@ -12,6 +12,7 @@ import { safeNext } from "../login/LoginForm";
 import { PageHead } from "@/components/v3ui";
 import { SnsLogin } from "@/components/SnsLogin";
 import { t } from "@sotdam/shared";
+import { AgeConsent } from "@/components/AgeConsent";
 
 export function SignupForm() {
   const router = useRouter();
@@ -20,15 +21,17 @@ export function SignupForm() {
   const [displayName, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [over14, setOver14] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (password.length < 8) { setErr(t("비밀번호는 8글자 이상으로 해요.")); return; }
+    if (!over14) { setErr(t("만 14세 이상인지 확인해 주세요.")); return; }
     setBusy(true); setErr(null);
     try {
-      signIn(await api.auth.signup({ email: email.trim(), password, displayName: displayName.trim() }));
+      signIn(await api.auth.signup({ email: email.trim(), password, displayName: displayName.trim(), over14 }));
       router.replace(next);
     } catch (e) { setErr(errorMessage(e)); }
     finally { setBusy(false); }
@@ -41,10 +44,11 @@ export function SignupForm() {
         <Field label={t("이름(별명)")}><input className={inputCls} autoComplete="nickname" required maxLength={20} value={displayName} onChange={(e) => setName(e.target.value)} /></Field>
         <Field label={t("이메일")}><input className={inputCls} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
         <Field label={t("비밀번호")} hint={t("8글자 이상")}><input className={inputCls} type="password" autoComplete="new-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
+        <AgeConsent checked={over14} onChange={setOver14} />
         {err && <p role="alert" className="text-[15px] font-semibold">{err}</p>}
         <PrimaryButton type="submit" disabled={busy}>{busy ? t("만드는 중…") : t("가입하기")}</PrimaryButton>
       </form>
-      <SnsLogin next={next} />
+      <SnsLogin next={next} over14={over14} />
 
       <div className="mt-8 rounded-[18px] bg-stone p-5">
         <p className="font-bold">{t("레시피를 올리거나 가게를 운영해요?")}</p>
