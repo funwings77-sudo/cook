@@ -117,4 +117,28 @@ class RecipeExtractNoAiTest {
         assertThat(vj.get("status").asText()).as(String.valueOf(vj)).isEqualTo("DONE");
         assertThat(vj.get("result").get("source").asText()).isEqualTo("VIDEO");
     }
+
+    @Test
+    void 브라우저가_받아_적은_말로_레시피를_만든다() throws Exception {
+        String t = login("user@sotdam.dev");
+        int before = call("GET", "/ai/usage", t, null).body().get("importVideo").get("used").asInt();
+        Res start = call("POST", "/me/recipes/extract/transcript", t, Map.of("durationSeconds", 80, "segments", List.of(
+                Map.of("start", 0, "end", 6, "text", "오늘은 김치볶음밥을 만들어 볼게요."),
+                Map.of("start", 8, "end", 18, "text", "팬에 식용유 한 큰술 두르고 대파 반 대를 넣어서 볶아요."),
+                Map.of("start", 31, "end", 40, "text", "김치 한 컵 넣고 3분 정도 더 볶아요."),
+                Map.of("start", 58, "end", 66, "text", "밥 두 공기 넣고 잘 섞어 줍니다."))));
+        assertThat(start.status()).as(String.valueOf(start.body())).isEqualTo(202);
+        JsonNode job = waitDone(t, start.body().get("id").asText());
+        assertThat(job.get("status").asText()).as(String.valueOf(job)).isEqualTo("DONE");
+        JsonNode r = job.get("result");
+        assertThat(r.get("draft").get("title").asText()).isEqualTo("김치볶음밥");
+        assertThat(r.get("draft").get("ingredients").toString()).contains("식용유", "1큰술", "김치", "1컵", "밥", "2공기");
+        assertThat(r.get("ingredientMeta").get(0).get("evidence").asText()).isEqualTo("SPOKEN");
+        assertThat(r.get("counted").asBoolean()).isFalse();
+        assertThat(r.get("warnings").toString()).contains("서버로 보내지 않았어요");
+        assertThat(call("GET", "/ai/usage", t, null).body().get("importVideo").get("used").asInt()).as("기기 안 받아쓰기는 안 셈").isEqualTo(before);
+
+        assertThat(call("POST", "/me/recipes/extract/transcript", t, Map.of("segments", List.of())).status()).isEqualTo(422);
+        assertThat(call("POST", "/me/recipes/extract/transcript", t, Map.of("durationSeconds", 2000, "segments", List.of(Map.of("start", 0, "text", "물")))).status()).isEqualTo(422);
+    }
 }

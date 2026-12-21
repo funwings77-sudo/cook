@@ -36,7 +36,11 @@ final class SpeechRecipe {
     private static final Pattern COOK_VERB = Pattern.compile(
             "(넣|볶|끓|섞|썰|다지|다져|굽|구워|부치|부쳐|튀기|튀겨|데치|데쳐|삶|졸이|졸여|무치|무쳐|버무리|버무려|올리|올려|뿌리|뿌려|두르|둘러|담|익히|익혀|재우|재워|찌|쪄|저어|젓|불을 끄|불 끄|뒤집|건지|건져|씻|헹구|헹궈|불리|불려|자르|잘라|깎|깍|빼|붓|부어|녹이|녹여|풀어|풀|으깨|채썰|어슷|썰어|간을|맛을 보|완성)");
     /** 요리 이름 낱말(김치볶음밥 · 된장찌개 · 계란말이 …)은 재료로 보지 않는다 */
-    private static final Pattern DISH_WORD = Pattern.compile(".+(볶음밥|덮밥|비빔밥|김밥|찌개|전골|국밥|국수|탕|볶음|무침|조림|구이|찜|전|말이|샐러드|파스타|스튜|수프|라면|떡볶이|부침개|튀김)$");
+    private static final Pattern DISH_WORD = Pattern.compile(".*(볶음밥|덮밥|비빔밥|김밥|찌개|전골|국밥|국수|탕|볶음|무침|조림|구이|찜|전|말이|샐러드|파스타|스튜|수프|라면|떡볶이|부침개|튀김)$");
+    /** 인사 · 소개 문장("오늘은 ○○을 만들어 볼게요")은 순서가 아니다 */
+    private static final Pattern INTRO = Pattern.compile("(만들어\\s*볼|만들어\\s*보겠|만들어\\s*봤|해\\s*볼게|해\\s*보겠|소개해|안녕하세요|구독|좋아요)");
+    /** 받아쓰기가 '두'를 '도'로 적는 일이 잦다("밥도 공기" → "밥 두 공기") */
+    private static final Pattern DO_UNIT = Pattern.compile("([가-힣])도\\s+(" + UNIT + ")(?=$|[^가-힣]|씩|정도|을|를|에|넣)");
     private static final String[] NOT_INGREDIENT = {"불", "간", "맛", "물기", "기름기", "냄비", "팬", "프라이팬", "그릇", "접시", "뚜껑", "칼", "도마"};
 
     static final Map<String, Double> NATIVE = new LinkedHashMap<>();
@@ -116,7 +120,8 @@ final class SpeechRecipe {
                 }
             }
             // 재료: 낱말마다 사전 확인
-            String[] words = s.text().split("\\s+");
+            String said = DO_UNIT.matcher(s.text()).replaceAll("$1 두 $2");
+            String[] words = said.split("\\s+");
             for (int i = 0; i < words.length; i++) {
                 String w = stripParticle(words[i]);
                 if (w.length() < 1 || isNotIngredient(w) || (w.length() >= 3 && DISH_WORD.matcher(w).matches())) continue;
@@ -131,8 +136,8 @@ final class SpeechRecipe {
             // 순서: 조리 동사가 있는 문장
             StringBuilder verbs = new StringBuilder();
             for (String word : words) if (!DISH_WORD.matcher(stripParticle(word)).matches()) verbs.append(word).append(' ');
-            if (COOK_VERB.matcher(verbs).find() && s.text().length() >= 4) {
-                String text = tidy(s.text());
+            if (COOK_VERB.matcher(verbs).find() && s.text().length() >= 4 && !INTRO.matcher(s.text()).find()) {
+                String text = tidy(said);
                 if (!steps.isEmpty() && steps.get(steps.size() - 1).text().equals(text)) continue;
                 steps.add(new Step(text, s.second(), timer(s.text())));
             }

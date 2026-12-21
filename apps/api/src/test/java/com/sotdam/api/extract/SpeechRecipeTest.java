@@ -52,4 +52,17 @@ class SpeechRecipeTest {
         assertThat(SpeechRecipe.timer("한 10분 끓여 주세요")).isEqualTo(600);
         assertThat(SpeechRecipe.timer("1분 30초만 데쳐요")).isEqualTo(90);
     }
+
+    @Test
+    void 실제_받아쓰기_버릇을_바로잡는다() {
+        // 브라우저 Whisper(base)가 실제로 적은 글: '두 공기' → '도 공기', 요리 이름이 띄어 적힘, 소개 문장
+        var r = SpeechRecipe.parse(List.of(
+                seg(0, "오늘은 김치 볶음밥을 만들어 볼게요."),
+                seg(5, "팬에 식용유 한 큰술 두르고 대파 반대를 넣어서 볶아요."),
+                seg(20, "밥도 공기 넣고 잘 섞어줍니다."),
+                seg(30, "불을 끄고 참기름 한 작은 술 둘러서 완성이에요")), MATCH);
+        var byName = r.ingredients().stream().collect(java.util.stream.Collectors.toMap(SpeechRecipe.Ingredient::name, i -> i.household() == null ? "-" : i.household()));
+        assertThat(byName).containsEntry("밥", "2공기").containsEntry("대파", "1/2대").containsEntry("참기름", "1작은술");
+        assertThat(r.steps().get(0).text()).as("소개 문장은 순서가 아님").startsWith("팬에");
+    }
 }

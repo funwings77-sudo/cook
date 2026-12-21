@@ -77,6 +77,10 @@ public final class ExtractDtos {
 
     public record LinkBody(String url, String dishHint) {}
 
+    /** 브라우저(기기 안 Whisper)가 받아 적은 영상 속 말 */
+    public record TranscriptBody(List<TranscriptSegment> segments, Double durationSeconds, String dishHint) {}
+    public record TranscriptSegment(Double start, Double end, String text) {}
+
     /** 링크로 읽은 영상 정보(platform: YOUTUBE · TIKTOK · INSTAGRAM). 설명란 · 연결된 레시피 페이지를 읽었는지 */
     public record LinkInfo(String platform, String url, boolean description, String linkedRecipeUrl, boolean thumbnail) {}
 }

@@ -98,6 +98,9 @@ export function v3Endpoints({ get, post, put, patch, del }: Http) {
       extractPhotos: (b: ExtractPhotosRequest) => post<ExtractJob>("/me/recipes/extract/photos", b),
       /** 영상 공유 링크(유튜브 · 쇼츠 · 틱톡 · 릴스) — 영상은 내려받지 않고 제목 · 설명란 · 대표 이미지만 */
       extractLink: (b: { url: string; dishHint?: string }) => post<ExtractJob>("/me/recipes/extract/link", b),
+      /** 기기 안에서 받아 적은 영상 속 말(영상은 보내지 않음) */
+      extractTranscript: (b: { segments: { start: number; end: number; text: string }[]; durationSeconds?: number; dishHint?: string }) =>
+        post<ExtractJob>("/me/recipes/extract/transcript", b),
       extractJob: (id: string) => get<ExtractJob>(`/me/recipes/extract/jobs/${encodeURIComponent(id)}`),
       create: (draft: RecipeDraft) => post<RecipeDetail>("/me/recipes", draft),
       update: (id: number, draft: RecipeDraft) => put<RecipeDetail>(`/me/recipes/${id}`, draft),

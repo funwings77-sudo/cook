@@ -31,6 +31,12 @@ public class RecipeExtractController {
         return service.startPhotos(CurrentUser.id(), body, AiLang.requestLang());
     }
 
+    @PostMapping("/transcript")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    public ExtractDtos.JobView transcript(@RequestBody ExtractDtos.TranscriptBody body) {
+        return service.startTranscript(CurrentUser.id(), body);
+    }
+
     @PostMapping("/link")
     @ResponseStatus(HttpStatus.ACCEPTED)
     public ExtractDtos.JobView link(@RequestBody ExtractDtos.LinkBody body) {

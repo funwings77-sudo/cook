@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
     "@sotdam/shared": "file:../../packages/shared",
     "@tosspayments/tosspayments-sdk": "^2.10.0",
     "next": "^16.5.0",

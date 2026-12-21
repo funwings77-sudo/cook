@@ -699,8 +699,37 @@ public class RecipeExtractService {
         int remaining = usage.consume(uid, AiUsageService.IMPORT_VIDEO); // 받아쓰기는 유료라 셈
         if (tr.isEmpty()) return speechFallback(job, uid, hint, "영상 속 말을 받아 적지 못했어요");
 
+        return speechResult(job, uid, tr.get().segments(), seconds, hint, remaining, true);
+    }
+
+    /** 브라우저가 받아 적은 말(기기 안 Whisper)로 레시피 — 서버는 영상을 받지 않고, 돈이 들지 않으니 횟수를 세지 않는다 */
+    public ExtractDtos.JobView startTranscript(long uid, ExtractDtos.TranscriptBody body) {
+        List<ExtractDtos.TranscriptSegment> in = body == null || body.segments() == null ? List.of() : body.segments();
+        if (in.isEmpty()) throw ApiException.invalid("받아 적은 말이 없어요. 말소리가 있는 영상인지 확인해 주세요");
+        if (in.size() > 3000) throw ApiException.invalid("받아 적은 말이 너무 길어요. 15분까지의 영상만 읽을 수 있어요");
+        double dur = body.durationSeconds() == null ? 0 : body.durationSeconds();
+        if (dur > VIDEO_MAX_SECONDS + 5) throw ApiException.invalid("영상은 15분까지 읽을 수 있어요. 요리 부분만 잘라 올려 주세요");
+        List<Transcriber.Segment> segs = new ArrayList<>();
+        int chars = 0;
+        for (ExtractDtos.TranscriptSegment s : in) {
+            if (s == null || s.text() == null || s.text().isBlank()) continue;
+            String text = DraftBuilder.cut(s.text(), 500);
+            chars += text.length();
+            if (chars > 60_000) break;
+            double start = s.start() == null || s.start() < 0 ? 0 : Math.min(s.start(), VIDEO_MAX_SECONDS + 5);
+            double end = s.end() == null || s.end() < start ? start : Math.min(s.end(), VIDEO_MAX_SECONDS + 5);
+            segs.add(new Transcriber.Segment(start, end, text));
+        }
+        if (segs.isEmpty()) throw ApiException.invalid("받아 적은 말이 없어요. 말소리가 있는 영상인지 확인해 주세요");
+        int seconds = (int) Math.ceil(Math.max(dur, segs.get(segs.size() - 1).end()));
+        String hint = DraftBuilder.cut(body.dishHint(), 60);
+        return jobs.start(uid, "VIDEO", "받아 적은 말을 읽는 중",
+                job -> speechResult(job, uid, segs, seconds, hint, left(uid, AiUsageService.IMPORT_VIDEO), false), () -> {});
+    }
+
+    private ExtractDtos.Result speechResult(ExtractJobs.Job job, long uid, List<Transcriber.Segment> segs, int seconds, String hint,
+                                            int remaining, boolean counted) {
         job.stage("받아 적은 말에서 재료와 순서를 나누는 중", 70);
-        List<Transcriber.Segment> segs = tr.get().segments();
         SpeechRecipe.Result sr = SpeechRecipe.parse(segs, name -> dictionary != null && dictionary.ready() ? dictionary.matchSlug(name) : null);
         if (sr.ingredients().size() < 2 || sr.steps().isEmpty())
             return speechFallback(job, uid, hint, "받아 적은 말에서 재료와 순서를 충분히 찾지 못했어요");
@@ -725,15 +754,16 @@ public class RecipeExtractService {
         List<ExtractDtos.Similar> similar = title.equals("영상에서 받아 적은 레시피") ? List.of() : similar(uid, title);
         long noAmount = sr.ingredients().stream().filter(i -> i.household() == null).count();
         List<String> warnings = new ArrayList<>();
-        warnings.add("AI 없이 영상 속 말만 받아 적어 규칙으로 나눴어요. 화면은 보지 않아서, 말로 하지 않은 재료와 분량은 빠졌을 수 있어요");
+        warnings.add((counted ? "AI 없이 영상 속 말만 받아 적어 규칙으로 나눴어요" : "이 기기 안에서 영상 속 말을 받아 적어 규칙으로 나눴어요")
+                + ". 화면은 보지 않아서, 말로 하지 않은 재료와 분량은 빠졌을 수 있어요");
         if (noAmount > 0) warnings.add("분량을 말하지 않은 재료 " + noAmount + "개는 분량을 비워 뒀어요");
         if (sr.servings() == null) warnings.add("몇 인분인지 말하지 않아 인분을 비워 뒀어요");
-        warnings.add("다 읽은 영상은 바로 지웠어요");
+        warnings.add(counted ? "다 읽은 영상은 바로 지웠어요" : "영상은 서버로 보내지 않았어요");
         warnings.add("개인용으로만 저장돼요(공개·판매 불가)");
         int withAmount = sr.ingredients().size() - (int) noAmount;
         int conf = Math.min(75, 40 + (int) Math.round(35.0 * withAmount / sr.ingredients().size()));
         return new ExtractDtos.Result(draft, "VIDEO", "VIDEO", conf, List.of(), link(im), sm, List.of(), List.of(), similar, warnings,
-                new ExtractDtos.VideoInfo(seconds, 0, true), null, false, true, remaining, false, null, nutrition(draft));
+                new ExtractDtos.VideoInfo(seconds, 0, true), null, false, counted, remaining, false, null, nutrition(draft));
     }
 
     private ExtractDtos.Result speechFallback(ExtractJobs.Job job, long uid, String hint, String why) {

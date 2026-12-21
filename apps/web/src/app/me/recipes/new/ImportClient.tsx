@@ -26,7 +26,7 @@ type Photo = { file: File; url: string };
 type Phase =
   | { kind: "input" }
   | { kind: "running"; job?: ExtractJob; uploadPct?: number }
-  | { kind: "ocr"; pct: number; label: string }
+  | { kind: "local"; pct: number; label: string; preview?: string }
   | { kind: "review"; result: ExtractResult }
   | { kind: "edit"; draft: RecipeDraft; plain?: ImportResult; hints?: { ingredients: Record<string, IngredientHint>; steps: Record<string, string> } };
 
@@ -161,10 +161,10 @@ export function ImportClient() {
   async function ocrRun() {
     abort.current = new AbortController();
     const signal = abort.current.signal;
-    setPhase({ kind: "ocr", pct: 0, label: t("글자 인식 도구를 준비하는 중") });
+    setPhase({ kind: "local", pct: 0, label: t("글자 인식 도구를 준비하는 중") });
     try {
       const { recognize } = await import("@/lib/ocr");
-      const r = await recognize(photos.map((p) => p.file), (p) => { if (alive.current && !signal.aborted) setPhase({ kind: "ocr", pct: p.pct, label: p.label }); }, signal);
+      const r = await recognize(photos.map((p) => p.file), (p) => { if (alive.current && !signal.aborted) setPhase({ kind: "local", pct: p.pct, label: p.label }); }, signal);
       if (!alive.current || signal.aborted) return;
       setPhase({ kind: "input" });
       if (r.text.replace(/\s/g, "").length < 10) {
@@ -185,9 +185,41 @@ export function ImportClient() {
     }
   }
 
+  /** AI · 서버 받아쓰기가 없을 때 영상: 이 기기에서 Whisper 로 받아 적고, 글만 서버로 보내 규칙으로 나눈다 */
+  async function whisperRun() {
+    if (!video) return;
+    abort.current = new AbortController();
+    const signal = abort.current.signal;
+    setPhase({ kind: "local", pct: 0, label: t("영상에서 소리를 꺼내는 중") });
+    let segments: { start: number; end: number; text: string }[];
+    let seconds: number;
+    try {
+      const { transcribe } = await import("@/lib/speech");
+      const r = await transcribe(video.file, (p) => { if (alive.current && !signal.aborted) setPhase({ kind: "local", pct: p.pct, label: p.label, preview: p.preview }); }, signal);
+      segments = r.segments; seconds = r.seconds;
+    } catch (e) {
+      if (!alive.current || signal.aborted) return;
+      setPhase({ kind: "input" });
+      const code = e instanceof Error ? e.message : "";
+      setOcrNote(code === "NO_AUDIO" ? t("이 영상에서 소리를 꺼내지 못했어요. 소리가 있는 mp4·webm 영상으로 해 보거나, 요리 이름을 적어 주세요.")
+        : code === "TOO_LONG" ? t("영상은 15분까지 읽을 수 있어요. 요리 부분만 잘라 올려 주세요.")
+        : t("기기 안 받아쓰기를 하지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요."));
+      console.warn("whisper failed", e instanceof Error ? e.name : "unknown");
+      return;
+    }
+    if (!alive.current || signal.aborted) return;
+    if (!segments.length) {
+      setPhase({ kind: "input" });
+      setOcrNote(t("영상에서 알아들을 수 있는 말이 없었어요. 말로 설명하는 요리 영상인지 확인하거나, 요리 이름을 적어 주세요."));
+      return;
+    }
+    return runExtract(() => api.myRecipes.extractTranscript({ segments, durationSeconds: seconds, dishHint: hint.trim() || undefined }));
+  }
+
   async function run() {
     imp.clear();
     setOcrNote(null);
+    if (tab === "VIDEO" && noAi && !speech && browserSpeech) return whisperRun();
     if (tab === "PHOTO" && noAi && mode === "WRITTEN") return ocrRun();
     if (tab === "PHOTO") return photosRun(hint.trim());
     if (tab === "VIDEO") {
@@ -217,7 +249,10 @@ export function ImportClient() {
   const videoLink = tab === "URL" && isVideoLink(url);
   const noAi = usage.data?.aiReady === false;
   const speech = noAi && usage.data?.speechReady === true;
-  const needName = noAi && ((tab === "VIDEO" && !speech) || (tab === "PHOTO" && mode !== "WRITTEN")) && hint.trim().length < 2;
+  const [browserSpeech, setBrowserSpeech] = useState(false);
+  useEffect(() => { void import("@/lib/speech").then((m) => setBrowserSpeech(m.speechSupported())); }, []);
+  const anySpeech = speech || browserSpeech;
+  const needName = noAi && ((tab === "VIDEO" && !anySpeech) || (tab === "PHOTO" && mode !== "WRITTEN")) && hint.trim().length < 2;
   const canRun = needName ? false : tab === "PHOTO" ? photos.length > 0 : tab === "VIDEO" ? !!video
     : tab === "URL" ? /^https?:\/\/\S+$/.test(url.trim()) : text.trim().length > 10;
   const u = usage.data?.import;
@@ -229,11 +264,12 @@ export function ImportClient() {
       <PageHead title={t("가져오기")} back="/me/recipes" soft={t("사진·영상·링크에서")} strong={t("레시피 가져오기")}
         sub={t("요리 사진, 손글씨·책 사진, 요리 영상, 영상 링크에서 재료와 순서를 읽어 와요.")} />
       {!ready ? <Skeleton className="mt-6 h-64" /> : !user ? <div className="mt-6"><LoginPrompt what={t("레시피를 가져올 수 있어요")} next="/me/recipes/new" /></div>
-        : phase.kind === "ocr" ? (
+        : phase.kind === "local" ? (
           <div className="mt-6 rounded-[20px] bg-stone p-5" role="status" aria-live="polite">
             <p className="text-[16px] font-bold">{phase.label}</p>
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-line" aria-hidden><div className="h-full bg-sage transition-[width]" style={{ width: `${phase.pct}%` }} /></div>
-            <p className="mt-2 text-[13px] text-muted">{t("사진은 이 기기 안에서만 읽고 서버로 보내지 않아요.")}</p>
+            {phase.preview && <p className="mt-3 line-clamp-2 text-[14px] text-muted">“{phase.preview}”</p>}
+            <p className="mt-2 text-[13px] text-muted">{tab === "VIDEO" ? t("영상과 소리는 이 기기 안에서만 받아 적고 서버로 보내지 않아요.") : t("사진은 이 기기 안에서만 읽고 서버로 보내지 않아요.")}</p>
             <button type="button" onClick={restart} className="mt-3 min-h-12 w-full font-bold text-muted">{t("그만두기")}</button>
           </div>
         ) : phase.kind === "running" ? (
@@ -270,7 +306,9 @@ export function ImportClient() {
                 <p className="rounded-[14px] bg-stone px-4 py-3 text-[14px]">
                   {tab === "URL"
                     ? t("지금은 AI 없이 동작해요. 영상 링크는 설명란에 적힌 재료와 순서를 규칙으로 나눠 읽어요.")
-                    : tab === "VIDEO" && speech
+                    : tab === "VIDEO" && !speech && browserSpeech
+                      ? t("지금은 AI 없이 동작해요. 영상 속 말을 이 기기 안에서 받아 적어 재료·분량·순서를 나눠요. 처음 한 번 음성 인식 모델(약 80MB)을 내려받고, 휴대폰에서는 몇 분 걸릴 수 있어요.")
+                      : tab === "VIDEO" && speech
                       ? t("지금은 AI 없이 동작해요. 영상 속 말을 받아 적어 재료·분량·순서를 나눠요. 화면은 보지 않으니 말로 하지 않은 재료는 빠질 수 있어요.")
                       : tab === "PHOTO" && mode === "WRITTEN"
                       ? t("지금은 AI 없이 동작해요. 손글씨·책 사진은 이 기기 안에서 글자를 읽어 '글' 탭에 넣어 드려요. 틀린 글자를 고친 뒤 가져오세요.")
@@ -322,7 +360,7 @@ export function ImportClient() {
                       <span className="text-muted">{(video.file.size / 1024 / 1024).toFixed(1)}MB{video.seconds !== null ? ` · ${clock(video.seconds)}` : ""}</span>
                     </p>
                   )}
-                  <HintInput value={hint} onChange={setHint} required={noAi && !speech} />
+                  <HintInput value={hint} onChange={setHint} required={noAi && !anySpeech} />
                   {!noAi && <p className="text-[13px] text-muted">
                     {t("15분 · 300MB까지. 장면이 바뀌는 곳을 골라 보고, 영상 속 말을 받아 적어 분량과 순서를 맞춰요. 단계마다 영상의 몇 분 몇 초인지 표시해요. 다 읽은 영상은 바로 지워요.")}{left(uv)}
                   </p>}
