@@ -33,7 +33,7 @@ import tools.jackson.databind.JsonNode;
 public class AiService {
     public record Count(int used, int limit) {}
     public record Usage(String plan, Count pantryRecipe, Count fermentHelp, @com.fasterxml.jackson.annotation.JsonProperty("import") Count importImage,
-                        Count importVideo, boolean aiReady) {}
+                        Count importVideo, boolean aiReady, boolean speechReady) {}
 
     public record IdeaView(String title, String summary, Integer servings, Integer minutes, String category, String country, String course,
                            List<RecipeImporter.DraftIngredient> ingredients, List<RecipeImporter.DraftStep> steps, List<String> missing) {}
@@ -43,6 +43,17 @@ public class AiService {
     public record SubstituteResult(String ingredient, List<SubOption> options, String engine) {}
 
     private final ClaudeClient claude;
+    private com.sotdam.api.extract.MediaTools media;
+    private com.sotdam.api.extract.Transcriber transcriber;
+
+    /** AI 없이도 영상 받아쓰기를 쓸 수 있는지(ffmpeg + 받아쓰기 키) 화면에 알리기 위해 */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    void setSpeech(com.sotdam.api.extract.MediaTools media, com.sotdam.api.extract.Transcriber transcriber) {
+        this.media = media;
+        this.transcriber = transcriber;
+    }
+
+    private boolean speechReady() { return media != null && transcriber != null && media.available() && transcriber.enabled(); }
     private final AiUsageService usage;
     private final EntitlementService entitlements;
     private final UserRepository users;
@@ -75,7 +86,7 @@ public class AiService {
         var i = usage.usage(uid, AiUsageService.IMPORT_IMAGE);
         var v = usage.usage(uid, AiUsageService.IMPORT_VIDEO);
         return new Usage(entitlements.planOf(uid), new Count(p.used(), p.limit()), new Count(f.used(), f.limit()), new Count(i.used(), i.limit()),
-                new Count(v.used(), v.limit()), claude.enabled());
+                new Count(v.used(), v.limit()), claude.enabled(), speechReady());
     }
 
     // ───────── 가진 재료로 레시피 ─────────

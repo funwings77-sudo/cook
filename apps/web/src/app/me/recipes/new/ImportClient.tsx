@@ -216,7 +216,8 @@ export function ImportClient() {
 
   const videoLink = tab === "URL" && isVideoLink(url);
   const noAi = usage.data?.aiReady === false;
-  const needName = noAi && (tab === "VIDEO" || (tab === "PHOTO" && mode !== "WRITTEN")) && hint.trim().length < 2;
+  const speech = noAi && usage.data?.speechReady === true;
+  const needName = noAi && ((tab === "VIDEO" && !speech) || (tab === "PHOTO" && mode !== "WRITTEN")) && hint.trim().length < 2;
   const canRun = needName ? false : tab === "PHOTO" ? photos.length > 0 : tab === "VIDEO" ? !!video
     : tab === "URL" ? /^https?:\/\/\S+$/.test(url.trim()) : text.trim().length > 10;
   const u = usage.data?.import;
@@ -269,7 +270,9 @@ export function ImportClient() {
                 <p className="rounded-[14px] bg-stone px-4 py-3 text-[14px]">
                   {tab === "URL"
                     ? t("지금은 AI 없이 동작해요. 영상 링크는 설명란에 적힌 재료와 순서를 규칙으로 나눠 읽어요.")
-                    : tab === "PHOTO" && mode === "WRITTEN"
+                    : tab === "VIDEO" && speech
+                      ? t("지금은 AI 없이 동작해요. 영상 속 말을 받아 적어 재료·분량·순서를 나눠요. 화면은 보지 않으니 말로 하지 않은 재료는 빠질 수 있어요.")
+                      : tab === "PHOTO" && mode === "WRITTEN"
                       ? t("지금은 AI 없이 동작해요. 손글씨·책 사진은 이 기기 안에서 글자를 읽어 '글' 탭에 넣어 드려요. 틀린 글자를 고친 뒤 가져오세요.")
                       : t("지금은 AI 없이 동작해요. 사진·영상 내용은 읽지 못하니 요리 이름을 꼭 적어 주세요. 솥담의 같은 요리 레시피로 초안을 만들어요.")}
                 </p>
@@ -319,7 +322,7 @@ export function ImportClient() {
                       <span className="text-muted">{(video.file.size / 1024 / 1024).toFixed(1)}MB{video.seconds !== null ? ` · ${clock(video.seconds)}` : ""}</span>
                     </p>
                   )}
-                  <HintInput value={hint} onChange={setHint} required={noAi} />
+                  <HintInput value={hint} onChange={setHint} required={noAi && !speech} />
                   {!noAi && <p className="text-[13px] text-muted">
                     {t("15분 · 300MB까지. 장면이 바뀌는 곳을 골라 보고, 영상 속 말을 받아 적어 분량과 순서를 맞춰요. 단계마다 영상의 몇 분 몇 초인지 표시해요. 다 읽은 영상은 바로 지워요.")}{left(uv)}
                   </p>}

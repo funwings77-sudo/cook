@@ -3880,6 +3880,7 @@ const m: Record<string, string> = {
   "지금은 AI 없이 동작해요. 사진·영상 내용은 읽지 못하니 요리 이름을 꼭 적어 주세요. 솥담의 같은 요리 레시피로 초안을 만들어요.": "Ahora funciona sin IA. No podemos leer el contenido de fotos o vídeos, así que escribe el nombre del plato. Crearemos un borrador con la receta del mismo plato en Sotdam.",
   "지금은 AI 없이 동작해요. 손글씨·책 사진은 이 기기 안에서 글자를 읽어 '글' 탭에 넣어 드려요. 틀린 글자를 고친 뒤 가져오세요.": "Ahora funciona sin IA. Las fotos manuscritas o de libros se leen en este dispositivo y se colocan en la pestaña Texto. Corrige los errores y luego importa.",
   "지금은 AI 없이 동작해요. 영상 링크는 설명란에 적힌 재료와 순서를 규칙으로 나눠 읽어요.": "Ahora funciona sin IA. En los enlaces de vídeo, separamos con reglas los ingredientes y pasos escritos en la descripción.",
+  "지금은 AI 없이 동작해요. 영상 속 말을 받아 적어 재료·분량·순서를 나눠요. 화면은 보지 않으니 말로 하지 않은 재료는 빠질 수 있어요.": "Ahora funciona sin IA. Transcribimos lo que se dice en el vídeo y lo separamos en ingredientes, cantidades y pasos. No miramos la imagen, así que pueden faltar ingredientes que no se mencionen.",
   "지금은 예약할 수 있는 날이 없어요.": "Ahora no hay fechas disponibles para reservar.",
   "지금은 이 언어로 옮기지 못해 한국어로 보여요": "Ahora no se puede traducir; se muestra en coreano",
   "지금은 지원을 받지 않는 공고예요.": "Esta oferta no acepta postulaciones ahora.",

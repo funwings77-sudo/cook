@@ -313,8 +313,9 @@ public class RecipeExtractService {
         } catch (IOException e) {
             throw ApiException.invalid("영상을 읽을 수 없어요");
         }
-        if (!claude.enabled()) {
-            // AI 없이: 영상은 읽지 않는다(임시 파일은 요청이 끝나면 사라진다). 적은 요리 이름으로 솥담 레시피를 찾는다
+        boolean noAi = !claude.enabled();
+        if (noAi && !speechReady()) {
+            // AI · 받아쓰기 모두 없으면: 영상은 읽지 않는다(임시 파일은 요청이 끝나면 사라진다). 적은 요리 이름으로 솥담 레시피를 찾는다
             String dish = dishNameOrThrow(hint, "영상");
             return jobs.start(uid, "VIDEO", "솥담에서 같은 요리를 찾는 중", job -> fromSotdam(job, uid, dish, "VIDEO", "VIDEO", null, null, false,
                     List.of("영상은 읽지 않고 바로 지웠어요(" + NO_AI + "). 적은 요리 이름으로 솥담 레시피를 찾아 초안을 만들었어요")), () -> {});
@@ -333,6 +334,7 @@ public class RecipeExtractService {
             throw new IllegalStateException("영상 임시 저장 실패", e);
         }
         String h = DraftBuilder.cut(hint, 60);
+        if (noAi) return jobs.start(uid, "VIDEO", "영상을 받았어요", job -> runVideoSpeech(job, uid, dir, video, h), () -> MediaTools.deleteTree(dir));
         return jobs.start(uid, "VIDEO", "영상을 받았어요", job -> runVideo(job, uid, dir, video, h, lang), () -> MediaTools.deleteTree(dir));
     }
 
@@ -673,6 +675,70 @@ public class RecipeExtractService {
         int remaining = left(uid, "VIDEO".equals(source) ? AiUsageService.IMPORT_VIDEO : AiUsageService.IMPORT_IMAGE);
         return new ExtractDtos.Result(draft, source, kind, 40, List.of(new ExtractDtos.Candidate(dish, 100, "직접 적은 요리 이름")), link(im), sm,
                 List.of(), List.of(), similar, warnings, null, linkInfo, canRetry, false, remaining, false, null, nutrition(draft));
+    }
+
+    /** AI 없이 영상 받아쓰기를 쓸 수 있는가(ffmpeg + 받아쓰기 키) */
+    public boolean speechReady() { return media.available() && transcriber.enabled(); }
+
+    private static final java.util.regex.Pattern DISH_SAID = java.util.regex.Pattern.compile(
+            "(?:오늘은|오늘|이번에는|이번엔)?\\s*([가-힣][가-힣 ]{1,14}?)(?:을|를)\\s*(?:만들|해 볼|해볼|요리해|준비했)");
+
+    /** 영상(AI 없이): 소리 → 받아쓰기 → 규칙으로 재료 · 분량 · 순서. 못 알아들으면 적은 요리 이름으로 솥담 레시피 */
+    private ExtractDtos.Result runVideoSpeech(ExtractJobs.Job job, long uid, Path dir, Path video, String hint) throws Exception {
+        job.stage("영상 길이와 소리를 확인하는 중", 5);
+        MediaTools.Probe p = media.probe(video);
+        if (!p.hasVideo()) throw ApiException.invalid("화면이 없는 파일이에요. 요리 영상을 올려 주세요");
+        if (p.durationSeconds() > VIDEO_MAX_SECONDS + 5) throw ApiException.invalid("영상은 15분까지 읽을 수 있어요. 요리 부분만 잘라 올려 주세요");
+        if (p.durationSeconds() < 2) throw ApiException.invalid("영상이 너무 짧아요");
+        int seconds = (int) Math.ceil(p.durationSeconds());
+        if (!p.hasAudio()) return speechFallback(job, uid, hint, "소리가 없는 영상이라 받아 적을 말이 없었어요");
+
+        job.stage("영상 속 말을 받아 적는 중", 20);
+        Path audio = media.audio(video, dir);
+        Optional<Transcriber.Transcript> tr = transcriber.transcribe(audio).filter(t -> !t.isEmpty());
+        int remaining = usage.consume(uid, AiUsageService.IMPORT_VIDEO); // 받아쓰기는 유료라 셈
+        if (tr.isEmpty()) return speechFallback(job, uid, hint, "영상 속 말을 받아 적지 못했어요");
+
+        job.stage("받아 적은 말에서 재료와 순서를 나누는 중", 70);
+        List<Transcriber.Segment> segs = tr.get().segments();
+        SpeechRecipe.Result sr = SpeechRecipe.parse(segs, name -> dictionary != null && dictionary.ready() ? dictionary.matchSlug(name) : null);
+        if (sr.ingredients().size() < 2 || sr.steps().isEmpty())
+            return speechFallback(job, uid, hint, "받아 적은 말에서 재료와 순서를 충분히 찾지 못했어요");
+
+        String title = hint.length() >= 2 ? hint : null;
+        if (title == null) for (Transcriber.Segment s : segs) {
+            java.util.regex.Matcher m = DISH_SAID.matcher(s.text() == null ? "" : s.text());
+            if (m.find()) { title = m.group(1).strip(); break; }
+        }
+        if (title == null || title.length() < 2) title = "영상에서 받아 적은 레시피";
+        List<RecipeImporter.DraftIngredient> ings = sr.ingredients().stream()
+                .map(i -> new RecipeImporter.DraftIngredient(i.name(), i.household(), null, null)).toList();
+        List<RecipeImporter.DraftStep> steps = new ArrayList<>();
+        for (int i = 0; i < sr.steps().size(); i++) steps.add(new RecipeImporter.DraftStep(i + 1, sr.steps().get(i).text(), sr.steps().get(i).timerSeconds()));
+        RecipeImporter.Draft draft = new RecipeImporter.Draft(title, null, sr.servings(), Math.max(1, seconds / 60), null, null, null, ings, steps, null, null);
+        List<ExtractDtos.IngredientMeta> im = sr.ingredients().stream()
+                .map(i -> new ExtractDtos.IngredientMeta(i.name(), "SPOKEN", i.atSecond(), null, null)).toList();
+        List<ExtractDtos.StepMeta> sm = new ArrayList<>();
+        for (int i = 0; i < sr.steps().size(); i++) sm.add(new ExtractDtos.StepMeta(i + 1, "SPOKEN", sr.steps().get(i).startSecond()));
+
+        job.stage("솥담에 같은 요리가 있는지 찾는 중", 85);
+        List<ExtractDtos.Similar> similar = title.equals("영상에서 받아 적은 레시피") ? List.of() : similar(uid, title);
+        long noAmount = sr.ingredients().stream().filter(i -> i.household() == null).count();
+        List<String> warnings = new ArrayList<>();
+        warnings.add("AI 없이 영상 속 말만 받아 적어 규칙으로 나눴어요. 화면은 보지 않아서, 말로 하지 않은 재료와 분량은 빠졌을 수 있어요");
+        if (noAmount > 0) warnings.add("분량을 말하지 않은 재료 " + noAmount + "개는 분량을 비워 뒀어요");
+        if (sr.servings() == null) warnings.add("몇 인분인지 말하지 않아 인분을 비워 뒀어요");
+        warnings.add("다 읽은 영상은 바로 지웠어요");
+        warnings.add("개인용으로만 저장돼요(공개·판매 불가)");
+        int withAmount = sr.ingredients().size() - (int) noAmount;
+        int conf = Math.min(75, 40 + (int) Math.round(35.0 * withAmount / sr.ingredients().size()));
+        return new ExtractDtos.Result(draft, "VIDEO", "VIDEO", conf, List.of(), link(im), sm, List.of(), List.of(), similar, warnings,
+                new ExtractDtos.VideoInfo(seconds, 0, true), null, false, true, remaining, false, null, nutrition(draft));
+    }
+
+    private ExtractDtos.Result speechFallback(ExtractJobs.Job job, long uid, String hint, String why) {
+        if (hint.length() < 2) throw ApiException.invalid(why + ". 요리 이름을 적어 다시 해 주시면 솥담의 같은 요리 레시피로 초안을 만들어요");
+        return fromSotdam(job, uid, hint, "VIDEO", "VIDEO", null, null, false, List.of(why + "(" + NO_AI + "). 적은 요리 이름으로 솥담 레시피를 찾아 초안을 만들었어요"));
     }
 
     /** 영상 링크(AI 없이): 설명란의 레시피 페이지 → 설명란 글 → 솥담의 같은 요리 */
