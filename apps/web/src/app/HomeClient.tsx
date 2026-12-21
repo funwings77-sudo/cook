@@ -16,7 +16,7 @@ import { FeedGrid } from "@/components/FeedGrid";
 import { SavePill, hasPhoto, isAd, oneLine } from "@/components/RecipeCard";
 import { SponsorBadge } from "@/components/v4ui";
 import { Cover } from "@/components/Cover";
-import { BellIcon, ChevronRight, FridgeIcon, SparkleIcon, UserIcon } from "@/components/Icons";
+import { BellIcon, ChevronRight, FridgeIcon, SearchIcon, SparkleIcon, UserIcon } from "@/components/Icons";
 import { RankingList } from "@/components/RankingList";
 import { TeamBanner } from "@/components/TeamBanner";
 import { moreLinks } from "@/components/Nav";
@@ -69,7 +69,7 @@ export function HomeClient() {
 
   return (
     <Screen>
-      {/* 홈 머리: 프로필 원 + 큰 제목 + muted 한 줄 / 오른쪽 AI·종 */}
+      {/* 홈 머리: 프로필 원 + 큰 제목 + muted 한 줄 / 오른쪽 AI·찾기·종 */}
       <header className="flex min-h-16 items-center gap-3 pt-2">
         <Link href={user ? "/me" : "/login"} aria-label={user ? t("내 정보") : t("로그인")} className="flex h-12 w-12 shrink-0 items-center justify-center">
           <span aria-hidden className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-glass-strong text-[17px] font-bold text-fg ring-1 ring-[var(--line)]">
@@ -80,8 +80,12 @@ export function HomeClient() {
           <p className="eyebrow flex items-center gap-2 truncate"><span aria-hidden className="gold-rule shrink-0" />{name ? t("{name}님을 위한 오늘의 한 끼", { name }) : t("오늘 추천하는 한 끼")}</p>
           <h1 id="home-title" className="mt-1 truncate font-serif text-[28px] font-bold tracking-[-0.025em]">{t("오늘의 레시피")}</h1>
         </div>
-        <IconCircle label={t("솥담 AI에게 물어보기")} href="/ai" className="!border-0 !bg-transparent text-[var(--gold)]"><SparkleIcon size={22} /></IconCircle>
-        <IconCircle label={unread ? t("알림, 안 읽은 알림 {n}개", { n: unread }) : t("알림")} href={user ? "/notifications" : "/login?next=/notifications"} dot={unread > 0} className="!border-0 !bg-transparent"><BellIcon size={23} /></IconCircle>
+        {/* 오른쪽 아이콘 셋(AI · 찾기 · 알림)은 붙여 두어 제목 자리를 남긴다(누르는 칸은 44px 유지) */}
+        <div className="-mr-1.5 flex shrink-0 items-center">
+          <IconCircle label={t("솥담 AI에게 물어보기")} href="/ai" className="!h-11 !w-11 !border-0 !bg-transparent text-[var(--gold)]"><SparkleIcon size={22} /></IconCircle>
+          <IconCircle label={t("찾기")} href="/search" className="!h-11 !w-11 !border-0 !bg-transparent"><SearchIcon size={22} /></IconCircle>
+          <IconCircle label={unread ? t("알림, 안 읽은 알림 {n}개", { n: unread }) : t("알림")} href={user ? "/notifications" : "/login?next=/notifications"} dot={unread > 0} className="!h-11 !w-11 !border-0 !bg-transparent"><BellIcon size={23} /></IconCircle>
+        </div>
       </header>
 
       {/* 오늘의 추천 카드 */}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarIcon, FridgeIcon, HomeIcon, SearchIcon, UserIcon } from "./Icons";
+import { FridgeIcon, HomeIcon, ImportIcon, SearchIcon, UserIcon } from "./Icons";
 import { useTrackNavigation } from "./TopBar";
 import { useAuth } from "@/lib/auth";
 import { useUnreadCount } from "@/lib/notifications";
@@ -12,7 +12,7 @@ const tabs = [
   { href: "/", label: tk("홈"), Icon: HomeIcon },
   { href: "/search", label: tk("찾기"), Icon: SearchIcon },
   { href: "/kitchen/cook-now", label: tk("냉장고털기"), Icon: FridgeIcon },
-  { href: "/plan", label: tk("식단"), Icon: CalendarIcon },
+  { href: "/me/recipes/new", label: tk("가져오기"), Icon: ImportIcon },
   { href: "/me", label: tk("나"), Icon: UserIcon },
 ] as const;
 /** 자주 쓰는 것 — 홈 '바로 가기' 줄과 '나' 화면 목록에서 연다 */
@@ -49,7 +49,7 @@ export const isCookMode = (path: string | null) => !!path && /^\/recipes\/[^/]+\
 export const isFocusMode = (path: string | null) => isCookMode(path) || (!!path && path.startsWith("/checkout"));
 
 /**
- * 떠 있는 하단 탭(DESIGN §12.2): 면 알약 막대(높이 64) 안 5칸 아이콘 + 글자(홈·찾기·냉장고털기·식단·나). 선택 = 주황 아이콘+글자.
+ * 떠 있는 하단 탭(DESIGN §12.2): 면 알약 막대(높이 64) 안 5칸 아이콘 + 글자(홈·찾기·냉장고털기·가져오기·나). 식단은 '나' 화면의 내 부엌에서 연다. 선택 = 주황 아이콘+글자.
  * 떨어진 ✦ 버튼은 없다 — AI는 홈 머리·찾기·레시피 상세에서 /ai 로 연다.
  */
 export function Nav() {
@@ -64,7 +64,8 @@ export function Nav() {
     <nav aria-label={t("주요 메뉴")} className="in-col pointer-events-none fixed bottom-3 z-40 px-4" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
       <div className="shadow-tab pointer-events-auto grid h-16 grid-cols-5 items-center rounded-full border border-line bg-glass px-1.5">
         {tabs.map(({ href, label, Icon }) => {
-          const on = active(path, href) || (href === "/kitchen/cook-now" && path === "/fridge");
+          // '나'(/me) 아래의 가져오기 화면에서는 '가져오기'만 켠다
+          const on = (active(path, href) && !(href === "/me" && active(path, "/me/recipes/new"))) || (href === "/kitchen/cook-now" && path === "/fridge");
           const badge = href === "/me" && unread > 0;
           const aria = badge ? (unread > 99 ? t("{label}, 안 읽은 알림 99개 넘게", { label: t(label) }) : t("{label}, 안 읽은 알림 {n}개", { label: t(label), n: unread })) : undefined;
           return (

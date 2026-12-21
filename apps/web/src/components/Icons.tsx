@@ -44,4 +44,6 @@ export const ChevronLeft = (p: P) => (<svg {...base(p)}><path d="M15 6l-6 6 6 6"
 export const FilterIcon = (p: P) => (<svg {...base(p)}><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z" /></svg>);
 export const MoreIcon = (p: P) => (<svg {...base(p)}><circle cx="5" cy="12" r="1.3" fill="currentColor" /><circle cx="12" cy="12" r="1.3" fill="currentColor" /><circle cx="19" cy="12" r="1.3" fill="currentColor" /></svg>);
 export const BulbIcon = (p: P) => (<svg {...base(p)}><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" /></svg>);
+/** 가져오기: 받침 위로 내려오는 화살표 */
+export const ImportIcon = (p: P) => (<svg {...base(p)}><path d="M12 3v11M7.5 9.5L12 14l4.5-4.5" /><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" /></svg>);
 export const FridgeIcon = (p: P) => (<svg {...base(p)}><rect x="6" y="2.5" width="12" height="19" rx="2.5" /><path d="M6 10h12M9 6v2M9 13v3" /></svg>);
