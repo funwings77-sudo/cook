@@ -193,6 +193,14 @@ class RecipeExtractFlowTest {
         assertThat(refineCalls.get()).isZero();
         assertThat(r.get("confidence").asInt()).isBetween(1, 99);
         assertThat(r.get("ingredientMeta").get(0).has("matchedSlug")).isTrue();
+        // 영양 추정: 사전과 이어진 재료로 계산(그램이 0인 고춧가루도 '1큰술'을 그램으로 바꿔 넣는다)
+        if (!r.get("ingredientMeta").get(0).get("matchedSlug").isNull()) {
+            JsonNode n = r.get("nutrition");
+            assertThat(n.isNull()).as(String.valueOf(r)).isFalse();
+            assertThat(n.get("coverage").asInt()).isEqualTo(100);
+            assertThat(n.get("perServing").get("kcal").asDouble()).isPositive();
+            assertThat(n.get("total").get("kcal").asDouble()).isGreaterThan(n.get("perServing").get("kcal").asDouble());
+        }
         assertThat(observeCalls.get()).isEqualTo(1);
         assertThat(recipeCalls.get()).isEqualTo(1);
         assertThat(call("GET", "/ai/usage", t, null).body().get("import").get("used").asInt()).isEqualTo(before + 1);

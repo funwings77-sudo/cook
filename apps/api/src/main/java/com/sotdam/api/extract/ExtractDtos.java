@@ -1,5 +1,6 @@
 package com.sotdam.api.extract;
 
+import com.sotdam.api.discovery.DiscoveryDtos;
 import com.sotdam.api.kitchen.RecipeImporter;
 import java.util.List;
 
@@ -58,7 +59,16 @@ public final class ExtractDtos {
     public record Result(RecipeImporter.Draft draft, String source, String kind, int confidence, List<Candidate> candidates,
                          List<IngredientMeta> ingredientMeta, List<StepMeta> stepMeta, List<String> observations, List<String> tips,
                          List<Similar> similar, List<String> warnings, VideoInfo video, LinkInfo link, boolean canRetryWithHint, boolean counted, int remaining,
-                         boolean novel, Method method) {}
+                         boolean novel, Method method, NutritionEstimate nutrition) {}
+
+    /**
+     * 영양 추정: 솥담 재료 사전의 100g 당 영양 × 초안의 추정 분량으로 계산한다(AI 가 지어낸 숫자가 아니다).
+     * perServing: 1인분(인분을 모르면 null) · coverage: 분량을 알고 사전과 이어져 계산에 들어간 재료 비율(0~100)
+     * unmatched: 사전에 없어 계산에서 빠진 재료 · allergens: 이어진 재료에서 찾은 알레르기 성분(빠진 재료는 모름)
+     * 계산에 들어간 재료가 하나도 없으면 결과 자체가 null.
+     */
+    public record NutritionEstimate(DiscoveryDtos.Nutrition100g perServing, DiscoveryDtos.Nutrition100g total, int coverage,
+                                    List<String> unmatched, List<String> allergens, String source) {}
 
     /** status: QUEUED · RUNNING · DONE · FAILED. stage: 지금 하는 일(화면에 그대로) · progress: 0~100 */
     public record JobView(String id, String source, String status, String stage, int progress, Result result, String errorCode, String errorMessage) {}

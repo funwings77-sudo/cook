@@ -46,6 +46,10 @@ public class Transcriber {
 
     public boolean enabled() { return !key.isBlank(); }
 
+    /** 음성 인식 힌트: 요리 낱말(계량 · 양념 · 불 세기)을 미리 알려 주면 분량 숫자와 단위를 덜 틀린다 */
+    static final String HINT = "요리 레시피 영상입니다. 큰술, 작은술, 티스푼, 밥숟가락, 컵, 종이컵, 그램, 밀리리터, 꼬집, 한 줌, "
+            + "진간장, 국간장, 양조간장, 고춧가루, 고추장, 된장, 다진 마늘, 참기름, 들기름, 올리고당, 물엿, 맛술, 액젓, 센불, 중불, 중약불, 약불.";
+
     public record Segment(double start, double end, String text) {}
 
     public record Transcript(String language, List<Segment> segments) {
@@ -60,6 +64,7 @@ public class Transcriber {
             field(body, boundary, "model", model);
             field(body, boundary, "response_format", "verbose_json");
             field(body, boundary, "timestamp_granularities[]", "segment");
+            field(body, boundary, "prompt", HINT);
             body.write(("--" + boundary + "\r\nContent-Disposition: form-data; name=\"file\"; filename=\"audio.mp3\"\r\nContent-Type: audio/mpeg\r\n\r\n").getBytes(StandardCharsets.UTF_8));
             body.write(Files.readAllBytes(audio));
             body.write(("\r\n--" + boundary + "--\r\n").getBytes(StandardCharsets.UTF_8));

@@ -6,6 +6,7 @@ import com.sotdam.api.ai.ClaudeClient;
 import com.sotdam.api.ai.ClaudeClient.Part;
 import com.sotdam.api.common.ApiException;
 import com.sotdam.api.common.Json;
+import com.sotdam.api.discovery.DiscoveryDtos;
 import com.sotdam.api.discovery.IngredientService;
 import com.sotdam.api.kitchen.RecipeImporter;
 import com.sotdam.api.recipe.RecipeDtos;
@@ -200,7 +201,7 @@ public class RecipeExtractService {
         warnings.add("개인용으로만 저장돼요(공개·판매 불가)");
 
         return new ExtractDtos.Result(b.draft(), "PHOTO", kind, conf, written ? List.of() : candidates, link(b.ingredients()), b.steps(),
-                observations(obs, written), b.tips(), similar, warnings, null, null, !written, counted, remaining, rf.novel(), rf.method());
+                observations(obs, written), b.tips(), similar, warnings, null, null, !written, counted, remaining, rf.novel(), rf.method(), nutrition(b.draft()));
     }
 
     static String group(String kind) { return "WRITTEN".equals(kind) || "PACKAGE".equals(kind) ? "written" : "dish"; }
@@ -420,7 +421,7 @@ public class RecipeExtractService {
         warnings.add("올린 영상은 읽은 뒤 바로 지웠어요");
         warnings.add("개인용으로만 저장돼요(공개·판매 불가)");
         return new ExtractDtos.Result(b.draft(), "VIDEO", "VIDEO", conf, candidates, link(b.ingredients()), b.steps(), List.of(), b.tips(), similar,
-                warnings, new ExtractDtos.VideoInfo(seconds, pick.size(), transcript.isPresent()), null, false, true, remaining, rf.novel(), rf.method());
+                warnings, new ExtractDtos.VideoInfo(seconds, pick.size(), transcript.isPresent()), null, false, true, remaining, rf.novel(), rf.method(), nutrition(b.draft()));
     }
 
     // ═════════════════════════ 영상 링크 ═════════════════════════
@@ -455,10 +456,16 @@ public class RecipeExtractService {
             }
         }
         Optional<ClaudeClient.Image> thumb = links.thumbnail(meta.thumbnailUrl());
+        // 유튜브는 영상 약 25% · 50% · 75% 지점 장면을 자동으로 만들어 둔다(공개 이미지) — 대표 장면 한 장보다 재료 · 과정이 더 보인다
+        List<ClaudeClient.Image> middle = "YOUTUBE".equals(p.platform()) ? links.youtubeMiddleFrames(p.id()) : List.of();
 
         job.stage("설명란과 대표 장면으로 레시피를 정리하는 중", 45);
         List<Part> parts = new ArrayList<>();
         thumb.ifPresent(img -> { parts.add(Part.text("대표 장면(썸네일):")); parts.add(Part.image(img)); });
+        for (int i = 0; i < middle.size(); i++) {
+            parts.add(Part.text("영상 중간 장면 " + (i + 1) + "(영상의 약 " + (25 * (i + 1)) + "% 지점):"));
+            parts.add(Part.image(middle.get(i)));
+        }
         StringBuilder user = new StringBuilder();
         user.append("영상 제목: ").append(DraftBuilder.cut(meta.title(), 300)).append("\n");
         if (meta.durationSeconds() > 0) user.append("영상 길이: ").append(FrameSelector.clock(meta.durationSeconds())).append("\n");
@@ -499,7 +506,7 @@ public class RecipeExtractService {
         warnings.add("개인용으로만 저장돼요(공개·판매 불가)");
         return new ExtractDtos.Result(draft, "LINK", "LINK", conf, candidates, link(b.ingredients()), b.steps(), List.of(), b.tips(), similar, warnings,
                 null, new ExtractDtos.LinkInfo(p.platform(), p.canonicalUrl(), meta.hasDescription(), linkedUrl, thumb.isPresent()), false, true, remaining,
-                rf.novel(), rf.method());
+                rf.novel(), rf.method(), nutrition(draft));
     }
 
     private static Map<String, Object> linkedSummary(RecipeImporter.Draft d) {
@@ -615,6 +622,23 @@ public class RecipeExtractService {
     }
 
     // ═════════════════════════ 공통 ═════════════════════════
+
+    /** 초안의 재료 · 추정 분량으로 영양을 계산한다(재료 사전 기준). 계산에 들어간 재료가 없거나 사전이 준비 중이면 null */
+    ExtractDtos.NutritionEstimate nutrition(RecipeImporter.Draft d) {
+        if (dictionary == null || !dictionary.ready() || d == null || d.ingredients() == null || d.ingredients().isEmpty()) return null;
+        try {
+            List<DiscoveryDtos.AnalyzeLine> lines = d.ingredients().stream()
+                    .map(i -> new DiscoveryDtos.AnalyzeLine(i.name(), i.grams(), i.household())).toList();
+            DiscoveryDtos.NutritionAnalysis a = dictionary.analyze(lines, d.servings());
+            long used = a.lines().stream().filter(l -> l.matched() != null && l.grams() > 0).count();
+            if (used == 0) return null;
+            int coverage = (int) Math.round(used * 100.0 / a.lines().size());
+            return new ExtractDtos.NutritionEstimate(a.perServing(), a.totals(), coverage, a.unmatched(), a.allergens(), a.source());
+        } catch (RuntimeException e) {
+            log.debug("영양 추정 실패: {}", e.toString());
+            return null;
+        }
+    }
 
     /** 재료를 솥담 재료 사전과 잇는다(사전이 아직 준비 중이면 그대로) */
     List<ExtractDtos.IngredientMeta> link(List<ExtractDtos.IngredientMeta> in) {
@@ -733,6 +757,7 @@ public class RecipeExtractService {
                 - ingredients: 영상에 나온 재료를 양념까지 빠짐없이. 같은 재료를 여러 번 넣으면 한 줄로 합쳐 총량을 쓰고 note 에 나눠 넣는 시점(예: '볶을 때 1큰술 + 마무리 1큰술').
                   amount 는 말 · 자막의 숫자와 단위를 그대로(예: '2큰술', '종이컵 1컵'). '밥숟가락' · '한 꼬집' 같은 말은 그대로 두고 note 에 계량 풀이.
                   grams 는 그램 추정치(모르면 0). atSecond: 그 재료를 처음 넣는 시각(초, 모르면 -1).
+                - 장면에 계량스푼 · 계량컵 · 저울 · 타이머 · 포장 라벨의 숫자가 보이면 꼼꼼히 읽어 분량 · 시간 근거로 쓴다(evidence=TEXT). 말과 다르면 말을 우선하고 note 에 화면 값을 적는다.
                 - 받아 적은 글에는 비슷한 발음으로 잘못 적힌 말이 있을 수 있다. 장면과 맞춰 바로잡는다(예: '진간장'이 '친간장'으로 적힘).
                 - steps: 영상의 실제 순서대로 한 단계에 한 동작. startSecond 는 그 단계가 시작되는 시각(초, 모르면 -1). 불 세기 · 시간 · 상태 기준을 말이나 화면에서 찾아 넣는다.
                   timerSeconds 는 기다리는 시간(초, 없으면 0). 영상에 없는 단계는 지어내지 않되, 빠지면 따라 할 수 없는 연결 동작만 evidence=ESTIMATED.
@@ -747,8 +772,9 @@ public class RecipeExtractService {
 
     static String linkSystem(String lang) {
         return """
-                너는 요리 영상의 공개 정보(제목 · 설명란 또는 캡션 · 대표 장면 한 장 · 설명란에 연결된 레시피 페이지)로 레시피를 정리하는 도우미야. 영상 자체는 볼 수 없다.
-                근거: TEXT(연결된 레시피 페이지에 적힘) · DESCRIPTION(설명란 · 캡션에 적힘) · SEEN(대표 장면에 보임) · ESTIMATED(어디에도 없어 일반적인 비율로 추정).
+                너는 요리 영상의 공개 정보(제목 · 설명란 또는 캡션 · 대표 장면 · 유튜브는 영상 중간 장면 몇 장 · 설명란에 연결된 레시피 페이지)로 레시피를 정리하는 도우미야. 영상 자체는 볼 수 없다.
+                근거: TEXT(연결된 레시피 페이지에 적힘) · DESCRIPTION(설명란 · 캡션에 적힘) · SEEN(대표 · 중간 장면에 보임) · ESTIMATED(어디에도 없어 일반적인 비율로 추정).
+                - 중간 장면은 영상 순서(약 25% → 50% → 75%)대로다. 보이는 재료 · 썬 모양 · 조리 상태로 순서와 조리법을 맞춘다.
                 - isRecipe: 요리 · 레시피 영상으로 보이면 true. 설명란이 광고 · 인사뿐이어도 제목이 요리면 true.
                 - 설명란 · 연결된 페이지에 적힌 재료와 분량은 바꾸지 말고 그대로 옮긴다. 둘이 다르면 설명란(영상 주인이 쓴 것)을 우선하고 note 에 다른 값을 적는다.
                 - 설명란에 없는 재료 · 분량을 보충할 때는 evidence=ESTIMATED. 이 요리에 꼭 필요한 것만 넣고 지어내지 않는다.

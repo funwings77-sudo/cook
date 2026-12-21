@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import type { ExtractEvidence, ExtractHeat, ExtractResult, ExtractSource } from "@sotdam/shared";
+import type { ExtractEvidence, ExtractHeat, ExtractNutrition, ExtractResult, ExtractSource } from "@sotdam/shared";
 import { t, tk } from "@sotdam/shared";
 import { Chip, PrimaryButton, SecondaryButton, inputCls } from "@/components/ui";
 import { ResultCard } from "@/components/Cards";
 import { Details } from "@/components/v3ui";
 import { clock } from "@/lib/extractMedia";
+import { allergenLabel } from "@/lib/labels";
 import type { IngredientHint } from "../RecipeEditor";
 
 const EVIDENCE_LABEL: Record<ExtractEvidence, string> = {
@@ -174,6 +175,8 @@ export function ExtractReview({ result, onConfirm, onRetry, retrying }: {
         </section>
       )}
 
+      {result.nutrition && <NutritionCard n={result.nutrition} servings={result.draft.servings} />}
+
       {result.novel && (
         <section className="glass rounded-[18px] p-5" aria-labelledby="novel-title">
           <h2 id="novel-title" className="text-[16px] font-bold">{t("솥담에 없는 요리예요")}</h2>
@@ -242,5 +245,38 @@ export function ExtractReview({ result, onConfirm, onRetry, retrying }: {
         {pending > 0 ? t("확인 안 한 {n}개는 넣고 고치러 가기", { n: pending }) : t("확인했어요 · 고치러 가기")}
       </PrimaryButton>
     </div>
+  );
+}
+
+/** 영양 추정: 재료 사전 × 추정 분량. 1인분(인분을 모르면 전체) · 계산에 들어간 재료 비율 · 빠진 재료 · 알레르기 */
+function NutritionCard({ n, servings }: { n: ExtractNutrition; servings?: number }) {
+  const v = n.perServing ?? n.total;
+  const rows: [string, string][] = [
+    [t("열량"), `${Math.round(v.kcal)}kcal`], [t("탄수화물"), `${v.carbs}g`], [t("단백질"), `${v.protein}g`], [t("지방"), `${v.fat}g`], [t("나트륨"), `${Math.round(v.sodiumMg)}mg`],
+  ];
+  return (
+    <section className="glass rounded-[18px] p-5" aria-labelledby="nutrition-title">
+      <h2 id="nutrition-title" className="text-[16px] font-bold">
+        {n.perServing && servings ? t("영양 추정 · 1인분 ({n}인분 기준)", { n: servings }) : t("영양 추정 · 전체")}
+      </h2>
+      <dl className="mt-3 grid grid-cols-5 gap-2 text-center">
+        {rows.map(([k, val]) => (
+          <div key={k} className="rounded-[12px] bg-stone px-1 py-2">
+            <dt className="text-[12px] text-muted">{k}</dt>
+            <dd className="text-[15px] font-bold">{val}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-2 text-[13px] text-muted">
+        {t("솥담 재료 사전과 추정 분량으로 계산했어요(재료 {pct}% 반영). 재료나 분량을 고치면 달라져요.", { pct: n.coverage })}
+      </p>
+      {n.unmatched.length > 0 && <p className="mt-1 text-[13px] text-muted">{t("사전에 없어 빠진 재료: {list}", { list: n.unmatched.join(", ") })}</p>}
+      {n.allergens.length > 0 && (
+        <p className="mt-1 text-[13px] font-semibold text-tomato">
+          {t("알레르기: {list}", { list: n.allergens.map((a) => allergenLabel[a] ?? a).join(", ") })}
+          {n.unmatched.length > 0 ? ` ${t("(빠진 재료는 확인하지 못했어요)")}` : ""}
+        </p>
+      )}
+    </section>
   );
 }

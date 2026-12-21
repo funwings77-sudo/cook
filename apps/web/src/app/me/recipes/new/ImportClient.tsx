@@ -31,6 +31,19 @@ type Phase =
 
 const sleep = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 
+/** 읽는 중인 작업(다른 화면에 다녀와도 이어서 보여 준다 · 서버는 끝난 결과를 1시간 둔다) */
+const JOB_KEY = "sotdam.extractJob";
+type SavedJob = { id: string; tab: Tab };
+function saveJob(v: SavedJob | null) {
+  try { if (v) sessionStorage.setItem(JOB_KEY, JSON.stringify(v)); else sessionStorage.removeItem(JOB_KEY); } catch { /* 저장 못 해도 진행 */ }
+}
+function loadJob(): SavedJob | null {
+  try {
+    const v = JSON.parse(sessionStorage.getItem(JOB_KEY) ?? "null") as SavedJob | null;
+    return v && typeof v.id === "string" && ["PHOTO", "VIDEO", "URL"].includes(v.tab) ? v : null;
+  } catch { return null; }
+}
+
 export function ImportClient() {
   const { user, ready } = useAuth();
   const router = useRouter();
@@ -68,14 +81,33 @@ export function ImportClient() {
   }
 
   /** fallback: 실패하면 돌아갈 화면(다시 만들기는 앞 결과로) */
-  async function runExtract(start: () => Promise<ExtractJob>, fallback: Phase = { kind: "input" }) {
+  async function runExtract(start: () => Promise<ExtractJob>, fallback: Phase = { kind: "input" }, forTab: Tab = tab) {
     const id = ++runId.current;
     setPhase({ kind: "running" });
-    const r = await imp.run(async () => { const job = await start(); return runId.current === id ? follow(job, id) : undefined; });
+    const r = await imp.run(async () => {
+      const job = await start();
+      saveJob({ id: job.id, tab: forTab });
+      return runId.current === id ? follow(job, id) : undefined;
+    });
+    if (!alive.current) return; // 화면을 떠났으면 작업을 기억해 둔다(돌아오면 이어서)
     if (runId.current !== id) return;
+    saveJob(null);
     usage.reload();
     setPhase(r ? { kind: "review", result: r } : fallback);
   }
+
+  // 읽던 작업이 있으면 이어서 보여 준다(사라졌으면 조용히 잊는다)
+  const resumed = useRef(false);
+  useEffect(() => {
+    if (!ready || !user || resumed.current) return;
+    resumed.current = true;
+    const saved = loadJob();
+    if (!saved) return;
+    setTab(saved.tab);
+    api.myRecipes.extractJob(saved.id)
+      .then((job) => { if (alive.current) void runExtract(() => Promise.resolve(job), { kind: "input" }, saved.tab); })
+      .catch(() => saveJob(null));
+  }, [ready, user]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function addPhotos(files: File[]) {
     imp.clear();
@@ -137,6 +169,7 @@ export function ImportClient() {
   }
 
   function restart() {
+    saveJob(null);
     runId.current++;
     abort.current?.abort();
     setPhase({ kind: "input" });

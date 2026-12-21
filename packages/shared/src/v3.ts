@@ -148,6 +148,14 @@ export interface ExtractResult {
   counted: boolean; remaining: number;
   novel: boolean; // 솥담에 같은 요리가 없어 재료 · 조리 방식을 한 번 더 정밀하게 정리함
   method?: ExtractMethod;
+  nutrition?: ExtractNutrition | null;
+}
+/**
+ * 영양 추정: 솥담 재료 사전의 100g 당 영양 × 추정 분량(AI 가 지어낸 숫자가 아님).
+ * coverage: 계산에 들어간 재료 비율(0~100) · unmatched: 사전에 없어 빠진 재료 · allergens: 이어진 재료에서 찾은 것만
+ */
+export interface ExtractNutrition {
+  perServing?: Nutrition100g | null; total: Nutrition100g; coverage: number; unmatched: string[]; allergens: Allergen[]; source: string;
 }
 export interface ExtractJob {
   id: string; source: ExtractSource; status: "QUEUED" | "RUNNING" | "DONE" | "FAILED";

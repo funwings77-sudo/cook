@@ -219,4 +219,14 @@ class ExtractLogicTest {
         assertThat(DraftBuilder.build(n, "t", 0, false, ExtractDtos.LINK_EVIDENCE).ingredients().get(0).evidence()).isEqualTo("DESCRIPTION");
         assertThat(DraftBuilder.build(n, "t", 0, false, ExtractDtos.PHOTO_EVIDENCE).ingredients().get(0).evidence()).isEqualTo("ESTIMATED");
     }
+
+    @Test
+    void 유튜브_중간_장면은_올바른_영상_id_일_때만_찾고_받아쓰기에_요리_낱말_힌트를_준다() {
+        LinkMetadata links = new LinkMetadata("", "", "v23.0");
+        // 영상 id 가 아니면 이미지 서버에 묻지 않는다(주소 조작 방지)
+        assertThat(links.youtubeMiddleFrames(null)).isEmpty();
+        assertThat(links.youtubeMiddleFrames("../../evil")).isEmpty();
+        assertThat(links.youtubeMiddleFrames("abc")).isEmpty();
+        assertThat(Transcriber.HINT).contains("큰술", "종이컵", "국간장", "중약불");
+    }
 }

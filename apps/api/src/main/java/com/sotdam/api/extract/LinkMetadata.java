@@ -14,6 +14,8 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -93,6 +95,21 @@ public class LinkMetadata {
         String thumb = n.get().path("thumbnail_url").asText("");
         return captionIsTitle ? new Meta(firstLine(title), title, thumb.isBlank() ? null : thumb, 0) : new Meta(title, "", thumb.isBlank() ? null : thumb, 0);
     }
+
+    /**
+     * 유튜브가 자동으로 만든 영상 중간 장면(hq1 · hq2 · hq3 = 약 25% · 50% · 75% 지점). 없는 장면은 작은 회색 그림이 와서 버린다.
+     * 대표 장면과 같은 공개 이미지 서버(i.ytimg.com)에서만 받는다.
+     */
+    public List<ClaudeClient.Image> youtubeMiddleFrames(String videoId) {
+        List<ClaudeClient.Image> out = new ArrayList<>();
+        if (videoId == null || !videoId.matches("[A-Za-z0-9_-]{11}")) return out;
+        for (int i = 1; i <= 3; i++)
+            thumbnail("https://i.ytimg.com/vi/" + videoId + "/hq" + i + ".jpg").filter(img -> img.bytes().length > MIDDLE_FRAME_MIN_BYTES).ifPresent(out::add);
+        return out;
+    }
+
+    /** 이보다 작은 그림은 '장면 없음' 회색 그림(120x90)이다 */
+    static final int MIDDLE_FRAME_MIN_BYTES = 4000;
 
     /** 대표 이미지(플랫폼 이미지 서버에서만). 못 받으면 empty */
     public Optional<ClaudeClient.Image> thumbnail(String url) {
