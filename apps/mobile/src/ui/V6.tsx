@@ -105,7 +105,7 @@ export function CheckBox({ checked, size: d = 22 }: { checked: boolean; size?: n
 export function SoftBadge({ label, icon, onPhoto }: { label: string; icon?: IconName; onPhoto?: boolean }) {
   const p = usePalette();
   return (
-    <View style={[styles.soft, { backgroundColor: onPhoto ? "rgba(26,20,17,0.78)" : p.accentSoft, borderColor: p.gold }]}>
+    <View style={[styles.soft, { backgroundColor: onPhoto ? "rgba(20,20,20,0.78)" : p.accentSoft, borderColor: p.gold }]}>
       {icon ? <Ionicons name={icon} size={13} color={p.gold} /> : null}
       <Text variant="caption" color={p.gold} style={{ fontFamily: fonts.bold }} numberOfLines={1}>
         {label}

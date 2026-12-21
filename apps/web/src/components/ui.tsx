@@ -84,7 +84,8 @@ export function SecondaryButton({ children, href, onClick, disabled, type = "but
  * 누르면 안쪽 알약만 0.95로 줄어든다.
  */
 const chipCls = (selected?: boolean) =>
-  `sd-press-inner inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-t4 font-semibold ${selected ? "border-transparent bg-[var(--sd-color-bg-neutral-solid)] text-[var(--sd-color-fg-on-neutral-solid)]" : "border-sd-stroke text-sd-fg-muted group-hover:text-sd-fg group-active:bg-[var(--sd-color-bg-transparent-pressed)]"}`;
+  // v8(DESIGN §17): 고른 칩 = 코랄 주황 채움 + 흰 글자, 나머지 = 테두리 없는 면 + 밝은 글자
+  `sd-press-inner inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-transparent px-4 text-t4 font-bold ${selected ? "bg-sd-brand-solid text-white" : "bg-[var(--sd-color-bg-neutral-weak)] text-sd-fg group-hover:bg-[var(--sd-color-bg-neutral-weak-pressed)]"}`;
 
 export function Chip({ children, selected, onClick, className = "", icon }: { children: ReactNode; selected?: boolean; onClick?: () => void; className?: string; icon?: ReactNode }) {
   return (
@@ -190,7 +191,7 @@ export function GlassCard({ children, className = "", as: Tag = "div" }: { child
 /** 섹션 제목(DESIGN §15 에디토리얼): 위 가는 선 + 넉넉한 여백 + 명조 제목, 오른쪽 '더보기'. */
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
-    <div className="mb-4 mt-12 border-t border-sd-stroke pt-6">
+    <div className="mb-3 mt-9">
       <div className="flex items-end justify-between gap-3">
         <h2 className="sd-text-section">{children}</h2>
         {action}

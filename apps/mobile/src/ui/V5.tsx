@@ -207,7 +207,7 @@ export function SearchPill({
   ) : null;
   if (onChangeText) {
     return (
-      <View style={[styles.search, glass(p)]}>
+      <View style={[styles.search, { backgroundColor: p.surface }]}>
         {icon}
         <TextInput
           value={value}
@@ -235,7 +235,7 @@ export function SearchPill({
     );
   }
   return (
-    <View style={[styles.search, glass(p)]}>
+    <View style={[styles.search, { backgroundColor: p.surface }]}>
       <Pressable onPress={onPress} accessibilityRole="search" accessibilityLabel={inputLabel ?? placeholder} style={({ pressed }) => [styles.searchPress, press(pressed, "card", 0.8)]}>
         {icon}
         <Text variant="body" color={p.muted} numberOfLines={1} style={{ flex: 1 }}>
@@ -330,7 +330,7 @@ const styles = StyleSheet.create({
   title: { flexShrink: 1 },
   profile: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: size.touchMin, flexShrink: 1 },
   avatar: { width: 40, height: 40, borderRadius: 20, overflow: "hidden", alignItems: "center", justifyContent: "center" },
-  search: { height: 50, borderRadius: r5.pill, flexDirection: "row", alignItems: "center", gap: 10, paddingLeft: 18, paddingRight: 4 },
+  search: { height: 56, borderRadius: r5.pill, flexDirection: "row", alignItems: "center", gap: 10, paddingLeft: 18, paddingRight: 4 },
   searchPress: { flex: 1, flexDirection: "row", alignItems: "center", gap: 10, alignSelf: "stretch" },
   searchInput: { flex: 1, fontFamily: fonts.regular, fontSize: 16, height: 48 },
   searchBtn: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" },

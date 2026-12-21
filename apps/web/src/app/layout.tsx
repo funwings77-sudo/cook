@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Color_Emoji, Noto_Sans_KR, Noto_Serif_KR } from "next/font/google";
+import { Noto_Color_Emoji, Noto_Sans_KR } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { Nav } from "@/components/Nav";
@@ -11,7 +11,6 @@ import { serverI18n, serverLocale } from "@/lib/serverLocale";
 import { brandName, ogLocale, TITLE_SEP } from "@/lib/localeShared";
 
 const sans = Noto_Sans_KR({ subsets: ["latin"], weight: ["400", "500", "700", "800"], variable: "--font-noto-sans", display: "swap" });
-const serif = Noto_Serif_KR({ subsets: ["latin"], weight: ["600"], variable: "--font-noto-serif", display: "swap" });
 // 국기 이모지: Windows 는 국기를 글자(KR)로 보여 준다 → 기기 이모지 글꼴 뒤에 Noto Color Emoji(SIL OFL)를 둔다.
 // unicode-range 로 나뉘어 있어 기기 글꼴에 없는 글자(주로 국기)의 조각만 내려받는다.
 const emoji = Noto_Color_Emoji({ subsets: ["emoji"], weight: "400", variable: "--font-noto-emoji", display: "swap", preload: false });
@@ -38,7 +37,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // 탭 제목·<html lang> 은 고른 언어(쿠키)로 — 본문은 브라우저에서 LocaleGate 가 바꾼다
   const locale = await serverLocale();
   return (
-    <html lang={locale} className={`${sans.variable} ${serif.variable} ${emoji.variable}`}>
+    <html lang={locale} className={`${sans.variable} ${emoji.variable}`}>
       <body className="min-h-dvh">
         {/* 자바스크립트 없이도 사진이 보이게(서서히 나타나기는 스크립트가 켠다) */}
         <noscript><style>{".photo-in{opacity:1}"}</style></noscript>

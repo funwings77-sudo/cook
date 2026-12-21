@@ -22,7 +22,7 @@ import { AiHelperSheet, type HelperTopic } from "@/components/AiHelper";
 import { MEAL_SLOTS, langLabel, mealSlotLabel } from "@/lib/labels";
 import { CardGridSkeleton, EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { FeedGrid } from "@/components/FeedGrid";
-import { BulbIcon, CartIcon, HomeIcon, ChevronDown, ChevronRight, ClockIcon, FlameIcon, HeartIcon, LockIcon, MinusIcon, PlayIcon, PlusIcon, ShareIcon, ShieldIcon, SparkleIcon, StarIcon, SwapIcon } from "@/components/Icons";
+import { BookmarkIcon, BulbIcon, CartIcon, GaugeIcon, PeopleIcon, ChevronDown, ChevronRight, ClockIcon, FlameIcon, HeartIcon, LockIcon, MinusIcon, PlayIcon, PlusIcon, ShareIcon, ShieldIcon, SparkleIcon, StarIcon, SwapIcon } from "@/components/Icons";
 import { ReportButton } from "@/components/ReportSheet";
 import { CollectionsSheet, NoteEditor, NutritionCard, RecipeBadges, SubstituteSheet, amountFor, canShowGrams, type UnitMode } from "./RecipeExtras";
 import { CookReviews } from "./CookReviews";
@@ -215,21 +215,18 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
   return (
     <article className="pb-36">
       {/* 사진 위쪽 가득(약 42%) — 뒤로·공유·저장 원, 오른쪽 아래 시간 배지 */}
-      <header className="relative h-[42vh] max-h-[440px] min-h-[280px] w-full overflow-hidden">
+      <header className="relative h-[50vh] max-h-[500px] min-h-[300px] w-full overflow-hidden">
         <Cover src={r.coverUrl} alt={r.title} category={r.category} iconSize={84} eager dish={r} />
         <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent" />
         <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/40 to-transparent" />
         <div className="absolute inset-x-0 top-0 flex items-center justify-between px-5 pt-3" style={{ paddingTop: "max(12px, env(safe-area-inset-top))" }}>
-          <div className="flex gap-2">
-            <BackCircle photo fallback="/" />
-            <IconCircle photo label={t("홈으로")} href="/"><HomeIcon size={21} /></IconCircle>
-          </div>
+          <BackCircle photo fallback="/" />
           <div className="flex gap-2">
             <IconCircle photo label={t("공유하기")} onClick={share}><ShareIcon size={21} /></IconCircle>
-            <IconCircle photo label={saved ? t("저장 빼기") : t("저장하기")} pressed={saved} onClick={toggleSave} className={saved ? "text-sage" : ""}><HeartIcon size={22} filled={saved} /></IconCircle>
+            <IconCircle photo label={saved ? t("저장 빼기") : t("저장하기")} pressed={saved} onClick={toggleSave} className={saved ? "text-[var(--gold)]" : ""}><BookmarkIcon size={21} filled={saved} /></IconCircle>
           </div>
         </div>
-        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 px-5 pb-3">
+        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 px-5 pb-10">
           <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-[12px] font-bold">
             {r.sponsor && <SponsorBadge sponsor={r.sponsor} overlay />}
             {r.verified && <span className="on-photo inline-flex min-h-7 items-center gap-1 rounded-full px-2.5"><ShieldIcon size={13} /> {t("전문가 검수")}</span>}
@@ -240,7 +237,9 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
         </div>
       </header>
 
-      <div className="px-5">
+      {/* 사진 위로 올라오는 시트(DESIGN §17.5): 둥근 위 모서리 + 손잡이 */}
+      <div className="relative z-10 -mt-7 rounded-t-[30px] bg-[var(--sd-color-bg-layer-default)] px-5 pt-3">
+      <span aria-hidden className="mx-auto block h-1 w-10 rounded-full bg-[var(--sd-color-stroke-neutral-muted)]" />
       {wantText && (
         <p className="mt-3 flex flex-wrap items-center gap-x-2 text-[13px] text-muted" aria-live="polite">
           {tr.loading ? t("레시피를 이 언어로 옮기는 중이에요…")
@@ -253,7 +252,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
             : t("지금은 이 언어로 옮기지 못해 한국어로 보여요")}
         </p>
       )}
-      <h1 className="mt-5 font-serif text-[32px] font-bold leading-[1.18] tracking-[-0.025em]" lang={r === base ? "ko" : loc}>{r.title}</h1>
+      <h1 className="mt-4 text-[27px] font-extrabold leading-[1.25] tracking-[-0.035em]" lang={r === base ? "ko" : loc}>{r.title}</h1>
       <p className="mt-1 text-[14px] text-muted">
         {o?.title ? <span lang={o.language}>{o.title}</span> : <><span aria-hidden>{flag(r.country)}</span> {country(r.country)}{r.region ? ` · ${regionLabel(r.region)}` : ""}</>}
         {" · "}{t("{n}인분", { n: r.servings })}
@@ -273,15 +272,14 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
         </div>
       ) : null}
 
-      {/* 정보 줄: ⏱ 25분 | 난이도 쉬움 | 🔥 520 kcal */}
-      <dl className="mt-3 flex items-center gap-3 text-[14px]">
-        <div className="flex items-center gap-1.5"><dt className="text-sage"><ClockIcon size={17} /><span className="sr-only">{t("시간")}</span></dt><dd className="font-semibold">{r.minutesEstimated ? t("약") + " " : ""}{minutesText(r.minutes)}</dd></div>
-        <span aria-hidden className="h-4 w-px bg-[var(--line)]" />
-        <div className="flex items-center gap-1.5"><dt className="text-muted">{t("난이도")}</dt><dd className="font-semibold">{level(r.level)}</dd></div>
-        {kcal !== undefined && kcal > 0 && <>
-          <span aria-hidden className="h-4 w-px bg-[var(--line)]" />
-          <div className="flex items-center gap-1.5"><dt className="text-sage"><FlameIcon size={17} /><span className="sr-only">{t("1인분 열량")}</span></dt><dd className="font-semibold">{kcalOfficial ? "" : t("약") + " "}{kcal} kcal{kcalOfficial && <span className="ml-1 text-[12px] font-bold text-muted">{t("공식")}</span>}</dd></div>
-        </>}
+      {/* 정보 알약(DESIGN §17.5): ⏱ 25분 · 👥 2인분 · ◇ 보통 · 🔥 kcal */}
+      <dl className="no-scrollbar -mx-5 mt-3 flex gap-2 overflow-x-auto px-5 text-[13px]">
+        <div className={infoPill}><dt><ClockIcon size={15} /><span className="sr-only">{t("시간")}</span></dt><dd>{r.minutesEstimated ? t("약") + " " : ""}{minutesText(r.minutes)}</dd></div>
+        <div className={infoPill}><dt><PeopleIcon size={15} /><span className="sr-only">{t("인분")}</span></dt><dd>{t("{n}인분", { n: r.servings })}</dd></div>
+        <div className={infoPill}><dt><GaugeIcon size={15} /><span className="sr-only">{t("난이도")}</span></dt><dd>{level(r.level)}</dd></div>
+        {kcal !== undefined && kcal > 0 && (
+          <div className={infoPill}><dt><FlameIcon size={15} /><span className="sr-only">{t("1인분 열량")}</span></dt><dd>{kcalOfficial ? "" : t("약") + " "}{kcal} kcal{kcalOfficial && <span className="ml-1 text-[11px] font-bold text-[var(--gold)]">{t("공식")}</span>}</dd></div>
+        )}
       </dl>
       <p className="mt-1 text-[13px] text-faint">{doneAt ? t("지금 시작하면 {time}쯤 완성", { time: doneAt }) : "\u00a0"}{r.rating > 0 && <> · <StarIcon size={12} filled className="inline align-[-1px] text-star" /> {r.rating.toFixed(1)}</>}</p>
 
@@ -292,13 +290,15 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
           {t("솥담 공개 레시피")}
         </span>
       ) : (
-        <Link href={`/creators/${encodeURIComponent(r.creator.handle)}`} className="mt-2 inline-flex min-h-12 max-w-full items-center gap-2 text-[14px] font-semibold">
-          <span className="surface2 flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full text-[13px] font-bold">
-            {r.creator.avatarUrl ? <Cover src={r.creator.avatarUrl} alt="" iconSize={14} food={false} /> : r.creator.displayName.slice(0, 1)}
-          </span>
-          <span className="truncate">{serverWord(r.creator.displayName)}{r.creator.verified ? " ✓" : ""}</span>
-          <ChevronRight size={16} className="text-muted" />
-        </Link>
+        <div className="mt-3 flex items-center justify-between gap-3">
+          <Link href={`/creators/${encodeURIComponent(r.creator.handle)}`} className="inline-flex min-h-12 min-w-0 items-center gap-2.5 text-[15px] font-bold">
+            <span className="surface2 flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full text-[14px] font-bold">
+              {r.creator.avatarUrl ? <Cover src={r.creator.avatarUrl} alt="" iconSize={14} food={false} /> : r.creator.displayName.slice(0, 1)}
+            </span>
+            <span className="truncate">{serverWord(r.creator.displayName)}{r.creator.verified ? " ✓" : ""}</span>
+          </Link>
+          {user?.id !== r.creator.id && <FollowPill creatorId={r.creator.id} />}
+        </div>
       )}
 
       {/* 보조 행동 줄(작은 테두리 알약) */}
@@ -332,9 +332,9 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
       )}
 
       {/* 재료 카드 */}
-      <section className="card mt-5 px-4 pb-2 pt-3" aria-labelledby="ing-title">
+      <section className="card mt-5 border-transparent px-4 pb-2 pt-3" aria-labelledby="ing-title">
         <div className="flex items-center justify-between gap-2">
-          <h2 id="ing-title" className="font-serif text-[22px] font-bold">{t("재료")} <span lang="en" className="ml-1 font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-faint">Ingredients</span></h2>
+          <h2 id="ing-title" className="sd-text-section">{t("재료")}</h2>
           <div className="flex items-center" role="group" aria-label={t("인분")}>
             <button type="button" aria-label={t("1인분 줄이기")} disabled={servings <= 1} onClick={() => setServings((s) => Math.max(1, s - 1))} className="flex h-12 w-10 items-center justify-center text-muted disabled:opacity-30"><MinusIcon size={16} /></button>
             <span className="min-w-[72px] text-center text-[14px] font-bold text-sage" aria-live="polite">{t("{n}인분 기준", { n: servings })}</span>
@@ -397,20 +397,19 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
 
       {/* 조리 순서 카드 목록 */}
       <section className="mt-6" aria-labelledby="steps-title">
-        <h2 id="steps-title" className="font-serif text-[22px] font-bold">{t("조리 순서")} <span className="ml-1 font-sans text-[13px] font-semibold text-muted">{r.locked ? t("앞 2단계 미리 보기") : t("{n}단계", { n: r.steps.length })}</span></h2>
+        <h2 id="steps-title" className="sd-text-section">{t("조리 순서")} <span className="ml-1 font-sans text-[13px] font-semibold text-muted">{r.locked ? t("앞 2단계 미리 보기") : t("{n}단계", { n: r.steps.length })}</span></h2>
         <ol className="mt-3 space-y-2.5">
           {steps.map((s, i) => (
             <li key={s.order}>
-              <Link href={`/recipes/${r.slug}/cook?step=${s.order}`} aria-label={t("{n}단계부터 요리 모드로 보기", { n: s.order })} className="card flex items-start gap-3 p-3.5 pr-2">
-                <span aria-hidden className="w-8 shrink-0 font-serif text-[22px] font-semibold leading-none tabular-nums text-[var(--gold)]">{String(s.order).padStart(2, "0")}</span>
-                {s.imageUrl && <span className="h-14 w-14 shrink-0 overflow-hidden rounded-[12px]"><Cover src={s.imageUrl} alt="" category={r.category} iconSize={20} /></span>}
+              <Link href={`/recipes/${r.slug}/cook?step=${s.order}`} aria-label={t("{n}단계부터 요리 모드로 보기", { n: s.order })} className="card flex items-center gap-3 border-transparent p-3.5 pr-4">
+                {s.imageUrl && <span className="h-14 w-14 shrink-0 overflow-hidden rounded-full"><Cover src={s.imageUrl} alt="" category={r.category} iconSize={20} /></span>}
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] leading-relaxed">{s.text}</span>
                   {origSteps && <span lang={o!.language} className="mt-1 line-clamp-1 block text-[12px] text-faint">{origSteps[i]}</span>}
                   {s.timerSeconds ? <span className="accent-soft mt-1.5 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-bold"><ClockIcon size={12} /> {s.timerLabel ? `${s.timerLabel} ` : ""}{minutesText(Math.max(1, Math.round(s.timerSeconds / 60)))}</span> : null}
                   {s.safety.length > 0 && <span className="mt-1.5 flex items-center gap-1.5 text-[13px] font-semibold"><span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-tomato" />{s.safety.map((tag) => safetyLabel[tag]).join(" ")}</span>}
                 </span>
-                <ChevronRight size={18} className="mt-1 shrink-0 text-faint" />
+                <span aria-hidden className="shrink-0 self-center text-[30px] font-bold leading-none tabular-nums tracking-[-0.04em] text-[var(--sd-color-fg-neutral-subtle)]">{String(s.order).padStart(2, "0")}</span>
               </Link>
             </li>
           ))}
@@ -581,6 +580,37 @@ function OriginalPanel({ original: o, publicDomain }: { original: NonNullable<Re
 }
 
 /** 행동 알약(어두운 면) */
+const infoPill = "flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[var(--sd-color-bg-layer-floating)] px-3.5 font-semibold text-fg [&_dt]:text-muted";
+
+/** 만든 사람 옆 흰 알약 '+ 팔로우'(DESIGN §17.5). 로그인 안 했으면 로그인 화면으로 */
+function FollowPill({ creatorId }: { creatorId: number }) {
+  const { user } = useAuth();
+  const router = useRouter();
+  const [following, setFollowing] = useState(false);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (!user) return;
+    let alive = true;
+    api.creators.following().then((list) => { if (alive) setFollowing(list.some((c) => c.id === creatorId)); }).catch(() => {});
+    return () => { alive = false; };
+  }, [user, creatorId]);
+  async function toggle() {
+    if (!user) { router.push(`/login?next=${encodeURIComponent(location.pathname)}`); return; }
+    const next = !following;
+    setBusy(true); setFollowing(next);
+    try { if (next) await api.creators.follow(creatorId); else await api.creators.unfollow(creatorId); }
+    catch { setFollowing(!next); }
+    finally { setBusy(false); }
+  }
+  return (
+    <button type="button" onClick={toggle} disabled={busy} aria-pressed={following} className="group flex min-h-12 shrink-0 items-center">
+      <span className={`sd-press-inner inline-flex h-10 items-center gap-1 rounded-full px-4 text-[14px] font-bold ${following ? "bg-[var(--sd-color-bg-neutral-weak)] text-fg" : "bg-white text-[#141414]"}`}>
+        {following ? t("팔로잉") : <><PlusIcon size={15} strokeWidth={2.4} /> {t("팔로우")}</>}
+      </span>
+    </button>
+  );
+}
+
 function ActionPill({ children, icon, onClick, disabled, dialog }: { children: React.ReactNode; icon: React.ReactNode; onClick: () => void; disabled?: boolean; dialog?: boolean }) {
   return (
     <button type="button" onClick={onClick} disabled={disabled} aria-haspopup={dialog ? "dialog" : undefined}

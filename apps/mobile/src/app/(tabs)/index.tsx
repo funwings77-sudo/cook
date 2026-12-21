@@ -13,7 +13,7 @@ import { useAsync } from "@/lib/useAsync";
 import { CardGrid } from "@/ui/CardGrid";
 import { Chip } from "@/ui/Chip";
 import { Cover, hasPhoto } from "@/ui/Cover";
-import { TodayCard } from "@/ui/RecipeCardView";
+import { WideRecipeCard } from "@/ui/RecipeCardView";
 import { Screen } from "@/ui/Screen";
 import { CardGridSkeleton, EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
@@ -25,17 +25,17 @@ import { RankRow } from "@/features/discover/RankRow";
 import { TextButton } from "@/ui/Button";
 
 const TOP_COUNTRIES = ["KR", "JP", "IT", "FR", "TH", "MX"];
-type Preset = { key: string; label: string; q: { category?: Category; country?: string; maxMinutes?: number; sort?: "VERIFIED" | "POPULAR" | "NEW" | "KCAL_ASC" } };
-/** 분류 칩(우리 분류): 전체 · 나라 · 시간 · 가벼운 · 빵 · 발효 */
+type Preset = { key: string; label: string; icon: keyof typeof Ionicons.glyphMap; q: { category?: Category; country?: string; maxMinutes?: number; sort?: "VERIFIED" | "POPULAR" | "NEW" | "KCAL_ASC" } };
+/** 분류 원(DESIGN §17.4 아이콘 원 + 아래 글자): 전체 · 나라 · 시간 · 가벼운 · 빵 · 발효 */
 const PRESETS: Preset[] = [
-  { key: "all", label: tk("전체"), q: {} },
-  { key: "kr", label: tk("한식"), q: { country: "KR" } },
-  { key: "it", label: tk("양식"), q: { country: "IT" } },
-  { key: "jp", label: tk("일식"), q: { country: "JP" } },
-  { key: "quick", label: tk("간단 요리"), q: { maxMinutes: 15 } },
-  { key: "light", label: tk("가벼운 한 끼"), q: { sort: "KCAL_ASC" } },
-  { key: "BAKING", label: categoryLabel.BAKING, q: { category: "BAKING" } },
-  { key: "FERMENTATION", label: categoryLabel.FERMENTATION, q: { category: "FERMENTATION" } },
+  { key: "all", label: tk("전체"), icon: "grid-outline", q: {} },
+  { key: "kr", label: tk("한식"), icon: "restaurant-outline", q: { country: "KR" } },
+  { key: "it", label: tk("양식"), icon: "pizza-outline", q: { country: "IT" } },
+  { key: "jp", label: tk("일식"), icon: "fish-outline", q: { country: "JP" } },
+  { key: "quick", label: tk("간단 요리"), icon: "time-outline", q: { maxMinutes: 15 } },
+  { key: "light", label: tk("가벼운 한 끼"), icon: "leaf-outline", q: { sort: "KCAL_ASC" } },
+  { key: "BAKING", label: categoryLabel.BAKING, icon: "cafe-outline", q: { category: "BAKING" } },
+  { key: "FERMENTATION", label: categoryLabel.FERMENTATION, icon: "flask-outline", q: { category: "FERMENTATION" } },
 ];
 
 export default function Home() {
@@ -109,7 +109,7 @@ export default function Home() {
     return src.slice(0, 4);
   }, [rank, recommended, today]);
 
-  const sub = user ? t("{name}님을 위한 오늘의 한 끼", { name: user.displayName }) : t("오늘 추천하는 한 끼");
+  const hello = user ? t("안녕하세요, {name}님", { name: user.displayName }) : t("안녕하세요");
 
   return (
     <Screen
@@ -129,33 +129,21 @@ export default function Home() {
               )}
             </View>
           </Pressable>
-          <View style={{ flex: 1 }} accessible accessibilityRole="header" accessibilityLabel={`${t("오늘의 레시피.")} ${sub}`}>
-            <View style={styles.eyebrowRow}>
-              <View style={[styles.goldRule, { backgroundColor: p.gold }]} />
-              <Text variant="eyebrow" color={p.gold} numberOfLines={1} style={{ flexShrink: 1 }}>
-                {sub}
-              </Text>
-            </View>
-            <Text variant="title" numberOfLines={1} style={{ fontSize: 26, lineHeight: 32, marginTop: 2 }}>
-              {t("오늘의 레시피")}
-            </Text>
-          </View>
+          <Text variant="bodyBold" numberOfLines={1} style={{ flex: 1, fontSize: 15 }}>
+            {hello} 👋
+          </Text>
           <IconCircle icon="sparkles-outline" label={t("솥담 AI에게 물어보기")} onPress={() => router.push("/ai")} color={p.gold} />
+          <IconCircle icon="search-outline" label={t("찾기")} onPress={() => router.navigate({ pathname: "/search", params: { focus: "1" } })} />
           <IconCircle icon="notifications-outline" label={t("알림")} dot={!!unread} onPress={() => router.push("/inbox")} />
         </View>
       }
     >
-      {/* 오늘의 추천 카드 */}
-      {!filtered ? (
-        feed.loading && !today ? (
-          <Skeleton height={300} radius={r5.card} />
-        ) : today ? (
-          <TodayCard r={today} />
-        ) : null
-      ) : null}
+      <Text variant="title" accessibilityRole="header" style={{ fontSize: 27, lineHeight: 35, letterSpacing: -0.9, marginTop: 4 }}>
+        {t("오늘 뭐 만들어 볼까요?")}
+      </Text>
 
       <SearchPill
-        placeholder={t("레시피나 재료를 검색하세요")}
+        placeholder={t("레시피·재료 검색")}
         inputLabel={t("찾기. 요리 이름이나 재료로 찾아요")}
         onPress={() => router.navigate({ pathname: "/search", params: { focus: "1" } })}
         onFilter={() => setFilterOpen((v) => !v)}
@@ -194,40 +182,33 @@ export default function Home() {
         </View>
       ) : null}
 
-      {/* 분류 칩: 선택 = orange 채움, 나머지 = 테두리 */}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.chipRow}>
-        {PRESETS.map((x) => (
-          <Chip key={x.key} label={t(x.label)} selected={preset === x.key} onPress={() => setPreset(preset === x.key && x.key !== "all" ? "all" : x.key)} />
-        ))}
+      {/* 분류 원: 고르면 코랄 주황 원 + 흰 아이콘 */}
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.catRow}>
+        {PRESETS.map((x) => {
+          const on = preset === x.key;
+          return (
+            <Pressable key={x.key} onPress={() => setPreset(on && x.key !== "all" ? "all" : x.key)} accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={t(x.label)}
+              style={({ pressed }) => [styles.cat, { opacity: pressed ? 0.8 : 1 }]}>
+              <View style={[styles.catCircle, { backgroundColor: on ? p.accent : p.surface }]}>
+                <Ionicons name={x.icon} size={26} color={on ? p.onAccent : p.text} />
+              </View>
+              <Text variant="caption" color={on ? p.text : p.muted} numberOfLines={1} style={on ? { fontFamily: fonts.bold } : undefined}>{t(x.label)}</Text>
+            </Pressable>
+          );
+        })}
       </ScrollView>
 
-      {/* 냉장고털기 바로 가기 */}
+      {/* 인기 레시피: 넓은 카드(오늘의 추천이 맨 위) */}
       {!filtered ? (
-        <Pressable
-          onPress={() => router.navigate("/fridge")}
-          accessibilityRole="button"
-          accessibilityLabel={t("냉장고털기, 우리 집 재료로 만들 수 있는 요리 보기")}
-          style={({ pressed }) => [styles.batch, glass(p), { opacity: pressed ? 0.85 : 1 }]}
-        >
-          <View style={[styles.fridgeIcon, { backgroundColor: p.accentSoft, borderColor: p.gold }]}>
-            <Ionicons name="snow-outline" size={20} color={p.gold} />
+        feed.loading && !today && !popular.length ? (
+          <Skeleton height={188} radius={26} />
+        ) : today || popular.length ? (
+          <View style={{ gap: 12 }}>
+            <SectionHead title={t("인기 레시피")} action={t("더보기")} onAction={() => router.push("/ranking")} />
+            {today ? <WideRecipeCard r={today} label={t("오늘의 추천")} /> : null}
+            {popular.filter((x) => x.id !== today?.id).map((x) => <WideRecipeCard key={x.id} r={x} />)}
           </View>
-          <View style={{ flex: 1 }}>
-            <Text variant="bodyBold">{t("냉장고털기")}</Text>
-            <Text variant="caption" color={p.muted} numberOfLines={1}>
-              {t("우리 집 재료로 만들 수 있는 요리")}
-            </Text>
-          </View>
-          <Ionicons name="chevron-forward" size={18} color={p.muted} />
-        </Pressable>
-      ) : null}
-
-      {/* 인기 레시피 2열 */}
-      {!filtered && popular.length ? (
-        <View style={{ gap: 12 }}>
-          <SectionHead title={t("인기 레시피")} action={t("더보기")} onAction={() => router.push("/ranking")} />
-          <CardGrid items={popular} />
-        </View>
+        ) : null
       ) : null}
 
       {cont ? (
@@ -367,14 +348,13 @@ function LinkChip({ icon, label, onPress }: { icon: keyof typeof Ionicons.glyphM
 
 const styles = StyleSheet.create({
   head: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 64 },
-  eyebrowRow: { flexDirection: "row", alignItems: "center", gap: 8 },
-  goldRule: { width: 20, height: 1 },
   avatarHit: { width: size.touchMin, height: size.touchMin, alignItems: "center", justifyContent: "center" },
   avatar: { width: 44, height: 44, borderRadius: 22, overflow: "hidden", alignItems: "center", justifyContent: "center" },
   filter: { borderRadius: r5.small, padding: 14, gap: 8 },
-  fridgeIcon: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, alignItems: "center", justifyContent: "center" },
   bleed: { marginHorizontal: -space.screenX },
-  chipRow: { paddingHorizontal: space.screenX, gap: 8 },
+  catRow: { paddingHorizontal: space.screenX - 4, gap: 4 },
+  cat: { width: 74, alignItems: "center", gap: 8, paddingVertical: 4 },
+  catCircle: { width: 64, height: 64, borderRadius: 32, alignItems: "center", justifyContent: "center" },
   continue: { borderRadius: r5.small, padding: 10, paddingRight: 12, flexDirection: "row", alignItems: "center", gap: 12 },
   continueImg: { width: 60, height: 60 },
   bar: { height: 6, borderRadius: 3, overflow: "hidden", marginTop: 6 },

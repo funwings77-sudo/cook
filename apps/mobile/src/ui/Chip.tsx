@@ -37,17 +37,18 @@ export const Chip = memo(function Chip({
       hitSlop={{ top: 5, bottom: 5 }}
       style={({ pressed }) => [
         styles.chip,
-        selected ? { backgroundColor: p.ivory, borderColor: p.ivory, borderWidth: 1 } : { backgroundColor: "transparent", borderColor: p.line, borderWidth: 1 },
+        // v8(DESIGN §17): 고른 칩 = 코랄 주황 채움 + 흰 글자, 나머지 = 테두리 없는 면
+        selected ? { backgroundColor: p.accent, borderColor: p.accent, borderWidth: 1 } : { backgroundColor: p.surface2, borderColor: p.surface2, borderWidth: 1 },
         press(pressed, "sm", 0.8),
       ]}
     >
-      {icon ? <Ionicons name={icon} size={16} color={selected ? p.onIvory : p.text} /> : null}
+      {icon ? <Ionicons name={icon} size={16} color={selected ? p.onAccent : p.text} /> : null}
       {emoji ? <Text style={styles.emoji}>{emoji}</Text> : null}
-      <Text variant="bodyBold" color={selected ? p.onIvory : p.muted} style={{ fontSize: 15 }}>
+      <Text variant="bodyBold" color={selected ? p.onAccent : p.text} style={{ fontSize: 15 }}>
         {label}
       </Text>
-      {check && selected ? <Ionicons name="checkmark" size={18} color={p.onIvory} /> : null}
-      {trailing ? <Ionicons name={trailing} size={16} color={selected ? p.onIvory : p.muted} /> : null}
+      {check && selected ? <Ionicons name="checkmark" size={18} color={p.onAccent} /> : null}
+      {trailing ? <Ionicons name={trailing} size={16} color={selected ? p.onAccent : p.muted} /> : null}
     </Pressable>
   );
 });

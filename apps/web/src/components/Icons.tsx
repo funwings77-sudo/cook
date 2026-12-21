@@ -44,6 +44,15 @@ export const ChevronLeft = (p: P) => (<svg {...base(p)}><path d="M15 6l-6 6 6 6"
 export const FilterIcon = (p: P) => (<svg {...base(p)}><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z" /></svg>);
 export const MoreIcon = (p: P) => (<svg {...base(p)}><circle cx="5" cy="12" r="1.3" fill="currentColor" /><circle cx="12" cy="12" r="1.3" fill="currentColor" /><circle cx="19" cy="12" r="1.3" fill="currentColor" /></svg>);
 export const BulbIcon = (p: P) => (<svg {...base(p)}><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" /></svg>);
+/** v8 홈 분류 원(DESIGN §17.4) */
+export const BowlIcon = (p: P) => (<svg {...base(p)}><path d="M3 11h18a9 9 0 0 1-18 0z" /><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5" /><path d="M9 20h6" /></svg>);
+export const UtensilsIcon = (p: P) => (<svg {...base(p)}><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10" /><path d="M17 21V3c-2 1.5-3 4-3 7v3h3" /></svg>);
+export const FishIcon = (p: P) => (<svg {...base(p)}><path d="M3 12c3-4.5 7-6 11-6 3 0 5 2 7 6-2 4-4 6-7 6-4 0-8-1.5-11-6z" /><path d="M3 12l-1-3M3 12l-1 3" /><circle cx="16" cy="11" r="0.9" fill="currentColor" /></svg>);
+export const LeafIcon = (p: P) => (<svg {...base(p)}><path d="M5 19c0-8 5-14 15-14 0 10-6 15-13 15" /><path d="M5 19c3-4 6-7 10-9" /></svg>);
+export const ArrowUpRightIcon = (p: P) => (<svg {...base(p)}><path d="M7 17L17 7M9 7h8v8" /></svg>);
+export const BookmarkIcon = ({ filled, ...p }: P & { filled?: boolean }) => (<svg {...base(p)} fill={filled ? "currentColor" : "none"}><path d="M6 3h12v18l-6-4.5L6 21z" /></svg>);
+export const PeopleIcon = (p: P) => (<svg {...base(p)}><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5" /><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M17.5 14.8c2 .8 3.4 2.5 4 5.2" /></svg>);
+export const GaugeIcon = (p: P) => (<svg {...base(p)}><path d="M12 3l9 9-9 9-9-9z" /><path d="M12 8v5" /><circle cx="12" cy="16" r="0.9" fill="currentColor" /></svg>);
 /** 가져오기: 받침 위로 내려오는 화살표 */
 export const ImportIcon = (p: P) => (<svg {...base(p)}><path d="M12 3v11M7.5 9.5L12 14l4.5-4.5" /><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" /></svg>);
 export const FridgeIcon = (p: P) => (<svg {...base(p)}><rect x="6" y="2.5" width="12" height="19" rx="2.5" /><path d="M6 10h12M9 6v2M9 13v3" /></svg>);

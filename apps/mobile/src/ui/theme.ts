@@ -85,7 +85,7 @@ const dark: Palette = {
   line: ember.line,
   divider: ember.line,
   // 선택된 재료 칩 등 '켜짐' 면: 따뜻한 짙은 주황 갈색 + 크림 글자
-  olive: "#5a2e14",
+  olive: "#5a2a1c",
   onOlive: ember.text,
   saffron: ember.accent,
   tomato: ember.tomato,
@@ -93,9 +93,9 @@ const dark: Palette = {
   primaryBg: ember.accent,
   primaryText: ember.onAccent,
   // 분류 자리표시 타일: 어두운 따뜻한 톤(빈 회색 칸 금지)
-  tileCream: "#2a2018",
-  tileButter: "#2e2414",
-  tileSage: "#1e2619",
+  tileCream: "#262626",
+  tileButter: "#2b2622",
+  tileSage: "#232623",
   tileText: ember.text,
   photo: ember.photoPlaceholder,
   dark: true,
@@ -125,7 +125,7 @@ export function usePalette(): Palette {
   return dark;
 }
 
-/** 앱 바탕: 따뜻한 갈색 검정 위 #1a1411 → 아래 #120e0c(못 그리면 단색). 이름은 v5 그대로. */
+/** 앱 바탕: 숯색 위 #141414 → 아래 #0f0f0f(못 그리면 단색). 이름은 v5 그대로. */
 export function skyBg(p: Palette): ViewStyle {
   return { backgroundColor: p.bg, backgroundImage: `linear-gradient(180deg, ${p.bgTop} 0%, ${p.bgBottom} 100%)` };
 }
@@ -143,8 +143,8 @@ export function heroFade(strength: "soft" | "strong" = "strong"): ViewStyle {
   return {
     backgroundImage:
       strength === "strong"
-        ? "linear-gradient(180deg, rgba(26,20,17,0) 0%, rgba(26,20,17,0.55) 45%, rgba(26,20,17,0.92) 80%, #1a1411 100%)"
-        : "linear-gradient(180deg, rgba(26,20,17,0) 0%, rgba(26,20,17,0.6) 60%, rgba(26,20,17,0.9) 100%)",
+        ? "linear-gradient(180deg, rgba(20,20,20,0) 0%, rgba(20,20,20,0.55) 45%, rgba(20,20,20,0.92) 80%, #141414 100%)"
+        : "linear-gradient(180deg, rgba(20,20,20,0) 0%, rgba(20,20,20,0.6) 60%, rgba(20,20,20,0.9) 100%)",
   };
 }
 
@@ -157,7 +157,8 @@ export const fonts = {
   medium: "NotoSansKR_500Medium",
   bold: "NotoSansKR_700Bold",
   heavy: "NotoSansKR_800ExtraBold",
-  serif: "NotoSerifKR_600SemiBold",
+  // v8(DESIGN §17): 제목도 굵은 고딕. 예전 이름 serif 를 쓰는 곳이 그대로 따라온다
+  serif: "NotoSansKR_800ExtraBold",
 } as const;
 
 /** 카드 그림자: 어두운 바탕에서는 아주 옅게만(테두리가 면을 나눈다). */

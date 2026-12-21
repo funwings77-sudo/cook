@@ -179,7 +179,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
     haptic.tap();
     setShareOpen(true);
   };
-  const heroH = Math.round(height * 0.42);
+  const heroH = Math.round(height * 0.5);
   const src = r.source;
   // 공개 레시피(시스템 계정)는 팔로우·응원 대상이 아니다
   const system = r.creator.kind === "SYSTEM";
@@ -216,11 +216,8 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
           <Cover uri={r.coverUrl} category={r.category} dish={r} emojiSize={64} style={StyleSheet.absoluteFill} placeholderColor={dominant(r)} />
           <View style={[styles.topScrim, { height: insets.top + 90 }]} pointerEvents="none" />
           <View style={[styles.heroBar, { top: insets.top + 6 }]}>
-            <View style={{ flexDirection: "row", gap: 8 }}>
-              <IconCircle icon="chevron-back" label={t("이전")} tone="scrim" onPress={goBack} />
-              <IconCircle icon="home-outline" label={t("홈으로")} tone="scrim" onPress={() => router.navigate("/")} />
-            </View>
-            <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? t("저장 취소") : t("저장")} tone="scrim" color={saved ? p.gold : "#ffffff"} onPress={toggleSave} />
+            <IconCircle icon="chevron-back" label={t("이전")} tone="scrim" onPress={goBack} />
+            <IconCircle icon={saved ? "bookmark" : "bookmark-outline"} label={saved ? t("저장 취소") : t("저장")} tone="scrim" color={saved ? p.gold : "#ffffff"} onPress={toggleSave} />
           </View>
           <View style={styles.heroBadges} pointerEvents="none">
             <SponsorBadge sponsor={r.sponsor} overlay />
@@ -230,7 +227,9 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
           </View>
         </View>
 
-        <View style={styles.sheet}>
+        {/* 사진 위로 올라오는 시트(DESIGN §17.5): 둥근 위 모서리 + 손잡이 */}
+        <View style={[styles.sheet, { backgroundColor: p.bg }]}>
+          <View style={[styles.handle, { backgroundColor: p.glassLine }]} />
           {fromCache ? <OfflineBanner /> : null}
           {wantText ? (
             <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }} accessibilityLiveRegion="polite">
@@ -261,14 +260,14 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
             </Text>
           </View>
 
-          {/* 정보 줄: ⏱ 25분 | 난이도 쉬움 | 🔥 520 kcal */}
-          <View style={[styles.infoRow, glass(p)]} accessible accessibilityLabel={`${t("조리 {time}", { time: timeLabel })}${r.minutesEstimated ? t("(추정)") : ""}, ${t("난이도 {level}", { level: levelLabel[r.level] })}${kcal ? `, ${t("1인분 {kcal}킬로칼로리", { kcal })}` : ""}`}>
+          {/* 정보 알약(DESIGN §17.5): ⏱ 25분 · 👥 2인분 · ◇ 보통 · 🔥 kcal */}
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.infoRow}
+            accessible accessibilityLabel={`${t("조리 {time}", { time: timeLabel })}${r.minutesEstimated ? t("(추정)") : ""}, ${t("{n}인분", { n: r.servings })}, ${t("난이도 {level}", { level: levelLabel[r.level] })}${kcal ? `, ${t("1인분 {kcal}킬로칼로리", { kcal })}` : ""}`}>
             <InfoCell icon="time-outline" label={timeLabel} />
-            <View style={[styles.infoSep, { backgroundColor: p.line }]} />
-            <InfoCell icon="speedometer-outline" label={t("난이도 {level}", { level: levelLabel[r.level] })} />
-            <View style={[styles.infoSep, { backgroundColor: p.line }]} />
-            <InfoCell icon="flame-outline" label={kcal ? `${kcal} kcal` : t("{n}단계", { n: r.steps.length })} />
-          </View>
+            <InfoCell icon="people-outline" label={t("{n}인분", { n: r.servings })} />
+            <InfoCell icon="diamond-outline" label={levelLabel[r.level]} />
+            {kcal ? <InfoCell icon="flame-outline" label={`${kcal} kcal`} /> : null}
+          </ScrollView>
 
           {/* 크리에이터 · 별점 · 검수 */}
           <View style={styles.metaRow}>
@@ -281,13 +280,13 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
                     <Ionicons name="person" size={14} color={p.muted} />
                   )}
                 </View>
-                <Text variant="caption" style={{ fontFamily: fonts.bold, flexShrink: 1 }} numberOfLines={1}>
+                <Text variant="bodyBold" style={{ flexShrink: 1 }} numberOfLines={1}>
                   {creatorName}
                 </Text>
                 {r.creator.verified && !system ? <Ionicons name="checkmark-circle" size={14} color={p.gold} /> : null}
-                <Ionicons name="chevron-forward" size={14} color={p.muted} />
               </Pressable>
             ) : null}
+            {!ownerOnly && !system && user?.id !== r.creator.id ? <FollowPill creatorId={r.creator.id} /> : null}
             {r.rating ? (
               <Text variant="caption" color={p.muted}>
                 <Text variant="caption" color={p.star}>
@@ -491,10 +490,9 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
               onPress={start}
               accessibilityRole="button"
               accessibilityLabel={`${t("{n}단계", { n: s.order })}. ${s.text}${s.timerSeconds ? `. ${t("타이머 {time}", { time: minutesLabel(Math.max(1, Math.round(s.timerSeconds / 60))) })}` : ""}. ${t("눌러서 요리 모드로")}`}
-              style={({ pressed }) => [styles.stepCard, glass(p), { opacity: pressed ? 0.8 : 1 }]}
+              style={({ pressed }) => [styles.stepCard, { backgroundColor: p.surface }, { opacity: pressed ? 0.8 : 1 }]}
             >
-              <Text style={[styles.stepNum, { color: p.gold }]}>{String(s.order).padStart(2, "0")}</Text>
-              {s.imageUrl ? <Cover uri={s.imageUrl} category={r.category} style={styles.stepImg} rounded={12} /> : null}
+              {s.imageUrl ? <Cover uri={s.imageUrl} category={r.category} style={styles.stepImg} rounded={28} /> : null}
               <View style={{ flex: 1, gap: 4 }}>
                 <Text variant="body">{s.text}</Text>
                 {origSteps ? (
@@ -511,7 +509,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
                   <SoftBadge label={`${s.timerLabel ? `${s.timerLabel} ` : ""}${minutesLabel(Math.max(1, Math.round(s.timerSeconds / 60)))}`} icon="timer-outline" />
                 ) : null}
               </View>
-              <Ionicons name="chevron-forward" size={18} color={p.faint} />
+              <Text style={[styles.stepNum, { color: p.faint }]}>{String(s.order).padStart(2, "0")}</Text>
             </Pressable>
           ))}
           {r.locked ? (
@@ -789,13 +787,14 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
 }
 
 const styles = StyleSheet.create({
-  sheet: { paddingHorizontal: space.screenX, gap: 14, marginTop: 16 },
+  sheet: { paddingHorizontal: space.screenX, gap: 14, marginTop: -28, paddingTop: 12, borderTopLeftRadius: 30, borderTopRightRadius: 30 },
+  handle: { alignSelf: "center", width: 40, height: 4, borderRadius: 2, marginBottom: 2 },
   bleed: { marginHorizontal: -space.screenX },
   topScrim: { position: "absolute", top: 0, left: 0, right: 0, backgroundImage: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 100%)" },
   heroBar: { position: "absolute", left: space.screenX, right: space.screenX, flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  heroBadges: { position: "absolute", left: space.screenX, right: space.screenX, bottom: 14, flexDirection: "row", alignItems: "flex-end", gap: 8 },
-  infoRow: { flexDirection: "row", alignItems: "center", borderRadius: r5.small, paddingVertical: 12, paddingHorizontal: 6 },
-  infoSep: { width: 1, height: 22 },
+  heroBadges: { position: "absolute", left: space.screenX, right: space.screenX, bottom: 40, flexDirection: "row", alignItems: "flex-end", gap: 8 },
+  infoRow: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: space.screenX },
+  follow: { height: 40, borderRadius: 20, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 4 },
   metaRow: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8 },
   creator: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: size.touchMin, flexShrink: 1 },
   avatar: { width: 28, height: 28, borderRadius: 14, overflow: "hidden", alignItems: "center", justifyContent: "center" },
@@ -811,9 +810,9 @@ const styles = StyleSheet.create({
   ingMain: { flex: 1, flexDirection: "row", alignItems: "center", gap: 10, minHeight: size.touchMin, paddingVertical: 6 },
   sponsor: { flexDirection: "row", alignItems: "center", gap: 8, borderRadius: r5.pill, paddingHorizontal: 12, paddingVertical: 8, marginLeft: 46, marginBottom: 8 },
   adTag: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 6 },
-  stepCard: { flexDirection: "row", alignItems: "center", gap: 12, borderRadius: r5.small, padding: 14, minHeight: 72 },
-  stepNum: { fontFamily: fonts.serif, fontSize: 22, lineHeight: 28, minWidth: 28, alignSelf: "flex-start", marginTop: 1 },
-  stepImg: { width: 56, height: 56, alignSelf: "flex-start" },
+  stepCard: { flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 22, padding: 14, paddingRight: 16, minHeight: 72 },
+  stepNum: { fontFamily: fonts.bold, fontSize: 30, lineHeight: 36, letterSpacing: -1 },
+  stepImg: { width: 56, height: 56 },
   tipCard: { flexDirection: "row", gap: 12, borderRadius: r5.small, padding: 16, alignItems: "flex-start" },
   tipImg: { width: 64, height: 64 },
   kv: { flexDirection: "row", gap: 8 },
@@ -828,16 +827,54 @@ const styles = StyleSheet.create({
   barHeart: { width: 48, height: 48, marginLeft: -12, alignItems: "center", justifyContent: "center", borderRadius: 24 },
   barDivider: { width: StyleSheet.hairlineWidth, height: 32 },
   barInfo: { flex: 1, minWidth: 0 },
-  info: { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 5, paddingHorizontal: 4 },
+  info: { height: 36, borderRadius: 18, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 14 },
 });
 
 /** 정보 줄 한 칸: orange 아이콘 + 글자. */
+/** 만든 사람 옆 흰 알약 '+ 팔로우'(DESIGN §17.5) */
+function FollowPill({ creatorId }: { creatorId: number }) {
+  const p = usePalette();
+  const user = useUser();
+  const [following, setFollowing] = useState(false);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (!user) return;
+    let alive = true;
+    api.creators.following().then((list) => { if (alive) setFollowing(list.some((c) => c.id === creatorId)); }).catch(() => {});
+    return () => { alive = false; };
+  }, [user, creatorId]);
+  const toggle = async () => {
+    if (!requireLogin(t("팔로우하려면 로그인이 필요해요."))) return;
+    const next = !following;
+    setBusy(true);
+    setFollowing(next);
+    try {
+      if (next) await api.creators.follow(creatorId);
+      else await api.creators.unfollow(creatorId);
+      haptic.tap();
+    } catch {
+      setFollowing(!next);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <Pressable onPress={toggle} disabled={busy} accessibilityRole="button" accessibilityState={{ selected: following }} hitSlop={4}
+      style={({ pressed }) => [{ marginLeft: "auto" }, press(pressed, "sm")]}>
+      <View style={[styles.follow, { backgroundColor: following ? p.surface2 : "#ffffff" }]}>
+        {!following ? <Ionicons name="add" size={16} color="#141414" /> : null}
+        <Text variant="bodyBold" color={following ? p.text : "#141414"} style={{ fontSize: 14 }}>{following ? t("팔로잉") : t("팔로우")}</Text>
+      </View>
+    </Pressable>
+  );
+}
+
 function InfoCell({ icon, label }: { icon: keyof typeof Ionicons.glyphMap; label: string }) {
   const p = usePalette();
   return (
-    <View style={styles.info}>
-      <Ionicons name={icon} size={16} color={p.gold} />
-      <Text variant="caption" style={{ fontFamily: fonts.bold }} numberOfLines={1} adjustsFontSizeToFit>
+    <View style={[styles.info, { backgroundColor: p.surface }]}>
+      <Ionicons name={icon} size={15} color={p.muted} />
+      <Text variant="caption" style={{ fontFamily: fonts.bold }} numberOfLines={1}>
         {label}
       </Text>
     </View>

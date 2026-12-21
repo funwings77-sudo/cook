@@ -149,7 +149,7 @@ export function SearchPill({ href, placeholder = t("레시피나 재료를 검�
   ) : null;
   if (href) {
     return (
-      <div className="glass flex h-12 items-center gap-2 rounded-full pl-4 pr-0">
+      <div className="flex h-14 items-center gap-2 rounded-full bg-[var(--sd-color-bg-layer-floating)] pl-4 pr-0">
         <Link href={href} aria-label={label} className="flex min-h-12 min-w-0 flex-1 items-center gap-3">
           <SearchIcon size={20} className="shrink-0 text-muted" />
           <span className="flex-1 truncate text-[15px] text-muted">{placeholder}</span>
@@ -160,7 +160,7 @@ export function SearchPill({ href, placeholder = t("레시피나 재료를 검�
   }
   return (
     <form role="search" onSubmit={(e) => { e.preventDefault(); onSubmit?.(text.trim()); }}
-      className="glass flex h-12 items-center gap-2 rounded-full pl-4 pr-0 focus-within:border-sage">
+      className="flex h-14 items-center gap-2 rounded-full border border-transparent bg-[var(--sd-color-bg-layer-floating)] pl-4 pr-0 focus-within:border-sage">
       <SearchIcon size={20} className="shrink-0 text-muted" />
       <label className="flex-1">
         <span className="sr-only">{label}</span>

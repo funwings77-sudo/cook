@@ -19,8 +19,9 @@ const base: Record<Variant, TextStyle> = {
   // 큰 제목·레시피 이름: 명조(잡지 표지 느낌)
   display: { fontFamily: fonts.serif, fontSize: 32, lineHeight: 38, letterSpacing: -0.8 },
   // 큰 제목 위 작은 머리말(eyebrow)
-  displaySoft: { fontFamily: fonts.medium, fontSize: 12, lineHeight: 17, letterSpacing: 1.6, textTransform: "uppercase" },
-  eyebrow: { fontFamily: fonts.medium, fontSize: 12, lineHeight: 17, letterSpacing: 1.6, textTransform: "uppercase" },
+  // v8(DESIGN §17): 머리말은 대문자·넓은 자간 없이 굵은 작은 글자
+  displaySoft: { fontFamily: fonts.medium, fontSize: 14, lineHeight: 20, letterSpacing: -0.2 },
+  eyebrow: { fontFamily: fonts.bold, fontSize: 13, lineHeight: 18, letterSpacing: -0.1 },
   topTitle: { fontFamily: fonts.bold, fontSize: 18, lineHeight: 25, letterSpacing: -0.3 },
   // 숫자 타일(조리 15분 등): 숫자 28px 800
   number: { fontFamily: fonts.heavy, fontSize: 26, lineHeight: 32, letterSpacing: -0.6 },

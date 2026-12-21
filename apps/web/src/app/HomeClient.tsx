@@ -10,27 +10,27 @@ import { useAsync } from "@/lib/hooks";
 import { useUnreadCount } from "@/lib/notifications";
 import { latestCookProgress, type CookProgress } from "@/lib/storage";
 import { dateText } from "@/lib/format";
-import { Screen, Chip, ChipLink, IconCircle, MoreLink, SearchPill, SectionTitle } from "@/components/ui";
+import { Screen, ChipLink, IconCircle, MoreLink, SearchPill, SectionTitle } from "@/components/ui";
 import { CardGridSkeleton, EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { FeedGrid } from "@/components/FeedGrid";
-import { SavePill, hasPhoto, isAd, oneLine } from "@/components/RecipeCard";
-import { SponsorBadge } from "@/components/v4ui";
+import { hasPhoto, isAd } from "@/components/RecipeCard";
+import { WideRecipeCard } from "@/components/WideRecipeCard";
 import { Cover } from "@/components/Cover";
-import { BellIcon, ChevronRight, FridgeIcon, SearchIcon, SparkleIcon, UserIcon } from "@/components/Icons";
+import { BellIcon, BowlIcon, BreadIcon, ChevronRight, ClockIcon, FishIcon, GridIcon, JarIcon, LeafIcon, SearchIcon, SparkleIcon, UserIcon, UtensilsIcon } from "@/components/Icons";
 import { RankingList } from "@/components/RankingList";
 import { TeamBanner } from "@/components/TeamBanner";
 import { moreLinks } from "@/components/Nav";
 
-/** 분류 칩(DESIGN §12.2 "전체·한식·양식·간단요리·다이어트…"를 우리 분류로): 고르면 아래에 추천 6개 */
-type HomeCat = { key: string; label: string; query: RecipeQuery; more: string };
+/** 분류 원(DESIGN §17.4 "아이콘 원 + 아래 글자"): 고르면 원이 주황이 되고 아래에 추천 6개 */
+type HomeCat = { key: string; label: string; query: RecipeQuery; more: string; Icon: (p: { size?: number; strokeWidth?: number }) => React.ReactNode };
 const HOME_CATS: HomeCat[] = [
-  { key: "KR", label: tk("한식"), query: { country: "KR" }, more: "/search?mode=country&country=KR" },
-  { key: "IT", label: tk("이탈리아"), query: { country: "IT" }, more: "/search?mode=country&country=IT" },
-  { key: "JP", label: tk("일식"), query: { country: "JP" }, more: "/search?mode=country&country=JP" },
-  { key: "QUICK", label: tk("간단요리"), query: { maxMinutes: 20 }, more: "/search?mode=time&maxMinutes=15" },
-  { key: "LIGHT", label: tk("가벼운 한 끼"), query: { sort: "KCAL_ASC" }, more: "/search?sort=KCAL_ASC" },
-  { key: "BAKING", label: categoryLabel.BAKING, query: { category: "BAKING" as Category }, more: "/search?category=BAKING" },
-  { key: "FERMENTATION", label: categoryLabel.FERMENTATION, query: { category: "FERMENTATION" as Category }, more: "/search?category=FERMENTATION" },
+  { key: "KR", label: tk("한식"), query: { country: "KR" }, more: "/search?mode=country&country=KR", Icon: BowlIcon },
+  { key: "IT", label: tk("이탈리아"), query: { country: "IT" }, more: "/search?mode=country&country=IT", Icon: UtensilsIcon },
+  { key: "JP", label: tk("일식"), query: { country: "JP" }, more: "/search?mode=country&country=JP", Icon: FishIcon },
+  { key: "QUICK", label: tk("간단요리"), query: { maxMinutes: 20 }, more: "/search?mode=time&maxMinutes=15", Icon: ClockIcon },
+  { key: "LIGHT", label: tk("가벼운 한 끼"), query: { sort: "KCAL_ASC" }, more: "/search?sort=KCAL_ASC", Icon: LeafIcon },
+  { key: "BAKING", label: categoryLabel.BAKING, query: { category: "BAKING" as Category }, more: "/search?category=BAKING", Icon: BreadIcon },
+  { key: "FERMENTATION", label: categoryLabel.FERMENTATION, query: { category: "FERMENTATION" as Category }, more: "/search?category=FERMENTATION", Icon: JarIcon },
 ];
 /** 바로 가기: 자주 찾는 시작점 + 탭에 없는 메뉴 전부(DESIGN §10.1) */
 const quick = [
@@ -69,48 +69,30 @@ export function HomeClient() {
 
   return (
     <Screen>
-      {/* 홈 머리: 프로필 원 + 큰 제목 + muted 한 줄 / 오른쪽 AI·찾기·종 */}
+      {/* 홈 머리(DESIGN §17.4): 프로필 원 + 인사 한 줄 / 오른쪽 AI·찾기·알림 원 */}
       <header className="flex min-h-16 items-center gap-3 pt-2">
         <Link href={user ? "/me" : "/login"} aria-label={user ? t("내 정보") : t("로그인")} className="flex h-12 w-12 shrink-0 items-center justify-center">
-          <span aria-hidden className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-glass-strong text-[17px] font-bold text-fg ring-1 ring-[var(--line)]">
+          <span aria-hidden className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-[var(--sd-color-bg-neutral-weak)] text-[18px] font-bold text-fg">
             {name ? name.slice(0, 1) : <UserIcon size={22} />}
           </span>
         </Link>
-        <div className="min-w-0 flex-1 leading-tight">
-          <p className="eyebrow flex items-center gap-2 truncate"><span aria-hidden className="gold-rule shrink-0" />{name ? t("{name}님을 위한 오늘의 한 끼", { name }) : t("오늘 추천하는 한 끼")}</p>
-          <h1 id="home-title" className="mt-1 truncate font-serif text-[28px] font-bold tracking-[-0.025em]">{t("오늘의 레시피")}</h1>
-        </div>
-        {/* 오른쪽 아이콘 셋(AI · 찾기 · 알림)은 붙여 두어 제목 자리를 남긴다(누르는 칸은 44px 유지) */}
-        <div className="-mr-1.5 flex shrink-0 items-center">
-          <IconCircle label={t("솥담 AI에게 물어보기")} href="/ai" className="!h-11 !w-11 !border-0 !bg-transparent text-[var(--gold)]"><SparkleIcon size={22} /></IconCircle>
-          <IconCircle label={t("찾기")} href="/search" className="!h-11 !w-11 !border-0 !bg-transparent"><SearchIcon size={22} /></IconCircle>
-          <IconCircle label={unread ? t("알림, 안 읽은 알림 {n}개", { n: unread }) : t("알림")} href={user ? "/notifications" : "/login?next=/notifications"} dot={unread > 0} className="!h-11 !w-11 !border-0 !bg-transparent"><BellIcon size={23} /></IconCircle>
+        <p className="min-w-0 flex-1 truncate text-[15px] font-semibold tracking-[-0.02em]">
+          {name ? t("안녕하세요, {name}님", { name }) : t("안녕하세요")} <span aria-hidden>👋</span>
+        </p>
+        <div className="-mr-1 flex shrink-0 items-center gap-1">
+          <IconCircle label={t("솥담 AI에게 물어보기")} href="/ai" className="!h-11 !w-11 !border-0 !bg-transparent text-[var(--gold)]"><SparkleIcon size={21} /></IconCircle>
+          <IconCircle label={t("찾기")} href="/search" className="!h-11 !w-11 !border-0 !bg-transparent"><SearchIcon size={21} /></IconCircle>
+          <IconCircle label={unread ? t("알림, 안 읽은 알림 {n}개", { n: unread }) : t("알림")} href={user ? "/notifications" : "/login?next=/notifications"} dot={unread > 0} className="!h-11 !w-11 !border-0 !bg-[var(--sd-color-bg-neutral-weak)]"><BellIcon size={20} /></IconCircle>
         </div>
       </header>
 
-      {/* 오늘의 추천 카드 */}
-      <section aria-labelledby="home-featured" className="mt-3">
-        <h2 id="home-featured" className="sr-only">{t("오늘의 추천")}</h2>
-        {loading ? <Skeleton className="aspect-[4/5] w-full rounded-[18px]" />
-          : feed.error ? <ErrorState error={feed.error} onRetry={feed.reload} compact />
-          : featured ? <FeaturedCard r={featured} />
-          : <EmptyState title={t("추천할 레시피를 준비하고 있어요")} />}
-      </section>
+      <h1 id="home-title" className="headline mt-5">{t("오늘 뭐 만들어 볼까요?")}</h1>
+      <div className="mt-4"><SearchPill href="/search?focus=1" filterHref="/search?filters=1" placeholder={t("레시피·재료 검색")} /></div>
 
-      <div className="mt-4"><SearchPill href="/search?focus=1" filterHref="/search?filters=1" /></div>
-      <Link href="/kitchen/cook-now" className="card mt-2 flex items-center gap-3 p-3 pr-2">
-        <span aria-hidden className="accent-soft flex h-11 w-11 shrink-0 items-center justify-center rounded-full"><FridgeIcon size={21} /></span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-[15px] font-bold">{t("냉장고털기")}</span>
-          <span className="block truncate text-[13px] text-muted">{t("가진 재료로 만들 수 있는 요리를 순서대로 보여 줘요")}</span>
-        </span>
-        <ChevronRight size={20} className="shrink-0 text-faint" />
-      </Link>
-
-      {/* 분류 칩 줄 */}
-      <div className="no-scrollbar -mx-5 mt-2 flex gap-2 overflow-x-auto px-5" role="group" aria-label={t("분류")}>
-        <Chip selected={!cat} onClick={() => setCatKey(null)}>{t("전체")}</Chip>
-        {HOME_CATS.map((c) => <Chip key={c.key} selected={catKey === c.key} onClick={() => setCatKey(catKey === c.key ? null : c.key)}>{t(c.label)}</Chip>)}
+      {/* 분류 원 줄 */}
+      <div className="no-scrollbar -mx-5 mt-5 flex gap-1 overflow-x-auto px-4" role="group" aria-label={t("분류")}>
+        <CatCircle label={t("전체")} Icon={GridIcon} selected={!cat} onClick={() => setCatKey(null)} />
+        {HOME_CATS.map((c) => <CatCircle key={c.key} label={t(c.label)} Icon={c.Icon} selected={catKey === c.key} onClick={() => setCatKey(catKey === c.key ? null : c.key)} />)}
       </div>
 
       {cat ? (
@@ -124,10 +106,13 @@ export function HomeClient() {
       ) : (
         <section aria-labelledby="home-popular">
           <SectionTitle action={<MoreLink href="/ranking" />}><span id="home-popular">{t("인기 레시피")}</span></SectionTitle>
-          {loading ? <CardGridSkeleton count={4} /> :
+          {loading ? <div className="space-y-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-[188px] w-full rounded-[26px]" />)}</div> :
             feed.error ? <ErrorState error={feed.error} onRetry={feed.reload} compact /> :
-            !popular.length ? <EmptyState title={t("인기 레시피를 모으고 있어요")} /> :
-            <FeedGrid items={popular} />}
+            !featured && !popular.length ? <EmptyState title={t("인기 레시피를 모으고 있어요")} /> :
+            <div className="space-y-3">
+              {featured && <WideRecipeCard r={featured} eager label={t("오늘의 추천")} />}
+              {popular.map((r) => <WideRecipeCard key={r.id} r={r} />)}
+            </div>}
         </section>
       )}
 
@@ -157,26 +142,15 @@ export function HomeClient() {
   );
 }
 
-/** 오늘의 추천 카드(DESIGN §12.2): 위 사진(16:10) + 왼쪽 아래 '추천' 배지 / 아래 판: 굵은 제목 + 한 줄 + "♥ 저장" */
-function FeaturedCard({ r }: { r: RecipeCard }) {
+/** 분류 원: 64px 원 안 아이콘 + 아래 글자. 고르면 코랄 주황 원 + 흰 아이콘 */
+function CatCircle({ label, Icon, selected, onClick }: { label: string; Icon: HomeCat["Icon"]; selected: boolean; onClick: () => void }) {
   return (
-    <div>
-      {/* 잡지 표지처럼: 세로 사진 위 아래쪽 그라데이션에 머리말 + 명조 큰 제목 */}
-      <Link href={`/recipes/${r.slug}`} className="sd-press relative block aspect-[4/5] overflow-hidden rounded-[18px]">
-        <Cover src={r.coverUrl} alt="" category={r.category} iconSize={56} eager dish={r} />
-        <span aria-hidden className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
-        <span className="absolute right-3 top-3 flex flex-col items-end gap-1">
-          {r.access !== "FREE" && <span className="on-photo rounded-full px-2.5 py-1 text-[12px] font-bold">{r.access === "PAID" ? t("유료") : t("구독")}</span>}
-          {r.sponsor && <SponsorBadge sponsor={r.sponsor} overlay />}
-        </span>
-        <span className="absolute inset-x-0 bottom-0 p-5">
-          <span className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--gold)]"><span aria-hidden className="gold-rule" />{t("오늘의 추천")}</span>
-          <span className="text-on-photo mt-3 line-clamp-2 block font-serif text-[32px] font-semibold leading-[1.15] tracking-[-0.025em]">{r.title}</span>
-          <span className="mt-2 block truncate text-[14px] text-white/80">{oneLine(r)}</span>
-        </span>
-      </Link>
-      <div className="mt-3 flex justify-end"><SavePill r={r} /></div>
-    </div>
+    <button type="button" onClick={onClick} aria-pressed={selected} className="sd-press-sm flex w-[74px] shrink-0 flex-col items-center gap-2 py-1">
+      <span className={`flex h-16 w-16 items-center justify-center rounded-full ${selected ? "bg-sd-brand-solid text-white shadow-[0_6px_18px_rgba(255,106,61,0.4)]" : "bg-[var(--sd-color-bg-layer-floating)] text-fg"}`}>
+        <Icon size={26} strokeWidth={1.9} />
+      </span>
+      <span className={`max-w-full truncate text-[13px] tracking-[-0.02em] ${selected ? "font-bold text-fg" : "font-medium text-muted"}`}>{label}</span>
+    </button>
   );
 }
 
