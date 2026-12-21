@@ -9,10 +9,10 @@ export function AgeConsent({ checked, onChange }: { checked: boolean; onChange: 
     <label className="mt-4 flex min-h-12 items-start justify-between gap-3 rounded-[14px] glass p-3">
       <span>
         <span className="block font-bold">{t("만 14세 이상이에요")}</span>
-        <span className="block text-[13px] text-muted">
-          {t("가입하면")} <Link href="/terms" target="_blank" className="underline">{t("이용약관")}</Link>{t("과")}{" "}
+        <span className="block text-[13px] text-muted">{t("가입하면 이용약관과 개인정보처리방침에 동의하는 것으로 봐요.")}</span>
+        <span className="mt-1 flex gap-4 text-[13px]">
+          <Link href="/terms" target="_blank" className="underline">{t("이용약관")}</Link>
           <Link href="/privacy" target="_blank" className="underline">{t("개인정보처리방침")}</Link>
-          {t("에 동의하는 것으로 봐요.")}
         </span>
       </span>
       <input type="checkbox" required checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-1 h-6 w-6 shrink-0" />

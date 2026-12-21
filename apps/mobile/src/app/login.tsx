@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { KeyboardAvoidingView, Platform, StyleSheet, Switch, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Linking, Platform, StyleSheet, Switch, TextInput, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { t } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
+import { WEB_URL } from "@/lib/config";
 import { login, loginWithSns, signup } from "@/lib/session";
 import { PrimaryButton, SecondaryButton, TextButton } from "@/ui/Button";
 import { Screen } from "@/ui/Screen";
@@ -107,6 +108,16 @@ export default function Login() {
                 <Text variant="caption" color={p.muted}>
                   {t("가입하면 이용약관과 개인정보처리방침에 동의하는 것으로 봐요.")}
                 </Text>
+                {WEB_URL ? (
+                  <View style={{ flexDirection: "row", gap: 16 }}>
+                    <Text variant="caption" color={p.text} style={styles.link} accessibilityRole="link" onPress={() => void Linking.openURL(`${WEB_URL}/terms`).catch(() => undefined)}>
+                      {t("이용약관")}
+                    </Text>
+                    <Text variant="caption" color={p.text} style={styles.link} accessibilityRole="link" onPress={() => void Linking.openURL(`${WEB_URL}/privacy`).catch(() => undefined)}>
+                      {t("개인정보처리방침")}
+                    </Text>
+                  </View>
+                ) : null}
               </View>
               <Switch
                 value={over14}
@@ -154,6 +165,7 @@ const SNS_NAMES: Record<string, () => string> = {
 };
 
 const styles = StyleSheet.create({
+  link: { textDecorationLine: "underline", paddingVertical: 6 },
   age: { flexDirection: "row", alignItems: "center", gap: 12, borderWidth: 1, borderRadius: radius.small, padding: 14, minHeight: size.buttonH },
   input: { minHeight: size.buttonH, borderRadius: radius.small, paddingHorizontal: 16, fontSize: 16, fontFamily: fonts.regular },
 });

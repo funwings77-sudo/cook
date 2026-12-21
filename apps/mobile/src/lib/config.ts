@@ -13,3 +13,6 @@ export const STORE_SUBSCRIPTIONS_URL =
   Platform.OS === "ios"
     ? "https://apps.apple.com/account/subscriptions"
     : "https://play.google.com/store/account/subscriptions?package=com.sotdam.app";
+
+/** 웹 주소(이용약관 · 개인정보처리방침 링크). 환경변수가 없으면 링크 없이 안내 글만 보인다. */
+export const WEB_URL: string | undefined = process.env.EXPO_PUBLIC_WEB_URL?.replace(/\/+$/, "") || undefined;
