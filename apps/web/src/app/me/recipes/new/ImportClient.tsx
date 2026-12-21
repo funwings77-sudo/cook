@@ -26,6 +26,7 @@ type Photo = { file: File; url: string };
 type Phase =
   | { kind: "input" }
   | { kind: "running"; job?: ExtractJob; uploadPct?: number }
+  | { kind: "ocr"; pct: number; label: string }
   | { kind: "review"; result: ExtractResult }
   | { kind: "edit"; draft: RecipeDraft; plain?: ImportResult; hints?: { ingredients: Record<string, IngredientHint>; steps: Record<string, string> } };
 
@@ -55,6 +56,7 @@ export function ImportClient() {
   const [uploadIds, setUploadIds] = useState<string[]>([]);
   const [mode, setMode] = useState<ExtractPhotoMode>("AUTO");
   const [hint, setHint] = useState("");
+  const [ocrNote, setOcrNote] = useState<string | null>(null);
   const [video, setVideo] = useState<{ file: File; seconds: number | null } | null>(null);
   const imp = useAction();
   const save = useAction();
@@ -63,7 +65,13 @@ export function ImportClient() {
   const runId = useRef(0);
   const abort = useRef<AbortController | null>(null);
 
-  useEffect(() => () => { alive.current = false; abort.current?.abort(); photos.forEach((p) => URL.revokeObjectURL(p.url)); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    alive.current = true; // 개발 모드(StrictMode)는 붙였다 뗐다 다시 붙이므로 다시 켠다
+    return () => { alive.current = false; abort.current?.abort(); };
+  }, []);
+  const photosRef = useRef(photos);
+  photosRef.current = photos;
+  useEffect(() => () => photosRef.current.forEach((p) => URL.revokeObjectURL(p.url)), []);
 
   /** 작업이 끝날 때까지 진행 상황을 묻는다(1.5초마다 · 최대 12분) */
   async function follow(start: ExtractJob, id: number): Promise<ExtractResult | undefined> {
@@ -149,8 +157,38 @@ export function ImportClient() {
     }, fallback);
   }
 
+  /** AI 없이 손글씨 · 책 사진: 기기 안에서 글자를 읽어 '글' 탭에 넣는다(틀린 글자를 고친 뒤 가져오기) */
+  async function ocrRun() {
+    abort.current = new AbortController();
+    const signal = abort.current.signal;
+    setPhase({ kind: "ocr", pct: 0, label: t("글자 인식 도구를 준비하는 중") });
+    try {
+      const { recognize } = await import("@/lib/ocr");
+      const r = await recognize(photos.map((p) => p.file), (p) => { if (alive.current && !signal.aborted) setPhase({ kind: "ocr", pct: p.pct, label: p.label }); }, signal);
+      if (!alive.current || signal.aborted) return;
+      setPhase({ kind: "input" });
+      if (r.text.replace(/\s/g, "").length < 10) {
+        setOcrNote(t("사진에서 글자를 거의 찾지 못했어요. 글자가 화면을 꽉 채우게, 그림자 없이 다시 찍어 주세요."));
+        return;
+      }
+      setText(r.text);
+      setTab("TEXT");
+      setOcrNote((r.confidence < 60
+        ? t("사진에서 읽은 글이에요. 손글씨라 틀린 글자가 많을 수 있어요. 고친 뒤 가져오기를 눌러 주세요.")
+        : t("사진에서 읽은 글이에요. 틀린 글자가 없는지 보고 가져오기를 눌러 주세요."))
+        + (r.fixes > 0 ? " " + t("요리 낱말 사전으로 {n}곳을 고쳤어요.", { n: r.fixes }) : ""));
+    } catch (e) {
+      if (!alive.current || signal.aborted) return;
+      setPhase({ kind: "input" });
+      setOcrNote(t("글자 인식 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요."));
+      console.warn("ocr failed", e instanceof Error ? e.name : "unknown");
+    }
+  }
+
   async function run() {
     imp.clear();
+    setOcrNote(null);
+    if (tab === "PHOTO" && noAi && mode === "WRITTEN") return ocrRun();
     if (tab === "PHOTO") return photosRun(hint.trim());
     if (tab === "VIDEO") {
       if (!video) return;
@@ -177,7 +215,9 @@ export function ImportClient() {
   }
 
   const videoLink = tab === "URL" && isVideoLink(url);
-  const canRun = tab === "PHOTO" ? photos.length > 0 : tab === "VIDEO" ? !!video
+  const noAi = usage.data?.aiReady === false;
+  const needName = noAi && (tab === "VIDEO" || (tab === "PHOTO" && mode !== "WRITTEN")) && hint.trim().length < 2;
+  const canRun = needName ? false : tab === "PHOTO" ? photos.length > 0 : tab === "VIDEO" ? !!video
     : tab === "URL" ? /^https?:\/\/\S+$/.test(url.trim()) : text.trim().length > 10;
   const u = usage.data?.import;
   const uv = usage.data?.importVideo;
@@ -188,7 +228,14 @@ export function ImportClient() {
       <PageHead title={t("가져오기")} back="/me/recipes" soft={t("사진·영상·링크에서")} strong={t("레시피 가져오기")}
         sub={t("요리 사진, 손글씨·책 사진, 요리 영상, 영상 링크에서 재료와 순서를 읽어 와요.")} />
       {!ready ? <Skeleton className="mt-6 h-64" /> : !user ? <div className="mt-6"><LoginPrompt what={t("레시피를 가져올 수 있어요")} next="/me/recipes/new" /></div>
-        : phase.kind === "running" ? (
+        : phase.kind === "ocr" ? (
+          <div className="mt-6 rounded-[20px] bg-stone p-5" role="status" aria-live="polite">
+            <p className="text-[16px] font-bold">{phase.label}</p>
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-line" aria-hidden><div className="h-full bg-sage transition-[width]" style={{ width: `${phase.pct}%` }} /></div>
+            <p className="mt-2 text-[13px] text-muted">{t("사진은 이 기기 안에서만 읽고 서버로 보내지 않아요.")}</p>
+            <button type="button" onClick={restart} className="mt-3 min-h-12 w-full font-bold text-muted">{t("그만두기")}</button>
+          </div>
+        ) : phase.kind === "running" ? (
           <RunningView phase={phase} source={tab} onCancel={restart} />
         ) : phase.kind === "review" ? (
           <div className="mt-6">
@@ -213,11 +260,20 @@ export function ImportClient() {
           <div className="mt-6">
             <div className="grid grid-cols-4 gap-2" role="tablist" aria-label={t("가져올 곳")}>
               {(Object.keys(tabLabel) as Tab[]).map((tb) => (
-                <button key={tb} type="button" role="tab" aria-selected={tab === tb} onClick={() => { setTab(tb); imp.clear(); }}
+                <button key={tb} type="button" role="tab" aria-selected={tab === tb} onClick={() => { setTab(tb); imp.clear(); setOcrNote(null); }}
                   className={`min-h-12 rounded-full text-[15px] font-bold ${tab === tb ? "bg-sage text-on-sage" : "bg-stone"}`}>{tabLabel[tb]}</button>
               ))}
             </div>
             <div className="mt-4 space-y-3" role="tabpanel">
+              {noAi && tab !== "TEXT" && (
+                <p className="rounded-[14px] bg-stone px-4 py-3 text-[14px]">
+                  {tab === "URL"
+                    ? t("지금은 AI 없이 동작해요. 영상 링크는 설명란에 적힌 재료와 순서를 규칙으로 나눠 읽어요.")
+                    : tab === "PHOTO" && mode === "WRITTEN"
+                      ? t("지금은 AI 없이 동작해요. 손글씨·책 사진은 이 기기 안에서 글자를 읽어 '글' 탭에 넣어 드려요. 틀린 글자를 고친 뒤 가져오세요.")
+                      : t("지금은 AI 없이 동작해요. 사진·영상 내용은 읽지 못하니 요리 이름을 꼭 적어 주세요. 솥담의 같은 요리 레시피로 초안을 만들어요.")}
+                </p>
+              )}
               {tab === "PHOTO" && (
                 <>
                   <div className="flex flex-wrap gap-2">
@@ -243,12 +299,12 @@ export function ImportClient() {
                       {(Object.keys(modeLabel) as ExtractPhotoMode[]).map((m) => <Chip key={m} selected={mode === m} onClick={() => setMode(m)}>{modeLabel[m]}</Chip>)}
                     </div>
                   </fieldset>
-                  <HintInput value={hint} onChange={setHint} />
+                  {!(noAi && mode === "WRITTEN") && <HintInput value={hint} onChange={setHint} required={noAi} />}
                   <ul className="list-disc space-y-0.5 pl-5 text-[13px] text-muted">
                     <li>{t("완성 요리: 밝은 곳에서, 그릇 전체가 나오게 위에서 비스듬히 찍으면 재료와 썬 모양까지 잘 읽어요.")}</li>
                     <li>{t("손글씨·책: 글자가 화면을 꽉 채우게, 그림자 없이 똑바로 찍어 주세요.")}</li>
                   </ul>
-                  <p className="text-[13px] text-muted">{t("AI가 사진 종류를 먼저 알아본 뒤, 적힌 글은 그대로 옮기고 요리 사진은 보이는 재료로 레시피를 짜요.")}{left(u)}</p>
+                  {!noAi && <p className="text-[13px] text-muted">{t("AI가 사진 종류를 먼저 알아본 뒤, 적힌 글은 그대로 옮기고 요리 사진은 보이는 재료로 레시피를 짜요.")}{left(u)}</p>}
                 </>
               )}
               {tab === "VIDEO" && (
@@ -263,10 +319,10 @@ export function ImportClient() {
                       <span className="text-muted">{(video.file.size / 1024 / 1024).toFixed(1)}MB{video.seconds !== null ? ` · ${clock(video.seconds)}` : ""}</span>
                     </p>
                   )}
-                  <HintInput value={hint} onChange={setHint} />
-                  <p className="text-[13px] text-muted">
+                  <HintInput value={hint} onChange={setHint} required={noAi} />
+                  {!noAi && <p className="text-[13px] text-muted">
                     {t("15분 · 300MB까지. 장면이 바뀌는 곳을 골라 보고, 영상 속 말을 받아 적어 분량과 순서를 맞춰요. 단계마다 영상의 몇 분 몇 초인지 표시해요. 다 읽은 영상은 바로 지워요.")}{left(uv)}
-                  </p>
+                  </p>}
                 </>
               )}
               {tab === "URL" && (
@@ -276,11 +332,12 @@ export function ImportClient() {
                   {videoLink && <HintInput value={hint} onChange={setHint} />}
                   <p className="text-[13px] text-muted">
                     {videoLink
-                      ? t("영상 링크예요. 영상은 내려받지 않고 제목·설명란·대표 장면만 읽어요. 설명란에 레시피 페이지 링크가 있으면 그 재료와 분량도 함께 읽어요.") + left(u)
+                      ? t("영상 링크예요. 영상은 내려받지 않고 제목·설명란·대표 장면만 읽어요. 설명란에 레시피 페이지 링크가 있으면 그 재료와 분량도 함께 읽어요.") + (noAi ? "" : left(u))
                       : t("웹페이지에 담긴 재료·분량·순서 정보만 읽어요. 사진은 가져오지 않고 원문 링크를 남겨요. 영상 공유 링크도 넣을 수 있어요.")}
                   </p>
                 </>
               )}
+              {ocrNote && <p className="rounded-[14px] bg-stone px-4 py-3 text-[14px]" role="status">{ocrNote}</p>}
               {tab === "TEXT" && (
                 <label className="block"><span className="mb-1 block text-[15px] font-bold">{t("레시피 글")}</span>
                   <textarea rows={10} value={text} onChange={(e) => setText(e.target.value)} placeholder={t("재료\n두부 1모\n된장 2큰술\n\n만드는 법\n1. 물을 끓여요")}
@@ -299,9 +356,9 @@ export function ImportClient() {
   );
 }
 
-function HintInput({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+function HintInput({ value, onChange, required }: { value: string; onChange: (v: string) => void; required?: boolean }) {
   return (
-    <label className="block"><span className="mb-1 block text-[15px] font-bold">{t("요리 이름(선택)")}</span>
+    <label className="block"><span className="mb-1 block text-[15px] font-bold">{required ? t("요리 이름") : t("요리 이름(선택)")}</span>
       <input className={inputCls} value={value} maxLength={60} onChange={(e) => onChange(e.target.value)} placeholder={t("알면 적어 주세요. 더 정확해져요 · 예: 김치찌개")} /></label>
   );
 }

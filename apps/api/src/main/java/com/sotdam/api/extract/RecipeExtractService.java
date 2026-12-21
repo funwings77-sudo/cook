@@ -111,20 +111,15 @@ public class RecipeExtractService {
         this.tmpRoot = Path.of(tmpDir).toAbsolutePath().normalize().resolve("sotdam-extract");
     }
 
-    private void requireAi(String what) {
-        if (!claude.enabled())
-            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "AI_UNAVAILABLE", "지금은 " + what + "으로 가져오기를 쓸 수 없어요. 레시피 글을 복사해 '글 붙여넣기'로 가져와 주세요");
-    }
-
     // ═════════════════════════ 사진 ═════════════════════════
 
     public ExtractDtos.JobView startPhotos(long uid, ExtractDtos.PhotoBody body, String lang) {
-        requireAi("사진");
         List<String> ids = body == null || body.uploadIds() == null ? List.of() : body.uploadIds().stream().filter(s -> s != null && !s.isBlank()).distinct().toList();
         if (ids.isEmpty()) throw ApiException.invalid("사진을 먼저 골라 주세요");
         if (ids.size() > MAX_PHOTOS) throw ApiException.invalid("사진은 한 번에 " + MAX_PHOTOS + "장까지 읽을 수 있어요");
         String mode = body.mode() == null || !MODES.contains(body.mode()) ? "AUTO" : body.mode();
         String hint = DraftBuilder.cut(body.dishHint(), 60);
+        if (!claude.enabled()) return startPhotosRules(uid, ids, mode, hint);
         List<StoredFile> files = new ArrayList<>();
         for (String id : ids) {
             StoredFile f = storage.requireOwned(id, uid, "IMPORT_IMAGE");
@@ -311,9 +306,6 @@ public class RecipeExtractService {
     // ═════════════════════════ 영상 ═════════════════════════
 
     public ExtractDtos.JobView startVideo(long uid, MultipartFile file, String hint, String lang) {
-        requireAi("영상");
-        if (!media.available())
-            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "AI_UNAVAILABLE", "지금은 영상으로 가져오기를 쓸 수 없어요. 완성된 요리나 레시피 사진으로 해 주세요");
         if (file == null || file.isEmpty()) throw ApiException.invalid("영상을 먼저 골라 주세요");
         if (file.getSize() > VIDEO_MAX_BYTES) throw ApiException.invalid("영상은 300MB까지 올릴 수 있어요");
         try (InputStream in = file.getInputStream()) {
@@ -321,6 +313,14 @@ public class RecipeExtractService {
         } catch (IOException e) {
             throw ApiException.invalid("영상을 읽을 수 없어요");
         }
+        if (!claude.enabled()) {
+            // AI 없이: 영상은 읽지 않는다(임시 파일은 요청이 끝나면 사라진다). 적은 요리 이름으로 솥담 레시피를 찾는다
+            String dish = dishNameOrThrow(hint, "영상");
+            return jobs.start(uid, "VIDEO", "솥담에서 같은 요리를 찾는 중", job -> fromSotdam(job, uid, dish, "VIDEO", "VIDEO", null, null, false,
+                    List.of("영상은 읽지 않고 바로 지웠어요(" + NO_AI + "). 적은 요리 이름으로 솥담 레시피를 찾아 초안을 만들었어요")), () -> {});
+        }
+        if (!media.available())
+            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "AI_UNAVAILABLE", "지금은 영상으로 가져오기를 쓸 수 없어요. 완성된 요리나 레시피 사진으로 해 주세요");
         usage.check(uid, AiUsageService.IMPORT_VIDEO);
         Path dir;
         Path video;
@@ -427,11 +427,11 @@ public class RecipeExtractService {
     // ═════════════════════════ 영상 링크 ═════════════════════════
 
     public ExtractDtos.JobView startLink(long uid, ExtractDtos.LinkBody body, String lang) {
-        requireAi("영상 링크");
         VideoLink.Parsed p = body == null ? null : VideoLink.parse(body.url());
         if (p == null) throw ApiException.invalid("영상 공유 링크가 아니에요. 레시피 웹페이지는 링크 가져오기로 읽어 주세요");
-        usage.check(uid, AiUsageService.IMPORT_IMAGE);
         String hint = DraftBuilder.cut(body.dishHint(), 60);
+        if (!claude.enabled()) return jobs.start(uid, "LINK", "영상 정보를 읽는 중", job -> runLinkRules(job, uid, p, hint), () -> {});
+        usage.check(uid, AiUsageService.IMPORT_IMAGE);
         return jobs.start(uid, "LINK", "영상 정보를 읽는 중", job -> runLink(job, uid, p, hint, lang), () -> {});
     }
 
@@ -619,6 +619,107 @@ public class RecipeExtractService {
                 7) 덜 익히면 위험한 재료(닭 · 돼지 · 다진 고기 · 달걀 · 조개)는 충분히 익었는지 보는 기준(속 색 · 중심 온도)을 cue 에 넣는다.
                 8) title 은 일반적인 요리 이름(가게 · 상표 · 사람 이름 없이), summary 한 줄, servings · minutes 정수, category, tips 최대 4개, confidence 는 정직하게.
                 """.formatted(evidence) + AiLang.instruction(lang);
+    }
+
+    // ═════════════════════════ AI 없이(규칙) ═════════════════════════
+    // AI 키가 없을 때의 길. 사진 · 영상 내용은 읽지 못하므로, 사용자가 적은 요리 이름으로 솥담의 같은 요리 레시피를 찾아 초안으로 준다.
+    // 영상 링크는 설명란에 연결된 레시피 페이지 → 설명란 글(규칙으로 재료 · 순서 나누기) → 솥담의 같은 요리 순서로 찾는다.
+    // AI 를 쓰지 않으니 사용 횟수는 세지 않는다. 지어낸 내용은 넣지 않고, 솥담 레시피에서 온 재료는 모두 '추정'으로 표시한다.
+
+    static final String NO_AI = "AI 없이 동작 중";
+
+    static String dishNameOrThrow(String hint, String what) {
+        String h = DraftBuilder.cut(hint, 60);
+        if (h.length() < 2)
+            throw ApiException.invalid("지금은 AI 없이 동작해요. " + what + " 내용은 읽지 못하니 요리 이름을 적어 주세요. 솥담의 같은 요리 레시피로 초안을 만들어요");
+        return h;
+    }
+
+    private ExtractDtos.JobView startPhotosRules(long uid, List<String> ids, String mode, String hint) {
+        if ("WRITTEN".equals(mode))
+            throw ApiException.invalid("지금은 AI 없이 동작해서 손글씨 · 책 사진의 글을 읽지 못해요. 글을 옮겨 적어 '글' 탭에 붙여 넣어 주세요");
+        String dish = dishNameOrThrow(hint, "사진");
+        for (String id : ids) storage.requireOwned(id, uid, "IMPORT_IMAGE");
+        return jobs.start(uid, "PHOTO", "솥담에서 같은 요리를 찾는 중", job -> fromSotdam(job, uid, dish, "PHOTO", "DISH", null, null, true,
+                List.of("사진 내용은 읽지 않았어요(" + NO_AI + "). 적은 요리 이름으로 솥담 레시피를 찾아 초안을 만들었어요")), () -> {});
+    }
+
+    /** 솥담의 같은 요리 레시피(잠기지 않은 것)로 초안. 없으면 안내와 함께 실패 */
+    ExtractDtos.Result fromSotdam(ExtractJobs.Job job, long uid, String dish, String source, String kind, String sourceUrl,
+                                  ExtractDtos.LinkInfo linkInfo, boolean canRetry, List<String> notes) {
+        job.stage("솥담에서 같은 요리를 찾는 중", 30);
+        List<ExtractDtos.Similar> similar = similar(uid, dish);
+        RecipeDtos.RecipeDetail base = null;
+        for (ExtractDtos.Similar s : similar) {
+            try {
+                RecipeDtos.RecipeDetail r = readTx.execute(tx -> recipes.detail(s.slug(), uid));
+                if (r != null && !r.locked() && r.ingredients() != null && !r.ingredients().isEmpty() && r.steps() != null && !r.steps().isEmpty()) { base = r; break; }
+            } catch (RuntimeException ignored) { /* 성인 전용 · 비공개 — 다음 후보 */ }
+        }
+        if (base == null)
+            throw ApiException.invalid("솥담에서 '" + dish + "' 레시피를 찾지 못했어요. 다른 이름으로 적거나, 레시피 글을 '글' 탭에 붙여 넣어 주세요");
+        job.stage("초안을 만드는 중", 70);
+        List<RecipeImporter.DraftIngredient> ings = base.ingredients().stream()
+                .map(i -> new RecipeImporter.DraftIngredient(i.name(), i.household(), i.grams(), i.note())).toList();
+        List<RecipeImporter.DraftStep> steps = base.steps().stream()
+                .map(s -> new RecipeImporter.DraftStep(s.order(), s.text(), s.timerSeconds())).toList();
+        RecipeImporter.Draft draft = new RecipeImporter.Draft(base.title(), base.summary(), base.servings() > 0 ? base.servings() : null,
+                base.minutes() > 0 ? base.minutes() : null, base.category(), base.country(), base.course(), ings, steps, null, sourceUrl);
+        List<ExtractDtos.IngredientMeta> im = ings.stream().map(i -> new ExtractDtos.IngredientMeta(i.name(), "ESTIMATED", null, null, null)).toList();
+        List<ExtractDtos.StepMeta> sm = steps.stream().map(s -> new ExtractDtos.StepMeta(s.order(), "ESTIMATED", null)).toList();
+        List<String> warnings = new ArrayList<>(notes);
+        warnings.add("솥담의 '" + base.title() + "' 레시피를 바탕으로 했어요. 실제 요리와 재료 · 분량이 다를 수 있으니 확인해 주세요");
+        warnings.add("개인용으로만 저장돼요(공개·판매 불가)");
+        int remaining = left(uid, "VIDEO".equals(source) ? AiUsageService.IMPORT_VIDEO : AiUsageService.IMPORT_IMAGE);
+        return new ExtractDtos.Result(draft, source, kind, 40, List.of(new ExtractDtos.Candidate(dish, 100, "직접 적은 요리 이름")), link(im), sm,
+                List.of(), List.of(), similar, warnings, null, linkInfo, canRetry, false, remaining, false, null, nutrition(draft));
+    }
+
+    /** 영상 링크(AI 없이): 설명란의 레시피 페이지 → 설명란 글 → 솥담의 같은 요리 */
+    private ExtractDtos.Result runLinkRules(ExtractJobs.Job job, long uid, VideoLink.Parsed p, String hint) {
+        job.stage("영상 제목과 설명란을 읽는 중", 10);
+        LinkMetadata.Meta meta = links.fetch(p);
+        RecipeImporter.Draft found = null;
+        String linkedUrl = null;
+        List<String> urls = VideoLink.recipeLinks(meta.description(), 3);
+        if (!urls.isEmpty()) {
+            job.stage("설명란의 레시피 링크를 읽는 중", 30);
+            for (String u : urls) {
+                try {
+                    RecipeImporter.Draft d = importer.fromUrl(u).draft();
+                    if (d != null && !d.ingredients().isEmpty()) { found = d; linkedUrl = u; break; }
+                } catch (Exception ignored) { /* 레시피가 없는 페이지 — 다음 링크 */ }
+            }
+        }
+        boolean fromDescription = false;
+        if (found == null && meta.hasDescription()) {
+            job.stage("설명란에서 재료와 순서를 나누는 중", 50);
+            try {
+                RecipeImporter.Draft d = importer.fromText(DraftBuilder.cut(meta.description(), 8000)).draft();
+                if (d != null && d.ingredients().size() >= 2) { found = d; fromDescription = true; }
+            } catch (Exception ignored) { /* 재료 목록이 없는 설명란 */ }
+        }
+        ExtractDtos.LinkInfo info = new ExtractDtos.LinkInfo(p.platform(), p.canonicalUrl(), meta.hasDescription(), linkedUrl, false);
+        if (found == null) {
+            String dish = hint.length() >= 2 ? hint : DraftBuilder.cut(meta.title(), 60);
+            if (dish.length() < 2)
+                throw ApiException.invalid("지금은 AI 없이 동작해요. 영상 설명에서 레시피를 찾지 못했으니 요리 이름을 적어 주세요");
+            return fromSotdam(job, uid, dish, "LINK", "LINK", p.canonicalUrl(), info, false,
+                    List.of("영상 설명란에 재료 목록이 없어 솥담의 같은 요리 레시피로 초안을 만들었어요(" + NO_AI + ")"));
+        }
+        String ev = fromDescription ? "DESCRIPTION" : "TEXT";
+        String title = fromDescription && !meta.title().isBlank() ? DraftBuilder.cut(meta.title(), 120) : found.title();
+        RecipeImporter.Draft draft = new RecipeImporter.Draft(title, found.summary(), found.servings(), found.minutes(), found.category(), found.country(),
+                found.course(), found.ingredients(), found.steps(), null, p.canonicalUrl());
+        List<ExtractDtos.IngredientMeta> im = draft.ingredients().stream().map(i -> new ExtractDtos.IngredientMeta(i.name(), ev, null, null, null)).toList();
+        List<ExtractDtos.StepMeta> sm = draft.steps().stream().map(s -> new ExtractDtos.StepMeta(s.order(), ev, null)).toList();
+        List<String> warnings = new ArrayList<>();
+        warnings.add(fromDescription ? "영상 설명란에 적힌 재료와 순서를 규칙으로 나눴어요" : "설명란에 연결된 레시피 페이지의 재료와 분량을 그대로 읽었어요");
+        warnings.add("AI 없이 읽어서 영상 장면은 보지 않았어요. 빠진 재료나 순서가 없는지 확인해 주세요");
+        warnings.add("영상은 내려받지 않고 공개된 제목 · 설명란만 읽었어요. 원본 링크를 함께 저장해요");
+        warnings.add("개인용으로만 저장돼요(공개·판매 불가)");
+        return new ExtractDtos.Result(draft, "LINK", "LINK", fromDescription ? 70 : 85, List.of(), link(im), sm, List.of(), List.of(),
+                similar(uid, title), warnings, null, info, false, false, left(uid, AiUsageService.IMPORT_IMAGE), false, null, nutrition(draft));
     }
 
     // ═════════════════════════ 공통 ═════════════════════════

@@ -177,6 +177,7 @@ export interface AiUsage {
   plan: string; pantryRecipe: { used: number; limit: number }; fermentHelp: { used: number; limit: number };
   import: { used: number; limit: number }; // 사진 · 영상 링크(월)
   importVideo?: { used: number; limit: number }; // 영상 파일(월)
+  aiReady?: boolean; // false 면 AI 없이 동작(사진 · 영상은 적은 요리 이름으로 솥담 레시피 초안)
 }
 
 // ───────── 커뮤니티(조리 인증·Q&A·전문가 상담·팔로우·신고) ─────────
