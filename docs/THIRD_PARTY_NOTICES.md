@@ -8,3 +8,12 @@
 - 솥담에서 이 구조를 옮긴 곳: `packages/shared/src/tokens.ts`(sd*), `apps/web/src/app/globals.css`(--sd-*), `apps/web/src/components/ui.tsx`(ActionButton), `apps/mobile/src/ui/theme.ts`(press). 규칙은 `docs/DESIGN.md` 13장.
 
 Apache License 2.0 전문: https://www.apache.org/licenses/LICENSE-2.0
+
+# 글꼴
+
+## Pretendard
+- 저장소: https://github.com/orioncactus/pretendard (npm `pretendard@1.3.9`)
+- 라이선스: SIL Open Font License 1.1 — Copyright (c) 2021 Kil Hyung-jin, with Reserved Font Name Pretendard
+- 쓰는 곳: 웹(가변 글꼴 dynamic-subset, `apps/web/src/app/layout.tsx`), 앱(정적 OTF 4벌, `apps/mobile/src/app/_layout.tsx`). 글꼴 파일은 고치지 않고 그대로 싣는다(이름 'Pretendard' 를 단 수정본을 배포하지 않음).
+
+SIL OFL 1.1 전문: https://openfontlicense.org/open-font-license-official-text/

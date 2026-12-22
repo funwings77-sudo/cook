@@ -58,7 +58,7 @@ export function RecipeBadges({ r }: { r: RecipeDetail }) {
         {r.course && <span className="rounded-full bg-stone px-3 py-0.5 text-[13px] font-semibold">{courseLabel[r.course]}</span>}
         {r.cookingMethod && r.cookingMethod !== "OTHER" && <span className="rounded-full bg-stone px-3 py-0.5 text-[13px] font-semibold">{cookingMethodLabel[r.cookingMethod]}</span>}
         {r.officialKcal
-          ? <span className="inline-flex items-center gap-1 rounded-full bg-ok-soft px-3 py-0.5 text-[13px] font-bold text-[#141414]" title={t("식품의약품안전처가 밝힌 1인분 열량이에요")}>{t("공식 열량 {n} kcal", { n: Math.round(r.officialKcal) })} <span className="font-semibold opacity-70">· {t("식약처")}</span></span>
+          ? <span className="inline-flex items-center gap-1 rounded-full bg-ok-soft px-3 py-0.5 text-[13px] font-bold text-[#18130a]" title={t("식품의약품안전처가 밝힌 1인분 열량이에요")}>{t("공식 열량 {n} kcal", { n: Math.round(r.officialKcal) })} <span className="font-semibold opacity-70">· {t("식약처")}</span></span>
           : estKcal ? <span className="inline-flex items-center gap-1 text-muted">{t("1인분 약 {n} kcal", { n: estKcal })} <EstimateTag /></span> : null}
         <DietBadges diets={r.diets} max={6} />
         {r.costPerServingKrw !== undefined && <CostText krw={r.costPerServingKrw} className="text-muted" />}

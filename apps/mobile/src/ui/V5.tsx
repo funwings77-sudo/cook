@@ -252,13 +252,13 @@ export function TimePill({ label, icon = "time-outline", tone = "sage", small }:
   const p = usePalette();
   const bg: ViewStyle =
     tone === "sage"
-      ? { backgroundColor: scrimCircle, borderWidth: 1, borderColor: "rgba(255,255,255,0.12)" }
+      ? { backgroundColor: scrimCircle, borderWidth: 1, borderColor: "rgba(236,225,209,0.12)" }
       : tone === "white"
         ? { backgroundColor: p.glassStrong }
         : tone === "accent"
           ? { backgroundColor: p.accent }
           : glass(p);
-  const fg = tone === "sage" ? "#ffffff" : tone === "accent" ? p.onAccent : p.text;
+  const fg = tone === "sage" ? p.text : tone === "accent" ? p.onAccent : p.text;
   return (
     <View style={[styles.pill, small && styles.pillSmall, bg]}>
       {icon ? <Ionicons name={icon} size={small ? 13 : 15} color={tone === "white" && icon.startsWith("star") ? p.gold : fg} /> : null}

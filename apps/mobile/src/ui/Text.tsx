@@ -5,26 +5,30 @@ import { fonts, usePalette } from "./theme";
 
 export type Variant = "brand" | "title" | "serif" | "h2" | "body" | "bodyBold" | "caption" | "button" | "cookStep" | "display" | "displaySoft" | "topTitle" | "number" | "eyebrow";
 
+/*
+ * 글자 단계(DESIGN §19, 웹과 같다): 큰 제목 28/700 · 중간 제목 24/700 · 작은 제목 20/600 · 본문 16/400(행간 24) · 보조 14/400 · 캡션 12/500.
+ * 자간은 한글 기준으로 아주 조금만 좁힌다(SF Pro 자간 표는 쓰지 않는다).
+ */
 const base: Record<Variant, TextStyle> = {
-  brand: { fontFamily: fonts.serif, fontSize: 30, lineHeight: 40 },
-  // v7 에디토리얼(DESIGN §15): 제목은 명조, 본문은 고딕
-  title: { fontFamily: fonts.serif, fontSize: 28, lineHeight: 34, letterSpacing: -0.6 },
-  serif: { fontFamily: fonts.serif, fontSize: 26, lineHeight: 36 },
-  h2: { fontFamily: fonts.serif, fontSize: 21, lineHeight: 28, letterSpacing: -0.4 },
+  brand: { fontFamily: fonts.bold, fontSize: 28, lineHeight: 36, letterSpacing: -0.4 },
+  title: { fontFamily: fonts.bold, fontSize: 28, lineHeight: 36, letterSpacing: -0.4 },
+  serif: { fontFamily: fonts.bold, fontSize: 24, lineHeight: 32, letterSpacing: -0.3 },
+  h2: { fontFamily: fonts.semibold, fontSize: 20, lineHeight: 28, letterSpacing: -0.2 },
   body: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 24 },
-  bodyBold: { fontFamily: fonts.bold, fontSize: 16, lineHeight: 24 },
-  caption: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 19 },
-  button: { fontFamily: fonts.bold, fontSize: 17, lineHeight: 24 },
-  cookStep: { fontFamily: fonts.heavy, fontSize: 28, lineHeight: 40, letterSpacing: -0.8 },
-  // 큰 제목·레시피 이름: 명조(잡지 표지 느낌)
-  display: { fontFamily: fonts.serif, fontSize: 32, lineHeight: 38, letterSpacing: -0.8 },
-  // 큰 제목 위 작은 머리말(eyebrow)
-  // v8(DESIGN §17): 머리말은 대문자·넓은 자간 없이 굵은 작은 글자
-  displaySoft: { fontFamily: fonts.medium, fontSize: 14, lineHeight: 20, letterSpacing: -0.2 },
-  eyebrow: { fontFamily: fonts.bold, fontSize: 13, lineHeight: 18, letterSpacing: -0.1 },
-  topTitle: { fontFamily: fonts.bold, fontSize: 18, lineHeight: 25, letterSpacing: -0.3 },
-  // 숫자 타일(조리 15분 등): 숫자 28px 800
-  number: { fontFamily: fonts.heavy, fontSize: 26, lineHeight: 32, letterSpacing: -0.6 },
+  bodyBold: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 24 },
+  caption: { fontFamily: fonts.medium, fontSize: 12, lineHeight: 18 },
+  button: { fontFamily: fonts.bold, fontSize: 16, lineHeight: 24 },
+  // 요리 모드 한 단계 문장: 멀리서도 읽히게 크게(25 이상)
+  cookStep: { fontFamily: fonts.bold, fontSize: 28, lineHeight: 40, letterSpacing: -0.4 },
+  // 큰 제목·레시피 이름
+  display: { fontFamily: fonts.bold, fontSize: 28, lineHeight: 36, letterSpacing: -0.4 },
+  // 큰 제목 위 보조 한 줄
+  displaySoft: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 21 },
+  // 작은 머리말
+  eyebrow: { fontFamily: fonts.semibold, fontSize: 12, lineHeight: 18 },
+  topTitle: { fontFamily: fonts.semibold, fontSize: 20, lineHeight: 28, letterSpacing: -0.2 },
+  // 숫자 타일(조리 15분 등)
+  number: { fontFamily: fonts.bold, fontSize: 24, lineHeight: 32, letterSpacing: -0.3 },
 };
 
 type Props = TextProps & { variant?: Variant; color?: string; center?: boolean };

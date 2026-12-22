@@ -4,7 +4,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Text } from "./Text";
 import { r5, size, press, usePalette } from "./theme";
 
-/** 분류 칩(v6.1, DESIGN.md 12.2): 선택 = orange 채움 흰 글자, 나머지 = 투명 + line 테두리 muted 글자. */
+/** 분류 칩(v9, DESIGN.md 18): 선택 = 호박 노랑 채움 + 짙은 갈색 글자, 나머지 = 먹색 면 + 옅은 테두리. */
 export const Chip = memo(function Chip({
   label,
   selected,
@@ -37,8 +37,8 @@ export const Chip = memo(function Chip({
       hitSlop={{ top: 5, bottom: 5 }}
       style={({ pressed }) => [
         styles.chip,
-        // v8(DESIGN §17): 고른 칩 = 코랄 주황 채움 + 흰 글자, 나머지 = 테두리 없는 면
-        selected ? { backgroundColor: p.accent, borderColor: p.accent, borderWidth: 1 } : { backgroundColor: p.surface2, borderColor: p.surface2, borderWidth: 1 },
+        // v9(DESIGN §18): 고른 칩 = 호박 노랑 채움 + 짙은 갈색 글자, 나머지 = 먹색 면 + 옅은 테두리
+        selected ? { backgroundColor: p.accent, borderColor: p.accent, borderWidth: 1 } : { backgroundColor: p.surface2, borderColor: p.line, borderWidth: 1 },
         press(pressed, "sm", 0.8),
       ]}
     >

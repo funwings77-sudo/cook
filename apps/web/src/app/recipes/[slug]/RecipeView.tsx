@@ -238,7 +238,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
       </header>
 
       {/* 사진 위로 올라오는 시트(DESIGN §17.5): 둥근 위 모서리 + 손잡이 */}
-      <div className="relative z-10 -mt-7 rounded-t-[30px] bg-[var(--sd-color-bg-layer-default)] px-5 pt-3">
+      <div className="relative z-10 -mt-7 rounded-t-[28px] bg-[var(--sd-color-bg-layer-default)] px-5 pt-3">
       <span aria-hidden className="mx-auto block h-1 w-10 rounded-full bg-[var(--sd-color-stroke-neutral-muted)]" />
       {wantText && (
         <p className="mt-3 flex flex-wrap items-center gap-x-2 text-[13px] text-muted" aria-live="polite">
@@ -401,7 +401,8 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
         <ol className="mt-3 space-y-2.5">
           {steps.map((s, i) => (
             <li key={s.order}>
-              <Link href={`/recipes/${r.slug}/cook?step=${s.order}`} aria-label={t("{n}단계부터 요리 모드로 보기", { n: s.order })} className="card flex items-center gap-3 border-transparent p-3.5 pr-4">
+              <Link href={`/recipes/${r.slug}/cook?step=${s.order}`} aria-label={t("{n}단계부터 요리 모드로 보기", { n: s.order })} className="card flex items-start gap-3 border-transparent p-4">
+                <span aria-hidden className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--sd-color-bg-brand-weak)] text-[13px] font-bold tabular-nums text-[var(--gold)]">{s.order}</span>
                 {s.imageUrl && <span className="h-14 w-14 shrink-0 overflow-hidden rounded-full"><Cover src={s.imageUrl} alt="" category={r.category} iconSize={20} /></span>}
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] leading-relaxed">{s.text}</span>
@@ -409,7 +410,6 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
                   {s.timerSeconds ? <span className="accent-soft mt-1.5 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-bold"><ClockIcon size={12} /> {s.timerLabel ? `${s.timerLabel} ` : ""}{minutesText(Math.max(1, Math.round(s.timerSeconds / 60)))}</span> : null}
                   {s.safety.length > 0 && <span className="mt-1.5 flex items-center gap-1.5 text-[13px] font-semibold"><span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-tomato" />{s.safety.map((tag) => safetyLabel[tag]).join(" ")}</span>}
                 </span>
-                <span aria-hidden className="shrink-0 self-center text-[30px] font-bold leading-none tabular-nums tracking-[-0.04em] text-[var(--sd-color-fg-neutral-subtle)]">{String(s.order).padStart(2, "0")}</span>
               </Link>
             </li>
           ))}
@@ -580,9 +580,9 @@ function OriginalPanel({ original: o, publicDomain }: { original: NonNullable<Re
 }
 
 /** 행동 알약(어두운 면) */
-const infoPill = "flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[var(--sd-color-bg-layer-floating)] px-3.5 font-semibold text-fg [&_dt]:text-muted";
+const infoPill = "flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-sd-stroke bg-[var(--sd-color-bg-neutral-weak)] px-3.5 font-semibold text-fg [&_dt]:text-muted";
 
-/** 만든 사람 옆 흰 알약 '+ 팔로우'(DESIGN §17.5). 로그인 안 했으면 로그인 화면으로 */
+/** 만든 사람 옆 크림 알약 '+ 팔로우'(DESIGN §18.5). 로그인 안 했으면 로그인 화면으로 */
 function FollowPill({ creatorId }: { creatorId: number }) {
   const { user } = useAuth();
   const router = useRouter();
@@ -604,7 +604,7 @@ function FollowPill({ creatorId }: { creatorId: number }) {
   }
   return (
     <button type="button" onClick={toggle} disabled={busy} aria-pressed={following} className="group flex min-h-12 shrink-0 items-center">
-      <span className={`sd-press-inner inline-flex h-10 items-center gap-1 rounded-full px-4 text-[14px] font-bold ${following ? "bg-[var(--sd-color-bg-neutral-weak)] text-fg" : "bg-white text-[#141414]"}`}>
+      <span className={`sd-press-inner inline-flex h-10 items-center gap-1 rounded-full px-4 text-[14px] font-bold ${following ? "bg-[var(--sd-color-bg-neutral-weak)] text-fg" : "bg-sd-brand-solid text-sd-fg-on-brand"}`}>
         {following ? t("팔로잉") : <><PlusIcon size={15} strokeWidth={2.4} /> {t("팔로우")}</>}
       </span>
     </button>
@@ -733,7 +733,7 @@ function Similar({ recipeId }: { recipeId: number }) {
 /** 상세 화면 아래 고정 막대: 위 가는 선 + 바탕색 면(높이 72) */
 function BottomActionBar({ r, servings, href, label, saved, onToggleSave }: { r: RecipeDetail; servings: number; href: string; label: string; saved: boolean; onToggleSave: () => void }) {
   return (
-    <div className="in-col fixed bottom-0 z-30 border-t border-sd-stroke bg-sd-layer" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+    <div className="in-col fixed bottom-0 z-30 rounded-t-[24px] border-t border-sd-stroke bg-[var(--sd-color-bg-layer-floating)]" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
       <div className="flex h-[72px] items-center gap-3 px-5">
         <button type="button" onClick={onToggleSave} aria-pressed={saved} aria-label={saved ? t("{title} 저장 빼기", { title: r.title }) : t("{title} 저장하기", { title: r.title })}
           className={`sd-press-icon -ml-3 flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${saved ? "text-sd-fg-brand" : "text-sd-fg-muted"}`}>
@@ -744,7 +744,7 @@ function BottomActionBar({ r, servings, href, label, saved, onToggleSave }: { r:
           <p className="truncate text-t6 font-bold">{r.minutesEstimated ? t("약") + " " : ""}{minutesText(r.minutes)}</p>
           <p className="truncate text-t3 text-sd-fg-subtle">{t("{n}인분", { n: servings })} · {level(r.level)}</p>
         </div>
-        <Link href={href} className={buttonCls("brandSolid", "medium", "shrink-0 rounded-r2 px-5 text-t5")}>
+        <Link href={href} className={buttonCls("brandSolid", "medium", "shrink-0 px-6 text-t5")}>
           <PlayIcon size={16} /> {label}
         </Link>
       </div>

@@ -15,8 +15,6 @@ const tabs = [
   { href: "/me/recipes/new", label: tk("가져오기"), Icon: ImportIcon },
   { href: "/me", label: tk("나"), Icon: UserIcon },
 ] as const;
-/** 가운데 솟은 주황 원 칸(냉장고털기) */
-const CENTER = 2;
 /** 자주 쓰는 것 — 홈 '바로 가기' 줄과 '나' 화면 목록에서 연다 */
 const daily = [
   { href: "/shopping", label: tk("장보기"), emoji: "🛒" },
@@ -51,9 +49,8 @@ export const isCookMode = (path: string | null) => !!path && /^\/recipes\/[^/]+\
 export const isFocusMode = (path: string | null) => isCookMode(path) || (!!path && path.startsWith("/checkout"));
 
 /**
- * 떠 있는 하단 탭(DESIGN §17.3): 숯색 알약 막대(높이 68) 안 5칸(홈·찾기·냉장고털기·가져오기·나).
- * 가운데(냉장고털기)는 막대 위로 살짝 솟은 코랄 주황 원 — 아이콘과 글자가 원 안에 흰색으로 들어간다.
- * 나머지 칸: 고르면 흰 아이콘 + 굵은 글자, 아니면 옅은 회색. 식단은 '나' 화면의 내 부엌에서 연다.
+ * 떠 있는 하단 탭(DESIGN §18.3): 먹색 알약 막대(높이 64, 옅은 테두리) 안 5칸(홈·찾기·냉장고털기·가져오기·나).
+ * 고른 칸은 호박 노랑 알약으로 채우고 짙은 갈색 아이콘 + 굵은 글자, 나머지는 옅은 크림색. 식단은 '나' 화면의 내 부엌에서 연다.
  */
 export function Nav() {
   const path = usePathname() ?? "/";
@@ -65,29 +62,18 @@ export function Nav() {
 
   return (
     <nav aria-label={t("주요 메뉴")} className="in-col pointer-events-none fixed bottom-3 z-40 px-4" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
-      <div className="shadow-tab pointer-events-auto grid h-[68px] grid-cols-5 items-center rounded-full border border-line bg-[var(--sd-color-bg-layer-floating)] px-1.5">
-        {tabs.map(({ href, label, Icon }, i) => {
+      <div className="shadow-tab pointer-events-auto grid h-16 grid-cols-5 items-center gap-0.5 rounded-full border border-[var(--sd-color-stroke-neutral-muted)] bg-[var(--sd-color-bg-neutral-weak-pressed)] px-1.5">
+        {tabs.map(({ href, label, Icon }) => {
           // '나'(/me) 아래의 가져오기 화면에서는 '가져오기'만 켠다
           const on = (active(path, href) && !(href === "/me" && active(path, "/me/recipes/new"))) || (href === "/kitchen/cook-now" && path === "/fridge");
           const badge = href === "/me" && unread > 0;
           const aria = badge ? (unread > 99 ? t("{label}, 안 읽은 알림 99개 넘게", { label: t(label) }) : t("{label}, 안 읽은 알림 {n}개", { label: t(label), n: unread })) : undefined;
-          if (i === CENTER) {
-            return (
-              <Link key={href} href={href} aria-current={on ? "page" : undefined} aria-label={aria}
-                className="sd-press-sm relative flex h-14 items-center justify-center">
-                <span className={`-mt-5 flex h-[66px] w-[66px] flex-col items-center justify-center gap-0.5 rounded-full bg-sd-brand-solid text-white shadow-[0_8px_22px_rgba(255,106,61,0.45)] ring-4 ring-[var(--sd-color-bg-layer-default)] ${on ? "outline-2 outline-offset-2 outline-white/70" : ""}`}>
-                  <Icon size={22} strokeWidth={2.3} />
-                  <span className="whitespace-nowrap text-[10px] font-bold leading-none tracking-[-0.03em]">{t(label)}</span>
-                </span>
-              </Link>
-            );
-          }
           return (
             <Link key={href} href={href} aria-current={on ? "page" : undefined} aria-label={aria}
-              className={`sd-press-sm relative flex h-14 flex-col items-center justify-center gap-1 rounded-full ${on ? "text-fg" : "text-muted hover:text-fg"}`}>
-              <Icon size={23} strokeWidth={on ? 2.3 : 1.8} />
+              className={`sd-press-sm relative flex h-[52px] flex-col items-center justify-center gap-1 rounded-full ${on ? "bg-sd-brand-solid text-sd-fg-on-brand" : "text-sd-fg-muted hover:text-fg"}`}>
+              <Icon size={21} strokeWidth={on ? 2.3 : 1.8} />
               <span className={`whitespace-nowrap text-[11px] leading-none tracking-[-0.02em] ${on ? "font-bold" : "font-medium"}`}>{t(label)}</span>
-              {badge && <span aria-hidden className="absolute right-[26%] top-2 h-2.5 w-2.5 rounded-full bg-sage ring-2 ring-[var(--sd-color-bg-layer-floating)]" />}
+              {badge && <span aria-hidden className={`absolute right-[24%] top-1.5 h-2.5 w-2.5 rounded-full ring-2 ${on ? "bg-[var(--sd-color-fg-on-brand-solid)] ring-[var(--sd-color-bg-brand-solid)]" : "bg-sage ring-[var(--sd-color-bg-neutral-weak-pressed)]"}`} />}
             </Link>
           );
         })}

@@ -84,18 +84,18 @@ const dark: Palette = {
   faint: ember.faint,
   line: ember.line,
   divider: ember.line,
-  // 선택된 재료 칩 등 '켜짐' 면: 따뜻한 짙은 주황 갈색 + 크림 글자
-  olive: "#5a2a1c",
+  // 선택된 재료 칩 등 '켜짐' 면: 짙은 호박 갈색 + 크림 글자
+  olive: "#4d3a0a",
   onOlive: ember.text,
   saffron: ember.accent,
   tomato: ember.tomato,
-  // 선택된 칩·잠금 배지: v6.1은 orange 채움 + 흰 글자
+  // 선택된 칩·잠금 배지: v9는 호박 노랑 채움 + 짙은 갈색 글자
   primaryBg: ember.accent,
   primaryText: ember.onAccent,
   // 분류 자리표시 타일: 어두운 따뜻한 톤(빈 회색 칸 금지)
-  tileCream: "#262626",
-  tileButter: "#2b2622",
-  tileSage: "#232623",
+  tileCream: "#2f291f",
+  tileButter: "#33291a",
+  tileSage: "#262619",
   tileText: ember.text,
   photo: ember.photoPlaceholder,
   dark: true,
@@ -108,9 +108,9 @@ export const cookPalette: Palette = {
   bgTop: color.cookBg,
   bgBottom: color.cookBg,
   surface: color.cookCard,
-  surface2: "#202622",
+  surface2: "#2f291f",
   glass: color.cookCard,
-  glassStrong: "#202622",
+  glassStrong: "#2f291f",
   glassLine: color.cookLine,
   line: color.cookLine,
   divider: color.cookLine,
@@ -125,7 +125,7 @@ export function usePalette(): Palette {
   return dark;
 }
 
-/** 앱 바탕: 숯색 위 #141414 → 아래 #0f0f0f(못 그리면 단색). 이름은 v5 그대로. */
+/** 앱 바탕: 먹색 위 #18130a → 아래 #140f07(못 그리면 단색). 이름은 v5 그대로. */
 export function skyBg(p: Palette): ViewStyle {
   return { backgroundColor: p.bg, backgroundImage: `linear-gradient(180deg, ${p.bgTop} 0%, ${p.bgBottom} 100%)` };
 }
@@ -136,29 +136,32 @@ export function glass(p: Palette, strong?: boolean): ViewStyle {
 }
 
 /** 사진 위 반투명 검정 원(뒤로·공유·저장, 시간 알약). */
-export const scrimCircle = "rgba(10,10,10,0.55)";
+export const scrimCircle = "rgba(18,14,6,0.7)";
 
 /** 사진 아래쪽 어두운 그라데이션(글자를 올리는 자리). */
 export function heroFade(strength: "soft" | "strong" = "strong"): ViewStyle {
   return {
     backgroundImage:
       strength === "strong"
-        ? "linear-gradient(180deg, rgba(20,20,20,0) 0%, rgba(20,20,20,0.55) 45%, rgba(20,20,20,0.92) 80%, #141414 100%)"
-        : "linear-gradient(180deg, rgba(20,20,20,0) 0%, rgba(20,20,20,0.6) 60%, rgba(20,20,20,0.9) 100%)",
+        ? "linear-gradient(180deg, rgba(24,19,10,0) 0%, rgba(24,19,10,0.55) 45%, rgba(24,19,10,0.92) 80%, #18130a 100%)"
+        : "linear-gradient(180deg, rgba(18,14,6,0) 0%, rgba(18,14,6,0.6) 60%, rgba(18,14,6,0.92) 100%)",
   };
 }
 
-/** 모서리(v6.1): 큰 카드 22 · 목록 카드 18 · 알약 999 · 원형 버튼 44(+여백으로 48) */
-export const r5 = { card: 22, small: 18, pill: 999, circle: 44 } as const;
+/** 모서리(v9, DESIGN §18): 큰 카드 24 · 목록 카드 20 · 알약 999 · 원형 버튼 44(+여백으로 48) */
+export const r5 = { card: 24, small: 20, pill: 999, circle: 44 } as const;
 
-/** 글꼴 패밀리(Android는 굵기별 파일 이름으로 지정해야 한다). */
+/**
+ * 글꼴 패밀리(DESIGN §19): 웹과 같은 Pretendard. Android는 굵기별 파일 이름으로 지정해야 한다.
+ * 굵기는 400 · 500 · 600 · 700 네 단계만 — 예전 이름 heavy · serif 는 700(Bold)로 그린다.
+ */
 export const fonts = {
-  regular: "NotoSansKR_400Regular",
-  medium: "NotoSansKR_500Medium",
-  bold: "NotoSansKR_700Bold",
-  heavy: "NotoSansKR_800ExtraBold",
-  // v8(DESIGN §17): 제목도 굵은 고딕. 예전 이름 serif 를 쓰는 곳이 그대로 따라온다
-  serif: "NotoSansKR_800ExtraBold",
+  regular: "Pretendard-Regular",
+  medium: "Pretendard-Medium",
+  semibold: "Pretendard-SemiBold",
+  bold: "Pretendard-Bold",
+  heavy: "Pretendard-Bold",
+  serif: "Pretendard-Bold",
 } as const;
 
 /** 카드 그림자: 어두운 바탕에서는 아주 옅게만(테두리가 면을 나눈다). */

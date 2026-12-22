@@ -222,8 +222,8 @@ export const RecipeHeroCard = memo(function RecipeHeroCard({ r, width }: { r: Re
 });
 
 /**
- * 넓은 레시피 카드(v8 홈 '인기 레시피', DESIGN §17.4): 숯색 면(모서리 26, 높이 188) 오른쪽에 음식 사진이 왼쪽으로 스며든다.
- * 왼쪽 위 = 주황 원 하트(저장) + 굵은 제목, 오른쪽 위 = 흰 원 화살표, 왼쪽 아래 = 시간 알약.
+ * 넓은 레시피 카드(v9 홈 '인기 레시피', DESIGN §18.4): 사진이 카드 전체(모서리 24, 높이 224)를 채우고 아래 먹색 그라데이션 위에 글자.
+ * 왼쪽 위 = 시간 알약, 오른쪽 위 = 반투명 원 하트(저장), 아래 = 머리말 · 제목, 오른쪽 아래 = 호박 노랑 원 화살표.
  */
 export const WideRecipeCard = memo(function WideRecipeCard({ r, label }: { r: RecipeCard; label?: string }) {
   const p = usePalette();
@@ -240,18 +240,18 @@ export const WideRecipeCard = memo(function WideRecipeCard({ r, label }: { r: Re
         <View style={styles.wideImg}>
           <Cover uri={r.coverUrl} category={r.category} dish={r} style={StyleSheet.absoluteFill} placeholderColor={dominant(r)} />
         </View>
-        <View pointerEvents="none" style={[styles.wideFade, { backgroundImage: `linear-gradient(90deg, ${p.surface} 0%, rgba(31,31,31,0) 100%)` }]} />
+        <View pointerEvents="none" style={[styles.wideFade, { backgroundImage: "linear-gradient(0deg, #120e06 0%, rgba(18,14,6,0.45) 50%, rgba(18,14,6,0) 100%)" }]} />
         <View pointerEvents="none" style={styles.wideTitle}>
           {label ? <Text variant="eyebrow" color={p.gold}>{label}</Text> : null}
-          <Text variant="bodyBold" color="#ffffff" numberOfLines={2} style={styles.wideTitleText}>{r.title}</Text>
+          <Text variant="bodyBold" color={p.text} numberOfLines={2} style={styles.wideTitleText}>{r.title}</Text>
         </View>
-        <View pointerEvents="none" style={styles.wideArrow}>
-          <Ionicons name="arrow-up-outline" size={18} color="#141414" style={{ transform: [{ rotate: "45deg" }] }} />
+        <View pointerEvents="none" style={[styles.wideArrow, { backgroundColor: p.accent }]}>
+          <Ionicons name="arrow-up-outline" size={18} color={p.onAccent} style={{ transform: [{ rotate: "45deg" }] }} />
         </View>
         <View pointerEvents="none" style={styles.wideBottom}>
           <View style={styles.wideTime}>
-            <Ionicons name="time-outline" size={14} color="#ffffff" />
-            <Text variant="caption" color="#ffffff" style={{ fontFamily: fonts.bold }}>{minutesLabel(r.minutes)}</Text>
+            <Ionicons name="time-outline" size={14} color={p.gold} />
+            <Text variant="caption" color={p.text} style={{ fontFamily: fonts.bold }}>{minutesLabel(r.minutes)}</Text>
           </View>
           {r.access !== "FREE" ? (
             <View style={styles.wideTime}>
@@ -269,8 +269,8 @@ export const WideRecipeCard = memo(function WideRecipeCard({ r, label }: { r: Re
         accessibilityLabel={saved ? t("{title} 저장 빼기", { title: r.title }) : t("{title} 저장하기", { title: r.title })}
         style={({ pressed }) => [styles.wideHeartHit, press(pressed, "icon")]}
       >
-        <View style={[styles.wideHeart, { backgroundColor: p.accent }]}>
-          <Ionicons name={saved ? "heart" : "heart-outline"} size={17} color="#ffffff" />
+        <View style={styles.wideHeart}>
+          <Ionicons name={saved ? "heart" : "heart-outline"} size={18} color={saved ? p.accent : p.text} />
         </View>
       </Pressable>
     </View>
@@ -374,16 +374,16 @@ export const AdCardView = memo(function AdCardView({ ad }: { ad: AdSlot }) {
 });
 
 const styles = StyleSheet.create({
-  wide: { height: 188, borderRadius: 26, overflow: "hidden" },
-  wideImg: { position: "absolute", top: 0, bottom: 0, right: 0, width: "62%" },
-  wideFade: { position: "absolute", top: 0, bottom: 0, left: "38%", width: "34%" },
-  wideTitle: { position: "absolute", left: 68, right: 64, top: 20, gap: 2 },
-  wideTitleText: { fontSize: 18, lineHeight: 24, fontFamily: fonts.heavy, letterSpacing: -0.5, textShadowColor: "rgba(0,0,0,0.5)", textShadowRadius: 8 },
-  wideArrow: { position: "absolute", right: 16, top: 16, width: 40, height: 40, borderRadius: 20, backgroundColor: "#ffffff", alignItems: "center", justifyContent: "center" },
-  wideBottom: { position: "absolute", left: 16, bottom: 16, flexDirection: "row", alignItems: "center", gap: 8 },
-  wideTime: { flexDirection: "row", alignItems: "center", gap: 5, height: 32, paddingHorizontal: 12, borderRadius: 16, backgroundColor: "rgba(20,20,20,0.72)" },
-  wideHeartHit: { position: "absolute", left: 10, top: 10, width: 48, height: 48, alignItems: "center", justifyContent: "center" },
-  wideHeart: { width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center" },
+  wide: { height: 224, borderRadius: 24, overflow: "hidden" },
+  wideImg: { position: "absolute", top: 0, bottom: 0, right: 0, left: 0 },
+  wideFade: { position: "absolute", top: 0, bottom: 0, left: 0, right: 0 },
+  wideTitle: { position: "absolute", left: 20, right: 76, bottom: 20, gap: 4 },
+  wideTitleText: { fontSize: 21, lineHeight: 27, fontFamily: fonts.bold, letterSpacing: -0.4, textShadowColor: "rgba(0,0,0,0.5)", textShadowRadius: 8 },
+  wideArrow: { position: "absolute", right: 18, bottom: 20, width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" },
+  wideBottom: { position: "absolute", left: 12, top: 12, flexDirection: "row", alignItems: "center", gap: 6 },
+  wideTime: { flexDirection: "row", alignItems: "center", gap: 5, height: 32, paddingHorizontal: 12, borderRadius: 16, backgroundColor: "rgba(18,14,6,0.8)" },
+  wideHeartHit: { position: "absolute", right: 6, top: 6, width: 48, height: 48, alignItems: "center", justifyContent: "center" },
+  wideHeart: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(18,14,6,0.8)" },
   card: { flex: 1 },
   press: { gap: 0 },
   title: { fontFamily: fonts.serif, fontSize: 17, lineHeight: 22, letterSpacing: -0.3 },

@@ -158,13 +158,13 @@ function Tier({ id, title, emoji, list, onAddShopping, empty, collapsible }: {
 
 /** READY = 바로 가능(초록) · ALMOST = N개만 사면(주황 옅게) · SHOPPING = 장보기 */
 function TierBadge({ c }: { c: CookableRecipe }) {
-  if (c.tier === "READY") return <span className="shrink-0 rounded-full bg-ok-soft px-2 py-0.5 text-[11px] font-bold text-[#141414]">{t("바로 가능")}</span>;
+  if (c.tier === "READY") return <span className="shrink-0 rounded-full bg-ok-soft px-2 py-0.5 text-[11px] font-bold text-[#18130a]">{t("바로 가능")}</span>;
   if (c.tier === "ALMOST") return <span className="accent-soft shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold">{t("{n}개만 사면", { n: c.counts.missing })}</span>;
   return <span className="shrink-0 rounded-full border border-line px-2 py-0.5 text-[11px] font-bold text-muted">{t("장보기")}</span>;
 }
 
 function Badge({ children, tone = "plain" }: { children: React.ReactNode; tone?: "plain" | "warn" | "sage" }) {
-  const cls = tone === "warn" ? "accent-soft" : tone === "sage" ? "bg-ok-soft text-[#141414]" : "bg-glass-strong ring-1 ring-line";
+  const cls = tone === "warn" ? "accent-soft" : tone === "sage" ? "bg-ok-soft text-[#18130a]" : "bg-glass-strong ring-1 ring-line";
   return <span className={`inline-flex min-h-6 items-center rounded-full px-2 text-[11px] font-bold ${cls}`}>{children}</span>;
 }
 

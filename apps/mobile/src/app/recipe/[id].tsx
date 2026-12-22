@@ -492,6 +492,9 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
               accessibilityLabel={`${t("{n}단계", { n: s.order })}. ${s.text}${s.timerSeconds ? `. ${t("타이머 {time}", { time: minutesLabel(Math.max(1, Math.round(s.timerSeconds / 60))) })}` : ""}. ${t("눌러서 요리 모드로")}`}
               style={({ pressed }) => [styles.stepCard, { backgroundColor: p.surface }, { opacity: pressed ? 0.8 : 1 }]}
             >
+              <View style={[styles.stepDot, { backgroundColor: p.accentSoft }]}>
+                <Text style={[styles.stepNum, { color: p.gold }]}>{s.order}</Text>
+              </View>
               {s.imageUrl ? <Cover uri={s.imageUrl} category={r.category} style={styles.stepImg} rounded={28} /> : null}
               <View style={{ flex: 1, gap: 4 }}>
                 <Text variant="body">{s.text}</Text>
@@ -509,7 +512,6 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
                   <SoftBadge label={`${s.timerLabel ? `${s.timerLabel} ` : ""}${minutesLabel(Math.max(1, Math.round(s.timerSeconds / 60)))}`} icon="timer-outline" />
                 ) : null}
               </View>
-              <Text style={[styles.stepNum, { color: p.faint }]}>{String(s.order).padStart(2, "0")}</Text>
             </Pressable>
           ))}
           {r.locked ? (
@@ -810,8 +812,9 @@ const styles = StyleSheet.create({
   ingMain: { flex: 1, flexDirection: "row", alignItems: "center", gap: 10, minHeight: size.touchMin, paddingVertical: 6 },
   sponsor: { flexDirection: "row", alignItems: "center", gap: 8, borderRadius: r5.pill, paddingHorizontal: 12, paddingVertical: 8, marginLeft: 46, marginBottom: 8 },
   adTag: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 6 },
-  stepCard: { flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 22, padding: 14, paddingRight: 16, minHeight: 72 },
-  stepNum: { fontFamily: fonts.bold, fontSize: 30, lineHeight: 36, letterSpacing: -1 },
+  stepCard: { flexDirection: "row", alignItems: "flex-start", gap: 12, borderRadius: 24, padding: 16, minHeight: 72 },
+  stepDot: { width: 28, height: 28, borderRadius: 14, alignItems: "center", justifyContent: "center", marginTop: 1 },
+  stepNum: { fontFamily: fonts.bold, fontSize: 13, lineHeight: 17 },
   stepImg: { width: 56, height: 56 },
   tipCard: { flexDirection: "row", gap: 12, borderRadius: r5.small, padding: 16, alignItems: "flex-start" },
   tipImg: { width: 64, height: 64 },
@@ -861,9 +864,9 @@ function FollowPill({ creatorId }: { creatorId: number }) {
   return (
     <Pressable onPress={toggle} disabled={busy} accessibilityRole="button" accessibilityState={{ selected: following }} hitSlop={4}
       style={({ pressed }) => [{ marginLeft: "auto" }, press(pressed, "sm")]}>
-      <View style={[styles.follow, { backgroundColor: following ? p.surface2 : "#ffffff" }]}>
-        {!following ? <Ionicons name="add" size={16} color="#141414" /> : null}
-        <Text variant="bodyBold" color={following ? p.text : "#141414"} style={{ fontSize: 14 }}>{following ? t("팔로잉") : t("팔로우")}</Text>
+      <View style={[styles.follow, { backgroundColor: following ? p.surface2 : p.accent }]}>
+        {!following ? <Ionicons name="add" size={16} color={p.onAccent} /> : null}
+        <Text variant="bodyBold" color={following ? p.text : p.onAccent} style={{ fontSize: 14 }}>{following ? t("팔로잉") : t("팔로우")}</Text>
       </View>
     </Pressable>
   );

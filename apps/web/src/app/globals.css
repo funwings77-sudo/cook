@@ -55,59 +55,59 @@
   --sd-font-size-t5: 1rem; --sd-font-size-t6: 1.125rem; --sd-font-size-t7: 1.25rem; --sd-font-size-t8: 1.375rem;
   --sd-font-size-t9: 1.5rem; --sd-font-size-t10: 1.625rem; --sd-font-size-t11: 1.75rem; --sd-font-size-t12: 2rem;
   --sd-font-size-t13: 2.5rem; --sd-font-size-t14: 3rem;
-  --sd-font-weight-regular: 400; --sd-font-weight-medium: 500; --sd-font-weight-bold: 700; --sd-font-weight-heavy: 800;
+  --sd-font-weight-regular: 400; --sd-font-weight-medium: 500; --sd-font-weight-semibold: 600; --sd-font-weight-bold: 700; --sd-font-weight-heavy: 700;
 
   --sd-shadow-s1: 0 1px 4px rgba(0, 0, 0, 0.5);
   --sd-shadow-s2: 0 2px 10px rgba(0, 0, 0, 0.68);
   --sd-shadow-s3: 0 4px 16px rgba(0, 0, 0, 0.8);
 
   /* ── 2층 의미 색(솥담 ember) ── */
-  /* v7.1 럭스(DESIGN §16): 더 깊은 따뜻한 검정 + 아이보리 글자 + 샴페인 금빛 디테일 */
-  --sd-color-bg-layer-basement: #070707;
-  --sd-color-bg-layer-default: #141414;
-  --sd-color-bg-layer-default-bottom: #0f0f0f;
-  --sd-color-bg-layer-floating: #1f1f1f;
-  --sd-color-bg-layer-floating-pressed: #2a2a2a;
-  --sd-color-bg-neutral-weak: #2a2a2a;
-  --sd-color-bg-neutral-weak-pressed: #353535;
-  --sd-color-bg-neutral-solid: #ffffff;
-  --sd-color-bg-neutral-solid-pressed: #e2e2e2;
-  --sd-color-bg-brand-solid: #ff6a3d;
-  --sd-color-bg-brand-solid-pressed: #e8572c;
-  --sd-color-bg-brand-weak: rgba(255, 106, 61, 0.14);
-  --sd-color-bg-brand-weak-pressed: rgba(255, 106, 61, 0.24);
+  /* v9(DESIGN §18): 따뜻한 먹색 면 + 크림 글자 + 호박 노랑 강조(값은 tokens.ts 의 sdColor 와 같다) */
+  --sd-color-bg-layer-basement: #120e06;
+  --sd-color-bg-layer-default: #18130a;
+  --sd-color-bg-layer-default-bottom: #140f07;
+  --sd-color-bg-layer-floating: #241f15;
+  --sd-color-bg-layer-floating-pressed: #2f291f;
+  --sd-color-bg-neutral-weak: #2f291f;
+  --sd-color-bg-neutral-weak-pressed: #3a3429;
+  --sd-color-bg-neutral-solid: #ece1d1;
+  --sd-color-bg-neutral-solid-pressed: #d4c5ad;
+  --sd-color-bg-brand-solid: #f5b71e;
+  --sd-color-bg-brand-solid-pressed: #e0a50f;
+  --sd-color-bg-brand-weak: rgba(245, 183, 30, 0.14);
+  --sd-color-bg-brand-weak-pressed: rgba(245, 183, 30, 0.24);
   --sd-color-bg-positive-weak: rgba(143, 176, 124, 0.16);
   --sd-color-bg-warning-weak: rgba(245, 165, 36, 0.16);
   --sd-color-bg-safety-weak: rgba(255, 107, 74, 0.14);
-  --sd-color-bg-disabled: #262626;
+  --sd-color-bg-disabled: #2f291f;
   --sd-color-bg-overlay: rgba(0, 0, 0, 0.6);
-  --sd-color-bg-on-photo: rgba(10, 10, 10, 0.45);
-  --sd-color-bg-transparent-pressed: rgba(255, 255, 255, 0.06);
+  --sd-color-bg-on-photo: rgba(18, 14, 6, 0.6);
+  --sd-color-bg-transparent-pressed: rgba(236, 225, 209, 0.06);
 
-  --sd-color-fg-neutral: #f5f5f5;
-  --sd-color-fg-neutral-muted: #a6a6a6;
-  --sd-color-fg-neutral-subtle: #7d7d7d;
-  --sd-color-fg-on-neutral-solid: #141414;
-  /* 샴페인 금빛: 머리말 · 별점 · 고른 탭 · 단계 번호 · 가는 선 강조 */
-  --sd-color-fg-gold: #ff8a63;
-  --sd-color-stroke-gold: rgba(255, 106, 61, 0.4);
-  /* v7.1: 강조 글자는 금빛(주황 바탕 버튼은 그대로) */
-  --sd-color-fg-brand: #ff8a63;
-  --sd-color-fg-on-brand-solid: #ffffff;
+  --sd-color-fg-neutral: #ece1d1;
+  --sd-color-fg-neutral-muted: #d4c5ad;
+  --sd-color-fg-neutral-subtle: #9c8f79;
+  --sd-color-fg-on-neutral-solid: #18130a;
+  /* 옅은 호박색 글자: 머리말 · 고른 탭 · 단계 번호 · 강조 글자 */
+  --sd-color-fg-gold: #ffd88e;
+  --sd-color-stroke-gold: rgba(245, 183, 30, 0.4);
+  --sd-color-fg-brand: #ffd88e;
+  /* 호박 노랑 바탕 위 글자는 짙은 갈색(흰 글자는 대비가 모자란다) */
+  --sd-color-fg-on-brand-solid: #402d00;
   --sd-color-fg-positive: #8fb07c;
-  --sd-color-fg-warning: #f5a524;
+  --sd-color-fg-warning: #f5b71e;
   --sd-color-fg-informative: #8fb8de;
   --sd-color-fg-safety: #ff6b4a;
-  --sd-color-fg-disabled: #5e5e5e;
-  --sd-color-fg-placeholder: #7d7d7d;
+  --sd-color-fg-disabled: #6b604e;
+  --sd-color-fg-placeholder: #9c8f79;
 
-  --sd-color-stroke-neutral-weak: rgba(255, 255, 255, 0.07);
-  --sd-color-stroke-neutral-muted: rgba(255, 255, 255, 0.16);
-  --sd-color-stroke-neutral-contrast: #5e5e5e;
-  --sd-color-stroke-brand-solid: #ff6a3d;
-  --sd-color-stroke-brand-weak: rgba(255, 106, 61, 0.4);
+  --sd-color-stroke-neutral-weak: rgba(236, 225, 209, 0.10);
+  --sd-color-stroke-neutral-muted: rgba(236, 225, 209, 0.18);
+  --sd-color-stroke-neutral-contrast: #9c8f79;
+  --sd-color-stroke-brand-solid: #f5b71e;
+  --sd-color-stroke-brand-weak: rgba(245, 183, 30, 0.4);
   --sd-color-stroke-safety: #ff6b4a;
-  --sd-color-stroke-focus-ring: #ff9a5c;
+  --sd-color-stroke-focus-ring: #ffd88e;
 
   /* 눌렀을 때 줄어드는 비율(부품마다 .sd-press 가 덮어쓴다) */
   --sd-press-scale: 0.97;
@@ -128,8 +128,8 @@
   --shadow-soft: var(--sd-shadow-s2);
   --shadow-tab: var(--sd-shadow-s3);
   --photo-filter: saturate(1.06) contrast(1.04) brightness(1.01);
-  --photo-placeholder: #262626;
-  --hero-fade: linear-gradient(180deg, rgba(20,20,20,0) 40%, rgba(20,20,20,0.88) 78%, #141414 100%);
+  --photo-placeholder: #2f291f;
+  --hero-fade: linear-gradient(180deg, rgba(24,19,10,0) 40%, rgba(24,19,10,0.88) 78%, #18130a 100%);
 
   --paper: var(--sd-color-bg-layer-default);
   --stone: var(--glass);
@@ -138,9 +138,9 @@
   --faint: var(--sd-color-fg-neutral-subtle);
   --line: var(--sd-color-stroke-neutral-weak);
   --hair: var(--sd-color-stroke-neutral-weak);
-  --tile-cream: #262626;
-  --tile-butter: #2b2622;
-  --tile-sage: #232623;
+  --tile-cream: #2f291f;
+  --tile-butter: #33291a;
+  --tile-sage: #262619;
   --inverse: var(--sd-color-bg-neutral-solid);
   --inverse-fg: var(--sd-color-fg-on-neutral-solid);
   color-scheme: dark;
@@ -161,18 +161,18 @@
   --color-olive: #4a6b3d; /* 어두운 바탕에서도 보이는 '있어요' 초록(흰 글자 대비 6:1) */
   --color-olive-deep: #354f2c;
   --color-ink: #111413;
-  --color-saffron: #ff6a3d;
+  --color-saffron: #f5b71e;
   --color-accent-soft: var(--accent-soft);
   --color-star: var(--star);
   --color-faint: var(--faint);
   --color-ok-soft: var(--ok);
   --color-tomato: #ff6b4a;
   --color-ok: #7fd09b;
-  --color-cook-bg: #101010;
-  --color-cook-card: #1f1f1f;
-  --color-cook-line: #333333;
-  --color-cook-text: #f5f5f5;
-  --color-cook-muted: #a6a6a6;
+  --color-cook-bg: #120e06;
+  --color-cook-card: #241f15;
+  --color-cook-line: #3a3429;
+  --color-cook-text: #ece1d1;
+  --color-cook-muted: #d4c5ad;
   --color-cook-warn: #ffb39e;
 
   --color-paper: var(--paper);
@@ -235,19 +235,23 @@
 
   --radius-device: 36px;
   --radius-sheet: 28px;
-  --radius-card: 22px;
+  --radius-card: 24px;
   --radius-chip: 999px;
   --radius-small: 14px;
 
   /* Apple 기기는 기기 이모지, 그 밖(Windows 는 국기를 글자로 그린다)은 Noto Color Emoji */
-  --font-sans: var(--font-noto-sans), "Noto Sans KR", "Apple Color Emoji", var(--font-noto-emoji), system-ui, sans-serif;
-  /* v8(DESIGN §17): 제목도 굵은 고딕. 예전 이름 --font-serif 를 쓰는 곳(.headline 등)이 그대로 따라온다 */
+  /* 글꼴(DESIGN §19): 웹 · Android · iOS 모두 Pretendard 하나(한글은 Noto Sans KR, 영문은 Inter 를 다듬은 것). 못 받으면 기기 고딕 */
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", var(--font-noto-emoji), system-ui, sans-serif;
+  /* 제목도 같은 Pretendard(굵기로만 나눈다). 예전 이름 --font-serif 를 쓰는 곳(.headline 등)이 그대로 따라온다 */
   --font-serif: var(--font-sans);
+  /* 굵기는 400 · 500 · 600 · 700 네 단계만(DESIGN §19). 화면 코드의 font-extrabold/black 은 700 으로 그린다 */
+  --font-weight-extrabold: 700;
+  --font-weight-black: 700;
 }
 
 html {
   font-size: calc(16px * var(--text-scale, 1));
-  /* 고딕은 400·500·700·800만 싣는다 — 가짜 굵게 만들지 않기 */
+  /* Pretendard 는 가변 글꼴(45~920)이라 가짜 굵게가 필요 없다 */
   font-synthesis-weight: none;
 }
 
@@ -256,10 +260,12 @@ body {
   color: var(--fg);
   font-family: var(--font-sans);
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.5; /* 본문 16 / 행간 24 */
   -webkit-font-smoothing: antialiased;
   word-break: keep-all;
   overflow-wrap: anywhere;
+  /* 시간 · 양 · 값이 세로로 줄 맞게 */
+  font-variant-numeric: tabular-nums;
 }
 
 /* 가운데 앱 기둥(폭 --app-w). 하늘빛 그라데이션은 첫 화면 높이만큼, 그 아래는 아래쪽 색. */
@@ -300,11 +306,11 @@ body {
   }
   /* 사진 위 원형 버튼: 반투명 검정 + 흐림 */
   .on-photo {
-    background-color: rgba(10, 10, 10, 0.45);
+    background-color: rgba(18, 14, 6, 0.6);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ece1d1;
+    border: 1px solid rgba(236, 225, 209, 0.12);
   }
   /* 음식 사진: 아주 약한 색 보정 + 불러오는 동안 따뜻한 색 */
   .food-photo { filter: var(--photo-filter); background-color: var(--photo-placeholder); object-fit: cover; object-position: center 55%; }
@@ -314,16 +320,16 @@ body {
   /* 가장자리 비네트(18%) — 사진 위에 겹치는 칸 */
   .photo-vignette { background: radial-gradient(ellipse at center, rgba(0,0,0,0) 58%, rgba(0,0,0,0.18) 100%); }
   /* 사진이 없거나 깨졌을 때: 분류 그림 + 어두운 따뜻한 그라데이션 */
-  .food-glyph { background: radial-gradient(120% 90% at 30% 20%, #333 0%, #242424 55%, #171717 100%); }
+  .food-glyph { background: radial-gradient(120% 90% at 30% 20%, #3a3429 0%, #2f291f 55%, #1d1810 100%); }
   /* 사진 위 글자 그림자(어두운 그라데이션과 함께 대비 확보) */
   .text-on-photo { color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,0.55); }
   .surface2 { background-color: var(--glass-strong); }
   .hero-fade { background-image: var(--hero-fade); }
   /* 주황 옅은 배지·고른 제안 칩(DESIGN §12.1 orangeSoft) */
-  /* v8: 옅은 강조 배지는 코랄 주황 */
+  /* v9: 옅은 강조 배지는 호박 노랑 */
   .accent-soft { background-color: var(--sd-color-bg-brand-weak); border: 1px solid var(--sd-color-stroke-gold); color: var(--gold); }
-  /* 카드(모서리 22, 테두리 없이 면만 — DESIGN §17) */
-  .card { background-color: var(--glass); border: 1px solid var(--line); border-radius: 22px; }
+  /* 카드(모서리 24 — DESIGN §18) */
+  .card { background-color: var(--glass); border: 1px solid var(--line); border-radius: 24px; }
   .vignette { box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.18); }
   .shadow-soft { box-shadow: var(--shadow-soft); }
   .shadow-tab { box-shadow: var(--shadow-tab); }
@@ -333,23 +339,23 @@ body {
 .divide-line > :not(:last-child) { border-color: var(--hair); }
 
 /* 두 톤 큰 제목 */
-/* v8(DESIGN §17): 굵은 고딕 큰 제목 */
+/* 큰 제목(DESIGN §19): 28 / 700 / 행간 1.3 */
 .headline {
   font-family: var(--font-serif);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 28px;
-  line-height: 1.25;
-  letter-spacing: -0.035em;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
 }
 .headline-soft {
   display: block; margin-bottom: 10px;
   font-family: var(--font-sans); font-weight: 500; font-size: 14px; line-height: 1.4;
   letter-spacing: -0.01em; color: var(--muted);
 }
-.headline-strong { display: block; color: var(--fg); font-weight: 800; }
-.dish-title { font-family: var(--font-serif); font-weight: 700; letter-spacing: -0.03em; line-height: 1.25; }
+.headline-strong { display: block; color: var(--fg); font-weight: 700; }
+.dish-title { font-family: var(--font-serif); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
 /* 작은 머리말: 섹션·카드 위 "오늘의 한 끼" 같은 줄 */
-.eyebrow { font-family: var(--font-sans); font-size: 13px; line-height: 1.4; font-weight: 700; letter-spacing: -0.01em; color: var(--gold); }
+.eyebrow { font-family: var(--font-sans); font-size: 12px; line-height: 1.5; font-weight: 600; letter-spacing: 0; color: var(--gold); }
 /* (v7.1 금빛 짧은 선) v8에서는 장식을 쓰지 않는다 */
 .gold-rule { display: none; }
 /* 가는 선(잡지의 단 구분선) */
@@ -364,10 +370,10 @@ body {
 
 .screen-title {
   font-family: var(--font-serif);
-  font-weight: 800;
-  font-size: 1.5rem;
-  letter-spacing: -0.03em;
-  line-height: 1.3;
+  font-weight: 700;
+  font-size: 1.5rem; /* 중간 제목 24 / 700 */
+  letter-spacing: -0.02em;
+  line-height: 1.35;
 }
 
 :focus-visible {
@@ -407,10 +413,12 @@ body {
 a, button, [role="button"], summary, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
 /* 글자 크기 계단(3층에서 쓰는 이름). 줄 높이 짝과 함께 */
-.sd-text-title { font-family: var(--font-serif); font-size: var(--sd-font-size-t10); line-height: 1.25; font-weight: 800; letter-spacing: -0.035em; }
-.sd-text-section { font-family: var(--font-serif); font-size: 20px; line-height: 1.3; font-weight: 800; letter-spacing: -0.03em; }
-.sd-text-body { font-size: var(--sd-font-size-t5); line-height: 1.6; }
-.sd-text-caption { font-size: var(--sd-font-size-t3); line-height: 1.38; color: var(--sd-color-fg-neutral-muted); }
+/* 글자 단계(DESIGN §19): 큰 제목 28/700 · 중간 제목 24/700 · 작은 제목 20/600 · 본문 16/400(행간 24) · 보조 14/400 · 캡션 12/500 */
+.sd-text-title { font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; }
+.sd-text-section { font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.015em; }
+.sd-text-body { font-size: 1rem; line-height: 1.5; font-weight: 400; }
+.sd-text-sub { font-size: 0.875rem; line-height: 1.5; font-weight: 400; color: var(--sd-color-fg-neutral-muted); }
+.sd-text-caption { font-size: 0.75rem; line-height: 1.5; font-weight: 500; color: var(--sd-color-fg-neutral-muted); }
 
 /* 움직임은 두 가지만: 시트가 올라오기(280ms), 완성 축하 */
 @keyframes sheet-up {
@@ -455,3 +463,7 @@ a, button, [role="button"], summary, label { touch-action: manipulation; -webkit
 /* v7.1 럭스(DESIGN §16): 예전 '주황 글자'(text-sage)는 금빛으로 — 주황은 주요 버튼 바탕에만 남긴다.
    층 밖 규칙이라 Tailwind 유틸리티보다 앞선다. */
 .text-sage { color: var(--gold); }
+
+/* v9(DESIGN §18): 호박 노랑 바탕 위 흰 글자는 짙은 갈색으로(대비 확보). 화면 코드는 그대로 둔다 */
+:is(.bg-sd-brand-solid, .bg-saffron, .bg-sage).text-white,
+:is(.bg-sd-brand-solid, .bg-saffron, .bg-sage) > .text-white { color: var(--sd-color-fg-on-brand-solid); }

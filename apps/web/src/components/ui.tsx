@@ -28,8 +28,8 @@ const sizeCls: Record<ButtonSize, string> = {
   xsmall: "sd-press-sm h-8 gap-1 rounded-full px-3.5 text-t3",
   small: "sd-press-sm h-10 gap-1 rounded-full px-4 text-t4",
   medium: "sd-press h-12 gap-1.5 rounded-full px-5 text-t5",
-  large: "sd-press h-14 gap-2 rounded-r4 px-6 text-t6",
-  xlarge: "sd-press h-16 gap-2 rounded-r4 px-6 text-t6",
+  large: "sd-press h-14 gap-2 rounded-full px-6 text-t6",
+  xlarge: "sd-press h-16 gap-2 rounded-full px-6 text-t6",
 };
 /** 보이는 높이가 48보다 작은 버튼은 바깥에 투명한 터치 칸(48)을 둔다 */
 const needsHitArea = (s: ButtonSize) => s === "xsmall" || s === "small";
@@ -57,7 +57,7 @@ export function Spinner({ size = 16 }: { size?: number }) {
 }
 
 /**
- * 주요 버튼: brandSolid large(56, xlarge 64), 모서리 16. 화면당 1~2곳만.
+ * 주요 버튼: brandSolid large(56, xlarge 64), 알약 모양(DESIGN §18). 화면당 1~2곳만.
  * accent={false} = 같은 화면의 두 번째 주요 버튼(neutralWeak).
  */
 export function PrimaryButton({ children, href, onClick, accent = true, disabled, type = "button", className = "", large }: {
@@ -84,8 +84,8 @@ export function SecondaryButton({ children, href, onClick, disabled, type = "but
  * 누르면 안쪽 알약만 0.95로 줄어든다.
  */
 const chipCls = (selected?: boolean) =>
-  // v8(DESIGN §17): 고른 칩 = 코랄 주황 채움 + 흰 글자, 나머지 = 테두리 없는 면 + 밝은 글자
-  `sd-press-inner inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-transparent px-4 text-t4 font-bold ${selected ? "bg-sd-brand-solid text-white" : "bg-[var(--sd-color-bg-neutral-weak)] text-sd-fg group-hover:bg-[var(--sd-color-bg-neutral-weak-pressed)]"}`;
+  // v9(DESIGN §18): 고른 칩 = 호박 노랑 채움 + 짙은 갈색 글자, 나머지 = 먹색 면 + 옅은 테두리 + 크림 글자
+  `sd-press-inner inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-t4 font-semibold ${selected ? "border-transparent bg-sd-brand-solid text-sd-fg-on-brand" : "border-sd-stroke bg-[var(--sd-color-bg-neutral-weak)] text-sd-fg-muted group-hover:bg-[var(--sd-color-bg-neutral-weak-pressed)]"}`;
 
 export function Chip({ children, selected, onClick, className = "", icon }: { children: ReactNode; selected?: boolean; onClick?: () => void; className?: string; icon?: ReactNode }) {
   return (
@@ -102,7 +102,7 @@ export function Chip({ children, selected, onClick, className = "", icon }: { ch
 export function ChipLink({ children, href, className = "", icon }: { children: ReactNode; href: string; className?: string; icon?: ReactNode }) {
   return (
     <Link href={href} className={`group inline-flex min-h-12 shrink-0 items-center ${className}`}>
-      <span className={`${chipCls(false)} text-sd-fg group-hover:border-sd-stroke-brand`}>
+      <span className={`${chipCls(false)} !text-sd-fg group-hover:border-sd-stroke-brand`}>
         {icon && <span aria-hidden className="text-[15px] leading-none">{icon}</span>}
         {children}
       </span>
@@ -162,7 +162,7 @@ export function Tag({ children, className = "" }: { children: ReactNode; classNa
 export function TimePill({ minutes, className = "", soft = true }: { minutes: number; className?: string; soft?: boolean }) {
   const text = minutes >= 60 ? (minutes % 60 ? t("{h}시간 {m}분", { h: Math.floor(minutes / 60), m: minutes % 60 }) : t("{h}시간", { h: Math.floor(minutes / 60) })) : t("{m}분", { m: minutes });
   return (
-    <span className={`${soft ? "accent-soft bg-[#2a1a10]/80 backdrop-blur" : "on-photo"} inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-bold ${className}`}>
+    <span className={`${soft ? "accent-soft bg-[#2a2210]/80 backdrop-blur" : "on-photo"} inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-bold ${className}`}>
       <ClockIcon size={15} /> {text}
     </span>
   );
@@ -185,14 +185,14 @@ export function Screen({ children, className = "" }: { children: ReactNode; clas
 
 /** 면 카드(예전 이름 GlassCard) */
 export function GlassCard({ children, className = "", as: Tag = "div" }: { children: ReactNode; className?: string; as?: "div" | "section" | "ul" }) {
-  return <Tag className={`glass rounded-[18px] p-4 ${className}`}>{children}</Tag>;
+  return <Tag className={`glass rounded-[24px] p-4 ${className}`}>{children}</Tag>;
 }
 
-/** 섹션 제목(DESIGN §15 에디토리얼): 위 가는 선 + 넉넉한 여백 + 명조 제목, 오른쪽 '더보기'. */
+/** 섹션 제목(DESIGN §18): 넉넉한 여백 + 제목 글꼴, 오른쪽 '더보기'. */
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
-    <div className="mb-3 mt-9">
-      <div className="flex items-end justify-between gap-3">
+    <div className="mb-3 mt-8">
+      <div className="flex items-center justify-between gap-3">
         <h2 className="sd-text-section">{children}</h2>
         {action}
       </div>
@@ -209,12 +209,12 @@ export function Field({ label, children, hint }: { label: string; children: Reac
     </label>
   );
 }
-export const inputCls = "h-14 w-full rounded-[16px] border border-line bg-glass px-5 text-[16px] text-fg outline-none placeholder:text-muted focus:border-sage";
+export const inputCls = "h-14 w-full rounded-full border border-line bg-[var(--sd-color-bg-neutral-weak)] px-5 text-[16px] text-fg outline-none placeholder:text-muted focus:border-sage";
 
 /** 섹션 오른쪽 "더보기 ›"(muted) */
 export function MoreLink({ href, children = t("더보기") }: { href: string; children?: ReactNode }) {
   return (
-    <Link href={href} className="sd-press-sm inline-flex min-h-12 items-center gap-0.5 pl-3 text-t4 font-semibold text-sd-fg-muted hover:text-sd-fg">
+    <Link href={href} className="sd-press-sm inline-flex min-h-12 items-center gap-0.5 pl-3 text-t3 font-semibold text-sd-fg-muted hover:text-sd-fg">
       {children} <ChevronRight size={16} />
     </Link>
   );

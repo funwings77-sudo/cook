@@ -69,14 +69,14 @@ export function HomeClient() {
 
   return (
     <Screen>
-      {/* 홈 머리(DESIGN §17.4): 프로필 원 + 인사 한 줄 / 오른쪽 AI·찾기·알림 원 */}
+      {/* 홈 머리(DESIGN §18.4): 프로필 원 + 인사 한 줄 / 오른쪽 AI·찾기·알림 원 */}
       <header className="flex min-h-16 items-center gap-3 pt-2">
         <Link href={user ? "/me" : "/login"} aria-label={user ? t("내 정보") : t("로그인")} className="flex h-12 w-12 shrink-0 items-center justify-center">
           <span aria-hidden className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-[var(--sd-color-bg-neutral-weak)] text-[18px] font-bold text-fg">
             {name ? name.slice(0, 1) : <UserIcon size={22} />}
           </span>
         </Link>
-        <p className="min-w-0 flex-1 truncate text-[15px] font-semibold tracking-[-0.02em]">
+        <p className="min-w-0 flex-1 truncate text-[16px] font-semibold tracking-[-0.01em]">
           {name ? t("안녕하세요, {name}님", { name }) : t("안녕하세요")} <span aria-hidden>👋</span>
         </p>
         <div className="-mr-1 flex shrink-0 items-center gap-1">
@@ -106,7 +106,7 @@ export function HomeClient() {
       ) : (
         <section aria-labelledby="home-popular">
           <SectionTitle action={<MoreLink href="/ranking" />}><span id="home-popular">{t("인기 레시피")}</span></SectionTitle>
-          {loading ? <div className="space-y-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-[188px] w-full rounded-[26px]" />)}</div> :
+          {loading ? <div className="space-y-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-[188px] w-full rounded-[24px]" />)}</div> :
             feed.error ? <ErrorState error={feed.error} onRetry={feed.reload} compact /> :
             !featured && !popular.length ? <EmptyState title={t("인기 레시피를 모으고 있어요")} /> :
             <div className="space-y-3">
@@ -142,12 +142,12 @@ export function HomeClient() {
   );
 }
 
-/** 분류 원: 64px 원 안 아이콘 + 아래 글자. 고르면 코랄 주황 원 + 흰 아이콘 */
+/** 분류 원(DESIGN §18.4): 56px 먹색 원 안 호박색 아이콘 + 아래 글자. 고르면 호박 노랑 원 + 짙은 갈색 아이콘 */
 function CatCircle({ label, Icon, selected, onClick }: { label: string; Icon: HomeCat["Icon"]; selected: boolean; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={selected} className="sd-press-sm flex w-[74px] shrink-0 flex-col items-center gap-2 py-1">
-      <span className={`flex h-16 w-16 items-center justify-center rounded-full ${selected ? "bg-sd-brand-solid text-white shadow-[0_6px_18px_rgba(255,106,61,0.4)]" : "bg-[var(--sd-color-bg-layer-floating)] text-fg"}`}>
-        <Icon size={26} strokeWidth={1.9} />
+      <span className={`flex h-14 w-14 items-center justify-center rounded-full ${selected ? "bg-sd-brand-solid text-sd-fg-on-brand" : "bg-[var(--sd-color-bg-layer-floating)] text-[var(--gold)]"}`}>
+        <Icon size={24} strokeWidth={1.9} />
       </span>
       <span className={`max-w-full truncate text-[13px] tracking-[-0.02em] ${selected ? "font-bold text-fg" : "font-medium text-muted"}`}>{label}</span>
     </button>

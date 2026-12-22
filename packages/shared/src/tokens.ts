@@ -7,7 +7,7 @@ export const color = {
   olive: "#1f3a2e", // 브랜드 면, 이어 하기 카드, 가진 재료 체크
   oliveDeep: "#14261e",
   ink: "#111413", // 본문, 주요 행동 버튼, 탭 막대
-  saffron: "#f0b429", // 지금 눌러야 할 한 곳 (화면당 1곳)
+  saffron: "#f5b71e", // 지금 눌러야 할 한 곳 (화면당 1곳)
   stone: "#f2f0eb", // 카드·입력 바탕, 벤토 타일
   paper: "#fbfaf7", // 앱 배경
   tomato: "#e4572e", // 안전 안내 전용 — 다른 용도 금지
@@ -17,11 +17,11 @@ export const color = {
   tileButter: "#f3e3bf",
   tileSage: "#dfe6df",
   // 요리 모드(다크)
-  cookBg: "#0f1311",
-  cookCard: "#1a1f1c",
-  cookLine: "#262c28",
-  cookText: "#f2f2ee",
-  cookMuted: "#9ba19c",
+  cookBg: "#120e06",
+  cookCard: "#241f15",
+  cookLine: "#3a3429",
+  cookText: "#ece1d1",
+  cookMuted: "#d4c5ad",
   cookWarn: "#ffb39e",
   ok: "#7fd09b",
 } as const;
@@ -30,13 +30,13 @@ export const radius = { device: 36, sheet: 28, button: 28, card: 22, chip: 20, s
 
 /** v6.1 화면 스타일(DESIGN.md 12장): 따뜻한 갈색 바탕 + 주황 강조. 11장 dine의 색을 대신한다. */
 export const ember = {
-  // v8(DESIGN §17): 깨끗한 숯색 + 코랄 주황. 이름(gold·ivory)은 화면 코드가 그대로 쓰도록 남기고 값만 바꿨다
-  bg: "#141414", bgBottom: "#0f0f0f", surface: "#1f1f1f", surface2: "#2a2a2a", line: "rgba(255,255,255,0.07)",
-  text: "#f5f5f5", muted: "#a6a6a6", faint: "#7d7d7d",
-  accent: "#ff6a3d", onAccent: "#ffffff", accentSoft: "rgba(255,106,61,0.14)", star: "#ff8a63",
-  gold: "#ff8a63", ivory: "#ffffff", onIvory: "#141414",
-  sage: "#8fb07c", tomato: "#ff6b4a", backdrop: "#070707",
-  photoPlaceholder: "#262626",
+  // v9(DESIGN §18): 따뜻한 먹색 + 호박 노랑(시안 "Sotdam Simple Food UI"). 이름(gold·ivory)은 화면 코드가 그대로 쓰도록 남기고 값만 바꿨다
+  bg: "#18130a", bgBottom: "#140f07", surface: "#241f15", surface2: "#2f291f", line: "rgba(236,225,209,0.10)",
+  text: "#ece1d1", muted: "#d4c5ad", faint: "#9c8f79",
+  accent: "#f5b71e", onAccent: "#402d00", accentSoft: "rgba(245,183,30,0.14)", star: "#f5b71e",
+  gold: "#ffd88e", ivory: "#ece1d1", onIvory: "#18130a",
+  sage: "#8fb07c", tomato: "#ff6b4a", backdrop: "#120e06",
+  photoPlaceholder: "#2f291f",
   appWidth: 440,
 } as const;
 
@@ -136,7 +136,7 @@ export const sdFontSize = {
 export const sdLineHeight = {
   t1: 15, t2: 16, t3: 18, t4: 19, t5: 22, t6: 24, t7: 27, t8: 30, t9: 32, t10: 35, t11: 38, t12: 43, t13: 53, t14: 64,
 } as const;
-export const sdFontWeight = { regular: 400, medium: 500, bold: 700, heavy: 800 } as const;
+export const sdFontWeight = { regular: 400, medium: 500, semibold: 600, bold: 700, heavy: 700 } as const;
 
 /** 1층: 그림자 3단(어두운 화면 기준) — s1 살짝 뜸 · s2 떠 있는 카드 · s3 가장 위(탭 막대·시트) */
 export const sdShadow = {
@@ -161,49 +161,49 @@ export function sdPressScale(widthPx: number, heightPx: number): number {
  */
 export const sdColor = {
   bg: {
-    layerBasement: "#070707", // 기둥 바깥
-    layerDefault: "#141414", // 앱 바탕(위)
-    layerDefaultBottom: "#0f0f0f", // 앱 바탕(아래)
-    layerFloating: "#1f1f1f", // 카드·입력·시트
-    layerFloatingPressed: "#2a2a2a",
-    neutralWeak: "#2a2a2a", // 칩·타일 안 칸
-    neutralWeakPressed: "#353535",
-    neutralSolid: "#ffffff", // 반전(밝은) 버튼
-    neutralSolidPressed: "#e2e2e2",
-    brandSolid: "#ff6a3d",
-    brandSolidPressed: "#e8572c",
-    brandWeak: "rgba(255,106,61,0.14)",
-    brandWeakPressed: "rgba(255,106,61,0.24)",
+    layerBasement: "#120e06", // 기둥 바깥
+    layerDefault: "#18130a", // 앱 바탕(위)
+    layerDefaultBottom: "#140f07", // 앱 바탕(아래)
+    layerFloating: "#241f15", // 카드·입력·시트
+    layerFloatingPressed: "#2f291f",
+    neutralWeak: "#2f291f", // 칩·타일 안 칸
+    neutralWeakPressed: "#3a3429",
+    neutralSolid: "#ece1d1", // 반전(밝은) 버튼
+    neutralSolidPressed: "#d4c5ad",
+    brandSolid: "#f5b71e",
+    brandSolidPressed: "#e0a50f",
+    brandWeak: "rgba(245,183,30,0.14)",
+    brandWeakPressed: "rgba(245,183,30,0.24)",
     positiveWeak: "rgba(143,176,124,0.16)",
     warningWeak: "rgba(245,165,36,0.16)",
     safetyWeak: "rgba(255,107,74,0.14)",
-    disabled: "#262626",
+    disabled: "#2f291f",
     overlay: "rgba(0,0,0,0.6)",
-    onPhoto: "rgba(10,10,10,0.45)",
+    onPhoto: "rgba(18,14,6,0.6)",
     transparentPressed: "rgba(255,255,255,0.06)",
   },
   fg: {
-    neutral: "#f5f5f5",
-    neutralMuted: "#a6a6a6",
-    neutralSubtle: "#7d7d7d",
-    onNeutralSolid: "#141414",
-    brand: "#ff8a63", // 어두운 바탕 위 주황 글자(작은 글자 대비 확보)
-    onBrandSolid: "#ffffff",
+    neutral: "#ece1d1",
+    neutralMuted: "#d4c5ad",
+    neutralSubtle: "#9c8f79",
+    onNeutralSolid: "#18130a",
+    brand: "#ffd88e", // 어두운 바탕 위 주황 글자(작은 글자 대비 확보)
+    onBrandSolid: "#402d00",
     positive: "#8fb07c",
-    warning: "#f5a524", // 별점
+    warning: "#f5b71e", // 별점
     informative: "#8fb8de",
     safety: "#ff6b4a",
-    disabled: "#5e5e5e",
-    placeholder: "#7d7d7d",
+    disabled: "#6b604e",
+    placeholder: "#9c8f79",
   },
   stroke: {
-    neutralWeak: "rgba(255,255,255,0.10)", // 테두리·구분선
-    neutralMuted: "rgba(255,255,255,0.18)",
-    neutralContrast: "#5e5e5e", // 체크박스 빈 칸 테두리
-    brandSolid: "#ff6a3d",
-    brandWeak: "rgba(255,106,61,0.4)",
+    neutralWeak: "rgba(236,225,209,0.10)", // 테두리·구분선
+    neutralMuted: "rgba(236,225,209,0.18)",
+    neutralContrast: "#9c8f79", // 체크박스 빈 칸 테두리
+    brandSolid: "#f5b71e",
+    brandWeak: "rgba(245,183,30,0.4)",
     safety: "#ff6b4a",
-    focusRing: "#ff9a5c",
+    focusRing: "#ffd88e",
   },
 } as const;
 

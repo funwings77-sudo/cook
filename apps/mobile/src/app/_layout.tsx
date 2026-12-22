@@ -8,7 +8,6 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import * as SystemUI from "expo-system-ui";
 import { useFonts } from "expo-font";
-import { NotoSansKR_400Regular, NotoSansKR_500Medium, NotoSansKR_700Bold, NotoSansKR_800ExtraBold } from "@expo-google-fonts/noto-sans-kr";
 import { color, ember, onLocaleChange, pickLocale, setLocale, type AppLocale } from "@sotdam/shared";
 import { prefsStore } from "@/lib/prefs";
 import { hydrateOffline } from "@/lib/offline";
@@ -42,11 +41,12 @@ function handleResponse(resp: Notifications.NotificationResponse | null) {
 
 export default function RootLayout() {
   const [ready, setReady] = useState(false);
+  // 글꼴(DESIGN §19): 웹과 같은 Pretendard(SIL OFL) 400 · 500 · 600 · 700 네 벌만 싣는다
   const [fontsLoaded, fontError] = useFonts({
-    NotoSansKR_400Regular,
-    NotoSansKR_500Medium,
-    NotoSansKR_700Bold,
-    NotoSansKR_800ExtraBold,
+    "Pretendard-Regular": require("pretendard/dist/public/static/Pretendard-Regular.otf"),
+    "Pretendard-Medium": require("pretendard/dist/public/static/Pretendard-Medium.otf"),
+    "Pretendard-SemiBold": require("pretendard/dist/public/static/Pretendard-SemiBold.otf"),
+    "Pretendard-Bold": require("pretendard/dist/public/static/Pretendard-Bold.otf"),
   });
 
   useEffect(() => {

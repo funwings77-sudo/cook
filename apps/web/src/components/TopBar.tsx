@@ -13,11 +13,11 @@ import { t } from "@sotdam/shared";
 export function IconCircle({ label, href, onClick, children, dot, pressed, className = "", photo }: {
   label: string; href?: string; onClick?: () => void; children: ReactNode; dot?: boolean; pressed?: boolean; className?: string; photo?: boolean;
 }) {
-  const cls = `${photo ? "on-photo" : "glass text-fg"} sd-press-icon relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${className}`;
+  const cls = `${photo ? "on-photo" : "bg-[var(--sd-color-bg-neutral-weak)] text-fg"} sd-press-icon relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${className}`;
   const inner = (
     <>
       {children}
-      {dot && <span aria-hidden className="absolute right-2.5 top-2.5 h-2.5 w-2.5 rounded-full bg-sage ring-2 ring-[var(--glass)]" />}
+      {dot && <span aria-hidden className="absolute right-2.5 top-2.5 h-2.5 w-2.5 rounded-full bg-sage ring-2 ring-[var(--sd-color-bg-neutral-weak)]" />}
     </>
   );
   if (href) return <Link href={href} aria-label={label} className={cls}>{inner}</Link>;
@@ -122,7 +122,7 @@ export function TopBar({ title, back = true, backHref, left, right, className = 
   return (
     <header className={`flex min-h-16 items-center gap-3 py-2 ${className}`}>
       <div className="flex min-w-12 flex-1 items-center gap-3">{left ?? (back ? <BackCircle fallback={backHref} /> : null)}</div>
-      {title && <p className="shrink-0 text-center text-[18px] font-bold">{title}</p>}
+      {title && <p className="shrink-0 text-center font-serif text-[19px] font-bold tracking-[-0.01em]">{title}</p>}
       <div className="flex min-w-12 flex-1 items-center justify-end gap-2">{right}</div>
     </header>
   );
@@ -138,8 +138,8 @@ export function SearchPill({ href, placeholder = t("레시피나 재료를 검�
 }) {
   const [text, setText] = useState(defaultValue);
   const right = filterHref ? (
-    <Link href={filterHref} aria-label={filterLabel} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-fg hover:text-sage">
-      <FilterIcon size={20} />
+    <Link href={filterHref} aria-label={filterLabel} className="sd-press-icon mr-1 flex h-12 w-12 shrink-0 items-center justify-center">
+      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sd-brand-solid text-sd-fg-on-brand"><FilterIcon size={18} /></span>
     </Link>
   ) : recommendHref ? (
     <Link href={recommendHref} aria-label={recommendLabel}
@@ -149,7 +149,7 @@ export function SearchPill({ href, placeholder = t("레시피나 재료를 검�
   ) : null;
   if (href) {
     return (
-      <div className="flex h-14 items-center gap-2 rounded-full bg-[var(--sd-color-bg-layer-floating)] pl-4 pr-0">
+      <div className="flex h-14 items-center gap-2 rounded-full border border-sd-stroke-muted bg-[var(--sd-color-bg-neutral-weak)] pl-4 pr-0">
         <Link href={href} aria-label={label} className="flex min-h-12 min-w-0 flex-1 items-center gap-3">
           <SearchIcon size={20} className="shrink-0 text-muted" />
           <span className="flex-1 truncate text-[15px] text-muted">{placeholder}</span>
@@ -160,7 +160,7 @@ export function SearchPill({ href, placeholder = t("레시피나 재료를 검�
   }
   return (
     <form role="search" onSubmit={(e) => { e.preventDefault(); onSubmit?.(text.trim()); }}
-      className="flex h-14 items-center gap-2 rounded-full border border-transparent bg-[var(--sd-color-bg-layer-floating)] pl-4 pr-0 focus-within:border-sage">
+      className="flex h-14 items-center gap-2 rounded-full border border-sd-stroke-muted bg-[var(--sd-color-bg-neutral-weak)] pl-4 pr-0 focus-within:border-sd-stroke-brand">
       <SearchIcon size={20} className="shrink-0 text-muted" />
       <label className="flex-1">
         <span className="sr-only">{label}</span>

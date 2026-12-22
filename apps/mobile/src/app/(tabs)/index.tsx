@@ -190,7 +190,7 @@ export default function Home() {
             <Pressable key={x.key} onPress={() => setPreset(on && x.key !== "all" ? "all" : x.key)} accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={t(x.label)}
               style={({ pressed }) => [styles.cat, { opacity: pressed ? 0.8 : 1 }]}>
               <View style={[styles.catCircle, { backgroundColor: on ? p.accent : p.surface }]}>
-                <Ionicons name={x.icon} size={26} color={on ? p.onAccent : p.text} />
+                <Ionicons name={x.icon} size={24} color={on ? p.onAccent : p.gold} />
               </View>
               <Text variant="caption" color={on ? p.text : p.muted} numberOfLines={1} style={on ? { fontFamily: fonts.bold } : undefined}>{t(x.label)}</Text>
             </Pressable>
@@ -354,7 +354,7 @@ const styles = StyleSheet.create({
   bleed: { marginHorizontal: -space.screenX },
   catRow: { paddingHorizontal: space.screenX - 4, gap: 4 },
   cat: { width: 74, alignItems: "center", gap: 8, paddingVertical: 4 },
-  catCircle: { width: 64, height: 64, borderRadius: 32, alignItems: "center", justifyContent: "center" },
+  catCircle: { width: 56, height: 56, borderRadius: 28, alignItems: "center", justifyContent: "center" },
   continue: { borderRadius: r5.small, padding: 10, paddingRight: 12, flexDirection: "row", alignItems: "center", gap: 12 },
   continueImg: { width: 60, height: 60 },
   bar: { height: 6, borderRadius: 3, overflow: "hidden", marginTop: 6 },
