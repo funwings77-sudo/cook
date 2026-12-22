@@ -152,16 +152,16 @@ export function heroFade(strength: "soft" | "strong" = "strong"): ViewStyle {
 export const r5 = { card: 24, small: 20, pill: 999, circle: 44 } as const;
 
 /**
- * 글꼴 패밀리(DESIGN §19): 웹과 같은 Pretendard. Android는 굵기별 파일 이름으로 지정해야 한다.
+ * 글꼴 패밀리(DESIGN §19): 한국어는 웹과 같은 Noto Sans KR. Android는 굵기별 파일 이름으로 지정해야 한다.
  * 굵기는 400 · 500 · 600 · 700 네 단계만 — 예전 이름 heavy · serif 는 700(Bold)로 그린다.
  */
 export const fonts = {
-  regular: "Pretendard-Regular",
-  medium: "Pretendard-Medium",
-  semibold: "Pretendard-SemiBold",
-  bold: "Pretendard-Bold",
-  heavy: "Pretendard-Bold",
-  serif: "Pretendard-Bold",
+  regular: "NotoSansKR_400Regular",
+  medium: "NotoSansKR_500Medium",
+  semibold: "NotoSansKR_600SemiBold",
+  bold: "NotoSansKR_700Bold",
+  heavy: "NotoSansKR_700Bold",
+  serif: "NotoSansKR_700Bold",
 } as const;
 
 /** 카드 그림자: 어두운 바탕에서는 아주 옅게만(테두리가 면을 나눈다). */

@@ -395,13 +395,15 @@ s1 살짝 뜸 · s2 떠 있는 카드·주요 버튼 · s3 가장 위(탭 막대
 - 조리 순서 카드: 모서리 24, **왼쪽 작은 원 번호**(28, 옅은 호박 바탕 + 호박 글자) → (단계 사진) → 본문. 오른쪽 큰 "01" 번호는 없앴다.
 - 아래 고정 막대: 면 색, 위 모서리 24, '요리 시작'은 알약.
 
-## 19. 글꼴 — Pretendard 하나로 웹 · Android · iOS 통일 (2026-12-22, 사용자 요청: "플랫폼별 폰트 스타일 가이드" 아티팩트를 정밀하게 적용)
+## 19. 글꼴 — 웹 · Android · iOS 같은 글꼴 체계 (2026-12-22, 사용자 요청: "플랫폼별 폰트 스타일 가이드" 아티팩트를 정밀하게 적용)
 
 ### 19.1 글꼴
-- **Pretendard**(SIL OFL 1.1, Kil Hyung-jin · github.com/orioncactus/pretendard). 한글은 Noto Sans KR, 영문은 Inter 를 다듬은 것이라 세 플랫폼에 같은 파일을 쓴다.
-- 웹: npm `pretendard@1.3.9` 의 가변 글꼴 dynamic-subset CSS 를 `layout.tsx` 에서 불러 직접 싣는다(외부 CDN 없음, 보이는 글자 조각만 내려받음). 대체 순서: Pretendard → -apple-system/Apple SD Gothic Neo → Noto Sans KR → 맑은 고딕.
-- 앱: 같은 꾸러미의 정적 OTF 네 벌(Regular · Medium · SemiBold · Bold)을 `expo-font` 로 싣는다. `fonts.heavy` · `fonts.serif` 는 Bold 로 그린다.
-- 제목도 같은 글꼴 — 굵기로만 나눈다(명조 · 세리프 없음).
+- **한국어 화면 = Android 기본 조합: 한글은 Noto Sans KR, 영문 · 숫자는 Roboto**(둘 다 SIL OFL 1.1, Google). 2026-12-22 사용자 요청("한국어는 noto sans kr" + Android 글꼴 표 이미지)으로 처음 고른 Pretendard 를 대신한다.
+- 웹은 글꼴 순서(Roboto → Noto Sans KR)만으로 된다 — Roboto 에 한글이 없어 한글만 Noto 로 넘어간다.
+- 앱(React Native)은 글자마다 대체 글꼴을 고르지 못하므로 `Text` 가 문장 안의 영문 · 숫자 덩어리(예: "15", "540kcal", "Step 2/5")만 같은 굵기의 Roboto 로 감싼다. `TextInput` 은 Noto Sans KR 그대로.
+- 웹: next/font 로 가변 글꼴(100~900)을 빌드 때 받아 직접 싣는다. Google 이 나눈 조각(unicode-range) 중 보이는 글자 조각만 내려받는다. 대체 순서: Noto Sans KR → -apple-system/Apple SD Gothic Neo → 맑은 고딕.
+- 앱: `@expo-google-fonts/noto-sans-kr` · `@expo-google-fonts/roboto` 의 네 벌씩(400 · 500 · 600 · 700)을 `expo-font` 로 싣는다. `fonts.heavy` · `fonts.serif` 는 Bold 로 그린다.
+- 제목도 같은 글꼴 — 굵기로만 나눈다(명조 · 세리프 없음). 다른 언어는 19.4.
 
 ### 19.2 굵기
 - **400 · 500 · 600 · 700 네 단계만.** Light 이하 얇은 굵기는 쓰지 않는다. 웹은 `font-extrabold` · `font-black` 을 700 으로 고정(@theme), 앱은 heavy = Bold.
@@ -422,12 +424,12 @@ s1 살짝 뜸 · s2 떠 있는 카드·주요 버튼 · s3 가장 위(탭 막대
 ### 19.4 언어별 글꼴 (2026-12-22, 사용자 요청: "언어별 가장 많이 사용하는 폰트")
 | 언어(화면 언어) | 웹 글꼴 | 근거 |
 |---|---|---|
-| 한국어 | Pretendard | 한글 웹폰트 1위(Web Almanac 2024) |
+| 한국어 | 한글 Noto Sans KR + 영문 · 숫자 Roboto | 사용자 지정 · Android 기본 조합(Noto 계열을 합치면 한글 웹폰트 최다 — Web Almanac 2024) |
 | 영어 · 독일어 · 스페인어 · 프랑스어 · 이탈리아어 · 포르투갈어 · 튀르키예어 · 필리핀어 · 러시아어 | Roboto | 세계 웹폰트 1위(2026 web fonts, 약 21.6%) · 키릴 문자 포함 |
 | 일본어 | Noto Sans JP | 일본어 웹폰트 1위 |
 | 중국어 간체 / 번체 | Noto Sans SC / TC | 중국어 웹폰트는 Noto 계열이 대부분 |
 | 태국어 | Kanit | Google Fonts 태국어 인기 1위 |
 | 힌디어 | Hind | Google Fonts 데바나가리 인기 1위 |
-- 웹: `<html lang>`(언어를 바꾸면 LocaleGate 가 바꾼다)에 따라 `globals.css` 의 `:lang()` 규칙이 `--sd-font-family` 를 고른다. 언어별 글꼴은 next/font 로 직접 싣되 preload 를 꺼서 그 언어 화면에서만 내려받는다(한국어 화면은 Pretendard 만). 모든 글꼴 뒤에 Pretendard 를 두어 외국어 화면에 섞인 한글도 같은 글꼴로 보인다.
-- 앱: 한국어는 Pretendard, 다른 언어는 기기 기본 글꼴(iOS "System" = SF Pro · 히라기노 · 핑팡 …, Android "sans-serif" = Roboto · Noto). 앱은 공개 사용 통계가 없어 OS 기본이 사실상 가장 많이 쓰이는 글꼴이고, CJK 글꼴을 앱에 넣으면 수십 MB 가 늘어난다. `Text` 가 Pretendard 굵기 이름을 같은 굵기 숫자(400~700)로 바꾼다.
+- 웹: `<html lang>`(언어를 바꾸면 LocaleGate 가 바꾼다)에 따라 `globals.css` 의 `:lang()` 규칙이 `--sd-font-family` 를 고른다. 언어별 글꼴은 next/font 로 직접 싣되 preload 를 꺼서 그 언어 화면에서만 내려받는다(한국어 화면은 Noto Sans KR 만). 모든 글꼴 뒤에 Noto Sans KR 을 두어 외국어 화면에 섞인 한글도 같은 글꼴로 보인다.
+- 앱: 한국어는 Noto Sans KR, 다른 언어는 기기 기본 글꼴(iOS "System" = SF Pro · 히라기노 · 핑팡 …, Android "sans-serif" = Roboto · Noto). 앱은 공개 사용 통계가 없어 OS 기본이 사실상 가장 많이 쓰이는 글꼴이고, CJK 글꼴을 앱에 넣으면 수십 MB 가 늘어난다. `Text` 가 한국어 글꼴의 굵기 이름을 같은 굵기 숫자(400~700)로 바꾼다.
 - 굵기 · 크기 단계(19.2 · 19.3)는 언어와 상관없이 같다.

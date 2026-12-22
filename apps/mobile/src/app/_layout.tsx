@@ -8,6 +8,8 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import * as SystemUI from "expo-system-ui";
 import { useFonts } from "expo-font";
+import { NotoSansKR_400Regular, NotoSansKR_500Medium, NotoSansKR_600SemiBold, NotoSansKR_700Bold } from "@expo-google-fonts/noto-sans-kr";
+import { Roboto_400Regular, Roboto_500Medium, Roboto_600SemiBold, Roboto_700Bold } from "@expo-google-fonts/roboto";
 import { color, ember, onLocaleChange, pickLocale, setLocale, type AppLocale } from "@sotdam/shared";
 import { prefsStore } from "@/lib/prefs";
 import { hydrateOffline } from "@/lib/offline";
@@ -41,12 +43,16 @@ function handleResponse(resp: Notifications.NotificationResponse | null) {
 
 export default function RootLayout() {
   const [ready, setReady] = useState(false);
-  // 글꼴(DESIGN §19): 웹과 같은 Pretendard(SIL OFL) 400 · 500 · 600 · 700 네 벌만 싣는다
+  // 한국어 글꼴(DESIGN §19): 웹과 같은 조합 — 한글 Noto Sans KR + 영문 · 숫자 Roboto(둘 다 SIL OFL), 400 · 500 · 600 · 700 네 벌씩
   const [fontsLoaded, fontError] = useFonts({
-    "Pretendard-Regular": require("pretendard/dist/public/static/Pretendard-Regular.otf"),
-    "Pretendard-Medium": require("pretendard/dist/public/static/Pretendard-Medium.otf"),
-    "Pretendard-SemiBold": require("pretendard/dist/public/static/Pretendard-SemiBold.otf"),
-    "Pretendard-Bold": require("pretendard/dist/public/static/Pretendard-Bold.otf"),
+    NotoSansKR_400Regular,
+    NotoSansKR_500Medium,
+    NotoSansKR_600SemiBold,
+    NotoSansKR_700Bold,
+    Roboto_400Regular,
+    Roboto_500Medium,
+    Roboto_600SemiBold,
+    Roboto_700Bold,
   });
 
   useEffect(() => {

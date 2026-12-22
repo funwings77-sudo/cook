@@ -13,7 +13,6 @@
     "@sotdam/shared": "file:../../packages/shared",
     "@tosspayments/tosspayments-sdk": "^2.10.0",
     "next": "^16.5.0",
-    "pretendard": "^1.3.9",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tesseract.js": "^7.0.0"
