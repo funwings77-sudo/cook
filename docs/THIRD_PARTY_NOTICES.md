@@ -16,4 +16,8 @@ Apache License 2.0 전문: https://www.apache.org/licenses/LICENSE-2.0
 - 라이선스: SIL Open Font License 1.1 — Copyright (c) 2021 Kil Hyung-jin, with Reserved Font Name Pretendard
 - 쓰는 곳: 웹(가변 글꼴 dynamic-subset, `apps/web/src/app/layout.tsx`), 앱(정적 OTF 4벌, `apps/mobile/src/app/_layout.tsx`). 글꼴 파일은 고치지 않고 그대로 싣는다(이름 'Pretendard' 를 단 수정본을 배포하지 않음).
 
+## 언어별 웹 글꼴 (Google Fonts, next/font 로 빌드 때 받아 직접 싣는다)
+- Roboto (Google · SIL OFL 1.1), Noto Sans JP · SC · TC (Google · SIL OFL 1.1), Kanit (Cadson Demak · SIL OFL 1.1), Hind (Indian Type Foundry · SIL OFL 1.1)
+- 쓰는 곳: `apps/web/src/app/layout.tsx` · `globals.css` 의 `:lang()` 규칙(DESIGN §19.4). 글꼴 파일은 고치지 않는다.
+
 SIL OFL 1.1 전문: https://openfontlicense.org/open-font-license-official-text/

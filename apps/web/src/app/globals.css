@@ -147,6 +147,22 @@
 }
 
 /*
+ * 언어별 글꼴(DESIGN §19.4): 그 언어(문자)에서 가장 많이 쓰는 웹폰트를 맨 앞에 둔다.
+ * 뒤에는 늘 Pretendard 를 두어 외국어 화면에 섞인 한글(원문 레시피 등)도 같은 한글 글꼴로 보인다.
+ *   한국어 Pretendard · 라틴/키릴 문자 Roboto · 일본어 Noto Sans JP · 중국어 간체/번체 Noto Sans SC/TC · 태국어 Kanit · 힌디어 Hind
+ */
+:root {
+  --sd-font-ko: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic";
+  --sd-font-family: var(--sd-font-ko);
+}
+:root:is(:lang(en), :lang(de), :lang(es), :lang(fr), :lang(it), :lang(pt), :lang(tr), :lang(fil), :lang(ru)) { --sd-font-family: var(--font-roboto), Roboto, var(--sd-font-ko); }
+:root:lang(ja) { --sd-font-family: var(--font-noto-jp), "Noto Sans JP", "Hiragino Sans", var(--sd-font-ko); }
+:root:lang(zh) { --sd-font-family: var(--font-noto-sc), "Noto Sans SC", "PingFang SC", var(--sd-font-ko); }
+:root:is(:lang(zh-Hant), :lang(zh-TW), :lang(zh-HK)) { --sd-font-family: var(--font-noto-tc), "Noto Sans TC", "PingFang TC", var(--sd-font-ko); }
+:root:lang(th) { --sd-font-family: var(--font-kanit), Kanit, var(--sd-font-ko); }
+:root:lang(hi) { --sd-font-family: var(--font-hind), Hind, var(--sd-font-ko); }
+
+/*
  * 웹도 모바일 배치로 고정(DESIGN §10.1): 분기점을 아주 크게 올려 sm:/md:/lg:/xl:/2xl: 클래스가 켜지지 않게 한다.
  */
 @theme {
@@ -240,8 +256,8 @@
   --radius-small: 14px;
 
   /* Apple 기기는 기기 이모지, 그 밖(Windows 는 국기를 글자로 그린다)은 Noto Color Emoji */
-  /* 글꼴(DESIGN §19): 웹 · Android · iOS 모두 Pretendard 하나(한글은 Noto Sans KR, 영문은 Inter 를 다듬은 것). 못 받으면 기기 고딕 */
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", var(--font-noto-emoji), system-ui, sans-serif;
+  /* 글꼴(DESIGN §19): 언어별 글꼴은 :root 의 --sd-font-family(아래 :lang 규칙)가 정한다 */
+  --font-sans: var(--sd-font-family), "Apple Color Emoji", var(--font-noto-emoji), system-ui, sans-serif;
   /* 제목도 같은 Pretendard(굵기로만 나눈다). 예전 이름 --font-serif 를 쓰는 곳(.headline 등)이 그대로 따라온다 */
   --font-serif: var(--font-sans);
   /* 굵기는 400 · 500 · 600 · 700 네 단계만(DESIGN §19). 화면 코드의 font-extrabold/black 은 700 으로 그린다 */
