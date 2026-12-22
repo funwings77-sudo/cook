@@ -44,7 +44,8 @@ export function clearCookProgress(slug: string) {
   writeJson("cook", all);
 }
 export function latestCookProgress(): CookProgress | null {
-  const list = Object.values(readJson<Record<string, CookProgress>>("cook", {})).filter((p) => !p.done);
+  // 1단계에서 나간 기록(열어 보기만 한 것)은 홈 '이어서 하기'에 띄우지 않는다
+  const list = Object.values(readJson<Record<string, CookProgress>>("cook", {})).filter((p) => !p.done && p.step > 0);
   list.sort((a, b) => b.updatedAt - a.updatedAt);
   return list[0] ?? null;
 }

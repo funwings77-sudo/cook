@@ -19,10 +19,24 @@ const tabs: { key: Tab; label: string }[] = [{ key: "payments", label: tk("결�
 export function PaymentsClient() {
   const { user, ready } = useAuth();
   const [tab, setTab] = useState<Tab>("payments");
+  const [picked, setPicked] = useState(false);
+  // 세 목록을 한 번에 불러 탭에 개수를 보이고, 주소에 탭이 없으면 내용이 있는 첫 탭을 연다(구독 결제가 없으면 주문·예약이 비어 보이던 문제)
+  const payQ = useAsync(() => api.payments.mine(), [user?.id], !!user);
+  const orderQ = useAsync(() => api.commerce.myOrders(), [user?.id], !!user);
+  const bookQ = useAsync(() => api.commerce.myBookings(), [user?.id], !!user);
+  const counts: Record<Tab, number | undefined> = { payments: payQ.data?.length, orders: orderQ.data?.length, bookings: bookQ.data?.length };
   useEffect(() => {
     const h = window.location.hash.slice(1);
-    if (h === "orders" || h === "bookings") setTab(h);
+    if (h === "payments" || h === "orders" || h === "bookings") { setTab(h); setPicked(true); }
   }, []);
+  useEffect(() => {
+    const settled = (q: { data?: unknown; error: unknown }) => q.data !== undefined || !!q.error;
+    if (picked || !settled(payQ) || !settled(orderQ) || !settled(bookQ)) return;
+    const first = tabs.find((tb) => (counts[tb.key] ?? 0) > 0);
+    if (first) setTab(first.key);
+    setPicked(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [picked, payQ.data, orderQ.data, bookQ.data, payQ.error, orderQ.error, bookQ.error]);
 
   return (
     <Screen className="max-w-2xl">
@@ -32,12 +46,12 @@ export function PaymentsClient() {
           <div role="tablist" aria-label={t("내역 종류")} className="mt-5 inline-flex rounded-[18px] glass p-1">
             {tabs.map((tb) => (
               <button key={tb.key} type="button" role="tab" aria-selected={tab === tb.key}
-                onClick={() => { setTab(tb.key); history.replaceState(null, "", `#${tb.key}`); }}
-                className={`min-h-12 rounded-[24px] px-5 font-bold ${tab === tb.key ? "bg-sage text-on-sage" : ""}`}>{t(tb.label)}</button>
+                onClick={() => { setTab(tb.key); setPicked(true); history.replaceState(null, "", `#${tb.key}`); }}
+                className={`min-h-12 rounded-[24px] px-5 font-bold ${tab === tb.key ? "bg-sage text-on-sage" : ""}`}>{t(tb.label)}{counts[tb.key] ? <span className="ml-1 tabular-nums opacity-80">{counts[tb.key]}</span> : null}</button>
             ))}
           </div>
           <div className="mt-6 anim-fade" key={tab}>
-            {tab === "payments" ? <Payments /> : tab === "orders" ? <Orders /> : <Bookings />}
+            {tab === "payments" ? <Payments q={payQ} /> : tab === "orders" ? <Orders q={orderQ} /> : <Bookings q={bookQ} />}
           </div>
         </>
       )}
@@ -65,8 +79,9 @@ function List({ children }: { children: React.ReactNode }) {
   return <ul className="divide-y divide-line rounded-[18px] glass">{children}</ul>;
 }
 
-function Payments() {
-  const q = useAsync(() => api.payments.mine(), []);
+type Q<T> = ReturnType<typeof useAsync<T>>;
+
+function Payments({ q }: { q: Q<PaymentIntent[]> }) {
   if (q.loading) return <Skeleton className="h-48" />;
   if (q.error) return <ErrorState error={q.error} onRetry={q.reload} />;
   const list = (q.data ?? []).slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -85,8 +100,7 @@ function Payments() {
   );
 }
 
-function Orders() {
-  const q = useAsync(() => api.commerce.myOrders(), []);
+function Orders({ q }: { q: Q<Awaited<ReturnType<typeof api.commerce.myOrders>>> }) {
   if (q.loading) return <Skeleton className="h-48" />;
   if (q.error) return <ErrorState error={q.error} onRetry={q.reload} />;
   if (!q.data?.length) return <EmptyState emoji="📦" title={t("아직 주문한 상품이 없어요")} action={<Link href="/shop" className="inline-flex min-h-12 items-center rounded-[18px] bg-sage px-6 font-bold text-on-sage">{t("장보러 가기")}</Link>} />;
@@ -97,8 +111,7 @@ function Orders() {
   );
 }
 
-function Bookings() {
-  const q = useAsync(() => api.commerce.myBookings(), []);
+function Bookings({ q }: { q: Q<Awaited<ReturnType<typeof api.commerce.myBookings>>> }) {
   if (q.loading) return <Skeleton className="h-48" />;
   if (q.error) return <ErrorState error={q.error} onRetry={q.reload} />;
   if (!q.data?.length) return <EmptyState emoji="🗓️" title={t("아직 예약한 체험이 없어요")} action={<Link href="/experiences" className="inline-flex min-h-12 items-center rounded-[18px] bg-sage px-6 font-bold text-on-sage">{t("체험 보러 가기")}</Link>} />;

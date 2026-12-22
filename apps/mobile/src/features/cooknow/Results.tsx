@@ -345,7 +345,7 @@ function BestBuys({ items }: { items: CookableResult["bestBuys"] }) {
           <View style={{ flex: 1 }}>
             <Text variant="bodyBold">{b.name}</Text>
             <Text variant="caption" color={p.muted}>
-              {t("요리 {n}개 더", { n: b.unlocks })}{b.priceKrw ? t(" · {price} 추정", { price: won(b.priceKrw) }) : ""}
+              {t("요리 {n}개 더", { n: b.unlocks })}{b.priceKrw ? " · " + t("한 번 쓸 만큼 약 {price}(추정)", { price: won(b.priceKrw) }) : ""}
             </Text>
           </View>
           <SecondaryButton

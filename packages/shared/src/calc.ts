@@ -321,3 +321,20 @@ export function doughPreset(kind: "PIZZA" | "BAGEL" | "BAGUETTE" | "SHOKUPAN", f
     return { name, grams: g >= 10 ? Math.round(g) : round1(g) };
   });
 }
+
+/**
+ * 장보기 목록의 재료가 내 냉장고에 이미 있나: 띄어쓰기를 빼고 같으면, 또는 두 글자 이상인 쪽이 다른 쪽 이름에 들어 있으면 있다고 본다.
+ * ("대파" ↔ "대파 흰 부분"은 같고, 한 글자 "파"가 "양파"에 들어 있는 것은 치지 않는다)
+ */
+export function pantryHas(item: string, pantry: readonly string[]): boolean {
+  const norm = (s: string) => s.replace(/\s+/g, "").toLowerCase();
+  const a = norm(item);
+  if (!a) return false;
+  return pantry.some((p) => {
+    const b = norm(p);
+    if (!b) return false;
+    if (a === b) return true;
+    const [short, long] = a.length <= b.length ? [a, b] : [b, a];
+    return short.length >= 2 && long.includes(short);
+  });
+}

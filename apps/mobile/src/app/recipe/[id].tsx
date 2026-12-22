@@ -260,14 +260,31 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
             </Text>
           </View>
 
-          {/* 정보 알약(DESIGN §17.5): ⏱ 25분 · 👥 2인분 · ◇ 보통 · 🔥 kcal */}
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.infoRow}
-            accessible accessibilityLabel={`${t("조리 {time}", { time: timeLabel })}${r.minutesEstimated ? t("(추정)") : ""}, ${t("{n}인분", { n: r.servings })}, ${t("난이도 {level}", { level: levelLabel[r.level] })}${kcal ? `, ${t("1인분 {kcal}킬로칼로리", { kcal })}` : ""}`}>
-            <InfoCell icon="time-outline" label={timeLabel} />
-            <InfoCell icon="people-outline" label={t("{n}인분", { n: r.servings })} />
-            <InfoCell icon="diamond-outline" label={levelLabel[r.level]} />
-            {kcal ? <InfoCell icon="flame-outline" label={`${kcal} kcal`} /> : null}
-          </ScrollView>
+          {/* 요약 카드 3칸(2026-12-22 시안): 조리 시간 · 칼로리 · 만족도 — 값이 없는 칸은 난이도 · 인분으로 채운다 */}
+          {(() => {
+            const cards: { key: string; label: string; value: string; star?: boolean }[] = [{ key: "time", label: t("조리 시간"), value: timeLabel }];
+            if (kcal) cards.push({ key: "kcal", label: r.officialKcal ? t("칼로리 · 공식") : t("칼로리"), value: `${kcal}kcal` });
+            if (r.rating) cards.push({ key: "rating", label: t("만족도"), value: r.rating.toFixed(1), star: true });
+            for (const f of [{ key: "level", label: t("난이도"), value: levelLabel[r.level] }, { key: "servings", label: t("인분"), value: t("{n}인분", { n: r.servings }) }])
+              if (cards.length < 3) cards.push(f);
+            const levelShown = cards.some((c) => c.key === "level");
+            return (
+              <View style={{ gap: 6 }}>
+                <View style={styles.statRow} accessible accessibilityLabel={cards.map((c) => `${c.label} ${c.value}`).join(", ") + (levelShown ? "" : `, ${t("난이도 {level}", { level: levelLabel[r.level] })}`)}>
+                  {cards.map((c) => (
+                    <View key={c.key} style={[styles.statCard, { backgroundColor: p.surface, borderColor: p.line }]}>
+                      <Text variant="caption" color={p.muted} numberOfLines={1}>{c.label}</Text>
+                      <Text variant="h2" style={{ fontFamily: fonts.bold, fontVariant: ["tabular-nums"] }} numberOfLines={1}>
+                        {c.star ? <Text variant="h2" color={p.star}>★ </Text> : null}
+                        {c.value}
+                      </Text>
+                    </View>
+                  ))}
+                </View>
+                {!levelShown ? <Text variant="caption" color={p.faint}>{t("난이도 {level}", { level: levelLabel[r.level] })}</Text> : null}
+              </View>
+            );
+          })()}
 
           {/* 크리에이터 · 별점 · 검수 */}
           <View style={styles.metaRow}>
@@ -287,14 +304,6 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
               </Pressable>
             ) : null}
             {!ownerOnly && !system && user?.id !== r.creator.id ? <FollowPill creatorId={r.creator.id} /> : null}
-            {r.rating ? (
-              <Text variant="caption" color={p.muted}>
-                <Text variant="caption" color={p.star}>
-                  ★
-                </Text>{" "}
-                {r.rating.toFixed(1)}
-              </Text>
-            ) : null}
             {r.verified ? (
               <Text variant="caption" color={p.muted}>
                 · {t("전문가 검수")}
@@ -795,7 +804,8 @@ const styles = StyleSheet.create({
   topScrim: { position: "absolute", top: 0, left: 0, right: 0, backgroundImage: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 100%)" },
   heroBar: { position: "absolute", left: space.screenX, right: space.screenX, flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   heroBadges: { position: "absolute", left: space.screenX, right: space.screenX, bottom: 40, flexDirection: "row", alignItems: "flex-end", gap: 8 },
-  infoRow: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: space.screenX },
+  statRow: { flexDirection: "row", gap: 8 },
+  statCard: { flex: 1, minWidth: 0, borderRadius: 16, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 10, gap: 2 },
   follow: { height: 40, borderRadius: 20, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 4 },
   metaRow: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8 },
   creator: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: size.touchMin, flexShrink: 1 },
@@ -830,7 +840,6 @@ const styles = StyleSheet.create({
   barHeart: { width: 48, height: 48, marginLeft: -12, alignItems: "center", justifyContent: "center", borderRadius: 24 },
   barDivider: { width: StyleSheet.hairlineWidth, height: 32 },
   barInfo: { flex: 1, minWidth: 0 },
-  info: { height: 36, borderRadius: 18, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 14 },
 });
 
 /** 정보 줄 한 칸: orange 아이콘 + 글자. */
@@ -872,14 +881,3 @@ function FollowPill({ creatorId }: { creatorId: number }) {
   );
 }
 
-function InfoCell({ icon, label }: { icon: keyof typeof Ionicons.glyphMap; label: string }) {
-  const p = usePalette();
-  return (
-    <View style={[styles.info, { backgroundColor: p.surface }]}>
-      <Ionicons name={icon} size={15} color={p.muted} />
-      <Text variant="caption" style={{ fontFamily: fonts.bold }} numberOfLines={1}>
-        {label}
-      </Text>
-    </View>
-  );
-}

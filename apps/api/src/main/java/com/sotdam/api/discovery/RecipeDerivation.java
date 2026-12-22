@@ -106,8 +106,13 @@ public class RecipeDerivation {
 
     /** 식단 역할 추정: 제목 낱말 → 분류·재료 순 */
     static String inferCourse(Recipe r, List<String> slugs) {
-        String t = r.getTitle() == null ? "" : r.getTitle().replace(" ", "");
         boolean alcohol = r.getSteps() != null && r.getSteps().stream().anyMatch(s -> s.safety() != null && s.safety().contains("ALCOHOL"));
+        return inferCourse(r.getTitle(), r.getCategory(), alcohol, slugs);
+    }
+
+    /** 제목·분류만으로 식단 역할 추정(레시피 가져오기 초안에도 쓴다) */
+    public static String inferCourse(String title, String category, boolean alcohol, List<String> slugs) {
+        String t = title == null ? "" : title.replace(" ", "");
         if (alcohol || has(t, "막걸리", "동동주", "와인", "주스", "녹차", "홍차", "보리차", "밀크티", "음료", "에이드", "라테", "스무디", "콤부차", "크바스", "식혜", "수정과")) return "DRINK";
         if (has(t, "매실청", "유자청", "레몬청", "생강청", "자몽청", "잼", "장아찌", "피클", "절임", "마멀레이드", "콩포트")) return "PRESERVE";
         if (has(t, "김치", "깍두기", "나물", "무침", "볶음", "조림", "파전", "김치전", "감자전", "부침", "겉절이", "장조림", "멸치볶음") && !has(t, "볶음밥", "볶음면", "볶음우동"))
@@ -118,10 +123,10 @@ public class RecipeDerivation {
         if (has(t, "전골", "수프", "스프", "스튜", "차우더", "미소시루", "포토푀")) return "SOUP";
         if (has(t, "샐러드")) return "SALAD";
         if (has(t, "소스", "드레싱", "양념장", "페스토", "살사", "마요")) return "SAUCE";
-        if ("BAKING".equals(r.getCategory()))
+        if ("BAKING".equals(category))
             return has(t, "쿠키", "케이크", "타르트", "마카롱", "머핀", "스콘", "브라우니", "파이", "푸딩", "마들렌", "피낭시에", "디저트") ? "DESSERT" : "BREAD";
         if (has(t, "푸딩", "아이스크림", "젤리", "양갱", "디저트", "떡", "약과", "식혜")) return "DESSERT";
-        if ("FERMENTATION".equals(r.getCategory())) return slugs.contains("kimchi") || slugs.contains("napa-cabbage") ? "SIDE" : "PRESERVE";
+        if ("FERMENTATION".equals(category)) return slugs.contains("kimchi") || slugs.contains("napa-cabbage") ? "SIDE" : "PRESERVE";
         return "MAIN";
     }
 

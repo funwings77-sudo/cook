@@ -2,11 +2,13 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router, useFocusEffect } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { t, won, type Aisle, type ShoppingItem } from "@sotdam/shared";
+import { pantryHas, t, won, type Aisle, type ShoppingItem } from "@sotdam/shared";
 import { addCartLines } from "@/lib/cart";
 import { haptic } from "@/lib/haptics";
 import { aisleLabel, AISLES } from "@/lib/labels";
 import { useOnline } from "@/lib/network";
+import { pantryStore } from "@/lib/offline";
+import { useStore } from "@/lib/store";
 import {
   addShoppingItem,
   checkedToPantry,
@@ -57,6 +59,13 @@ export default function Shopping() {
   }, [list.items]);
 
   const checkedCount = list.items.filter((i) => i.checked).length;
+  // 내 냉장고에 이미 있는 재료(체크 안 한 것): 표시하고 한 번에 뺄 수 있게
+  const pantry = useStore(pantryStore, (s) => s);
+  const inFridge = list.items.filter((i) => !i.checked && pantryHas(i.name, pantry));
+  const removeInFridge = () => {
+    const gone = inFridge.map((i) => removeShoppingItem(i.id)).filter((x): x is ShoppingItem => !!x);
+    if (gone.length) { haptic.success(); showUndo(gone, t("냉장고에 있는 {n}개를 뺐어요", { n: gone.length })); }
+  };
   const linked = list.items.filter((i) => i.product && !i.checked);
   const left = list.items.length - checkedCount;
 
@@ -110,6 +119,15 @@ export default function Shopping() {
         </Text>
       ) : null}
 
+      {inFridge.length ? (
+        <View style={[styles.info, { backgroundColor: p.accentSoft, borderColor: "transparent", borderRadius: radius.card }]}>
+          <Text variant="caption" color={p.text} style={{ flex: 1 }}>
+            {t("🧊 {n}개는 냉장고에 이미 있어요: {items}", { n: inFridge.length, items: inFridge.slice(0, 3).map((i) => i.name).join(", ") + (inFridge.length > 3 ? " " + t("등") : "") })}
+          </Text>
+          <TextButton label={t("목록에서 빼기")} color={p.gold} onPress={removeInFridge} />
+        </View>
+      ) : null}
+
       {groups.length ? (
         groups.map(([aisle, items]) => (
           <View key={aisle} style={[styles.group, glass(p)]}>
@@ -134,6 +152,9 @@ export default function Shopping() {
                       {i.name}
                       {i.amount ? <Text variant="caption" color={p.muted}>{`  ${i.amount}`}</Text> : null}
                     </Text>
+                    {!i.checked && pantryHas(i.name, pantry) ? (
+                      <Text variant="caption" color={p.gold}>{t("냉장고에 있어요")}</Text>
+                    ) : null}
                     {i.recipes.length || i.product ? (
                       <Text variant="caption" color={p.muted} numberOfLines={1}>
                         {[i.recipes.map((r) => r.title).join(", "), i.product ? t("마켓: {title} {price}", { title: i.product.title, price: won(i.product.priceKrw) }) : ""].filter(Boolean).join(" · ")}

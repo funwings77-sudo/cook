@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { MealSlot, Product, RecipeDetail, SafetyTag } from "@sotdam/shared";
 import { safetyLabel, scaleGrams, serverWord, won, t, themeLabel, themeEmoji, coverLabel, coverNote, regionLabel, getLocale, intlLocale, withRecipeText, RECIPE_AUTO_TRANSLATE } from "@sotdam/shared";
 import { api } from "@/lib/api";
@@ -22,7 +22,7 @@ import { AiHelperSheet, type HelperTopic } from "@/components/AiHelper";
 import { MEAL_SLOTS, langLabel, mealSlotLabel } from "@/lib/labels";
 import { CardGridSkeleton, EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { FeedGrid } from "@/components/FeedGrid";
-import { BookmarkIcon, BulbIcon, CartIcon, GaugeIcon, PeopleIcon, ChevronDown, ChevronRight, ClockIcon, FlameIcon, HeartIcon, LockIcon, MinusIcon, PlayIcon, PlusIcon, ShareIcon, ShieldIcon, SparkleIcon, StarIcon, SwapIcon } from "@/components/Icons";
+import { BookmarkIcon, BulbIcon, CartIcon, ChevronDown, ChevronRight, ClockIcon, HeartIcon, LockIcon, MinusIcon, PlayIcon, PlusIcon, ShareIcon, ShieldIcon, SparkleIcon, StarIcon, SwapIcon } from "@/components/Icons";
 import { ReportButton } from "@/components/ReportSheet";
 import { CollectionsSheet, NoteEditor, NutritionCard, RecipeBadges, SubstituteSheet, amountFor, canShowGrams, type UnitMode } from "./RecipeExtras";
 import { CookReviews } from "./CookReviews";
@@ -203,7 +203,9 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
     if (!user) { router.push(`/login?next=/recipes/${r.slug}`); return; }
     setPlanOpen(true);
   }
-  const startLabel = progress && !progress.done ? t("{n}단계부터 이어서 하기", { n: progress.step + 1 }) : t("요리 시작");
+  // 요리 모드를 열기만 하고 1단계에서 나간 기록은 '이어서 하기'가 아니라 처음 시작으로 본다
+  const resumable = !!progress && !progress.done && progress.step > 0;
+  const startLabel = resumable ? t("{n}단계부터 이어서 하기", { n: progress!.step + 1 }) : t("요리 시작");
 
   const o = r.original;
   const origIng = o && o.ingredients.length === r.ingredients.length ? o.ingredients : null;
@@ -272,16 +274,35 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
         </div>
       ) : null}
 
-      {/* 정보 알약(DESIGN §17.5): ⏱ 25분 · 👥 2인분 · ◇ 보통 · 🔥 kcal */}
-      <dl className="no-scrollbar -mx-5 mt-3 flex gap-2 overflow-x-auto px-5 text-[13px]">
-        <div className={infoPill}><dt><ClockIcon size={15} /><span className="sr-only">{t("시간")}</span></dt><dd>{r.minutesEstimated ? t("약") + " " : ""}{minutesText(r.minutes)}</dd></div>
-        <div className={infoPill}><dt><PeopleIcon size={15} /><span className="sr-only">{t("인분")}</span></dt><dd>{t("{n}인분", { n: r.servings })}</dd></div>
-        <div className={infoPill}><dt><GaugeIcon size={15} /><span className="sr-only">{t("난이도")}</span></dt><dd>{level(r.level)}</dd></div>
-        {kcal !== undefined && kcal > 0 && (
-          <div className={infoPill}><dt><FlameIcon size={15} /><span className="sr-only">{t("1인분 열량")}</span></dt><dd>{kcalOfficial ? "" : t("약") + " "}{kcal} kcal{kcalOfficial && <span className="ml-1 text-[11px] font-bold text-[var(--gold)]">{t("공식")}</span>}</dd></div>
-        )}
-      </dl>
-      <p className="mt-1 text-[13px] text-faint">{doneAt ? t("지금 시작하면 {time}쯤 완성", { time: doneAt }) : "\u00a0"}{r.rating > 0 && <> · <StarIcon size={12} filled className="inline align-[-1px] text-star" /> {r.rating.toFixed(1)}</>}</p>
+      {/* 요약 카드 3칸(2026-12-22 시안): 조리 시간 · 칼로리 · 만족도 — 값이 없는 칸은 난이도 · 인분으로 채운다 */}
+      {(() => {
+        const cards: { key: string; label: string; value: ReactNode }[] = [
+          { key: "time", label: t("조리 시간"), value: <>{r.minutesEstimated ? t("약") + " " : ""}{minutesText(r.minutes)}</> },
+        ];
+        if (kcal !== undefined && kcal > 0) cards.push({ key: "kcal", label: kcalOfficial ? t("칼로리 · 공식") : t("칼로리"), value: <>{kcal}<span className="ml-0.5 text-[14px]">kcal</span></> });
+        if (r.rating > 0) cards.push({ key: "rating", label: t("만족도"), value: <><StarIcon size={15} filled className="mr-1 inline align-[-1px] text-star" />{r.rating.toFixed(1)}</> });
+        const fill = [
+          { key: "level", label: t("난이도"), value: <>{level(r.level)}</> },
+          { key: "servings", label: t("인분"), value: <>{t("{n}인분", { n: r.servings })}</> },
+        ];
+        for (const f of fill) if (cards.length < 3) cards.push(f);
+        const shown = new Set(cards.map((c) => c.key));
+        return (
+          <>
+            <dl className="mt-4 grid grid-cols-3 gap-2">
+              {cards.map((c) => (
+                <div key={c.key} className="min-w-0 rounded-[16px] border border-sd-stroke bg-[var(--sd-color-bg-neutral-weak)] px-3 py-2.5">
+                  <dt className="truncate text-[12px] font-medium text-muted">{c.label}</dt>
+                  <dd className="mt-0.5 truncate text-[18px] font-bold tabular-nums text-fg">{c.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-2 text-[13px] text-faint">
+              {[!shown.has("level") && t("난이도 {level}", { level: level(r.level) }), doneAt && t("지금 시작하면 {time}쯤 완성", { time: doneAt })].filter(Boolean).join(" · ") || "\u00a0"}
+            </p>
+          </>
+        );
+      })()}
 
       {/* 만든 사람 */}
       {isSystem ? (
@@ -580,7 +601,6 @@ function OriginalPanel({ original: o, publicDomain }: { original: NonNullable<Re
 }
 
 /** 행동 알약(어두운 면) */
-const infoPill = "flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-sd-stroke bg-[var(--sd-color-bg-neutral-weak)] px-3.5 font-semibold text-fg [&_dt]:text-muted";
 
 /** 만든 사람 옆 크림 알약 '+ 팔로우'(DESIGN §18.5). 로그인 안 했으면 로그인 화면으로 */
 function FollowPill({ creatorId }: { creatorId: number }) {
@@ -611,7 +631,7 @@ function FollowPill({ creatorId }: { creatorId: number }) {
   );
 }
 
-function ActionPill({ children, icon, onClick, disabled, dialog }: { children: React.ReactNode; icon: React.ReactNode; onClick: () => void; disabled?: boolean; dialog?: boolean }) {
+function ActionPill({ children, icon, onClick, disabled, dialog }: { children: ReactNode; icon: React.ReactNode; onClick: () => void; disabled?: boolean; dialog?: boolean }) {
   return (
     <button type="button" onClick={onClick} disabled={disabled} aria-haspopup={dialog ? "dialog" : undefined}
       className="group inline-flex min-h-12 shrink-0 items-center disabled:opacity-50">

@@ -69,7 +69,7 @@ export function MeClient() {
       <SectionBand />
       <QuickLinks />
       <SectionBand />
-      <MoreLinks />
+      <MoreLinks shortcuts />
       {isCreator && <a href={CONSOLE_URL} className="mt-3 flex min-h-12 items-center justify-between rounded-[18px] glass px-5 font-bold">{t("크리에이터 스튜디오 열기")} <span aria-hidden>↗</span></a>}
 
       <SectionBand className="mt-4" />
@@ -97,12 +97,17 @@ function QuickLinks() {
   );
 }
 
-function MoreLinks() {
+// shortcuts: 위 바로가기 줄(레시피 박스·장보기·식단)이 보일 때는 같은 링크를 목록에서 빼 두 번 나오지 않게 한다
+function MoreLinks({ shortcuts = false }: { shortcuts?: boolean }) {
   const groups: { title: string; links: { href: string; emoji: string; label: string }[] }[] = [
     { title: t("내 부엌"), links: [
       { href: "/kitchen/cook-now", emoji: "🥕", label: t("지금 만들 수 있는 요리") },
-      { href: "/shopping", emoji: "🛒", label: t("장보기") }, { href: "/plan", emoji: "🗓️", label: t("식단") },
-      { href: "/me/collections", emoji: "📦", label: t("레시피 박스") }, { href: "/me/recipes", emoji: "📝", label: t("내 레시피") },
+      { href: "/kitchen#cooks", emoji: "🍳", label: t("만든 요리") },
+      ...(shortcuts ? [] : [
+        { href: "/shopping", emoji: "🛒", label: t("장보기") }, { href: "/plan", emoji: "🗓️", label: t("식단") },
+        { href: "/me/collections", emoji: "📦", label: t("레시피 박스") },
+      ]),
+      { href: "/me/recipes", emoji: "📝", label: t("내 레시피") },
       { href: "/me/feed", emoji: "👩‍🍳", label: t("팔로우 피드") }, { href: "/tools", emoji: "🧮", label: t("도구") },
     ] },
     { title: t("배움·일"), links: [
@@ -120,7 +125,7 @@ function MoreLinks() {
     ] },
   ];
   // 하단 탭에 없는 메뉴는 모두 여기서도 열 수 있게(DESIGN §10.1)
-  const listed = new Set(groups.flatMap((g) => g.links.map((l) => l.href)));
+  const listed = new Set([...groups.flatMap((g) => g.links.map((l) => l.href)), ...(shortcuts ? ["/shopping", "/plan", "/me/collections"] : [])]);
   const rest = moreLinks.filter((l) => !listed.has(l.href));
   if (rest.length) groups.push({ title: t("둘러보기"), links: rest.map((l) => ({ href: l.href, emoji: l.emoji, label: t(l.label) })) });
   return (

@@ -204,7 +204,7 @@ public class RecipeImporter {
         }
         Integer servings = firstInt(r.get("recipeYield"));
         return new Draft(title.length() > 160 ? title.substring(0, 160) : title, summary.isBlank() ? null : summary, servings, minutes,
-                guessCategory(title, ings), null, null, ings.size() > 100 ? ings.subList(0, 100) : ings, steps, null, sourceUrl);
+                guessCategory(title, ings), null, guessCourse(title, ings), ings.size() > 100 ? ings.subList(0, 100) : ings, steps, null, sourceUrl);
     }
 
     private static void collectInstructions(JsonNode n, List<String> out, int depth) {
@@ -306,6 +306,12 @@ public class RecipeImporter {
         return sec > 0 && sec <= 7 * 86400 ? sec : null;
     }
 
+    /** 식단 역할(밥·국·반찬…) 추정 — 공개 레시피와 같은 규칙. 제목이 없으면 비운다(사용자가 고른다) */
+    static String guessCourse(String title, List<DraftIngredient> ings) {
+        if (title == null || title.isBlank()) return null;
+        return com.sotdam.api.discovery.RecipeDerivation.inferCourse(title, guessCategory(title, ings), false, List.of());
+    }
+
     public static String guessCategory(String title, List<DraftIngredient> ings) {
         String all = (title + " " + String.join(" ", ings.stream().map(DraftIngredient::name).toList())).toLowerCase(Locale.ROOT);
         if (all.contains("누룩") || all.contains("막걸리") || all.contains("발효") || all.contains("콤부차")) return "FERMENTATION";
@@ -379,7 +385,7 @@ public class RecipeImporter {
         if (steps.isEmpty()) warnings.add("만드는 순서를 찾지 못했어요. '1.' '2.'처럼 번호를 붙여 주세요");
         if (title.length() > 160) title = title.substring(0, 160);
         return new ImportResult(new Draft(title, summary == null || summary.length() > 300 ? null : summary, servings, minutes,
-                guessCategory(title, ings), null, null, ings.size() > 100 ? ings.subList(0, 100) : ings, steps, null, null), "TEXT", "RULES", warnings);
+                guessCategory(title, ings), null, guessCourse(title, ings), ings.size() > 100 ? ings.subList(0, 100) : ings, steps, null, null), "TEXT", "RULES", warnings);
     }
 
     /** "1. 대파를 썰어요"처럼 문장이면 순서, "1. 밥 2공기"처럼 짧은 재료 줄이면 아님 */

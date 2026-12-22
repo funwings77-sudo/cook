@@ -100,11 +100,47 @@ export function onLocaleChange(f: (l: AppLocale) => void): () => void {
   return () => void listeners.delete(f);
 }
 
-/** 화면 글자 번역. 열쇠는 한국어 원문. {이름}은 vars 값으로 바꾼다 */
+/** 화면 글자 번역. 열쇠는 한국어 원문. {이름}은 vars 값으로 바꾸고, 한국어 조사 "이(가)·을(를)…"는 앞 글자에 맞게 고른다 */
 export function t(ko: string, vars?: Record<string, string | number | null | undefined>): string {
   const s = (current === "ko" ? ko : dict[ko]) || ko;
   if (!vars) return s;
-  return s.replace(/\{(\w+)\}/g, (m, k: string) => (vars[k] === undefined || vars[k] === null ? m : String(vars[k])));
+  const filled = s.replace(/\{(\w+)\}/g, (m, k: string) => (vars[k] === undefined || vars[k] === null ? m : String(vars[k])));
+  return filled === s ? filled : fixJosa(filled);
+}
+
+/*
+ * 한국어 조사 고르기: 문장 안의 "이(가)·을(를)·은(는)·과(와)·(으)로"를 바로 앞 글자의 받침에 맞춰 하나로 바꾼다.
+ * 앞에 따옴표·괄호가 있으면 건너뛰고 그 앞 글자를 본다. 조사 앞 띄어쓰기("{list} 이(가)")는 붙인다.
+ * 숫자는 읽는 소리(일·이·삼…), 로마자는 끝 글자로 어림한다. 모르면 원래 표기를 둔다.
+ */
+const JOSA = /\s?(이\(가\)|을\(를\)|은\(는\)|과\(와\)|\(으\)로)/g;
+const SKIP = new Set(["'", '"', "’", "”", "」", "』", ")", "]", "》", "〉", " "]);
+// 받침: 0 = 없음, 1 = 있음, 2 = ㄹ 받침(으로 대신 로)
+function finalSound(ch: string): 0 | 1 | 2 | null {
+  const c = ch.charCodeAt(0);
+  if (c >= 0xac00 && c <= 0xd7a3) {
+    const jong = (c - 0xac00) % 28;
+    return jong === 0 ? 0 : jong === 8 ? 2 : 1;
+  }
+  if (ch >= "0" && ch <= "9") return ([1, 2, 0, 1, 0, 0, 1, 2, 2, 0] as const)[+ch]; // 영 일 이 삼 사 오 육 칠 팔 구
+  const l = ch.toLowerCase();
+  if (l >= "a" && l <= "z") return l === "l" ? 2 : "mnkpt".includes(l) ? 1 : 0;
+  return null;
+}
+export function fixJosa(text: string): string {
+  if (!text.includes("(")) return text;
+  return text.replace(JOSA, (m: string, pair: string, offset: number, all: string) => {
+    let i = offset - 1;
+    while (i >= 0 && SKIP.has(all[i])) i--;
+    const f = i >= 0 ? finalSound(all[i]) : null;
+    if (f === null) return m;
+    const pick = pair === "(으)로" ? (f === 1 ? "으로" : "로")
+      : pair === "이(가)" ? (f ? "이" : "가")
+      : pair === "을(를)" ? (f ? "을" : "를")
+      : pair === "은(는)" ? (f ? "은" : "는")
+      : (f ? "과" : "와");
+    return pick;
+  });
 }
 
 /**

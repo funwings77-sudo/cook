@@ -161,6 +161,7 @@ class V3PersonalTest {
         assertThat(draft.get("title").asText()).isEqualTo("할머니 감자조림 비법");
         assertThat(draft.get("ingredients").size()).isEqualTo(4);
         assertThat(draft.get("steps").size()).isEqualTo(3);
+        assertThat(draft.get("course").asText()).as("식단 역할도 제목으로 추정(조림 → 반찬)").isEqualTo("SIDE");
         assertThat(draft.path("coverUrl").isMissingNode() || draft.path("coverUrl").isNull()).as("이미지는 복사하지 않는다").isTrue();
 
         JsonNode saved = ok(call("POST", "/me/recipes", u, draft));

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { ShoppingItem, ShoppingList } from "@sotdam/shared";
-import { won, t } from "@sotdam/shared";
+import { pantryHas, won, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
@@ -40,11 +40,15 @@ function Signed() {
   const toast = useToast();
   const [undo, setUndo] = useState<{ name: string; amount?: string } | null>(null);
   const [confirmPantry, setConfirmPantry] = useState(false);
+  // 내 냉장고: 이미 있는 재료는 표시하고 한 번에 뺄 수 있게(못 불러오면 표시만 안 한다)
+  const pantryQ = useAsync(() => api.pantry.get(), [user?.id]);
+  const pantry = pantryQ.data ?? [];
   useEffect(() => { if (q.data) setList(q.data); }, [q.data]);
   useEffect(() => { if (!undo) return; const tm = setTimeout(() => setUndo(null), 5000); return () => clearTimeout(tm); }, [undo]);
 
   const items = list?.items ?? [];
   const checked = items.filter((i) => i.checked);
+  const inFridge = items.filter((i) => !i.checked && pantryHas(i.name, pantry));
   const groups = AISLES.map((a) => ({ a, list: items.filter((i) => i.aisle === a) })).filter((g) => g.list.length);
 
   async function apply(fn: () => Promise<ShoppingList>) {
@@ -60,6 +64,16 @@ function Signed() {
   async function remove(it: ShoppingItem) {
     const res = await apply(() => api.shopping.remove(it.id));
     if (res) setUndo({ name: it.name, amount: it.amount });
+  }
+  async function removeInFridge() {
+    const targets = inFridge;
+    let last: ShoppingList | null = null;
+    for (const it of targets) {
+      const r = await act.run(() => api.shopping.remove(it.id));
+      if (!r) break;
+      last = r;
+    }
+    if (last) { setList(last); toast.show(t("냉장고에 있는 {n}개를 뺐어요", { n: targets.length })); }
   }
   async function restore() {
     if (!undo) return;
@@ -80,12 +94,18 @@ function Signed() {
                 action={<SecondaryButton href="/search">{t("레시피 찾기")}</SecondaryButton>} /></div>
             ) : (
               <>
+                {inFridge.length > 0 && (
+                  <div className="mt-4 flex items-center gap-3 rounded-[18px] bg-sd-brand-weak px-4 py-3">
+                    <p className="min-w-0 flex-1 text-[14px]">{t("🧊 {n}개는 냉장고에 이미 있어요: {items}", { n: inFridge.length, items: inFridge.slice(0, 3).map((i) => i.name).join(", ") + (inFridge.length > 3 ? " " + t("등") : "") })}</p>
+                    <button type="button" disabled={act.busy} onClick={removeInFridge} className="min-h-11 shrink-0 rounded-full bg-sd-brand-solid px-4 text-[14px] font-bold text-sd-fg-on-brand disabled:opacity-50">{t("목록에서 빼기")}</button>
+                  </div>
+                )}
                 <div className="mt-5 space-y-5">
                   {groups.map(({ a, list: g }) => (
                     <section key={a} aria-label={aisleLabel[a]}>
                       <h2 className="mb-1.5 text-[14px] font-bold text-muted">{aisleLabel[a]} <span className="font-normal">{g.length}</span></h2>
                       <ul className="divide-y divide-line rounded-[18px] glass px-2">
-                        {g.map((it) => <Row key={it.id} it={it} onToggle={() => toggle(it)} onRemove={() => remove(it)}
+                        {g.map((it) => <Row key={it.id} it={it} have={!it.checked && pantryHas(it.name, pantry)} onToggle={() => toggle(it)} onRemove={() => remove(it)}
                           onSave={(b) => apply(() => api.shopping.update(it.id, b))} />)}
                       </ul>
                     </section>
@@ -137,7 +157,7 @@ function AddForm({ onAdd, busy }: { onAdd: (b: { name: string; amount?: string }
   );
 }
 
-function Row({ it, onToggle, onRemove, onSave }: { it: ShoppingItem; onToggle: () => void; onRemove: () => void; onSave: (b: { name?: string; amount?: string }) => Promise<unknown> }) {
+function Row({ it, have, onToggle, onRemove, onSave }: { it: ShoppingItem; have?: boolean; onToggle: () => void; onRemove: () => void; onSave: (b: { name?: string; amount?: string }) => Promise<unknown> }) {
   const [edit, setEdit] = useState(false);
   const [name, setName] = useState(it.name);
   const [amount, setAmount] = useState(it.amount ?? "");
@@ -159,7 +179,7 @@ function Row({ it, onToggle, onRemove, onSave }: { it: ShoppingItem; onToggle: (
         <span className={`flex h-6 w-6 items-center justify-center rounded-full ${it.checked ? "bg-olive text-white" : "border-2 border-white/30"}`}>{it.checked && <CheckIcon size={14} strokeWidth={3} />}</span>
       </button>
       <button type="button" onClick={() => setEdit(true)} className={`min-h-12 min-w-0 flex-1 py-1 text-left ${it.checked ? "text-muted line-through" : ""}`} aria-label={t("{name} 고치기", { name: it.name })}>
-        <span className="block text-[16px]">{it.name}{it.amount && <span className="ml-1.5 text-[14px] text-muted">{it.amount}</span>}{it.grams ? <span className="ml-1 text-[13px] text-muted">({it.grams}g)</span> : null}</span>
+        <span className="block text-[16px]">{it.name}{it.amount && <span className="ml-1.5 text-[14px] text-muted">{it.amount}</span>}{it.grams ? <span className="ml-1 text-[13px] text-muted">({it.grams}g)</span> : null}{have && <span className="ml-2 rounded-full bg-sd-brand-weak px-2 py-0.5 align-middle text-[12px] font-semibold text-sd-fg-brand">{t("냉장고에 있어요")}</span>}</span>
         {(it.recipes.length > 0 || it.product) && (
           <span className="block truncate text-[12px] text-muted">
             {it.recipes.map((r) => r.title).join(" · ")}{it.product ? (it.recipes.length ? " · " : "") + t("마켓: {title} {price}", { title: it.product.title, price: won(it.product.priceKrw) }) : ""}

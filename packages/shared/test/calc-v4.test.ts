@@ -79,3 +79,12 @@ test("스타일 범위 비교", () => {
   const kimchi = FERMENT_STYLES.find((s) => s.kind === "KIMCHI")!;
   assert.deepEqual(styleCheck(kimchi, { og: 1.05 }), { og: undefined, fg: undefined, abv: undefined });
 });
+
+test("장보기 재료가 냉장고에 있나", async () => {
+  const { pantryHas } = await import("../src/calc.ts");
+  assert.equal(pantryHas("대파", ["대파"]), true);
+  assert.equal(pantryHas("대파 흰 부분", ["대파"]), true);
+  assert.equal(pantryHas("양파", ["파"]), false);
+  assert.equal(pantryHas("달걀", ["두부", "김치"]), false);
+  assert.equal(pantryHas("Olive oil", ["olive  OIL"]), true);
+});

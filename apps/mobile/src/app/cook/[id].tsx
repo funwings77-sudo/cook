@@ -370,7 +370,7 @@ function CookMode({ r }: { r: RecipeDetail }) {
               ) : null}
               {(uiLang !== "ko" || homeLang !== "ko") && !r.locked ? (
                 <Text variant="caption" color={color.cookMuted} style={{ marginTop: space.unit }}>
-                  {[uiLang, homeLang].some((l) => texts[l] === "error") ? t("다른 언어 글을 불러오지 못해 한국어로 보여 드려요.")
+                  {[uiLang, homeLang].some((l) => texts[l] === "error") ? t("{lang} 글을 불러오지 못했어요. 한국어로만 보여 드려요.", { lang: [uiLang, homeLang].filter((l) => texts[l] === "error").map(langName).join(" · ") })
                     : [uiLang, homeLang].some((l) => l !== "ko" && !texts[l]) ? t("다른 언어 글을 준비하는 중이에요…")
                     : t("한국어가 아닌 글은 AI 번역이에요.")}
                 </Text>
