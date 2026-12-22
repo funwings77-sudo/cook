@@ -1,0 +1,49 @@
+{
+ "WB-basicwhippedcream": {
+  "n": 5,
+  "images": {
+   "3": {
+    "file": "63f5ebfa183aaf49.webp",
+    "commonsFile": "Overwhipped cream.jpg",
+    "author": "Ryan Hyde",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Overwhipped_cream.jpg"
+   }
+  }
+ },
+ "WB-chickpeaomelette": {
+  "n": 6,
+  "images": {
+   "1": {
+    "file": "dd6d5f8594a41ede.webp",
+    "commonsFile": "Chickpea Omelette Batter.jpg",
+    "author": "Back ache",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chickpea_Omelette_Batter.jpg"
+   },
+   "3": {
+    "file": "1f4f30ff8c1222f4.webp",
+    "commonsFile": "Chickpea Omelette in a Pan.jpg",
+    "author": "Back ache",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chickpea_Omelette_in_a_Pan.jpg"
+   }
+  }
+ },
+ "WB-toumlebanesegarlicsauce": {
+  "n": 2,
+  "images": {
+   "0": {
+    "file": "a68b035e7534b56c.webp",
+    "commonsFile": "Jern Toum.jpg",
+    "author": "No machine-readable author provided. Charbel assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jern_Toum.jpg"
+   }
+  }
+ }
+}

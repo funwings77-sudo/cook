@@ -339,6 +339,28 @@ def rda_cover(sn: int) -> str | None:
     return f"/seed/public/rda/{name}" if os.path.isfile(os.path.join(RDA_IMG, name)) else None
 
 
+RDA_STEP_DIR = os.path.join(P.OUT_IMG, "kr-rda-steps")  # fetch_rda_step_images.py 가 만든 조리 과정 사진 사본
+_RDA_STEPS: dict | None = None
+
+
+def rda_step_images(sn: str, steps: list[dict]) -> int:
+    """농진청 조리 과정 사진: 0번은 재료 사진, k번이 k단계. 사진 수(재료 사진 뺀)가 단계 수와 같을 때만 붙인다(어긋나면 엉뚱한 단계에 붙으니 붙이지 않는다)."""
+    global _RDA_STEPS
+    if _RDA_STEPS is None:
+        path = os.path.join(EXTRA, "rda_steps.json")
+        _RDA_STEPS = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
+    total = _RDA_STEPS.get(sn)
+    if not total or total - 1 != len(steps):
+        return 0
+    n = 0
+    for k, st in enumerate(steps, 1):
+        name = f"{sn}-{k}.webp"
+        if os.path.isfile(os.path.join(RDA_STEP_DIR, name)):
+            st["image"] = "/seed/public/kr-rda-steps/" + name
+            n += 1
+    return n
+
+
 def rda_records(existing_titles: set[str]) -> tuple[list[dict], int]:
     path = os.path.join(EXTRA, "rda_month.json")
     if not os.path.isfile(path):
@@ -389,6 +411,7 @@ def rda_records(existing_titles: set[str]) -> tuple[list[dict], int]:
             steps.append(step)
         if not ings or not steps:
             continue
+        rda_step_images(str(d["recipeSn"]), steps)
         tips = [re.sub(r"\s+", " ", x).strip() for x in re.split(r"(?:^|\s|(?<=[.다요]))-\s*(?=[가-힣A-Za-z0-9(])", info.get("grpMlsvApplc") or "") if x.strip()]
         tips = tip_extra[:2] + [("단체급식·응용(농진청): " + x)[:300] for x in tips][:5]
         months = d.get("months") or []
@@ -542,6 +565,34 @@ def translated(src: dict, tr: dict, meta: dict, original_id: str, url: str, attr
     return finish(rec, m, original_language="en", url=url), None
 
 
+WB_STEP_DIR = os.path.join(P.OUT_IMG, "wb-steps")  # fetch_wikibooks_step_images.py 가 만든 단계 사진 사본
+_WB_STEPS: dict | None = None
+
+
+def wb_step_images(src: dict, rec: dict) -> int:
+    """Wikibooks 원문 조리 순서 항목 안에 든 사진을 같은 번호 단계에 붙인다. 원문 항목 수 · 받아 둔 단계 수 · 옮긴 단계 수가 모두 같을 때만.
+    사진마다 저작자·라이선스를 출처 표기 줄에 더한다(CC BY · CC BY-SA 저작자 표시)."""
+    global _WB_STEPS
+    if _WB_STEPS is None:
+        path = os.path.join(EXTRA, "wb_steps.json")
+        _WB_STEPS = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
+    v = _WB_STEPS.get(src["id"])
+    if not v or v["n"] != len(src["steps"]) or v["n"] != len(rec["steps"]):
+        return 0
+    credits = []
+    for k, img in sorted(v["images"].items(), key=lambda x: int(x[0])):
+        if not os.path.isfile(os.path.join(WB_STEP_DIR, img["file"])):
+            continue
+        rec["steps"][int(k)]["image"] = "/seed/public/wb-steps/" + img["file"]
+        who = commons_author(img.get("author")) or "작자 미상"
+        credits.append(f"{int(k) + 1}단계 {who}({img['license']}, {img['sourceUrl']})")
+    if credits:
+        rec["source"]["attribution"] += " · 단계 사진: " + "; ".join(credits)
+        rec.pop("hash", None)
+        rec["hash"] = P.content_hash(rec)
+    return len(credits)
+
+
 def wikibooks_records(existing: set[str]) -> tuple[list[dict], OrderedDict]:
     path = os.path.join(EXTRA, "wikibooks.json")
     if not os.path.isfile(path):
@@ -562,6 +613,7 @@ def wikibooks_records(existing: set[str]) -> tuple[list[dict], OrderedDict]:
             why[w] = why.get(w, 0) + 1
             continue
         existing.add(norm(rec["title"]))
+        wb_step_images(s, rec)
         recs.append(rec)
     return recs, why
 
@@ -757,7 +809,7 @@ def apply_commons(recipes: list[dict]) -> int:
     found = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
     n = 0
     for rec in recipes:
-        if (rec.get("cover") or "").startswith(("/seed/public/commons/", "/seed/public/ai/", "/seed/public/photos/")):
+        if (rec.get("cover") or "").startswith(("/seed/public/commons/", "/seed/public/ai/", "/seed/public/photos/", "/seed/public/fill/")):
             rec["cover"] = None
         rec.pop("coverCredit", None)
         if apply_doc_photo(rec):  # 나라별 문서에서 찾은 실제 사진(레시피 원문 페이지 사진 등)이 먼저
@@ -993,6 +1045,30 @@ def apply_regional(recipes: list[dict]) -> int:
     return n
 
 
+FILL_DIR = os.path.join(P.OUT_IMG, "fill")  # fetch_fill_covers.py 가 만든 사진 사본(같은 요리 · 비슷한 요리 · 요리 종류)
+
+
+def apply_fill(recipes: list[dict]) -> int:
+    """그래도 사진이 없는 레시피에 fetch_fill_covers.py 결과를 붙인다(위키데이터 음식 항목 사진 · 요리 종류 사진).
+    비슷한 요리·요리 종류 사진은 match=SIMILAR 와 그 요리 이름(dish)을 함께 넣어 화면에 '비슷한 요리(…)의 사진'으로 보인다."""
+    path = os.path.join(EXTRA, "fill_covers.json")
+    found = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
+    n = 0
+    for rec in recipes:
+        c = found.get(rec["originalId"])
+        if rec.get("cover") or not c or not os.path.isfile(os.path.join(FILL_DIR, c["file"])):
+            continue
+        author = commons_author(c.get("author"))
+        if not author and not re.match(r"(?i)public domain|cc0|pd", c["license"] or ""):
+            continue
+        rec["cover"] = "/seed/public/fill/" + c["file"]
+        rec["coverCredit"] = OrderedDict([("author", author or "작자 미상"), ("license", c["license"]), ("licenseUrl", c.get("licenseUrl")),
+                                          ("sourceUrl", c["sourceUrl"]), ("site", "Wikimedia Commons"),
+                                          ("match", c.get("match") or "SIMILAR"), ("dish", c.get("dish"))])
+        n += 1
+    return n
+
+
 def apply_ai(recipes: list[dict]) -> int:
     """참고 사진도 없는 레시피에 AI 생성 이미지(gen_ai_covers.mjs 결과)를 붙인다. 화면에는 'AI 생성 이미지'로 표시된다.
     apply_commons 다음에 부른다(예전 AI 이미지는 apply_commons 가 먼저 뗀다)."""
@@ -1042,6 +1118,7 @@ def main() -> int:
     mfds_enriched = enrich_mfds(recipes)
     commons_covers = apply_commons(recipes)
     regional_covers = apply_regional(recipes)
+    fill_covers = apply_fill(recipes)
     ai_covers = apply_ai(recipes)
     for r in recipes:  # 급식 팁이 바뀐 레시피의 해시 다시
         r.pop("hash", None)
@@ -1087,7 +1164,7 @@ def main() -> int:
     print(f"KFI {len(kfi)} · MAFF {len(maff)} · 솥담 급식 {len(school)} · 김치 {len(kimchi)} · 급식 팁 붙임 {matched} · 맞는 레시피 없음 {len(missing)}: {', '.join(missing)}")
     print(f"농진청 이달의 식재료 {len(rda)} (같은 이름이라 뺌 {rda_dup})")
     print(f"농식품 포털 레시피 {len(mafra)} (같은 이름이라 뺌 {mafra_dup} · 재료·과정 없음 {mafra_skip})")
-    print(f"USDA {len(usda)} {dict(usda_why)} · Wikibooks {len(wiki)} {dict(wiki_why)} · 식약처 영양·팁 보강 {mfds_enriched} · 참고 사진 {commons_covers} · AI 이미지 {ai_covers}")
+    print(f"USDA {len(usda)} {dict(usda_why)} · Wikibooks {len(wiki)} {dict(wiki_why)} · 식약처 영양·팁 보강 {mfds_enriched} · 참고 사진 {commons_covers} · 지역 사진 {regional_covers} · 채운 사진 {fill_covers} · AI 이미지 {ai_covers}")
     print(f"伝統食図鑑 {len(trad)} · 1914 요리책 {len(cjcb)} · 지역 공식 사진 {regional_covers}")
     print(f"NHLBI {len(nhlbi)} · 1910 보스턴 요리책 {len(boston)}")
     by = {}

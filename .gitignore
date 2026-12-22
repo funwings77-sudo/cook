@@ -39,3 +39,6 @@ tools/import/extra/wikibooks_raw/
 # 일괄 번역 작업 기록(tools/i18n/batch_translate.py)
 /tools/i18n/work/
 /tools/import/extra/doc_raw/
+/tools/import/extra/fill_raw/
+/tools/import/extra/rda_step_raw/
+/tools/import/extra/wb_step_raw/

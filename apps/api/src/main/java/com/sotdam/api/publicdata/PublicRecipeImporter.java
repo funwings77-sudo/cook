@@ -257,7 +257,7 @@ public class PublicRecipeImporter {
         r.setSourceName(cut(src != null && src.name() != null ? src.name() : meta != null ? meta.name() : "공개 레시피", 120));
         r.setSourceUrl(cut(src != null && src.url() != null ? src.url() : meta != null ? meta.url() : null, 300));
         r.setSourceLicense(cut(src != null && src.license() != null ? src.license() : meta != null ? meta.license() : null, 200));
-        r.setSourceAttribution(cut(src != null && src.attribution() != null ? src.attribution() : meta != null ? meta.attribution() : null, 400));
+        r.setSourceAttribution(cut(src != null && src.attribution() != null ? src.attribution() : meta != null ? meta.attribution() : null, 4000));
         r.setSourceOriginalId(it.originalId());
         r.setSourceHash(it.hash());
         String lang = src != null && src.originalLanguage() != null ? src.originalLanguage() : "ko";
