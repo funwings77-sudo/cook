@@ -380,6 +380,8 @@ public class PublicRecipeImporter {
     private record CoverSite(String folder, List<String> sourcePrefixes, String site) {}
     private static final List<CoverSite> COVER_SITES = List.of(
             new CoverSite("/seed/public/commons/", List.of("https://commons.wikimedia.org/"), "Wikimedia Commons"),
+            // 사진 없던 레시피를 채운 위키미디어 공용 사진(fetch_fill_covers.py — 같은 요리 · 비슷한 요리 · 요리 종류)
+            new CoverSite("/seed/public/fill/", List.of("https://commons.wikimedia.org/"), "Wikimedia Commons"),
             new CoverSite("/seed/public/maff-trad/", List.of("https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/"), "農林水産省「にっぽん伝統食図鑑」"),
             new CoverSite("/seed/public/yamanashi/", List.of("https://www.pref.yamanashi.jp/"), "山梨県「特選やまなしの食」"),
             // 나라별 출처 문서(docs/recipe-sources)에서 라이선스를 확인한 실제 사진(Wikibooks 원문 사진 · 위키미디어 · HowToCook 등)
