@@ -488,3 +488,7 @@ a, button, [role="button"], summary, label { touch-action: manipulation; -webkit
 /* v9(DESIGN §18): 호박 노랑 바탕 위 흰 글자는 짙은 갈색으로(대비 확보). 화면 코드는 그대로 둔다 */
 :is(.bg-sd-brand-solid, .bg-saffron, .bg-sage).text-white,
 :is(.bg-sd-brand-solid, .bg-saffron, .bg-sage) > .text-white { color: var(--sd-color-fg-on-brand-solid); }
+
+/* 단계 그림(DESIGN §21): 재료 그림 크기를 칸 너비에 맞춘다 */
+.step-scene { background: #fff4de; }
+.scene-art { container-type: inline-size; }

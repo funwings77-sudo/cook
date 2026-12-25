@@ -137,3 +137,8 @@ export function coverNote(c: CoverCredit, t: Tr): string {
   if (c.match === "SIMILAR") return c.dish ? t("비슷한 요리({dish})의 사진이에요", { dish: c.dish }) : t("비슷한 요리의 사진이에요");
   return t("같은 요리의 참고 사진이에요");
 }
+
+/** 요리 모드 마지막 단계의 사진 글: 비슷한 요리 · AI 이미지를 완성 모습이라고 하지 않는다 */
+export function doneCaption(c: CoverCredit | null | undefined, t: Tr): string {
+  return c && (c.match === "SIMILAR" || c.match === "AI") ? coverNote(c, t) : t("이렇게 되면 완성이에요");
+}

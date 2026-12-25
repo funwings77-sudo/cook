@@ -790,7 +790,7 @@ def apply_doc_photo(rec: dict) -> bool:
     c = _DOC_COVERS.get(rec["originalId"])
     if c and c.get("how", "").startswith("yamanashi"):  # 야마나시 사진은 fetch_regional_photos.py(지역 공식 사진)가 같은 요리로 붙인다
         return False
-    if rec.get("cover") or not c or not os.path.isfile(os.path.join(PHOTOS_DIR, c["file"])):
+    if rec.get("cover") or not c or c["file"] in blocked_photos() or not os.path.isfile(os.path.join(PHOTOS_DIR, c["file"])):
         return False
     author = commons_author(c.get("author")) if c.get("site") == "Wikimedia Commons" else (c.get("author") or "").strip()[:80] or None
     if not author and not re.match(r"(?i)public domain|cc0|pd", c.get("license") or ""):
@@ -802,11 +802,36 @@ def apply_doc_photo(rec: dict) -> bool:
     return True
 
 
+def blocked_photos() -> set[str]:
+    """음식이 아니거나 엉뚱한 사진(눈으로 보고 뺀 파일 이름) — match_similar_covers.py"""
+    path = os.path.join(EXTRA, "similar_block.json")
+    return set(json.load(open(path, encoding="utf-8"))) if os.path.isfile(path) else set()
+
+
+def apply_similar(recipes: list[dict]) -> int:
+    """요리 종류 사진 대신 이름 · 재료가 가장 비슷한 요리의 참고 사진을 빌려 온다(match_similar_covers.py 결과).
+    저작자 · 라이선스를 그대로 옮기고 '비슷한 요리(그 요리 이름)의 사진'으로 표시한다."""
+    path = os.path.join(EXTRA, "similar_covers.json")
+    found = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
+    by_id = {r["originalId"]: r for r in recipes}
+    n = 0
+    for rec in recipes:
+        src = by_id.get(found.get(rec["originalId"]))
+        credit = (src or {}).get("coverCredit") or {}
+        if not src or credit.get("match") != "SAME" or not src.get("cover") or (rec.get("cover") and not rec["cover"].startswith("/seed/public/fill/")):
+            continue
+        rec["cover"] = src["cover"]
+        rec["coverCredit"] = OrderedDict(credit, match="SIMILAR", dish=re.sub(r"\([^)]*\)|\s\d+$", "", src["title"]).strip() or src["title"])
+        n += 1
+    return n
+
+
 def apply_commons(recipes: list[dict]) -> int:
     """사진 없는 레시피에 위키미디어 공용 '참고 사진'(같은 요리의 자유 라이선스 사진)과 저작자·라이선스를 붙인다.
     다시 돌려도 같은 결과가 되게, 예전에 붙인 참고 사진을 먼저 뗀다. 출처 자체 사진이 있으면 건드리지 않는다."""
     path = os.path.join(EXTRA, "commons_covers.json")
     found = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
+    block = blocked_photos()
     n = 0
     for rec in recipes:
         if (rec.get("cover") or "").startswith(("/seed/public/commons/", "/seed/public/ai/", "/seed/public/photos/", "/seed/public/fill/")):
@@ -816,7 +841,7 @@ def apply_commons(recipes: list[dict]) -> int:
             n += 1
             continue
         c = found.get(rec["originalId"])
-        if rec.get("cover") or not c or not os.path.isfile(os.path.join(COMMONS_DIR, c["file"])):
+        if rec.get("cover") or not c or c["file"] in block or not os.path.isfile(os.path.join(COMMONS_DIR, c["file"])):
             continue
         author = commons_author(c.get("author"))
         if not author and not re.match(r"(?i)public domain|cc0", c["license"]):  # 저작자 표시가 필요한데 저작자를 모르면 쓰지 않는다
@@ -883,7 +908,7 @@ def docs_records(taken: set[str]) -> tuple[list[dict], list[dict]]:
             minutes = P.estimate_minutes(method, steps, len(ings))
             country = (d.get("country") or "ZZ").upper()[:2]
             o = d.get("original") or {}
-            lang = (o.get("language") or "en")[:8]
+            lang = (o.get("language") or d.get("language") or "en")[:8]
             rec = OrderedDict([
                 ("originalId", f"DOC-{fn[:-5].upper()}-{d['id']}"[:80]), ("sourceKey", meta["key"]), ("title", d["title_ko"][:160]),
                 ("summary", (d.get("summary_ko") or "").strip()[:400] or None),
@@ -1119,6 +1144,7 @@ def main() -> int:
     commons_covers = apply_commons(recipes)
     regional_covers = apply_regional(recipes)
     fill_covers = apply_fill(recipes)
+    print("비슷한 요리 사진", apply_similar(recipes))
     ai_covers = apply_ai(recipes)
     for r in recipes:  # 급식 팁이 바뀐 레시피의 해시 다시
         r.pop("hash", None)

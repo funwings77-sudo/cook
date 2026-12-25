@@ -4,7 +4,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { countryName, coverLabel, ingredientEmoji, regionLabel, getLocale, nutritionSourceLabel, serverWord, withRecipeText, RECIPE_AUTO_TRANSLATE, coverNote, levelLabel, safetyLabel, t, won, themeLabel, themeEmoji, type Ingredient, type Product, type RecipeDetail, type ReportTarget } from "@sotdam/shared";
+import { countryName, coverLabel, ingredientEmoji, regionLabel, getLocale, nutritionSourceLabel, serverWord, withRecipeText, RECIPE_AUTO_TRANSLATE, coverNote, levelLabel, safetyLabel, t, won, themeLabel, themeEmoji, type Ingredient, type Product, type RecipeDetail, type ReportTarget, stepScene } from "@sotdam/shared";
 import { api, errorKind } from "@/lib/api";
 import { track } from "@/lib/events";
 import { haptic } from "@/lib/haptics";
@@ -32,6 +32,7 @@ import { CardGrid } from "@/ui/CardGrid";
 import { UnlockSheet } from "@/features/UnlockSheet";
 import { TipSheet } from "@/features/TipSheet";
 import { SecondaryButton, TextButton } from "@/ui/Button";
+import { StepScenePanels } from "@/ui/StepScene";
 import { Cover } from "@/ui/Cover";
 import { EmptyState, ErrorState, OfflineBanner, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
@@ -454,7 +455,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
               accessibilityLabel={`${t("{n}단계", { n: s.order })}. ${s.text}${s.timerSeconds ? `. ${t("타이머 {time}", { time: minutesLabel(Math.max(1, Math.round(s.timerSeconds / 60))) })}` : ""}. ${t("눌러서 요리 모드로")}`}
               style={({ pressed }) => [styles.stepCard, { backgroundColor: p.surface }, { opacity: pressed ? 0.8 : 1 }]}
             >
-              {s.imageUrl ? <Cover uri={s.imageUrl} category={r.category} style={styles.stepImg} /> : null}
+              {s.imageUrl ? <Cover uri={s.imageUrl} category={r.category} style={styles.stepImg} /> : <StepScenePanels scene={stepScene(s.text, r.ingredients, r.steps.slice(0, idx).map((x) => x.text))} />}
               <View style={styles.stepBody}>
               <View style={[styles.stepDot, { backgroundColor: p.accent }]}>
                 <Text style={[styles.stepNum, { color: p.onAccent }]}>{s.order}</Text>

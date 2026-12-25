@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { MealSlot, Product, RecipeDetail, SafetyTag } from "@sotdam/shared";
-import { ingredientEmoji, safetyLabel, scaleGrams, serverWord, won, t, themeLabel, themeEmoji, coverLabel, coverNote, regionLabel, getLocale, intlLocale, withRecipeText, RECIPE_AUTO_TRANSLATE } from "@sotdam/shared";
+import { ingredientEmoji, safetyLabel, scaleGrams, serverWord, won, t, themeLabel, themeEmoji, coverLabel, coverNote, regionLabel, getLocale, intlLocale, withRecipeText, RECIPE_AUTO_TRANSLATE, stepScene } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { errorKind, errorMessage, type ErrorKind } from "@/lib/errors";
@@ -12,6 +12,7 @@ import { useAsync } from "@/lib/hooks";
 import { useCheckout } from "@/lib/checkout";
 import { readCookProgress, readJson, readSavedIds, writeJson, writeSavedIds } from "@/lib/storage";
 import { country, flag, level, minutesText } from "@/lib/format";
+import { StepScenePanels } from "@/components/StepScene";
 import { Cover } from "@/components/Cover";
 import { PaywallSheet } from "@/components/PaywallSheet";
 import { Sheet } from "@/components/Sheet";
@@ -184,6 +185,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
   }
 
   const steps = r.locked ? r.steps.slice(0, 2) : r.steps;
+  const scenes = steps.map((s, i) => stepScene(s.text, r.ingredients, steps.slice(0, i).map((x) => x.text)));
   // 공유 시트(X · Facebook · 카카오톡 · LINE · Instagram · URL 복사). 주소는 쿼리 없는 레시피 주소
   const [shareOpen, setShareOpen] = useState(false);
   function share() { setShareOpen(true); }
@@ -392,6 +394,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
             <li key={s.order}>
               <Link href={`/recipes/${r.slug}/cook?step=${s.order}`} aria-label={t("{n}단계부터 요리 모드로 보기", { n: s.order })} className="card block overflow-hidden">
                 {s.imageUrl && <span className="block aspect-[4/3] w-full overflow-hidden"><Cover src={s.imageUrl} alt="" category={r.category} iconSize={48} /></span>}
+                {!s.imageUrl && <StepScenePanels scene={scenes[i]} className="p-1.5 pb-0" />}
                 <span className="flex items-start gap-3 p-4">
                 <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sd-brand-solid text-[18px] font-bold tabular-nums text-sd-fg-on-brand">{s.order}</span>
                 <span className="min-w-0 flex-1">
@@ -549,7 +552,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
       </div>
 
       {/* 화면 아래 고정 막대(DESIGN §14.3): 저장 ♡ | 세로 선 | 시간·인분(두 줄) | 오른쪽 '요리 시작'. 하단 탭 대신 */}
-      <BottomActionBar r={r} servings={servings} saved={saved} onToggleSave={toggleSave} href={`/recipes/${r.slug}/cook`} label={startLabel} />
+      <BottomActionBar r={r} servings={servings} saved={saved} onToggleSave={toggleSave} href={`/recipes/${r.slug}/cook${servings !== r.servings ? `?servings=${servings}` : ""}`} label={startLabel} />
 
       {toast && <div className="in-col pointer-events-none fixed bottom-[96px] z-40 flex justify-center px-4"><div role="status" className="anim-fade w-fit rounded-full bg-inverse px-5 py-3 text-[15px] font-semibold text-inverse-fg shadow-soft">{toast}</div></div>}
 

@@ -140,6 +140,8 @@ def grams_of(name: str, amount: str) -> float | None:
     """원문 양 → g(모르면 None). g·ml 표기가 먼저, 다음 큰술·컵, 다음 개수."""
     if not amount:
         return None
+    # "1과 1/2큰술"을 1/2큰술로 읽지 않게 하나의 수로 합친다
+    amount = re.sub(r"(\d+)\s*[과와]\s*(\d+)/(\d+)", lambda k: f"{int(k[1]) + int(k[2]) / max(1, int(k[3])):.3f}", amount)
     m = GRAM_RE.search(amount)
     if m:
         v = to_number(m.group(1))

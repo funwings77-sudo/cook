@@ -171,7 +171,7 @@ TYPES: list[tuple[str, str, list[str]]] = [
     ("라면", r"라면|라멘|ラーメン", ["Ramen"]),
     ("우동·소바", r"우동|소바|うどん|そば|蕎麦", ["Udon", "Soba"]),
     ("파스타", r"파스타|스파게티|마카로니|라자냐|펜네|뇨키|라비올리|탈리아텔레|링귀니|페투치네|카르보나라|봉골레|볼로네제", ["Pasta dishes", "Spaghetti dishes", "Lasagne"]),
-    ("국수", r"국수|면$|면\(|냉면|쌀국수|누들|짜장|짬뽕|칼국수|麺|面|파드|팟타이|미엔|라그만", ["Noodle dishes", "Guksu", "Naengmyeon"]),
+    ("국수", r"국수|면$|면\(|냉면|쌀국수|누들|짜장|짬뽕|칼국수|麺|面(?!包|粉|皮|糊)|파드|팟타이|미엔|라그만", ["Noodle dishes", "Guksu", "Naengmyeon"]),
     ("만두", r"만두|교자|딤섬|餃子|饺子|만티|피에로기|펠메니|힌칼리|사모사|엠파나다|모모", ["Dumplings", "Mandu (food)", "Jiaozi"]),
     ("전", r"전$|전\(|부침|지짐|파전|빈대떡|오코노미야키|팬케이크|크레페|부침개|프리터|라트케|블리니", ["Jeon (food)", "Pancakes", "Okonomiyaki"]),
     ("국·탕", r"국$|국\(|탕$|탕\(|미소시루|된장국|맑은국|汁$|湯|汤|곰국|해장", ["Guk", "Tang (food)", "Miso soup"]),
@@ -217,7 +217,13 @@ TYPE_RE = [(name, re.compile(rx, re.I)) for name, rx, _ in TYPES]
 
 def dish_type(r: dict) -> str:
     texts = [r.get("title") or "", (r.get("original") or {}).get("title") or ""]
+    texts = [re.sub(r"반죽", "", t) for t in texts]  # 반죽 → 죽 이 아니다
+    course = r.get("course")
     for name, rx in TYPE_RE:
+        if name == "술" and course != "DRINK":  # 맥주 · 와인으로 조리한 음식은 술이 아니다
+            continue
+        if name == "쿠키" and course not in ("DESSERT", "BREAD") and any("전병" in t for t in texts):  # 채소전병 · 고기전병
+            return "전"
         if any(rx.search(t) for t in texts):
             return name
     if r.get("course") in COURSE_TYPE:
@@ -391,8 +397,9 @@ def main() -> None:
             continue
         tname = dish_type(r)
         files = pool.get(tname) or []
-        if not files:
-            tname, files = DEFAULT_TYPE[0], fallback
+        if not files:  # 사진이 없는 종류(양고기 요리)는 코스의 종류로
+            tname = COURSE_TYPE.get(r.get("course"), DEFAULT_TYPE[0])
+            files = pool.get(tname) or fallback
         # 이미 받아 둔 사진이 그 종류에 있으면 그 안에서 고른다(위키미디어 요청을 줄인다 — 막히면 몇 시간씩 걸린다)
         got = [x for x in files if os.path.isfile(os.path.join(RAW, hashlib.sha1(x.encode("utf-8")).hexdigest()[:16]))]
         files = got if len(got) >= 3 else files

@@ -7,7 +7,7 @@ import * as Speech from "expo-speech";
 import { StatusBar } from "expo-status-bar";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { LOCALES, color, countryLanguage, getLocale, intlLocale, isAppLocale, safetyLabel, t, type RecipeDetail, type RecipeText, type SafetyTag } from "@sotdam/shared";
+import { LOCALES, color, countryLanguage, doneCaption, getLocale, intlLocale, isAppLocale, safetyLabel, cardText, cookAmount, cookPlace, cookPlan, sentencesOf, t, type RecipeDetail, type RecipeText, type SafetyTag } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { track } from "@/lib/events";
 import { haptic } from "@/lib/haptics";
@@ -20,6 +20,8 @@ import { Checklist } from "@/ui/Checklist";
 import { Cover } from "@/ui/Cover";
 import { FadeIn } from "@/ui/FadeIn";
 import { Sheet } from "@/ui/Sheet";
+import { CookFoods, CookLines, CookRefs, CookTools, PlanCard, cardTitle } from "@/ui/CookCards";
+import { StepFacts, StepScenePanels } from "@/ui/StepScene";
 import { Completion } from "@/features/cook/Completion";
 import { TimerChip, type RunningTimer } from "@/features/cook/TimerChip";
 import { PrimaryButton, SecondaryButton } from "@/ui/Button";
@@ -75,8 +77,27 @@ function CookMode({ r }: { r: RecipeDetail }) {
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ servings?: string }>();
   const guardian = usePrefs((s) => s.guardian);
-  const total = r.steps.length;
-  const [step, setStep] = useState(() => Math.min(progressStore.get()[String(r.id)]?.step ?? 0, Math.max(0, total - 1)));
+  // 두 언어로 보기(2026-12-07 사용자 요청): 고른 화면 언어 + 요리 나라 말. 한국어는 본문 그대로, 다른 말은 서버의 AI 번역(저장본)
+  const uiLang = getLocale();
+  const homeLang = countryLanguage(r.country, r.original?.language);
+  const [texts, setTexts] = useState<Record<string, RecipeText | "error">>({});
+  // 한 화면에 한 동작: 재료 재기 → 손질 → 양념 → 조리(DESIGN §22). 단계 글은 그대로 두고 화면에서만 나눈다
+  const uiTx = texts[uiLang];
+  const cards = useMemo(() => cookPlan(r, {
+    sentenceCounts: uiLang === "ko" || uiTx === "error" ? undefined : r.steps.map((_, i) => (uiTx ? sentencesOf(uiTx.steps[i]?.text ?? "").length : undefined)),
+  }), [r, uiLang, uiTx]);
+  const total = cards.length;
+  // 자리는 화면 이름으로 기억한다(번역이 늦게 와서 화면 수가 바뀌어도 그 단계에 머문다)
+  const [place, setPlace] = useState(() => cards[cookPlace(cards, progressStore.get()[String(r.id)], r.steps.length)]?.id ?? "");
+  const step = useMemo(() => {
+    const at = cards.findIndex((c) => c.id === place);
+    if (at >= 0) return at;
+    const m = place.match(/^s(\d+)\./);
+    return m ? Math.max(0, cards.findIndex((c) => c.stepIndex === Number(m[1]))) : 0;
+  }, [cards, place]);
+  const ratio = params.servings && r.servings && Number(params.servings) > 0 ? Number(params.servings) / r.servings : 1;
+  const [got, setGot] = useState<Set<number>>(() => new Set()); // 꺼내 놓은 재료
+  const toggleGot = (i: number) => setGot((old) => { const n = new Set(old); if (!n.delete(i)) n.add(i); return n; });
   const [finished, setFinished] = useState(false);
   const [timers, setTimers] = useState<RunningTimer[]>([]);
   const [confirmed, setConfirmed] = useState<Record<number, boolean>>({});
@@ -87,11 +108,14 @@ function CookMode({ r }: { r: RecipeDetail }) {
   const canVoice = useMemo(() => voiceAvailable(), []);
   const timersRef = useRef(timers);
   timersRef.current = timers;
-  const s = r.steps[step];
+  const card = cards[step];
+  const s = card?.step;
+  // 단계 그림: 사진이 없는 단계도 무엇을 어떻게 하는지 보이게(완성 사진만 되풀이하지 않는다 — DESIGN §21)
+  const scene = card?.scene ?? null;
 
   // 시작 이벤트 1번
   useEffect(() => {
-    track(r.id, "COOK_START", { step });
+    track(r.id, "COOK_START", { step: Math.max(0, card?.stepIndex ?? 0) });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [r.id]);
 
@@ -133,10 +157,6 @@ function CookMode({ r }: { r: RecipeDetail }) {
     Speech.speak(text, { language: isAppLocale(lang) ? intlLocale(lang) : "ko-KR", rate: 0.95, onDone: end, onStopped: end, onError: end });
   };
 
-  // 두 언어로 보기(2026-12-07 사용자 요청): 고른 화면 언어 + 요리 나라 말. 한국어는 본문 그대로, 다른 말은 서버의 AI 번역(저장본)
-  const uiLang = getLocale();
-  const homeLang = countryLanguage(r.country, r.original?.language);
-  const [texts, setTexts] = useState<Record<string, RecipeText | "error">>({});
   useEffect(() => {
     if (r.locked) return;
     for (const l of new Set([uiLang, homeLang])) {
@@ -145,12 +165,16 @@ function CookMode({ r }: { r: RecipeDetail }) {
     }
   }, [r.id, r.locked, uiLang, homeLang]);
   const stepIn = (l: string, i: number): { text: string; needs: string[] } | undefined => {
-    const st = r.steps[i];
-    if (!st) return undefined;
-    if (l === "ko") return { text: st.text, needs: st.needs };
+    const c = cards[i];
+    if (!c) return undefined;
+    if (c.kind !== "STEP") return l === uiLang ? { text: t(c.step.text), needs: [] } : undefined;
+    if (l === "ko") return { text: c.step.text, needs: c.step.needs };
     const tx = texts[l];
-    return tx && tx !== "error" ? tx.steps[i] : undefined;
+    const had = tx && tx !== "error" ? tx.steps[c.stepIndex] : undefined;
+    const text = cardText(c, had?.text);
+    return had && text ? { text, needs: c.part === 0 ? had.needs : [] } : undefined;
   };
+  const nameOf = (i: number) => (uiTx && uiTx !== "error" ? uiTx.ingredients?.[i]?.name : undefined);
   const langName = (l: string) => LOCALES.find((x) => x.code === l)?.name ?? l;
   const voiceLang = usePrefs((p) => p.cookVoiceLang ?? "ui");
   const stopSpeaking = () => {
@@ -161,13 +185,13 @@ function CookMode({ r }: { r: RecipeDetail }) {
   const go = (next: number) => {
     stopSpeaking();
     haptic.step();
-    setStep(next);
+    setPlace(cards[next]?.id ?? "");
   };
 
   const finish = () => {
     stopSpeaking();
     setVoiceOn(false);
-    track(r.id, "COOK_COMPLETE", { step: total });
+    track(r.id, "COOK_COMPLETE", { step: r.steps.length });
     clearProgress(r.id);
     addCooked({ recipeId: r.id, title: r.title, at: new Date().toISOString() });
     timersRef.current.forEach((tm) => cancelNotification(tm.notifId));
@@ -225,9 +249,11 @@ function CookMode({ r }: { r: RecipeDetail }) {
     // 화면 언어 번역이 아직 없으면 한국어 본문만 한국어 목소리로 읽는다(말이 섞이지 않게).
     const u = stepIn(uiLang, step);
     if (!u) return [[s.text, s.needs.join(", ")].filter(Boolean).join(". "), "ko"];
-    const parts = [t("{n}단계.", { n: step + 1 })];
+    const parts = [`${cardTitle(card)}.`];
     if (safety.length) parts.push(`${safety.join(". ")}.`);
     parts.push(u.text);
+    if (card.kind === "GATHER" || card.kind === "SEASON") parts.push(card.items.map((x) => `${nameOf(x.index) ?? x.food.name} ${cookAmount(r.ingredients[x.index], ratio).main}`).join(", ") + ".");
+    parts.push(...card.lines.map((x) => t(x.key, x.vars)));
     if (u.needs.length) parts.push(t("준비할 것은 {needs}이에요.", { needs: u.needs.join(", ") }));
     if (s.timerSeconds) parts.push(t("{label} {time}. 타이머라고 말하거나 버튼을 누르면 시작해요.", { label: s.timerLabel || t("타이머"), time: formatDur(s.timerSeconds) }));
     if (step === total - 1) parts.push(t("마지막 단계예요."));
@@ -268,8 +294,8 @@ function CookMode({ r }: { r: RecipeDetail }) {
       {/* 진행 조각 */}
       <View style={styles.topRow}>
         <ExitButton onPress={confirmExit} />
-        <View style={styles.segments} accessibilityLabel={t("{total}단계 중 {n}단계", { total, n: step + 1 })}>
-          {r.steps.map((_, i) => (
+        <View style={[styles.segments, total > 16 && { gap: 1 }]} accessibilityLabel={t("{total}단계 중 {n}단계", { total, n: step + 1 })}>
+          {cards.map((_, i) => (
             <View key={i} style={[styles.segment, { backgroundColor: i <= step ? color.saffron : color.cookLine }]} />
           ))}
         </View>
@@ -337,11 +363,13 @@ function CookMode({ r }: { r: RecipeDetail }) {
           </View>
         ) : (
           <>
-            {/* 단계 사진이 있으면 그것, 없으면 완성 사진(또는 그림 표지): 무엇을 만드는지 늘 보이게 */}
+            <View style={styles.stage}><Text variant="bodyBold" color={color.cookText}>{cardTitle(card)}</Text></View>
+            {/* 단계 사진·영상이 있으면 그것, 없으면 할 일을 그린 단계 그림(완성 사진은 마지막 단계에서만) */}
+            {card.kind !== "STEP" ? null : !s.imageUrl && !s.loopVideoUrl && scene ? <StepScenePanels scene={scene} /> : (
             <View style={styles.visual}>
               <Cover uri={s.imageUrl || r.coverUrl} category={r.category} dish={r} emojiSize={44} style={StyleSheet.absoluteFill} />
               {/* 단계 영상(크리에이터 영상 또는 AI 영상)이 있으면 사진 위에서 소리 없이 반복 */}
-              {s.loopVideoUrl ? <StepLoop key={s.loopVideoUrl} url={s.loopVideoUrl} label={t("{n}단계 영상", { n: step + 1 })} /> : null}
+              {s.loopVideoUrl ? <StepLoop key={s.loopVideoUrl} url={s.loopVideoUrl} label={t("{n}단계 영상", { n: card.stepIndex + 1 })} /> : null}
               {s.loopVideoUrl?.endsWith("#ai") ? (
                 <View style={styles.visualTag}>
                   <Text variant="caption" color="#fff">{t("AI로 만든 영상")}</Text>
@@ -350,12 +378,9 @@ function CookMode({ r }: { r: RecipeDetail }) {
                 <View style={styles.visualTag}>
                   <Text variant="caption" color="#fff">{t("AI로 만든 그림")}</Text>
                 </View>
-              ) : !s.imageUrl && !s.loopVideoUrl ? (
-                <View style={styles.visualTag}>
-                  <Text variant="caption" color="#fff">{r.coverUrl ? t("완성 모습") : t("완성 그림")}</Text>
-                </View>
               ) : null}
             </View>
+            )}
             <FadeIn key={step}>
               <Text variant="cookStep" color={color.cookText} accessibilityRole="header">
                 {primary.text}
@@ -368,7 +393,7 @@ function CookMode({ r }: { r: RecipeDetail }) {
                   <Text variant="bodyBold" color={color.cookMuted}>{secondary.text}</Text>
                 </View>
               ) : null}
-              {(uiLang !== "ko" || homeLang !== "ko") && !r.locked ? (
+              {(uiLang !== "ko" || homeLang !== "ko") && card.kind === "STEP" ? (
                 <Text variant="caption" color={color.cookMuted} style={{ marginTop: space.unit }}>
                   {[uiLang, homeLang].some((l) => texts[l] === "error") ? t("{lang} 글을 불러오지 못했어요. 한국어로만 보여 드려요.", { lang: [uiLang, homeLang].filter((l) => texts[l] === "error").map(langName).join(" · ") })
                     : [uiLang, homeLang].some((l) => l !== "ko" && !texts[l]) ? t("다른 언어 글을 준비하는 중이에요…")
@@ -376,6 +401,18 @@ function CookMode({ r }: { r: RecipeDetail }) {
                 </Text>
               ) : null}
             </FadeIn>
+
+            {scene ? <StepFacts scene={scene} korean={uiLang === "ko"} /> : null}
+            {card.kind === "STEP" ? (
+              <>
+                <CookRefs refs={card.refs} textOf={(n) => (uiLang === "ko" ? r.steps[n - 1]?.text : uiTx && uiTx !== "error" ? uiTx.steps[n - 1]?.text : undefined)} />
+                <CookFoods foods={card.foods} ingredients={r.ingredients} ratio={ratio} nameOf={nameOf} />
+                <CookLines lines={card.lines} title={t("이렇게 해요")} />
+                <CookTools tools={card.tools} />
+              </>
+            ) : (
+              <PlanCard card={card} ingredients={r.ingredients} ratio={ratio} korean={uiLang === "ko"} nameOf={nameOf} checked={got} onCheck={toggleGot} />
+            )}
 
             {s.needs.length ? (
               <View style={styles.needs}>
@@ -416,6 +453,14 @@ function CookMode({ r }: { r: RecipeDetail }) {
                 style={styles.tool} fg={color.cookText}
               />
             </View>
+            {step === total - 1 && r.coverUrl ? (
+              <View style={styles.visual}>
+                <Cover uri={r.coverUrl} category={r.category} dish={r} emojiSize={44} style={StyleSheet.absoluteFill} />
+                <View style={styles.visualTag}>
+                  <Text variant="caption" color="#fff">{doneCaption(r.source?.coverCredit, t)}</Text>
+                </View>
+              </View>
+            ) : null}
           </>
         )}
       </ScrollView>
@@ -459,9 +504,9 @@ function CookMode({ r }: { r: RecipeDetail }) {
         <ScrollView style={{ maxHeight: 460 }}>
           <Checklist
             dark
-            items={r.steps.map((st, i) => ({
-              key: String(st.order),
-              title: st.text,
+            items={cards.map((c) => c.step).map((st, i) => ({
+              key: cards[i].id,
+              title: `${cardTitle(cards[i])} — ${stepIn(uiLang, i)?.text ?? st.text}`,
               sub: st.timerSeconds ? `${st.timerLabel || t("타이머")} ${formatDur(st.timerSeconds)}` : undefined,
               state: i < step ? "done" : i === step ? "current" : "upcoming",
             }))}
@@ -483,6 +528,7 @@ function formatDur(sec: number) {
 }
 
 const styles = StyleSheet.create({
+  stage: { alignSelf: "flex-start", backgroundColor: color.saffron, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 4 },
   visual: { width: "100%", aspectRatio: 16 / 9, borderRadius: 22, overflow: "hidden", marginBottom: 20, backgroundColor: color.cookCard },
   visualTag: { position: "absolute", left: 8, bottom: 8, backgroundColor: "rgba(0,0,0,0.55)", borderRadius: 999, paddingHorizontal: 12, paddingVertical: 4 },
   root: { flex: 1, backgroundColor: color.cookBg },
