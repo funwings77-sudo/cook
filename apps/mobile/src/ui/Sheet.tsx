@@ -11,7 +11,7 @@ import { floatingShadow, radius, space, usePalette } from "./theme";
  */
 export function Sheet({ visible, onClose, children, dark }: { visible: boolean; onClose: () => void; children: ReactNode; dark?: boolean }) {
   const p0 = usePalette();
-  const p = dark ? { bg: color.cookBg, line: color.cookLine } : { bg: p0.bgTop, line: "rgba(255,255,255,0.22)" };
+  const p = dark ? { bg: color.cookBg, line: color.cookLine } : { bg: p0.bgTop, line: "rgba(60,40,15,0.24)" };
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const reduce = useReducedMotion();
@@ -47,7 +47,7 @@ export function Sheet({ visible, onClose, children, dark }: { visible: boolean; 
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={styles.kav} pointerEvents="box-none">
       <Animated.View
         accessibilityViewIsModal
-        style={[styles.sheet, floatingShadow, { backgroundColor: p.bg, borderColor: "rgba(255,255,255,0.08)", borderWidth: 1, borderBottomWidth: 0, paddingBottom: insets.bottom + 16 }, sheetStyle]}
+        style={[styles.sheet, floatingShadow, { backgroundColor: p.bg, borderColor: "rgba(60,40,15,0.14)", borderWidth: 1, borderBottomWidth: 0, paddingBottom: insets.bottom + 16 }, sheetStyle]}
       >
         <View style={[styles.handle, { backgroundColor: p.line }]} />
         {children}
@@ -58,7 +58,7 @@ export function Sheet({ visible, onClose, children, dark }: { visible: boolean; 
 }
 
 const styles = StyleSheet.create({
-  backdrop: { backgroundColor: "rgba(0,0,0,0.6)" },
+  backdrop: { backgroundColor: "rgba(30,20,8,0.5)" },
   kav: { flex: 1, justifyContent: "flex-end" },
   sheet: {
     width: "100%",

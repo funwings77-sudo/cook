@@ -23,7 +23,7 @@ export default function LessonPlayer() {
 
   return (
     <View style={[styles.root, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 16 }]}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <View style={styles.top}>
         <IconButton icon="chevron-back" label={t("이전")} onPress={() => router.back()} bg={color.cookCard} fg={color.cookText} />
         <Text variant="bodyBold" color={color.cookText} numberOfLines={1} style={{ flex: 1 }}>

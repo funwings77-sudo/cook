@@ -1,14 +1,14 @@
 import { AccessibilityInfo, Platform, type ViewStyle } from "react-native";
-import { color, dine, ember, radius, sky, space, size, sdButton, sdColor, sdDimension, sdDuration, sdFontSize, sdLineHeight, sdRadius, sdSpacing } from "@sotdam/shared";
+import { color, dine, ember, onPhoto, radius, sky, space, size, sdButton, sdColor, sdDimension, sdDuration, sdFontSize, sdLineHeight, sdRadius, sdSpacing } from "@sotdam/shared";
 
-export { color, dine, ember, radius, sky, space, size, sdButton, sdColor, sdDimension, sdDuration, sdFontSize, sdLineHeight, sdRadius, sdSpacing };
+export { color, dine, ember, onPhoto, radius, sky, space, size, sdButton, sdColor, sdDimension, sdDuration, sdFontSize, sdLineHeight, sdRadius, sdSpacing };
 
 /**
- * v6.1 팔레트(DESIGN.md 12장 "따뜻한 갈색 식탁 + 주황"): 항상 어두움.
+ * v10 팔레트(DESIGN.md 20장 "흰 바탕 + 음식이 주인공"): 항상 흰 바탕.
  * v5 키 이름(bgTop·glass·sage…)은 화면 코드가 그대로 컴파일되도록 남기고, 뜻을 v6.1 면에 맞춰 옮긴다.
  */
 export type Palette = {
-  /** 단색 앱 바탕(가장자리 #0e0f0e) */
+  /** 단색 앱 바탕(흰색) */
   bg: string;
   /** 위쪽 은은한 빛 → 아래 바탕 */
   bgTop: string;
@@ -55,12 +55,12 @@ export type Palette = {
   tileButter: string;
   tileSage: string;
   tileText: string;
-  /** 음식 사진이 불러와지기 전 따뜻한 갈색 */
+  /** 음식 사진이 불러와지기 전 따뜻한 크림색 */
   photo: string;
   dark: boolean;
 };
 
-const dark: Palette = {
+const white: Palette = {
   bg: ember.bg,
   bgTop: ember.bg,
   bgBottom: ember.bgBottom,
@@ -84,48 +84,48 @@ const dark: Palette = {
   faint: ember.faint,
   line: ember.line,
   divider: ember.line,
-  // 선택된 재료 칩 등 '켜짐' 면: 짙은 호박 갈색 + 크림 글자
-  olive: "#4d3a0a",
-  onOlive: ember.text,
+  // 선택된 재료 칩 등 '켜짐' 면: 초록 + 흰 글자
+  olive: "#2c7a4b",
+  onOlive: "#ffffff",
   saffron: ember.accent,
   tomato: ember.tomato,
   // 선택된 칩·잠금 배지: v9는 호박 노랑 채움 + 짙은 갈색 글자
   primaryBg: ember.accent,
   primaryText: ember.onAccent,
-  // 분류 자리표시 타일: 어두운 따뜻한 톤(빈 회색 칸 금지)
-  tileCream: "#2f291f",
-  tileButter: "#33291a",
-  tileSage: "#262619",
+  // 분류 자리표시 타일: 밝은 따뜻한 톤(빈 회색 칸 금지)
+  tileCream: "#f8f0e2",
+  tileButter: "#fff0c9",
+  tileSage: "#eaf3e4",
   tileText: ember.text,
   photo: ember.photoPlaceholder,
-  dark: true,
+  dark: false,
 };
 
 /** 요리 모드는 항상 기존 요리 모드 색. */
 export const cookPalette: Palette = {
-  ...dark,
+  ...white,
   bg: color.cookBg,
   bgTop: color.cookBg,
   bgBottom: color.cookBg,
   surface: color.cookCard,
-  surface2: "#2f291f",
+  surface2: ember.surface2,
   glass: color.cookCard,
-  glassStrong: "#2f291f",
+  glassStrong: ember.surface2,
   glassLine: color.cookLine,
   line: color.cookLine,
   divider: color.cookLine,
   text: color.cookText,
   muted: color.cookMuted,
   primaryBg: color.cookText,
-  primaryText: color.ink,
+  primaryText: "#ffffff",
 };
 
-/** 시스템 밝은/어두운 설정과 상관없이 v6.1은 언제나 어두운 팔레트. */
+/** 시스템 밝은/어두운 설정과 상관없이 언제나 흰 팔레트. */
 export function usePalette(): Palette {
-  return dark;
+  return white;
 }
 
-/** 앱 바탕: 먹색 위 #18130a → 아래 #140f07(못 그리면 단색). 이름은 v5 그대로. */
+/** 앱 바탕: 흰색. 이름은 v5 그대로. */
 export function skyBg(p: Palette): ViewStyle {
   return { backgroundColor: p.bg, backgroundImage: `linear-gradient(180deg, ${p.bgTop} 0%, ${p.bgBottom} 100%)` };
 }
@@ -136,15 +136,15 @@ export function glass(p: Palette, strong?: boolean): ViewStyle {
 }
 
 /** 사진 위 반투명 검정 원(뒤로·공유·저장, 시간 알약). */
-export const scrimCircle = "rgba(18,14,6,0.7)";
+export const scrimCircle = onPhoto.bg;
 
 /** 사진 아래쪽 어두운 그라데이션(글자를 올리는 자리). */
 export function heroFade(strength: "soft" | "strong" = "strong"): ViewStyle {
   return {
     backgroundImage:
       strength === "strong"
-        ? "linear-gradient(180deg, rgba(24,19,10,0) 0%, rgba(24,19,10,0.55) 45%, rgba(24,19,10,0.92) 80%, #18130a 100%)"
-        : "linear-gradient(180deg, rgba(18,14,6,0) 0%, rgba(18,14,6,0.6) 60%, rgba(18,14,6,0.92) 100%)",
+        ? "linear-gradient(180deg, rgba(24,16,8,0) 0%, rgba(24,16,8,0.35) 45%, rgba(24,16,8,0.78) 100%)"
+        : "linear-gradient(180deg, rgba(24,16,8,0) 0%, rgba(24,16,8,0.4) 60%, rgba(24,16,8,0.7) 100%)",
   };
 }
 
@@ -164,14 +164,14 @@ export const fonts = {
   serif: "NotoSansKR_700Bold",
 } as const;
 
-/** 카드 그림자: 어두운 바탕에서는 아주 옅게만(테두리가 면을 나눈다). */
-export const softShadow: ViewStyle = { boxShadow: "0 10px 28px rgba(0,0,0,0.35)" };
+/** 카드 그림자: 흰 바탕에서는 아주 옅게만(테두리가 면을 나눈다). */
+export const softShadow: ViewStyle = { boxShadow: "0 4px 14px rgba(60,40,15,0.12)" };
 
 /** 진한 그림자: 떠 있는 탭 막대·모달·떠 있는 행동 버튼에만. */
 export const floatingShadow: ViewStyle =
   Platform.OS === "ios"
-    ? { shadowColor: "#000", shadowOpacity: 0.5, shadowRadius: 18, shadowOffset: { width: 0, height: 12 } }
-    : { elevation: 14 };
+    ? { shadowColor: "#000", shadowOpacity: 0.18, shadowRadius: 16, shadowOffset: { width: 0, height: 12 } }
+    : { elevation: 8 };
 
 /*
  * 누름 반응(DESIGN §13.3): 눌린 동안 살짝 줄어들고 아주 조금 흐려진다 — 웹 .sd-press 와 같은 비율.

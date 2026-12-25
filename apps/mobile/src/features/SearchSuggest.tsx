@@ -144,7 +144,7 @@ export function SearchSuggest({ text, setText, onSearch, onBrowse, onClose }: {
   }, [acFresh, ac, keywords.length]);
 
   const s = useMemo(() => makeStyles(p), [p]);
-  const accentBg = p.dark ? "rgba(214,178,106,0.14)" : p.accentSoft;
+  const accentBg = p.accentSoft;
 
   return (
     <View style={[StyleSheet.absoluteFill, skyBg(p), { paddingTop: insets.top, zIndex: 50 }]} accessibilityViewIsModal>
@@ -215,14 +215,14 @@ export function SearchSuggest({ text, setText, onSearch, onBrowse, onClose }: {
                 </ScrollView>
               )}
             <Pressable onPress={toggleSave} accessibilityRole="button" style={{ alignSelf: "flex-end", paddingVertical: 6 }} hitSlop={6}>
-              <Text variant="caption" color={p.faint} style={{ fontSize: 12 }}>{off ? t("검색어 저장 켜기") : t("검색어 저장 끄기")}</Text>
+              <Text variant="caption" color={p.faint} style={{ fontSize: 13 }}>{off ? t("검색어 저장 켜기") : t("검색어 저장 끄기")}</Text>
             </Pressable>
 
             {/* 인기 검색어(알약 칩) */}
             <View style={s.bigHead}>
               <Text style={s.bigLabel} accessibilityRole="header">{t("인기 검색어")}</Text>
               {trending.data ? (
-                <Text variant="caption" color={p.faint} style={{ fontSize: 12, flexShrink: 1 }} numberOfLines={1}>
+                <Text variant="caption" color={p.faint} style={{ fontSize: 13, flexShrink: 1 }} numberOfLines={1}>
                   {trending.data.basis === "SEARCHES"
                     ? t("최근 7일 · {time} 기준", { time: new Intl.DateTimeFormat(intlLocale(), { hour: "2-digit", minute: "2-digit" }).format(new Date(trending.data.updatedAt)) })
                     : t("추천 검색어")}
@@ -242,9 +242,9 @@ export function SearchSuggest({ text, setText, onSearch, onBrowse, onClose }: {
                         style={({ pressed }) => [s.pill, { backgroundColor: accentBg }, press(pressed, "sm")]}>
                         <Text style={[s.pillText, { color: p.gold, opacity: 0.7 }]}>{x.rank}</Text>
                         <Text style={[s.pillText, { color: p.gold }]} numberOfLines={1}>{x.term}</Text>
-                        {x.change === "NEW" ? <Text style={{ fontFamily: fonts.heavy, fontSize: 10, color: p.gold }}>N</Text>
-                          : x.change === "UP" ? <Text style={{ fontSize: 10, color: "#ff7a59" }}>▲{x.diff}</Text>
-                          : x.change === "DOWN" ? <Text style={{ fontSize: 10, color: "#6aa8ff" }}>▼{x.diff}</Text> : null}
+                        {x.change === "NEW" ? <Text style={{ fontFamily: fonts.heavy, fontSize: 13, color: p.gold }}>N</Text>
+                          : x.change === "UP" ? <Text style={{ fontSize: 13, color: "#c8371a" }}>▲{x.diff}</Text>
+                          : x.change === "DOWN" ? <Text style={{ fontSize: 13, color: "#1f5f99" }}>▼{x.diff}</Text> : null}
                       </Pressable>
                     );
                   })}
@@ -262,7 +262,7 @@ export function SearchSuggest({ text, setText, onSearch, onBrowse, onClose }: {
                       <View style={s.popThumb}>
                         <Cover uri={r.coverUrl} category={r.category} dish={r} style={StyleSheet.absoluteFill} />
                         <View style={[s.popRank, { backgroundColor: i < 3 ? p.gold : "rgba(0,0,0,0.6)" }]}>
-                          <Text style={{ fontFamily: fonts.heavy, fontSize: 11, color: i < 3 ? "#000" : "#fff" }}>{i + 1}</Text>
+                          <Text style={{ fontFamily: fonts.heavy, fontSize: 11, color: "#fff" }}>{i + 1}</Text>
                         </View>
                       </View>
                       <Text variant="caption" style={{ fontFamily: fonts.bold, marginTop: 6 }} numberOfLines={2}>{r.title}</Text>
@@ -301,7 +301,7 @@ export function SearchSuggest({ text, setText, onSearch, onBrowse, onClose }: {
                     accessibilityLabel={x.recent ? t("최근 검색어 {q}", { q: x.term }) : t("{q} 검색", { q: x.term })}
                     style={({ pressed }) => [s.row, press(pressed, "sm")]}>
                     <Hl text={x.term} q={q} color={p.gold} base={[s.rowText, { flex: 1 }]} />
-                    {x.recent ? <Text variant="caption" color={p.faint} style={{ fontSize: 12 }}>{t("최근")}</Text> : null}
+                    {x.recent ? <Text variant="caption" color={p.faint} style={{ fontSize: 13 }}>{t("최근")}</Text> : null}
                   </Pressable>
                 ))}
               </>
@@ -379,7 +379,7 @@ function BrowseRow({ p, s, title, items }: { p: Palette; s: Styles; title: strin
         {items.map((x) => (
           <Pressable key={x.key} onPress={x.run} accessibilityRole="button" accessibilityLabel={x.label} style={({ pressed }) => [s.browseItem, press(pressed, "sm")]}>
             <View style={[s.browseCircle, { backgroundColor: p.glass, borderColor: p.line }]}><Text style={{ fontSize: 24 }}>{x.emoji}</Text></View>
-            <Text variant="caption" style={{ fontSize: 12, lineHeight: 15, textAlign: "center" }} numberOfLines={2}>{x.label}</Text>
+            <Text variant="caption" style={{ fontSize: 13, lineHeight: 15, textAlign: "center" }} numberOfLines={2}>{x.label}</Text>
           </Pressable>
         ))}
       </ScrollView>

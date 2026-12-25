@@ -49,8 +49,8 @@ export const isCookMode = (path: string | null) => !!path && /^\/recipes\/[^/]+\
 export const isFocusMode = (path: string | null) => isCookMode(path) || (!!path && path.startsWith("/checkout"));
 
 /**
- * 떠 있는 하단 탭(DESIGN §18.3): 먹색 알약 막대(높이 64, 옅은 테두리) 안 5칸(홈·찾기·냉장고털기·가져오기·나).
- * 고른 칸은 호박 노랑 알약으로 채우고 짙은 갈색 아이콘 + 굵은 글자, 나머지는 옅은 크림색. 식단은 '나' 화면의 내 부엌에서 연다.
+ * 떠 있는 하단 탭(DESIGN §18.3): 흰 알약 막대(높이 64, 옅은 테두리) 안 5칸(홈·찾기·냉장고털기·가져오기·나).
+ * 고른 칸은 호박 노랑 알약으로 채우고 짙은 갈색 아이콘 + 굵은 글자, 나머지는 짙은 회갈색. 식단은 '나' 화면의 내 부엌에서 연다.
  */
 export function Nav() {
   const path = usePathname() ?? "/";
@@ -62,7 +62,7 @@ export function Nav() {
 
   return (
     <nav aria-label={t("주요 메뉴")} className="in-col pointer-events-none fixed bottom-3 z-40 px-4" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
-      <div className="shadow-tab pointer-events-auto grid h-16 grid-cols-5 items-center gap-0.5 rounded-full border border-[var(--sd-color-stroke-neutral-muted)] bg-[var(--sd-color-bg-neutral-weak-pressed)] px-1.5">
+      <div className="shadow-tab pointer-events-auto grid h-16 grid-cols-5 items-center gap-0.5 rounded-full border border-[var(--sd-color-stroke-neutral-muted)] bg-paper px-1.5">
         {tabs.map(({ href, label, Icon }) => {
           // '나'(/me) 아래의 가져오기 화면에서는 '가져오기'만 켠다
           const on = (active(path, href) && !(href === "/me" && active(path, "/me/recipes/new"))) || (href === "/kitchen/cook-now" && path === "/fridge");
@@ -72,8 +72,8 @@ export function Nav() {
             <Link key={href} href={href} aria-current={on ? "page" : undefined} aria-label={aria}
               className={`sd-press-sm relative flex h-[52px] flex-col items-center justify-center gap-1 rounded-full ${on ? "bg-sd-brand-solid text-sd-fg-on-brand" : "text-sd-fg-muted hover:text-fg"}`}>
               <Icon size={21} strokeWidth={on ? 2.3 : 1.8} />
-              <span className={`whitespace-nowrap text-[11px] leading-none tracking-[-0.02em] ${on ? "font-bold" : "font-medium"}`}>{t(label)}</span>
-              {badge && <span aria-hidden className={`absolute right-[24%] top-1.5 h-2.5 w-2.5 rounded-full ring-2 ${on ? "bg-[var(--sd-color-fg-on-brand-solid)] ring-[var(--sd-color-bg-brand-solid)]" : "bg-sage ring-[var(--sd-color-bg-neutral-weak-pressed)]"}`} />}
+              <span className={`whitespace-nowrap text-[12px] leading-none tracking-[-0.02em] ${on ? "font-bold" : "font-medium"}`}>{t(label)}</span>
+              {badge && <span aria-hidden className={`absolute right-[24%] top-1.5 h-2.5 w-2.5 rounded-full ring-2 ${on ? "bg-[var(--sd-color-fg-on-brand-solid)] ring-[var(--sd-color-bg-brand-solid)]" : "bg-sage ring-[var(--paper)]"}`} />}
             </Link>
           );
         })}

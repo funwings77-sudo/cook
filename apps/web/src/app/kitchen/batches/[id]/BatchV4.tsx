@@ -52,17 +52,17 @@ export function StyleCard({ b, onChange }: { b: FermentBatch; onChange: (b: Ferm
               const c = checks[k];
               return (
                 <div key={k} className="rounded-[14px] bg-stone p-2">
-                  <dt className="text-[12px] text-muted">{label}</dt>
+                  <dt className="text-[13px] text-muted">{label}</dt>
                   <dd className="text-[13px] font-semibold">{r}</dd>
                   <dd className="mt-1">
-                    {c ? <span className={`inline-flex rounded-full px-2 text-[12px] font-bold leading-5 ${c === "IN" ? "bg-olive text-white" : "border border-white/20 bg-paper"}`}>{checkLabel[c]}</span>
-                      : <span className="text-[12px] text-muted">{t("기록 전")}</span>}
+                    {c ? <span className={`inline-flex rounded-full px-2 text-[13px] font-bold leading-5 ${c === "IN" ? "bg-olive text-white" : "border border-sd-stroke-contrast bg-paper"}`}>{checkLabel[c]}</span>
+                      : <span className="text-[13px] text-muted">{t("기록 전")}</span>}
                   </dd>
                 </div>
               );
             })}
           </dl>}
-          {checks.abv && <p className="mt-2 flex items-center gap-1 text-[12px] text-muted">{t("도수 비교는 비중으로 셈한 값이에요")} <EstimateTag /></p>}
+          {checks.abv && <p className="mt-2 flex items-center gap-1 text-[13px] text-muted">{t("도수 비교는 비중으로 셈한 값이에요")} <EstimateTag /></p>}
         </>
       )}
       <ActionError className="mt-2" error={act.error} />
@@ -116,13 +116,13 @@ export function DeviceCard({ b, onChange }: { b: FermentBatch; onChange: (b: Fer
                   <code className="min-w-0 flex-1 break-all rounded-[10px] bg-stone px-3 py-2 text-[13px]">{fresh.token}</code>
                   <button type="button" onClick={() => copy(t("토큰"), fresh.token)} className="min-h-12 shrink-0 rounded-full glass px-3 text-[14px] font-bold">{t("복사")}</button>
                 </div>
-                <p className="mt-1 text-[12px] text-muted">{t("기기 설정에 넣어 두세요. 잃어버리면 새로 만들면 돼요.")}</p>
+                <p className="mt-1 text-[13px] text-muted">{t("기기 설정에 넣어 두세요. 잃어버리면 새로 만들면 돼요.")}</p>
               </div>
             ) : <p className="text-[14px]">{t("연결돼 있어요 · {date}에 만듦", { date: dateTimeText(tok.createdAt) })}</p>}
             <p className="text-[14px] text-muted">{tok.lastReadingAt ? t("마지막 측정값 · {date}", { date: dateTimeText(tok.lastReadingAt) }) : t("아직 받은 측정값이 없어요.")}</p>
             <details className="text-[13px]">
               <summary className="flex min-h-12 cursor-pointer list-none items-center font-semibold underline">{t("보내는 형식 보기")}</summary>
-              <pre className="overflow-x-auto rounded-[10px] bg-stone p-3 text-[12px]">{`POST ${tok.endpoint}\n{ "token": "…", "gravity": 1.012, "tempC": 21.5, "ph": 4.1 }`}</pre>
+              <pre className="overflow-x-auto rounded-[10px] bg-stone p-3 text-[13px]">{`POST ${tok.endpoint}\n{ "token": "…", "gravity": 1.012, "tempC": 21.5, "ph": 4.1 }`}</pre>
             </details>
             <div className="grid grid-cols-2 gap-2">
               <SecondaryButton onClick={() => setConfirm("rotate")} disabled={act.busy}>{t("새로 만들기")}</SecondaryButton>

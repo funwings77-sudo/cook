@@ -92,7 +92,7 @@ export function SaveHeart({ r, className = "", small }: { r: Card; className?: s
 function AccessBadge({ r }: { r: Card }) {
   if (r.access === "FREE") return null;
   return (
-    <span className="on-photo inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] font-bold">
+    <span className="on-photo inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[13px] font-bold">
       <LockIcon size={13} /> {r.access === "PAID" && r.priceKrw ? won(r.priceKrw) : t("구독")}
     </span>
   );
@@ -131,7 +131,7 @@ export function RecipeCardView({ r, q }: { r: Card; q?: string }) {
           </h3>
           <RateTime rating={r.rating} minutes={r.minutes} className="mt-1" />
           {hasExtra && (
-            <div className="mt-1 space-y-0.5 text-[12px]">
+            <div className="mt-1 space-y-0.5 text-[13px]">
               {r.haveCount !== undefined && <p className="font-semibold text-ok-soft">{t("{total}개 중 {have}개 있어요", { total: r.totalIngredients, have: r.haveCount })}</p>}
               {(r.costPerServingKrw !== undefined || (r.cookPhotoCount ?? 0) > 0) && (
                 <p className="flex flex-wrap items-center gap-x-2 text-muted">
@@ -210,7 +210,7 @@ export function AdCardView({ ad, onClick }: { ad: AdSlot; onClick: (ad: AdSlot) 
     <button type="button" onClick={() => onClick(ad)} className="card sd-press block h-full w-full overflow-hidden text-left">
       <span className="relative block aspect-[4/3] overflow-hidden rounded-t-[18px]">
         <Cover src={ad.imageUrl} alt={ad.title} food={false} dish={{ title: ad.title }} />
-        <span className="absolute left-2 top-2 rounded-full bg-inverse px-2.5 py-1 text-[12px] font-bold text-inverse-fg">{ad.label ?? t("광고")}</span>
+        <span className="absolute left-2 top-2 rounded-full bg-inverse px-2.5 py-1 text-[13px] font-bold text-inverse-fg">{ad.label ?? t("광고")}</span>
       </span>
       <span className="block px-3 pb-3 pt-2.5">
         <span className="block truncate text-[15px] font-bold leading-snug">{ad.title}</span>

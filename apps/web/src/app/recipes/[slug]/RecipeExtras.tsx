@@ -58,7 +58,7 @@ export function RecipeBadges({ r }: { r: RecipeDetail }) {
         {r.course && <span className="rounded-full bg-stone px-3 py-0.5 text-[13px] font-semibold">{courseLabel[r.course]}</span>}
         {r.cookingMethod && r.cookingMethod !== "OTHER" && <span className="rounded-full bg-stone px-3 py-0.5 text-[13px] font-semibold">{cookingMethodLabel[r.cookingMethod]}</span>}
         {r.officialKcal
-          ? <span className="inline-flex items-center gap-1 rounded-full bg-ok-soft px-3 py-0.5 text-[13px] font-bold text-[#18130a]" title={t("식품의약품안전처가 밝힌 1인분 열량이에요")}>{t("공식 열량 {n} kcal", { n: Math.round(r.officialKcal) })} <span className="font-semibold opacity-70">· {t("식약처")}</span></span>
+          ? <span className="inline-flex items-center gap-1 rounded-full bg-ok-soft px-3 py-0.5 text-[13px] font-bold text-white" title={t("식품의약품안전처가 밝힌 1인분 열량이에요")}>{t("공식 열량 {n} kcal", { n: Math.round(r.officialKcal) })} <span className="font-semibold opacity-70">· {t("식약처")}</span></span>
           : estKcal ? <span className="inline-flex items-center gap-1 text-muted">{t("1인분 약 {n} kcal", { n: estKcal })} <EstimateTag /></span> : null}
         <DietBadges diets={r.diets} max={6} />
         {r.costPerServingKrw !== undefined && <CostText krw={r.costPerServingKrw} className="text-muted" />}
@@ -83,9 +83,9 @@ export function NutritionCard({ r }: { r: RecipeDetail }) {
     <section aria-labelledby="nut-title" className="mt-6 rounded-[18px] glass p-4">
       <h2 id="nut-title" className="flex items-center gap-2 text-[16px] font-extrabold">{t("1인분 영양")} {(r.nutritionAuto || !r.perServing) && <EstimateTag />}</h2>
       <dl className="mt-2 grid grid-cols-5 gap-1 text-center">
-        {items.map(([k, v]) => <div key={k}><dt className="text-[12px] text-muted">{k}</dt><dd className="text-[15px] font-extrabold">{v}</dd></div>)}
+        {items.map(([k, v]) => <div key={k}><dt className="text-[13px] text-muted">{k}</dt><dd className="text-[15px] font-extrabold">{v}</dd></div>)}
       </dl>
-      <p className="mt-2 text-[12px] text-muted">
+      <p className="mt-2 text-[13px] text-muted">
         {official ? `${t("열량은 식약처 공식 값이고, 나머지는 추정이에요.")} ` : ""}{r.nutritionAuto ? `${t("재료 무게로 자동 계산했어요.")} ` : ""}{t("실제와 다를 수 있어요.")}{r.nutrition?.source ? ` ${t("출처: {source}", { source: nutritionSourceLabel(r.nutrition.source) })}` : ""}
       </p>
     </section>
@@ -162,7 +162,7 @@ export function CollectionsSheet({ open, onClose, recipeId, onToast }: { open: b
                       <button type="button" onClick={() => toggle(b)} aria-pressed={on} disabled={act.busy} className="flex min-h-14 w-full items-center gap-3 px-4 text-left disabled:opacity-60">
                         <span aria-hidden className="w-7 text-center text-xl">{b.emoji || "📦"}</span>
                         <span className="flex-1"><span className="block font-bold">{b.name}</span><span className="block text-[13px] text-muted">{t("{n}개", { n: b.count })}</span></span>
-                        <span className={`flex h-7 w-7 items-center justify-center rounded-full ${on ? "bg-olive text-white" : "border-2 border-white/30"}`}>{on && <CheckIcon size={15} strokeWidth={3} />}</span>
+                        <span className={`flex h-7 w-7 items-center justify-center rounded-full ${on ? "bg-olive text-white" : "border-2 border-sd-stroke-contrast"}`}>{on && <CheckIcon size={15} strokeWidth={3} />}</span>
                       </button>
                     </li>
                   );

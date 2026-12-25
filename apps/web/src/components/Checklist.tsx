@@ -11,8 +11,8 @@ export function Checklist({ items, dark, className = "", onPick }: {
   items: { key: string | number; label: ReactNode; sub?: ReactNode; state: CheckState }[];
   dark?: boolean; className?: string; onPick?: (index: number) => void;
 }) {
-  const line = dark ? "bg-cook-line" : "bg-white/15";
-  const todo = dark ? "border-cook-line" : "border-white/25";
+  const line = dark ? "bg-cook-line" : "bg-sd-stroke-muted";
+  const todo = dark ? "border-cook-line" : "border-sd-stroke-contrast";
   const muted = dark ? "text-cook-muted" : "text-muted";
   return (
     <ol className={`relative ${className}`}>

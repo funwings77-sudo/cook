@@ -22,7 +22,7 @@ export function CertificateClient({ code }: { code: string }) {
           : <ErrorState error={q.error} onRetry={q.reload} />)
         : c ? (
           <>
-            <article className="rounded-[18px] border-2 border-white/30 p-8 text-center print:border-black">
+            <article className="rounded-[18px] border-2 border-sd-stroke-contrast p-8 text-center print:border-black">
               <p className="text-[14px] font-bold tracking-widest text-muted">{t("솥담 수료 확인서")}</p>
               <h1 className="mt-4 font-serif text-[32px] font-bold leading-tight">{c.userName}</h1>
               <p className="mt-3 text-[17px]">{t("위 사람은")} <b>{c.creatorName}</b>{t("의 클래스")}</p>

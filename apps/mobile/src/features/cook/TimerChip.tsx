@@ -46,11 +46,11 @@ export const TimerChip = memo(function TimerChip({ t: timer, onRemove }: { t: Ru
       accessibilityLiveRegion={done ? "assertive" : "none"}
       accessibilityLabel={done ? t("{label} 끝났어요", { label: timer.label }) : t("{label} {time} 남음", { label: timer.label, time: fmt(left) })}
     >
-      <Ionicons name={done ? "alarm" : "timer-outline"} size={18} color={done ? color.ink : color.saffron} />
+      <Ionicons name={done ? "alarm" : "timer-outline"} size={18} color={done ? color.ink : color.cookText} />
       <Text variant="bodyBold" color={done ? color.ink : color.cookText} numberOfLines={1} style={{ flexShrink: 1 }}>
         {timer.label}
       </Text>
-      <Text variant="bodyBold" color={done ? color.ink : color.saffron} style={{ fontVariant: ["tabular-nums"] }}>
+      <Text variant="bodyBold" color={done ? color.ink : color.cookText} style={{ fontVariant: ["tabular-nums"] }}>
         {done ? t("끝!") : fmt(left)}
       </Text>
       <Pressable onPress={() => onRemove(timer.key)} accessibilityRole="button" accessibilityLabel={t("{label} 타이머 끄기", { label: timer.label })} hitSlop={10} style={styles.x}>

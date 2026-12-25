@@ -133,7 +133,7 @@ export default function Shorts() {
           ) : error ? (
             <ErrorState error={error} onRetry={() => load(true)} />
           ) : (
-            <Text variant="h2" color={color.cookText} center>
+            <Text variant="h2" color="#fff" center>
               {t("아직 숏폼이 없어요")}
             </Text>
           )}

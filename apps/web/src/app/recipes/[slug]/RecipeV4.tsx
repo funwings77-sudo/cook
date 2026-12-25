@@ -99,7 +99,7 @@ export function GuideList({ guides, source }: { guides: IngredientGuide[]; sourc
         ))}
       </ul>
       {source && (
-        <p className="mt-3 text-[12px] leading-snug text-muted">
+        <p className="mt-3 text-[13px] leading-snug text-muted">
           {t("출처")} · {source.attribution} · <a href={source.url} target="_blank" rel="noopener noreferrer" className="underline">{t("출처 보기")}</a>
         </p>
       )}

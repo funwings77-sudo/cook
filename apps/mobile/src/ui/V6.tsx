@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { t } from "@sotdam/shared";
 import { Text } from "./Text";
-import { fonts, glass, r5, size, space, press, usePalette } from "./theme";
+import { fonts, glass, r5, size, space, press, usePalette, onPhoto } from "./theme";
 
 /** v6.1 부품(DESIGN.md 12.2): 섹션 머리 · 행동 알약 · 정보 타일 · 체크박스 · 주황 옅은 배지 · 진행 원. */
 
@@ -102,12 +102,13 @@ export function CheckBox({ checked, size: d = 22 }: { checked: boolean; size?: n
 }
 
 /** 주황 옅은 배지(orangeSoft 바탕 + orange 테두리·글자): '추천'·시간 배지. */
-export function SoftBadge({ label, icon, onPhoto }: { label: string; icon?: IconName; onPhoto?: boolean }) {
+export function SoftBadge({ label, icon, onPhoto: over }: { label: string; icon?: IconName; onPhoto?: boolean }) {
   const p = usePalette();
+  const fg = over ? onPhoto.text : p.gold;
   return (
-    <View style={[styles.soft, { backgroundColor: onPhoto ? "rgba(18,14,6,0.8)" : p.accentSoft, borderColor: p.gold }]}>
-      {icon ? <Ionicons name={icon} size={13} color={p.gold} /> : null}
-      <Text variant="caption" color={p.gold} style={{ fontFamily: fonts.bold }} numberOfLines={1}>
+    <View style={[styles.soft, { backgroundColor: over ? onPhoto.bg : p.accentSoft, borderColor: over ? onPhoto.line : "#e0b04a" }]}>
+      {icon ? <Ionicons name={icon} size={13} color={fg} /> : null}
+      <Text variant="caption" color={fg} style={{ fontFamily: fonts.bold }} numberOfLines={1}>
         {label}
       </Text>
     </View>

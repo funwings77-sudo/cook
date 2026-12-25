@@ -70,7 +70,7 @@ export function JobsClient() {
                 {items.map((j) => (
                   <li key={j.id}>
                     <Link href={`/jobs/${j.id}`} className={`block rounded-[18px] border p-5 ${j.featured ? "border-fg" : "border-line"}`}>
-                      <p className="flex flex-wrap items-center gap-1.5 text-[12px] font-bold">
+                      <p className="flex flex-wrap items-center gap-1.5 text-[13px] font-bold">
                         {j.featured && <span className="rounded-full bg-tile-butter px-2 leading-5">{t("추천 공고")}</span>}
                         <span className="rounded-full bg-stone px-2 leading-5">{jobRoleLabel[j.role]}</span>
                         <span className="rounded-full bg-stone px-2 leading-5">{employmentLabel[j.employment]}</span>

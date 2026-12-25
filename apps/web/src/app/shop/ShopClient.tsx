@@ -153,7 +153,7 @@ function ProductCard({ p, inCart, onAdd, coupon }: { p: Product; inCart: number;
       <h2 className="mt-2 line-clamp-2 px-1 text-[16px] font-bold leading-snug"><Link href={`/shop/${p.id}`} className="hover:underline">{p.title}</Link></h2>
       <p className="px-1 text-[13px] text-muted">{p.seller.displayName}</p>
       <Stars value={p.rating} count={p.reviewCount} className="px-1" />
-      {coupon && <Link href={`/shop/${p.id}#coupons`} className="mt-1 inline-flex min-h-8 items-center gap-1 rounded-full glass px-2 text-[12px] font-bold">{t("쿠폰 받기 · 광고")}</Link>}
+      {coupon && <Link href={`/shop/${p.id}#coupons`} className="mt-1 inline-flex min-h-8 items-center gap-1 rounded-full glass px-2 text-[13px] font-bold">{t("쿠폰 받기 · 광고")}</Link>}
       <p className="mt-1 px-1 font-extrabold">{won(p.priceKrw)}</p>
       <SecondaryButton onClick={onAdd} disabled={p.stock <= 0 || (p.stock > 0 && inCart >= p.stock)} className="mt-2 w-full">
         {p.stock <= 0 ? t("품절") : inCart ? t("담기 ({n}개 담음)", { n: inCart }) : t("담기")}

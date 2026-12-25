@@ -197,7 +197,7 @@ const CookRow = memo(function CookRow({ c }: { c: CookableRecipe }) {
         <View style={{ flex: 1, gap: 4 }}>
           <View style={styles.meta}>
             {c.tier === "READY" ? (
-              <View style={[styles.tier, { backgroundColor: "rgba(143,176,124,0.16)", borderColor: p.success }]}>
+              <View style={[styles.tier, { backgroundColor: "#e6f3ea", borderColor: p.success }]}>
                 <Text variant="caption" color={p.success} style={{ fontFamily: fonts.bold }}>
                   {t("바로 가능")}
                 </Text>
@@ -319,7 +319,7 @@ function IngredientLine({ i }: { i: IngredientMatch }) {
 
 function Badge({ label, tone }: { label: string; tone?: "warn" | "miss" }) {
   const p = usePalette();
-  const bg = tone === "warn" ? p.accentSoft : tone === "miss" ? "rgba(255,255,255,0.10)" : p.glassStrong;
+  const bg = tone === "warn" ? p.accentSoft : tone === "miss" ? p.surface2 : p.glassStrong;
   return (
     <View style={[styles.badge, { backgroundColor: bg }, tone === "warn" && { borderWidth: 1, borderColor: p.gold }]}>
       <Text variant="caption" color={tone === "warn" ? p.gold : p.text} numberOfLines={1}>

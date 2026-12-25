@@ -146,7 +146,7 @@ function Pantry() {
                       {missingMsg && <p role="status" className="text-[14px]">{missingMsg}</p>}
                     </div>
                   )}
-                  <p className="mt-2 text-[12px] text-muted">{t("아이디어는 검수되지 않은 제안이에요. 불·칼을 쓸 때는 조심해요.")}</p>
+                  <p className="mt-2 text-[13px] text-muted">{t("아이디어는 검수되지 않은 제안이에요. 불·칼을 쓸 때는 조심해요.")}</p>
                 </div>
               )}
             </ResultCard>

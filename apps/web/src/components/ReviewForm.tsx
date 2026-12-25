@@ -60,7 +60,7 @@ export function ReviewItem({ r }: { r: ProductReview }) {
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-bold">{r.user.displayName}</span>
         {r.tester && <TesterBadge />}
-        <span aria-label={t("별점 {n}점", { n: r.rating })} className="text-star">{"★".repeat(r.rating)}<span className="text-white/20">{"★".repeat(Math.max(0, 5 - r.rating))}</span></span>
+        <span aria-label={t("별점 {n}점", { n: r.rating })} className="text-star">{"★".repeat(r.rating)}<span className="text-fg/20">{"★".repeat(Math.max(0, 5 - r.rating))}</span></span>
         <span className="text-[13px] text-muted">{dateText(r.createdAt)}</span>
       </div>
       <p className="mt-1 whitespace-pre-line text-[15px]">{r.text}</p>

@@ -118,7 +118,7 @@ export function AiHelperSheet({ open, onClose, recipe, initialTopic }: {
             <SendIcon size={20} />
           </button>
         </form>
-        <p className="mt-2 text-[12px] text-muted">{t("솥담 재료 사전과 레시피 정보로 먼저 답해요. 건강·안전이 걱정되면 전문가와 상의해요.")}</p>
+        <p className="mt-2 text-[13px] text-muted">{t("솥담 재료 사전과 레시피 정보로 먼저 답해요. 건강·안전이 걱정되면 전문가와 상의해요.")}</p>
         <Link href="/ai" onClick={onClose} className="mt-1 inline-flex min-h-12 items-center gap-1 text-[14px] font-bold text-sage"><SparkleIcon size={16} /> {t("솥담 AI와 대화 화면으로")}</Link>
       </section>
     </Sheet>
@@ -174,7 +174,7 @@ function Bullets({ items }: { items: string[] }) {
   return <ul className="space-y-1">{items.map((item, i) => <li key={i} className="flex gap-2"><span aria-hidden className="text-sage">•</span><span className="flex-1">{item}</span></li>)}</ul>;
 }
 function Source({ children }: { children: ReactNode }) {
-  return <p className="mt-2 text-[12px] text-muted">{children}</p>;
+  return <p className="mt-2 text-[13px] text-muted">{children}</p>;
 }
 
 export async function answerTopic(topic: HelperTopic, ctx: Ctx): Promise<ReactNode> {

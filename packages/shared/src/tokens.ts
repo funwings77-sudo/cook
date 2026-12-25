@@ -16,29 +16,31 @@ export const color = {
   tileCream: "#e9e5dc",
   tileButter: "#f3e3bf",
   tileSage: "#dfe6df",
-  // 요리 모드(다크)
-  cookBg: "#120e06",
-  cookCard: "#241f15",
-  cookLine: "#3a3429",
-  cookText: "#ece1d1",
-  cookMuted: "#d4c5ad",
-  cookWarn: "#ffb39e",
-  ok: "#7fd09b",
+  // 요리 모드(v10: 흰 바탕)
+  cookBg: "#ffffff",
+  cookCard: "#faf6ef",
+  cookLine: "#e6dccd",
+  cookText: "#1f1810",
+  cookMuted: "#5c5044",
+  cookWarn: "#a8321a",
+  ok: "#2c7a4b",
 } as const;
 
 export const radius = { device: 36, sheet: 28, button: 28, card: 22, chip: 20, small: 14 } as const;
 
-/** v6.1 화면 스타일(DESIGN.md 12장): 따뜻한 갈색 바탕 + 주황 강조. 11장 dine의 색을 대신한다. */
+/** v10 화면 스타일(DESIGN.md 20장): 흰 바탕 + 음식 사진이 주인공. 이름은 화면 코드가 그대로 쓰도록 v6.1 것을 남긴다. */
 export const ember = {
-  // v9(DESIGN §18): 따뜻한 먹색 + 호박 노랑(시안 "Sotdam Simple Food UI"). 이름(gold·ivory)은 화면 코드가 그대로 쓰도록 남기고 값만 바꿨다
-  bg: "#18130a", bgBottom: "#140f07", surface: "#241f15", surface2: "#2f291f", line: "rgba(236,225,209,0.10)",
-  text: "#ece1d1", muted: "#d4c5ad", faint: "#9c8f79",
-  accent: "#f5b71e", onAccent: "#402d00", accentSoft: "rgba(245,183,30,0.14)", star: "#f5b71e",
-  gold: "#ffd88e", ivory: "#ece1d1", onIvory: "#18130a",
-  sage: "#8fb07c", tomato: "#ff6b4a", backdrop: "#120e06",
-  photoPlaceholder: "#2f291f",
+  bg: "#ffffff", bgBottom: "#ffffff", surface: "#faf6ef", surface2: "#f4ede2", line: "rgba(60,40,15,0.14)",
+  text: "#1f1810", muted: "#5c5044", faint: "#6f6254",
+  accent: "#f5b71e", onAccent: "#402d00", accentSoft: "#fff3d1", star: "#b86a00",
+  gold: "#8a5200", ivory: "#1f1810", onIvory: "#ffffff",
+  sage: "#2c7a4b", tomato: "#c8371a", backdrop: "#ffffff",
+  photoPlaceholder: "#f4ede2",
   appWidth: 440,
 } as const;
+
+/** 사진 위에 올리는 것(반투명 먹색 알약·원)의 색 — 바탕이 흰색이어도 사진 위에서는 늘 밝은 글자 */
+export const onPhoto = { bg: "rgba(24,16,8,0.72)", text: "#ffffff", gold: "#ffd88e", line: "rgba(255,255,255,0.18)" } as const;
 
 /** v6 화면 스타일(DESIGN.md 11장): 어두운 식탁 + 사프란 강조. 10장(sky)을 대신한다. */
 export const dine = {
@@ -138,11 +140,11 @@ export const sdLineHeight = {
 } as const;
 export const sdFontWeight = { regular: 400, medium: 500, semibold: 600, bold: 700, heavy: 700 } as const;
 
-/** 1층: 그림자 3단(어두운 화면 기준) — s1 살짝 뜸 · s2 떠 있는 카드 · s3 가장 위(탭 막대·시트) */
+/** 1층: 그림자 3단(흰 바탕 기준) — s1 살짝 뜸 · s2 떠 있는 카드 · s3 가장 위(탭 막대·시트) */
 export const sdShadow = {
-  s1: "0 1px 4px rgba(0,0,0,0.5)",
-  s2: "0 2px 10px rgba(0,0,0,0.68)",
-  s3: "0 4px 16px rgba(0,0,0,0.8)",
+  s1: "0 1px 3px rgba(60,40,15,0.12)",
+  s2: "0 4px 14px rgba(60,40,15,0.12)",
+  s3: "0 8px 24px rgba(60,40,15,0.20)",
 } as const;
 
 /** 눌렀을 때 줄어드는 비율 — 부품 크기에 따라(작은 것은 더 줄고 큰 것은 덜 준다). 움직임 줄이기 설정이면 1 */
@@ -161,49 +163,49 @@ export function sdPressScale(widthPx: number, heightPx: number): number {
  */
 export const sdColor = {
   bg: {
-    layerBasement: "#120e06", // 기둥 바깥
-    layerDefault: "#18130a", // 앱 바탕(위)
-    layerDefaultBottom: "#140f07", // 앱 바탕(아래)
-    layerFloating: "#241f15", // 카드·입력·시트
-    layerFloatingPressed: "#2f291f",
-    neutralWeak: "#2f291f", // 칩·타일 안 칸
-    neutralWeakPressed: "#3a3429",
-    neutralSolid: "#ece1d1", // 반전(밝은) 버튼
-    neutralSolidPressed: "#d4c5ad",
+    layerBasement: "#f7f3ec", // 기둥 바깥
+    layerDefault: "#ffffff", // 앱 바탕(위)
+    layerDefaultBottom: "#ffffff", // 앱 바탕(아래)
+    layerFloating: "#faf6ef", // 카드·입력·시트
+    layerFloatingPressed: "#f4ede2",
+    neutralWeak: "#f4ede2", // 칩·타일 안 칸
+    neutralWeakPressed: "#eae0d1",
+    neutralSolid: "#1f1810", // 반전(짙은) 버튼
+    neutralSolidPressed: "#3a2f23",
     brandSolid: "#f5b71e",
     brandSolidPressed: "#e0a50f",
-    brandWeak: "rgba(245,183,30,0.14)",
-    brandWeakPressed: "rgba(245,183,30,0.24)",
-    positiveWeak: "rgba(143,176,124,0.16)",
-    warningWeak: "rgba(245,165,36,0.16)",
-    safetyWeak: "rgba(255,107,74,0.14)",
-    disabled: "#2f291f",
-    overlay: "rgba(0,0,0,0.6)",
-    onPhoto: "rgba(18,14,6,0.6)",
-    transparentPressed: "rgba(255,255,255,0.06)",
+    brandWeak: "#fff3d1",
+    brandWeakPressed: "#ffe7a8",
+    positiveWeak: "#e6f3ea",
+    warningWeak: "#fff0d6",
+    safetyWeak: "#fdebe6",
+    disabled: "#eee8de",
+    overlay: "rgba(30,20,8,0.5)",
+    onPhoto: "rgba(24,16,8,0.72)",
+    transparentPressed: "rgba(60,40,15,0.06)",
   },
   fg: {
-    neutral: "#ece1d1",
-    neutralMuted: "#d4c5ad",
-    neutralSubtle: "#9c8f79",
-    onNeutralSolid: "#18130a",
-    brand: "#ffd88e", // 어두운 바탕 위 주황 글자(작은 글자 대비 확보)
+    neutral: "#1f1810",
+    neutralMuted: "#5c5044",
+    neutralSubtle: "#6f6254",
+    onNeutralSolid: "#ffffff",
+    brand: "#8a5200", // 흰 바탕 위 강조 글자(대비 6:1)
     onBrandSolid: "#402d00",
-    positive: "#8fb07c",
-    warning: "#f5b71e", // 별점
-    informative: "#8fb8de",
-    safety: "#ff6b4a",
-    disabled: "#6b604e",
-    placeholder: "#9c8f79",
+    positive: "#2c7a4b",
+    warning: "#b86a00", // 별점
+    informative: "#1f5f99",
+    safety: "#c8371a",
+    disabled: "#a09382",
+    placeholder: "#6f6254",
   },
   stroke: {
-    neutralWeak: "rgba(236,225,209,0.10)", // 테두리·구분선
-    neutralMuted: "rgba(236,225,209,0.18)",
-    neutralContrast: "#9c8f79", // 체크박스 빈 칸 테두리
+    neutralWeak: "rgba(60,40,15,0.14)", // 테두리·구분선
+    neutralMuted: "rgba(60,40,15,0.24)",
+    neutralContrast: "#8c7d6b", // 체크박스 빈 칸 테두리
     brandSolid: "#f5b71e",
-    brandWeak: "rgba(245,183,30,0.4)",
-    safety: "#ff6b4a",
-    focusRing: "#ffd88e",
+    brandWeak: "#e0b04a",
+    safety: "#c8371a",
+    focusRing: "#8a5200",
   },
 } as const;
 

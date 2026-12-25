@@ -207,7 +207,7 @@ export function SearchBox({ value, onChange, onSearch, onBrowse, trailing, autoF
 
   const hover = (id: string) => () => { const i = opts.findIndex((o) => o.id === id); if (i >= 0) setActive(i); };
   const rowCls = (id: string, extra = "") =>
-    `-mx-3 flex min-h-12 cursor-pointer items-center gap-3 rounded-[14px] px-3 text-left ${activeId === id ? "bg-[var(--sd-color-bg-neutral-weak,rgba(255,255,255,0.07))]" : ""} ${extra}`;
+    `-mx-3 flex min-h-12 cursor-pointer items-center gap-3 rounded-[14px] px-3 text-left ${activeId === id ? "bg-[var(--sd-color-bg-neutral-weak,rgba(60,40,15,0.06))]" : ""} ${extra}`;
   const status = open && q && acFresh && ac
     ? (ac.recipes.length || ac.ingredients.length || keywords.length ? t("자동완성 {n}개, 위아래 화살표로 골라요", { n: opts.length - 1 }) : t("맞는 자동완성이 없어요"))
     : "";
@@ -268,14 +268,14 @@ export function SearchBox({ value, onChange, onSearch, onBrowse, trailing, autoF
                   </div>
                 )}
               <div className="flex justify-end">
-                <button type="button" onClick={toggleSave} className="min-h-9 text-[12px] text-faint hover:text-muted">{off ? t("검색어 저장 켜기") : t("검색어 저장 끄기")}</button>
+                <button type="button" onClick={toggleSave} className="min-h-9 text-[13px] text-faint hover:text-muted">{off ? t("검색어 저장 켜기") : t("검색어 저장 끄기")}</button>
               </div>
             </section>
 
             {/* 인기 검색어(알약 칩) */}
             <section role="group" aria-label={t("인기 검색어")}>
               <BigLabel right={trending.data ? (
-                <span className="truncate text-[12px] text-faint">
+                <span className="truncate text-[13px] text-faint">
                   {trending.data.basis === "SEARCHES"
                     ? t("최근 7일 · {time} 기준", { time: new Intl.DateTimeFormat(intlLocale(), { hour: "2-digit", minute: "2-digit" }).format(new Date(trending.data.updatedAt)) })
                     : t("추천 검색어")}
@@ -294,9 +294,9 @@ export function SearchBox({ value, onChange, onSearch, onBrowse, trailing, autoF
                         onClick={() => search(x.term)} onPointerEnter={hover(id)}
                         className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[14px] font-semibold text-[var(--gold)] ${activeId === id ? "bg-[var(--gold)]/25" : "bg-[var(--gold)]/12"}`}>
                         <span className="tabular-nums opacity-70">{x.rank}</span>{x.term}
-                        {x.change === "NEW" ? <span aria-hidden className="text-[10px] font-extrabold">N</span>
-                          : x.change === "UP" ? <span aria-hidden className="text-[10px] text-[#ff7a59]">▲{x.diff}</span>
-                          : x.change === "DOWN" ? <span aria-hidden className="text-[10px] text-[#6aa8ff]">▼{x.diff}</span> : null}
+                        {x.change === "NEW" ? <span aria-hidden className="text-[13px] font-extrabold">N</span>
+                          : x.change === "UP" ? <span aria-hidden className="text-[13px] text-[#c8371a]">▲{x.diff}</span>
+                          : x.change === "DOWN" ? <span aria-hidden className="text-[13px] text-[#1f5f99]">▼{x.diff}</span> : null}
                       </span>
                     );
                   })}
@@ -316,7 +316,7 @@ export function SearchBox({ value, onChange, onSearch, onBrowse, trailing, autoF
                         onClick={() => openRecipe(r)} onPointerEnter={hover(id)} className="w-[104px] shrink-0 cursor-pointer snap-start">
                         <div className={`relative aspect-square w-full overflow-hidden rounded-[14px] ${activeId === id ? "ring-2 ring-[var(--gold)]" : ""}`}>
                           <Cover src={r.coverUrl} alt="" category={r.category} dish={r} iconSize={22} />
-                          <span className={`absolute left-1.5 top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] font-extrabold ${i < 3 ? "bg-[var(--gold)] text-black" : "bg-black/60 text-white"}`}>{i + 1}</span>
+                          <span className={`absolute left-1.5 top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[13px] font-extrabold ${i < 3 ? "bg-[var(--gold)] text-white" : "bg-black/60 text-white"}`}>{i + 1}</span>
                         </div>
                         <p className="mt-1.5 line-clamp-2 text-[13px] font-semibold leading-[1.3]">{r.title}</p>
                       </div>
@@ -361,7 +361,7 @@ export function SearchBox({ value, onChange, onSearch, onBrowse, trailing, autoF
                   return (
                     <div key={x.term} id={id} role="option" aria-selected={activeId === id} onClick={() => search(x.term)} onPointerEnter={hover(id)} className={rowCls(id)}>
                       <span className="min-w-0 flex-1 truncate text-[16px]"><Hl text={x.term} q={q} /></span>
-                      {x.recent && <span className="shrink-0 text-[12px] text-faint">{t("최근")}</span>}
+                      {x.recent && <span className="shrink-0 text-[13px] text-faint">{t("최근")}</span>}
                     </div>
                   );
                 })}
@@ -459,7 +459,7 @@ function BrowseRow({ title, items }: { title: string; items: { key: string; emoj
         {items.map((x) => (
           <button key={x.key} type="button" onClick={x.run} className="sd-press flex w-[68px] shrink-0 flex-col items-center gap-1.5 py-1">
             <span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--glass)] text-[24px] ring-1 ring-[var(--line)]">{x.emoji}</span>
-            <span className="line-clamp-2 text-center text-[12px] leading-[1.25]">{x.label}</span>
+            <span className="line-clamp-2 text-center text-[13px] leading-[1.25]">{x.label}</span>
           </button>
         ))}
       </div>

@@ -35,7 +35,7 @@ export function CoachMarks() {
             <Text variant="bodyBold" color={ember.onAccent}>
               {t(m.text)}
             </Text>
-            <Text variant="caption" color="rgba(255,255,255,0.88)">
+            <Text variant="caption" color={ember.onAccent}>
               {i + 1} / {MARKS.length} · {i < MARKS.length - 1 ? t("눌러서 다음") : t("눌러서 시작")}
             </Text>
           </View>

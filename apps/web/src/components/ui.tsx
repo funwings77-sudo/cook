@@ -162,7 +162,7 @@ export function Tag({ children, className = "" }: { children: ReactNode; classNa
 export function TimePill({ minutes, className = "", soft = true }: { minutes: number; className?: string; soft?: boolean }) {
   const text = minutes >= 60 ? (minutes % 60 ? t("{h}시간 {m}분", { h: Math.floor(minutes / 60), m: minutes % 60 }) : t("{h}시간", { h: Math.floor(minutes / 60) })) : t("{m}분", { m: minutes });
   return (
-    <span className={`${soft ? "accent-soft bg-[#2a2210]/80 backdrop-blur" : "on-photo"} inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-bold ${className}`}>
+    <span className={`${soft ? "on-photo" : "on-photo"} inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-bold ${className}`}>
       <ClockIcon size={15} /> {text}
     </span>
   );

@@ -5,8 +5,8 @@ import { ACCENT_SPOTS, dishArt, dishPattern, type Category, type DishInfo } from
 import { BreadIcon, JarIcon, PotIcon } from "./Icons";
 
 /**
- * 사진 칸(DESIGN §11.2). API가 준 사진을 쓰고, 불러오는 동안은 따뜻한 갈색(또는 dominantColor)으로 채운 뒤
- * 0.3초 서서히 나타낸다. 없거나 깨지면 분류 그림 + 어두운 따뜻한 그라데이션(빈 회색 칸 금지).
+ * 사진 칸(DESIGN §11.2). API가 준 사진을 쓰고, 불러오는 동안은 따뜻한 크림색(또는 dominantColor)으로 채운 뒤
+ * 0.3초 서서히 나타낸다. 없거나 깨지면 분류 그림 + 밝은 따뜻한 그라데이션(빈 회색 칸 금지).
  * food: 음식 사진이면 아주 약한 색 보정 + 가장자리 비네트(사람 얼굴·상품 사진에는 끈다). 기본은 category를 줬을 때 켠다.
  */
 export function Cover({ src, alt, category, className = "", iconSize = 40, food, placeholder, eager, dish }: {
@@ -41,10 +41,10 @@ export function Cover({ src, alt, category, className = "", iconSize = 40, food,
       <span role="img" aria-label={alt || undefined} aria-hidden={alt ? undefined : true}
         className={`dish-art relative flex h-full w-full items-center justify-center overflow-hidden ${className}`}
         style={{ background: [dishPattern(art.pattern), `radial-gradient(circle at 50% 42%, ${art.from} 0%, ${art.to} 78%)`].filter(Boolean).join(", ") }}>
-        <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(255,180,110,0.16),transparent_55%)]" />
-        <span aria-hidden className="relative select-none leading-none drop-shadow-[0_6px_14px_rgba(0,0,0,0.45)]" style={{ fontSize: Math.round(iconSize * 1.5) }}>{art.emoji}</span>
+        <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(255,255,255,0.55),transparent_55%)]" />
+        <span aria-hidden className="relative select-none leading-none drop-shadow-[0_6px_14px_rgba(90,50,10,0.25)]" style={{ fontSize: Math.round(iconSize * 1.5) }}>{art.emoji}</span>
         {art.accents.map((e, i) => (
-          <span key={e} aria-hidden className="pointer-events-none absolute select-none leading-none opacity-90 drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)]"
+          <span key={e} aria-hidden className="pointer-events-none absolute select-none leading-none opacity-90 drop-shadow-[0_4px_8px_rgba(90,50,10,0.25)]"
             style={{ left: ACCENT_SPOTS[i].left, top: ACCENT_SPOTS[i].top, fontSize: Math.round(iconSize * 0.62), transform: `translate(-50%,-50%) rotate(${ACCENT_SPOTS[i].rotate})` }}>{e}</span>
         ))}
       </span>
@@ -53,7 +53,7 @@ export function Cover({ src, alt, category, className = "", iconSize = 40, food,
   const Icon = category === "BAKING" ? BreadIcon : category === "FERMENTATION" ? JarIcon : PotIcon;
   return (
     <span role="img" aria-label={alt || undefined} aria-hidden={alt ? undefined : true}
-      className={`food-glyph flex h-full w-full items-center justify-center text-[#d9b98a] ${className}`}>
+      className={`food-glyph flex h-full w-full items-center justify-center text-[#8a5200] ${className}`}>
       <Icon size={iconSize} strokeWidth={1.4} />
     </span>
   );

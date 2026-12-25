@@ -157,7 +157,7 @@ export function Completion({ r }: { r: RecipeDetail }) {
         <View style={styles.stars} accessibilityRole="radiogroup">
           {[1, 2, 3, 4, 5].map((n) => (
             <Pressable key={n} onPress={() => rate(n)} accessibilityRole="radio" accessibilityLabel={t("별 {n}개", { n })} accessibilityState={{ checked: rating === n }} style={styles.star}>
-              <Ionicons name={rating && n <= rating ? "star" : "star-outline"} size={34} color={rating && n <= rating ? color.saffron : color.cookMuted} />
+              <Ionicons name={rating && n <= rating ? "star" : "star-outline"} size={34} color={rating && n <= rating ? "#b86a00" : color.cookMuted} />
             </Pressable>
           ))}
         </View>

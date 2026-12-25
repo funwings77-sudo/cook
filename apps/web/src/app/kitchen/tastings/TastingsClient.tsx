@@ -68,7 +68,7 @@ export function TastingsClient() {
                                 <span className="block truncate text-[16px] font-bold">{n.name}</span>
                                 <span className="block text-[13px] text-muted">{tastingKindLabel[n.kind]}{n.maker ? ` · ${n.maker}` : ""}{n.abv !== undefined && adult ? ` · ${n.abv}%` : ""} · {dateText(n.tastedAt)}</span>
                               </span>
-                              <span className="shrink-0 text-star" aria-label={t("별점 {n}점", { n: n.rating })}>{"★".repeat(n.rating)}<span className="text-white/20">{"★".repeat(Math.max(0, 5 - n.rating))}</span></span>
+                              <span className="shrink-0 text-star" aria-label={t("별점 {n}점", { n: n.rating })}>{"★".repeat(n.rating)}<span className="text-fg/20">{"★".repeat(Math.max(0, 5 - n.rating))}</span></span>
                             </button>
                           </li>
                         ))}
@@ -193,7 +193,7 @@ function TastingForm({ base, kinds, adult, onSaved }: { base: TastingNote | null
           onPick={async ([f]) => { const u = await up.run(() => uploadFile(f, "TASTING")); if (u) setPhoto({ id: u.id, url: u.url }); }} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {(photo?.url || base?.photoUrl) && <img src={photo?.url ?? base?.photoUrl} alt={t("기록 사진")} className="h-14 w-14 rounded-[10px] object-cover" />}
-        <span className="text-[12px] text-muted">{t("사진은 나만 봐요")}</span>
+        <span className="text-[13px] text-muted">{t("사진은 나만 봐요")}</span>
       </div>
       <ActionError error={up.error} />
       <PrimaryButton type="submit" disabled={act.busy || up.busy}>{act.busy ? t("저장하는 중…") : t("저장")}</PrimaryButton>

@@ -5,7 +5,7 @@ import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
 import { t } from "@sotdam/shared";
 import { Text } from "./Text";
-import { fonts, glass, r5, scrimCircle, size, press, usePalette } from "./theme";
+import { fonts, glass, onPhoto, r5, scrimCircle, size, press, usePalette } from "./theme";
 
 /** 화면 공통 부품 — v6 스타일(DESIGN.md 11.4): 원형 아이콘 버튼 · 상단 막대 · 세리프 제목 · 검색 알약 · 시간 알약 · 면 카드. */
 
@@ -252,13 +252,13 @@ export function TimePill({ label, icon = "time-outline", tone = "sage", small }:
   const p = usePalette();
   const bg: ViewStyle =
     tone === "sage"
-      ? { backgroundColor: scrimCircle, borderWidth: 1, borderColor: "rgba(236,225,209,0.12)" }
+      ? { backgroundColor: scrimCircle, borderWidth: 1, borderColor: onPhoto.line }
       : tone === "white"
         ? { backgroundColor: p.glassStrong }
         : tone === "accent"
           ? { backgroundColor: p.accent }
           : glass(p);
-  const fg = tone === "sage" ? p.text : tone === "accent" ? p.onAccent : p.text;
+  const fg = tone === "sage" ? onPhoto.text : tone === "accent" ? p.onAccent : p.text;
   return (
     <View style={[styles.pill, small && styles.pillSmall, bg]}>
       {icon ? <Ionicons name={icon} size={small ? 13 : 15} color={tone === "white" && icon.startsWith("star") ? p.gold : fg} /> : null}
@@ -323,7 +323,7 @@ export function ListRow({
 const styles = StyleSheet.create({
   circle: { alignItems: "center", justifyContent: "center" },
   badge: { position: "absolute", top: -2, right: -4, minWidth: 22, height: 22, borderRadius: 11, paddingHorizontal: 5, borderWidth: 2, alignItems: "center", justifyContent: "center" },
-  badgeText: { fontFamily: fonts.bold, fontSize: 11, lineHeight: 14 },
+  badgeText: { fontFamily: fonts.bold, fontSize: 12, lineHeight: 15 },
   dot: { position: "absolute", top: 9, right: 10, width: 10, height: 10, borderRadius: 5, borderWidth: 2 },
   bar: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 56, gap: 8 },
   side: { flexDirection: "row", alignItems: "center", gap: 10, flexShrink: 1 },

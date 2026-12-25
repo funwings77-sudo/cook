@@ -176,12 +176,12 @@ function Row({ it, have, onToggle, onRemove, onSave }: { it: ShoppingItem; have?
   return (
     <li className="flex items-center gap-1 py-1">
       <button type="button" aria-pressed={it.checked} aria-label={it.checked ? t("{name} 안 산 것으로", { name: it.name }) : t("{name} 샀어요", { name: it.name })} onClick={onToggle} className="flex h-12 w-12 shrink-0 items-center justify-center">
-        <span className={`flex h-6 w-6 items-center justify-center rounded-full ${it.checked ? "bg-olive text-white" : "border-2 border-white/30"}`}>{it.checked && <CheckIcon size={14} strokeWidth={3} />}</span>
+        <span className={`flex h-6 w-6 items-center justify-center rounded-full ${it.checked ? "bg-olive text-white" : "border-2 border-sd-stroke-contrast"}`}>{it.checked && <CheckIcon size={14} strokeWidth={3} />}</span>
       </button>
       <button type="button" onClick={() => setEdit(true)} className={`min-h-12 min-w-0 flex-1 py-1 text-left ${it.checked ? "text-muted line-through" : ""}`} aria-label={t("{name} 고치기", { name: it.name })}>
-        <span className="block text-[16px]">{it.name}{it.amount && <span className="ml-1.5 text-[14px] text-muted">{it.amount}</span>}{it.grams ? <span className="ml-1 text-[13px] text-muted">({it.grams}g)</span> : null}{have && <span className="ml-2 rounded-full bg-sd-brand-weak px-2 py-0.5 align-middle text-[12px] font-semibold text-sd-fg-brand">{t("냉장고에 있어요")}</span>}</span>
+        <span className="block text-[16px]">{it.name}{it.amount && <span className="ml-1.5 text-[14px] text-muted">{it.amount}</span>}{it.grams ? <span className="ml-1 text-[13px] text-muted">({it.grams}g)</span> : null}{have && <span className="ml-2 rounded-full bg-sd-brand-weak px-2 py-0.5 align-middle text-[13px] font-semibold text-sd-fg-brand">{t("냉장고에 있어요")}</span>}</span>
         {(it.recipes.length > 0 || it.product) && (
-          <span className="block truncate text-[12px] text-muted">
+          <span className="block truncate text-[13px] text-muted">
             {it.recipes.map((r) => r.title).join(" · ")}{it.product ? (it.recipes.length ? " · " : "") + t("마켓: {title} {price}", { title: it.product.title, price: won(it.product.priceKrw) }) : ""}
           </span>
         )}

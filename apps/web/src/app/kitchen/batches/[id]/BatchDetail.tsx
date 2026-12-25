@@ -234,7 +234,7 @@ function HelpResult({ r }: { r: AiFermentHelpResult }) {
     <>
       <p className="text-[15px]">{r.answer}</p>
       {r.checks.length > 0 && <ul className="mt-2 list-disc space-y-1 pl-5 text-[14px]">{r.checks.map((c, i) => <li key={i}>{c}</li>)}</ul>}
-      <p className="mt-2 text-[12px] text-muted">{r.disclaimer} · {r.engine === "AI" ? t("AI 답변") : t("규칙 답변")} · {t("오늘 {n}번 더", { n: Math.max(0, r.remaining) })}</p>
+      <p className="mt-2 text-[13px] text-muted">{r.disclaimer} · {r.engine === "AI" ? t("AI 답변") : t("규칙 답변")} · {t("오늘 {n}번 더", { n: Math.max(0, r.remaining) })}</p>
     </>
   );
   if (r.severity === "DISCARD") return <SafetyNotice className="mt-4" title={t("버리세요 — 먹지 마세요")}>{body}</SafetyNotice>;

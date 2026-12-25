@@ -157,14 +157,14 @@ function Tier({ id, title, emoji, list, onAddShopping, empty, collapsible }: {
 
 /** READY = 바로 가능(초록) · ALMOST = N개만 사면(주황 옅게) · SHOPPING = 장보기 */
 function TierBadge({ c }: { c: CookableRecipe }) {
-  if (c.tier === "READY") return <span className="shrink-0 rounded-full bg-ok-soft px-2 py-0.5 text-[11px] font-bold text-[#18130a]">{t("바로 가능")}</span>;
-  if (c.tier === "ALMOST") return <span className="accent-soft shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold">{t("{n}개만 사면", { n: c.counts.missing })}</span>;
-  return <span className="shrink-0 rounded-full border border-line px-2 py-0.5 text-[11px] font-bold text-muted">{t("장보기")}</span>;
+  if (c.tier === "READY") return <span className="shrink-0 rounded-full bg-ok-soft px-2 py-0.5 text-[13px] font-bold text-white">{t("바로 가능")}</span>;
+  if (c.tier === "ALMOST") return <span className="accent-soft shrink-0 rounded-full px-2 py-0.5 text-[13px] font-bold">{t("{n}개만 사면", { n: c.counts.missing })}</span>;
+  return <span className="shrink-0 rounded-full border border-line px-2 py-0.5 text-[13px] font-bold text-muted">{t("장보기")}</span>;
 }
 
 function Badge({ children, tone = "plain" }: { children: React.ReactNode; tone?: "plain" | "warn" | "sage" }) {
-  const cls = tone === "warn" ? "accent-soft" : tone === "sage" ? "bg-ok-soft text-[#18130a]" : "bg-glass-strong ring-1 ring-line";
-  return <span className={`inline-flex min-h-6 items-center rounded-full px-2 text-[11px] font-bold ${cls}`}>{children}</span>;
+  const cls = tone === "warn" ? "accent-soft" : tone === "sage" ? "bg-ok-soft text-white" : "bg-glass-strong ring-1 ring-line";
+  return <span className={`inline-flex min-h-6 items-center rounded-full px-2 text-[13px] font-bold ${cls}`}>{children}</span>;
 }
 
 function CookRow({ c, onAddShopping }: { c: CookableRecipe; onAddShopping: AddShopping }) {
@@ -183,15 +183,15 @@ function CookRow({ c, onAddShopping }: { c: CookableRecipe; onAddShopping: AddSh
             <span className="line-clamp-2 flex-1 text-[16px] font-bold leading-snug">{r.title}</span>
             <TierBadge c={c} />
           </span>
-          <span className="mt-0.5 block text-[12px] text-muted">{minutesText(r.minutes)} · {t("맞춤 {n}%", { n: Math.round(c.score) })}{c.missingCostKrw ? ` · ${t("더 살 것 약 {price}(추정)", { price: won(c.missingCostKrw) })}` : ""}</span>
+          <span className="mt-0.5 block text-[13px] text-muted">{minutesText(r.minutes)} · {t("맞춤 {n}%", { n: Math.round(c.score) })}{c.missingCostKrw ? ` · ${t("더 살 것 약 {price}(추정)", { price: won(c.missingCostKrw) })}` : ""}</span>
           {/* 맞춤 막대: 재료 N/M개 있어요 */}
           <span className="mt-1.5 flex items-center gap-2">
             <span aria-hidden className="h-1.5 flex-1 overflow-hidden rounded-full bg-glass-strong"><span className="block h-full rounded-full bg-sage" style={{ width: `${pct}%` }} /></span>
-            <span className="shrink-0 text-[12px] font-bold">{t("재료 {have}/{total}개 있어요", { have: haveN, total: c.counts.total })}</span>
+            <span className="shrink-0 text-[13px] font-bold">{t("재료 {have}/{total}개 있어요", { have: haveN, total: c.counts.total })}</span>
           </span>
           {missing.length > 0
-            ? <span className="mt-1 line-clamp-1 block text-[12px] text-muted"><span className="font-semibold text-fg">{t("빠진 재료")}</span> · {missing.map((m) => m.name).join(", ")}</span>
-            : <span className="mt-1 block text-[12px] font-semibold text-ok-soft">{t("재료가 다 있어요")}</span>}
+            ? <span className="mt-1 line-clamp-1 block text-[13px] text-muted"><span className="font-semibold text-fg">{t("빠진 재료")}</span> · {missing.map((m) => m.name).join(", ")}</span>
+            : <span className="mt-1 block text-[13px] font-semibold text-ok-soft">{t("재료가 다 있어요")}</span>}
           {(c.usesExpiring.length > 0 || c.counts.substitute > 0 || r.course) && (
             <span className="mt-1 flex flex-wrap gap-1">
               {c.usesExpiring.length > 0 && <Badge tone="warn">{t("곧 기한 {n}", { n: c.usesExpiring.length })}</Badge>}
@@ -238,8 +238,8 @@ function IngLine({ m }: { m: IngredientMatch }) {
         <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <span className={`text-[15px] font-semibold ${m.status === "MISSING" ? "text-muted" : ""}`}>{m.name}</span>
           {m.amountText && <span className="text-[13px] text-muted">{m.amountText}</span>}
-          <span className="rounded-full bg-glass-strong px-2 text-[11px] font-bold leading-5 ring-1 ring-line">{roleLabel[m.role]}</span>
-          {m.status === "STAPLE" && <span className="text-[12px] text-muted">{t("기본 양념")}</span>}
+          <span className="rounded-full bg-glass-strong px-2 text-[13px] font-bold leading-5 ring-1 ring-line">{roleLabel[m.role]}</span>
+          {m.status === "STAPLE" && <span className="text-[13px] text-muted">{t("기본 양념")}</span>}
         </span>
         {m.status === "HAVE" && m.matchedWith && m.matchedWith !== m.name && <span className="block text-[13px] text-muted">{t("가진 ‘{name}’로 맞췄어요", { name: m.matchedWith })}</span>}
         {m.status === "SUBSTITUTE" && m.substitute && (
@@ -247,7 +247,7 @@ function IngLine({ m }: { m: IngredientMatch }) {
         )}
         {m.status === "MISSING" && m.priceKrw !== undefined && <span className="flex items-center gap-1 text-[13px] text-muted">{t("약 {price}", { price: won(m.priceKrw) })} <EstimateTag /></span>}
         {m.enough === false && <span className="block text-[13px] font-semibold">{t("양이 부족해요")}</span>}
-        {m.expiringSoon && <span className="block text-[12px] font-semibold">{t("곧 기한인 재료예요")}</span>}
+        {m.expiringSoon && <span className="block text-[13px] font-semibold">{t("곧 기한인 재료예요")}</span>}
       </span>
     </li>
   );

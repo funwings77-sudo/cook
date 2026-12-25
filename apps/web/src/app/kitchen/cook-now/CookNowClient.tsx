@@ -228,7 +228,7 @@ export function CookNowClient() {
             {ZONES.map((z) => (
               <button key={z} role="tab" type="button" aria-selected={tab === z} aria-controls="zone-panel" onClick={() => setTab(z)}
                 className={`flex min-h-12 items-center justify-center gap-1 rounded-full px-1 text-[15px] font-bold transition-colors ${tab === z ? "bg-sage text-on-sage" : "text-fg"}`}>
-                {zoneLabel[z]}{counts[z] > 0 && <span className={`rounded-full px-1.5 text-[12px] ${tab === z ? "bg-black/15" : "bg-glass-strong"}`}>{counts[z]}</span>}
+                {zoneLabel[z]}{counts[z] > 0 && <span className={`rounded-full px-1.5 text-[13px] ${tab === z ? "bg-black/15" : "bg-glass-strong"}`}>{counts[z]}</span>}
               </button>
             ))}
           </div>
@@ -342,7 +342,7 @@ function ItemInput({ zone, onAddTexts, onPick, have }: { zone: PantryZone; onAdd
         </label>
         <button type="submit" aria-label={t("넣기")} disabled={!text.trim()} className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-sage text-on-sage disabled:opacity-40"><PlusIcon size={22} /></button>
       </form>
-      <p className="mt-1.5 px-1 text-[12px] text-muted">{t("쉼표나 줄바꿈으로 여러 개를 한 번에 붙여 넣어도 돼요.")}</p>
+      <p className="mt-1.5 px-1 text-[13px] text-muted">{t("쉼표나 줄바꿈으로 여러 개를 한 번에 붙여 넣어도 돼요.")}</p>
       {/* 직접 적기 말고, 레시피에 쓰인 재료 목록에서 여러 개 고르기 */}
       <button type="button" onClick={() => setPicker(true)} aria-haspopup="dialog"
         className="sd-press mt-2 flex min-h-12 w-full items-center justify-between gap-2 rounded-[16px] border border-sd-stroke px-4 text-left text-[15px] font-semibold">
@@ -358,7 +358,7 @@ function ItemInput({ zone, onAddTexts, onPick, have }: { zone: PantryZone; onAdd
               <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { onPick({ slug: ing.slug, name: ing.name }, zone); setText(""); }}
                 className="flex min-h-12 w-full items-center justify-between gap-2 px-5 text-left text-[15px] font-semibold hover:bg-glass-strong">
                 {ing.name}
-                <span className="text-[12px] font-normal text-muted">{Object.values(ing.aliases ?? {}).flat().slice(0, 2).join(", ")}</span>
+                <span className="text-[13px] font-normal text-muted">{Object.values(ing.aliases ?? {}).flat().slice(0, 2).join(", ")}</span>
               </button>
             </li>
           ))}
@@ -377,17 +377,17 @@ function ItemChip({ it, onOpen, onRemove, onPickCandidate }: { it: Item; onOpen:
     <li className="max-w-full">
       <span className={`inline-flex min-h-12 max-w-full items-center rounded-full bg-glass-strong pl-1 pr-1 shadow-soft ring-1 ${left !== null && left <= 3 ? "ring-saffron" : "ring-line"}`}>
         <button type="button" onClick={onOpen} className="flex min-h-12 min-w-0 flex-col items-start justify-center rounded-full px-3 text-left">
-          <span className="truncate text-[15px] font-bold">{it.name}{it.checking && <span className="ml-1 text-[12px] font-normal text-muted">{t("알아보는 중…")}</span>}</span>
+          <span className="truncate text-[15px] font-bold">{it.name}{it.checking && <span className="ml-1 text-[13px] font-normal text-muted">{t("알아보는 중…")}</span>}</span>
           {(meta || (it.input && !same(it.input, it.name))) && (
-            <span className="truncate text-[12px] text-muted">{it.input && !same(it.input, it.name) ? t("‘{input}’로 알아봤어요", { input: it.input }) : ""}{meta && it.input && !same(it.input, it.name) ? " · " : ""}{meta}</span>
+            <span className="truncate text-[13px] text-muted">{it.input && !same(it.input, it.name) ? t("‘{input}’로 알아봤어요", { input: it.input }) : ""}{meta && it.input && !same(it.input, it.name) ? " · " : ""}{meta}</span>
           )}
         </button>
         <button type="button" aria-label={t("{name} 빼기", { name: it.name })} onClick={onRemove} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-muted"><XIcon size={18} /></button>
       </span>
-      {it.note === "unknown" && <p className="mt-1 px-3 text-[12px] text-muted">{t("사전에 없어요(이름으로 맞춰 볼게요)")}</p>}
+      {it.note === "unknown" && <p className="mt-1 px-3 text-[13px] text-muted">{t("사전에 없어요(이름으로 맞춰 볼게요)")}</p>}
       {it.note === "ambiguous" && it.candidates?.length ? (
         <div className="mt-1 px-1">
-          <p className="px-2 text-[12px] text-muted">{t("어느 재료인가요?")}</p>
+          <p className="px-2 text-[13px] text-muted">{t("어느 재료인가요?")}</p>
           <div className="mt-1 flex flex-wrap gap-1.5">
             {it.candidates.map((c) => <button key={c.slug} type="button" onClick={() => onPickCandidate(c)} className="glass min-h-12 rounded-full px-4 text-[14px] font-semibold">{c.name}</button>)}
           </div>
@@ -413,7 +413,7 @@ function SeasoningPanel({ items, assumeBasics, setAssumeBasics, onToggle }: { it
             <button key={n} type="button" aria-pressed={on} onClick={() => onToggle(n)}
               className={`flex min-h-12 flex-col items-center justify-center rounded-[18px] px-1 text-[14px] font-semibold ${on ? "bg-sage text-on-sage" : assumed ? "border border-dashed border-sage bg-glass-strong" : "bg-glass-strong"}`}>
               {on ? `✓ ${t(n)}` : t(n)}
-              {assumed && <span className="text-[11px] font-normal text-muted">{t("있다고 봐요")}</span>}
+              {assumed && <span className="text-[13px] font-normal text-muted">{t("있다고 봐요")}</span>}
             </button>
           );
         })}
@@ -430,7 +430,7 @@ function Switch({ checked, onChange, label, sub, disabled }: { checked: boolean;
         <span className="block text-[15px] font-bold">{label}</span>
         {sub && <span className="block text-[13px] text-muted">{sub}</span>}
       </span>
-      <span aria-hidden className={`relative h-8 w-14 shrink-0 rounded-full transition-colors ${checked ? "bg-sage" : "bg-stone ring-1 ring-line"}`}>
+      <span aria-hidden className={`relative h-8 w-14 shrink-0 rounded-full transition-colors ${checked ? "bg-sage" : "bg-sd-stroke-contrast"}`}>
         <span className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow-soft transition-all ${checked ? "left-7" : "left-1"}`} />
       </span>
     </button>

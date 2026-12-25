@@ -13,7 +13,7 @@ import { Headline } from "./ui";
 
 /** "추정" 표시(DESIGN: 추정치는 항상 표시). */
 export function EstimateTag({ className = "" }: { className?: string }) {
-  return <span className={`inline-flex items-center rounded-full glass px-2 text-[12px] font-bold leading-5 text-muted ${className}`}>{t("추정")}</span>;
+  return <span className={`inline-flex items-center rounded-full glass px-2 text-[13px] font-bold leading-5 text-muted ${className}`}>{t("추정")}</span>;
 }
 
 /** 1인분 재료비(추정) */
@@ -28,9 +28,9 @@ export function DietBadges({ diets, allergens, max = 3, className = "" }: { diet
   if (!d.length && !a.length) return null;
   return (
     <span className={`flex flex-wrap gap-1 ${className}`}>
-      {d.map((x) => <span key={x} className="rounded-full bg-tile-sage px-2 text-[12px] font-bold leading-5">{dietLabel[x]}</span>)}
+      {d.map((x) => <span key={x} className="rounded-full bg-tile-sage px-2 text-[13px] font-bold leading-5">{dietLabel[x]}</span>)}
       {a.length > 0 && (
-        <span className="rounded-full glass px-2 text-[12px] font-semibold leading-5 text-muted" title={a.map((x) => allergenLabel[x]).join(", ")}>
+        <span className="rounded-full glass px-2 text-[13px] font-semibold leading-5 text-muted" title={a.map((x) => allergenLabel[x]).join(", ")}>
           {t("알레르기")} {a.length > 2 ? t("{list} 외 {n}", { list: a.slice(0, 2).map((x) => allergenLabel[x]).join("·"), n: a.length - 2 }) : a.map((x) => allergenLabel[x]).join("·")}
         </span>
       )}
@@ -129,7 +129,7 @@ export function UserName({ u, className = "" }: { u: PublicUser; className?: str
           : u.displayName.slice(0, 1)}
       </span>
       <span className="font-bold">{u.displayName}</span>
-      {u.badge && <span className={`rounded-full px-2 text-[12px] font-bold leading-5 ${u.badge === "EXPERT" ? "bg-olive text-white" : "bg-stone"}`}>{badgeLabel[u.badge]}</span>}
+      {u.badge && <span className={`rounded-full px-2 text-[13px] font-bold leading-5 ${u.badge === "EXPERT" ? "bg-olive text-white" : "bg-stone"}`}>{badgeLabel[u.badge]}</span>}
     </span>
   );
 }
@@ -140,7 +140,7 @@ export function StarInput({ value, onChange, label = t("별점") }: { value: num
     <div role="radiogroup" aria-label={label} className="flex">
       {[1, 2, 3, 4, 5].map((n) => (
         <button key={n} type="button" role="radio" aria-checked={value === n} aria-label={t("{n}점", { n })} onClick={() => onChange(value === n ? 0 : n)}
-          className={`flex h-12 w-12 items-center justify-center text-[26px] ${n <= value ? "text-star" : "text-white/25"}`}>★</button>
+          className={`flex h-12 w-12 items-center justify-center text-[26px] ${n <= value ? "text-star" : "text-sd-stroke-contrast"}`}>★</button>
       ))}
     </div>
   );

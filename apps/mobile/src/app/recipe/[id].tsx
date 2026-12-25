@@ -4,7 +4,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { countryName, coverLabel, regionLabel, getLocale, nutritionSourceLabel, serverWord, withRecipeText, RECIPE_AUTO_TRANSLATE, coverNote, levelLabel, safetyLabel, t, won, themeLabel, themeEmoji, type Ingredient, type Product, type RecipeDetail, type ReportTarget } from "@sotdam/shared";
+import { countryName, coverLabel, ingredientEmoji, regionLabel, getLocale, nutritionSourceLabel, serverWord, withRecipeText, RECIPE_AUTO_TRANSLATE, coverNote, levelLabel, safetyLabel, t, won, themeLabel, themeEmoji, type Ingredient, type Product, type RecipeDetail, type ReportTarget } from "@sotdam/shared";
 import { api, errorKind } from "@/lib/api";
 import { track } from "@/lib/events";
 import { haptic } from "@/lib/haptics";
@@ -35,7 +35,7 @@ import { SecondaryButton, TextButton } from "@/ui/Button";
 import { Cover } from "@/ui/Cover";
 import { EmptyState, ErrorState, OfflineBanner, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { fonts, glass, press, r5, size, skyBg, space, usePalette } from "@/ui/theme";
+import { fonts, glass, onPhoto, press, r5, size, skyBg, space, usePalette } from "@/ui/theme";
 import { goBack, IconCircle, TopBar } from "@/ui/V5";
 import { ActionPill, CheckBox, SectionHead, SoftBadge } from "@/ui/V6";
 import { dominant } from "@/ui/RecipeCardView";
@@ -217,7 +217,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
           <View style={[styles.topScrim, { height: insets.top + 90 }]} pointerEvents="none" />
           <View style={[styles.heroBar, { top: insets.top + 6 }]}>
             <IconCircle icon="chevron-back" label={t("이전")} tone="scrim" onPress={goBack} />
-            <IconCircle icon={saved ? "bookmark" : "bookmark-outline"} label={saved ? t("저장 취소") : t("저장")} tone="scrim" color={saved ? p.gold : "#ffffff"} onPress={toggleSave} />
+            <IconCircle icon={saved ? "bookmark" : "bookmark-outline"} label={saved ? t("저장 취소") : t("저장")} tone="scrim" color={saved ? onPhoto.gold : "#ffffff"} onPress={toggleSave} />
           </View>
           <View style={styles.heroBadges} pointerEvents="none">
             <SponsorBadge sponsor={r.sponsor} overlay />
@@ -260,6 +260,18 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
             </Text>
           </View>
 
+          {/* 설명 2줄 + 더 보기 */}
+          {r.summary ? (
+            <Pressable onPress={() => setDescOpen(!descOpen)} accessibilityRole="button" accessibilityLabel={descOpen ? t("설명 접기") : t("설명 더 보기")} accessibilityHint={r.summary}>
+              <Text variant="body" color={p.muted} numberOfLines={descOpen ? undefined : 2}>
+                {r.summary}
+              </Text>
+              <Text variant="caption" color={p.text} style={{ marginTop: 2, fontFamily: fonts.bold }}>
+                {descOpen ? t("접기") : t("더 보기")}
+              </Text>
+            </Pressable>
+          ) : null}
+
           {/* 요약 카드 3칸(2026-12-22 시안): 조리 시간 · 칼로리 · 만족도 — 값이 없는 칸은 난이도 · 인분으로 채운다 */}
           {(() => {
             const cards: { key: string; label: string; value: string; star?: boolean }[] = [{ key: "time", label: t("조리 시간"), value: timeLabel }];
@@ -285,6 +297,197 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
               </View>
             );
           })()}
+
+          {ownerOnly ? (
+            <View style={[styles.notice, glass(p)]}>
+              <Text variant="bodyBold">
+                <Ionicons name="lock-closed-outline" size={15} /> {t("나만 보는 레시피")}
+              </Text>
+              <Text variant="caption" color={p.muted}>
+                {t("내가 가져온 레시피라 다른 사람에게는 보이지 않아요.")}
+              </Text>
+              <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
+                <SecondaryButton label={t("고치기")} icon="create-outline" onPress={() => router.push({ pathname: "/my-recipes/edit", params: { id: String(r.id) } })} />
+                {r.sourceUrl ? <SecondaryButton label={t("원문 보기")} icon="open-outline" onPress={() => Linking.openURL(r.sourceUrl!).catch(() => undefined)} /> : null}
+              </View>
+            </View>
+          ) : null}
+          {r.adultOnly ? (
+            <View style={[styles.notice, glass(p)]}>
+              <Text variant="bodyBold">{t("술을 빚기 전에 꼭 읽어요")}</Text>
+              <Text variant="body" color={p.muted}>
+                {t("식약처 안전 수칙을 지켜요: 독성 원료(백선피·만병초·초오·자리공)는 쓰지 않고, 깨끗이 소독한 병을 써요. 집에서 증류하는 방법은 다루지 않아요.")}
+              </Text>
+              <Text variant="body" color={p.muted}>
+                {t("판매하려면 주류 제조면허가 필요해요.")}
+              </Text>
+            </View>
+          ) : null}
+
+          {avoidHits.length ? (
+            <View style={[styles.notice, glass(p, true), { borderColor: p.text }]}>
+              <Text variant="bodyBold">
+                <Ionicons name="alert-circle-outline" size={16} /> {t("못 먹는 재료가 들어 있어요")}
+              </Text>
+              <Text variant="body" color={p.muted}>
+                {avoidHits.join(", ")}
+              </Text>
+            </View>
+          ) : null}
+
+
+          {/* 재료 카드: 머리(재료 + N인분 기준 조절) → 체크(orange, 체크 = 취소선·흐리게) + 이름(/ 원어) + 양 */}
+          <View style={[styles.ingCard, { backgroundColor: p.accentSoft, borderColor: "#e0b04a", borderWidth: 1 }]}>
+            <View style={styles.ingHead}>
+              <Text variant="serif" accessibilityRole="header" style={{ flex: 1 }}>
+                {t("재료")} <Text variant="caption" color={p.muted}>{orig ? "Ingredients" : t("{n}가지", { n: r.ingredients.length })}</Text>
+              </Text>
+              <Pressable accessibilityRole="button" accessibilityLabel={t("인분 줄이기")} onPress={() => setServings((s) => Math.max(1, s - 1))} hitSlop={4} style={[styles.stepBtn, { backgroundColor: p.bg }]}>
+                <Ionicons name="remove" size={22} color={p.text} />
+              </Pressable>
+              <Text variant="caption" color={p.gold} accessibilityLabel={t("{n}인분 기준", { n: servings })} style={{ fontFamily: fonts.bold, minWidth: 64, textAlign: "center" }}>
+                {t("{n}인분 기준", { n: servings })}
+              </Text>
+              <Pressable accessibilityRole="button" accessibilityLabel={t("인분 늘리기")} onPress={() => setServings((s) => Math.min(20, s + 1))} hitSlop={4} style={[styles.stepBtn, { backgroundColor: p.bg }]}>
+                <Ionicons name="add" size={22} color={p.text} />
+              </Pressable>
+            </View>
+            <View style={styles.unitRow}>
+              <Chip label={t("계량")} selected={mode === "HOUSEHOLD"} onPress={() => setMode("HOUSEHOLD")} />
+              <Chip label={t("그램")} selected={mode === "METRIC"} onPress={() => setMode("METRIC")} />
+              <Text variant="caption" color={p.faint} style={{ flex: 1 }} numberOfLines={2}>
+                {t("이름을 누르면 대체 재료·손질법")}{mode === "METRIC" ? ` · ${t("'약' 그램은 추정")}` : ""}
+              </Text>
+            </View>
+            {r.ingredients.map((i, idx) => {
+              const ok = has(i);
+              const on = checked.has(idx);
+              const product: Product | undefined = i.sponsoredProductId ? productById.get(i.sponsoredProductId) : undefined;
+              return (
+                <View key={`${i.name}-${idx}`} style={{ borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: p.divider }}>
+                  <View style={styles.ing}>
+                    <Pressable
+                      onPress={() => toggleCheck(idx)}
+                      accessibilityRole="checkbox"
+                      accessibilityState={{ checked: on }}
+                      accessibilityLabel={t("{name} 준비했어요", { name: i.name })}
+                      style={styles.ingCheck}
+                    >
+                      <CheckBox checked={on} size={26} />
+                    </Pressable>
+                    <View style={[styles.ingPic, { backgroundColor: p.bg, opacity: on ? 0.5 : 1 }]} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+                      <Text style={{ fontSize: 24, lineHeight: 32 }} maxFontSizeMultiplier={1.2}>{ingredientEmoji((base.ingredients[idx] ?? i).name)}</Text>
+                    </View>
+                    <Pressable
+                      onPress={() => setIng({ name: i.name, slug: i.ingredientSlug })}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${i.name}${origIng ? `, ${t("원문 {text}", { text: origIng[idx] })}` : ""} ${amount(i)}${ok ? `, ${t("집에 있어요")}` : ""}. ${t("눌러서 대체 재료 보기")}`}
+                      style={({ pressed }) => [styles.ingMain, { opacity: pressed ? 0.7 : on ? 0.5 : 1 }]}
+                    >
+                      <View style={{ flex: 1 }}>
+                        <Text variant="bodyBold" numberOfLines={2} style={[{ fontSize: 17 }, on && { textDecorationLine: "line-through" }]}>
+                          {i.name}
+                          {origIng ? (
+                            <Text variant="caption" color={p.faint}>
+                              {` / ${origIng[idx]}`}
+                            </Text>
+                          ) : null}
+                        </Text>
+                        {i.note || ok ? (
+                          <Text variant="caption" color={ok ? p.success : p.muted} numberOfLines={1}>
+                            {[ok ? t("집에 있어요") : null, i.note].filter(Boolean).join(" · ")}
+                          </Text>
+                        ) : null}
+                      </View>
+                      <Text variant="bodyBold" style={[{ fontSize: 17 }, on && { textDecorationLine: "line-through" }]}>
+                        {amount(i)}
+                      </Text>
+                    </Pressable>
+                  </View>
+                  {product && !paid && !(product.adultOnly && !adult) ? (
+                    <View style={[styles.sponsor, { backgroundColor: p.surface2 }]}>
+                      <View style={[styles.adTag, { borderColor: p.muted }]}>
+                        <Text variant="caption" color={p.muted}>
+                          {t("광고")}
+                        </Text>
+                      </View>
+                      <Text variant="caption" style={{ flex: 1 }} numberOfLines={1}>
+                        {product.title}
+                      </Text>
+                      <Text variant="caption" color={p.muted}>
+                        {won(product.priceKrw)}
+                      </Text>
+                    </View>
+                  ) : null}
+                </View>
+              );
+            })}
+          </View>
+          <SecondaryButton label={added ? t("넣었어요 · 장보기 목록 보기") : t("빠진 재료 장보기에 넣기")} icon={added ? "checkmark" : "cart-outline"} onPress={addShopping} />
+
+          {/* 보조 행동(작은 알약 줄): 식단에 넣기 · AI에게 묻기 · 장보기 · 대체 재료 · 공유 · 박스 */}
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.actions}>
+            {!ownerOnly ? <ActionPill label={t("식단에 넣기")} icon="calendar-outline" onPress={() => requireLogin(t("식단은 로그인하면 쓸 수 있어요.")) && setMeal(true)} /> : null}
+            <ActionPill label={t("AI에게 묻기")} glyph="✦" onPress={() => askAi()} />
+            <ActionPill label={added ? t("장보기에 넣었어요") : t("장보기")} icon="cart-outline" done={added} onPress={addShopping} />
+            <ActionPill label={t("대체 재료")} icon="swap-horizontal" onPress={() => askAi("substitute")} />
+            <ActionPill label={t("공유")} icon="share-outline" onPress={share} />
+            {!ownerOnly ? <ActionPill label={t("레시피 박스")} icon="folder-open-outline" onPress={() => requireLogin(t("레시피 박스는 로그인하면 쓸 수 있어요.")) && setBoxOpen(true)} /> : null}
+            {user && !ownerOnly ? <ActionPill label={t("재고에서 빼기")} icon="cube-outline" onPress={() => router.push({ pathname: "/inventory", params: { recipeId: String(r.id) } })} /> : null}
+          </ScrollView>
+
+          <RecipeBadges r={r} compact />
+          {r.allergens?.length ? (
+            <Text variant="caption" color={p.muted}>
+              {t("알레르기 유발 재료: {list}", { list: r.allergens.map((a) => allergenLabel[a]).join(", ") })}
+              {r.course ? ` · ${courseLabel[r.course]}` : ""}
+            </Text>
+          ) : null}
+
+          {/* 조리 순서: 카드 폭 가득한 단계 사진(4:3) → 번호 원 + 큰 본문(원문 한 줄) + 타이머 배지 + › */}
+          <SectionHead title={t("조리 순서")} />
+          {r.steps.map((s, idx) => (
+            <Pressable
+              key={s.order}
+              onPress={start}
+              accessibilityRole="button"
+              accessibilityLabel={`${t("{n}단계", { n: s.order })}. ${s.text}${s.timerSeconds ? `. ${t("타이머 {time}", { time: minutesLabel(Math.max(1, Math.round(s.timerSeconds / 60))) })}` : ""}. ${t("눌러서 요리 모드로")}`}
+              style={({ pressed }) => [styles.stepCard, { backgroundColor: p.surface }, { opacity: pressed ? 0.8 : 1 }]}
+            >
+              {s.imageUrl ? <Cover uri={s.imageUrl} category={r.category} style={styles.stepImg} /> : null}
+              <View style={styles.stepBody}>
+              <View style={[styles.stepDot, { backgroundColor: p.accent }]}>
+                <Text style={[styles.stepNum, { color: p.onAccent }]}>{s.order}</Text>
+              </View>
+              <View style={{ flex: 1, gap: 4 }}>
+                <Text variant="body" style={{ fontSize: 18, lineHeight: 28 }}>{s.text}</Text>
+                {origSteps ? (
+                  <Text variant="caption" color={p.faint} numberOfLines={2}>
+                    {origSteps[idx]}
+                  </Text>
+                ) : null}
+                {s.safety.length ? (
+                  <Text variant="caption" color={p.tomato}>
+                    {s.safety.map((sf) => safetyLabel[sf]).join(" ")}
+                  </Text>
+                ) : null}
+                {s.timerSeconds ? (
+                  <SoftBadge label={`${s.timerLabel ? `${s.timerLabel} ` : ""}${minutesLabel(Math.max(1, Math.round(s.timerSeconds / 60)))}`} icon="timer-outline" />
+                ) : null}
+              </View>
+              </View>
+            </Pressable>
+          ))}
+          {r.locked ? (
+            <Pressable onPress={() => setUnlock(true)} accessibilityRole="button" style={[styles.notice, glass(p)]}>
+              <Text variant="bodyBold">
+                <Ionicons name="lock-closed" size={16} /> {t("다음 단계는 잠겨 있어요")}
+              </Text>
+              <Text variant="body" color={p.muted}>
+                {r.access === "PAID" && r.priceKrw ? t("구독하거나 {price}에 이 레시피만 살 수 있어요.", { price: won(r.priceKrw) }) : t("구독하면 모든 단계를 볼 수 있어요.")}
+              </Text>
+            </Pressable>
+          ) : null}
 
           {/* 크리에이터 · 별점 · 검수 */}
           <View style={styles.metaRow}>
@@ -316,43 +519,6 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
             ) : null}
           </View>
 
-          {/* 보조 행동(작은 알약 줄): 식단에 넣기 · AI에게 묻기 · 장보기 · 대체 재료 · 공유 · 박스 */}
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.actions}>
-            {!ownerOnly ? <ActionPill label={t("식단에 넣기")} icon="calendar-outline" onPress={() => requireLogin(t("식단은 로그인하면 쓸 수 있어요.")) && setMeal(true)} /> : null}
-            <ActionPill label={t("AI에게 묻기")} glyph="✦" onPress={() => askAi()} />
-            <ActionPill label={added ? t("장보기에 넣었어요") : t("장보기")} icon="cart-outline" done={added} onPress={addShopping} />
-            <ActionPill label={t("대체 재료")} icon="swap-horizontal" onPress={() => askAi("substitute")} />
-            <ActionPill label={t("공유")} icon="share-outline" onPress={share} />
-            {!ownerOnly ? <ActionPill label={t("레시피 박스")} icon="folder-open-outline" onPress={() => requireLogin(t("레시피 박스는 로그인하면 쓸 수 있어요.")) && setBoxOpen(true)} /> : null}
-            {user && !ownerOnly ? <ActionPill label={t("재고에서 빼기")} icon="cube-outline" onPress={() => router.push({ pathname: "/inventory", params: { recipeId: String(r.id) } })} /> : null}
-          </ScrollView>
-
-          {/* 설명 2줄 + 더 보기 */}
-          {r.summary ? (
-            <Pressable onPress={() => setDescOpen(!descOpen)} accessibilityRole="button" accessibilityLabel={descOpen ? t("설명 접기") : t("설명 더 보기")} accessibilityHint={r.summary}>
-              <Text variant="body" color={p.muted} numberOfLines={descOpen ? undefined : 2}>
-                {r.summary}
-              </Text>
-              <Text variant="caption" color={p.text} style={{ marginTop: 2, fontFamily: fonts.bold }}>
-                {descOpen ? t("접기") : t("더 보기")}
-              </Text>
-            </Pressable>
-          ) : null}
-
-          {ownerOnly ? (
-            <View style={[styles.notice, glass(p)]}>
-              <Text variant="bodyBold">
-                <Ionicons name="lock-closed-outline" size={15} /> {t("나만 보는 레시피")}
-              </Text>
-              <Text variant="caption" color={p.muted}>
-                {t("내가 가져온 레시피라 다른 사람에게는 보이지 않아요.")}
-              </Text>
-              <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
-                <SecondaryButton label={t("고치기")} icon="create-outline" onPress={() => router.push({ pathname: "/my-recipes/edit", params: { id: String(r.id) } })} />
-                {r.sourceUrl ? <SecondaryButton label={t("원문 보기")} icon="open-outline" onPress={() => Linking.openURL(r.sourceUrl!).catch(() => undefined)} /> : null}
-              </View>
-            </View>
-          ) : null}
           {r.region ? (
             <Pressable
               onPress={() => router.push({ pathname: "/search", params: { mode: "country", country: r.country, region: r.region } })}
@@ -373,167 +539,6 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
               ))}
             </View>
           ) : null}
-          <RecipeBadges r={r} compact />
-          {r.allergens?.length ? (
-            <Text variant="caption" color={p.muted}>
-              {t("알레르기 유발 재료: {list}", { list: r.allergens.map((a) => allergenLabel[a]).join(", ") })}
-              {r.course ? ` · ${courseLabel[r.course]}` : ""}
-            </Text>
-          ) : null}
-
-          {r.adultOnly ? (
-            <View style={[styles.notice, glass(p)]}>
-              <Text variant="bodyBold">{t("술을 빚기 전에 꼭 읽어요")}</Text>
-              <Text variant="body" color={p.muted}>
-                {t("식약처 안전 수칙을 지켜요: 독성 원료(백선피·만병초·초오·자리공)는 쓰지 않고, 깨끗이 소독한 병을 써요. 집에서 증류하는 방법은 다루지 않아요.")}
-              </Text>
-              <Text variant="body" color={p.muted}>
-                {t("판매하려면 주류 제조면허가 필요해요.")}
-              </Text>
-            </View>
-          ) : null}
-
-          {avoidHits.length ? (
-            <View style={[styles.notice, glass(p, true), { borderColor: p.text }]}>
-              <Text variant="bodyBold">
-                <Ionicons name="alert-circle-outline" size={16} /> {t("못 먹는 재료가 들어 있어요")}
-              </Text>
-              <Text variant="body" color={p.muted}>
-                {avoidHits.join(", ")}
-              </Text>
-            </View>
-          ) : null}
-
-
-          {/* 재료 카드: 머리(재료 + N인분 기준 조절) → 체크(orange, 체크 = 취소선·흐리게) + 이름(/ 원어) + 양 */}
-          <View style={[styles.ingCard, glass(p)]}>
-            <View style={styles.ingHead}>
-              <Text variant="h2" accessibilityRole="header" style={{ flex: 1 }}>
-                {t("재료")} <Text variant="caption" color={p.muted}>{orig ? "Ingredients" : t("{n}가지", { n: r.ingredients.length })}</Text>
-              </Text>
-              <Pressable accessibilityRole="button" accessibilityLabel={t("인분 줄이기")} onPress={() => setServings((s) => Math.max(1, s - 1))} hitSlop={4} style={[styles.stepBtn, { backgroundColor: p.surface2 }]}>
-                <Ionicons name="remove" size={18} color={p.text} />
-              </Pressable>
-              <Text variant="caption" color={p.gold} accessibilityLabel={t("{n}인분 기준", { n: servings })} style={{ fontFamily: fonts.bold, minWidth: 64, textAlign: "center" }}>
-                {t("{n}인분 기준", { n: servings })}
-              </Text>
-              <Pressable accessibilityRole="button" accessibilityLabel={t("인분 늘리기")} onPress={() => setServings((s) => Math.min(20, s + 1))} hitSlop={4} style={[styles.stepBtn, { backgroundColor: p.surface2 }]}>
-                <Ionicons name="add" size={18} color={p.text} />
-              </Pressable>
-            </View>
-            <View style={styles.unitRow}>
-              <Chip label={t("계량")} selected={mode === "HOUSEHOLD"} onPress={() => setMode("HOUSEHOLD")} />
-              <Chip label={t("그램")} selected={mode === "METRIC"} onPress={() => setMode("METRIC")} />
-              <Text variant="caption" color={p.faint} style={{ flex: 1 }} numberOfLines={2}>
-                {t("이름을 누르면 대체 재료·손질법")}{mode === "METRIC" ? ` · ${t("'약' 그램은 추정")}` : ""}
-              </Text>
-            </View>
-            {r.ingredients.map((i, idx) => {
-              const ok = has(i);
-              const on = checked.has(idx);
-              const product: Product | undefined = i.sponsoredProductId ? productById.get(i.sponsoredProductId) : undefined;
-              return (
-                <View key={`${i.name}-${idx}`} style={{ borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: p.divider }}>
-                  <View style={styles.ing}>
-                    <Pressable
-                      onPress={() => toggleCheck(idx)}
-                      accessibilityRole="checkbox"
-                      accessibilityState={{ checked: on }}
-                      accessibilityLabel={t("{name} 준비했어요", { name: i.name })}
-                      style={styles.ingCheck}
-                    >
-                      <CheckBox checked={on} />
-                    </Pressable>
-                    <Pressable
-                      onPress={() => setIng({ name: i.name, slug: i.ingredientSlug })}
-                      accessibilityRole="button"
-                      accessibilityLabel={`${i.name}${origIng ? `, ${t("원문 {text}", { text: origIng[idx] })}` : ""} ${amount(i)}${ok ? `, ${t("집에 있어요")}` : ""}. ${t("눌러서 대체 재료 보기")}`}
-                      style={({ pressed }) => [styles.ingMain, { opacity: pressed ? 0.7 : on ? 0.5 : 1 }]}
-                    >
-                      <View style={{ flex: 1 }}>
-                        <Text variant="body" numberOfLines={2} style={on ? { textDecorationLine: "line-through" } : undefined}>
-                          {i.name}
-                          {origIng ? (
-                            <Text variant="caption" color={p.faint}>
-                              {` / ${origIng[idx]}`}
-                            </Text>
-                          ) : null}
-                        </Text>
-                        {i.note || ok ? (
-                          <Text variant="caption" color={ok ? p.success : p.muted} numberOfLines={1}>
-                            {[ok ? t("집에 있어요") : null, i.note].filter(Boolean).join(" · ")}
-                          </Text>
-                        ) : null}
-                      </View>
-                      <Text variant="body" color={p.muted} style={on ? { textDecorationLine: "line-through" } : undefined}>
-                        {amount(i)}
-                      </Text>
-                    </Pressable>
-                  </View>
-                  {product && !paid && !(product.adultOnly && !adult) ? (
-                    <View style={[styles.sponsor, { backgroundColor: p.surface2 }]}>
-                      <View style={[styles.adTag, { borderColor: p.muted }]}>
-                        <Text variant="caption" color={p.muted}>
-                          {t("광고")}
-                        </Text>
-                      </View>
-                      <Text variant="caption" style={{ flex: 1 }} numberOfLines={1}>
-                        {product.title}
-                      </Text>
-                      <Text variant="caption" color={p.muted}>
-                        {won(product.priceKrw)}
-                      </Text>
-                    </View>
-                  ) : null}
-                </View>
-              );
-            })}
-          </View>
-          <SecondaryButton label={added ? t("넣었어요 · 장보기 목록 보기") : t("빠진 재료 장보기에 넣기")} icon={added ? "checkmark" : "cart-outline"} onPress={addShopping} />
-
-          {/* 조리 순서: orange "01" + 단계 사진(56) + 본문(원문 한 줄) + 타이머 배지 + › */}
-          <SectionHead title={t("조리 순서")} />
-          {r.steps.map((s, idx) => (
-            <Pressable
-              key={s.order}
-              onPress={start}
-              accessibilityRole="button"
-              accessibilityLabel={`${t("{n}단계", { n: s.order })}. ${s.text}${s.timerSeconds ? `. ${t("타이머 {time}", { time: minutesLabel(Math.max(1, Math.round(s.timerSeconds / 60))) })}` : ""}. ${t("눌러서 요리 모드로")}`}
-              style={({ pressed }) => [styles.stepCard, { backgroundColor: p.surface }, { opacity: pressed ? 0.8 : 1 }]}
-            >
-              <View style={[styles.stepDot, { backgroundColor: p.accentSoft }]}>
-                <Text style={[styles.stepNum, { color: p.gold }]}>{s.order}</Text>
-              </View>
-              {s.imageUrl ? <Cover uri={s.imageUrl} category={r.category} style={styles.stepImg} rounded={28} /> : null}
-              <View style={{ flex: 1, gap: 4 }}>
-                <Text variant="body">{s.text}</Text>
-                {origSteps ? (
-                  <Text variant="caption" color={p.faint} numberOfLines={2}>
-                    {origSteps[idx]}
-                  </Text>
-                ) : null}
-                {s.safety.length ? (
-                  <Text variant="caption" color={p.tomato}>
-                    {s.safety.map((sf) => safetyLabel[sf]).join(" ")}
-                  </Text>
-                ) : null}
-                {s.timerSeconds ? (
-                  <SoftBadge label={`${s.timerLabel ? `${s.timerLabel} ` : ""}${minutesLabel(Math.max(1, Math.round(s.timerSeconds / 60)))}`} icon="timer-outline" />
-                ) : null}
-              </View>
-            </Pressable>
-          ))}
-          {r.locked ? (
-            <Pressable onPress={() => setUnlock(true)} accessibilityRole="button" style={[styles.notice, glass(p)]}>
-              <Text variant="bodyBold">
-                <Ionicons name="lock-closed" size={16} /> {t("다음 단계는 잠겨 있어요")}
-              </Text>
-              <Text variant="body" color={p.muted}>
-                {r.access === "PAID" && r.priceKrw ? t("구독하거나 {price}에 이 레시피만 살 수 있어요.", { price: won(r.priceKrw) }) : t("구독하면 모든 단계를 볼 수 있어요.")}
-              </Text>
-            </Pressable>
-          ) : null}
-
           {/* 팁 카드: 💡 + 본문 + 오른쪽 작은 사진 */}
           {r.tips?.length ? (
             <View style={[styles.tipCard, glass(p)]}>
@@ -801,7 +806,7 @@ const styles = StyleSheet.create({
   sheet: { paddingHorizontal: space.screenX, gap: 14, marginTop: -28, paddingTop: 12, borderTopLeftRadius: 30, borderTopRightRadius: 30 },
   handle: { alignSelf: "center", width: 40, height: 4, borderRadius: 2, marginBottom: 2 },
   bleed: { marginHorizontal: -space.screenX },
-  topScrim: { position: "absolute", top: 0, left: 0, right: 0, backgroundImage: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 100%)" },
+  topScrim: { position: "absolute", top: 0, left: 0, right: 0, backgroundImage: "linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 100%)" },
   heroBar: { position: "absolute", left: space.screenX, right: space.screenX, flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   heroBadges: { position: "absolute", left: space.screenX, right: space.screenX, bottom: 40, flexDirection: "row", alignItems: "flex-end", gap: 8 },
   statRow: { flexDirection: "row", gap: 8 },
@@ -816,16 +821,18 @@ const styles = StyleSheet.create({
   ingCard: { borderRadius: r5.small, paddingHorizontal: 14, paddingTop: 12, paddingBottom: 4, marginTop: 6 },
   ingHead: { flexDirection: "row", alignItems: "center", gap: 6 },
   unitRow: { flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 8 },
-  stepBtn: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" },
+  stepBtn: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center" },
   ing: { flexDirection: "row", alignItems: "center", minHeight: 56 },
   ingCheck: { width: size.touchMin, height: size.touchMin, alignItems: "flex-start", justifyContent: "center", marginLeft: -2 },
+  ingPic: { width: 44, height: 44, borderRadius: 14, alignItems: "center", justifyContent: "center", marginRight: 10 },
   ingMain: { flex: 1, flexDirection: "row", alignItems: "center", gap: 10, minHeight: size.touchMin, paddingVertical: 6 },
   sponsor: { flexDirection: "row", alignItems: "center", gap: 8, borderRadius: r5.pill, paddingHorizontal: 12, paddingVertical: 8, marginLeft: 46, marginBottom: 8 },
   adTag: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 6 },
-  stepCard: { flexDirection: "row", alignItems: "flex-start", gap: 12, borderRadius: 24, padding: 16, minHeight: 72 },
-  stepDot: { width: 28, height: 28, borderRadius: 14, alignItems: "center", justifyContent: "center", marginTop: 1 },
-  stepNum: { fontFamily: fonts.bold, fontSize: 13, lineHeight: 17 },
-  stepImg: { width: 56, height: 56 },
+  stepCard: { borderRadius: 24, overflow: "hidden" },
+  stepBody: { flexDirection: "row", alignItems: "flex-start", gap: 12, padding: 16, minHeight: 72 },
+  stepDot: { width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center" },
+  stepNum: { fontFamily: fonts.bold, fontSize: 18, lineHeight: 24 },
+  stepImg: { width: "100%", aspectRatio: 4 / 3 },
   tipCard: { flexDirection: "row", gap: 12, borderRadius: r5.small, padding: 16, alignItems: "flex-start" },
   tipImg: { width: 64, height: 64 },
   kv: { flexDirection: "row", gap: 8 },

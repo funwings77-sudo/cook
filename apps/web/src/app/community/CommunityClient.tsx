@@ -108,7 +108,7 @@ function ThreadRow({ t: th }: { t: Thread }) {
     <li>
       <Link href={`/community/${th.id}`} className="flex gap-3 px-4 py-4">
         <span className="min-w-0 flex-1">
-          <span className="flex flex-wrap items-center gap-1.5 text-[12px] font-bold">
+          <span className="flex flex-wrap items-center gap-1.5 text-[13px] font-bold">
             <span className="rounded-full bg-stone px-2 leading-5">{boardLabel[th.board]}</span>
             {th.expertRequested && <span className="rounded-full bg-olive px-2 leading-5 text-white">{t("전문가 상담")}</span>}
             {th.acceptedAnswerId && <span className="text-olive dark:text-ok">✓ {t("채택됨")}</span>}

@@ -79,7 +79,7 @@ export function RecipeEditor({ initial, onSave, busy, error, saveLabel = t("저�
               <label className="w-20"><span className="sr-only">{t("재료 {n} 그램", { n: i + 1 })}</span><input className={small} inputMode="decimal" value={ing.grams ?? ""} onChange={(e) => setIng(i, { grams: num(e.target.value) })} placeholder="g" /></label>
               <button type="button" aria-label={t("재료 {n} 빼기", { n: i + 1 })} onClick={() => set("ingredients", d.ingredients.filter((_, n) => n !== i))} className="flex h-12 w-12 shrink-0 items-center justify-center text-muted"><XIcon size={18} /></button>
               {ingredientHints?.[ing.name] && (
-                <p className="basis-full pl-1 text-[12px] leading-5">
+                <p className="basis-full pl-1 text-[13px] leading-5">
                   <span className={`mr-1 inline-flex rounded-full px-2 font-bold ${ingredientHints[ing.name].estimated ? "bg-tile-butter" : "glass text-muted"}`}>{ingredientHints[ing.name].label}</span>
                   {ingredientHints[ing.name].estimated && <span className="text-muted">{t("분량을 확인해 주세요")}</span>}
                   {ingredientHints[ing.name].matched && <span className="ml-1 text-muted">· {t("솥담 재료: {name}", { name: ingredientHints[ing.name].matched! })}</span>}
@@ -105,7 +105,7 @@ export function RecipeEditor({ initial, onSave, busy, error, saveLabel = t("저�
                 <label className="flex items-center gap-1 text-[14px] text-muted">{t("타이머(분)")}
                   <input className="h-12 w-16 rounded-[14px] border border-line bg-stone px-2 text-[15px] text-fg" inputMode="numeric"
                     value={s.timerSeconds ? Math.round(s.timerSeconds / 60) : ""} onChange={(e) => setStep(i, { timerSeconds: e.target.value ? Number(e.target.value) * 60 || undefined : undefined })} /></label>
-                {stepHints?.[s.text] && <span className="rounded-full glass px-2 text-[12px] font-bold leading-6 text-muted">{stepHints[s.text]}</span>}
+                {stepHints?.[s.text] && <span className="rounded-full glass px-2 text-[13px] font-bold leading-6 text-muted">{stepHints[s.text]}</span>}
                 <span className="flex-1" />
                 <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label={t("{n}단계 위로", { n: i + 1 })} className="h-12 w-12 disabled:opacity-30">↑</button>
                 <button type="button" onClick={() => move(i, 1)} disabled={i === d.steps.length - 1} aria-label={t("{n}단계 아래로", { n: i + 1 })} className="h-12 w-12 disabled:opacity-30">↓</button>

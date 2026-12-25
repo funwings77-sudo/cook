@@ -304,7 +304,7 @@ function LocalPrefs() {
           <p className="text-[14px] text-muted">{t("불·칼·뜨거운 단계 전에 “어른이 옆에 있나요?”라고 물어봐요.")}</p>
         </div>
         <button type="button" role="switch" aria-checked={s.guardian} aria-label={t("보호자 설정")} onClick={() => update({ ...s, guardian: !s.guardian })}
-          className={`relative h-8 w-14 shrink-0 rounded-full transition-colors ${s.guardian ? "bg-olive" : "bg-white/20"}`}>
+          className={`relative h-8 w-14 shrink-0 rounded-full transition-colors ${s.guardian ? "bg-olive" : "bg-sd-stroke-contrast"}`}>
           <span className={`absolute top-1 h-6 w-6 rounded-full bg-white transition-all ${s.guardian ? "left-7" : "left-1"}`} />
         </button>
       </div>

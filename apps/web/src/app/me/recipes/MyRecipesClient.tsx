@@ -42,7 +42,7 @@ export function MyRecipesClient() {
                         <span className="h-16 w-16 shrink-0 overflow-hidden rounded-[14px]"><Cover src={r.coverUrl} alt="" category={r.category} iconSize={22} /></span>
                         <span className="min-w-0">
                           <span className="block truncate font-serif font-bold">{r.title}</span>
-                          <span className="flex items-center gap-2 text-[13px] text-muted"><span className="rounded-full bg-inverse px-2 text-[12px] font-bold leading-5 text-inverse-fg">{t("나만 보기")}</span>{r.minutes ? minutesText(r.minutes) : ""}</span>
+                          <span className="flex items-center gap-2 text-[13px] text-muted"><span className="rounded-full bg-inverse px-2 text-[13px] font-bold leading-5 text-inverse-fg">{t("나만 보기")}</span>{r.minutes ? minutesText(r.minutes) : ""}</span>
                         </span>
                       </Link>
                       <Link href={`/me/recipes/${r.id}`} className="flex min-h-12 items-center px-2 text-[14px] font-bold">{t("고치기")}</Link>

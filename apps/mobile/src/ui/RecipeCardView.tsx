@@ -9,7 +9,7 @@ import { useToggleSave } from "@/lib/saveRecipe";
 import { flavorLabel } from "@/lib/v4labels";
 import { Cover } from "./Cover";
 import { Text } from "./Text";
-import { fonts, glass, heroFade, r5, scrimCircle, press, usePalette } from "./theme";
+import { fonts, glass, heroFade, onPhoto, r5, scrimCircle, press, usePalette } from "./theme";
 import { SponsorBadge } from "./V4";
 import { IconCircle, TimePill } from "./V5";
 
@@ -72,7 +72,7 @@ export const RecipeCardView = memo(function RecipeCardView({ r }: { r: RecipeCar
         </View>
       </Pressable>
       <View style={styles.heart}>
-        <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? t("{title} 저장 취소", { title: r.title }) : t("{title} 저장", { title: r.title })} onPress={toggle} size={34} tone="scrim" color={saved ? p.gold : "#ffffff"} />
+        <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? t("{title} 저장 취소", { title: r.title }) : t("{title} 저장", { title: r.title })} onPress={toggle} size={34} tone="scrim" color={saved ? onPhoto.gold : "#ffffff"} />
       </View>
     </View>
   );
@@ -135,7 +135,7 @@ export const RecipeRowView = memo(function RecipeRowView({ r }: { r: RecipeCard 
         </View>
       </Pressable>
       <View style={styles.rowHeart}>
-        <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? t("{title} 저장 취소", { title: r.title }) : t("{title} 저장", { title: r.title })} onPress={toggle} size={34} tone="scrim" color={saved ? p.gold : "#ffffff"} />
+        <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? t("{title} 저장 취소", { title: r.title }) : t("{title} 저장", { title: r.title })} onPress={toggle} size={34} tone="scrim" color={saved ? onPhoto.gold : "#ffffff"} />
       </View>
     </View>
   );
@@ -215,15 +215,15 @@ export const RecipeHeroCard = memo(function RecipeHeroCard({ r, width }: { r: Re
         </View>
       </Pressable>
       <View style={styles.heroHeart}>
-        <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? t("{title} 저장 취소", { title: r.title }) : t("{title} 저장", { title: r.title })} onPress={toggle} tone="scrim" color={saved ? p.gold : "#ffffff"} />
+        <IconCircle icon={saved ? "heart" : "heart-outline"} label={saved ? t("{title} 저장 취소", { title: r.title }) : t("{title} 저장", { title: r.title })} onPress={toggle} tone="scrim" color={saved ? onPhoto.gold : "#ffffff"} />
       </View>
     </View>
   );
 });
 
 /**
- * 넓은 레시피 카드(v9 홈 '인기 레시피', DESIGN §18.4): 사진이 카드 전체(모서리 24, 높이 224)를 채우고 아래 먹색 그라데이션 위에 글자.
- * 왼쪽 위 = 시간 알약, 오른쪽 위 = 반투명 원 하트(저장), 아래 = 머리말 · 제목, 오른쪽 아래 = 호박 노랑 원 화살표.
+ * 넓은 레시피 카드(홈 '인기 레시피', DESIGN §20.3): 음식 사진이 주인공 — 어두운 막 없이 크게(4:3), 글자는 사진 아래 흰 면에.
+ * 사진 위에는 왼쪽 위 시간 알약과 오른쪽 위 하트(저장)만. 아래 = 머리말 · 제목 · 나라와 난이도, 오른쪽 = 호박 노랑 원 화살표.
  */
 export const WideRecipeCard = memo(function WideRecipeCard({ r, label }: { r: RecipeCard; label?: string }) {
   const p = usePalette();
@@ -235,31 +235,33 @@ export const WideRecipeCard = memo(function WideRecipeCard({ r, label }: { r: Re
         onPress={open}
         accessibilityRole="button"
         accessibilityLabel={`${label ? label + ", " : ""}${r.sponsor ? t("광고, {brand} 협찬, ", { brand: r.sponsor.brand }) : ""}${r.title}, ${minutesLabel(r.minutes)}${r.access !== "FREE" ? t(", 잠김") : ""}`}
-        style={({ pressed }) => [styles.wide, { backgroundColor: p.surface }, press(pressed, "card", 0.9)]}
+        style={({ pressed }) => [press(pressed, "card", 0.9)]}
       >
-        <View style={styles.wideImg}>
-          <Cover uri={r.coverUrl} category={r.category} dish={r} style={StyleSheet.absoluteFill} placeholderColor={dominant(r)} />
-        </View>
-        <View pointerEvents="none" style={[styles.wideFade, { backgroundImage: "linear-gradient(0deg, #120e06 0%, rgba(18,14,6,0.45) 50%, rgba(18,14,6,0) 100%)" }]} />
-        <View pointerEvents="none" style={styles.wideTitle}>
-          {label ? <Text variant="eyebrow" color={p.gold}>{label}</Text> : null}
-          <Text variant="bodyBold" color={p.text} numberOfLines={2} style={styles.wideTitleText}>{r.title}</Text>
-        </View>
-        <View pointerEvents="none" style={[styles.wideArrow, { backgroundColor: p.accent }]}>
-          <Ionicons name="arrow-up-outline" size={18} color={p.onAccent} style={{ transform: [{ rotate: "45deg" }] }} />
-        </View>
-        <View pointerEvents="none" style={styles.wideBottom}>
-          <View style={styles.wideTime}>
-            <Ionicons name="time-outline" size={14} color={p.gold} />
-            <Text variant="caption" color={p.text} style={{ fontFamily: fonts.bold }}>{minutesLabel(r.minutes)}</Text>
-          </View>
-          {r.access !== "FREE" ? (
+        <View style={[styles.wideImg, { backgroundColor: p.photo }]}>
+          <Cover uri={r.coverUrl} category={r.category} dish={r} emojiSize={56} style={StyleSheet.absoluteFill} placeholderColor={dominant(r)} />
+          <View pointerEvents="none" style={styles.wideTop}>
             <View style={styles.wideTime}>
-              <Ionicons name="lock-closed" size={12} color="#ffffff" />
-              <Text variant="caption" color="#ffffff">{r.access === "PAID" && r.priceKrw ? won(r.priceKrw) : t("구독")}</Text>
+              <Ionicons name="time-outline" size={15} color={onPhoto.text} />
+              <Text variant="caption" color={onPhoto.text} style={{ fontFamily: fonts.bold }}>{minutesLabel(r.minutes)}</Text>
             </View>
-          ) : null}
-          {r.sponsor ? <SponsorBadge sponsor={r.sponsor} overlay /> : null}
+            {r.access !== "FREE" ? (
+              <View style={styles.wideTime}>
+                <Ionicons name="lock-closed" size={12} color={onPhoto.text} />
+                <Text variant="caption" color={onPhoto.text}>{r.access === "PAID" && r.priceKrw ? won(r.priceKrw) : t("구독")}</Text>
+              </View>
+            ) : null}
+            {r.sponsor ? <SponsorBadge sponsor={r.sponsor} overlay /> : null}
+          </View>
+        </View>
+        <View pointerEvents="none" style={styles.wideInfo}>
+          <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+            {label ? <Text variant="eyebrow" color={p.gold}>{label}</Text> : null}
+            <Text variant="bodyBold" numberOfLines={2} style={styles.wideTitleText}>{r.title}</Text>
+            <Text variant="caption" color={p.muted} numberOfLines={1}>{countryName[r.country] ?? r.country} · {levelLabel[r.level]}</Text>
+          </View>
+          <View style={[styles.wideArrow, { backgroundColor: p.accent }]}>
+            <Ionicons name="arrow-up-outline" size={20} color={p.onAccent} style={{ transform: [{ rotate: "45deg" }] }} />
+          </View>
         </View>
       </Pressable>
       <Pressable
@@ -270,7 +272,7 @@ export const WideRecipeCard = memo(function WideRecipeCard({ r, label }: { r: Re
         style={({ pressed }) => [styles.wideHeartHit, press(pressed, "icon")]}
       >
         <View style={styles.wideHeart}>
-          <Ionicons name={saved ? "heart" : "heart-outline"} size={18} color={saved ? p.accent : p.text} />
+          <Ionicons name={saved ? "heart" : "heart-outline"} size={18} color={saved ? onPhoto.gold : onPhoto.text} />
         </View>
       </Pressable>
     </View>
@@ -310,8 +312,8 @@ export const TodayCard = memo(function TodayCard({ r }: { r: RecipeCard }) {
         </View>
         <View style={styles.todayText} pointerEvents="none">
           <View style={styles.eyebrowRow}>
-            <View style={[styles.goldRule, { backgroundColor: p.gold }]} />
-            <Text variant="eyebrow" color={p.gold}>
+            <View style={[styles.goldRule, { backgroundColor: onPhoto.gold }]} />
+            <Text variant="eyebrow" color={onPhoto.gold}>
               {t("오늘의 추천")}
             </Text>
           </View>
@@ -374,16 +376,14 @@ export const AdCardView = memo(function AdCardView({ ad }: { ad: AdSlot }) {
 });
 
 const styles = StyleSheet.create({
-  wide: { height: 224, borderRadius: 24, overflow: "hidden" },
-  wideImg: { position: "absolute", top: 0, bottom: 0, right: 0, left: 0 },
-  wideFade: { position: "absolute", top: 0, bottom: 0, left: 0, right: 0 },
-  wideTitle: { position: "absolute", left: 20, right: 76, bottom: 20, gap: 4 },
-  wideTitleText: { fontSize: 21, lineHeight: 27, fontFamily: fonts.bold, letterSpacing: -0.4, textShadowColor: "rgba(0,0,0,0.5)", textShadowRadius: 8 },
-  wideArrow: { position: "absolute", right: 18, bottom: 20, width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" },
-  wideBottom: { position: "absolute", left: 12, top: 12, flexDirection: "row", alignItems: "center", gap: 6 },
-  wideTime: { flexDirection: "row", alignItems: "center", gap: 5, height: 32, paddingHorizontal: 12, borderRadius: 16, backgroundColor: "rgba(18,14,6,0.8)" },
+  wideImg: { width: "100%", aspectRatio: 4 / 3, borderRadius: 24, overflow: "hidden" },
+  wideTop: { position: "absolute", left: 12, top: 12, flexDirection: "row", alignItems: "center", gap: 6 },
+  wideInfo: { flexDirection: "row", alignItems: "center", gap: 14, paddingHorizontal: 4, paddingTop: 12, paddingBottom: 6 },
+  wideTitleText: { fontSize: 22, lineHeight: 29, fontFamily: fonts.bold, letterSpacing: -0.4 },
+  wideArrow: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center" },
+  wideTime: { flexDirection: "row", alignItems: "center", gap: 5, height: 32, paddingHorizontal: 12, borderRadius: 16, backgroundColor: onPhoto.bg },
   wideHeartHit: { position: "absolute", right: 6, top: 6, width: 48, height: 48, alignItems: "center", justifyContent: "center" },
-  wideHeart: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(18,14,6,0.8)" },
+  wideHeart: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: onPhoto.bg },
   card: { flex: 1 },
   press: { gap: 0 },
   title: { fontFamily: fonts.serif, fontSize: 17, lineHeight: 22, letterSpacing: -0.3 },

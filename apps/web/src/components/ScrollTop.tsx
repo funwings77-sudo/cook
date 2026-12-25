@@ -25,7 +25,7 @@ export function ScrollTop() {
         onClick={() => window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" })}
         className={`shadow-tab flex h-11 w-11 flex-col items-center justify-center rounded-full border border-line bg-glass text-fg transition-all duration-200 hover:text-sage ${show ? "pointer-events-auto translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 14l6-6 6 6" /></svg>
-        <span className="-mt-0.5 text-[9px] font-bold leading-none tracking-[0.02em]">TOP</span>
+        <span className="-mt-0.5 text-[13px] font-bold leading-none tracking-[0.02em]">TOP</span>
       </button>
     </div>
   );

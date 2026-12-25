@@ -45,7 +45,7 @@ export function Skeleton({ height, width, radius: r = radius.card }: { height: n
     });
     return () => loop?.stop();
   }, [v]);
-  return <Animated.View accessibilityLabel={t("불러오는 중")} style={{ height, width: width ?? "100%", borderRadius: r, backgroundColor: p.dark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.6)", opacity: v }} />;
+  return <Animated.View accessibilityLabel={t("불러오는 중")} style={{ height, width: width ?? "100%", borderRadius: r, backgroundColor: p.surface2, opacity: v }} />;
 }
 
 export function CardGridSkeleton({ count = 6 }: { count?: number }) {

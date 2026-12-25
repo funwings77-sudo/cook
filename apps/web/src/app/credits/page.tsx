@@ -49,7 +49,7 @@ export default async function CreditsPage() {
             <li key={c.url + c.name} className="glass rounded-[18px] p-4 text-[14px]">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-[12px] font-bold text-muted">{recipeKindLabel[c.kind]}</p>
+                  <p className="text-[13px] font-bold text-muted">{recipeKindLabel[c.kind]}</p>
                   <p className="text-[16px] font-bold leading-snug text-fg">{c.name}</p>
                 </div>
                 <span className="shrink-0 rounded-full bg-inverse px-3 py-1 text-[13px] font-bold text-inverse-fg">{t("레시피 {n}개", { n: c.count.toLocaleString(intlLocale()) })}</span>
@@ -75,7 +75,7 @@ export default async function CreditsPage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={c.imageUrl} alt="" loading="lazy" className="h-16 w-20 shrink-0 rounded-xl object-cover" />
               <div className="min-w-0 text-[14px]">
-                <p className="text-[12px] text-muted">{kindLabel[c.kind]}</p>
+                <p className="text-[13px] text-muted">{kindLabel[c.kind]}</p>
                 <p className="truncate font-medium text-fg">
                   <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">{c.title}</a>
                 </p>

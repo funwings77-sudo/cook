@@ -142,7 +142,7 @@ export function ExtractReview({ result, onConfirm, onRetry, retrying }: {
             <div className="mt-2 flex flex-wrap gap-2">
               {result.candidates.map((cd) => (
                 <Chip key={cd.name} selected={cd.name === result.draft.title} onClick={result.canRetryWithHint && onRetry && cd.name !== result.draft.title ? () => onRetry(cd.name) : undefined}>
-                  {cd.name} <span className="ml-1 text-[12px] opacity-70">{cd.confidence}%</span>
+                  {cd.name} <span className="ml-1 text-[13px] opacity-70">{cd.confidence}%</span>
                 </Chip>
               ))}
             </div>
@@ -152,7 +152,7 @@ export function ExtractReview({ result, onConfirm, onRetry, retrying }: {
                 <SecondaryButton onClick={() => onRetry(hint.trim())} disabled={retrying || hint.trim().length < 2}>{retrying ? t("만드는 중…") : t("다시 만들기")}</SecondaryButton>
               </div>
             )}
-            {result.canRetryWithHint && <p className="mt-1 text-[12px] text-muted">{t("같은 사진으로 1시간 안에 다시 만들면 사용 횟수를 세지 않아요.")}</p>}
+            {result.canRetryWithHint && <p className="mt-1 text-[13px] text-muted">{t("같은 사진으로 1시간 안에 다시 만들면 사용 횟수를 세지 않아요.")}</p>}
           </div>
         )}
       </ResultCard>
@@ -262,7 +262,7 @@ function NutritionCard({ n, servings }: { n: ExtractNutrition; servings?: number
       <dl className="mt-3 grid grid-cols-5 gap-2 text-center">
         {rows.map(([k, val]) => (
           <div key={k} className="rounded-[12px] bg-stone px-1 py-2">
-            <dt className="text-[12px] text-muted">{k}</dt>
+            <dt className="text-[13px] text-muted">{k}</dt>
             <dd className="text-[15px] font-bold">{val}</dd>
           </div>
         ))}

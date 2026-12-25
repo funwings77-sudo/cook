@@ -47,7 +47,7 @@ export function CouponsClient() {
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-center gap-1.5"><span className="text-[16px] font-bold">{c.promotion.title}</span><AdLabel /></span>
                       <span className="block text-[13px] text-muted">{c.promotion.brand.displayName} · {c.promotion.product.title}{c.promotion.minQty > 1 ? ` · ${t("{n}개 이상", { n: c.promotion.minQty })}` : ""}</span>
-                      <span className="mt-1 block"><StatusPill tone={st.usable ? "ok" : "plain"}>{st.label}</StatusPill>{c.orderNo && <span className="ml-2 text-[12px] text-muted">{t("주문 {no}", { no: c.orderNo })}</span>}</span>
+                      <span className="mt-1 block"><StatusPill tone={st.usable ? "ok" : "plain"}>{st.label}</StatusPill>{c.orderNo && <span className="ml-2 text-[13px] text-muted">{t("주문 {no}", { no: c.orderNo })}</span>}</span>
                     </span>
                     <span className="shrink-0 text-right">
                       <span className="block text-[17px] font-extrabold">−{won(c.promotion.discountKrw)}</span>

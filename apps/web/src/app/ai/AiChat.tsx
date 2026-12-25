@@ -76,7 +76,7 @@ export function AiChat() {
           <span aria-hidden className="accent-soft flex h-10 w-10 shrink-0 items-center justify-center rounded-full"><SparkleIcon size={20} /></span>
           <span className="min-w-0 leading-tight">
             <h1 className="text-[17px] font-extrabold">{t("솥담 AI")}</h1>
-            <span className="flex items-center gap-1.5 text-[12px] text-muted"><span aria-hidden className="h-2 w-2 rounded-full bg-[#5cc46f]" /> {t("대화 가능")}</span>
+            <span className="flex items-center gap-1.5 text-[13px] text-muted"><span aria-hidden className="h-2 w-2 rounded-full bg-[#5cc46f]" /> {t("대화 가능")}</span>
           </span>
         </div>
         <div className="relative">
@@ -128,7 +128,7 @@ export function AiChat() {
             <SendIcon size={22} />
           </button>
         </form>
-        <p className="mt-1.5 text-center text-[11px] text-faint">{t("솥담 레시피·재료 사전으로 먼저 답해요. 건강·안전이 걱정되면 전문가와 상의해요.")}</p>
+        <p className="mt-1.5 text-center text-[13px] text-faint">{t("솥담 레시피·재료 사전으로 먼저 답해요. 건강·안전이 걱정되면 전문가와 상의해요.")}</p>
       </div>
     </main>
   );
@@ -182,13 +182,13 @@ async function route(q: string, ctx: Ctx): Promise<ReactNode> {
               <span className="glass min-w-0 flex-1 rounded-[16px] px-3.5 py-2.5">
                 <span className="block truncate text-[15px] font-bold">{r.title}</span>
                 <RateTime rating={r.rating} minutes={r.minutes} className="mt-0.5" />
-                {r.sponsor && <span className="mt-0.5 block text-[11px] font-bold text-muted">{t("광고 · 협찬")}</span>}
+                {r.sponsor && <span className="mt-0.5 block text-[13px] font-bold text-muted">{t("광고 · 협찬")}</span>}
               </span>
             </Link>
           </li>
         ))}
       </ul>
-      <p className="pl-10 text-[12px] text-faint">
+      <p className="pl-10 text-[13px] text-faint">
         {t("AI 없이 솥담 레시피에서 찾았어요")} · <Link href={`/search${more.size ? `?${more}` : ""}`} className="font-semibold text-muted underline">{t("더 보기")}</Link>
       </p>
     </div>

@@ -117,7 +117,7 @@ function Signed() {
         {days.map((d, i) => (
           <div key={d.date} className="flex flex-col items-center">
             <span className={`text-[13px] font-bold ${d.date === today ? "text-sage" : "text-muted"}`}>{t(WD[i])}</span>
-            <span className="text-[11px] text-faint">{Number(d.date.slice(8))}</span>
+            <span className="text-[13px] text-faint">{Number(d.date.slice(8))}</span>
             <span className={`mt-0.5 h-1.5 w-1.5 rounded-full ${d.date === today ? "bg-sage" : "bg-transparent"}`} />
           </div>
         ))}
@@ -129,7 +129,7 @@ function Signed() {
             const now = thisWeek && nowSlot === slot;
             return (
               <section key={slot} aria-label={mealSlotLabel[slot]} className={`card px-2 pb-2 pt-2 ${now ? "!border-sage" : ""}`}>
-                <h2 className={`px-1.5 text-[13px] font-bold ${now ? "text-sage" : "text-muted"}`}>{mealSlotLabel[slot]}{now && <span className="ml-1 text-[11px]">· {t("지금")}</span>}</h2>
+                <h2 className={`px-1.5 text-[13px] font-bold ${now ? "text-sage" : "text-muted"}`}>{mealSlotLabel[slot]}{now && <span className="ml-1 text-[13px]">· {t("지금")}</span>}</h2>
                 <div className="mt-1 grid grid-cols-7">
                   {days.map((d, i) => {
                     const meals = d.meals.filter((m) => m.slot === slot);
@@ -140,9 +140,9 @@ function Signed() {
                         className="flex min-h-[68px] flex-col items-center gap-1 px-0.5 pt-0.5">
                         <span className="relative">
                           <span className={`block h-11 w-11 overflow-hidden rounded-full ${d.date === today ? "ring-2 ring-sage" : "ring-1 ring-[var(--line)]"}`}><Cover src={first.recipe.coverUrl} alt="" category={first.recipe.category} iconSize={16} /></span>
-                          {meals.length > 1 && <span className="absolute -right-1 -top-1 rounded-full bg-sage px-1 text-[10px] font-bold leading-4 text-on-sage">+{meals.length - 1}</span>}
+                          {meals.length > 1 && <span className="absolute -right-1 -top-1 rounded-full bg-sage px-1 text-[13px] font-bold leading-4 text-on-sage">+{meals.length - 1}</span>}
                         </span>
-                        <span className="line-clamp-1 w-full text-center text-[10px] font-semibold leading-tight">{first.recipe.title}</span>
+                        <span className="line-clamp-1 w-full text-center text-[13px] font-semibold leading-tight">{first.recipe.title}</span>
                       </button>
                     ) : (
                       <button key={d.date} type="button" onClick={() => setAdding({ date: d.date, slot })} aria-label={t("{label}에 넣기", { label })}
@@ -196,7 +196,7 @@ function Signed() {
                     <CheckBox checked={it.checked} />
                     <span className={`min-w-0 flex-1 truncate text-[15px] font-semibold ${it.checked ? "text-faint line-through" : ""}`}>{it.name}</span>
                     {it.amount && <span className={`text-[13px] ${it.checked ? "text-faint" : "text-muted"}`}>{it.amount}</span>}
-                    {it.recipes.length > 0 && <span className="surface2 min-w-6 rounded-full px-1.5 text-center text-[11px] font-bold leading-5 text-muted" aria-label={t("요리 {n}개에 써요", { n: it.recipes.length })}>{it.recipes.length}</span>}
+                    {it.recipes.length > 0 && <span className="surface2 min-w-6 rounded-full px-1.5 text-center text-[13px] font-bold leading-5 text-muted" aria-label={t("요리 {n}개에 써요", { n: it.recipes.length })}>{it.recipes.length}</span>}
                   </button>
                 </li>
               ))}
@@ -340,7 +340,7 @@ function SuggestSheet({ open, week, limit, onClose, onDone }: { open: boolean; w
             {STYLES.map((s) => (
               <button key={s.v} type="button" aria-pressed={style === s.v} onClick={() => setStyle(s.v)}
                 className={`min-h-16 rounded-full p-2 text-center ${style === s.v ? "bg-sage text-on-sage" : "bg-stone"}`}>
-                <span className="block font-bold">{t(s.label)}</span><span className="block text-[12px] opacity-75">{t(s.sub)}</span>
+                <span className="block font-bold">{t(s.label)}</span><span className="block text-[13px] opacity-75">{t(s.sub)}</span>
               </button>
             ))}
           </div>

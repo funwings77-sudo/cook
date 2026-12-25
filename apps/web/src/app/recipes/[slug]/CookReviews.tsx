@@ -117,7 +117,7 @@ function CookItem({ c, isCreator, onChange }: { c: PublicCook; isCreator: boolea
           <UserName u={c.user} className="text-[14px]" />
           <span className="text-[13px] text-muted">{dateText(c.createdAt)}</span>
         </div>
-        {c.rating ? <p className="mt-1 text-star" aria-label={t("별점 {n}점", { n: c.rating })}>{"★".repeat(c.rating)}<span className="text-white/20">{"★".repeat(5 - c.rating)}</span></p> : null}
+        {c.rating ? <p className="mt-1 text-star" aria-label={t("별점 {n}점", { n: c.rating })}>{"★".repeat(c.rating)}<span className="text-fg/20">{"★".repeat(5 - c.rating)}</span></p> : null}
         {c.comment && <p className="mt-1 text-[15px]">{c.comment}</p>}
         {c.creatorReply && (
           <div className="mt-3 rounded-[14px] bg-stone px-3 py-2 text-[14px]">

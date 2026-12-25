@@ -164,7 +164,7 @@ function Packaged({ slug }: { slug: string }) {
         ))}
       </ul>
       {d.total > d.items.length && <p className="mt-2 text-[13px] text-muted">{t("모두 {n}개 중 일부예요.", { n: d.total })}</p>}
-      <p className="mt-3 text-[12px] text-muted">{t("출처: {source}", { source: d.attribution })} · <a href={d.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">openfoodfacts.org</a></p>
+      <p className="mt-3 text-[13px] text-muted">{t("출처: {source}", { source: d.attribution })} · <a href={d.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">openfoodfacts.org</a></p>
     </section>
   );
 }
@@ -182,9 +182,9 @@ function Compare({ data }: { data?: PriceCompare }) {
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[15px] font-semibold">{p.title}</span>
               <span className="block text-[13px] text-muted">{p.seller.displayName} · {won(p.priceKrw)}{p.netGrams ? ` · ${p.netGrams}g` : ""}</span>
-              {cheapest !== undefined && p.unitPricePer100gKrw === cheapest && <span className="block text-[12px] font-bold text-olive dark:text-ok">{t("100g당 가장 싸요")}</span>}
+              {cheapest !== undefined && p.unitPricePer100gKrw === cheapest && <span className="block text-[13px] font-bold text-olive dark:text-ok">{t("100g당 가장 싸요")}</span>}
             </span>
-            <span className="text-right text-[15px] font-extrabold">{p.unitPricePer100gKrw !== undefined ? won(p.unitPricePer100gKrw) : "–"}<span className="block text-[12px] font-normal text-muted">{t("100g당")}</span></span>
+            <span className="text-right text-[15px] font-extrabold">{p.unitPricePer100gKrw !== undefined ? won(p.unitPricePer100gKrw) : "–"}<span className="block text-[13px] font-normal text-muted">{t("100g당")}</span></span>
           </Link>
         </li>
       ))}

@@ -182,14 +182,14 @@ export default function Home() {
         </View>
       ) : null}
 
-      {/* 분류 원: 고르면 코랄 주황 원 + 흰 아이콘 */}
+      {/* 분류 원: 고르면 호박 노랑 원 + 짙은 갈색 아이콘 */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.catRow}>
         {PRESETS.map((x) => {
           const on = preset === x.key;
           return (
             <Pressable key={x.key} onPress={() => setPreset(on && x.key !== "all" ? "all" : x.key)} accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={t(x.label)}
               style={({ pressed }) => [styles.cat, { opacity: pressed ? 0.8 : 1 }]}>
-              <View style={[styles.catCircle, { backgroundColor: on ? p.accent : p.surface }]}>
+              <View style={[styles.catCircle, { backgroundColor: on ? p.accent : p.surface2 }]}>
                 <Ionicons name={x.icon} size={24} color={on ? p.onAccent : p.gold} />
               </View>
               <Text variant="caption" color={on ? p.text : p.muted} numberOfLines={1} style={on ? { fontFamily: fonts.bold } : undefined}>{t(x.label)}</Text>
@@ -198,19 +198,7 @@ export default function Home() {
         })}
       </ScrollView>
 
-      {/* 인기 레시피: 넓은 카드(오늘의 추천이 맨 위) */}
-      {!filtered ? (
-        feed.loading && !today && !popular.length ? (
-          <Skeleton height={188} radius={26} />
-        ) : today || popular.length ? (
-          <View style={{ gap: 12 }}>
-            <SectionHead title={t("인기 레시피")} action={t("더보기")} onAction={() => router.push("/ranking")} />
-            {today ? <WideRecipeCard r={today} label={t("오늘의 추천")} /> : null}
-            {popular.filter((x) => x.id !== today?.id).map((x) => <WideRecipeCard key={x.id} r={x} />)}
-          </View>
-        ) : null
-      ) : null}
-
+      {/* 하던 요리가 있으면 가장 먼저 이어서 한다(DESIGN §20.5) */}
       {cont ? (
         <Pressable
           onPress={() => router.push({ pathname: "/cook/[id]", params: { id: String(cont.id), resume: "1" } })}
@@ -234,6 +222,19 @@ export default function Home() {
             <Ionicons name="play" size={20} color={p.onAccent} />
           </View>
         </Pressable>
+      ) : null}
+
+      {/* 인기 레시피: 넓은 카드(오늘의 추천이 맨 위) */}
+      {!filtered ? (
+        feed.loading && !today && !popular.length ? (
+          <Skeleton height={280} radius={24} />
+        ) : today || popular.length ? (
+          <View style={{ gap: 20 }}>
+            <SectionHead title={t("인기 레시피")} action={t("더보기")} onAction={() => router.push("/ranking")} />
+            {today ? <WideRecipeCard r={today} label={t("오늘의 추천")} /> : null}
+            {popular.filter((x) => x.id !== today?.id).map((x) => <WideRecipeCard key={x.id} r={x} />)}
+          </View>
+        ) : null
       ) : null}
 
       {batch ? (

@@ -23,8 +23,8 @@ export const TABS: TabDef[] = [
   { name: "me", label: tk("나"), icon: "person-outline", iconOn: "person" },
 ];
 /**
- * 떠 있는 탭(v9, DESIGN.md 18.3): 먹색 알약 막대(높이 64, 옅은 테두리) 안 5칸.
- * 고른 칸은 호박 노랑 알약으로 채우고 짙은 갈색 아이콘 + 굵은 글자, 나머지는 옅은 크림색.
+ * 떠 있는 탭(v9, DESIGN.md 18.3): 흰 알약 막대(높이 64, 옅은 테두리) 안 5칸.
+ * 고른 칸은 호박 노랑 알약으로 채우고 짙은 갈색 아이콘 + 굵은 글자, 나머지는 짙은 회갈색.
  */
 export const FloatingTabBar = memo(function FloatingTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
@@ -33,7 +33,7 @@ export const FloatingTabBar = memo(function FloatingTabBar({ state, emitter, nav
   const router = useRouter();
   return (
     <View pointerEvents="box-none" style={[styles.wrap, { bottom: insets.bottom + 12 }]}>
-      <View style={[styles.bar, floatingShadow, { backgroundColor: "#3a3429", borderColor: "rgba(236,225,209,0.18)" }]} accessibilityRole="tablist">
+      <View style={[styles.bar, floatingShadow, { backgroundColor: p.bg, borderColor: p.line }]} accessibilityRole="tablist">
         {TABS.map((tab) => {
           const i = state.routes.findIndex((r) => r.name === tab.name);
           const route = i >= 0 ? state.routes[i] : null;
@@ -61,7 +61,7 @@ export const FloatingTabBar = memo(function FloatingTabBar({ state, emitter, nav
             >
               <View>
                 <Ionicons name={focused ? tab.iconOn : tab.icon} size={23} color={fg} />
-                {badge ? <View style={[styles.badge, focused ? { backgroundColor: p.onAccent, borderColor: p.accent } : { backgroundColor: p.accent, borderColor: "#3a3429" }]} /> : null}
+                {badge ? <View style={[styles.badge, focused ? { backgroundColor: p.onAccent, borderColor: p.accent } : { backgroundColor: p.accent, borderColor: p.bg }]} /> : null}
               </View>
               <Text variant="caption" color={fg} maxFontSizeMultiplier={1.2} numberOfLines={1} adjustsFontSizeToFit style={[styles.label, focused && { fontFamily: fonts.bold }]}>
                 {t(tab.label)}
@@ -89,6 +89,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   item: { flex: 1, height: 52, minWidth: size.touchMin, paddingHorizontal: 2, borderRadius: r5.pill, alignItems: "center", justifyContent: "center", gap: 3 },
-  label: { fontSize: 11, lineHeight: 15 },
+  label: { fontSize: 12, lineHeight: 16 },
   badge: { position: "absolute", top: -2, right: -5, width: 10, height: 10, borderRadius: 5, borderWidth: 2 },
 });

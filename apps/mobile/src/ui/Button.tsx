@@ -13,7 +13,7 @@ type PrimaryProps = {
   /** (v6 호환용, v6.1에서는 쓰지 않음) */
   accent?: boolean;
   style?: StyleProp<ViewStyle>;
-  /** ink=v6 saffron 알약(기본), light=요리 모드의 밝은 알약 */
+  /** ink=v6 saffron 알약(기본), light=요리 모드의 짙은 알약 */
   tone?: "ink" | "light";
 };
 
@@ -22,7 +22,7 @@ export const PrimaryButton = memo(function PrimaryButton({ label, onPress, disab
   const p = usePalette();
   const light = tone === "light";
   const bg = light ? color.cookText : p.accent;
-  const fg = light ? color.ink : p.onAccent;
+  const fg = light ? color.cookBg : p.onAccent;
   return (
     <Pressable
       accessibilityRole="button"
@@ -58,8 +58,8 @@ export const SecondaryButton = memo(function SecondaryButton({ label, onPress, i
       onPress={onPress}
       style={({ pressed }) => [
         styles.secondary,
-        // fg를 직접 주는 곳은 요리 모드: 옅은 밝은 면
-        fg ? { backgroundColor: pressed ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.08)", borderWidth: 1, borderColor: "rgba(255,255,255,0.14)" } : glass(p, pressed),
+        // fg를 직접 주는 곳은 요리 모드: 옅은 크림 면
+        fg ? { backgroundColor: pressed ? "rgba(60,40,15,0.12)" : "rgba(60,40,15,0.05)", borderWidth: 1, borderColor: "rgba(60,40,15,0.24)" } : glass(p, pressed),
         { opacity: disabled ? 0.45 : 1 },
         !disabled && press(pressed, "md"),
         style,

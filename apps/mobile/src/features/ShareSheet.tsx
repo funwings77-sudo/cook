@@ -63,7 +63,7 @@ export function ShareSheet({ visible, onClose, url, title, text }: { visible: bo
               {it.icon ? (
                 <Ionicons name={it.icon} size={22} color={p.text} />
               ) : (
-                <Text variant="h2" color={it.light ? "#111111" : p.text} style={{ fontFamily: fonts.heavy, fontSize: 22 }}>
+                <Text variant="h2" color={it.light ? p.bg : p.text} style={{ fontFamily: fonts.heavy, fontSize: 22 }}>
                   {it.glyph}
                 </Text>
               )}

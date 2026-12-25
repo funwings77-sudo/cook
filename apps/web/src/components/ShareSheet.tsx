@@ -93,11 +93,11 @@ export function ShareSheet({ open, onClose, target, onToast }: { open: boolean; 
   }
 
   const items: { key: string; label: string; glyph: string; bg: string; fg: string; onPress: () => void }[] = [
-    { key: "x", label: "X", glyph: "X", bg: "#f6efe9", fg: "#111111", onPress: () => openWindow(`https://x.com/intent/post?text=${enc(text)}&url=${enc(target.url)}`) },
-    { key: "meta", label: "Facebook", glyph: "f", bg: "#2e2520", fg: "#f6efe9", onPress: () => openWindow(`https://www.facebook.com/sharer/sharer.php?u=${enc(target.url)}`) },
-    { key: "kakao", label: t("카카오톡"), glyph: "K", bg: "#2e2520", fg: "#f6efe9", onPress: () => void kakao() },
-    { key: "line", label: "LINE", glyph: "L", bg: "#2e2520", fg: "#f6efe9", onPress: () => openWindow(`https://social-plugins.line.me/lineit/share?url=${enc(target.url)}&text=${enc(text)}`) },
-    { key: "ig", label: "Instagram", glyph: "I", bg: "#2e2520", fg: "#f6efe9", onPress: () => void nativeOr(t("링크를 복사했어요. 인스타그램 스토리나 DM에 붙여 넣어 주세요.")) },
+    { key: "x", label: "X", glyph: "X", bg: "#1f1810", fg: "#ffffff", onPress: () => openWindow(`https://x.com/intent/post?text=${enc(text)}&url=${enc(target.url)}`) },
+    { key: "meta", label: "Facebook", glyph: "f", bg: "#f4ede2", fg: "#1f1810", onPress: () => openWindow(`https://www.facebook.com/sharer/sharer.php?u=${enc(target.url)}`) },
+    { key: "kakao", label: t("카카오톡"), glyph: "K", bg: "#f4ede2", fg: "#1f1810", onPress: () => void kakao() },
+    { key: "line", label: "LINE", glyph: "L", bg: "#f4ede2", fg: "#1f1810", onPress: () => openWindow(`https://social-plugins.line.me/lineit/share?url=${enc(target.url)}&text=${enc(text)}`) },
+    { key: "ig", label: "Instagram", glyph: "I", bg: "#f4ede2", fg: "#1f1810", onPress: () => void nativeOr(t("링크를 복사했어요. 인스타그램 스토리나 DM에 붙여 넣어 주세요.")) },
   ];
 
   return (

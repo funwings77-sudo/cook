@@ -3,7 +3,7 @@ import type { CookingMethod } from "./v6";
 
 /**
  * 사진이 없는 레시피의 그림 표지(DESIGN §12.4). 사진을 지어내지 않고, 요리 이름·종류로 고른 음식 그림 1개 +
- * 레시피마다 조금씩 다른 따뜻한 어두운 그라데이션(같은 레시피는 늘 같은 색)으로 빈 칸을 채운다.
+ * 레시피마다 조금씩 다른 따뜻한 밝은 그라데이션(같은 레시피는 늘 같은 색)으로 빈 칸을 채운다.
  * 웹·앱이 같은 규칙을 쓴다.
  */
 export interface DishInfo {
@@ -97,7 +97,6 @@ const BY_COURSE: Partial<Record<Course, string>> = {
 const BY_METHOD: Partial<Record<CookingMethod, string>> = { GRILL: "🍖", FRY: "🍤", STEAM: "🥟", BOIL: "🍲", STIR_FRY: "🥘" };
 const BY_CATEGORY: Record<Category, string> = { COOKING: "🍲", BAKING: "🥐", FERMENTATION: "🫙" };
 
-/** 따뜻한 어두운 색 쌍(앱 바탕 #1a1411과 어울리게: 밤색 · 구운 주황 · 올리브 · 팥 · 꿀) */
 /** 작게 곁들이는 재료 그림(이름에 든 것, 두 글자 이상이거나 헷갈리지 않는 것만) */
 const ACCENTS: [string[], string][] = [
   [["연어", "참치", "고등어", "대구", "방어", "도미", "갈치", "멸치", "정어리", "꽁치", "은어", "청어", "삼치", "생선"], "🐟"],
@@ -112,19 +111,20 @@ const ACCENTS: [string[], string][] = [
   [["매실", "자두", "체리", "앵두"], "🍒"], [["꿀"], "🍯"], [["미역", "다시마", "해초", "파래", "매생이"], "🌿"], [["떡"], "🍡"], [["깨", "참깨", "들깨"], "🌾"],
 ];
 
+/** 따뜻한 밝은 색 쌍(흰 바탕과 어울리게: 버터 · 구운 살구 · 올리브 · 팥 · 꿀) */
 const TONES: [string, string][] = [
-  ["#5a2e1a", "#211410"],
-  ["#6b3d14", "#24170c"],
-  ["#5e231b", "#22100d"],
-  ["#4d3a1c", "#1d160c"],
-  ["#3f3a1d", "#18160b"],
-  ["#553024", "#20130f"],
-  ["#62421f", "#241a0f"],
-  ["#4a2a33", "#1c1013"],
-  ["#2f3b2a", "#121810"],
-  ["#5b3a2e", "#22150f"],
-  ["#40342a", "#191410"],
-  ["#6a4a24", "#271b0d"],
+  ["#fff1d6", "#f6d6a0"],
+  ["#ffeccb", "#f3cc8e"],
+  ["#ffe6dc", "#f6c0a8"],
+  ["#fbf0d9", "#ecd3a2"],
+  ["#f6f3d6", "#dfdba0"],
+  ["#ffeadb", "#f3c8a6"],
+  ["#fff0cf", "#f2d08c"],
+  ["#fde9ec", "#f0c2ca"],
+  ["#edf5e3", "#c9dfb4"],
+  ["#fdebdf", "#efcab2"],
+  ["#f8efe3", "#e4d0b6"],
+  ["#fff2d2", "#f0cf90"],
 ];
 
 function hash(s: string): number {
@@ -153,9 +153,9 @@ export function dishArt(d: DishInfo): DishArt {
 /** 바탕 무늬(아주 옅게) — 웹·앱 backgroundImage 에 그라데이션 앞에 붙인다. 0 이면 빈 문자열 */
 export function dishPattern(pattern: number): string {
   switch (pattern) {
-    case 1: return "radial-gradient(circle, rgba(255,228,196,0.07) 1.4px, transparent 1.6px) 0 0 / 16px 16px";
-    case 2: return "repeating-linear-gradient(135deg, rgba(255,228,196,0.05) 0px, rgba(255,228,196,0.05) 2px, transparent 2px, transparent 13px)";
-    case 3: return "repeating-radial-gradient(circle at 50% 46%, rgba(255,228,196,0.06) 0px, rgba(255,228,196,0.06) 1px, transparent 1px, transparent 19px)";
+    case 1: return "radial-gradient(circle, rgba(150,90,20,0.08) 1.4px, transparent 1.6px) 0 0 / 16px 16px";
+    case 2: return "repeating-linear-gradient(135deg, rgba(150,90,20,0.05) 0px, rgba(150,90,20,0.05) 2px, transparent 2px, transparent 13px)";
+    case 3: return "repeating-radial-gradient(circle at 50% 46%, rgba(150,90,20,0.07) 0px, rgba(150,90,20,0.07) 1px, transparent 1px, transparent 19px)";
     default: return "";
   }
 }
@@ -165,3 +165,26 @@ export const ACCENT_SPOTS: { left: string; top: string; rotate: string }[] = [
   { left: "22%", top: "64%", rotate: "-12deg" },
   { left: "72%", top: "24%", rotate: "10deg" },
 ];
+
+/** 재료 이름 → 그림(DESIGN §20.4). 글을 다 읽지 않아도 무엇인지 알게 하는 장식이라 화면 낭독에서는 숨긴다. 양념처럼 헷갈리는 것을 앞에 둔다. */
+const PANTRY: [string[], string][] = [
+  [["식초", "간장", "액젓", "식용유", "참기름", "들기름", "올리브유", "올리브오일", "오일", "기름", "맛술", "미림", "청주"], "🍶"],
+  [["밀가루", "박력분", "강력분", "중력분", "쌀가루", "전분", "오트", "귀리"], "🌾"],
+  [["소금", "후추", "후춧", "설탕", "슈가", "가루", "조미료", "시나몬", "계피", "이스트", "베이킹"], "🧂"],
+  [["고추장", "된장", "쌈장", "소스", "케첩", "마요", "머스터드"], "🥣"],
+  [["버터", "마가린"], "🧈"], [["우유", "생크림", "크림", "요거트", "요구르트"], "🥛"], [["빵", "바게트"], "🍞"],
+  [["국수", "소면", "우동", "라면", "당면"], "🍜"], [["파스타", "스파게티", "펜네"], "🍝"],
+  [["달걀", "계란", "노른자", "흰자"], "🥚"], [["버섯"], "🍄"], [["고구마"], "🍠"], [["호박"], "🎃"], [["피망", "파프리카"], "🫑"],
+  [["대파", "쪽파", "실파", "양파", "부추"], "🧅"], [["생강"], "🫚"], [["아보카도"], "🥑"], [["바나나"], "🍌"], [["파인애플"], "🍍"], [["블루베리"], "🫐"],
+  [["초콜릿", "초코", "코코아"], "🍫"], [["커피"], "☕"], [["육수", "국물"], "🍲"], [["얼음"], "🧊"], [["와인"], "🍷"], [["레몬", "라임"], "🍋"],
+  [["허브", "바질", "파슬리", "로즈마리", "민트", "고수", "월계수"], "🌿"], [["김치"], "🥬"],
+];
+export function ingredientEmoji(name: string): string {
+  const n = name.replace(/\s+/g, "");
+  if (n === "물" || n === "생수" || n === "뜨거운물" || n === "찬물") return "💧";
+  if (n === "파") return "🧅";
+  if (n === "무") return "🥬";
+  for (const [ws, e] of PANTRY) if (ws.some((w) => n.includes(w))) return e;
+  for (const [ws, e] of ACCENTS) if (ws.some((w) => n.includes(w))) return e;
+  return "🥄";
+}

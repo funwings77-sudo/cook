@@ -74,7 +74,7 @@ export default function RootLayout() {
       .finally(() => setReady(true));
   }, []);
 
-  // v6.1: 시스템 설정과 상관없이 늘 따뜻한 갈색 식탁(DESIGN.md 12.1)
+  // v6.1: 시스템 설정과 상관없이 늘 흰 바탕(DESIGN.md 20장)
   const bg = ember.bg;
   useEffect(() => {
     SystemUI.setBackgroundColorAsync(bg).catch(() => undefined);
@@ -109,14 +109,14 @@ function App({ bg }: { bg: string }) {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
         <Stack key={loc ?? "init"} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: bg } }}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: "fade" }} />
           <Stack.Screen name="recipe/[id]" />
           <Stack.Screen
             name="cook/[id]"
-            options={{ gestureEnabled: false, animation: "fade", contentStyle: { backgroundColor: color.cookBg }, statusBarStyle: "light" }}
+            options={{ gestureEnabled: false, animation: "fade", contentStyle: { backgroundColor: color.cookBg }, statusBarStyle: "dark" }}
           />
           <Stack.Screen name="paywall" options={{ presentation: "modal" }} />
           <Stack.Screen name="login" options={{ presentation: "modal" }} />
@@ -124,7 +124,7 @@ function App({ bg }: { bg: string }) {
           <Stack.Screen name="delete-account" options={{ presentation: "modal" }} />
           <Stack.Screen name="batch/new" options={{ presentation: "modal" }} />
           <Stack.Screen name="checkout-result" options={{ gestureEnabled: false, animation: "fade" }} />
-          <Stack.Screen name="classes/[id]/lesson/[lessonId]" options={{ contentStyle: { backgroundColor: color.cookBg }, statusBarStyle: "light" }} />
+          <Stack.Screen name="classes/[id]/lesson/[lessonId]" options={{ contentStyle: { backgroundColor: color.cookBg }, statusBarStyle: "dark" }} />
           <Stack.Screen name="shorts" options={{ animation: "fade", contentStyle: { backgroundColor: "#000" }, statusBarStyle: "light" }} />
           <Stack.Screen name="community/ask" options={{ presentation: "modal" }} />
           <Stack.Screen name="my-recipes/import" options={{ presentation: "modal" }} />

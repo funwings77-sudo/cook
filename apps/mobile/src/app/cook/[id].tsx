@@ -38,7 +38,7 @@ export default function CookScreen() {
   if (!r) {
     return (
       <View style={[styles.root, { paddingTop: insets.top + 16, paddingHorizontal: space.screenX, gap: 12 }]}>
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
         <ExitButton onPress={() => router.back()} />
         {res.loading ? <Skeleton height={200} /> : <ErrorState error={res.error} onRetry={res.reload} />}
       </View>
@@ -47,7 +47,7 @@ export default function CookScreen() {
   if (r.locked) {
     return (
       <View style={[styles.root, { paddingTop: insets.top + 16, paddingHorizontal: space.screenX, gap: 16 }]}>
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
         <ExitButton onPress={() => router.back()} />
         <Text variant="title" color={color.cookText}>
           {t("이 레시피는 잠겨 있어요")}
@@ -250,7 +250,7 @@ function CookMode({ r }: { r: RecipeDetail }) {
   if (finished) {
     return (
       <>
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
         <Completion r={r} />
       </>
     );
@@ -264,7 +264,7 @@ function CookMode({ r }: { r: RecipeDetail }) {
 
   return (
     <View style={[styles.root, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 12 }]}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       {/* 진행 조각 */}
       <View style={styles.topRow}>
         <ExitButton onPress={confirmExit} />
@@ -483,7 +483,7 @@ function formatDur(sec: number) {
 }
 
 const styles = StyleSheet.create({
-  visual: { width: "100%", aspectRatio: 16 / 9, borderRadius: 22, overflow: "hidden", marginBottom: 20, backgroundColor: "#241c18" },
+  visual: { width: "100%", aspectRatio: 16 / 9, borderRadius: 22, overflow: "hidden", marginBottom: 20, backgroundColor: color.cookCard },
   visualTag: { position: "absolute", left: 8, bottom: 8, backgroundColor: "rgba(0,0,0,0.55)", borderRadius: 999, paddingHorizontal: 12, paddingVertical: 4 },
   root: { flex: 1, backgroundColor: color.cookBg },
   topRow: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: space.screenX - 4 },
@@ -492,7 +492,7 @@ const styles = StyleSheet.create({
   segment: { flex: 1, height: 6, borderRadius: 3 },
   timers: { paddingHorizontal: space.screenX, paddingTop: 8, gap: 8 },
   body: { padding: space.screenX, gap: 20, paddingTop: 24 },
-  safety: { flexDirection: "row", gap: 10, alignItems: "flex-start", backgroundColor: "#2a1712", borderLeftWidth: 4, borderLeftColor: color.tomato, borderRadius: radius.small, padding: 12 },
+  safety: { flexDirection: "row", gap: 10, alignItems: "flex-start", backgroundColor: "#fdebe6", borderLeftWidth: 4, borderLeftColor: color.tomato, borderRadius: radius.small, padding: 12 },
   dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: color.tomato, marginTop: 7 },
   guard: { gap: 16, paddingTop: 12 },
   needs: { borderWidth: 1, borderColor: color.cookLine, borderRadius: radius.card, padding: 16, gap: 4 },

@@ -135,7 +135,7 @@ function Progress({ classId, p, onIssued }: { classId: number; p: NonNullable<Cl
         </div>
       )}
       {notEligible ? <p role="alert" className="mt-2 text-[15px] font-semibold">{remain.length ? t("아직 조금 남았어요 — {items}를 끝내면 받을 수 있어요.", { items: remain.join(", ") }) : f.remaining ? t("아직 조금 남았어요 — {n}개를 끝내면 받을 수 있어요.", { n: f.remaining }) : t("아직 조금 남았어요를 끝내면 받을 수 있어요.")}</p> : <ActionError className="mt-2" error={err} />}
-      <p className="mt-2 text-[12px] text-muted">{t("수료 확인서는 솥담 확인서이며 국가·민간 공인 자격이 아니에요.")}</p>
+      <p className="mt-2 text-[13px] text-muted">{t("수료 확인서는 솥담 확인서이며 국가·민간 공인 자격이 아니에요.")}</p>
     </section>
   );
 }

@@ -125,7 +125,7 @@ function ReviewRow({ r }: { r: ProductReview }) {
   return (
     <View style={[styles.card, glass(p)]}>
       <View style={styles.row}>
-        <Text variant="caption" color="#d79a1a">
+        <Text variant="caption" color="#b86a00">
           {"★".repeat(r.rating)}
           <Text variant="caption" color={p.line}>
             {"★".repeat(5 - r.rating)}

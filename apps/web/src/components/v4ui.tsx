@@ -12,14 +12,14 @@ import { dateText } from "@/lib/format";
 
 /** '광고' 표기(표시광고법). 판촉 쿠폰·협찬 레시피·광고 자리에서 빼지 않는다. */
 export function AdLabel({ className = "" }: { className?: string }) {
-  return <span className={`inline-flex items-center rounded-full border border-line bg-paper px-2 text-[12px] font-bold leading-5 text-fg ${className}`}>{t("광고")}</span>;
+  return <span className={`inline-flex items-center rounded-full border border-line bg-paper px-2 text-[13px] font-bold leading-5 text-fg ${className}`}>{t("광고")}</span>;
 }
 
 /** 협찬 레시피 표시: "광고 · {브랜드} 협찬" */
 export function SponsorBadge({ sponsor, className = "", overlay }: { sponsor?: SponsorLabel | null; className?: string; overlay?: boolean }) {
   if (!sponsor) return null;
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-bold ${overlay ? "on-photo" : "border border-line text-fg"} ${className}`}>
+    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[13px] font-bold ${overlay ? "on-photo" : "border border-line text-fg"} ${className}`}>
       {t("광고")} · {t("{brand} 협찬", { brand: sponsor.brand === "브랜드" ? t("브랜드") : sponsor.brand })}
     </span>
   );
@@ -27,7 +27,7 @@ export function SponsorBadge({ sponsor, className = "", overlay }: { sponsor?: S
 
 /** 체험단 표시(무상 제공 고지) */
 export function TesterBadge({ className = "" }: { className?: string }) {
-  return <span className={`inline-flex items-center rounded-full bg-tile-butter px-2 text-[12px] font-bold leading-5 text-fg ${className}`}>{t("체험단")}</span>;
+  return <span className={`inline-flex items-center rounded-full bg-tile-butter px-2 text-[13px] font-bold leading-5 text-fg ${className}`}>{t("체험단")}</span>;
 }
 
 /** 별점 표시(읽기 전용) */
@@ -77,7 +77,7 @@ export function Countdown({ to, className = "" }: { to: string; className?: stri
 /** 작은 행 단위 상태 줄(목록 상단 상태 문구용) */
 export function StatusPill({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "ok" | "dark" }) {
   const cls = tone === "ok" ? "bg-olive text-white" : tone === "dark" ? "bg-sage text-on-sage" : "bg-stone text-fg";
-  return <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[12px] font-bold ${cls}`}>{children}</span>;
+  return <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[13px] font-bold ${cls}`}>{children}</span>;
 }
 
 /**
@@ -168,7 +168,7 @@ export function useCouponPicker(lines: { productId: number; qty: number }[], ena
               <input type="checkbox" checked={valid.includes(c.id)} onChange={() => toggle(c)} className="h-5 w-5 accent-olive" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[14px] font-semibold">{c.promotion.title}</span>
-                <span className="block text-[12px] text-muted">{c.promotion.product.title} · {t("{date}까지", { date: dateText(c.expiresAt) })}</span>
+                <span className="block text-[13px] text-muted">{c.promotion.product.title} · {t("{date}까지", { date: dateText(c.expiresAt) })}</span>
               </span>
               <span className="text-[14px] font-bold">−{won(c.promotion.discountKrw)}</span>
             </label>

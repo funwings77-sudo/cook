@@ -191,7 +191,7 @@ export function SearchClient() {
       </Link>
 
       <div className="mt-2 grid grid-cols-4 gap-2">
-        <Link href="/kitchen/cook-now" className="glass flex min-h-24 flex-col items-center justify-center gap-2 rounded-[18px] border p-3 text-[15px] font-bold">
+        <Link href="/kitchen/cook-now" className="glass flex min-h-24 flex-col items-center justify-center gap-2 rounded-[18px] border p-2 text-center text-[15px] font-bold">
           <FridgeIcon size={28} className="text-sage" />{t("가진 재료로")}
         </Link>
         <BigTile on={mode === "country"} onClick={() => pickMode("country")} icon={<span className="text-2xl" aria-hidden>🌏</span>} label={t("나라로")} />
@@ -349,7 +349,7 @@ export function SearchClient() {
 function BigTile({ on, onClick, icon, label }: { on: boolean; onClick: () => void; icon: React.ReactNode; label: string }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={on}
-      className={`flex min-h-24 flex-col items-center justify-center gap-2 rounded-[18px] border p-3 text-[15px] font-bold ${on ? "accent-soft" : "glass"}`}>
+      className={`flex min-h-24 flex-col items-center justify-center gap-2 rounded-[18px] border p-2 text-center text-[15px] font-bold ${on ? "accent-soft" : "glass"}`}>
       {icon}{label}
     </button>
   );

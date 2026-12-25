@@ -95,6 +95,9 @@ export function HomeClient() {
         {HOME_CATS.map((c) => <CatCircle key={c.key} label={t(c.label)} Icon={c.Icon} selected={catKey === c.key} onClick={() => setCatKey(catKey === c.key ? null : c.key)} />)}
       </div>
 
+      {/* 하던 요리가 있으면 가장 먼저 이어서 한다(DESIGN §20.5) */}
+      <ContinueCard feed={feed.data} local={local} />
+
       {cat ? (
         <section aria-labelledby="home-picks">
           <SectionTitle action={<MoreLink href={cat.more} />}><span id="home-picks">{t("{label} 추천", { label: t(cat.label) })}</span></SectionTitle>
@@ -106,10 +109,10 @@ export function HomeClient() {
       ) : (
         <section aria-labelledby="home-popular">
           <SectionTitle action={<MoreLink href="/ranking" />}><span id="home-popular">{t("인기 레시피")}</span></SectionTitle>
-          {loading ? <div className="space-y-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-[188px] w-full rounded-[24px]" />)}</div> :
+          {loading ? <div className="space-y-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="aspect-[4/3] w-full rounded-[24px]" />)}</div> :
             feed.error ? <ErrorState error={feed.error} onRetry={feed.reload} compact /> :
             !featured && !popular.length ? <EmptyState title={t("인기 레시피를 모으고 있어요")} /> :
-            <div className="space-y-3">
+            <div className="space-y-6">
               {featured && <WideRecipeCard r={featured} eager label={t("오늘의 추천")} />}
               {popular.map((r) => <WideRecipeCard key={r.id} r={r} />)}
             </div>}
@@ -117,7 +120,6 @@ export function HomeClient() {
       )}
 
       <TeamBanner />
-      <ContinueCard feed={feed.data} local={local} />
 
       {!cat && (
         <>
@@ -142,14 +144,14 @@ export function HomeClient() {
   );
 }
 
-/** 분류 원(DESIGN §18.4): 56px 먹색 원 안 호박색 아이콘 + 아래 글자. 고르면 호박 노랑 원 + 짙은 갈색 아이콘 */
+/** 분류 원(DESIGN §18.4): 56px 크림색 원 안 갈색 아이콘 + 아래 글자. 고르면 호박 노랑 원 + 짙은 갈색 아이콘 */
 function CatCircle({ label, Icon, selected, onClick }: { label: string; Icon: HomeCat["Icon"]; selected: boolean; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={selected} className="sd-press-sm flex w-[74px] shrink-0 flex-col items-center gap-2 py-1">
-      <span className={`flex h-14 w-14 items-center justify-center rounded-full ${selected ? "bg-sd-brand-solid text-sd-fg-on-brand" : "bg-[var(--sd-color-bg-layer-floating)] text-[var(--gold)]"}`}>
+      <span className={`flex h-14 w-14 items-center justify-center rounded-full ${selected ? "bg-sd-brand-solid text-sd-fg-on-brand" : "bg-[var(--sd-color-bg-neutral-weak)] text-[var(--gold)]"}`}>
         <Icon size={24} strokeWidth={1.9} />
       </span>
-      <span className={`max-w-full truncate text-[13px] tracking-[-0.02em] ${selected ? "font-bold text-fg" : "font-medium text-muted"}`}>{label}</span>
+      <span className={`max-w-full truncate text-[14px] tracking-[-0.02em] ${selected ? "font-bold text-fg" : "font-medium text-muted"}`}>{label}</span>
     </button>
   );
 }
