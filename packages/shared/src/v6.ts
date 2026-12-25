@@ -78,7 +78,7 @@ export interface PublicImportStatus {
 /** 요리 모드 '두 언어로 보기·읽어 주기': 단계·준비물을 한 언어로. steps·needs는 본문과 같은 순서·같은 수(needs가 비면 그 단계 준비물은 짝이 없음) */
 export interface RecipeText {
   lang: string;
-  source: "CONTENT" | "AI"; // CONTENT: 저장된 한국어 본문 · AI: AI 번역(화면에 'AI 번역' 표시)
+  source: "CONTENT" | "AI" | "ORIGINAL"; // CONTENT: 저장된 한국어 본문 · AI: AI 번역(화면에 'AI 번역' 표시) · ORIGINAL: 레시피에 든 원문(originalText — 서버는 주지 않는다)
   title: string;
   steps: { text: string; needs: string[]; timerLabel?: string | null }[];
   // 레시피 화면 전체 번역(예전 저장본에는 없을 수 있다) — 재료는 본문과 같은 순서·같은 수
@@ -122,6 +122,27 @@ const COUNTRY_LANG: Record<string, string> = {
 };
 export function countryLanguage(country: string | null | undefined, originalLanguage?: string | null): string {
   return COUNTRY_LANG[(country ?? "").toUpperCase()] ?? originalLanguage ?? "ko";
+}
+
+/**
+ * 원문 단계가 우리 단계와 한 칸도 밀리지 않고 짝이 맞는 자료(주소 앞부분). 2026-12-25 에 낱말 짝으로 전부 재어 확인했다.
+ * 단계 수만 같다고 넣지 않는다: USDA · HowToCook 일부는 수가 같아도 내용이 밀려 있어 엉뚱한 원문이 나온다.
+ */
+const ALIGNED_SOURCES = ["pub-jp-maff-", "pub-jp-mafftrad-", "pub-wb-", "pub-wd-based-", "pub-us-nhlbi-", "pub-doc-cn-2-"];
+/** 위 자료 가운데 수는 같지만 짝이 밀린 것 */
+const MISALIGNED = new Set(["pub-wd-based-pumpkin-flatbread", "pub-wd-based-apple-chicken"]);
+
+/** 원문 한 단계에서 화면에 필요 없는 표시(앞 번호 · 마크다운 · 태그)를 뗀다 */
+const cleanOriginal = (s: string) => s.replace(/<\/?[a-z][^>]*>/gi, " ").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*\*|`/g, "")
+  .replace(/^\s*\d{1,2}[.．、)]\s+/, "").replace(/\s+/g, " ").trim();
+
+/** 번역 없이 원문을 요리하기 단계 글로 쓸 수 있으면 그 글. 말이 다르거나 단계의 짝이 확실하지 않으면 undefined */
+export function originalText(r: { slug: string; steps: unknown[]; original?: RecipeOriginal | null; locked?: boolean }, lang: string): RecipeText | undefined {
+  const o = r.original;
+  if (!o || r.locked || o.language !== lang || !o.steps?.length || o.steps.length !== r.steps.length) return undefined;
+  if (MISALIGNED.has(r.slug) || !ALIGNED_SOURCES.some((p) => r.slug.startsWith(p))) return undefined;
+  const steps = o.steps.map((s) => ({ text: cleanOriginal(s), needs: [] }));
+  return steps.every((s) => s.text) ? { lang, source: "ORIGINAL", title: o.title, steps } : undefined;
 }
 
 type Tr = (key: string, vars?: Record<string, string | number>) => string;

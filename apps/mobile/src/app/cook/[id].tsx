@@ -7,7 +7,7 @@ import * as Speech from "expo-speech";
 import { StatusBar } from "expo-status-bar";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { LOCALES, color, countryLanguage, doneCaption, getLocale, intlLocale, isAppLocale, safetyLabel, cardText, cookAmount, cookPlace, cookPlan, sentencesOf, t, type RecipeDetail, type RecipeText, type SafetyTag } from "@sotdam/shared";
+import { LOCALES, color, countryLanguage, doneCaption, getLocale, intlLocale, isAppLocale, originalText, safetyLabel, cardText, cookAmount, cookPlace, cookPlan, sentencesOf, t, type RecipeDetail, type RecipeText, type SafetyTag } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { track } from "@/lib/events";
 import { haptic } from "@/lib/haptics";
@@ -80,7 +80,10 @@ function CookMode({ r }: { r: RecipeDetail }) {
   // 두 언어로 보기(2026-12-07 사용자 요청): 고른 화면 언어 + 요리 나라 말. 한국어는 본문 그대로, 다른 말은 서버의 AI 번역(저장본)
   const uiLang = getLocale();
   const homeLang = countryLanguage(r.country, r.original?.language);
-  const [texts, setTexts] = useState<Record<string, RecipeText | "error">>({});
+  const homeOriginal = useMemo(() => originalText(r, homeLang), [r, homeLang]);
+  const [texts, setTexts] = useState<Record<string, RecipeText | "error">>(() => (homeOriginal ? { [homeLang]: homeOriginal } : {}));
+  const sourceOf = (l: string) => { const x = texts[l]; return x && x !== "error" ? x.source : undefined; };
+  const homeReady = homeLang !== uiLang && (homeLang === "ko" || !!sourceOf(homeLang)); // 요리 나라 말 글이 있을 때만 고르게 한다
   // 한 화면에 한 동작: 재료 재기 → 손질 → 양념 → 조리(DESIGN §22). 단계 글은 그대로 두고 화면에서만 나눈다
   const uiTx = texts[uiLang];
   const cards = useMemo(() => cookPlan(r, {
@@ -160,10 +163,10 @@ function CookMode({ r }: { r: RecipeDetail }) {
   useEffect(() => {
     if (r.locked) return;
     for (const l of new Set([uiLang, homeLang])) {
-      if (l === "ko") continue;
-      api.recipes.text(r.id, l).then((x) => setTexts((m) => ({ ...m, [l]: x })), () => setTexts((m) => ({ ...m, [l]: "error" })));
+      if (l === "ko" || (l !== uiLang && homeOriginal)) continue; // 요리 나라 말은 원문이 있으면 번역을 부르지 않는다
+      api.recipes.text(r.id, l).then((x) => setTexts((m) => ({ ...m, [l]: x })), () => setTexts((m) => (m[l] ? m : { ...m, [l]: "error" })));
     }
-  }, [r.id, r.locked, uiLang, homeLang]);
+  }, [r.id, r.locked, uiLang, homeLang, homeOriginal]);
   const stepIn = (l: string, i: number): { text: string; needs: string[] } | undefined => {
     const c = cards[i];
     if (!c) return undefined;
@@ -285,6 +288,10 @@ function CookMode({ r }: { r: RecipeDetail }) {
   // 크게: 화면 언어(번역이 아직 없으면 한국어 본문) · 작게: 요리 나라 말(화면 언어와 다를 때)
   const uiText = stepIn(uiLang, step);
   const primary = uiText ? { lang: uiLang, ...uiText } : { lang: "ko", text: s.text, needs: s.needs };
+  // 안내는 고른 화면 언어의 글이 없을 때만(요리 나라 말은 없으면 조용히 뺀다). AI 번역을 보여 줄 때는 꼭 밝힌다
+  const langNote = texts[uiLang] === "error" ? t("{lang} 글을 불러오지 못했어요. 한국어로만 보여 드려요.", { lang: langName(uiLang) })
+    : uiLang !== "ko" && !texts[uiLang] ? t("다른 언어 글을 준비하는 중이에요…")
+    : [uiLang, homeLang].some((l) => sourceOf(l) === "AI") ? t("한국어가 아닌 글은 AI 번역이에요.") : null;
   const homeText = homeLang !== primary.lang ? stepIn(homeLang, step) : undefined;
   const secondary = homeText ? { lang: homeLang, ...homeText } : undefined;
 
@@ -388,17 +395,13 @@ function CookMode({ r }: { r: RecipeDetail }) {
               {secondary ? (
                 <View style={styles.second}>
                   <Text variant="caption" color={color.cookMuted}>
-                    {langName(secondary.lang)}{secondary.lang === homeLang ? " · " + t("요리 나라 말") : ""}
+                    {langName(secondary.lang)}{secondary.lang === homeLang ? " · " + t("요리 나라 말") : ""}{sourceOf(secondary.lang) === "ORIGINAL" ? " · " + t("원문") : ""}
                   </Text>
                   <Text variant="bodyBold" color={color.cookMuted}>{secondary.text}</Text>
                 </View>
               ) : null}
-              {(uiLang !== "ko" || homeLang !== "ko") && card.kind === "STEP" ? (
-                <Text variant="caption" color={color.cookMuted} style={{ marginTop: space.unit }}>
-                  {[uiLang, homeLang].some((l) => texts[l] === "error") ? t("{lang} 글을 불러오지 못했어요. 한국어로만 보여 드려요.", { lang: [uiLang, homeLang].filter((l) => texts[l] === "error").map(langName).join(" · ") })
-                    : [uiLang, homeLang].some((l) => l !== "ko" && !texts[l]) ? t("다른 언어 글을 준비하는 중이에요…")
-                    : t("한국어가 아닌 글은 AI 번역이에요.")}
-                </Text>
+              {langNote && !r.locked && card.kind === "STEP" ? (
+                <Text variant="caption" color={color.cookMuted} style={{ marginTop: space.unit }}>{langNote}</Text>
               ) : null}
             </FadeIn>
 
@@ -428,7 +431,7 @@ function CookMode({ r }: { r: RecipeDetail }) {
               </View>
             ) : null}
 
-            {homeLang !== uiLang ? (
+            {homeReady ? (
               <View style={styles.voiceLangs} accessibilityRole="radiogroup" accessibilityLabel={t("읽는 언어")}>
                 <Text variant="caption" color={color.cookMuted}>{t("읽는 언어")}</Text>
                 {([["ui", uiLang], ["home", homeLang]] as const).map(([k, l]) => (
