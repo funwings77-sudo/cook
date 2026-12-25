@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, View, useWindowDimensions } from "react-native";
 import { Image } from "expo-image";
 import { STEP_ACTION_LABEL, HEATED_ARTS, color, sceneSpots, t, type ScenePanel, type StepScene } from "@sotdam/shared";
 import { Text } from "./Text";
@@ -16,7 +16,7 @@ export function StepScenePanels({ scene }: { scene: StepScene }) {
     <View style={styles.row} accessible accessibilityRole="image" accessibilityLabel={t("단계 그림: {list}", { list: scene.panels.map((x) => STEP_ACTION_LABEL[x.action]).join(" → ") })}>
       {scene.panels.map((x, i) => (
         <View key={i} style={styles.panel}>
-          <Art panel={x} heat={scene.heat ?? 2} />
+          <Art panel={x} heat={scene.heat ?? 2} count={scene.panels.length} />
           <View style={styles.label}>
             {many ? (
               <View style={styles.num}>
@@ -33,22 +33,30 @@ export function StepScenePanels({ scene }: { scene: StepScene }) {
   );
 }
 
-function Art({ panel, heat }: { panel: ScenePanel; heat: 1 | 2 | 3 }) {
-  const [w, setW] = useState(0);
+/** 그림 한 칸의 최대 크기. 화면이 짧은 휴대폰에서는 더 줄여 재료가 첫 화면에 보이게 한다 */
+const ART_MAX = 230;
+
+function Art({ panel, heat, count }: { panel: ScenePanel; heat: 1 | 2 | 3; count: number }) {
+  const { width, height } = useWindowDimensions();
+  const [room, setRoom] = useState(0); // 칸의 실제 폭(재기 전에는 화면 폭으로 어림)
+  // 정사각형을 숫자로 정한다: maxWidth + aspectRatio 는 높이가 줄지 않아 빈칸이 생기고 재료 그림이 어긋난다
+  const w = Math.round(Math.min(ART_MAX, height * 0.25, room || (width - 40) / count - 14));
   return (
-    <View style={styles.art} onLayout={(e) => setW(e.nativeEvent.layout.width)}>
-      <Image source={sceneImages[HEATED_ARTS.includes(panel.art) ? `${panel.art}-${heat}` : panel.art]} style={StyleSheet.absoluteFill} contentFit="contain" />
-      {w > 0
-        ? sceneSpots(panel).map((s, k) => {
-            const fs = (s.size * 0.8 * w) / 100, box = fs * 1.4;
-            return (
-              <Text key={k} allowFontScaling={false}
-                style={{ position: "absolute", width: box, height: box, left: (s.x * w) / 100 - box / 2, top: (s.y * w) / 100 - box / 2, fontSize: fs, lineHeight: box, textAlign: "center" }}>
-                {s.emoji}
-              </Text>
-            );
-          })
-        : null}
+    <View style={styles.artRoom} onLayout={(e) => setRoom(e.nativeEvent.layout.width)}>
+      <View style={{ width: w, height: w }}>
+        <Image source={sceneImages[HEATED_ARTS.includes(panel.art) ? `${panel.art}-${heat}` : panel.art]} style={StyleSheet.absoluteFill} contentFit="contain" />
+        {w > 0
+          ? sceneSpots(panel).map((s, k) => {
+              const fs = (s.size * 0.8 * w) / 100, box = fs * 1.4;
+              return (
+                <Text key={k} allowFontScaling={false}
+                  style={{ position: "absolute", width: box, height: box, left: (s.x * w) / 100 - box / 2, top: (s.y * w) / 100 - box / 2, fontSize: fs, lineHeight: box, textAlign: "center" }}>
+                  {s.emoji}
+                </Text>
+              );
+            })
+          : null}
+      </View>
     </View>
   );
 }
@@ -77,7 +85,7 @@ export function StepFacts({ scene, korean }: { scene: StepScene; korean: boolean
 const styles = StyleSheet.create({
   row: { flexDirection: "row", gap: 6, width: "100%" },
   panel: { flex: 1, minWidth: 0, alignItems: "center", backgroundColor: "#fff4de", borderRadius: 18, paddingHorizontal: 4, paddingTop: 8, paddingBottom: 12 },
-  art: { width: "100%", maxWidth: 230, aspectRatio: 1 },
+  artRoom: { width: "100%", alignItems: "center" },
   label: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, marginTop: 4 },
   num: { width: 24, height: 24, borderRadius: 12, backgroundColor: color.saffron, alignItems: "center", justifyContent: "center" },
   numText: { fontSize: 14, lineHeight: 20, fontWeight: "700", color: color.cookText },
