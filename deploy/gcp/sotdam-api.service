@@ -1,6 +1,6 @@
 # SOTDAM API (Spring Boot · Java 25 · 127.0.0.1:4100) — setup.sh · release.sh 가 /etc/systemd/system/ 로 넣는다
 #  Frogs 와 같은 서버(메모리 4GB)를 나눠 쓴다 → 넘지 못하는 선을 둔다:
-#   · 자바 힙 700MB(-Xmx) + 메타스페이스 192MB + 코드 캐시 64MB … 프로세스 전체 MemoryMax=1100M (넘으면 이 서비스만 죽고 다시 뜬다 — Frogs 는 그대로)
+#   · 자바 힙 450MB(-Xmx · 살아 있는 데이터 약 180MB, 공개 레시피를 모두 넣을 때도 넘지 않음) + 메타스페이스 192MB + 코드 캐시 64MB … 프로세스 전체 MemoryMax=1100M (넘으면 이 서비스만 죽고 다시 뜬다 — Frogs 는 그대로)
 #   · Nice=5: CPU 가 바쁠 때 Frogs 가 먼저
 #   · SerialGC: 작은 힙 · 2코어에서 메모리를 가장 적게 쓰는 GC · TieredStopAtLevel=1: 빠른 컴파일러(C1)만 — 메모리 · CPU 를 아끼고 최고 속도는 조금 덜 낸다
 #  설정: /srv/sotdam-shared/.env (env.example) · 데이터: /srv/sotdam-data (H2 DB · 올린 파일 · 백업)
@@ -20,7 +20,7 @@ WorkingDirectory=/srv/sotdam-data
 EnvironmentFile=/srv/sotdam-shared/.env
 Environment=SPRING_PROFILES_ACTIVE=prod
 ExecStart=/opt/sotdam-jre/bin/java \
-  -Xms128m -Xmx700m -XX:MaxMetaspaceSize=192m -XX:ReservedCodeCacheSize=64m -XX:MaxDirectMemorySize=64m -Xss512k \
+  -Xms128m -Xmx450m -XX:MaxMetaspaceSize=192m -XX:ReservedCodeCacheSize=64m -XX:MaxDirectMemorySize=64m -Xss512k \
   -XX:+UseSerialGC -XX:+ExitOnOutOfMemoryError -XX:TieredStopAtLevel=1 \
   -Djava.io.tmpdir=/srv/sotdam-data/tmp -Dfile.encoding=UTF-8 -Djava.security.egd=file:/dev/urandom \
   -jar /srv/sotdam/api/sotdam-api.jar

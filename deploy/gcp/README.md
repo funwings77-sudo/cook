@@ -44,7 +44,7 @@ Frogs 와 같은 도메인(heyfrogs.com) 아래에 두어도 되고(`sotdam.heyf
 
 | | 상한 (systemd MemoryMax) | 보통 쓰는 양(예상) | 비고 |
 |---|---|---|---|
-| sotdam-api | 1100MB (자바 힙 700MB · 메타 192MB · 코드 캐시 64MB) | 500~800MB | SerialGC · C1 · Nice=5 |
+| sotdam-api | 1100MB (자바 힙 450MB · 메타 192MB · 코드 캐시 64MB) | 500~800MB | SerialGC · C1 · Nice=5 |
 | sotdam-web | 450MB (V8 힙 320MB) | 120~200MB | Nice=5 |
 | sotdam-console | 350MB (V8 힙 220MB) | 80~150MB | Nice=5 |
 | **SOTDAM 합계** | **최대 1900MB** | **약 0.8~1.1GB** | |
