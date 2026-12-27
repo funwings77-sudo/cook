@@ -271,6 +271,9 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
         </div>
       )}
 
+      {/* 후기로 바로 가기 — 후기는 화면 아래쪽에 있어서 */}
+      <a href="#cooks" className="mt-1 inline-flex min-h-12 items-center gap-1 text-[14px] font-bold text-sage"><StarIcon size={15} filled className="text-star" />{t("이용후기 보기 · 쓰기")}</a>
+
       {/* 요약 카드 3칸(2026-12-22 시안): 조리 시간 · 칼로리 · 만족도 — 값이 없는 칸은 난이도 · 인분으로 채운다 */}
       {(() => {
         const cards: { key: string; label: string; value: ReactNode }[] = [

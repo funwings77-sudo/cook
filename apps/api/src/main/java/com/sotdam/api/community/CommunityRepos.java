@@ -138,6 +138,7 @@ public final class CommunityRepos {
     public interface PublicCooks extends JpaRepository<CookLog, Long> {
         Page<CookLog> findByRecipeIdAndPublicReviewTrueAndHiddenFalseOrderByCookedAtDesc(Long recipeId, Pageable p);
         long countByRecipeIdAndPublicReviewTrueAndHiddenFalse(Long recipeId);
+        Optional<CookLog> findFirstByRecipeIdAndUserIdAndPublicReviewTrueAndHiddenFalseOrderByCookedAtDesc(Long recipeId, Long userId);
         List<CookLog> findTop500ByPublicReviewTrueAndHiddenFalseAndVideoFileIdIsNotNullOrderByCookedAtDesc();
 
         @Query(value = "select c from CookLog c where c.publicReview = true and c.hidden = false and c.recipeId in (select r.id from Recipe r where r.creatorId = :creatorId) order by c.cookedAt desc",
@@ -146,6 +147,7 @@ public final class CommunityRepos {
     }
 
     public interface CookLikes extends JpaRepository<CookLike, Long> {
+        void deleteByCookId(Long cookId);
         boolean existsByCookIdAndUserId(Long cookId, Long userId);
         Optional<CookLike> findByCookIdAndUserId(Long cookId, Long userId);
     }

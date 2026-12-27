@@ -66,6 +66,8 @@ export function SearchClient() {
   const [method, setMethod] = useState<CookingMethod | "">((sp.get("cookingMethod") as CookingMethod) ?? "");
   const [maxKcal, setMaxKcal] = useState<number | null>(sp.get("maxKcal") ? Number(sp.get("maxKcal")) : null);
   const [source, setSource] = useState<Source | "">(sp.get("source") === "PUBLIC" || sp.get("source") === "CREATOR" ? (sp.get("source") as Source) : "");
+  // 사람이 찍은 단계 사진이 있는 요리만
+  const [stepPhotos, setStepPhotos] = useState(sp.get("stepPhotos") === "true");
   const extraCount = exclude.length + diets.length + allergenFree.length + (maxCost ? 1 : 0) + (course ? 1 : 0) + (servings ? 1 : 0) + (hideSponsored ? 1 : 0)
     + (method ? 1 : 0) + (maxKcal ? 1 : 0) + (source ? 1 : 0);
   const [moreOpen, setMoreOpen] = useState(extraCount > 0 || sp.get("filters") === "1");
@@ -94,10 +96,11 @@ export function SearchClient() {
     if (method) p.set("cookingMethod", method);
     if (maxKcal) p.set("maxKcal", String(maxKcal));
     if (source) p.set("source", source);
+    if (stepPhotos) p.set("stepPhotos", "true");
     if (sort !== "VERIFIED") p.set("sort", sort);
     const s = p.toString();
     router.replace(s ? `${pathname}?${s}` : pathname, { scroll: false });
-  }, [dq, mode, ctry, maxMinutes, cat, lvl, exclude, diets, allergenFree, maxCost, course, servings, region, theme, hideSponsored, method, maxKcal, source, sort, router, pathname]);
+  }, [dq, mode, ctry, maxMinutes, cat, lvl, exclude, diets, allergenFree, maxCost, course, servings, region, theme, hideSponsored, method, maxKcal, source, stepPhotos, sort, router, pathname]);
 
   const countries = useAsync(() => api.recipes.countries(), [], ready && (mode === "country" || regionSheet), "countries");
   // 레시피가 있는 나라만, 많은 순(목록을 못 받으면 원래 순서로 다 보인다)
@@ -116,7 +119,7 @@ export function SearchClient() {
             </button>
   ) : null;
   const themes = useAsync(() => api.recipes.themes(ctry ?? undefined), [ctry], ready && mode === "theme", `themes:${ctry ?? ""}`);
-  const active = !!(dq || mode === "country" || ctry || region || theme || maxMinutes || cat || lvl || extraCount || (mode === "have" && have.length));
+  const active = !!(dq || mode === "country" || ctry || region || theme || maxMinutes || cat || lvl || stepPhotos || extraCount || (mode === "have" && have.length));
   const query: RecipeQuery & RecipeQueryV3 = {
     q: dq || undefined, country: ctry ?? undefined, maxMinutes: maxMinutes ?? undefined,
     category: cat || undefined, level: lvl || undefined, have: have.length ? have : undefined, sort, size: 24,
@@ -124,7 +127,7 @@ export function SearchClient() {
     allergenFree: allergenFree.length ? allergenFree : undefined, maxCostKrw: maxCost ?? undefined,
     course: course || undefined, servings: servings ?? undefined,
     region: region ?? undefined, theme: theme ?? undefined, sponsored: hideSponsored ? false : undefined,
-    cookingMethod: method || undefined, maxKcal: maxKcal ?? undefined, source: source || undefined,
+    cookingMethod: method || undefined, maxKcal: maxKcal ?? undefined, source: source || undefined, stepPhotos: stepPhotos || undefined,
   };
   const results = useAsync(() => api.recipes.search(query), [JSON.stringify(query)], ready && active);
   // 더 보기: 첫 쪽(24개) 뒤의 쪽들. 조건이 바뀌면(qKey) 버린다 — "N개를 찾았어요"와 실제로 볼 수 있는 수가 맞게
@@ -277,7 +280,9 @@ export function SearchClient() {
           className={`h-12 rounded-full px-4 text-[14px] font-semibold ${extraCount ? "bg-sage text-on-sage" : "border border-line"}`}>
           {t("자세히 거르기")}{extraCount ? ` ${extraCount}` : ""}
         </button>
+        <Chip selected={stepPhotos} icon="📷" onClick={() => setStepPhotos((v) => !v)}>{t("단계 사진 있는 요리")}</Chip>
       </div>
+      {stepPhotos && <p className="mt-1 text-[13px] text-muted">{t("요리하는 과정을 실제로 찍은 사진이 있는 요리만 보여 줘요.")}</p>}
 
       {moreOpen && (
         <MoreFilters

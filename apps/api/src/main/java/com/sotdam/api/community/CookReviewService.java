@@ -22,7 +22,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class CookReviewService {
     public record Reply(String text, String at) {}
     public record PublicCook(long id, PublicUsers.PublicUser user, Integer rating, String comment, String photoUrl, String videoUrl, String createdAt,
-                             int likes, boolean likedByMe, Reply creatorReply) {}
+                             int likes, boolean likedByMe, Reply creatorReply, boolean mine) {}
+    /** 이용후기 목록 + 레시피 별점 요약(한 사람이 하나씩) + 내가 쓴 후기(어느 쪽에 있든) */
+    public record ReviewPage(List<PublicCook> items, int page, int size, long total, double rating, int ratingCount, PublicCook mine) {}
     public record RecipeRef(long id, String title) {}
     public record StudioCook(long id, PublicUsers.PublicUser user, Integer rating, String comment, String photoUrl, String videoUrl, String createdAt,
                              int likes, boolean likedByMe, Reply creatorReply, RecipeRef recipe) {}
@@ -52,11 +54,12 @@ public class CookReviewService {
                 c.getPhotoFileId() == null ? null : storage.urlForId(c.getPhotoFileId()).orElse(null),
                 c.getVideoFileId() == null ? null : storage.urlForId(c.getVideoFileId()).orElse(null),
                 c.getCookedAt().toString(), c.getLikeCount(), liked,
-                c.getReplyText() == null ? null : new Reply(c.getReplyText(), c.getReplyAt().toString()));
+                c.getReplyText() == null ? null : new Reply(c.getReplyText(), c.getReplyAt().toString()),
+                viewerId != null && viewerId.equals(c.getUserId()));
     }
 
     @Transactional(readOnly = true)
-    public RecipeService.PageResult<PublicCook> forRecipe(long recipeId, int page, Long viewerId) {
+    public ReviewPage forRecipe(long recipeId, int page, Long viewerId) {
         Recipe r = recipes.findById(recipeId).orElseThrow(() -> ApiException.notFound("레시피"));
         User viewer = viewerId == null ? null : users.findById(viewerId).orElse(null);
         if (!"PUBLISHED".equals(r.getStatus()) || !RecipeFacts.visibleTo(r, viewer)) {
@@ -65,7 +68,10 @@ public class CookReviewService {
         }
         int size = 20;
         Page<CookLog> p = cooks.findByRecipeIdAndPublicReviewTrueAndHiddenFalseOrderByCookedAtDesc(recipeId, PageRequest.of(Math.max(page, 0), size));
-        return new RecipeService.PageResult<>(p.getContent().stream().map(c -> view(c, r.getCategory(), viewerId)).toList(), Math.max(page, 0), size, p.getTotalElements());
+        PublicCook mine = viewerId == null ? null
+                : cooks.findFirstByRecipeIdAndUserIdAndPublicReviewTrueAndHiddenFalseOrderByCookedAtDesc(recipeId, viewerId).map(c -> view(c, r.getCategory(), viewerId)).orElse(null);
+        return new ReviewPage(p.getContent().stream().map(c -> view(c, r.getCategory(), viewerId)).toList(), Math.max(page, 0), size, p.getTotalElements(),
+                r.rating(), r.getRatingCount(), mine);
     }
 
     private CookLog publicCook(long cookId) {

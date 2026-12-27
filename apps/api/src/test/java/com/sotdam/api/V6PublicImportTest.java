@@ -255,6 +255,59 @@ class V6PublicImportTest {
         assertThat(roles).containsEntry("쪽파", "GARNISH").containsEntry("통깨", "GARNISH").containsEntry("닭가슴살", "MAIN");
     }
 
+    @Test @Order(7)
+    void 이용후기_고치기_지우기와_별점_평균() throws Exception {
+        String f = login("free@sotdam.dev"), u = login("user@sotdam.dev");
+        long id = idOf("KR-MFDS-90002");
+        assertThat(call("POST", "/me/cooks", f, Map.of("recipeId", id, "public", true)).status()).isEqualTo(422); // 빈 후기
+        long c = ok(call("POST", "/me/cooks", f, Map.of("recipeId", id, "rating", 5, "public", true, "comment", "맛있어요"))).get("id").asLong();
+        long c2 = ok(call("POST", "/me/cooks", u, Map.of("recipeId", id, "rating", 3, "public", true))).get("id").asLong();
+        JsonNode p = ok(call("GET", "/recipes/" + id + "/cooks", f, null));
+        assertThat(p.get("ratingCount").asInt()).isEqualTo(2);
+        assertThat(p.get("rating").asDouble()).isEqualTo(4.0);
+        assertThat(p.get("mine").get("id").asLong()).isEqualTo(c);
+        assertThat(p.get("mine").get("mine").asBoolean()).isTrue();
+
+        assertThat(call("PUT", "/me/cooks/" + c, u, Map.of("rating", 1)).status()).isEqualTo(404); // 남의 후기
+        assertThat(call("DELETE", "/me/cooks/" + c, u, null).status()).isEqualTo(404);
+        assertThat(call("PUT", "/me/cooks/" + c, null, Map.of("rating", 1)).status()).isEqualTo(401);
+        assertThat(ok(call("PUT", "/me/cooks/" + c, f, Map.of("rating", 4, "comment", "두 번째는 덜 짜게"))).get("comment").asText()).isEqualTo("두 번째는 덜 짜게");
+        assertThat(ok(call("GET", "/recipes/" + id + "/cooks", null, null)).get("rating").asDouble()).isEqualTo(3.5);
+
+        assertThat(call("DELETE", "/me/cooks/" + c, f, null).status()).isEqualTo(204);
+        p = ok(call("GET", "/recipes/" + id + "/cooks", f, null));
+        assertThat(p.get("total").asInt()).isEqualTo(1);
+        assertThat(p.get("ratingCount").asInt()).isEqualTo(1);
+        assertThat(p.get("rating").asDouble()).isEqualTo(3.0);
+        assertThat(p.hasNonNull("mine")).isFalse();
+        long again = ok(call("POST", "/me/cooks", f, Map.of("recipeId", id, "rating", 5, "public", true))).get("id").asLong(); // 지운 뒤 다시 쓰기
+        assertThat(ok(call("GET", "/recipes/" + id + "/cooks", f, null)).get("ratingCount").asInt()).isEqualTo(2);
+        for (var x : List.of(new Object[]{again, f}, new Object[]{c2, u})) assertThat(call("DELETE", "/me/cooks/" + x[0], (String) x[1], null).status()).isEqualTo(204);
+        assertThat(ok(call("GET", "/recipes/" + id + "/cooks", null, null)).get("ratingCount").asInt()).isZero();
+    }
+
+    @Test @Order(7)
+    void 단계_사진_있는_레시피만_찾기() throws Exception {
+        long soup = idOf("KR-MFDS-90002"), steam = idOf("KR-MFDS-90004");
+        assertThat(ids(items("stepPhotos=true&source=PUBLIC", null))).isEmpty();
+        setStepImage(steam, "https://files.example/step.png#ai"); // AI 그림은 세지 않는다
+        setStepImage(soup, "/seed/public/kr-steps/1-1.webp");
+        assertThat(ids(items("stepPhotos=true&source=PUBLIC", null))).containsExactly(soup);
+        assertThat(ids(items("stepPhotos=false&source=PUBLIC", null))).contains(soup, steam);
+        setStepImage(soup, null);
+        setStepImage(steam, null);
+        assertThat(ids(items("stepPhotos=true&source=PUBLIC", null))).isEmpty();
+    }
+
+    void setStepImage(long id, String url) {
+        Recipe r = recipes.findById(id).orElseThrow();
+        List<com.sotdam.api.recipe.RecipeDtos.Step> steps = new ArrayList<>(r.getSteps());
+        var s = steps.get(0);
+        steps.set(0, new com.sotdam.api.recipe.RecipeDtos.Step(s.order(), s.text(), s.needs(), s.timerSeconds(), s.timerLabel(), s.safety(), s.loopVideoUrl(), url));
+        r.setSteps(steps);
+        recipes.save(r);
+    }
+
     @Test @Order(8)
     void 바뀐_것만_고치고_빠진_것은_숨기고_마스터가_숨긴_것은_그대로() throws Exception {
         String master = login("master@sotdam.dev");

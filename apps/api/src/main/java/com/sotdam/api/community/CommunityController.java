@@ -29,7 +29,7 @@ public class CommunityController {
 
     // ───────── 공개 조리 인증 ─────────
     @GetMapping("/recipes/{id}/cooks")
-    public RecipeService.PageResult<CookReviewService.PublicCook> recipeCooks(@PathVariable long id, @RequestParam(defaultValue = "0") int page) {
+    public CookReviewService.ReviewPage recipeCooks(@PathVariable long id, @RequestParam(defaultValue = "0") int page) {
         return cooks.forRecipe(id, page, viewer());
     }
 

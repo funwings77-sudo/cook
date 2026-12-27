@@ -32,11 +32,11 @@ public class RecipeService {
                           Integer servings, String region, Boolean sponsored,
                           // v6: 조리법 · 1인분 열량 상한 · 출처(PUBLIC 공개 레시피만 / CREATOR 크리에이터 레시피만)
                           String cookingMethod, Integer maxKcal, String source,
-                          // 테마(RecipeThemes.CODES)
-                          String theme) {
+                          // 테마(RecipeThemes.CODES) · 단계 사진이 있는 레시피만
+                          String theme, Boolean stepPhotos) {
         public Filters(List<String> exclude, List<String> diets, List<String> allergenFree, Integer maxCostKrw, String course,
                        Integer servings, String region, Boolean sponsored, String cookingMethod, Integer maxKcal, String source) {
-            this(exclude, diets, allergenFree, maxCostKrw, course, servings, region, sponsored, cookingMethod, maxKcal, source, null);
+            this(exclude, diets, allergenFree, maxCostKrw, course, servings, region, sponsored, cookingMethod, maxKcal, source, null, null);
         }
         public Filters(List<String> exclude, List<String> diets, List<String> allergenFree, Integer maxCostKrw, String course, Integer servings) {
             this(exclude, diets, allergenFree, maxCostKrw, course, servings, null, null);
@@ -148,6 +148,7 @@ public class RecipeService {
                 if (f.maxKcal() != null) ps.add(cb.le(root.get("kcalPerServing"), f.maxKcal()));
                 if ("PUBLIC".equalsIgnoreCase(f.source())) ps.add(cb.isNotNull(root.get("sourceKind")));
                 if ("CREATOR".equalsIgnoreCase(f.source())) ps.add(cb.isNull(root.get("sourceKind")));
+                if (Boolean.TRUE.equals(f.stepPhotos())) ps.add(cb.isTrue(root.get("stepPhotos")));
                 if (f.theme() != null && !f.theme().isBlank()) ps.add(cb.like(root.get("themes"), "%|" + f.theme().trim().toUpperCase() + "|%"));
             }
             return cb.and(ps.toArray(Predicate[]::new));

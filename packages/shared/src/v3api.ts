@@ -2,7 +2,7 @@
 import type {
   IngredientInfo, SeasonalFeed, RankingEntry, Guide, GuideCard, GuideInput, GuideType, ShortsPage, ShoppingList, RecipeCollection,
   RecipeNote, MealPlan, MealSlot, MealSuggestRequest, ImportRequest, ImportResult, RecipeDraft, ExtractJob, ExtractPhotosRequest, AiPantryRecipeRequest, AiPantryRecipeResult,
-  AiFermentHelpRequest, AiFermentHelpResult, AiSubstituteResult, AiUsage, PublicCook, Board, Thread, ThreadDetail, Answer, ReportTarget, Report,
+  AiFermentHelpRequest, AiFermentHelpResult, AiSubstituteResult, AiUsage, PublicCook, ReviewInput, ReviewPage, Board, Thread, ThreadDetail, Answer, ReportTarget, Report,
   CreatorPage, Submission, Certificate, Job, JobInput, JobApplication, JobRole, Employment, HiringStatus, Team, ApiKeyInfo, ApiUsage,
   NutritionAnalysis, CampaignReport, PriceCompare, RecipeQueryV3, ImageCredit, FoodProduct, FoodProductPage,
 } from "./v3";
@@ -23,10 +23,13 @@ export function v3Endpoints({ get, post, put, patch, del }: Http) {
       search: (q: import("./api").RecipeQuery & RecipeQueryV3) => get<Page<RecipeCard>>("/recipes", q as Record<string, unknown>),
       ranking: (q: { period?: "WEEK" | "MONTH"; category?: Category; size?: number } = {}) => get<RankingEntry[]>("/recipes/ranking", q),
       /** 공개 조리 인증(후기) */
-      cooks: (id: number, page = 0) => get<Page<PublicCook>>(`/recipes/${id}/cooks`, { page }),
+      cooks: (id: number, page = 0) => get<ReviewPage>(`/recipes/${id}/cooks`, { page }),
     },
     cooks: {
       createV3: (b: { recipeId: number; rating?: number; note?: string; photoUploadId?: string; videoUploadId?: string; public?: boolean; comment?: string }) => post<CookLog>("/me/cooks", b),
+      /** 내 후기 고치기 · 지우기 */
+      update: (cookId: number, b: ReviewInput) => put<CookLog>(`/me/cooks/${cookId}`, b),
+      remove: (cookId: number) => del<void>(`/me/cooks/${cookId}`),
       like: (cookId: number) => post<void>(`/cooks/${cookId}/like`),
       unlike: (cookId: number) => del<void>(`/cooks/${cookId}/like`),
       /** 레시피 크리에이터만 */

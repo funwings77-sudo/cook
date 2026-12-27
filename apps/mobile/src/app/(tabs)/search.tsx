@@ -73,7 +73,7 @@ export default function Search() {
   const filterCount =
     (filters.exclude?.length ?? 0) + (filters.diets?.length ?? 0) + (filters.allergenFree?.length ?? 0) + (filters.maxCostKrw ? 1 : 0) + (filters.course ? 1 : 0) + (filters.servings ? 1 : 0) +
     (filters.region ? 1 : 0) + (filters.sponsored === false ? 1 : 0) +
-    (filters.cookingMethod ? 1 : 0) + (filters.maxKcal ? 1 : 0) + (filters.source ? 1 : 0) + (filters.sort === "KCAL_ASC" ? 1 : 0);
+    (filters.cookingMethod ? 1 : 0) + (filters.maxKcal ? 1 : 0) + (filters.source ? 1 : 0) + (filters.stepPhotos ? 1 : 0) + (filters.sort === "KCAL_ASC" ? 1 : 0);
   // 나라를 고르면 그 나라의 향토 지역(레시피 수와 함께)
   // 지역은 쉼표로 여러 곳(같은 나라 안)
   const regionList = filters.region ? filters.region.split(",").filter(Boolean) : [];
@@ -230,6 +230,7 @@ export default function Search() {
           <Ionicons name="options-outline" size={18} color={p.text} />
           <Text variant="bodyBold">{t("자세한 조건")}{filterCount ? ` ${filterCount}` : ""}</Text>
         </Pressable>
+        <Chip emoji="📷" label={t("단계 사진 있는 요리")} selected={!!filters.stepPhotos} onPress={() => setFilters((f) => ({ ...f, stepPhotos: f.stepPhotos ? undefined : true }))} />
         {filterCount ? <TextButton label={t("조건 지우기")} onPress={() => setFilters({})} /> : null}
       </View>
       {filterCount ? (
@@ -243,6 +244,7 @@ export default function Search() {
             filters.cookingMethod ? cookingMethodLabel[filters.cookingMethod] : "",
             filters.maxKcal ? t("1인분 {n}kcal 이하", { n: filters.maxKcal }) : "",
             filters.source ? t("{source}만", { source: sourceLabel[filters.source] }) : "",
+            filters.stepPhotos ? t("단계 사진 있는 요리") : "",
             filters.sort === "KCAL_ASC" ? t("열량 낮은 순") : "",
             filters.servings ? t("{n}인분 기준", { n: filters.servings }) : "",
             filters.region ? t("{region} 향토", { region: regionList.map(regionLabel).join(", ") }) : "",
@@ -546,6 +548,6 @@ const styles = StyleSheet.create({
   resultHead: { flexDirection: "row", alignItems: "center", gap: 2 },
   layoutBtn: { width: 48, height: 48, alignItems: "center", justifyContent: "center", borderRadius: 24 },
   switchRow: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: size.touchMin },
-  filterRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  filterRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
   filterBtn: { flexDirection: "row", alignItems: "center", gap: 6, borderRadius: r5.pill, paddingHorizontal: 16, minHeight: size.touchMin },
 });

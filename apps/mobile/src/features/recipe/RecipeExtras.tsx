@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, View } from "react-native";
 import { router } from "expo-router";
 import { Image } from "expo-image";
@@ -14,6 +14,7 @@ import { requireLogin, useUser } from "@/lib/session";
 import { uploadImage, uploadVideo } from "@/lib/upload";
 import { useAsync } from "@/lib/useAsync";
 import { IconButton, PrimaryButton, SecondaryButton, TextButton } from "@/ui/Button";
+import { ConfirmCard } from "@/ui/Confirm";
 import { Field } from "@/ui/Field";
 import { ResultCard } from "@/ui/ResultCard";
 import { Sheet } from "@/ui/Sheet";
@@ -194,12 +195,43 @@ export function IngredientSheet({ recipeId, ingredient, onClose }: { recipeId: n
 }
 
 // ───────── 공개 조리 인증(후기) ─────────
-export function CookReviews({ r, onReport }: { r: RecipeDetail; onReport: (t: { type: ReportTarget; id: number }) => void }) {
+export function CookReviews({ r, onReport, openWrite = 0 }: { r: RecipeDetail; onReport: (t: { type: ReportTarget; id: number }) => void; /** 값이 커질 때마다 쓰기 창을 연다(위쪽 '후기 쓰기' · AI 도우미) */ openWrite?: number }) {
   const p = usePalette();
   const user = useUser();
   const list = useAsync(() => api.recipes.cooks(r.id), [r.id, user?.id]);
   const [items, setItems] = useState<PublicCook[] | null>(null);
   const [write, setWrite] = useState(false);
+  const [editing, setEditing] = useState<PublicCook | undefined>();
+  const [removing, setRemoving] = useState<PublicCook | null>(null);
+  const [delBusy, setDelBusy] = useState(false);
+  const [delMsg, setDelMsg] = useState<string | null>(null);
+  const mine = list.data?.mine ?? undefined;
+  const startWrite = (c?: PublicCook) => {
+    if (!requireLogin(t("후기를 남기려면 로그인이 필요해요."))) return;
+    setEditing(c);
+    setWrite(true);
+  };
+  const opened = useRef(0);
+  useEffect(() => {
+    if (!openWrite || opened.current === openWrite || list.loading) return; // 내 후기가 있는지 안 다음에 연다
+    opened.current = openWrite;
+    startWrite(mine);
+  }, [openWrite, list.loading]); // eslint-disable-line react-hooks/exhaustive-deps
+  const remove = async () => {
+    if (!removing) return;
+    setDelBusy(true);
+    setDelMsg(null);
+    try {
+      await api.cooks.remove(removing.id);
+      haptic.success();
+      setRemoving(null);
+      list.reload();
+    } catch (e) {
+      setDelMsg(errorMessage(e));
+    } finally {
+      setDelBusy(false);
+    }
+  };
   const [video, setVideo] = useState<string | null>(null);
   useEffect(() => {
     if (list.data) setItems(list.data.items);
@@ -221,9 +253,16 @@ export function CookReviews({ r, onReport }: { r: RecipeDetail; onReport: (t: { 
   return (
     <View style={{ gap: 12, marginTop: 8 }}>
       <View style={styles.rowBetween}>
-        <Text variant="h2">{t("만들어 본 사람들")}{list.data ? ` ${list.data.total}` : ""}</Text>
-        <TextButton label={t("후기 쓰기")} onPress={() => requireLogin(t("후기를 남기려면 로그인이 필요해요.")) && setWrite(true)} />
+        <Text variant="h2" accessibilityRole="header">{t("이용후기")}{list.data ? ` ${list.data.total}` : ""}</Text>
+        <TextButton label={mine ? t("내 후기 고치기") : t("후기 쓰기")} onPress={() => startWrite(mine)} />
       </View>
+      {list.data?.ratingCount ? (
+        <Text variant="body" color={p.muted}>
+          <Text variant="bodyBold" color={p.star}>★ </Text>
+          <Text variant="bodyBold">{list.data.rating.toFixed(1)}</Text>
+          {` · ${t("{n}명이 별점을 남겼어요", { n: list.data.ratingCount })}`}
+        </Text>
+      ) : null}
       {list.loading && !items ? (
         <Skeleton height={120} />
       ) : list.error && !items ? (
@@ -256,7 +295,7 @@ export function CookReviews({ r, onReport }: { r: RecipeDetail; onReport: (t: { 
                 {c.rating ? <Text variant="caption">{"★".repeat(c.rating)}</Text> : null}
               </View>
               {c.comment ? (
-                <Text variant="body" numberOfLines={3}>
+                <Text variant="body" numberOfLines={8}>
                   {c.comment}
                 </Text>
               ) : null}
@@ -278,18 +317,30 @@ export function CookReviews({ r, onReport }: { r: RecipeDetail; onReport: (t: { 
                   <Ionicons name={c.likedByMe ? "heart" : "heart-outline"} size={20} color={p.text} />
                   <Text variant="caption">{c.likes}</Text>
                 </Pressable>
-                <Pressable onPress={() => onReport({ type: "COOK", id: c.id })} accessibilityRole="button" accessibilityLabel={t("이 후기 신고")} style={styles.small}>
-                  <Ionicons name="flag-outline" size={18} color={p.muted} />
-                </Pressable>
+                {c.mine ? (
+                  <>
+                    <Pressable onPress={() => startWrite(c)} accessibilityRole="button" accessibilityLabel={t("내 후기 고치기")} style={styles.small}>
+                      <Ionicons name="create-outline" size={19} color={p.text} />
+                    </Pressable>
+                    <Pressable onPress={() => (setDelMsg(null), setRemoving(c))} accessibilityRole="button" accessibilityLabel={t("내 후기 지우기")} style={styles.small}>
+                      <Ionicons name="trash-outline" size={18} color={p.muted} />
+                    </Pressable>
+                  </>
+                ) : (
+                  <Pressable onPress={() => onReport({ type: "COOK", id: c.id })} accessibilityRole="button" accessibilityLabel={t("이 후기 신고")} style={styles.small}>
+                    <Ionicons name="flag-outline" size={18} color={p.muted} />
+                  </Pressable>
+                )}
               </View>
             </View>
           ))}
         </ScrollView>
       ) : (
-        <EmptyState icon="camera-outline" title={t("아직 후기가 없어요")} body={t("처음으로 만들어 보고 사진을 남겨 주세요.")} />
+        <EmptyState icon="camera-outline" title={t("아직 후기가 없어요")} body={t("만들어 봤다면 맛은 어땠는지 첫 후기를 남겨 주세요.")} />
       )}
       <WriteReviewSheet
         recipeId={r.id}
+        initial={editing}
         visible={write}
         onClose={() => setWrite(false)}
         onDone={() => {
@@ -298,6 +349,17 @@ export function CookReviews({ r, onReport }: { r: RecipeDetail; onReport: (t: { 
         }}
       />
       <VideoSheet url={video} onClose={() => setVideo(null)} />
+      <Sheet visible={!!removing} onClose={() => setRemoving(null)}>
+        <ConfirmCard
+          title={t("이 후기를 지울까요?")}
+          points={[t("글과 별점, 사진과 영상이 함께 사라져요."), t("지운 뒤에는 되돌릴 수 없어요.")]}
+          confirmLabel={t("지우기")}
+          onConfirm={remove}
+          onCancel={() => setRemoving(null)}
+          busy={delBusy}
+          note={delMsg}
+        />
+      </Sheet>
     </View>
   );
 }
@@ -327,23 +389,26 @@ function InlineVideo({ url }: { url: string }) {
   return <VideoView player={player} style={{ width: "100%", aspectRatio: 9 / 12, borderRadius: radius.small, backgroundColor: "#000" }} nativeControls contentFit="contain" />;
 }
 
-export function WriteReviewSheet({ recipeId, visible, onClose, onDone }: { recipeId: number; visible: boolean; onClose: () => void; onDone: () => void }) {
+export function WriteReviewSheet({ recipeId, initial, visible, onClose, onDone }: { recipeId: number; initial?: PublicCook; visible: boolean; onClose: () => void; onDone: () => void }) {
   const p = usePalette();
   const [rating, setRating] = useState<number>();
   const [comment, setComment] = useState("");
   const [media, setMedia] = useState<PickedMedia | null>(null);
+  // 고칠 때: 전에 올린 사진 · 영상을 그대로 두는지
+  const [keep, setKeep] = useState(false);
   const [isPublic, setPublic] = useState(true);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   useEffect(() => {
     if (visible) {
-      setRating(undefined);
-      setComment("");
+      setRating(initial?.rating ?? undefined);
+      setComment(initial?.comment ?? "");
+      setKeep(!!(initial?.photoUrl || initial?.videoUrl));
       setMedia(null);
       setPublic(true);
       setMsg(null);
     }
-  }, [visible]);
+  }, [visible]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const pick = async (camera: boolean) => {
     const m = await pickMedia({ camera, video: true });
@@ -361,7 +426,9 @@ export function WriteReviewSheet({ recipeId, visible, onClose, onDone }: { recip
       let videoUploadId: string | undefined;
       if (media?.kind === "image") photoUploadId = (await uploadImage(media.uri, "COOK_PHOTO")).id;
       if (media?.kind === "video") videoUploadId = (await uploadVideo(media.uri, "COOK_VIDEO", media.mime)).id;
-      await api.cooks.createV3({ recipeId, rating, comment: comment.trim() || undefined, photoUploadId, videoUploadId, public: isPublic });
+      const b = { rating, comment: comment.trim() || undefined, photoUploadId, videoUploadId, public: isPublic };
+      if (initial) await api.cooks.update(initial.id, { ...b, removeMedia: !keep });
+      else await api.cooks.createV3({ recipeId, ...b });
       haptic.success();
       onDone();
     } catch (e) {
@@ -373,7 +440,7 @@ export function WriteReviewSheet({ recipeId, visible, onClose, onDone }: { recip
 
   return (
     <Sheet visible={visible} onClose={onClose}>
-      <Text variant="h2">{t("만들어 본 후기")}</Text>
+      <Text variant="h2">{initial ? t("내 후기 고치기") : t("이용후기 쓰기")}</Text>
       <ScrollView style={{ maxHeight: 460 }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 12 }}>
         <View style={styles.stars} accessibilityRole="radiogroup" accessibilityLabel={t("별점")}>
           {[1, 2, 3, 4, 5].map((n) => (
@@ -382,7 +449,7 @@ export function WriteReviewSheet({ recipeId, visible, onClose, onDone }: { recip
             </Pressable>
           ))}
         </View>
-        <Field placeholder={t("한 줄 후기 (300자까지)")} value={comment} onChangeText={setComment} maxLength={300} multiline />
+        <Field placeholder={t("맛은 어땠는지, 바꿔 본 재료나 알려 주고 싶은 점을 적어 주세요.")} value={comment} onChangeText={setComment} maxLength={500} multiline />
         {media ? (
           <View style={[styles.preview, { backgroundColor: p.surface }]}>
             {media.kind === "image" ? (
@@ -395,6 +462,17 @@ export function WriteReviewSheet({ recipeId, visible, onClose, onDone }: { recip
             )}
             <View style={styles.removeMedia}>
               <IconButton icon="close" label={t("사진·영상 빼기")} onPress={() => setMedia(null)} bg="rgba(0,0,0,0.5)" fg="#fff" />
+            </View>
+          </View>
+        ) : keep ? (
+          <View style={[styles.preview, { backgroundColor: p.surface }]}>
+            {initial?.photoUrl ? (
+              <Image source={{ uri: initial.photoUrl }} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityLabel={t("전에 올린 사진")} />
+            ) : (
+              <Ionicons name="videocam" size={32} color={p.text} />
+            )}
+            <View style={styles.removeMedia}>
+              <IconButton icon="close" label={t("사진·영상 빼기")} onPress={() => setKeep(false)} bg="rgba(0,0,0,0.5)" fg="#fff" />
             </View>
           </View>
         ) : (
@@ -418,7 +496,7 @@ export function WriteReviewSheet({ recipeId, visible, onClose, onDone }: { recip
           </Text>
         ) : null}
       </ScrollView>
-      <PrimaryButton label={busy ? t("올리는 중") : t("후기 남기기")} onPress={submit} loading={busy} disabled={!rating && !comment.trim() && !media} />
+      <PrimaryButton label={busy ? t("올리는 중") : initial ? t("고친 후기 저장하기") : t("후기 남기기")} onPress={submit} loading={busy} disabled={!rating && !comment.trim() && !media && !keep} />
       {busy && media?.kind === "video" ? (
         <View style={{ flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center" }}>
           <ActivityIndicator />

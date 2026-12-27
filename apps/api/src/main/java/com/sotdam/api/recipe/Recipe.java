@@ -80,6 +80,9 @@ public class Recipe {
     // 테마 |LOCAL|PRECISION|FESTIVE|ONE_BOWL|PRESERVE|KIMCHI|SCHOOL|HEALTHY| — RecipeThemes 가 저장 직전에 채운다
     private String themes = "";
     private String tools = "";            // |무쇠팬|냄비|
+    /** 사람이 찍은 단계 사진이 한 장이라도 있는지(검색 거르기용, AI 그림 #ai 은 세지 않는다) — 저장할 때 채운다 */
+    @Setter(lombok.AccessLevel.NONE)
+    private boolean stepPhotos;
     private Long sponsorBriefId;
     private String sponsorBrand;
     // v5: 재료 줄마다 무게(MAIN|SUB|SEASONING|GARNISH|OPTIONAL)를 재료 순서대로 |로 이은 것 — RecipeDerivation 이 채운다
@@ -140,6 +143,7 @@ public class Recipe {
         if (d != null) d.accept(this);
         titleChosung = Chosung.of(title);
         ingredientNames = ingredients.stream().map(i -> i.name().toLowerCase()).collect(Collectors.joining("|", "|", "|"));
+        stepPhotos = steps.stream().map(RecipeDtos.Step::imageUrl).anyMatch(u -> u != null && !u.isBlank() && !u.endsWith("#ai"));
         kcalPerServing = kcalPerServingOf(officialKcal, nutrition, servings);
         updatedAt = Instant.now();
     }

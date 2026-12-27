@@ -39,6 +39,17 @@ public class EngagementService {
         this.events = events;
     }
 
+    /** 후기를 지우면 그 사람의 별점도 평균에서 뺀다. 기록은 남겨 점수를 다시 받지 못하게 한다 */
+    @Transactional
+    public void clearRating(long userId, long recipeId) {
+        repo.findFirstByUserIdAndRecipeIdAndEventTypeOrderByOccurredAtDesc(userId, recipeId, "RATE").filter(e -> e.getRating() != null).ifPresent(e ->
+                recipes.findById(recipeId).ifPresent(r -> {
+                    r.setRatingSum(Math.max(0, r.getRatingSum() - e.getRating()));
+                    r.setRatingCount(Math.max(0, r.getRatingCount() - 1));
+                    e.setRating(null);
+                }));
+    }
+
     @Transactional
     public void record(long userId, long recipeId, String type, Long dwellMs, Integer rating, Integer step) {
         Recipe r = recipes.findById(recipeId).orElseThrow(() -> ApiException.notFound("레시피"));
@@ -72,7 +83,9 @@ public class EngagementService {
                 if (rating == null || rating < 1 || rating > 5) throw ApiException.invalid("별점은 1~5점이에요");
                 var prev = repo.findFirstByUserIdAndRecipeIdAndEventTypeOrderByOccurredAtDesc(userId, recipeId, type);
                 if (prev.isPresent()) { // 별점 수정: 평균만 고치고 점수는 다시 주지 않는다
-                    r.setRatingSum(r.getRatingSum() - prev.get().getRating() + rating);
+                    Integer old = prev.get().getRating(); // null = 후기를 지우며 별점도 거둔 것
+                    r.setRatingSum(r.getRatingSum() - (old == null ? 0 : old) + rating);
+                    if (old == null) r.setRatingCount(r.getRatingCount() + 1);
                     prev.get().setRating(rating);
                     return;
                 }

@@ -53,6 +53,7 @@ export interface RecipeQueryV3 {
   cookingMethod?: import("./v6").CookingMethod; // v6 조리법
   maxKcal?: number; // v6 1인분 열량 상한(공식 열량, 없으면 추정 — 모르는 레시피는 빠짐)
   source?: "PUBLIC" | "CREATOR"; // v6 공개 레시피만 / 크리에이터 레시피만
+  stepPhotos?: boolean; // true면 사람이 찍은 단계 사진이 있는 레시피만(AI 그림은 세지 않는다)
 }
 
 // ───────── 가이드(기법·손질·민속주 아카이브·안전) ─────────
@@ -187,7 +188,11 @@ export interface PublicCook {
   id: number; user: PublicUser; rating?: number; comment?: string; photoUrl?: string; videoUrl?: string; createdAt: string;
   likes: number; likedByMe: boolean;
   creatorReply?: { text: string; at: string };
+  mine?: boolean; // 내가 쓴 후기(고치기 · 지우기)
 }
+/** 이용후기 목록 + 레시피 별점 요약 + 내가 쓴 후기(어느 쪽에 있든) */
+export interface ReviewPage { items: PublicCook[]; page: number; size: number; total: number; rating: number; ratingCount: number; mine?: PublicCook }
+export interface ReviewInput { rating?: number; comment?: string; photoUploadId?: string; videoUploadId?: string; public?: boolean; removeMedia?: boolean }
 export type Board = "COOKING" | "BAKING" | "FERMENT" | "GENERAL";
 export interface Thread {
   id: number; board: Board; title: string; body: string; author: PublicUser; createdAt: string;

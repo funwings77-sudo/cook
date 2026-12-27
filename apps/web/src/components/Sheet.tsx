@@ -1,5 +1,6 @@
 "use client";
 
+import { createPortal } from "react-dom";
 import { useEffect, useRef } from "react";
 import { XIcon } from "./Icons";
 import { t } from "@sotdam/shared";
@@ -14,8 +15,9 @@ export function Sheet({ open, onClose, title, children, dark }: { open: boolean;
     ref.current?.focus();
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
-  if (!open) return null;
-  return (
+  if (!open || typeof document === "undefined") return null;
+  // body 바로 아래에 그린다: 카드 안에서 열면 화면 아래 고정 막대가 창을 가린다
+  return createPortal(
     <div className="fixed inset-0 z-[60] flex items-end justify-center" role="dialog" aria-modal="true" aria-label={title}>
       <button type="button" aria-label={t("닫기")} onClick={onClose} className="anim-fade absolute inset-0 bg-[var(--sd-color-bg-overlay)]" />
       <div ref={ref} tabIndex={-1}
@@ -26,6 +28,7 @@ export function Sheet({ open, onClose, title, children, dark }: { open: boolean;
         </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

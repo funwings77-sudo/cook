@@ -559,6 +559,7 @@ function CookLogForm({ recipe: r, rating }: { recipe: RecipeDetail; rating: numb
         <p className="font-serif text-[19px] font-bold">{t("기록했어요")}</p>
         <p className="mt-1 text-[15px] text-cook-muted">{t("내 주방의 ‘만든 요리’에서 언제든 볼 수 있어요.")}</p>
         <Link href="/kitchen#cooks" className="mt-3 inline-flex min-h-12 items-center font-bold underline">{t("만든 요리 보러 가기")}</Link>
+        <Link href={`/recipes/${r.slug}#write-cook`} className="ml-4 inline-flex min-h-12 items-center font-bold underline">{t("이용후기 쓰기")}</Link>
       </div>
     );
   }

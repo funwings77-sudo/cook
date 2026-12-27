@@ -12,7 +12,7 @@ import { loadRecipe, saveOffline, unsaveOffline, useIsSaved, usePantry } from "@
 import { addRecipeToShopping } from "@/lib/shopping";
 import { allergenLabel, cookingMethodLabel, courseLabel } from "@/lib/labels";
 import { amountText } from "@/features/recipe/amount";
-import { CookReviews, IngredientSheet, NoteCard, NutritionCard, WriteReviewSheet } from "@/features/recipe/RecipeExtras";
+import { CookReviews, IngredientSheet, NoteCard, NutritionCard } from "@/features/recipe/RecipeExtras";
 import { MealAddSheet } from "@/features/recipe/RecipeV6";
 import { IngredientGuidesCard, RecipePairingsCard, RecipeToolsCard } from "@/features/recipe/RecipeV4";
 import { CouponChips, SponsorBadge } from "@/ui/V4";
@@ -125,7 +125,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
   const [descOpen, setDescOpen] = useState(false);
   const [origOpen, setOrigOpen] = useState(false);
   const { review: reviewParam } = useLocalSearchParams<{ review?: string }>();
-  const [review, setReview] = useState(reviewParam === "1");
+  const [review, setReview] = useState(reviewParam === "1" ? 1 : 0); // 커질 때마다 후기 쓰기 창이 열린다
   const user = useUser();
   const ownerOnly = !!r.ownerOnly || r.status === "PRIVATE";
 
@@ -430,6 +430,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
           {/* 보조 행동(작은 알약 줄): 식단에 넣기 · AI에게 묻기 · 장보기 · 대체 재료 · 공유 · 박스 */}
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.actions}>
             {!ownerOnly ? <ActionPill label={t("식단에 넣기")} icon="calendar-outline" onPress={() => requireLogin(t("식단은 로그인하면 쓸 수 있어요.")) && setMeal(true)} /> : null}
+            {!ownerOnly && !fromCache ? <ActionPill label={t("후기 쓰기")} icon="create-outline" onPress={() => setReview((n) => n + 1)} /> : null}
             <ActionPill label={t("AI에게 묻기")} glyph="✦" onPress={() => askAi()} />
             <ActionPill label={added ? t("장보기에 넣었어요") : t("장보기")} icon="cart-outline" done={added} onPress={addShopping} />
             <ActionPill label={t("대체 재료")} icon="swap-horizontal" onPress={() => askAi("substitute")} />
@@ -610,7 +611,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
           {!fromCache ? <RecipePairingsCard r={r} /> : null}
 
           {user ? <NoteCard recipeId={r.id} /> : null}
-          {!ownerOnly && !fromCache ? <CookReviews r={r} onReport={setReport} /> : null}
+          {!ownerOnly && !fromCache ? <CookReviews r={r} onReport={setReport} openWrite={review} /> : null}
 
           <TextButton label={more ? t("자세히 보기 닫기") : t("자세히 보기")} onPress={() => setMore(!more)} />
           {more ? (
@@ -805,7 +806,6 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
       <IngredientSheet recipeId={r.id} ingredient={ing} onClose={() => setIng(null)} />
       <ReportSheet target={report} onClose={() => setReport(null)} />
       <MealAddSheet r={r} servings={servings} visible={meal} onClose={() => setMeal(false)} />
-      <WriteReviewSheet recipeId={r.id} visible={review} onClose={() => setReview(false)} onDone={() => setReview(false)} />
     </View>
   );
 }
