@@ -121,7 +121,7 @@ if [ -n "$DRY" ]; then
   echo "  화면: https://$SOTDAM_DOMAIN  (API https://$SOTDAM_DOMAIN/api/v1)"
   echo "  콘솔: https://$SOTDAM_CONSOLE_DOMAIN  (API https://$SOTDAM_CONSOLE_DOMAIN/api/v1)"
   echo "── (DRY_RUN) 이 PC 에서 차례로 빌드 (한 번에 하나 — 메모리 아끼기) ──"
-  echo "  1) apps/api:     JAVA_HOME=$JDK ./mvnw -q -DskipTests -Dbuild.dir=target-deploy package"
+  echo "  1) apps/api:     JAVA_HOME=$JDK ./mvnw -q -DskipTests -Dbuild.dir=target-deploy clean package"
   echo "  2) apps/web:     ${WEB_ENV[*]} npx --no-install next build"
   echo "  3) apps/console: ${CONSOLE_ENV[*]} npx --no-install next build"
   [ -x "$JDK/bin/java" ] || [ -x "$JDK/bin/java.exe" ] || echo "  ⚠️ JDK 가 없어요: $JDK (SOTDAM_JDK 로 바꾸기)"
@@ -140,8 +140,9 @@ fi
 # ---- 2. 이 PC 에서 빌드 (차례로) ----
 command -v npx >/dev/null || die "npx(Node)가 없어요"
 [ -x "$JDK/bin/java" ] || [ -x "$JDK/bin/java.exe" ] || die "JDK 25 가 없어요: $JDK (SOTDAM_JDK 로 경로를 알려 주세요)"
+# clean: 지난 빌드 폴더에 남은 파일(지운 사진 등)이 jar 에 들어가지 않게
 log "① API 빌드 (Maven · 테스트 건너뜀 — 테스트는 따로: cd apps/api && ./mvnw test)"
-(cd apps/api && JAVA_HOME="$JDK" PATH="$JDK/bin:$PATH" ./mvnw -q -DskipTests -Dbuild.dir=target-deploy package)
+(cd apps/api && JAVA_HOME="$JDK" PATH="$JDK/bin:$PATH" ./mvnw -q -DskipTests -Dbuild.dir=target-deploy clean package)
 JAR=$(ls -1 apps/api/target-deploy/*.jar 2>/dev/null | grep -v '\.original$' | head -n 1 || true)
 [ -n "$JAR" ] && [ -f "$JAR" ] || die "API jar 를 못 찾았어요 (apps/api/target-deploy/*.jar)"
 
