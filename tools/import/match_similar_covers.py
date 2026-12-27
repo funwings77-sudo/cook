@@ -4,7 +4,7 @@
 고르는 기준: 이름 · 주재료 · 첫 재료 · 요리 종류(dish_type) · 코스 · 나라가 가까운 순. 한 사진에 몰리지 않게 이미 많이 쓴 사진은 조금 낮춘다.
 네트워크를 쓰지 않는다. 결과: extra/similar_covers.json {originalId: 사진을 빌려 올 레시피의 originalId}. add_extra_sources.py 의 apply_similar 가 사진과 저작자 · 라이선스를 함께 옮긴다.
 눈으로 보고 뺀 사진(간판 · 사람 · 포장 · 밭 …)은 extra/similar_block.json(파일 이름 목록)에 적는다. 그 사진을 대표 사진으로 쓰던 레시피도 비슷한 요리 사진으로 바뀐다.
-사용: python tools/import/match_similar_covers.py  → 이어서 add_extra_sources.py
+사용: python tools/import/match_similar_covers.py [--new]  → 이어서 add_extra_sources.py
 """
 import collections
 import json
@@ -70,10 +70,16 @@ def main() -> None:
     by_name = {bare(r["title"]): (r["originalId"], r["cover"]) for r in rs if r["originalId"] in feats}
     before = json.load(open(OUT, encoding="utf-8")) if os.path.isfile(OUT) else {}
     used, out = collections.Counter(), {}
+    if "--new" in sys.argv:  # 새 레시피만 고르고, 전에 고른 짝은 그대로 둔다
+        out = dict(before)  # 빌려 온 레시피가 공개 목록에서 빠졌어도 사진은 그대로 쓸 수 있다
+        cover = dict(pool)
+        used.update(cover[v] for v in out.values() if v in cover)
     for r in sorted(rs, key=lambda r: r["originalId"]):
         # 종류 사진을 쓰던 것 · 뺀 사진을 쓰던 것(apply_commons 가 뗀다) · 전에 여기서 고른 것
         if not ((fill.get(r["originalId"]) or {}).get("how") in ("type", "type-hold") or r["originalId"] in before
                 or not r.get("cover") or r["cover"].split("/")[-1] in block):
+            continue
+        if r["originalId"] in out:
             continue
         a = features(r)
         best = by_name.get(PICK.get(r["title"])) or max(pool, key=lambda x: (score(a, feats[x[0]]) - 0.03 * used[x[1]], x[0]))

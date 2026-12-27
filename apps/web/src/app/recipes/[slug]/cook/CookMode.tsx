@@ -18,6 +18,7 @@ import { ArrowLeft, ArrowRight, CameraIcon, MicIcon, SpeakerIcon, SparkleIcon, S
 import { AiHelperSheet } from "@/components/AiHelper";
 import { Checklist } from "@/components/Checklist";
 import { CookFoods, CookLines, CookRefs, CookTools, PlanCard, cardTitle } from "@/components/CookCards";
+import { StepPhoto } from "@/components/StepPhoto";
 import { StepFacts, StepScenePanels } from "@/components/StepScene";
 import { errorMessage } from "@/lib/errors";
 import { BackOrLink, backOrPush } from "@/components/TopBar";
@@ -326,10 +327,8 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
             // 단계 사진이 없으면 할 일을 그린 단계 그림(실물 레시피는 그림 없이 글만). 완성 사진은 마지막 단계에서 '이렇게 되면 완성'으로만
             scene && <StepScenePanels scene={scene} className="mb-5" />
           ) : (
-            <figure className="relative mb-5 aspect-video w-full overflow-hidden rounded-[22px] bg-cook-card">
-              <Cover src={step.imageUrl} alt={t("{n}단계 사진", { n: card.stepIndex + 1 })} category={r.category} dish={r} iconSize={48} eager />
-              {step.imageUrl?.endsWith("#ai") && <figcaption className="absolute bottom-2 left-2 rounded-full bg-black/55 px-3 py-1 text-[13px] font-semibold text-white">{t("AI로 만든 그림")}</figcaption>}
-            </figure>
+            <StepPhoto key={step.imageUrl} src={step.imageUrl} alt={t("{n}단계 사진", { n: card.stepIndex + 1 })} category={r.category} dish={r} eager className="mb-5"
+              caption={step.imageUrl.endsWith("#ai") ? t("AI로 만든 그림") : undefined} />
           )}
           <p className="text-[26px] font-extrabold leading-snug tracking-[-0.03em]" aria-live="polite" lang={primary.lang}>{primary.text}</p>
           {secondary && (
@@ -352,10 +351,7 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
             <PlanCard card={card} ingredients={r.ingredients} ratio={ratio} korean={uiLang === "ko"} nameOf={nameOf} checked={got} onCheck={toggleGot} />
           )}
           {isLast && r.coverUrl && (
-            <figure className="relative mt-5 aspect-video w-full overflow-hidden rounded-[22px] bg-cook-card">
-              <Cover src={r.coverUrl} alt={t("{title} 완성 사진", { title: r.title })} category={r.category} dish={r} iconSize={48} />
-              <figcaption className="absolute bottom-2 left-2 rounded-full bg-black/55 px-3 py-1 text-[13px] font-semibold text-white">{doneCaption(r.source?.coverCredit, t)}</figcaption>
-            </figure>
+            <StepPhoto src={r.coverUrl} alt={t("{title} 완성 사진", { title: r.title })} category={r.category} dish={r} className="mt-5" caption={doneCaption(r.source?.coverCredit, t)} />
           )}
           {/* 글과 사진을 적힌 그대로 보여 주므로 출처도 이 화면에서 밝힌다(DESIGN §22.1) */}
           {isLast && r.source && (

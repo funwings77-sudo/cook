@@ -21,6 +21,7 @@ import { Cover } from "@/ui/Cover";
 import { FadeIn } from "@/ui/FadeIn";
 import { Sheet } from "@/ui/Sheet";
 import { CookFoods, CookLines, CookRefs, CookTools, PlanCard, cardTitle } from "@/ui/CookCards";
+import { StepPhoto } from "@/ui/StepPhoto";
 import { StepFacts, StepScenePanels } from "@/ui/StepScene";
 import { Completion } from "@/features/cook/Completion";
 import { TimerChip, type RunningTimer } from "@/features/cook/TimerChip";
@@ -373,7 +374,10 @@ function CookMode({ r }: { r: RecipeDetail }) {
           <>
             <View style={styles.stage}><Text variant="bodyBold" color={color.cookText}>{cardTitle(card)}</Text></View>
             {/* 단계 사진·영상이 있으면 그것, 없으면 할 일을 그린 단계 그림(실물 레시피는 그림 없이 글만. 완성 사진은 마지막 단계에서만) */}
-            {card.kind !== "STEP" ? null : !s.imageUrl && !s.loopVideoUrl ? (scene ? <StepScenePanels scene={scene} /> : null) : (
+            {card.kind !== "STEP" ? null : !s.imageUrl && !s.loopVideoUrl ? (scene ? <StepScenePanels scene={scene} /> : null) : s.imageUrl && !s.loopVideoUrl ? (
+              <StepPhoto key={s.imageUrl} uri={s.imageUrl} label={t("{n}단계 사진", { n: card.stepIndex + 1 })} category={r.category} dish={r}
+                caption={s.imageUrl.endsWith("#ai") ? t("AI로 만든 그림") : undefined} />
+            ) : (
             <View style={styles.visual}>
               <Cover uri={s.imageUrl || r.coverUrl} category={r.category} dish={r} emojiSize={44} style={StyleSheet.absoluteFill} />
               {/* 단계 영상(크리에이터 영상 또는 AI 영상)이 있으면 사진 위에서 소리 없이 반복 */}
@@ -381,10 +385,6 @@ function CookMode({ r }: { r: RecipeDetail }) {
               {s.loopVideoUrl?.endsWith("#ai") ? (
                 <View style={styles.visualTag}>
                   <Text variant="caption" color="#fff">{t("AI로 만든 영상")}</Text>
-                </View>
-              ) : s.imageUrl?.endsWith("#ai") && !s.loopVideoUrl ? (
-                <View style={styles.visualTag}>
-                  <Text variant="caption" color="#fff">{t("AI로 만든 그림")}</Text>
                 </View>
               ) : null}
             </View>
@@ -458,12 +458,7 @@ function CookMode({ r }: { r: RecipeDetail }) {
               />
             </View>
             {step === total - 1 && r.coverUrl ? (
-              <View style={styles.visual}>
-                <Cover uri={r.coverUrl} category={r.category} dish={r} emojiSize={44} style={StyleSheet.absoluteFill} />
-                <View style={styles.visualTag}>
-                  <Text variant="caption" color="#fff">{doneCaption(r.source?.coverCredit, t)}</Text>
-                </View>
-              </View>
+              <StepPhoto uri={r.coverUrl} label={t("{title} 완성 사진", { title: r.title })} category={r.category} dish={r} caption={doneCaption(r.source?.coverCredit, t)} />
             ) : null}
             {/* 글과 사진을 적힌 그대로 보여 주므로 출처도 이 화면에서 밝힌다(DESIGN §22.1) */}
             {step === total - 1 && r.source ? (

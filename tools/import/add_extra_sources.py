@@ -342,20 +342,27 @@ def rda_cover(sn: int) -> str | None:
 
 RDA_STEP_DIR = os.path.join(P.OUT_IMG, "kr-rda-steps")  # fetch_rda_step_images.py 가 만든 조리 과정 사진 사본
 _RDA_STEPS: dict | None = None
+_RDA_PAIRS: dict = {}
 
 
 def rda_step_images(sn: str, steps: list[dict]) -> int:
-    """농진청 조리 과정 사진: 0번은 재료 사진, k번이 k단계. 사진 수(재료 사진 뺀)가 단계 수와 같을 때만 붙인다(어긋나면 엉뚱한 단계에 붙으니 붙이지 않는다)."""
-    global _RDA_STEPS
+    """농진청 조리 과정 사진: 0번은 재료 사진, k번이 k단계. 눈으로 보고 정한 짝(rda_step_pairs.json: {recipeSn: {단계: 사진 번호}})이 먼저.
+    짝이 없으면 사진 수(재료 사진 뺀)가 단계 수와 같을 때만 차례대로 붙인다(어긋나면 엉뚱한 단계에 붙는다)."""
+    global _RDA_STEPS, _RDA_PAIRS
     if _RDA_STEPS is None:
         path = os.path.join(EXTRA, "rda_steps.json")
         _RDA_STEPS = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
+        path = os.path.join(EXTRA, "rda_step_pairs.json")
+        _RDA_PAIRS = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
     total = _RDA_STEPS.get(sn)
-    if not total or total - 1 != len(steps):
+    if not total:
         return 0
+    pairs = _RDA_PAIRS.get(sn)
+    if pairs is None:
+        pairs = {str(k): k for k in range(1, len(steps) + 1)} if total - 1 == len(steps) else {}
     n = 0
     for k, st in enumerate(steps, 1):
-        name = f"{sn}-{k}.webp"
+        name = f"{sn}-{pairs.get(str(k))}.webp"
         if os.path.isfile(os.path.join(RDA_STEP_DIR, name)):
             st["image"] = "/seed/public/kr-rda-steps/" + name
             n += 1
@@ -699,8 +706,20 @@ MFDS_STEP_DIR = os.path.join(P.OUT_IMG, "kr-steps")  # fetch_mfds_step_images.py
 def step_key(t: str) -> str:
     """단계 글 비교용: 앞 번호·공백·문장부호를 빼고 본다"""
     t = P.clean_step(t)
-    t = re.sub(r"^\s*\d+\s*[.)]\s*", "", t)
+    t = re.sub(r"^\s*\d+\s*[.)](?!\d)\s*", "", t)  # '0.5cm 두께로'의 0. 은 번호가 아니다
     return re.sub(r"[\s.,·()\[\]'\"!?~:;\-]+", "", t)
+
+
+_MFDS_PAIRS: dict | None = None
+
+
+def mfds_pairs() -> dict:
+    """원본 자료의 단계 사진이 글과 어긋난 레시피를 눈으로 보고 바로잡은 짝 {seq: {단계: 사진 번호 또는 null}}"""
+    global _MFDS_PAIRS
+    if _MFDS_PAIRS is None:
+        path = os.path.join(EXTRA, "mfds_step_pairs.json")
+        _MFDS_PAIRS = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
+    return _MFDS_PAIRS
 
 
 def mfds_step_images(rec: dict, src: dict) -> int:
@@ -710,13 +729,16 @@ def mfds_step_images(rec: dict, src: dict) -> int:
     if not os.path.isdir(MFDS_STEP_DIR):
         return 0
     api = [(step_key(x.get("text") or ""), k) for k, x in enumerate(src.get("steps") or [], 1) if x.get("image")]
-    by_key = {}
+    by_key: dict[str, list[int]] = {}
     for key, k in api:
         if key:
-            by_key.setdefault(key, k)
+            by_key.setdefault(key, []).append(k)
     n = 0
-    for st in rec["steps"]:
-        k = by_key.get(step_key(st["text"]))
+    fixed = mfds_pairs().get(str(src["seq"])) or {}
+    for i, st in enumerate(rec["steps"], 1):
+        left = by_key.get(step_key(st["text"]))
+        k = left.pop(0) if left else None  # 같은 글이 두 번 적힌 단계도 저마다 자기 사진(앞 단계 사진을 되풀이하지 않는다)
+        k = fixed.get(str(i), k)
         name = f"{src['seq']}-{k}.webp" if k else None
         if name and os.path.isfile(os.path.join(MFDS_STEP_DIR, name)):
             st["image"] = "/seed/public/kr-steps/" + name
@@ -788,6 +810,8 @@ def apply_doc_photo(rec: dict) -> bool:
     if _DOC_COVERS is None:
         path = os.path.join(EXTRA, "doc_covers.json")
         _DOC_COVERS = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
+        path = os.path.join(EXTRA, "unitools_covers.json")  # 자료에 적힌 사진을 Commons 원본과 대조해 찾은 것
+        _DOC_COVERS.update(json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {})
     c = _DOC_COVERS.get(rec["originalId"])
     if c and c.get("how", "").startswith("yamanashi"):  # 야마나시 사진은 fetch_regional_photos.py(지역 공식 사진)가 같은 요리로 붙인다
         return False
@@ -931,6 +955,65 @@ def docs_records(taken: set[str]) -> tuple[list[dict], list[dict]]:
             recs.append(finish(rec, m, lang, url=d.get("url") or meta.get("url")))
             seen.add(norm(d["title_ko"]))
     return recs, list(metas.values())
+
+
+UNITOOLS = OrderedDict([("key", "UNITOOLS"), ("kind", "OPEN_LICENSE"), ("name", "UniTools World Recipes"),
+                        ("url", "https://theunitools.com/en/data"),
+                        ("license", "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요"),
+                        ("attribution", "UniTools(theunitools.com) 「World Recipes」 2.0.0, CC BY-SA 4.0 (https://zenodo.org/records/22969098) — 솥담이 한국어로 옮기고 정리함(가공)")])
+UT_LEVEL = {"easy": "EASY", "medium": "MEDIUM", "hard": "CHALLENGE"}
+UT_FRACTION = {0.25: "1/4", 0.33: "1/3", 0.5: "1/2", 0.67: "2/3", 0.75: "3/4"}
+
+
+def ut_amount(qty, unit: str, counter: str | None) -> str | None:
+    """원본의 수와 단위를 그대로 우리말 단위로(번역하지 않고 셈한다)"""
+    if unit == "toTaste" or qty is None:
+        return "적당량" if unit == "toTaste" else None
+    if unit in ("g", "ml", "kg", "l"):
+        return f"{qty:g}{'L' if unit == 'l' else unit}"
+    whole, part = int(qty), round(qty - int(qty), 2)
+    n = f"{qty:g}" if part and part not in UT_FRACTION else (f"{whole}과 {UT_FRACTION[part]}" if whole else UT_FRACTION[part]) if part else str(whole)
+    return n + ({"tbsp": "큰술", "tsp": "작은술", "pinch": "꼬집"}.get(unit) or counter or {"slice": "장", "sprig": "줄기", "clove": "쪽"}.get(unit, "개"))
+
+
+def unitools_records(existing: set[str]) -> tuple[list[dict], OrderedDict]:
+    """UniTools World Recipes(extra/unitools.json: 원문 · 옮긴 글 · 재료 이름). 고른 기준과 뺀 것은 docs/RIGHTS.md"""
+    path = os.path.join(EXTRA, "unitools.json")
+    if not os.path.isfile(path):
+        return [], OrderedDict()
+    data = json.load(open(path, encoding="utf-8"))
+    names, recs, why = data["names"], [], OrderedDict(data["dropped"])
+    for d in data["recipes"]:
+        s, k = d["source"], d["ko"]
+        if norm(k["title_ko"]) in existing:
+            why["DUPLICATE_TITLE"] = why.get("DUPLICATE_TITLE", 0) + 1
+            continue
+        ings = []
+        for i, note in zip(s["ingredients"], k["notes_ko"], strict=True):
+            nm = names[i["name"]]
+            amt = ut_amount(i["quantity"], i["unit"], nm.get("count"))
+            ings.append({"name": nm["name"][:80], "amount": amt, "grams": P.grams_of(nm["name"], amt) if amt else None, "note": note or None, "group": None})
+        steps = []
+        for st in k["steps"]:
+            x = {"text": P.clean_step(st)}
+            tm = P.step_timer(x["text"])
+            if tm:
+                x["timerSeconds"] = tm
+            steps.append(x)
+        rec = OrderedDict([
+            ("originalId", "UT-" + s["slug"]), ("sourceKey", "UNITOOLS"), ("title", k["title_ko"][:160]), ("summary", k["summary_ko"][:400]),
+            ("country", s["country"]), ("category", k["category"]), ("course", k["course"]), ("cookingMethod", k["method"]),
+            ("level", UT_LEVEL[s["difficulty"]]), ("minutes", s["prepMinutes"] + s["cookMinutes"]), ("minutesEstimated", False), ("servings", s["baseServings"]),
+            ("officialKcal", None), ("adultOnly", bool(k["adultOnly"])), ("cover", None), ("ingredients", ings), ("steps", steps),
+            ("tips", d.get("tips") or []), ("region", None), ("themes", []),
+            ("original", OrderedDict([("language", "en"), ("title", s["name"]),
+                                      ("ingredients", [" ".join(str(x) for x in (i["quantity"], None if i["unit"] in ("toTaste", "piece") else i["unit"], i["name"]) if x is not None)
+                                                       + (f", {i['note']}" if i["note"] else "") for i in s["ingredients"]]), ("steps", s["steps"])])),
+        ])
+        plain_words(rec)
+        recs.append(finish(rec, UNITOOLS, "en"))
+        existing.add(norm(rec["title"]))
+    return recs, why
 
 
 def ko_records(fname: str, meta: dict, prefix: str, themes: list[str], country: str = "JP", lang: str = "ja",
@@ -1118,7 +1201,7 @@ def apply_ai(recipes: list[dict]) -> int:
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     doc = json.load(open(OUT, encoding="utf-8"), object_pairs_hook=OrderedDict)
-    keep = [r for r in doc["recipes"] if not r["originalId"].startswith("DOC-") and r["sourceKey"] not in ("KFI", "MAFF", "SOTDAM_SCHOOL", "WIKIM", "RDA", "MAFRA", "USDA", "WIKIBOOKS", "MAFF_TRAD", "CJCB", "NHLBI", "BOSTON1910")]
+    keep = [r for r in doc["recipes"] if not r["originalId"].startswith("DOC-") and r["sourceKey"] not in ("KFI", "MAFF", "SOTDAM_SCHOOL", "WIKIM", "RDA", "MAFRA", "USDA", "WIKIBOOKS", "MAFF_TRAD", "CJCB", "NHLBI", "BOSTON1910", "UNITOOLS")]
     kfi, maff = kfi_records(), maff_records()
     school = authored_records("sotdam_school.json", SOTDAM_SCHOOL, "KR-SOTDAM-SCHOOL-", ["SCHOOL"])
     wikim_src = {str(x["seq"]): x for x in json.load(open(os.path.join(EXTRA, "wikim_kimchi_facts.json"), encoding="utf-8"))}         if os.path.isfile(os.path.join(EXTRA, "wikim_kimchi_facts.json")) else {}
@@ -1143,7 +1226,8 @@ def main() -> int:
     nhlbi = [r for r in nhlbi_records() if norm(r["title"]) not in us_titles]
     boston = [r for r in boston_records() if norm(r["title"]) not in us_titles | {norm(x["title"]) for x in nhlbi}]
     docs, doc_sources = docs_records(us_titles | {norm(r["title"]) for r in nhlbi + boston})
-    recipes = keep + kfi + maff + school + kimchi + rda + mafra + usda + wiki + trad + cjcb + nhlbi + boston + docs
+    unitools, unitools_why = unitools_records(us_titles | {norm(r["title"]) for r in nhlbi + boston + docs})
+    recipes = keep + kfi + maff + school + kimchi + rda + mafra + usda + wiki + trad + cjcb + nhlbi + boston + docs + unitools
     rights.generic_titles(recipes)  # 사진을 빌려 올 때 요리 이름으로도 쓰이므로 먼저
     mfds_enriched = enrich_mfds(recipes)
     commons_covers = apply_commons(recipes)
@@ -1161,7 +1245,7 @@ def main() -> int:
     recipes.sort(key=lambda r: r["originalId"])
     doc["sources"] = [s for s in doc["sources"] if s["key"] not in ("KFI", "MAFF", "EAT", "SOTDAM_SCHOOL", "WIKIM", "RDA", "MAFRA", "USDA", "WIKIBOOKS", "MAFF_TRAD", "CJCB", "NHLBI", "BOSTON1910")] + [KFI, MAFF, EAT, SOTDAM_SCHOOL, WIKIM, RDA] \
         + ([MAFRA] if mafra else []) + ([USDA] if usda else []) + ([WIKIBOOKS] if wiki else []) + ([MAFF_TRAD] if trad else []) + ([CJCB] if cjcb else []) + ([NHLBI] if nhlbi else []) + ([BOSTON] if boston else [])
-    doc["sources"] = [s for s in doc["sources"] if s["key"] not in {m["key"] for m in doc_sources}] + doc_sources
+    doc["sources"] = [s for s in doc["sources"] if s["key"] not in {m["key"] for m in doc_sources} | {"UNITOOLS"}] + doc_sources + ([UNITOOLS] if unitools else [])
     if docs and not wiki and any(r["sourceKey"] == "WIKIBOOKS" for r in docs) and not any(s["key"] == "WIKIBOOKS" for s in doc["sources"]):
         doc["sources"].append(WIKIBOOKS)
     for key, got in (("MAFF_TRAD", trad), ("CJCB", cjcb), ("NHLBI", nhlbi), ("BOSTON1910", boston)):
@@ -1185,7 +1269,7 @@ def main() -> int:
     if mafra:
         doc["summary"]["MAFRA"] = OrderedDict([("input", len(mafra) + mafra_dup + mafra_skip), ("kept", len(mafra)), ("droppedDuplicates", mafra_dup),
                                                ("skipped", OrderedDict([("NO_INGREDIENTS_OR_STEPS", mafra_skip)]) if mafra_skip else OrderedDict())])
-    for key, got, why in (("USDA", usda, usda_why), ("WIKIBOOKS", wiki, wiki_why)):
+    for key, got, why in (("USDA", usda, usda_why), ("WIKIBOOKS", wiki, wiki_why), ("UNITOOLS", unitools, unitools_why)):
         doc["summary"].pop(key, None)
         if got:
             doc["summary"][key] = OrderedDict([("input", len(got) + sum(why.values())), ("kept", len(got)),
@@ -1199,7 +1283,7 @@ def main() -> int:
             s = doc["summary"][key]
             gone = s["kept"] - left.get(key, 0)
             s["kept"] = left.get(key, 0)
-            if gone:
+            if gone > 0:  # WIKIBOOKS 는 나라별 문서에서 온 것도 세므로 음수가 될 수 있다
                 s["skipped"]["THIRD_PARTY_RIGHTS"] = gone
     doc["recipes"] = recipes
     head = {k: v for k, v in doc.items() if k != "recipes"}
@@ -1212,6 +1296,7 @@ def main() -> int:
     print(f"농식품 포털 레시피 {len(mafra)} (같은 이름이라 뺌 {mafra_dup} · 재료·과정 없음 {mafra_skip})")
     print(f"USDA {len(usda)} {dict(usda_why)} · Wikibooks {len(wiki)} {dict(wiki_why)} · 식약처 영양·팁 보강 {mfds_enriched} · 참고 사진 {commons_covers} · 지역 사진 {regional_covers} · 채운 사진 {fill_covers} · AI 이미지 {ai_covers}")
     print(f"伝統食図鑑 {len(trad)} · 1914 요리책 {len(cjcb)} · 지역 공식 사진 {regional_covers}")
+    print(f"UniTools {len(unitools)} {dict(unitools_why)}")
     print(f"NHLBI {len(nhlbi)} · 1910 보스턴 요리책 {len(boston)}")
     by = {}
     for r in docs:

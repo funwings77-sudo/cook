@@ -16,7 +16,9 @@ UNCLEAR_COVERS = {"WD-DANMUNZ-shabbat_challah": "WD-BASED-zopf", "WD-DANMUNZ-pas
                   "JP-MAFF-hinezushi_ishikawa": "JP-MAFF-38_7_gifu", "JP-MAFF-izumosoba_shimane": "JP-MAFF-saba_soumen_shiga",
                   "JP-MAFFTRAD-izumo_soba": "JP-MAFF-saba_soumen_shiga", "JP-MAFFTRAD-korogaki": "US-BOSTON1910-waldorf-salad",
                   "JP-MAFFTRAD-maruyubesi": "WB-freshmozzarellabruschetta", "JP-MAFF-akebono_daizuno_edamame_yama_nashi": "JP-MAFF-mame_shitogi_aomori",
-                  "JP-MAFF-mogura_uri_no_hiyajiru_yama_nashi": "JP-MAFF-hiyajiru_miyazaki"}
+                  "JP-MAFF-mogura_uri_no_hiyajiru_yama_nashi": "JP-MAFF-hiyajiru_miyazaki",
+                  # 원본 자료에 다른 요리(국물 요리) 사진이 붙어 있음
+                  "KR-MFDS-02992": "KR-MAFRA-0107"}
 
 COMPANY = re.compile(r"株式会社|有限会社|\(株\)|（株）|合同会社|ソラチ|ぐるなび|本店|専門店|食堂|旅館|ホテル|酒造|醸造|クックパッド|キッコーマン|ミツカン|商店|テレビ|新聞")
 BOOK = re.compile(r"『|著|出版|開港舎|書店|文庫|選」|選$|百選|レシピ集|料理集|」|50選|次代に残したい|風土記|ハンドブック")
@@ -84,7 +86,7 @@ LIVE, RECORD = "2026-12-27", "RECORD"
 VERIFIED = {k: (LIVE, "LIVE") for k in (
     "MFDS", "RDA", "MAFRA", "KFI", "SOTDAM_SCHOOL", "WIKIM", "MAFF", "MAFF_TRAD", "MAFF_AFF", "HOWTOCOOK", "BASED", "TACOFANCY", "PUBLICDOMAINRECIPES",
     "DANMUNZ", "WIKIBOOKS", "WIKIBOOKS_DE", "WIKIBOOKS_RU", "WIKIBOOKS_FR", "WIKIBOOKS_ES", "WIKIBOOKS_TL", "WIKIBOOKS_PT", "WIKIBOOKS_ZH",
-    "TURABI1864", "TW_HAKKA_OGDL", "SP_AGRICULTURA", "UK_FSA", "COZINHEIRO_NACIONAL", "BOSTON1910", "HEYL1905", "BEETON1861", "ALLIED1916")}
+    "TURABI1864", "TW_HAKKA_OGDL", "SP_AGRICULTURA", "UK_FSA", "COZINHEIRO_NACIONAL", "BOSTON1910", "HEYL1905", "BEETON1861", "ALLIED1916", "UNITOOLS")}
 VERIFIED.update({"USDA": ("2026-12-07", RECORD), "NHLBI": ("2026-12-08", RECORD), "CJCB": ("2026-12-08", RECORD), "EUSKADI": ("2026-12-09", RECORD),
                  "USDA_SNAPED": ("2026-12-09", RECORD), "CALLEJA": ("2026-12-09", RECORD), "MANILA1919": ("2026-12-09", RECORD)})
 PHOTO_CHANGE = "가로 480px 이하로 줄이고 WebP 로 바꿈"
