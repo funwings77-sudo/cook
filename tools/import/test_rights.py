@@ -1,5 +1,6 @@
 """python tools/import/test_rights.py — 권리 규칙과 지금 공개 파일을 검사한다."""
 import csv
+import hashlib
 import json
 import os
 import unittest
@@ -60,6 +61,19 @@ class PublishedFile(unittest.TestCase):
         root = os.path.join(RES, "static")
         have = {os.path.join(d, n)[len(root):].replace(os.sep, "/") for d, _, ns in os.walk(os.path.join(root, "seed", "public")) for n in ns}
         self.assertEqual((used - have, have - used), (set(), set()))
+
+    def test_one_photo_one_dish(self):
+        """다른 요리에 같은 사진이 보이지 않게, 표지 사진 하나는 요리 하나에만 쓴다(같은 원본 · 같은 파일 내용도 하나로 본다)"""
+        seen, twice = {}, []
+        for r in self.rs:
+            if not r.get("cover"):
+                continue
+            c = r.get("coverCredit") or {}
+            with open(os.path.join(RES, "static", *r["cover"].strip("/").split("/")), "rb") as f:
+                keys = {r["cover"], hashlib.md5(f.read()).hexdigest()} | ({c["sourceUrl"]} if c.get("site") == "Wikimedia Commons" else set())
+            twice += [(k, seen[k], r["originalId"]) for k in keys if k in seen]
+            seen.update(dict.fromkeys(keys, r["originalId"]))
+        self.assertEqual(twice, [])
 
 
 if __name__ == "__main__":

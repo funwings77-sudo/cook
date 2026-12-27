@@ -1181,6 +1181,69 @@ def apply_fill(recipes: list[dict]) -> int:
     return n
 
 
+def _name_bits(title: str) -> set[str]:
+    s = re.sub(r"\([^)]*\)|\s\d+$|[\s·,]", "", title or "")
+    return {s[i:i + 2] for i in range(len(s) - 1)}
+
+
+def cover_key(rec: dict) -> str:
+    """같은 사진인지 보는 열쇠: 같은 원본을 다른 폴더에 따로 저장한 것도 하나로 본다"""
+    c = rec.get("coverCredit") or {}
+    return c["sourceUrl"] if c.get("site") == "Wikimedia Commons" and c.get("sourceUrl") else rec["cover"]
+
+
+# 원본 자료부터 파일이 똑같거나, 주소는 달라도 같은 그림인 사진(눈으로 대조). 사진 속 음식이 아닌 쪽에서 뗀다.
+SAME_PICTURE = {
+    "KR-MFDS-00750",  # 콩비지완자탕 ← 코다리 양념구이 사진
+    "KR-RDA-MONTH-0053", "KR-RDA-MONTH-0054",  # 도라지 · 고사리나물 ← 세 가지 나물 사진(맨 앞은 호박오가리나물)
+    "WB-minestra",  # ← 미네스트로네 사진과 같은 그림
+    "WD-BASED-paella",  # ← 파에야 발렌시아나 사진과 같은 그림
+}
+
+
+def apply_unique(recipes: list[dict]) -> tuple[int, int]:
+    """사진 하나는 요리 하나에만 쓴다(다른 요리에 같은 사진이 보이지 않게). 위키미디어 공용에서 받아 눈으로 확인한
+    요리별 사진(extra/unique_covers.json)을 먼저 붙이고, 그래도 겹치면 가장 잘 맞는 요리만 남긴다.
+    나머지는 사진 없이 두어 화면이 그림 표지를 그린다. (새 사진 수, 그림 표지로 둔 수)"""
+    path = os.path.join(EXTRA, "unique_covers.json")
+    found = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
+    n = 0
+    for rec in recipes:
+        c = found.get(rec["originalId"])
+        if not c or not os.path.isfile(os.path.join(PHOTOS_DIR, c["file"])):
+            continue
+        author = commons_author(c.get("author"))
+        if not author and not re.match(r"(?i)public domain|cc0|pd", c["license"]):
+            continue
+        rec["cover"] = "/seed/public/photos/" + c["file"]
+        rec["coverCredit"] = OrderedDict([("author", author or "작자 미상"), ("license", c["license"]), ("licenseUrl", c.get("licenseUrl")),
+                                          ("sourceUrl", c["sourceUrl"]), ("site", "Wikimedia Commons"), ("match", c["match"]), ("dish", c.get("dish"))])
+        n += 1
+    drawn = 0
+    groups: dict[str, list[dict]] = {}
+    for rec in recipes:
+        if rec["originalId"] in SAME_PICTURE and rec.get("cover"):
+            rec["cover"] = None
+            rec.pop("coverCredit", None)
+            drawn += 1
+        if rec.get("cover"):
+            groups.setdefault(cover_key(rec), []).append(rec)
+
+    def fit(rec: dict):
+        c, a = rec.get("coverCredit") or {}, _name_bits(rec["title"])
+        b = _name_bits(c.get("dish") or rec["title"])
+        return c.get("match") != "SIMILAR", len(a & b) / len(a | b) if a | b else 0, -len(rec["title"]), rec["originalId"]
+
+    for same in groups.values():
+        best = max(same, key=fit)
+        for rec in same:
+            if rec is not best:
+                rec["cover"] = None
+                rec.pop("coverCredit", None)
+                drawn += 1
+    return n, drawn
+
+
 def apply_ai(recipes: list[dict]) -> int:
     """참고 사진도 없는 레시피에 AI 생성 이미지(gen_ai_covers.mjs 결과)를 붙인다. 화면에는 'AI 생성 이미지'로 표시된다.
     apply_commons 다음에 부른다(예전 AI 이미지는 apply_commons 가 먼저 뗀다)."""
@@ -1238,6 +1301,7 @@ def main() -> int:
     # 사진을 다 붙인 뒤에 뺀다(빠지는 레시피의 자유 라이선스 사진을 빌려 쓴 레시피가 있다)
     recipes, no_rights, originals_hidden = rights.apply_rights(recipes)
     recipes, not_ok, photos_removed = rights.gate(recipes)
+    print("요리마다 다른 사진: 새로 붙임 %d · 겹쳐서 그림 표지로 %d" % apply_unique(recipes))
     no_rights += not_ok
     for r in recipes:  # 급식 팁이 바뀐 레시피의 해시 다시
         r.pop("hash", None)
