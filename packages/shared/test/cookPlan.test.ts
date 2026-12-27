@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import "../../../tools/scenes/resolve-ts.mjs";
-const { cookPlan, cookPlace, cardText, resolveRefs } = await import("../src/cookPlan.ts");
+const { showsAsWritten, cookPlan, cookPlace, cardText, resolveRefs } = await import("../src/cookPlan.ts");
+const { isRealRecipe, licenseLink } = await import("../src/v6.ts");
 const { cookAmount } = await import("../src/cookAmount.ts");
 const { clausesOf, politeEnd, sentencesOf, toYo } = await import("../src/koVerb.ts");
 
@@ -109,4 +110,39 @@ test("육수용 양파에 양념용 다진양파 분량을 붙이지 않는다",
   assert.ok(!d[0].foods.length);
   const e = cookPlan(recipe([["다진 양파", "2큰술", 30]], [step("팬에 양파를 볶아요.")])).filter((x) => x.kind === "STEP");
   assert.equal(e[0].foods.length, 1); // 달리 부르는 곳이 없으면 그대로 잇는다
+});
+
+test("실물 레시피는 적힌 단계 그대로: 나누지 않고 만든 것을 붙이지 않는다", () => {
+  const texts = ["양파는 껍질을 벗기고 채 썬다. 물에 담근다.", "1을 넣고 팬에 10분 볶는다."];
+  const r = recipe([["양파", "1개", 200], ["간장", "1큰술", 15], ["설탕", "1큰술", 13]],
+    [step(texts[0], { imageUrl: "a.webp", safety: ["KNIFE"] }), step(texts[1], { imageUrl: "b.png#ai", loopVideoUrl: "c.mp4#ai", timerSeconds: 600 })]);
+  const p = cookPlan(r, { asWritten: true, sentenceCounts: [2, 1] });
+  assert.deepEqual(p.map((c) => c.kind), ["GATHER", "STEP", "STEP"]);
+  assert.equal(p[0].items.length, 3);
+  assert.deepEqual(p.slice(1).map((c) => c.step.text), texts);
+  assert.ok(p.every((c) => !c.scene && !c.lines.length && !c.tools.length));
+  assert.deepEqual(p.slice(1).map((c) => c.step.imageUrl), ["a.webp", undefined]);
+  assert.equal(p[2].step.loopVideoUrl, undefined);
+  assert.equal(p[2].step.timerSeconds, 600);
+  assert.ok(p[1].step.safety.includes("KNIFE"));
+  assert.equal(p[1].foods[0].name, "양파");
+  assert.equal(cardText(p[1], "Peel. Soak."), "Peel. Soak.");
+  assert.equal(cookPlan(r, { asWritten: true, stepsOnly: true })[0].kind, "STEP");
+  assert.deepEqual([{ kind: "PUBLIC_DATA" }, { kind: "OPEN_LICENSE" }, { kind: "SOTDAM" }, undefined].map((source) => isRealRecipe({ source } as any)), [true, true, false, false]);
+});
+
+test("적힌 그대로 보여 주는 레시피: 실물 레시피 또는 사람이 단계 사진을 올린 레시피", () => {
+  const show = (kind: string | undefined, ...imgs: (string | undefined)[]) => showsAsWritten({ source: kind ? { kind } : undefined, steps: imgs.map((imageUrl) => ({ imageUrl })) } as any);
+  assert.equal(show(undefined, undefined, "/uploads/a.jpg"), true);
+  assert.equal(show("SOTDAM", "/uploads/a.jpg"), true);
+  assert.equal(show(undefined, "/files/a.png#ai", undefined), false);
+  assert.equal(show(undefined, undefined), false);
+  assert.equal(show("PUBLIC_DATA", undefined), true);
+});
+
+test("라이선스마다 맞는 주소로 잇는다", () => {
+  assert.equal(licenseLink("CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도"), "https://creativecommons.org/licenses/by-sa/4.0/deed.ko");
+  assert.equal(licenseLink("CC BY 3.0 — 출처를 밝히면"), "https://creativecommons.org/licenses/by/3.0/deed.ko");
+  assert.match(licenseLink("Open Government Licence v3.0")!, /nationalarchives/);
+  assert.equal(licenseLink("공공데이터 이용허락범위 제한 없음(출처 표시)"), undefined);
 });

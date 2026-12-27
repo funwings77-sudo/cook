@@ -7,7 +7,7 @@ import * as Speech from "expo-speech";
 import { StatusBar } from "expo-status-bar";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { LOCALES, color, countryLanguage, doneCaption, getLocale, intlLocale, isAppLocale, originalText, safetyLabel, cardText, cookAmount, cookPlace, cookPlan, sentencesOf, t, type RecipeDetail, type RecipeText, type SafetyTag } from "@sotdam/shared";
+import { LOCALES, color, countryLanguage, doneCaption, getLocale, intlLocale, isAppLocale, showsAsWritten, originalText, safetyLabel, cardText, cookAmount, cookPlace, cookPlan, sentencesOf, t, type RecipeDetail, type RecipeText, type SafetyTag } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { track } from "@/lib/events";
 import { haptic } from "@/lib/haptics";
@@ -87,6 +87,7 @@ function CookMode({ r }: { r: RecipeDetail }) {
   // 한 화면에 한 동작: 재료 재기 → 손질 → 양념 → 조리(DESIGN §22). 단계 글은 그대로 두고 화면에서만 나눈다
   const uiTx = texts[uiLang];
   const cards = useMemo(() => cookPlan(r, {
+    asWritten: showsAsWritten(r), // 실물 레시피 · 사람이 단계 사진을 올린 레시피는 적힌 단계 그대로(DESIGN §22.1)
     sentenceCounts: uiLang === "ko" || uiTx === "error" ? undefined : r.steps.map((_, i) => (uiTx ? sentencesOf(uiTx.steps[i]?.text ?? "").length : undefined)),
   }), [r, uiLang, uiTx]);
   const total = cards.length;
@@ -371,8 +372,8 @@ function CookMode({ r }: { r: RecipeDetail }) {
         ) : (
           <>
             <View style={styles.stage}><Text variant="bodyBold" color={color.cookText}>{cardTitle(card)}</Text></View>
-            {/* 단계 사진·영상이 있으면 그것, 없으면 할 일을 그린 단계 그림(완성 사진은 마지막 단계에서만) */}
-            {card.kind !== "STEP" ? null : !s.imageUrl && !s.loopVideoUrl && scene ? <StepScenePanels scene={scene} /> : (
+            {/* 단계 사진·영상이 있으면 그것, 없으면 할 일을 그린 단계 그림(실물 레시피는 그림 없이 글만. 완성 사진은 마지막 단계에서만) */}
+            {card.kind !== "STEP" ? null : !s.imageUrl && !s.loopVideoUrl ? (scene ? <StepScenePanels scene={scene} /> : null) : (
             <View style={styles.visual}>
               <Cover uri={s.imageUrl || r.coverUrl} category={r.category} dish={r} emojiSize={44} style={StyleSheet.absoluteFill} />
               {/* 단계 영상(크리에이터 영상 또는 AI 영상)이 있으면 사진 위에서 소리 없이 반복 */}
@@ -463,6 +464,13 @@ function CookMode({ r }: { r: RecipeDetail }) {
                   <Text variant="caption" color="#fff">{doneCaption(r.source?.coverCredit, t)}</Text>
                 </View>
               </View>
+            ) : null}
+            {/* 글과 사진을 적힌 그대로 보여 주므로 출처도 이 화면에서 밝힌다(DESIGN §22.1) */}
+            {step === total - 1 && r.source ? (
+              <Text variant="caption" color={color.cookMuted}>
+                {t("출처")} · {r.source.attribution ?? r.source.name} · {r.source.license}
+                {r.source.coverCredit?.sourceUrl ? ` · ${t("사진")}: ${r.source.coverCredit.author} (${r.source.coverCredit.license})` : ""}
+              </Text>
             ) : null}
           </>
         )}

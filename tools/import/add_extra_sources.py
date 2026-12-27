@@ -24,6 +24,7 @@ from collections import OrderedDict
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import prepare_public_recipes as P  # noqa: E402
+import rights  # noqa: E402
 
 EXTRA = os.path.join(HERE, "extra")
 OUT = P.OUT_JSON
@@ -813,6 +814,7 @@ def apply_similar(recipes: list[dict]) -> int:
     저작자 · 라이선스를 그대로 옮기고 '비슷한 요리(그 요리 이름)의 사진'으로 표시한다."""
     path = os.path.join(EXTRA, "similar_covers.json")
     found = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
+    found.update(rights.UNCLEAR_COVERS)
     by_id = {r["originalId"]: r for r in recipes}
     n = 0
     for rec in recipes:
@@ -837,6 +839,8 @@ def apply_commons(recipes: list[dict]) -> int:
         if (rec.get("cover") or "").startswith(("/seed/public/commons/", "/seed/public/ai/", "/seed/public/photos/", "/seed/public/fill/")):
             rec["cover"] = None
         rec.pop("coverCredit", None)
+        if rec["originalId"] in rights.UNCLEAR_COVERS:
+            rec["cover"] = None  # apply_similar 가 자유 라이선스 사진으로 채운다
         if apply_doc_photo(rec):  # 나라별 문서에서 찾은 실제 사진(레시피 원문 페이지 사진 등)이 먼저
             n += 1
             continue
@@ -1146,6 +1150,8 @@ def main() -> int:
     fill_covers = apply_fill(recipes)
     print("비슷한 요리 사진", apply_similar(recipes))
     ai_covers = apply_ai(recipes)
+    # 사진을 다 붙인 뒤에 뺀다(빠지는 레시피의 자유 라이선스 사진을 빌려 쓴 레시피가 있다)
+    recipes, no_rights, originals_hidden = rights.apply_rights(recipes)
     for r in recipes:  # 급식 팁이 바뀐 레시피의 해시 다시
         r.pop("hash", None)
         r["hash"] = P.content_hash(r)
@@ -1181,6 +1187,17 @@ def main() -> int:
         if got:
             doc["summary"][key] = OrderedDict([("input", len(got) + sum(why.values())), ("kept", len(got)),
                                                ("droppedDuplicates", why.pop("DUPLICATE_TITLE", 0)), ("skipped", why)])
+    doc["skipped"] = [x for x in doc["skipped"] if not x["reason"].startswith("THIRD_PARTY_RIGHTS")] + sorted(no_rights, key=lambda x: x["id"])
+    left = {}
+    for x in recipes:
+        left[x["sourceKey"]] = left.get(x["sourceKey"], 0) + 1
+    for key in rights.SOURCES:
+        if key in doc["summary"]:
+            s = doc["summary"][key]
+            gone = s["kept"] - left.get(key, 0)
+            s["kept"] = left.get(key, 0)
+            if gone:
+                s["skipped"]["THIRD_PARTY_RIGHTS"] = gone
     doc["recipes"] = recipes
     head = {k: v for k, v in doc.items() if k != "recipes"}
     body = json.dumps(head, ensure_ascii=False, indent=1)[:-2]
@@ -1197,6 +1214,7 @@ def main() -> int:
     for r in docs:
         by[r["country"]] = by.get(r["country"], 0) + 1
     print(f"나라별 문서 레시피 {len(docs)} {by}")
+    print(f"제3자 권리로 뺌 {len(no_rights)} · 일본어 원문 숨김 {originals_hidden}")
     print(f"합계 {len(recipes)}")
     return 0
 

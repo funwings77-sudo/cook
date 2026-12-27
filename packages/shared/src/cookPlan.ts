@@ -1,5 +1,6 @@
 import type { Ingredient, SafetyTag, Step } from "./types";
 import { tk } from "./i18n";
+import { isRealRecipe, type RecipeSource } from "./v6";
 import { clausesOf, politeEnd, sentencesOf } from "./koVerb";
 import { actionsOf, foodPattern, isTaste, stepScene, toFood, type SceneArt, type SceneFood, type StepAction, type StepScene } from "./stepScene";
 
@@ -216,7 +217,14 @@ export interface CookPlanOptions {
   sentenceCounts?: (number | undefined)[];
   /** 잠긴 레시피(미리 보기)는 준비 화면 없이 단계만 */
   stepsOnly?: boolean;
+  /** 실물 레시피 등(showsAsWritten): 적힌 단계를 나누거나 고치지 않고, 자동으로 만든 손질 화면 · 그림 · 설명을 붙이지 않는다 */
+  asWritten?: boolean;
 }
+/** AI 로 만든 단계 그림 · 영상(주소 끝 #ai) */
+export const aiMade = (url?: string | null) => !!url?.endsWith("#ai");
+/** 적힌 단계 그대로 보여 줄지 — 요리하기와 상세의 조리 순서가 함께 쓴다(DESIGN §22.1): 실물 레시피이거나, 사람이 단계 사진을 한 장이라도 올린 레시피 */
+export const showsAsWritten = (r: { source?: RecipeSource | null; steps: Pick<Step, "imageUrl">[] }): boolean =>
+  isRealRecipe(r) || r.steps.some((s) => !!s.imageUrl && !aiMade(s.imageUrl));
 interface Draft { stepIndex: number; part: number; parts: number; sentence: number; sentences: number; text: string }
 
 export function cookPlan(r: { ingredients: Ingredient[]; steps: Step[] }, opt: CookPlanOptions = {}): CookCard[] {
@@ -240,7 +248,8 @@ export function cookPlan(r: { ingredients: Ingredient[]; steps: Step[] }, opt: C
     const sents = sentencesOf(st.text);
     const counts = opt.sentenceCounts;
     let parts: { text: string; sentence: number }[];
-    if (!counts) parts = sents.flatMap((x, sentence) => clausesOf(x, isFood).map((text) => ({ text, sentence })));
+    if (opt.asWritten) parts = [{ text: st.text, sentence: 0 }];
+    else if (!counts) parts = sents.flatMap((x, sentence) => clausesOf(x, isFood).map((text) => ({ text, sentence })));
     else if (counts[stepIndex] === sents.length) parts = sents.map((text, sentence) => ({ text, sentence }));
     else parts = [{ text: st.text, sentence: 0 }];
     if (!parts.length) parts = [{ text: politeEnd(st.text), sentence: 0 }];
@@ -324,7 +333,18 @@ export function cookPlan(r: { ingredients: Ingredient[]; steps: Step[] }, opt: C
   });
   // 여러 번 나눠 넣는 양념
   for (const c of cards) for (const f of c.foods) if ((adds.get(f.index) ?? 0) > 1) f.use = "SHARE";
+  if (opt.asWritten) for (const c of cards) {
+    const st = r.steps[c.stepIndex];
+    c.scene = undefined; c.lines = []; c.tools = [];
+    c.step = { ...c.step, text: st.text, imageUrl: aiMade(st.imageUrl) ? undefined : st.imageUrl, loopVideoUrl: aiMade(st.loopVideoUrl) ? undefined : st.loopVideoUrl };
+  }
   if (opt.stepsOnly || !ings.length) return cards;
+
+  if (opt.asWritten) return [{
+    id: "gather", kind: "GATHER", stepIndex: -1, part: 0, parts: 1, sentence: 0, sentences: 1, foods: [], lines: [], tools: [], refs: [], unused: [],
+    items: ings.map((g, index): CookItem => ({ index, food: toFood(g, index), seasoning: seas[index], now: [], later: [] })),
+    step: { order: 0, text: tk("재료를 모두 꺼내 분량대로 재요."), needs: [], safety: [] },
+  }, ...cards];
 
   // 3) 준비 화면: 재료마다 먼저 할 일 · 어느 단계에서 무엇을 하는지
   const items = ings.map((g, index): CookItem => ({

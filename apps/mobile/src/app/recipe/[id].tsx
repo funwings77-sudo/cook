@@ -4,7 +4,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { countryName, coverLabel, ingredientEmoji, regionLabel, getLocale, nutritionSourceLabel, serverWord, withRecipeText, RECIPE_AUTO_TRANSLATE, coverNote, levelLabel, safetyLabel, t, won, themeLabel, themeEmoji, type Ingredient, type Product, type RecipeDetail, type ReportTarget, stepScene } from "@sotdam/shared";
+import { countryName, coverLabel, ingredientEmoji, regionLabel, getLocale, nutritionSourceLabel, serverWord, withRecipeText, RECIPE_AUTO_TRANSLATE, coverNote, levelLabel, safetyLabel, t, won, themeLabel, themeEmoji, type Ingredient, type Product, type RecipeDetail, type ReportTarget, stepScene, licenseLink, showsAsWritten, aiMade } from "@sotdam/shared";
 import { api, errorKind } from "@/lib/api";
 import { track } from "@/lib/events";
 import { haptic } from "@/lib/haptics";
@@ -190,6 +190,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
   // 번역 레시피: 원문 이름 + 원문 재료·단계(줄 수가 같을 때만 같은 줄로 맞춘다)
   const orig = r.original;
   const origIng = orig && orig.ingredients.length === r.ingredients.length ? orig.ingredients : null;
+  const real = showsAsWritten(r); // 실물 레시피 · 사람이 단계 사진을 올린 레시피: 번호 · 글 · 실제 단계 사진을 한눈에(DESIGN §22.1)
   const origSteps = orig && orig.steps.length === r.steps.length ? orig.steps : null;
   const subtitle = [orig?.title, t("{n}인분", { n: servings }), !orig ? countryName[r.country] ?? r.country : null].filter(Boolean).join(" · ");
   const [checked, setChecked] = useState<Set<number>>(() => new Set());
@@ -452,16 +453,16 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
               key={s.order}
               onPress={start}
               accessibilityRole="button"
-              accessibilityLabel={`${t("{n}단계", { n: s.order })}. ${s.text}${s.timerSeconds ? `. ${t("타이머 {time}", { time: minutesLabel(Math.max(1, Math.round(s.timerSeconds / 60))) })}` : ""}. ${t("눌러서 요리 모드로")}`}
-              style={({ pressed }) => [styles.stepCard, { backgroundColor: p.surface }, { opacity: pressed ? 0.8 : 1 }]}
+              accessibilityLabel={`${t("{n}단계", { n: s.order })}. ${s.text}${s.timerSeconds ? `. ${t("타이머 {time}", { time: (s.timerSeconds < 60 ? t("{n}초", { n: s.timerSeconds }) : minutesLabel(Math.round(s.timerSeconds / 60))) })}` : ""}. ${t("눌러서 요리 모드로")}`}
+              style={({ pressed }) => [real ? [styles.stepRow, idx > 0 && { borderTopWidth: 1, borderTopColor: p.line }] : [styles.stepCard, { backgroundColor: p.surface }], { opacity: pressed ? 0.8 : 1 }]}
             >
-              {s.imageUrl ? <Cover uri={s.imageUrl} category={r.category} style={styles.stepImg} /> : <StepScenePanels scene={stepScene(s.text, r.ingredients, r.steps.slice(0, idx).map((x) => x.text))} />}
-              <View style={styles.stepBody}>
-              <View style={[styles.stepDot, { backgroundColor: p.accent }]}>
-                <Text style={[styles.stepNum, { color: p.onAccent }]}>{s.order}</Text>
+              {real ? null : s.imageUrl ? <Cover uri={s.imageUrl} category={r.category} style={styles.stepImg} /> : <StepScenePanels scene={stepScene(s.text, r.ingredients, r.steps.slice(0, idx).map((x) => x.text))} />}
+              <View style={real ? styles.stepRowBody : styles.stepBody}>
+              <View style={[styles.stepDot, real && styles.stepDotSmall, { backgroundColor: p.accent }]}>
+                <Text style={[styles.stepNum, real && { fontSize: 15, lineHeight: 20 }, { color: p.onAccent }]}>{s.order}</Text>
               </View>
               <View style={{ flex: 1, gap: 4 }}>
-                <Text variant="body" style={{ fontSize: 18, lineHeight: 28 }}>{s.text}</Text>
+                <Text variant="body" style={real ? { fontSize: 17, lineHeight: 27 } : { fontSize: 18, lineHeight: 28 }}>{s.text}</Text>
                 {origSteps ? (
                   <Text variant="caption" color={p.faint} numberOfLines={2}>
                     {origSteps[idx]}
@@ -473,9 +474,10 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
                   </Text>
                 ) : null}
                 {s.timerSeconds ? (
-                  <SoftBadge label={`${s.timerLabel ? `${s.timerLabel} ` : ""}${minutesLabel(Math.max(1, Math.round(s.timerSeconds / 60)))}`} icon="timer-outline" />
+                  <SoftBadge label={`${s.timerLabel ? `${s.timerLabel} ` : ""}${(s.timerSeconds < 60 ? t("{n}초", { n: s.timerSeconds }) : minutesLabel(Math.round(s.timerSeconds / 60)))}`} icon="timer-outline" />
                 ) : null}
               </View>
+              {real && s.imageUrl && !aiMade(s.imageUrl) ? <Cover uri={s.imageUrl} category={r.category} rounded={12} emojiSize={28} style={styles.stepThumb} /> : null}
               </View>
             </Pressable>
           ))}
@@ -654,9 +656,9 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
                         {src.kind === "PUBLIC_DOMAIN" ? t("퍼블릭 도메인 레시피를 솥담이 번역했어요.") : t("원문을 솥담이 우리말로 옮기고 정리했어요.")}
                       </Text>
                     ) : null}
-                    {src.kind === "OPEN_LICENSE" ? (
-                      <Text variant="caption" color={p.muted}>
-                        {t("라이선스: {license}", { license: src.license })}
+                    {licenseLink(src.license) ? (
+                      <Text variant="caption" color={p.muted} accessibilityRole="link" onPress={() => Linking.openURL(licenseLink(src.license)!).catch(() => undefined)}>
+                        {t("라이선스: {license}", { license: src.license })} ↗
                       </Text>
                     ) : null}
                     {src.coverCredit?.match === "AI" ? (
@@ -833,6 +835,10 @@ const styles = StyleSheet.create({
   stepBody: { flexDirection: "row", alignItems: "flex-start", gap: 12, padding: 16, minHeight: 72 },
   stepDot: { width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center" },
   stepNum: { fontFamily: fonts.bold, fontSize: 18, lineHeight: 24 },
+  stepRow: { paddingVertical: 16 },
+  stepRowBody: { flexDirection: "row", alignItems: "flex-start", gap: 12 },
+  stepDotSmall: { width: 28, height: 28, borderRadius: 14 },
+  stepThumb: { width: 128, aspectRatio: 4 / 3 },
   stepImg: { width: "100%", aspectRatio: 4 / 3 },
   tipCard: { flexDirection: "row", gap: 12, borderRadius: r5.small, padding: 16, alignItems: "flex-start" },
   tipImg: { width: 64, height: 64 },

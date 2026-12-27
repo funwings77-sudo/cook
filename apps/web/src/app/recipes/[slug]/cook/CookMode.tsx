@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { RecipeDetail, RecipeText, Step } from "@sotdam/shared";
-import { LOCALES, countryLanguage, doneCaption, getLocale, originalText, safetyLabel, cardText, cookAmount, cookPlace, cookPlan, sentencesOf, t } from "@sotdam/shared";
+import { LOCALES, countryLanguage, doneCaption, getLocale, licenseLink, showsAsWritten, originalText, safetyLabel, cardText, cookAmount, cookPlace, cookPlan, sentencesOf, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
@@ -77,6 +77,7 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
   const uiTx = texts[uiLang];
   const cards = useMemo(() => cookPlan(r, {
     stepsOnly: r.locked,
+    asWritten: showsAsWritten(r), // 실물 레시피 · 사람이 단계 사진을 올린 레시피는 적힌 단계 그대로(DESIGN §22.1)
     sentenceCounts: uiLang === "ko" || uiTx === "error" ? undefined : r.steps.map((_, i) => (uiTx ? sentencesOf(uiTx.steps[i]?.text ?? "").length : undefined)),
   }), [r, uiLang, uiTx]);
   const steps = useMemo(() => cards.map((c) => c.step), [cards]);
@@ -321,9 +322,9 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
               {/* AI 로 만든 단계 영상은 늘 그렇다고 알린다(#ai 표지) */}
               {step.loopVideoUrl.endsWith("#ai") && <figcaption className="absolute bottom-2 left-2 rounded-full bg-black/55 px-3 py-1 text-[13px] font-semibold text-white">{t("AI로 만든 영상")}</figcaption>}
             </figure>
-          ) : !step.imageUrl && scene ? (
-            // 단계 사진이 없으면 할 일을 그린 단계 그림. 완성 사진은 마지막 단계에서 '이렇게 되면 완성'으로만
-            <StepScenePanels scene={scene} className="mb-5" />
+          ) : !step.imageUrl ? (
+            // 단계 사진이 없으면 할 일을 그린 단계 그림(실물 레시피는 그림 없이 글만). 완성 사진은 마지막 단계에서 '이렇게 되면 완성'으로만
+            scene && <StepScenePanels scene={scene} className="mb-5" />
           ) : (
             <figure className="relative mb-5 aspect-video w-full overflow-hidden rounded-[22px] bg-cook-card">
               <Cover src={step.imageUrl} alt={t("{n}단계 사진", { n: card.stepIndex + 1 })} category={r.category} dish={r} iconSize={48} eager />
@@ -355,6 +356,13 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
               <Cover src={r.coverUrl} alt={t("{title} 완성 사진", { title: r.title })} category={r.category} dish={r} iconSize={48} />
               <figcaption className="absolute bottom-2 left-2 rounded-full bg-black/55 px-3 py-1 text-[13px] font-semibold text-white">{doneCaption(r.source?.coverCredit, t)}</figcaption>
             </figure>
+          )}
+          {/* 글과 사진을 적힌 그대로 보여 주므로 출처도 이 화면에서 밝힌다(DESIGN §22.1) */}
+          {isLast && r.source && (
+            <p className="mt-4 break-words text-[13px] leading-snug text-cook-muted">
+              {t("출처")} · {r.source.attribution ?? r.source.name} · {licenseLink(r.source.license) ? <a href={licenseLink(r.source.license)} target="_blank" rel="noreferrer noopener" className="underline">{r.source.license}</a> : r.source.license}
+              {r.source.coverCredit?.sourceUrl && <> · {t("사진")}: <a href={r.source.coverCredit.sourceUrl} target="_blank" rel="noreferrer noopener" className="underline">{r.source.coverCredit.author}</a> ({r.source.coverCredit.license})</>}
+            </p>
           )}
 
           {step.safety.length > 0 && (

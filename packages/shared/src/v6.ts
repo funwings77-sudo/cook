@@ -30,6 +30,17 @@ export interface CoverCredit {
   dish?: string; // SIMILAR 일 때 사진 속 요리 이름
 }
 
+/** 라이선스 이름(글 앞부분) → 그 라이선스 전문 주소. 레시피마다 다르므로 한 가지(CC BY-SA 4.0)로 고정하지 않는다. 모르면 undefined */
+export function licenseLink(license: string | null | undefined): string | undefined {
+  const s = license ?? "";
+  const cc = s.match(/^CC (BY(?:-SA)?) (\d\.\d)/);
+  if (cc) return `https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/deed.ko`;
+  if (s.startsWith("Open Government Licence v3.0")) return "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/";
+  if (s.includes("PDL1.0")) return "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0";
+  if (s.includes("OGDL-Taiwan")) return "https://data.gov.tw/license";
+  return undefined;
+}
+
 /** 번역 레시피의 원문('원문 보기') */
 export interface RecipeOriginal {
   language: string; // "en"
@@ -131,6 +142,12 @@ export function countryLanguage(country: string | null | undefined, originalLang
 const ALIGNED_SOURCES = ["pub-jp-maff-", "pub-jp-mafftrad-", "pub-wb-", "pub-wd-based-", "pub-us-nhlbi-", "pub-doc-cn-2-"];
 /** 위 자료 가운데 수는 같지만 짝이 밀린 것 */
 const MISALIGNED = new Set(["pub-wd-based-pumpkin-flatbread", "pub-wd-based-apple-chicken"]);
+
+/**
+ * 원본(출처)이 있는 '실물 레시피'인지. 화면은 이것만 보지 않고, 사람이 단계 사진을 올린 레시피까지 더한
+ * showsAsWritten(cookPlan.ts)으로 정한다(DESIGN §22.1).
+ */
+export const isRealRecipe = (r: { source?: RecipeSource | null }): boolean => !!r.source && r.source.kind !== "SOTDAM";
 
 /** 원문 한 단계에서 화면에 필요 없는 표시(앞 번호 · 마크다운 · 태그)를 뗀다 */
 const cleanOriginal = (s: string) => s.replace(/<\/?[a-z][^>]*>/gi, " ").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*\*|`/g, "")

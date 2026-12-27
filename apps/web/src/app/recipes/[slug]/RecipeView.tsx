@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { MealSlot, Product, RecipeDetail, SafetyTag } from "@sotdam/shared";
-import { ingredientEmoji, safetyLabel, scaleGrams, serverWord, won, t, themeLabel, themeEmoji, coverLabel, coverNote, regionLabel, getLocale, intlLocale, withRecipeText, RECIPE_AUTO_TRANSLATE, stepScene } from "@sotdam/shared";
+import { ingredientEmoji, safetyLabel, scaleGrams, serverWord, won, t, themeLabel, themeEmoji, coverLabel, coverNote, regionLabel, getLocale, intlLocale, withRecipeText, RECIPE_AUTO_TRANSLATE, stepScene, licenseLink, showsAsWritten, aiMade } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { errorKind, errorMessage, type ErrorKind } from "@/lib/errors";
@@ -185,7 +185,8 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
   }
 
   const steps = r.locked ? r.steps.slice(0, 2) : r.steps;
-  const scenes = steps.map((s, i) => stepScene(s.text, r.ingredients, steps.slice(0, i).map((x) => x.text)));
+  const real = showsAsWritten(r); // 실물 레시피 · 사람이 단계 사진을 올린 레시피: 번호 · 글 · 실제 단계 사진을 한눈에(DESIGN §22.1)
+  const scenes = real ? [] : steps.map((s, i) => stepScene(s.text, r.ingredients, steps.slice(0, i).map((x) => x.text)));
   // 공유 시트(X · Facebook · 카카오톡 · LINE · Instagram · URL 복사). 주소는 쿼리 없는 레시피 주소
   const [shareOpen, setShareOpen] = useState(false);
   function share() { setShareOpen(true); }
@@ -389,6 +390,24 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
       {/* 조리 순서 카드 목록 */}
       <section className="mt-6" aria-labelledby="steps-title">
         <h2 id="steps-title" className="sd-text-title">{t("조리 순서")} <span className="ml-1 font-sans text-[13px] font-semibold text-muted">{r.locked ? t("앞 2단계 미리 보기") : t("{n}단계", { n: r.steps.length })}</span></h2>
+        {real ? (
+          <ol className="mt-2 divide-y divide-line">
+            {steps.map((s, i) => (
+              <li key={s.order}>
+                <Link href={`/recipes/${r.slug}/cook?step=${s.order}`} aria-label={t("{n}단계부터 요리 모드로 보기", { n: s.order })} className="flex items-start gap-3 py-4">
+                  <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sd-brand-solid text-[15px] font-bold tabular-nums text-sd-fg-on-brand">{s.order}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[17px] font-medium leading-[1.6]">{s.text}</span>
+                    {origSteps && <span lang={o!.language} className="mt-1 line-clamp-1 block text-[13px] text-faint">{origSteps[i]}</span>}
+                    {s.timerSeconds ? <span className="accent-soft mt-1.5 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[13px] font-bold"><ClockIcon size={12} /> {s.timerLabel ? `${s.timerLabel} ` : ""}{s.timerSeconds < 60 ? t("{n}초", { n: s.timerSeconds }) : minutesText(Math.round(s.timerSeconds / 60))}</span> : null}
+                    {s.safety.length > 0 && <span className="mt-1.5 flex items-center gap-1.5 text-[13px] font-semibold"><span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-tomato" />{s.safety.map((tag) => safetyLabel[tag]).join(" ")}</span>}
+                  </span>
+                  {s.imageUrl && !aiMade(s.imageUrl) && <span className="block aspect-[4/3] w-[136px] shrink-0 overflow-hidden rounded-[12px]"><Cover src={s.imageUrl} alt="" category={r.category} iconSize={32} /></span>}
+                </Link>
+              </li>
+            ))}
+          </ol>
+        ) : (
         <ol className="mt-3 space-y-4">
           {steps.map((s, i) => (
             <li key={s.order}>
@@ -400,7 +419,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
                 <span className="min-w-0 flex-1">
                   <span className="block pt-0.5 text-[18px] font-medium leading-[1.6]">{s.text}</span>
                   {origSteps && <span lang={o!.language} className="mt-1 line-clamp-1 block text-[13px] text-faint">{origSteps[i]}</span>}
-                  {s.timerSeconds ? <span className="accent-soft mt-1.5 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[13px] font-bold"><ClockIcon size={12} /> {s.timerLabel ? `${s.timerLabel} ` : ""}{minutesText(Math.max(1, Math.round(s.timerSeconds / 60)))}</span> : null}
+                  {s.timerSeconds ? <span className="accent-soft mt-1.5 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[13px] font-bold"><ClockIcon size={12} /> {s.timerLabel ? `${s.timerLabel} ` : ""}{s.timerSeconds < 60 ? t("{n}초", { n: s.timerSeconds }) : minutesText(Math.round(s.timerSeconds / 60))}</span> : null}
                   {s.safety.length > 0 && <span className="mt-1.5 flex items-center gap-1.5 text-[13px] font-semibold"><span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-tomato" />{s.safety.map((tag) => safetyLabel[tag]).join(" ")}</span>}
                 </span>
                 </span>
@@ -408,6 +427,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
             </li>
           ))}
         </ol>
+        )}
         {r.locked && (
           <button type="button" onClick={() => setPaywall(true)} className="card mt-2.5 flex w-full items-center gap-4 p-4 text-left">
             <span className="surface2 flex h-12 w-12 shrink-0 items-center justify-center rounded-full"><LockIcon /></span>
@@ -473,7 +493,9 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
           <span className="font-bold text-fg">{t("출처")}</span> · {source.attribution ?? source.name}
           {source.translated && " · " + (source.kind === "PUBLIC_DOMAIN" ? t("퍼블릭 도메인 레시피를 솥담이 번역했어요") : t("원문을 솥담이 우리말로 옮기고 정리했어요"))}
           {source.url && <> · <a href={source.url} target="_blank" rel="noreferrer noopener" className="font-semibold underline">{t("출처 보기 ↗")}</a></>}
-          {source.kind === "OPEN_LICENSE" && <> · {t("라이선스: {license}", { license: source.license })} · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noreferrer noopener" className="font-semibold underline">CC BY-SA 4.0</a></>}
+          {(source.kind === "OPEN_LICENSE" || licenseLink(source.license)) && <> · {licenseLink(source.license)
+            ? <a href={licenseLink(source.license)} target="_blank" rel="noreferrer noopener" className="font-semibold underline">{t("라이선스: {license}", { license: source.license })}</a>
+            : t("라이선스: {license}", { license: source.license })}</>}
           {source.coverCredit?.match === "AI" && (
             <span className="mt-1.5 block">
               <span className="font-bold text-fg">{coverLabel(source.coverCredit, t)}</span> · {coverNote(source.coverCredit, t)} · {source.coverCredit.author}
