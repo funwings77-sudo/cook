@@ -19,6 +19,11 @@ PUBLIC = re.compile(r"県|市|町|村|協議会|協会|連合|研究会|グル�
 # 기관 이름이 붙어 있어도 사람 이름이 적힌 제공자(예: 岩手県食の匠 ○○氏, 四国大学 ○○ ○○)는 개인으로 본다
 NAMED = re.compile(r"氏|さん|先生|[\s\u3000][一-龥々髙﨑]{1,3}[\s\u3000][一-龥ぁ-んァ-ヶ々]{1,4}|研究家")
 
+# 이름 규칙으로 가려지지 않아 목록을 눈으로 보고 정한 제공자(띄어쓰기는 무시)
+REVIEWED = {"藤女子大学菊地和美": "PERSON", "西九州大学佐賀調理製菓専門学校田中": "PERSON", "広島県学校栄養士協議会山根直美": "PERSON",
+            "沖縄県学校栄養士会宜保律子": "PERSON", "うさみ亭マツバヤ（日本コナモン協会監修）": "COMPANY", "味の散歩中華村": "COMPANY",
+            "千葉県食生活改善協議会設立40周年記念誌": "BOOK"}
+
 
 def provider_of(rec: dict) -> str:
     m = re.search(r"원문 레시피 제공: (.*)$", rec["source"]["attribution"])
@@ -28,6 +33,9 @@ def provider_of(rec: dict) -> str:
 def kind_of(provider: str) -> str:
     if not provider or provider in ALLOWED:
         return "CLEAR"
+    reviewed = REVIEWED.get(re.sub(r"\s+", "", provider))
+    if reviewed:
+        return reviewed
     return "COMPANY" if COMPANY.search(provider) else "BOOK" if BOOK.search(provider) \
         else "PERSON" if NAMED.search(provider) else "PUBLIC" if PUBLIC.search(provider) else "PERSON"
 
