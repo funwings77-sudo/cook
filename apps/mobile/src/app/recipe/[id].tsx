@@ -672,7 +672,12 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
                         accessibilityRole="link"
                         onPress={() => Linking.openURL(src.coverCredit!.sourceUrl!).catch(() => undefined)}
                       >
-                        {coverLabel(src.coverCredit, t)} · {coverNote(src.coverCredit, t)} · {src.coverCredit.author} · {src.coverCredit.license} · {src.coverCredit.site} ↗
+                        {coverLabel(src.coverCredit, t)} · {coverNote(src.coverCredit, t)} · {src.coverCredit.author} · {src.coverCredit.license} · {t("크기를 줄였어요")} · {src.coverCredit.site} ↗
+                      </Text>
+                    ) : null}
+                    {src.coverCredit?.match !== "AI" && src.coverCredit?.licenseUrl ? (
+                      <Text variant="caption" color={p.muted} accessibilityRole="link" onPress={() => Linking.openURL(src.coverCredit!.licenseUrl!).catch(() => undefined)}>
+                        {t("사진")} · {t("라이선스: {license}", { license: src.coverCredit.license })} ↗
                       </Text>
                     ) : null}
                   </>

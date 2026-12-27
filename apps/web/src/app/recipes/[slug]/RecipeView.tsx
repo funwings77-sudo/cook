@@ -505,7 +505,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
             <span className="mt-1.5 block">
               <span className="font-bold text-fg">{coverLabel(source.coverCredit, t)}</span> · {coverNote(source.coverCredit, t)} · {source.coverCredit.author} · {source.coverCredit.licenseUrl
                 ? <a href={source.coverCredit.licenseUrl} target="_blank" rel="noreferrer noopener" className="underline">{source.coverCredit.license}</a>
-                : source.coverCredit.license} · <a href={source.coverCredit.sourceUrl} target="_blank" rel="noreferrer noopener" className="font-semibold underline">{source.coverCredit.site} ↗</a>
+                : source.coverCredit.license} · <a href={source.coverCredit.sourceUrl} target="_blank" rel="noreferrer noopener" className="font-semibold underline">{source.coverCredit.site} ↗</a> · {t("크기를 줄였어요")}
             </span>
           )}
         </p>

@@ -64,6 +64,7 @@ export default async function CreditsPage() {
 
       <SectionTitle>{t("사진 출처")}</SectionTitle>
       <p className="text-[14px] text-muted">{t("작가와 라이선스, 원본 링크를 밝혀요. 공개 레시피 사진은 위 레시피 출처의 사진이에요.")}</p>
+      <p className="mt-1 text-[14px] text-muted">{t("사진은 화면에 맞게 크기를 줄여 썼어요. 권리를 침해한 레시피나 사진이 있으면 그 화면의 신고나 문의 이메일로 알려 주세요.")}</p>
       {items === null ? (
         <div className="mt-4"><EmptyState emoji="🖼️" title={t("사진 출처를 불러오지 못했어요")} body={t("잠시 후 다시 열어 주세요.")} /></div>
       ) : items.length === 0 ? (

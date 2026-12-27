@@ -1062,7 +1062,7 @@ def apply_regional(recipes: list[dict]) -> int:
     n = 0
     for rec in recipes:
         c = found.get(rec["originalId"])
-        if not c or (rec.get("cover") and not rec["cover"].startswith("/seed/public/commons/")):
+        if not c or rec["originalId"] in rights.UNCLEAR_COVERS or (rec.get("cover") and not rec["cover"].startswith("/seed/public/commons/")):
             continue
         if not os.path.isfile(os.path.join(P.OUT_IMG, c["cover"][len("/seed/public/"):].replace("/", os.sep))):
             continue
@@ -1144,6 +1144,7 @@ def main() -> int:
     boston = [r for r in boston_records() if norm(r["title"]) not in us_titles | {norm(x["title"]) for x in nhlbi}]
     docs, doc_sources = docs_records(us_titles | {norm(r["title"]) for r in nhlbi + boston})
     recipes = keep + kfi + maff + school + kimchi + rda + mafra + usda + wiki + trad + cjcb + nhlbi + boston + docs
+    rights.generic_titles(recipes)  # 사진을 빌려 올 때 요리 이름으로도 쓰이므로 먼저
     mfds_enriched = enrich_mfds(recipes)
     commons_covers = apply_commons(recipes)
     regional_covers = apply_regional(recipes)
@@ -1152,6 +1153,8 @@ def main() -> int:
     ai_covers = apply_ai(recipes)
     # 사진을 다 붙인 뒤에 뺀다(빠지는 레시피의 자유 라이선스 사진을 빌려 쓴 레시피가 있다)
     recipes, no_rights, originals_hidden = rights.apply_rights(recipes)
+    recipes, not_ok, photos_removed = rights.gate(recipes)
+    no_rights += not_ok
     for r in recipes:  # 급식 팁이 바뀐 레시피의 해시 다시
         r.pop("hash", None)
         r["hash"] = P.content_hash(r)
@@ -1191,8 +1194,8 @@ def main() -> int:
     left = {}
     for x in recipes:
         left[x["sourceKey"]] = left.get(x["sourceKey"], 0) + 1
-    for key in rights.SOURCES:
-        if key in doc["summary"]:
+    for key in list(doc["summary"]):
+        if key in (*rights.SOURCES, "WIKIBOOKS"):
             s = doc["summary"][key]
             gone = s["kept"] - left.get(key, 0)
             s["kept"] = left.get(key, 0)
@@ -1214,6 +1217,8 @@ def main() -> int:
     for r in docs:
         by[r["country"]] = by.get(r["country"], 0) + 1
     print(f"나라별 문서 레시피 {len(docs)} {by}")
+    rights.write_ledger(recipes, os.path.join(HERE, "rights-ledger.csv"))
+    print(f"권리 판정에서 뺀 레시피 {len(not_ok)} · 뺀 사진 {photos_removed}")
     print(f"제3자 권리로 뺌 {len(no_rights)} · 일본어 원문 숨김 {originals_hidden}")
     print(f"합계 {len(recipes)}")
     return 0
