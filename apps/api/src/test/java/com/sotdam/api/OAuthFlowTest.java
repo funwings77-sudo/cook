@@ -100,6 +100,27 @@ class OAuthFlowTest {
     }
 
     @Test
+    void 시작한_화면_주소로_돌아가고_허용하지_않은_주소는_기본_화면으로() throws Exception {
+        when(providers.isEnabled("kakao")).thenReturn(true);
+        when(providers.authorizeUrl(eq("kakao"), any())).thenAnswer(a -> "https://provider.example/auth?state=" + a.getArgument(1));
+        // 기본 화면은 localhost:3000, 허용 목록에 3001 도 있다
+        var cases = Map.of(
+                "http://localhost:3001", "http://localhost:3001/login/sns#",
+                "https://evil.example", "http://localhost:3000/login/sns#",
+                "http://localhost:3001.evil.example", "http://localhost:3000/login/sns#",
+                "http://localhost:3001@evil.example", "http://localhost:3000/login/sns#",
+                "", "http://localhost:3000/login/sns#");
+        for (var c : cases.entrySet()) {
+            var r = get("/auth/oauth/kakao/start?client=web&challenge=" + s256("e".repeat(50)) + "&web="
+                    + java.net.URLEncoder.encode(c.getKey(), StandardCharsets.UTF_8), null);
+            String state = r.headers().firstValue("Location").orElseThrow().split("state=")[1];
+            String cookie = r.headers().firstValue("Set-Cookie").orElseThrow().split(";")[0];
+            var cb = get("/auth/oauth/kakao/callback?error=access_denied&state=" + state, cookie);
+            assertThat(cb.headers().firstValue("Location").orElseThrow()).as(c.getKey()).startsWith(c.getValue());
+        }
+    }
+
+    @Test
     void 쿠키가_없는_콜백은_막힌다_남이_만든_링크() throws Exception {
         when(providers.fetchProfile(any(), any(), any())).thenReturn(new OAuthProviders.Profile("g-1", null, false, "x"));
         String[] s = start("google", "web", "a".repeat(50));

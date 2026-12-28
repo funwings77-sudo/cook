@@ -28,7 +28,8 @@ export async function startOAuth(provider: string, next: string, over14 = false)
   const challenge = b64url(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier))));
   sessionStorage.setItem(OAUTH_VERIFIER_KEY, verifier);
   // over14: 처음 가입하는 SNS 계정이면 서버가 만 14세 이상 확인을 요구한다(이미 있는 계정 로그인에는 쓰지 않음)
-  const q = new URLSearchParams({ client: "web", challenge, next, over14: String(over14) });
+  // web: 로그인을 마치면 지금 이 주소로 돌아온다(verifier 가 이 주소의 탭에만 있다). 서버가 허용한 주소일 때만 쓰인다
+  const q = new URLSearchParams({ client: "web", web: window.location.origin, challenge, next, over14: String(over14) });
   window.location.assign(`${API_URL}/auth/oauth/${provider}/start?${q}`);
 }
 
