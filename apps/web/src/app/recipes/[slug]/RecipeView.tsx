@@ -269,8 +269,10 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
       )}
       <h1 className="mt-4 text-[30px] font-extrabold leading-[1.25] tracking-[-0.035em]" lang={r === base ? "ko" : loc}>{r.title}</h1>
       <p className="mt-1 text-[14px] text-muted">
-        {o?.title ? <span lang={o.language}>{o.title}</span> : <><span aria-hidden>{flag(r.country)}</span> {country(r.country)}{r.region ? ` · ${regionLabel(r.region)}` : ""}</>}
-        {" · "}{t("{n}인분", { n: r.servings })}
+        {/* 원래 이름이 있으면 나라 옆에 함께. 나라를 정하지 않은 요리(ZZ)는 '기타' 대신 원래 이름만 */}
+        {!(o?.title && r.country === "ZZ") && <><span aria-hidden>{flag(r.country)}</span> {country(r.country)}{r.region ? ` · ${regionLabel(r.region)}` : ""}{" · "}</>}
+        {o?.title && <><span lang={o.language}>{o.title}</span>{" · "}</>}
+        {t("{n}인분", { n: r.servings })}
       </p>
       {r.summary && (
         <div className="mt-2">
