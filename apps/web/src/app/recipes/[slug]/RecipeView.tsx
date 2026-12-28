@@ -24,7 +24,7 @@ import { AiHelperSheet, type HelperTopic } from "@/components/AiHelper";
 import { MEAL_SLOTS, langLabel, mealSlotLabel } from "@/lib/labels";
 import { CardGridSkeleton, EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { FeedGrid } from "@/components/FeedGrid";
-import { BulbIcon, CartIcon, ChevronDown, ChevronRight, ClockIcon, HeartIcon, LockIcon, MinusIcon, PlayIcon, PlusIcon, ShareIcon, ShieldIcon, SparkleIcon, StarIcon, SwapIcon } from "@/components/Icons";
+import { HomeIcon, BulbIcon, CartIcon, ChevronDown, ChevronRight, ClockIcon, HeartIcon, LockIcon, MinusIcon, PlayIcon, PlusIcon, ShareIcon, ShieldIcon, SparkleIcon, StarIcon, SwapIcon } from "@/components/Icons";
 import { ReportButton } from "@/components/ReportSheet";
 import { CollectionsSheet, NoteEditor, NutritionCard, RecipeBadges, SubstituteSheet, amountFor, canShowGrams, type UnitMode } from "./RecipeExtras";
 import { CookReviews } from "./CookReviews";
@@ -62,11 +62,21 @@ export function RecipeView({ slug, initial, initialError }: { slug: string; init
   return <RecipeBody recipe={recipe} onChanged={live.reload} key={`${recipe.id}-${recipe.locked}`} />;
 }
 
+/** 사진 위 왼쪽: 뒤로 + 홈 */
+function PhotoBack() {
+  return (
+    <div className="flex gap-2">
+      <BackCircle photo fallback="/" />
+      <IconCircle photo label={t("홈")} href="/"><HomeIcon size={21} /></IconCircle>
+    </div>
+  );
+}
+
 function RecipeSkeleton() {
   return (
     <div aria-busy="true" aria-label={t("레시피를 불러오는 중이에요")}>
       <div className="relative h-[42vh] max-h-[440px] min-h-[280px] bg-[var(--photo-placeholder)]">
-        <div className="absolute left-[18px] top-3"><BackCircle photo fallback="/" /></div>
+        <div className="absolute left-[18px] top-3"><PhotoBack /></div>
       </div>
       <div className="space-y-3 px-5 pt-4">
         <div className="flex gap-2"><Skeleton className="h-12 w-28 rounded-full" /><Skeleton className="h-12 w-32 rounded-full" /><Skeleton className="h-12 w-28 rounded-full" /></div>
@@ -227,7 +237,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
         <Cover src={r.coverUrl} alt={r.title} category={r.category} iconSize={84} eager dish={r} />
         <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/25 to-transparent" />
         <div className="absolute inset-x-0 top-0 flex items-center justify-between px-5 pt-3" style={{ paddingTop: "max(12px, env(safe-area-inset-top))" }}>
-          <BackCircle photo fallback="/" />
+          <PhotoBack />
           <div className="flex gap-2">
             <IconCircle photo label={t("공유하기")} onClick={share}><ShareIcon size={21} /></IconCircle>
           </div>
