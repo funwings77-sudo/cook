@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Job } from "@sotdam/shared";
 import { regionLabel, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
+import { askLogin } from "@/lib/askLogin";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
 import { errorKind } from "@/lib/errors";
@@ -55,8 +55,6 @@ export function JobClient({ id }: { id: number }) {
 
 function Apply({ job }: { job: Job }) {
   const { user } = useAuth();
-  const router = useRouter();
-  const pathname = usePathname();
   const certs = useAsync(() => api.learning.myCertificates(), [user?.id], !!user);
   const [message, setMessage] = useState("");
   const [portfolio, setPortfolio] = useState("");
@@ -75,7 +73,7 @@ function Apply({ job }: { job: Job }) {
       <section className="rounded-[18px] glass p-5">
         <h2 className="font-extrabold">{t("지원하기")}</h2>
         <p className="mt-1 text-[15px] text-muted">{t("로그인하면 수료 확인서와 함께 지원할 수 있어요.")}</p>
-        <div className="mt-3"><PrimaryButton onClick={() => router.push(`/login?next=${encodeURIComponent(pathname ?? "/jobs")}`)}>{t("로그인하고 지원하기")}</PrimaryButton></div>
+        <div className="mt-3"><PrimaryButton onClick={() => askLogin()}>{t("로그인하고 지원하기")}</PrimaryButton></div>
       </section>
     );
   }

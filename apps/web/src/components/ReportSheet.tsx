@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { askLogin } from "@/lib/askLogin";
 import type { ReportTarget } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -22,8 +22,6 @@ export function ReportButton({ targetType, targetId, label = t("신고"), classN
   const [extra, setExtra] = useState("");
   const [done, setDone] = useState(false);
   const act = useAction();
-  const router = useRouter();
-  const pathname = usePathname();
 
   async function send() {
     const text = reason === OTHER ? extra.trim() || OTHER : extra.trim() ? `${reason} — ${extra.trim()}` : reason;
@@ -33,7 +31,7 @@ export function ReportButton({ targetType, targetId, label = t("신고"), classN
 
   return (
     <>
-      <button type="button" onClick={() => { if (!user) { router.push(`/login?next=${encodeURIComponent(pathname ?? "/")}`); return; } setDone(false); act.clear(); setOpen(true); }}
+      <button type="button" onClick={() => { if (!user) { askLogin(); return; } setDone(false); act.clear(); setOpen(true); }}
         className={`min-h-12 px-2 text-[14px] font-semibold text-muted underline-offset-2 hover:underline ${className}`}>{label}</button>
       <Sheet open={open} onClose={() => setOpen(false)} title={t("신고하기")}>
         {done ? (

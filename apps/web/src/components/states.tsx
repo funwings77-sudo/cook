@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { loginHref } from "@/lib/askLogin";
 import { errorKind, errorMessage } from "@/lib/errors";
 import { t } from "@sotdam/shared";
 
@@ -20,6 +22,7 @@ export function CardGridSkeleton({ count = 6 }: { count?: number }) {
 
 /** 서버가 꺼져 있거나 오류가 날 때 보여 주는 친절한 안내. */
 export function ErrorState({ error, onRetry, compact }: { error: unknown; onRetry?: () => void; compact?: boolean }) {
+  const pathname = usePathname();
   const kind = errorKind(error);
   const title = kind === "offline" ? t("서버에 연결할 수 없어요") : kind === "unauthorized" ? t("로그인이 필요해요") : t("잠깐 문제가 생겼어요");
   const body = kind === "offline" ? t("인터넷이 연결되어 있는지 보고, 조금 뒤에 다시 해 봐요.") : errorMessage(error);
@@ -30,7 +33,7 @@ export function ErrorState({ error, onRetry, compact }: { error: unknown; onRetr
       <p className="mt-1 text-[15px] text-muted">{body}</p>
       <div className="mt-4 flex justify-center gap-2">
         {kind === "unauthorized" ? (
-          <Link href="/login" className="inline-flex min-h-12 items-center rounded-full bg-sage px-6 font-bold text-on-sage">{t("로그인하기")}</Link>
+          <Link href={loginHref(pathname ?? "/")} className="inline-flex min-h-12 items-center rounded-full bg-sage px-6 font-bold text-on-sage">{t("로그인하기")}</Link>
         ) : onRetry ? (
           <button type="button" onClick={onRetry} className="min-h-12 rounded-full bg-sage px-6 font-bold text-on-sage">{t("다시 해 보기")}</button>
         ) : null}

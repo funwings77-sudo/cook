@@ -12,6 +12,7 @@ export const ArrowRight = (p: P) => (<svg {...base(p)}><path d="M5 12h14M13 6l6 
 export const ArrowLeft = (p: P) => (<svg {...base(p)}><path d="M19 12H5M11 6l-6 6 6 6" /></svg>);
 export const CheckIcon = (p: P) => (<svg {...base(p)}><path d="M5 12l5 5 9-10" /></svg>);
 export const ClockIcon = (p: P) => (<svg {...base(p)}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>);
+export const EyeIcon = ({ off, ...p }: P & { off?: boolean }) => (<svg {...base(p)}><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="3" />{off && <path d="M4 4l16 16" />}</svg>);
 export const HeartIcon = ({ filled, ...p }: P & { filled?: boolean }) => (<svg {...base(p)} fill={filled ? "currentColor" : "none"}><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" /></svg>);
 export const MicIcon = (p: P) => (<svg {...base(p)}><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>);
 export const SpeakerIcon = ({ on, ...p }: P & { on?: boolean }) => (<svg {...base(p)}><path d="M4 9h3l5-4v14l-5-4H4z" />{on ? <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" /> : <path d="M16 9l5 6M21 9l-5 6" />}</svg>);
@@ -50,7 +51,6 @@ export const UtensilsIcon = (p: P) => (<svg {...base(p)}><path d="M7 3v8M4.5 3v5
 export const FishIcon = (p: P) => (<svg {...base(p)}><path d="M3 12c3-4.5 7-6 11-6 3 0 5 2 7 6-2 4-4 6-7 6-4 0-8-1.5-11-6z" /><path d="M3 12l-1-3M3 12l-1 3" /><circle cx="16" cy="11" r="0.9" fill="currentColor" /></svg>);
 export const LeafIcon = (p: P) => (<svg {...base(p)}><path d="M5 19c0-8 5-14 15-14 0 10-6 15-13 15" /><path d="M5 19c3-4 6-7 10-9" /></svg>);
 export const ArrowUpRightIcon = (p: P) => (<svg {...base(p)}><path d="M7 17L17 7M9 7h8v8" /></svg>);
-export const BookmarkIcon = ({ filled, ...p }: P & { filled?: boolean }) => (<svg {...base(p)} fill={filled ? "currentColor" : "none"}><path d="M6 3h12v18l-6-4.5L6 21z" /></svg>);
 export const PeopleIcon = (p: P) => (<svg {...base(p)}><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5" /><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M17.5 14.8c2 .8 3.4 2.5 4 5.2" /></svg>);
 export const GaugeIcon = (p: P) => (<svg {...base(p)}><path d="M12 3l9 9-9 9-9-9z" /><path d="M12 8v5" /><circle cx="12" cy="16" r="0.9" fill="currentColor" /></svg>);
 /** 가져오기: 받침 위로 내려오는 화살표 */

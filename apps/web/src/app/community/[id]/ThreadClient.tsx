@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import type { Answer, ThreadDetail } from "@sotdam/shared";
 import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
+import { askLogin } from "@/lib/askLogin";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
 import { dateTimeText } from "@/lib/format";
@@ -78,7 +79,7 @@ export function ThreadClient({ id }: { id: number }) {
                     <p className="flex flex-wrap items-center gap-2 text-[14px] text-muted"><UserName u={a.author} /> · {dateTimeText(a.createdAt)}</p>
                     <p className="mt-2 whitespace-pre-line text-[16px] leading-7">{a.body}</p>
                     <div className="mt-2 flex flex-wrap items-center gap-2">
-                      <button type="button" onClick={() => (user ? helpful(a) : act.run(() => api.community.helpful(a.id)))} disabled={a.helpfulByMe} aria-pressed={a.helpfulByMe}
+                      <button type="button" onClick={() => (user ? helpful(a) : askLogin())} disabled={a.helpfulByMe} aria-pressed={a.helpfulByMe}
                         className={`min-h-12 rounded-full px-4 text-[14px] font-bold ${a.helpfulByMe ? "bg-sage text-on-sage" : "bg-stone"}`}>👍 {t("도움돼요 {n}", { n: a.helpful })}</button>
                       {d.canAccept && !accepted && <button type="button" onClick={() => setAccepting(a)} className="min-h-12 rounded-full glass px-4 text-[14px] font-bold">{t("채택하기")}</button>}
                       <span className="flex-1" />

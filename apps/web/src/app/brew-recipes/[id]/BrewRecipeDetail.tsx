@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import type { BrewRecipe } from "@sotdam/shared";
 import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
+import { askLogin } from "@/lib/askLogin";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
 import { errorKind } from "@/lib/errors";
@@ -95,7 +96,7 @@ function ClonePane({ r, onLike }: { r: BrewRecipe; onLike: (r: BrewRecipe) => vo
   const [startedAt, setStartedAt] = useState(() => new Date().toISOString().slice(0, 10));
 
   async function toggleLike() {
-    if (!user) { router.push(`/login?next=/brew-recipes/${r.id}`); return; }
+    if (!user) { askLogin(); return; }
     const next = !r.likedByMe;
     onLike({ ...r, likedByMe: next, likes: r.likes + (next ? 1 : -1) });
     const ok = await like.run(async () => { if (next) await api.brewRecipes.like(r.id); else await api.brewRecipes.unlike(r.id); return true; });
@@ -120,7 +121,7 @@ function ClonePane({ r, onLike }: { r: BrewRecipe; onLike: (r: BrewRecipe) => vo
           <Field label={t("시작하는 날")}><input type="date" value={startedAt} onChange={(e) => setStartedAt(e.target.value)} className={`${inputCls} h-12`} /></Field>
           <PrimaryButton onClick={() => setConfirm(true)} disabled={clone.busy}>{t("복사해서 시작하기")}</PrimaryButton>
         </>
-      ) : <SecondaryButton href={`/login?next=/brew-recipes/${r.id}`} className="w-full">{t("로그인하고 복사하기")}</SecondaryButton>}
+      ) : <SecondaryButton onClick={() => askLogin()} className="w-full">{t("로그인하고 복사하기")}</SecondaryButton>}
       <ActionError error={clone.error} limitText={t("지금 구독으로 만들 수 있는 병 수를 다 썼어요.")} />
       <ConfirmCard open={confirm} title={t("내 배치로 복사할까요?")} confirmLabel={t("복사하기")} busy={clone.busy}
         points={[t("'{name}' 병이 내 주방에 생겨요.", { name: name.trim() || r.name }), t("일정은 {date}부터 계산해요.", { date: startedAt }), t("만든 사람에게 복사했다는 알림이 가요.")]}

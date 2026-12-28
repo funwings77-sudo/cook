@@ -1,16 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { MealSlot, Product, RecipeDetail, SafetyTag } from "@sotdam/shared";
 import { ingredientEmoji, safetyLabel, scaleGrams, serverWord, won, t, themeLabel, themeEmoji, coverLabel, coverNote, regionLabel, getLocale, intlLocale, withRecipeText, RECIPE_AUTO_TRANSLATE, stepScene, licenseLink, showsAsWritten, aiMade } from "@sotdam/shared";
 import { api } from "@/lib/api";
+import { askLogin } from "@/lib/askLogin";
 import { useAuth } from "@/lib/auth";
+import { markSaved, useSavedState } from "@/lib/saved";
 import { errorKind, errorMessage, type ErrorKind } from "@/lib/errors";
 import { useAsync } from "@/lib/hooks";
 import { useCheckout } from "@/lib/checkout";
-import { readCookProgress, readJson, readSavedIds, writeJson, writeSavedIds } from "@/lib/storage";
+import { readCookProgress, readJson, writeJson } from "@/lib/storage";
 import { country, flag, level, minutesText } from "@/lib/format";
 import { StepScenePanels } from "@/components/StepScene";
 import { Cover } from "@/components/Cover";
@@ -23,7 +24,7 @@ import { AiHelperSheet, type HelperTopic } from "@/components/AiHelper";
 import { MEAL_SLOTS, langLabel, mealSlotLabel } from "@/lib/labels";
 import { CardGridSkeleton, EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { FeedGrid } from "@/components/FeedGrid";
-import { BookmarkIcon, BulbIcon, CartIcon, ChevronDown, ChevronRight, ClockIcon, HeartIcon, LockIcon, MinusIcon, PlayIcon, PlusIcon, ShareIcon, ShieldIcon, SparkleIcon, StarIcon, SwapIcon } from "@/components/Icons";
+import { BulbIcon, CartIcon, ChevronDown, ChevronRight, ClockIcon, HeartIcon, LockIcon, MinusIcon, PlayIcon, PlusIcon, ShareIcon, ShieldIcon, SparkleIcon, StarIcon, SwapIcon } from "@/components/Icons";
 import { ReportButton } from "@/components/ReportSheet";
 import { CollectionsSheet, NoteEditor, NutritionCard, RecipeBadges, SubstituteSheet, amountFor, canShowGrams, type UnitMode } from "./RecipeExtras";
 import { CookReviews } from "./CookReviews";
@@ -95,13 +96,12 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
   const tr = useAsync(() => api.recipes.text(base.id, loc), [base.id, loc], wantText);
   const [showOriginal, setShowOriginal] = useState(false);
   const r = wantText && !showOriginal ? withRecipeText(base, tr.data) : base;
-  const router = useRouter();
-  const { user, token } = useAuth();
+  const { user, token, ready } = useAuth();
   const [servings, setServings] = useState(r.servings);
   const [paywall, setPaywall] = useState(false);
   const [tipOpen, setTipOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useSavedState(r.id);
   const [unitMode, setUnitMode] = useState<UnitMode>(user?.unit === "METRIC" ? "METRIC" : "HOUSEHOLD");
   const [subFor, setSubFor] = useState<string | null>(null);
   const [boxOpen, setBoxOpen] = useState(false);
@@ -116,7 +116,6 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
   const [checks, setChecks] = useState<number[]>([]);
   useEffect(() => setChecks(readJson<number[]>(checkKey, [])), [checkKey]);
   const gramsOk = useMemo(() => canShowGrams(r.ingredients), [r.ingredients]);
-  useEffect(() => setSaved(readSavedIds().includes(r.id)), [r.id]);
   useEffect(() => { if (!toast) return; const tm = setTimeout(() => setToast(null), 3000); return () => clearTimeout(tm); }, [toast]);
 
   const pantry = useAsync(() => api.pantry.get(), [user?.id], !!user);
@@ -154,33 +153,37 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
   const [progress, setProgress] = useState<ReturnType<typeof readCookProgress>>(null);
   useEffect(() => setProgress(readCookProgress(r.slug)), [r.slug]);
 
+  /** 아래 막대의 하트: 찜 켜고 끄기 → 나 > 찜목록에 넣고 뺀다. */
   async function toggleSave() {
-    if (!user) { router.push(`/login?next=/recipes/${r.slug}`); return; }
+    if (!ready) return;
+    if (!user) { askLogin(); return; }
     const next = !saved;
     setSaved(next);
     try {
       if (next) await api.recipes.save(r.id); else await api.recipes.unsave(r.id);
-      const ids = readSavedIds().filter((x) => x !== r.id);
-      writeSavedIds(next ? [...ids, r.id] : ids);
-      setToast(next ? t("저장했어요. 내 주방에서 볼 수 있어요.") : t("저장을 뺐어요."));
-    } catch (e) { setSaved(!next); setToast(errorMessage(e)); }
+      markSaved(r.id, next);
+      window.alert(next ? t("찜했어요.") : t("찜 해제하였어요."));
+    } catch (e) {
+      setSaved(!next);
+      if (errorKind(e) === "unauthorized") askLogin(); else setToast(errorMessage(e));
+    }
   }
 
   /** 장보기에 담기: 서버 장보기 목록에 이 레시피 재료를 넣는다(같은 재료는 합치고, 냉장고에 있는 건 뺀다). */
   async function addToShoppingList() {
-    if (!user) { router.push(`/login?next=/recipes/${r.slug}`); return; }
+    if (!user) { askLogin(); return; }
     setShopBusy(true);
     try {
       const list = await api.shopping.fromRecipe({ recipeId: r.id, servings, skipPantry: true });
       const n = list.items.filter((i) => !i.checked && i.recipes.some((x) => x.id === r.id)).length;
       setToast(n ? t("장보기에 {n}개 담았어요. 냉장고에 있는 건 뺐어요.", { n }) : t("냉장고에 다 있어서 담을 게 없어요."));
     } catch (e) {
-      if (errorKind(e) === "unauthorized") router.push(`/login?next=/recipes/${r.slug}`);
+      if (errorKind(e) === "unauthorized") askLogin();
       else setToast(errorMessage(e));
     } finally { setShopBusy(false); }
   }
   function openBoxes() {
-    if (!user) { router.push(`/login?next=/recipes/${r.slug}`); return; }
+    if (!user) { askLogin(); return; }
     setBoxOpen(true);
   }
 
@@ -203,7 +206,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
   const isSystem = r.creator.kind === "SYSTEM";
   function openHelper(topic: HelperTopic | null) { setHelperTopic(topic); setHelperOpen(true); }
   function openPlan() {
-    if (!user) { router.push(`/login?next=/recipes/${r.slug}`); return; }
+    if (!user) { askLogin(); return; }
     setPlanOpen(true);
   }
   // 요리 모드를 열기만 하고 1단계에서 나간 기록은 '이어서 하기'가 아니라 처음 시작으로 본다
@@ -219,7 +222,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
 
   return (
     <article className="pb-36">
-      {/* 음식 사진이 주인공(DESIGN §20.3): 위쪽 가득(약 56%), 어두운 막 없이 — 뒤로·공유·저장 원, 오른쪽 아래 시간 배지 */}
+      {/* 음식 사진이 주인공(DESIGN §20.3): 위쪽 가득(약 56%), 어두운 막 없이 — 뒤로·공유 원, 오른쪽 아래 시간 배지 */}
       <header className="relative h-[56vh] max-h-[540px] min-h-[320px] w-full overflow-hidden">
         <Cover src={r.coverUrl} alt={r.title} category={r.category} iconSize={84} eager dish={r} />
         <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/25 to-transparent" />
@@ -227,7 +230,6 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
           <BackCircle photo fallback="/" />
           <div className="flex gap-2">
             <IconCircle photo label={t("공유하기")} onClick={share}><ShareIcon size={21} /></IconCircle>
-            <IconCircle photo label={saved ? t("저장 빼기") : t("저장하기")} pressed={saved} onClick={toggleSave} className={saved ? "text-star" : ""}><BookmarkIcon size={21} filled={saved} /></IconCircle>
           </div>
         </div>
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 px-5 pb-10">
@@ -241,9 +243,8 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
         </div>
       </header>
 
-      {/* 사진 위로 올라오는 시트(DESIGN §17.5): 둥근 위 모서리 + 손잡이 */}
+      {/* 사진 위로 올라오는 시트(DESIGN §17.5): 둥근 위 모서리 */}
       <div className="relative z-10 -mt-7 rounded-t-[28px] bg-[var(--sd-color-bg-layer-default)] px-5 pt-3">
-      <span aria-hidden className="mx-auto block h-1 w-10 rounded-full bg-[var(--sd-color-stroke-neutral-muted)]" />
       {wantText && (
         <p className="mt-3 flex flex-wrap items-center gap-x-2 text-[13px] text-muted" aria-live="polite">
           {tr.loading ? t("레시피를 이 언어로 옮기는 중이에요…")
@@ -353,7 +354,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
                     {(have || ing.note) && <span className="block text-[13px] text-muted">{have ? <span className="font-semibold text-ok-soft">{t("있어요")}</span> : null}{have && ing.note ? " · " : ""}{ing.note}</span>}
                   </span>
                   <span className={`text-[17px] font-bold tabular-nums text-fg ${done ? "opacity-45" : ""}`}>{amountFor(ing, r.servings, servings, unitMode)}</span>
-                  <button type="button" onClick={() => setSubFor(ing.name)} aria-label={t("{name} 대신 쓸 재료", { name: ing.name })} className="-mr-2 min-h-12 min-w-12 px-1 text-[14px] font-semibold text-muted hover:text-fg">{t("대체")}</button>
+                  <button type="button" onClick={() => (user ? setSubFor(ing.name) : askLogin())} aria-label={t("{name} 대신 쓸 재료", { name: ing.name })} className="-mr-2 min-h-12 min-w-12 px-1 text-[14px] font-semibold text-muted hover:text-fg">{t("대체")}</button>
                 </div>
                 {sp && (
                   <Link href={`/shop/${sp.id}`} className="surface2 mb-1 ml-9 mt-1 flex items-center gap-3 rounded-[14px] p-2">
@@ -577,7 +578,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
       </div>
 
       {/* 화면 아래 고정 막대(DESIGN §14.3): 저장 ♡ | 세로 선 | 시간·인분(두 줄) | 오른쪽 '요리 시작'. 하단 탭 대신 */}
-      <BottomActionBar r={r} servings={servings} saved={saved} onToggleSave={toggleSave} href={`/recipes/${r.slug}/cook${servings !== r.servings ? `?servings=${servings}` : ""}`} label={startLabel} />
+      <BottomActionBar r={r} servings={servings} saved={saved} onToggleSave={() => void toggleSave()} href={`/recipes/${r.slug}/cook${servings !== r.servings ? `?servings=${servings}` : ""}`} label={startLabel} />
 
       {toast && <div className="in-col pointer-events-none fixed bottom-[96px] z-40 flex justify-center px-4"><div role="status" className="anim-fade w-fit rounded-full bg-inverse px-5 py-3 text-[15px] font-semibold text-inverse-fg shadow-soft">{toast}</div></div>}
 
@@ -637,7 +638,6 @@ function OriginalPanel({ original: o, publicDomain }: { original: NonNullable<Re
 /** 만든 사람 옆 크림 알약 '+ 팔로우'(DESIGN §18.5). 로그인 안 했으면 로그인 화면으로 */
 function FollowPill({ creatorId }: { creatorId: number }) {
   const { user } = useAuth();
-  const router = useRouter();
   const [following, setFollowing] = useState(false);
   const [busy, setBusy] = useState(false);
   useEffect(() => {
@@ -647,7 +647,7 @@ function FollowPill({ creatorId }: { creatorId: number }) {
     return () => { alive = false; };
   }, [user, creatorId]);
   async function toggle() {
-    if (!user) { router.push(`/login?next=${encodeURIComponent(location.pathname)}`); return; }
+    if (!user) { askLogin(); return; }
     const next = !following;
     setBusy(true); setFollowing(next);
     try { if (next) await api.creators.follow(creatorId); else await api.creators.unfollow(creatorId); }

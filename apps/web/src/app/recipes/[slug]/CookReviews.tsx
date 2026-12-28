@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import type { PublicCook, RecipeDetail, ReviewPage } from "@sotdam/shared";
 import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
+import { askLogin } from "@/lib/askLogin";
 import { useAuth } from "@/lib/auth";
 import { dateText } from "@/lib/format";
 import { uploadFile } from "@/lib/upload";
@@ -72,7 +73,7 @@ export function CookReviews({ recipe, onToast }: { recipe: RecipeDetail; onToast
         <h2 id="cooks-title" className="dish-title text-[20px]">{t("이용후기")} {total > 0 && <span className="text-[14px] font-semibold text-muted">{t("{n}개", { n: total })}</span>}</h2>
         {!writing && !editing && (sum?.mine
           ? <SecondaryButton onClick={() => edit(sum.mine!)}>{t("내 후기 고치기")}</SecondaryButton>
-          : <SecondaryButton onClick={() => setWriting(true)}>{t("후기 쓰기")}</SecondaryButton>)}
+          : <SecondaryButton onClick={() => (user ? setWriting(true) : askLogin(`${location.pathname}#write-cook`))}>{t("후기 쓰기")}</SecondaryButton>)}
       </div>
       {!!sum?.ratingCount && (
         <p className="mt-1 flex items-center gap-1 text-[15px]"><StarIcon size={16} filled className="text-star" /><b className="tabular-nums">{sum.rating.toFixed(1)}</b><span className="text-muted">· {t("{n}명이 별점을 남겼어요", { n: sum.ratingCount })}</span></p>
@@ -110,7 +111,7 @@ function CookItem({ c, isCreator, onChange, onEdit, onRemove }: { c: PublicCook;
   const [replyOpen, setReplyOpen] = useState(false);
 
   async function like() {
-    if (!user) { void act.run(() => api.cooks.like(c.id)); return; } // 401 → 로그인으로
+    if (!user) { askLogin(); return; }
     const liked = !c.likedByMe;
     onChange({ ...c, likedByMe: liked, likes: c.likes + (liked ? 1 : -1) });
     const ok = await act.run(async () => { if (liked) await api.cooks.like(c.id); else await api.cooks.unlike(c.id); return true; });

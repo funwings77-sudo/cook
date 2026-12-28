@@ -82,7 +82,7 @@ export function HomeClient() {
         <div className="-mr-1 flex shrink-0 items-center gap-1">
           <IconCircle label={t("솥담 AI에게 물어보기")} href="/ai" className="!h-11 !w-11 !border-0 !bg-transparent text-[var(--gold)]"><SparkleIcon size={21} /></IconCircle>
           <IconCircle label={t("찾기")} href="/search" className="!h-11 !w-11 !border-0 !bg-transparent"><SearchIcon size={21} /></IconCircle>
-          <IconCircle label={unread ? t("알림, 안 읽은 알림 {n}개", { n: unread }) : t("알림")} href={user ? "/notifications" : "/login?next=/notifications"} dot={unread > 0} className="!h-11 !w-11 !border-0 !bg-[var(--sd-color-bg-neutral-weak)]"><BellIcon size={20} /></IconCircle>
+          <IconCircle label={unread ? t("알림, 안 읽은 알림 {n}개", { n: unread }) : t("알림")} href="/notifications" dot={unread > 0} className="!h-11 !w-11 !border-0 !bg-[var(--sd-color-bg-neutral-weak)]"><BellIcon size={20} /></IconCircle>
         </div>
       </header>
 

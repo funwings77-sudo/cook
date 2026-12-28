@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import type { Board, RecipeCard, Thread } from "@sotdam/shared";
 import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
+import { askLogin } from "@/lib/askLogin";
 import { useAuth } from "@/lib/auth";
 import { useAsync, useDebounced } from "@/lib/hooks";
 import { dateText } from "@/lib/format";
@@ -61,7 +62,7 @@ export function CommunityClient() {
   }, [key, page, ready, tick]);
 
   function openAsk() {
-    if (!user) { router.push(`/login?next=${encodeURIComponent("/community?ask=1")}`); return; }
+    if (!user) { askLogin("/community?ask=1"); return; }
     setAskOpen(true);
   }
 

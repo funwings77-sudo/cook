@@ -109,9 +109,11 @@ public class RecipeController {
     @GetMapping("/me/saves")
     @Transactional(readOnly = true)
     public List<RecipeDtos.RecipeCard> saves() {
-        return saved.findByUserIdOrderByCreatedAtDesc(CurrentUser.id()).stream()
+        long uid = CurrentUser.id();
+        // 공개 레시피 + 나만 보는 내 레시피
+        return saved.findByUserIdOrderByCreatedAtDesc(uid).stream()
                 .map(s -> recipes.findById(s.getRecipeId()).orElse(null))
-                .filter(r -> r != null && "PUBLISHED".equals(r.getStatus()))
+                .filter(r -> r != null && ("PUBLISHED".equals(r.getStatus()) || Long.valueOf(uid).equals(r.getCreatorId())))
                 .map(r -> mapper.card(r, null)).toList();
     }
 }

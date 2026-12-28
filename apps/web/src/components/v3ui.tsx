@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { askLogin } from "@/lib/askLogin";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { ApiClientError, type Allergen, type Diet, type PublicUser, t } from "@sotdam/shared";
 import { getLocale, won } from "@sotdam/shared";
@@ -86,12 +87,10 @@ export function ActionError({ error, planReason, limitText, className = "" }: { 
 }
 
 /**
- * 버튼 하나의 비동기 행동. busy·error를 들고, 401이면 로그인 화면으로 보낸다.
+ * 버튼 하나의 비동기 행동. busy·error를 들고, 401이면 알리고 로그인 화면으로 보낸다(askLogin).
  * run이 돌려준 값을 그대로 돌려주고, 실패하면 undefined.
  */
 export function useAction() {
-  const router = useRouter();
-  const pathname = usePathname();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const run = useCallback(async <T,>(fn: () => Promise<T>, opts?: { redirectOn401?: boolean }): Promise<T | undefined> => {
@@ -99,12 +98,12 @@ export function useAction() {
     try { return await fn(); }
     catch (e) {
       if (errorKind(e) === "unauthorized" && opts?.redirectOn401 !== false) {
-        router.push(`/login?next=${encodeURIComponent(pathname ?? "/")}`);
+        askLogin();
       }
       setError(e);
       return undefined;
     } finally { setBusy(false); }
-  }, [router, pathname]);
+  }, []);
   return { busy, error, run, clear: () => setError(null), setError };
 }
 

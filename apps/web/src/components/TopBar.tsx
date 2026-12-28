@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
+import { cameFrom } from "@/lib/askLogin";
 import { ArrowLeft, ArrowRight, FilterIcon, SearchIcon, SparkleIcon } from "./Icons";
 import { t } from "@sotdam/shared";
 
@@ -56,34 +57,56 @@ export function Greeting({ name, href, avatarUrl, fallback }: { name?: string | 
  * '뒤로'가 사이트 밖으로 나가지 않고 fallback으로 간다. 바로 앞 화면으로 돌아오면 뒤로 간 것으로 본다.
  * Nav(항상 떠 있음)에서 useTrackNavigation()으로 센다.
  */
-const visited: string[] = [];
+const visited: string[] = readVisited();
+/** 새로 고쳐도 이어지게 이 탭(sessionStorage)에도 남긴다 — 브라우저 기록도 탭마다 이어진다. */
+function readVisited(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const v: unknown = JSON.parse(sessionStorage.getItem("sotdam.visited") ?? "[]");
+    return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+  } catch { return []; }
+}
+function keepVisited() {
+  try { sessionStorage.setItem("sotdam.visited", JSON.stringify(visited.slice(-50))); } catch { /* 저장 못 해도 이번 화면에서는 동작 */ }
+}
 export function useTrackNavigation() {
   const path = usePathname();
   useEffect(() => {
     if (!path || visited[visited.length - 1] === path) return;
     if (visited[visited.length - 2] === path) visited.pop();
     else visited.push(path);
+    keepVisited();
   }, [path]);
 }
 
 /**
- * 바로 앞 화면이 href 이면 브라우저 기록으로 돌아가고(기록이 쌓이지 않게), 아니면 href 로 연다.
- * 요리 모드에서 '레시피로' 나갈 때 쓴다 — push 하면 레시피 화면의 '뒤로'가 다시 요리 모드로 간다.
+ * 바로 앞 화면이 href 이면 브라우저 기록으로 돌아가고, 아니면 지금 화면을 href 로 바꾼다(기록에 쌓지 않는다).
+ * 요리 모드를 닫을 때 · 로그인을 마쳤을 때 쓴다 — push 하면 다음 화면의 '뒤로'가 다시 요리 모드 · 로그인으로 간다.
  */
-export function backOrPush(router: { back: () => void; push: (href: string) => void }, href: string) {
-  const norm = (s: string) => { try { return decodeURIComponent(s).replace(/\/$/, ""); } catch { return s; } };
-  if (visited.length > 1 && norm(visited[visited.length - 2]) === norm(href)) router.back();
-  else router.push(href);
+export function backOrReplace(router: { back: () => void; replace: (href: string) => void }, href: string) {
+  const norm = (s: string) => { const p = s.split(/[?#]/)[0]; try { return decodeURIComponent(p).replace(/\/$/, ""); } catch { return p; } };
+  if (visited.length > 1 && norm(visited[visited.length - 2]) === norm(href)) { router.back(); return; }
+  dropCurrent();
+  router.replace(href);
 }
 
-/** backOrPush 를 쓰는 링크(새 탭 열기·주소 복사는 보통 링크처럼 된다) */
+/** 로그인 · 가입을 마친 뒤: 떠나온 화면이면 기록으로 돌아가고(보던 자리 그대로), 다른 화면이면 로그인 화면 자리에 연다. */
+export function finishLogin(router: { back: () => void; replace: (href: string) => void }, next: string) {
+  if (cameFrom(next)) { backOrReplace(router, next); return; }
+  dropCurrent();
+  router.replace(next);
+}
+/** 지금 화면을 기록에 남기지 않고 다른 화면으로 바꿀 때(<Link replace>) */
+export function dropCurrent() { visited.pop(); keepVisited(); }
+
+/** backOrReplace 를 쓰는 링크(새 탭 열기·주소 복사는 보통 링크처럼 된다) */
 export function BackOrLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
   const router = useRouter();
   return (
     <Link href={href} className={className} onClick={(e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault();
-      backOrPush(router, href);
+      backOrReplace(router, href);
     }}>{children}</Link>
   );
 }

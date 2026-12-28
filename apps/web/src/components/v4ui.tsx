@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import type { MyCoupon, Promotion, SponsorLabel } from "@sotdam/shared";
 import { won, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
+import { askLogin } from "@/lib/askLogin";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
 import { errorKind, errorMessage } from "@/lib/errors";
@@ -94,7 +95,7 @@ export function CouponChips({ recipeId, productId, className = "", title = t("ë°
   if (q.loading || q.error || !list.length) return null;
 
   async function claim(p: Promotion) {
-    if (!user) { window.location.href = `/login?next=${encodeURIComponent(window.location.pathname)}`; return; }
+    if (!user) { askLogin(); return; }
     setBusy(p.id); setMsg(null);
     try {
       await api.promotions.claim(p.id);

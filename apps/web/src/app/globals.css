@@ -316,6 +316,17 @@ body {
   width: min(100%, var(--app-w));
   translate: -50% 0;
 }
+/* Edge 가 비밀번호 칸에 스스로 넣는 눈 아이콘은 감춘다(PasswordInput 이 그린다) */
+input::-ms-reveal { display: none; }
+
+/* 기둥을 통째로 덮는 고정 화면(요리 모드): 넓은 화면에서 기둥과 같은 둥근 테두리를 그린다. */
+@media (min-width: 480px) {
+  .col-frame {
+    border-radius: 36px;
+    box-shadow: 0 0 0 1px var(--line);
+    overflow: clip;
+  }
+}
 
 /* 면(예전 이름 glass): 어두운 카드 면 + 옅은 테두리. components 층이라 bg-* 유틸리티가 덮어쓸 수 있다. */
 @layer components {

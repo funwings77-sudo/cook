@@ -10,8 +10,11 @@ import { CONSOLE_URL } from "@/lib/config";
 import { Field, PrimaryButton, Screen, inputCls } from "@/components/ui";
 import { safeNext } from "../login/LoginForm";
 import { PageHead } from "@/components/v3ui";
+import { PasswordInput } from "@/components/PasswordInput";
 import { SnsLogin } from "@/components/SnsLogin";
 import { t } from "@sotdam/shared";
+import { loginHref } from "@/lib/askLogin";
+import { dropCurrent, finishLogin } from "@/components/TopBar";
 import { AgeConsent } from "@/components/AgeConsent";
 
 export function SignupForm() {
@@ -32,7 +35,7 @@ export function SignupForm() {
     setBusy(true); setErr(null);
     try {
       signIn(await api.auth.signup({ email: email.trim(), password, displayName: displayName.trim(), over14 }));
-      router.replace(next);
+      finishLogin(router, next);
     } catch (e) { setErr(errorMessage(e)); }
     finally { setBusy(false); }
   }
@@ -43,7 +46,7 @@ export function SignupForm() {
       <form onSubmit={submit} className="mt-6 space-y-4">
         <Field label={t("이름(별명)")}><input className={inputCls} autoComplete="nickname" required maxLength={20} value={displayName} onChange={(e) => setName(e.target.value)} /></Field>
         <Field label={t("이메일")}><input className={inputCls} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
-        <Field label={t("비밀번호")} hint={t("8글자 이상")}><input className={inputCls} type="password" autoComplete="new-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
+        <Field label={t("비밀번호")} hint={t("8글자 이상")}><PasswordInput autoComplete="new-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
         <AgeConsent checked={over14} onChange={setOver14} />
         {err && <p role="alert" className="text-[15px] font-semibold">{err}</p>}
         <PrimaryButton type="submit" disabled={busy}>{busy ? t("만드는 중…") : t("가입하기")}</PrimaryButton>
@@ -57,7 +60,7 @@ export function SignupForm() {
       </div>
 
       <p className="mt-6 text-center text-[15px] text-muted">
-        {t("이미 가입했어요?")} <Link href="/login" className="font-bold text-fg underline">{t("로그인")}</Link>
+        {t("이미 가입했어요?")} <Link href={next !== "/" ? loginHref(next) : "/login"} replace onClick={dropCurrent} className="font-bold text-fg underline">{t("로그인")}</Link>
       </p>
     </Screen>
   );

@@ -1,15 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
 import type { AdSlot, RecipeCard as Card } from "@sotdam/shared";
 import { serverWord, won, t } from "@sotdam/shared";
 import { Cover } from "./Cover";
 import { country, flag, level, minutesText } from "@/lib/format";
 import { api } from "@/lib/api";
+import { askLogin } from "@/lib/askLogin";
 import { useAuth } from "@/lib/auth";
-import { readSavedIds, writeSavedIds } from "@/lib/storage";
+import { errorKind } from "@/lib/errors";
+import { markSaved, useSavedState } from "@/lib/saved";
 import { ClockIcon, HeartIcon, LockIcon, ShieldIcon, StarIcon } from "./Icons";
 import { CostText, DietBadges } from "./v3ui";
 import { SponsorBadge } from "./v4ui";
@@ -47,19 +47,17 @@ export function oneLine(r: Card): string {
 /** 카드 위 원형 하트(저장). 로그인 안 했으면 로그인 화면으로. 카드 링크와 겹치지 않게 형제 요소로 둔다. */
 /** 저장 상태 + 켜고 끄기(로그인 안 했으면 로그인 화면으로) */
 export function useSaved(r: { id: number; slug: string }) {
-  const { user } = useAuth();
-  const router = useRouter();
-  const [saved, setSaved] = useState(false);
-  useEffect(() => setSaved(readSavedIds().includes(r.id)), [r.id]);
+  const { user, ready } = useAuth();
+  const [saved, setSaved] = useSavedState(r.id);
   async function toggle() {
-    if (!user) { router.push(`/login?next=/recipes/${r.slug}`); return; }
+    if (!ready) return;
+    if (!user) { askLogin(); return; }
     const next = !saved;
     setSaved(next);
     try {
       if (next) await api.recipes.save(r.id); else await api.recipes.unsave(r.id);
-      const ids = readSavedIds().filter((x) => x !== r.id);
-      writeSavedIds(next ? [...ids, r.id] : ids);
-    } catch { setSaved(!next); }
+      markSaved(r.id, next);
+    } catch (e) { setSaved(!next); if (errorKind(e) === "unauthorized") askLogin(); }
   }
   return { saved, toggle };
 }

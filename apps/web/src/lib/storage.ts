@@ -71,7 +71,7 @@ export interface LocalSettings { guardian: boolean; textScale: number }
 export const readSettings = (): LocalSettings => ({ guardian: false, textScale: 1, ...readJson<Partial<LocalSettings>>("settings", {}) });
 export const writeSettings = (s: LocalSettings) => writeJson("settings", s);
 
-// 서버에 "저장 여부" 필드가 없어서 이 기기에서 누른 저장 상태를 기억한다.
+// 레시피 응답에 "저장 여부" 필드가 없어서 찜한 번호를 기기에 둔다. 로그인하면 서버 목록에 맞춘다(lib/saved.ts).
 export const readSavedIds = () => readJson<number[]>("savedIds", []);
 export const writeSavedIds = (ids: number[]) => writeJson("savedIds", ids);
 

@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { AdSlot, Short } from "@sotdam/shared";
 import { serverWord, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
+import { askLogin } from "@/lib/askLogin";
 import { useAuth } from "@/lib/auth";
 import { EmptyState, ErrorState } from "@/components/states";
 import { PageHead, useAction } from "@/components/v3ui";
@@ -100,6 +101,7 @@ function ShortItem({ s: initial, index, muted, setMuted, reduced, onVisible }: {
   useEffect(() => { if (ref.current) ref.current.muted = muted; }, [muted]);
 
   async function like() {
+    if (!user) { askLogin(); return; }
     const next = !s.likedByMe;
     if (user) setS((x) => ({ ...x, likedByMe: next, likes: x.likes + (next ? 1 : -1) }));
     const ok = await act.run(async () => { if (next) await api.shorts.like(s.id); else await api.shorts.unlike(s.id); return true; });

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import type { LiveSession } from "@sotdam/shared";
 import { ApiClientError, won, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
+import { askLogin } from "@/lib/askLogin";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
 import { useCheckout } from "@/lib/checkout";
@@ -82,10 +83,12 @@ function JoinPane({ l, onUpdate, onPaid }: { l: LiveSession; onUpdate: (l: LiveS
   const full = !!l.capacity && l.rsvpCount >= l.capacity && !l.rsvpByMe;
 
   async function toggleRsvp() {
+    if (!user) { askLogin(); return; }
     const next = await rsvp.run(() => (l.rsvpByMe ? api.lives.cancelRsvp(l.id) : api.lives.rsvp(l.id)));
     if (next) onUpdate(next);
   }
   async function enter() {
+    if (!user) { askLogin(); return; }
     const j = await join.run(() => api.lives.join(l.id));
     if (j?.url) window.open(j.url, "_blank", "noopener,noreferrer");
   }

@@ -16,8 +16,9 @@ import { CONSOLE_URL } from "@/lib/config";
 import { Chip, Field, Headline, IconCircle, MenuList, Screen, SecondaryButton, SectionBand, SectionTitle, ShortcutRow, TopBar, inputCls } from "@/components/ui";
 import { moreLinks } from "@/components/Nav";
 import { ErrorState, LoginPrompt, Skeleton } from "@/components/states";
+import { PasswordInput } from "@/components/PasswordInput";
 import { Sheet } from "@/components/Sheet";
-import { BellIcon, ChevronRight, XIcon } from "@/components/Icons";
+import { BellIcon, ChevronRight, HeartIcon, XIcon } from "@/components/Icons";
 import { useUnreadCount } from "@/lib/notifications";
 import { TeamBanner } from "@/components/TeamBanner";
 
@@ -90,6 +91,7 @@ function QuickLinks() {
   const unread = useUnreadCount(!!user);
   return (
     <MenuList title={t("나의 활동")} items={[
+      { href: "/me/saved", icon: <HeartIcon size={20} />, label: t("찜목록") },
       { href: "/notifications", icon: <BellIcon size={20} />, label: t("알림"),
         right: unread > 0 ? <span className="rounded-full bg-sd-brand-solid px-2 text-t3 font-bold leading-6 text-sd-fg-on-brand">{t("안 읽은 알림 {n}", { n: unread > 99 ? "99+" : unread })}</span> : undefined },
       { href: "/me/payments", icon: "🧾", label: t("내 결제 내역") },
@@ -363,7 +365,7 @@ function DeleteAccount() {
             <li>{t("웹 정기 결제는 다음 결제부터 멈춰요. 앱 스토어 구독은 스토어에서 직접 해지해 주세요.")}</li>
           </ul>
           {info?.needsPassword && (
-            <Field label={t("비밀번호")}><input className={inputCls} type="password" required value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" /></Field>
+            <Field label={t("비밀번호")}><PasswordInput required value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" /></Field>
           )}
           <Field label={t("확인을 위해 '{word}'라고 적어 주세요", { word })}>
             <input className={inputCls} required value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="off" />

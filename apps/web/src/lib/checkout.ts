@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { CheckoutKind, CheckoutRequest, PaymentIntent } from "@sotdam/shared";
 import { localized, t } from "@sotdam/shared";
+import { askLogin } from "./askLogin";
 import { api } from "./api";
 import { errorMessage } from "./errors";
 import { readJson, writeJson } from "./storage";
@@ -82,7 +83,7 @@ export function useCheckout() {
 
   const start = useCallback(async (req: CheckoutRequest, opts?: { loggedIn: boolean; onDone?: (intent: PaymentIntent) => void }): Promise<PaymentIntent | null> => {
     const here = window.location.pathname + window.location.search + window.location.hash;
-    if (opts && !opts.loggedIn) { router.push(`/login?next=${encodeURIComponent(here)}`); return null; }
+    if (opts && !opts.loggedIn) { askLogin(here); return null; }
     setBusy(true); setError(null);
     try {
       const intent = await api.payments.checkout({ ...req, returnTo: "web" });

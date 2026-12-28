@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { RecipeDetail, RecipeText, Step } from "@sotdam/shared";
 import { LOCALES, countryLanguage, doneCaption, getLocale, licenseLink, showsAsWritten, originalText, safetyLabel, cardText, cookAmount, cookPlace, cookPlan, sentencesOf, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
+import { askLogin, loginHref } from "@/lib/askLogin";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
 import { chime, hasVoice, speak, stopSpeaking, useVoiceCommands, useWakeLock, type VoiceCommand } from "@/lib/device";
@@ -21,7 +22,7 @@ import { CookFoods, CookLines, CookRefs, CookTools, PlanCard, cardTitle } from "
 import { StepPhoto } from "@/components/StepPhoto";
 import { StepFacts, StepScenePanels } from "@/components/StepScene";
 import { errorMessage } from "@/lib/errors";
-import { BackOrLink, backOrPush } from "@/components/TopBar";
+import { BackOrLink, backOrReplace } from "@/components/TopBar";
 
 interface Timer { id: string; label: string; total: number; endsAt: number | null; left: number; done: boolean }
 
@@ -35,7 +36,7 @@ export function CookMode({ slug }: { slug: string }) {
 
   if (!q.data) {
     return (
-      <div className="in-col fixed inset-y-0 z-50 flex flex-col items-center justify-center gap-4 bg-cook-bg p-8 text-center text-cook-text">
+      <div className="in-col col-frame fixed inset-y-0 z-50 flex flex-col items-center justify-center gap-4 bg-cook-bg p-8 text-center text-cook-text">
         {q.loading || !ready ? (
           <p className="text-xl font-bold" aria-busy="true">{t("레시피를 펼치는 중이에요…")}</p>
         ) : (
@@ -58,7 +59,8 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
   const router = useRouter();
   const { token } = useAuth();
   const [badVideo, setBadVideo] = useState<Set<string>>(() => new Set()); // 못 여는 단계 영상은 사진·그림으로
-  const [finished, setFinished] = useState(false);
+  // ?done=1: 완성 화면에서 로그인하고 돌아온 경우 — 처음 단계가 아니라 완성 화면으로
+  const [finished, setFinished] = useState(() => new URLSearchParams(window.location.search).get("done") === "1");
   const [timers, setTimers] = useState<Timer[]>([]);
   const [now, setNow] = useState(() => Date.now());
   const [paywall, setPaywall] = useState(false);
@@ -253,7 +255,7 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
 
   if (!step) {
     return (
-      <div className="in-col fixed inset-y-0 z-50 flex flex-col items-center justify-center gap-4 bg-cook-bg p-8 text-center text-cook-text">
+      <div className="in-col col-frame fixed inset-y-0 z-50 flex flex-col items-center justify-center gap-4 bg-cook-bg p-8 text-center text-cook-text">
         <p className="text-2xl font-extrabold">{t("아직 단계가 없는 레시피예요")}</p>
         <BackOrLink href={`/recipes/${r.slug}`} className="flex min-h-14 items-center rounded-[28px] bg-cook-card px-6 font-bold">{t("레시피로 돌아가기")}</BackOrLink>
       </div>
@@ -272,10 +274,10 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
   const secondary = homeText ? { lang: homeLang, ...homeText } : undefined;
 
   return (
-    <div className="in-col fixed inset-y-0 z-50 flex flex-col bg-cook-bg text-cook-text">
+    <div className="in-col col-frame fixed inset-y-0 z-50 flex flex-col bg-cook-bg text-cook-text">
       {/* 위: 닫기 · 진행 · 음성 */}
       <div className="flex items-center gap-3 px-4 pt-[max(1rem,env(safe-area-inset-top))]">
-        <button type="button" aria-label={t("요리 모드 닫기")} onClick={() => backOrPush(router, `/recipes/${r.slug}`)} className="flex h-12 w-12 items-center justify-center rounded-full bg-cook-card"><XIcon /></button>
+        <button type="button" aria-label={t("요리 모드 닫기")} onClick={() => backOrReplace(router, `/recipes/${r.slug}`)} className="flex h-12 w-12 items-center justify-center rounded-full bg-cook-card"><XIcon /></button>
         <div className={`flex flex-1 ${total > 16 ? "gap-px" : "gap-1"}`} role="progressbar" aria-valuemin={1} aria-valuemax={total} aria-valuenow={idx + 1} aria-label={t("{total}단계 중 {n}단계", { total, n: idx + 1 })}>
           {steps.map((_, i) => <span key={i} className={`h-1.5 min-w-0 flex-1 ${total > 16 ? "first:rounded-l-full last:rounded-r-full" : "rounded-full"} ${i <= idx ? "bg-cook-text" : "bg-cook-line"}`} />)}
         </div>
@@ -467,7 +469,9 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
   );
 }
 
-/** 완성 화면: 축하 + 사진 남기기 + 별점 한 번 + 다음 추천 2개. 광고 없음. */
+const doneHref = (slug: string) => `/recipes/${encodeURIComponent(slug)}/cook?done=1`;
+
+/** 완성 화면: 축하 + 사진 남기기 + 별점 한 번 + 다음 추천 2개. 광고 없음. 고정 레이어가 아니라 보통 화면처럼 기둥 안에서 흐른다(테두리 · 모서리가 가려지지 않게). */
 function Complete({ recipe: r }: { recipe: RecipeDetail }) {
   const { token } = useAuth();
   const [rating, setRating] = useState(0);
@@ -478,15 +482,18 @@ function Complete({ recipe: r }: { recipe: RecipeDetail }) {
   }, [r.id]);
   const nextTwo = (recs.data ?? []).filter((x) => x.id !== r.id).slice(0, 2);
 
+  useEffect(() => { window.scrollTo(0, 0); }, []);
+
   const [helper, setHelper] = useState(false);
   function rate(n: number) {
     if (rating) return;
+    if (!token) { askLogin(doneHref(r.slug)); return; }
     setRating(n);
-    if (token) void api.recipes.event(r.id, "RATE", { rating: n }).catch(() => undefined);
+    void api.recipes.event(r.id, "RATE", { rating: n }).catch(() => undefined);
   }
 
   return (
-    <div className="in-col fixed inset-y-0 z-50 overflow-y-auto bg-cook-bg px-5 pb-10 pt-16 text-cook-text">
+    <div className="min-h-dvh px-5 pb-10 pt-16 text-cook-text">
       <div className="mx-auto max-w-md text-center">
         <div className="anim-celebrate text-7xl" aria-hidden>🎉</div>
         <h1 className="mt-4 text-[32px] font-extrabold tracking-[-0.03em]">{t("완성했어요!")}</h1>
@@ -506,7 +513,7 @@ function Complete({ recipe: r }: { recipe: RecipeDetail }) {
         <CookLogForm recipe={r} rating={rating} />
 
         <button type="button" onClick={() => setHelper(true)} aria-haspopup="dialog"
-          className="mt-6 flex min-h-14 w-full items-center gap-3 rounded-[22px] bg-cook-card px-5 text-left">
+          className="mt-6 flex min-h-14 w-full items-center gap-3 rounded-[22px] bg-cook-card px-5 py-3 text-left">
           <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-saffron text-white"><SparkleIcon size={20} /></span>
           <span className="flex-1"><span className="block font-bold">{t("다음 할 일")}</span><span className="block text-[13px] text-cook-muted">{t("남은 음식 보관법 · 다시 데우는 법 · 남은 재료로 만들 요리")}</span></span>
           <ArrowRight size={20} />
@@ -551,7 +558,7 @@ function CookLogForm({ recipe: r, rating }: { recipe: RecipeDetail; rating: numb
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
   if (!token) {
-    return <p className="mt-8 rounded-[22px] border border-cook-line p-4 text-[15px] text-cook-muted"><Link href={`/login?next=/recipes/${r.slug}`} className="font-bold text-cook-text underline">{t("로그인")}</Link>{t("하면 사진과 함께 만든 요리를 기록할 수 있어요.")}</p>;
+    return <p className="mt-8 rounded-[22px] border border-cook-line p-4 text-[15px] text-cook-muted"><Link href={loginHref(doneHref(r.slug))} className="font-bold text-cook-text underline">{t("로그인")}</Link>{t("하면 사진과 함께 만든 요리를 기록할 수 있어요.")}</p>;
   }
   if (state === "done") {
     return (

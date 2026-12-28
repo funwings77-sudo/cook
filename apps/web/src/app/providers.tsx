@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { LoginGate } from "@/components/LoginGate";
 import { AuthProvider } from "@/lib/auth";
 import { readSettings } from "@/lib/storage";
 import { useStorageTick } from "@/lib/hooks";
@@ -17,5 +18,5 @@ function TextScale() {
 
 export function Providers({ children }: { children: React.ReactNode }) {
   useHorizontalScroll();
-  return <AuthProvider><TextScale /><LocaleGate>{children}</LocaleGate></AuthProvider>;
+  return <AuthProvider><TextScale /><LoginGate /><LocaleGate>{children}</LocaleGate></AuthProvider>;
 }

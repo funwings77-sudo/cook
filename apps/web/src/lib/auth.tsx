@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { AuthResponse, User } from "@sotdam/shared";
 import { api } from "./api";
 import { errorKind } from "./errors";
+import { syncSavedIds } from "./saved";
 import { readJson, readToken, removeKey, writeJson, writeToken } from "./storage";
 
 interface AuthState {
@@ -27,7 +28,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const setUser = useCallback((u: User) => { setUserState(u); writeJson("user", u); }, []);
 
   const signOut = useCallback(() => {
-    writeToken(null); removeKey("user");
+    writeToken(null); removeKey("user"); removeKey("savedIds");
     setToken(null); setUserState(null);
   }, []);
 
@@ -44,6 +45,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setReady(true);
     if (t) void refresh();
   }, [refresh]);
+
+  // 하트(찜) 표시를 이 계정의 서버 목록에 맞춘다
+  useEffect(() => { if (token) void syncSavedIds().catch(() => undefined); }, [token]);
 
   const signIn = useCallback((res: AuthResponse) => {
     writeToken(res.accessToken); setToken(res.accessToken); setUser(res.user);

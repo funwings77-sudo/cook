@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { intlLocale, t, won } from "@sotdam/shared";
 import { api } from "@/lib/api";
+import { askLogin } from "@/lib/askLogin";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
 import { errorKind } from "@/lib/errors";
@@ -26,6 +27,7 @@ export function CreatorClient({ handle }: { handle: string }) {
 
   async function toggle() {
     if (!p) return;
+    if (!user) { askLogin(); return; }
     const next = !following;
     if (user) { setFollowing(next); setFollowers((n) => n + (next ? 1 : -1)); }
     const ok = await act.run(async () => { if (next) await api.creators.follow(p.creator.id); else await api.creators.unfollow(p.creator.id); return true; });

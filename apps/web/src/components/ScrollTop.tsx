@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { t } from "@sotdam/shared";
 import { isFocusMode } from "@/components/Nav";
 
-/** 한 화면 넘게 내려가면 오른쪽 아래(하단 탭 위)에 '맨 위로' 버튼 */
+/** 한 화면 넘게 내려가면 오른쪽 아래(하단 탭 · 레시피 상세의 요리 시작 막대 위)에 '맨 위로' 버튼 */
 export function ScrollTop() {
   const path = usePathname();
   const [show, setShow] = useState(false);
@@ -15,8 +15,8 @@ export function ScrollTop() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, [path]);
-  // 요리 모드 · 결제 · AI 대화(아래 입력창) · 레시피 상세(아래 '요리 시작' 버튼)에서는 감춘다
-  if (isFocusMode(path) || /^\/recipes\/[^/]+\/?$/.test(path ?? "") || path === "/ai") return null;
+  // 요리 모드 · 결제 · AI 대화(아래 입력창) 에서는 감춘다
+  if (isFocusMode(path) || path === "/ai") return null;
   const smooth = typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   return (
     <div className="in-col pointer-events-none fixed z-40 flex justify-end px-4"

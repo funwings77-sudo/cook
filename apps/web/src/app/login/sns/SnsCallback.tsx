@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
+import { loginHref } from "@/lib/askLogin";
 import { useAuth } from "@/lib/auth";
 import { OAUTH_VERIFIER_KEY, startOAuth } from "@/components/SnsLogin";
 import { Screen, buttonCls } from "@/components/ui";
@@ -28,6 +29,7 @@ export function SnsCallback() {
   const [age, setAge] = useState<{ provider: string; next: string } | null>(null);
   const [checked, setChecked] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [back, setBack] = useState("/"); // 다시 로그인해도 가려던 화면을 잊지 않게
   const done = useRef(false);
 
   useEffect(() => {
@@ -37,6 +39,7 @@ export function SnsCallback() {
     // 주소창 · 방문 기록에 code 를 남기지 않는다
     window.history.replaceState(null, "", window.location.pathname);
     const next = safeNext(h.get("next"));
+    setBack(next);
     const code = h.get("code");
     const verifier = sessionStorage.getItem(OAUTH_VERIFIER_KEY);
     sessionStorage.removeItem(OAUTH_VERIFIER_KEY);
@@ -68,7 +71,7 @@ export function SnsCallback() {
         >
           {busy ? t("이동하는 중…") : t("확인하고 가입하기")}
         </button>
-        <Link href="/login" className={buttonCls("neutralOutline", "large", "sd-press mt-3 w-full")}>{t("취소")}</Link>
+        <Link href={loginHref(age.next)} className={buttonCls("neutralOutline", "large", "sd-press mt-3 w-full")}>{t("취소")}</Link>
       </Screen>
     );
   }
@@ -78,7 +81,7 @@ export function SnsCallback() {
       {err ? (
         <>
           <PageHead title={t("로그인")} soft={t("앗,")} strong={t("로그인하지 못했어요")} sub={err} />
-          <Link href="/login" className={buttonCls("brandSolid", "large", "sd-press mt-6 w-full")}>{t("다시 로그인하기")}</Link>
+          <Link href={loginHref(back)} className={buttonCls("brandSolid", "large", "sd-press mt-6 w-full")}>{t("다시 로그인하기")}</Link>
         </>
       ) : (
         <p role="status" className="mt-24 text-center text-t5 font-bold">{t("들어가는 중…")}</p>

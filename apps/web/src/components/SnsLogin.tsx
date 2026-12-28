@@ -36,8 +36,15 @@ export async function startOAuth(provider: string, next: string, over14 = false)
 export function SnsLogin({ next, over14 = false }: { next: string; over14?: boolean }) {
   const [list, setList] = useState<string[] | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     api.auth.oauthProviders().then(setList).catch(() => setList([]));
+  }, []);
+  // 서비스 화면에서 '뒤로'로 돌아오면 브라우저가 멈춰 둔 화면을 그대로 되살린다 → 버튼이 '이동하는 중…'에 잠기지 않게 푼다
+  useEffect(() => {
+    const on = (e: PageTransitionEvent) => { if (e.persisted) setBusy(null); };
+    window.addEventListener("pageshow", on);
+    return () => window.removeEventListener("pageshow", on);
   }, []);
   if (!list || list.length === 0) return null;
   return (
@@ -53,7 +60,7 @@ export function SnsLogin({ next, over14 = false }: { next: string; over14?: bool
             key={p}
             type="button"
             disabled={busy !== null}
-            onClick={() => { setBusy(p); startOAuth(p, next, over14).catch(() => setBusy(null)); }}
+            onClick={() => { setBusy(p); setFailed(false); startOAuth(p, next, over14).catch(() => { setBusy(null); setFailed(true); }); }}
             className={buttonCls("neutralOutline", "large", "sd-press w-full gap-3")}
           >
             <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-full border border-sd-stroke bg-sd-neutral-weak text-[15px] font-extrabold text-sd-fg">
@@ -63,6 +70,7 @@ export function SnsLogin({ next, over14 = false }: { next: string; over14?: bool
           </button>
         ))}
       </div>
+      {failed && <p role="alert" className="mt-3 text-center text-[15px] font-semibold">{t("SNS 로그인에 실패했어요. 잠시 뒤 다시 시도해 주세요.")}</p>}
     </section>
   );
 }
