@@ -1016,6 +1016,81 @@ def unitools_records(existing: set[str]) -> tuple[list[dict], OrderedDict]:
     return recs, why
 
 
+def _om(key: str, kind: str, name: str, url: str, license_: str, attribution: str) -> OrderedDict:
+    return OrderedDict([("key", key), ("kind", kind), ("name", name), ("url", url), ("license", license_), ("attribution", attribution)])
+
+
+SA_NOTE = "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요"
+# 「솥담 추가 레시피 모음」(extra/open_more.json) 출처. 이미 있던 HOWTOCOOK · PUBLICDOMAINRECIPES 는 그 출처로 합친다
+OPEN_MORE = {
+    "plwb": _om("WIKIBOOKS_PL", "OPEN_LICENSE", "Wikibooks 「Książka kucharska」 (폴란드어 위키책)", "https://pl.wikibooks.org/wiki/Książka_kucharska", SA_NOTE,
+                "폴란드어 위키책 「Książka kucharska」 기여자(pl.wikibooks.org), CC BY-SA 4.0 · Open Recipe Corpus(Airon)의 영어 번역본을 바탕으로 솥담이 한국어로 옮기고 정리함(가공)"),
+    "fork": _om("FORKRECIPE", "OPEN_LICENSE", "ForkRecipe Open Recipe Dataset", "https://github.com/futurechef/forkrecipe-recipes", SA_NOTE,
+                "ForkRecipe Open Recipe Dataset © 2026 FoodML 및 기여자, CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)"),
+    "roma": _om("ROMAINBELLANDE", "OPEN_LICENSE", "romainbellande/recipes (프랑스 가정식)", "https://github.com/romainbellande/recipes", "CC BY 4.0",
+                "Recipes contributors(github.com/romainbellande/recipes), CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)"),
+    "matt": _om("IMPORTMATTIE", "OPEN_LICENSE", "importmattie/recipes", "https://github.com/importmattie/recipes", "CC BY 4.0",
+                "Mattie(github.com/importmattie/recipes), CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)"),
+    "rda": _om("RDA_HANSIK", "PUBLIC_DATA", "농촌진흥청 한식요리정보", "https://www.data.go.kr/data/15137355/fileData.do", "공공데이터 이용허락범위 제한 없음(출처 표시)",
+               "농촌진흥청 「한식요리정보」, 공공데이터포털(data.go.kr/data/15137355)"),
+    "jpy": _om("JPYUDA", "PUBLIC_DOMAIN", "jpyuda/recipes", "https://github.com/jpyuda/recipes", "퍼블릭 도메인 — 출처 표기 의무는 없지만 표기해요",
+               "jpyuda/recipes(GitHub) 레시피(퍼블릭 도메인)를 솥담이 한국어로 옮기고 정리함"),
+    "dank": _om("DANKNEY", "PUBLIC_DOMAIN", "dankney/recipes", "https://github.com/dankney/recipes", "CC0 1.0 — 출처 표기 의무는 없지만 표기해요",
+                "dankney/recipes(GitHub) 레시피(CC0)를 솥담이 한국어로 옮기고 정리함"),
+}
+OM_PREFIX = "OM-"
+
+
+def open_more_records(existing: set[str], known: list[dict]) -> tuple[list[dict], list[dict], OrderedDict]:
+    """extra/open_more.json: 원문 · 옮긴 글. 고른 기준과 뺀 것은 docs/RIGHTS.md. 재료의 수와 단위는 원문 값을 그대로 쓴다"""
+    path = os.path.join(EXTRA, "open_more.json")
+    if not os.path.isfile(path):
+        return [], [], OrderedDict()
+    data = json.load(open(path, encoding="utf-8"))
+    metas = dict(OPEN_MORE)
+    for k, key in (("htc", "HOWTOCOOK"), ("pdr", "PUBLICDOMAINRECIPES")):
+        metas[k] = next(s for s in known if s["key"] == key)
+    recs, why, used = [], OrderedDict((k, OrderedDict(v)) for k, v in data["dropped"].items()), []
+    for d in data["recipes"]:
+        s, k = d["source"], d["ko"]
+        meta = metas[s["s"]]
+        if norm(k["title"]) in existing:
+            w = why.setdefault(meta["key"], OrderedDict())
+            w["DUPLICATE_TITLE"] = w.get("DUPLICATE_TITLE", 0) + 1
+            continue
+        ings = []
+        for (amount, _, _), (name, note, fixed) in zip(s["i"], k["ing"], strict=True):
+            if not name:
+                continue
+            amt = fixed or re.sub(r"(?<=\d) (?=\S)", "", amount) or None
+            g = P.grams_of(name, amt) if amt else None
+            ings.append({"name": name[:80], "amount": amt, "grams": g if g is None or g < 20000 else None, "note": (note or None) and note[:160], "group": None})
+        steps = []
+        for st in k["steps"]:
+            x = {"text": P.clean_step(st)}
+            tm = P.step_timer(x["text"])
+            if tm:
+                x["timerSeconds"] = tm
+            steps.append(x)
+        given = s.get("m") or k.get("minutes")
+        lines = [" ".join(x for x in i if x and not x.startswith("대체:")) for i in s["i"]]
+        rec = OrderedDict([
+            ("originalId", OM_PREFIX + s["id"].upper()), ("sourceKey", meta["key"]), ("title", k["title"][:160]), ("summary", k["summary"][:400]),
+            ("country", k.get("country")), ("category", k["category"]), ("course", k["course"]), ("cookingMethod", k["method"]), ("level", k["level"]),
+            ("minutes", given or P.estimate_minutes(k["method"], steps, len(ings))), ("minutesEstimated", not given),
+            ("servings", s.get("n") or k.get("servings") or 4),
+            ("officialKcal", None), ("adultOnly", bool(k["adult"])), ("cover", None), ("ingredients", ings), ("steps", steps),
+            ("tips", (k.get("tips") or [])[:4]), ("region", None), ("themes", []),
+            ("original", None if s["lg"] == "ko" else OrderedDict([("language", s["lg"]), ("title", s["t"]), ("ingredients", lines), ("steps", s["p"])])),
+        ])
+        plain_words(rec)
+        recs.append(finish(rec, meta, s["lg"], url=s["u"]))
+        existing.add(norm(rec["title"]))
+        if meta not in used:
+            used.append(meta)
+    return recs, used, why
+
+
 def ko_records(fname: str, meta: dict, prefix: str, themes: list[str], country: str = "JP", lang: str = "ja",
                url_of=None, region_of=None, original_of=None, extra_tips=None) -> list[dict]:
     """번역 결과(title_ko · ingredients[name, amount, note, group] · steps · tips …) → 레시피. maff_records 와 같은 규칙"""
@@ -1264,7 +1339,7 @@ def apply_ai(recipes: list[dict]) -> int:
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     doc = json.load(open(OUT, encoding="utf-8"), object_pairs_hook=OrderedDict)
-    keep = [r for r in doc["recipes"] if not r["originalId"].startswith("DOC-") and r["sourceKey"] not in ("KFI", "MAFF", "SOTDAM_SCHOOL", "WIKIM", "RDA", "MAFRA", "USDA", "WIKIBOOKS", "MAFF_TRAD", "CJCB", "NHLBI", "BOSTON1910", "UNITOOLS")]
+    keep = [r for r in doc["recipes"] if not r["originalId"].startswith(("DOC-", OM_PREFIX)) and r["sourceKey"] not in ("KFI", "MAFF", "SOTDAM_SCHOOL", "WIKIM", "RDA", "MAFRA", "USDA", "WIKIBOOKS", "MAFF_TRAD", "CJCB", "NHLBI", "BOSTON1910", "UNITOOLS")]
     kfi, maff = kfi_records(), maff_records()
     school = authored_records("sotdam_school.json", SOTDAM_SCHOOL, "KR-SOTDAM-SCHOOL-", ["SCHOOL"])
     wikim_src = {str(x["seq"]): x for x in json.load(open(os.path.join(EXTRA, "wikim_kimchi_facts.json"), encoding="utf-8"))}         if os.path.isfile(os.path.join(EXTRA, "wikim_kimchi_facts.json")) else {}
@@ -1290,7 +1365,9 @@ def main() -> int:
     boston = [r for r in boston_records() if norm(r["title"]) not in us_titles | {norm(x["title"]) for x in nhlbi}]
     docs, doc_sources = docs_records(us_titles | {norm(r["title"]) for r in nhlbi + boston})
     unitools, unitools_why = unitools_records(us_titles | {norm(r["title"]) for r in nhlbi + boston + docs})
-    recipes = keep + kfi + maff + school + kimchi + rda + mafra + usda + wiki + trad + cjcb + nhlbi + boston + docs + unitools
+    more, more_sources, more_why = open_more_records({norm(r["title"]) for r in keep + kfi + maff + school + kimchi + rda + mafra + usda + wiki + trad + cjcb + nhlbi + boston + docs + unitools},
+                                                     list(doc["sources"]) + doc_sources)
+    recipes = keep + kfi + maff + school + kimchi + rda + mafra + usda + wiki + trad + cjcb + nhlbi + boston + docs + unitools + more
     rights.generic_titles(recipes)  # 사진을 빌려 올 때 요리 이름으로도 쓰이므로 먼저
     mfds_enriched = enrich_mfds(recipes)
     commons_covers = apply_commons(recipes)
@@ -1310,6 +1387,8 @@ def main() -> int:
     doc["sources"] = [s for s in doc["sources"] if s["key"] not in ("KFI", "MAFF", "EAT", "SOTDAM_SCHOOL", "WIKIM", "RDA", "MAFRA", "USDA", "WIKIBOOKS", "MAFF_TRAD", "CJCB", "NHLBI", "BOSTON1910")] + [KFI, MAFF, EAT, SOTDAM_SCHOOL, WIKIM, RDA] \
         + ([MAFRA] if mafra else []) + ([USDA] if usda else []) + ([WIKIBOOKS] if wiki else []) + ([MAFF_TRAD] if trad else []) + ([CJCB] if cjcb else []) + ([NHLBI] if nhlbi else []) + ([BOSTON] if boston else [])
     doc["sources"] = [s for s in doc["sources"] if s["key"] not in {m["key"] for m in doc_sources} | {"UNITOOLS"}] + doc_sources + ([UNITOOLS] if unitools else [])
+    have = {s["key"] for s in doc["sources"]}
+    doc["sources"] = [next((m for m in more_sources if m["key"] == s["key"] and m in OPEN_MORE.values()), s) for s in doc["sources"]] + [m for m in more_sources if m["key"] not in have]
     if docs and not wiki and any(r["sourceKey"] == "WIKIBOOKS" for r in docs) and not any(s["key"] == "WIKIBOOKS" for s in doc["sources"]):
         doc["sources"].append(WIKIBOOKS)
     for key, got in (("MAFF_TRAD", trad), ("CJCB", cjcb), ("NHLBI", nhlbi), ("BOSTON1910", boston)):
@@ -1338,6 +1417,12 @@ def main() -> int:
         if got:
             doc["summary"][key] = OrderedDict([("input", len(got) + sum(why.values())), ("kept", len(got)),
                                                ("droppedDuplicates", why.pop("DUPLICATE_TITLE", 0)), ("skipped", why)])
+    for m in OPEN_MORE.values():
+        w = OrderedDict(more_why.get(m["key"], {}))
+        n = sum(r["sourceKey"] == m["key"] for r in more)
+        doc["summary"].pop(m["key"], None)
+        if n:
+            doc["summary"][m["key"]] = OrderedDict([("input", n + sum(w.values())), ("kept", n), ("droppedDuplicates", w.pop("DUPLICATE_TITLE", 0)), ("skipped", w)])
     doc["skipped"] = [x for x in doc["skipped"] if not x["reason"].startswith("THIRD_PARTY_RIGHTS")] + sorted(no_rights, key=lambda x: x["id"])
     left = {}
     for x in recipes:
@@ -1361,6 +1446,7 @@ def main() -> int:
     print(f"USDA {len(usda)} {dict(usda_why)} · Wikibooks {len(wiki)} {dict(wiki_why)} · 식약처 영양·팁 보강 {mfds_enriched} · 참고 사진 {commons_covers} · 지역 사진 {regional_covers} · 채운 사진 {fill_covers} · AI 이미지 {ai_covers}")
     print(f"伝統食図鑑 {len(trad)} · 1914 요리책 {len(cjcb)} · 지역 공식 사진 {regional_covers}")
     print(f"UniTools {len(unitools)} {dict(unitools_why)}")
+    print(f"추가 레시피 모음 {len(more)} {[(k, dict(v)) for k, v in more_why.items()]}")
     print(f"NHLBI {len(nhlbi)} · 1910 보스턴 요리책 {len(boston)}")
     by = {}
     for r in docs:

@@ -89,6 +89,7 @@ VERIFIED = {k: (LIVE, "LIVE") for k in (
     "TURABI1864", "TW_HAKKA_OGDL", "SP_AGRICULTURA", "UK_FSA", "COZINHEIRO_NACIONAL", "BOSTON1910", "HEYL1905", "BEETON1861", "ALLIED1916", "UNITOOLS")}
 VERIFIED.update({"USDA": ("2026-12-07", RECORD), "NHLBI": ("2026-12-08", RECORD), "CJCB": ("2026-12-08", RECORD), "EUSKADI": ("2026-12-09", RECORD),
                  "USDA_SNAPED": ("2026-12-09", RECORD), "CALLEJA": ("2026-12-09", RECORD), "MANILA1919": ("2026-12-09", RECORD)})
+VERIFIED.update({k: ("2026-12-28", "LIVE") for k in ("WIKIBOOKS_PL", "FORKRECIPE", "ROMAINBELLANDE", "IMPORTMATTIE", "JPYUDA", "DANKNEY", "RDA_HANSIK")})
 PHOTO_CHANGE = "가로 480px 이하로 줄이고 WebP 로 바꿈"
 
 FORBIDDEN = re.compile(r"(?i)\bNC\b|\bND\b|non-?commercial|no-?deriv|상업적? ?이용 ?(?:금지|불가)|비상업|변경 ?금지|공공누리 제[234]유형")
