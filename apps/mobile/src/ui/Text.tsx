@@ -93,6 +93,9 @@ export const Text = memo(function Text({ variant = "body", color, center, style,
   const b = base[variant];
   const flat = StyleSheet.flatten([b, style]) ?? {};
   const swap = localeFont(flat);
+  // 화면에서 글자 크기만 키우고 줄 높이를 안 준 곳(큰 이모지 등): 줄 높이가 작으면 안드로이드에서 위아래가 잘린다 → 크기에 맞춰 늘린다
+  const own = StyleSheet.flatten(style);
+  const minLine = own?.fontSize && !own.lineHeight ? own.fontSize * 1.4 : 0;
   // 한국어 화면에서만 영문 · 숫자를 Roboto 로(다른 언어는 기기 기본 글꼴이 이미 그 언어의 글꼴)
   const content = useMemo(() => (swap ? children : withLatinFont(children, flat.fontFamily)), [children, swap, flat.fontFamily]);
   return (
@@ -101,7 +104,7 @@ export const Text = memo(function Text({ variant = "body", color, center, style,
       {...rest}
       style={[
         b,
-        { color: color ?? p.text, fontSize: (b.fontSize ?? 16) * scale, lineHeight: (b.lineHeight ?? 24) * scale },
+        { color: color ?? p.text, fontSize: (b.fontSize ?? 16) * scale, lineHeight: Math.max((b.lineHeight ?? 24) * scale, minLine) },
         center && { textAlign: "center" },
         style,
         swap,

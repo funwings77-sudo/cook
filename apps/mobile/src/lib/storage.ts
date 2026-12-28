@@ -5,6 +5,7 @@ import * as SecureStore from "expo-secure-store";
 export const keys = {
   prefs: "sotdam.prefs.v1",
   savedRecipes: "sotdam.saved.v1",
+  savedIds: "sotdam.savedIds.v1",
   cookProgress: "sotdam.cookProgress.v1",
   shopping: "sotdam.shopping.v1",
   pantry: "sotdam.pantry.v1",

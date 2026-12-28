@@ -6,7 +6,7 @@ import { t } from "@sotdam/shared";
 import type { RecipeCard } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { minutesLabel } from "@/lib/recipes";
-import { requireLogin, useUser } from "@/lib/session";
+import { openLogin, useUser } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { IconButton, PrimaryButton, SecondaryButton } from "@/ui/Button";
 import { ConfirmSheet } from "@/ui/Confirm";
@@ -45,7 +45,7 @@ export default function MyRecipes() {
       footer={user ? <PrimaryButton label={t("레시피 가져오기")} onPress={() => router.push("/my-recipes/import")} /> : undefined}
     >
       {!user ? (
-        <EmptyState icon="document-text-outline" title={t("로그인하면 쓸 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => requireLogin(t("내 레시피는 로그인하면 쓸 수 있어요."))} />} />
+        <EmptyState icon="document-text-outline" title={t("로그인하면 쓸 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => openLogin(t("내 레시피는 로그인하면 쓸 수 있어요."))} />} />
       ) : list.loading && !list.data ? (
         <Skeleton height={160} />
       ) : list.error && !list.data ? (

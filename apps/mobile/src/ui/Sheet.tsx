@@ -1,8 +1,9 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, View, useWindowDimensions } from "react-native";
+import { KeyboardAvoidingView, Modal, Pressable, StyleSheet, View, useWindowDimensions } from "react-native";
 import Animated, { Easing, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { color, motion, t } from "@sotdam/shared";
+import { useLoginOpen } from "@/lib/session";
 import { floatingShadow, radius, space, usePalette } from "./theme";
 
 /**
@@ -15,6 +16,7 @@ export function Sheet({ visible, onClose, children, dark }: { visible: boolean; 
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const reduce = useReducedMotion();
+  const loginOpen = useLoginOpen(); // 로그인 화면을 가리지 않게 잠시 비킨다
   const [mounted, setMounted] = useState(visible);
   const y = useSharedValue(height);
 
@@ -40,11 +42,11 @@ export function Sheet({ visible, onClose, children, dark }: { visible: boolean; 
   const backdropStyle = useAnimatedStyle(() => ({ opacity: 1 - y.value / height }));
 
   return (
-    <Modal visible={mounted} transparent statusBarTranslucent navigationBarTranslucent animationType="none" onRequestClose={onClose}>
+    <Modal visible={mounted && !loginOpen} transparent statusBarTranslucent navigationBarTranslucent animationType="none" onRequestClose={onClose}>
       <Animated.View style={[StyleSheet.absoluteFill, styles.backdrop, backdropStyle]}>
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel={t("닫기")} accessibilityRole="button" />
       </Animated.View>
-      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={styles.kav} pointerEvents="box-none">
+      <KeyboardAvoidingView behavior="padding" style={styles.kav} pointerEvents="box-none">
       <Animated.View
         accessibilityViewIsModal
         style={[styles.sheet, floatingShadow, { backgroundColor: p.bg, borderColor: "rgba(60,40,15,0.14)", borderWidth: 1, borderBottomWidth: 0, paddingBottom: insets.bottom + 16 }, sheetStyle]}

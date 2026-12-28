@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Switch, View } from "react-native";
+import { KeyboardAvoidingView, ScrollView, StyleSheet, Switch, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
 import { t } from "@sotdam/shared";
@@ -62,7 +62,7 @@ export default function Ask() {
 
   const valid = title.trim().length >= 2 && body.trim().length >= 5;
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
       <Screen back title={t("질문하기")} headline={{ soft: t("궁금한 것을"), strong: t("물어보세요") }} footer={<PrimaryButton label={expert ? t("전문가에게 묻기") : t("올리기")} onPress={submit} disabled={!valid} loading={busy} />}>
         <View style={styles.wrap}>
           {BOARDS.map((b) => (

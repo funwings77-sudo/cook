@@ -24,16 +24,22 @@ export type ShoppingItem = {
 export type CookedEntry = { recipeId: number; title: string; at: string; photoUri?: string; rating?: number };
 
 export const savedStore = createPersistedStore<Record<string, SavedEntry>>(keys.savedRecipes, {});
+/** 서버의 찜 목록 번호(기기에 상세가 아직 없는 것도 하트를 채우려고) */
+export const savedIdsStore = createPersistedStore<number[]>(keys.savedIds, []);
 export const progressStore = createPersistedStore<Record<string, CookProgress>>(keys.cookProgress, {});
 export const shoppingStore = createPersistedStore<ShoppingItem[]>(keys.shopping, []);
 export const pantryStore = createPersistedStore<string[]>(keys.pantry, []);
 export const cookedStore = createPersistedStore<CookedEntry[]>(keys.cookedLog, []);
 
 export const hydrateOffline = () =>
-  Promise.all([savedStore.hydrate(), progressStore.hydrate(), shoppingStore.hydrate(), pantryStore.hydrate(), cookedStore.hydrate()]);
+  Promise.all([savedStore.hydrate(), savedIdsStore.hydrate(), progressStore.hydrate(), shoppingStore.hydrate(), pantryStore.hydrate(), cookedStore.hydrate()]);
 
 // ── 저장한 레시피
-export const useIsSaved = (id: number) => useStore(savedStore, (s) => !!s[String(id)]);
+export function useIsSaved(id: number) {
+  const local = useStore(savedStore, (s) => !!s[String(id)]);
+  const server = useStore(savedIdsStore, (s) => s.includes(id));
+  return local || server;
+}
 export const useSavedMap = () => useStore(savedStore, (s) => s);
 export const savedCards = (m: Record<string, SavedEntry>): RecipeCard[] =>
   Object.values(m)
@@ -41,12 +47,14 @@ export const savedCards = (m: Record<string, SavedEntry>): RecipeCard[] =>
     .map((e) => e.detail);
 export const saveOffline = (detail: RecipeDetail) =>
   savedStore.set((s) => ({ ...s, [String(detail.id)]: { detail, savedAt: new Date().toISOString() } }));
-export const unsaveOffline = (id: number) =>
+export function unsaveOffline(id: number) {
+  savedIdsStore.set((l) => l.filter((x) => x !== id));
   savedStore.set((s) => {
     const next = { ...s };
     delete next[String(id)];
     return next;
   });
+}
 export const getSavedDetail = (id: string | number) => savedStore.get()[String(id)]?.detail;
 
 // ── 요리 진행(이어서 하기)
@@ -118,6 +126,7 @@ export async function cacheSavedDetails(cards: RecipeCard[], fetcher: (id: numbe
   for (const c of todo) {
     try {
       const d = await fetcher(c.id);
+      if (!savedIdsStore.get().includes(d.id)) continue; // 받는 동안 찜을 풀었으면 되살리지 않는다
       savedStore.set((s) => (s[String(d.id)] ? s : { ...s, [String(d.id)]: { detail: d, savedAt: new Date().toISOString() } }));
     } catch {
       // 다음에

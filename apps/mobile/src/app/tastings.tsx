@@ -4,7 +4,7 @@ import { t, type TastingInput, type TastingKind, type TastingNote } from "@sotda
 import { api, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { dayLabel } from "@/lib/labels";
-import { requireLogin, useIsAdult, useUser } from "@/lib/session";
+import { openLogin, useIsAdult, useUser } from "@/lib/session";
 import { uploadImage } from "@/lib/upload";
 import { useAsync } from "@/lib/useAsync";
 import { ALCOHOL_TASTING_KINDS, SCORE_KEYS, TASTING_KINDS, tastingKindLabel, tastingScoreLabel } from "@/lib/v4labels";
@@ -46,7 +46,7 @@ export default function Tastings() {
   if (!user) {
     return (
       <Screen back title={t("시음 기록")} headline={{ soft: t("맛을 숫자로 남기면"), strong: t("내 입맛이 보여요") }}>
-        <EmptyState icon="wine-outline" title={t("로그인하면 시음 기록을 남길 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => requireLogin(t("시음 기록은 로그인하면 쓸 수 있어요."))} />} />
+        <EmptyState icon="wine-outline" title={t("로그인하면 시음 기록을 남길 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => openLogin(t("시음 기록은 로그인하면 쓸 수 있어요."))} />} />
       </Screen>
     );
   }

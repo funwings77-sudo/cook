@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { KeyboardAvoidingView, Platform, StyleSheet, View } from "react-native";
+import { KeyboardAvoidingView, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import type { BatchKind } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
@@ -72,7 +72,7 @@ export default function NewBatch() {
   };
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
       <Screen back title={t("새 병")} headline={{ soft: t("오늘부터"), strong: t("새 병을 담가요") }} subtitle={t("무엇을 담갔나요? 날짜를 세고 할 일을 알려 드려요.")} footer={<PrimaryButton label={t("오늘부터 시작")} onPress={create} disabled={!name.trim()} loading={busy} />}>
         <Text variant="bodyBold">{t("종류")}</Text>
         <View style={styles.wrap}>

@@ -10,10 +10,11 @@ import { PANTRY_ITEMS } from "@/lib/ingredients";
 import { batchEmoji, dayLabel } from "@/lib/labels";
 import { useOnline } from "@/lib/network";
 import { syncBatchNotifications } from "@/lib/notifications";
-import { cacheSavedDetails, cookedStore, pantryStore, savedCards, usePantry, useSavedMap } from "@/lib/offline";
+import { cookedStore, pantryStore, usePantry } from "@/lib/offline";
 import { addEntry, guessZone, reconcileWithLegacy, toggleEntry, useEntries, usePantryEntriesReady, ZONES } from "@/lib/pantryEntries";
 import { minutesLabel, visibleCards } from "@/lib/recipes";
-import { requireLogin, useIsAdult, useUser } from "@/lib/session";
+import { useSavedRecipes } from "@/lib/saveRecipe";
+import { openLogin, requireLogin, useIsAdult, useUser } from "@/lib/session";
 import { addShoppingItem, useShoppingState } from "@/lib/shopping";
 import { useStore } from "@/lib/store";
 import { useAsync } from "@/lib/useAsync";
@@ -48,7 +49,6 @@ export default function Kitchen() {
   const adult = useIsAdult();
   const online = useOnline();
   const pantry = usePantry();
-  const savedMap = useSavedMap();
   const shopping = useShoppingState();
   const cooked = useStore(cookedStore, (s) => s);
   const toBuy = shopping.list.items.filter((i) => !i.checked);
@@ -111,16 +111,8 @@ export default function Kitchen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [aiParam]);
 
-  // ── 저장한 레시피: 기기 저장분 + (온라인) 서버 목록. 서버 저장분은 기기에도 받아 둔다(오프라인용).
-  const serverSaved = useAsync(() => api.recipes.saved(), [user?.id, online], !!user && online);
-  useEffect(() => {
-    if (serverSaved.data?.length) cacheSavedDetails(serverSaved.data, (id) => api.recipes.get(id)).catch(() => undefined);
-  }, [serverSaved.data]);
-  const saved = useMemo(() => {
-    const local = savedCards(savedMap);
-    const ids = new Set(local.map((r) => r.id));
-    return visibleCards([...local, ...(serverSaved.data ?? []).filter((r) => !ids.has(r.id))], adult, true);
-  }, [savedMap, serverSaved.data, adult]);
+  // ── 찜한 레시피(찜목록과 같은 자료)
+  const { items: saved, loading: savedLoading } = useSavedRecipes();
 
   // ── 발효 중인 병
   const batches = useAsync(() => api.batches.list(), [user?.id], !!user && online);
@@ -284,10 +276,10 @@ export default function Kitchen() {
       <Section title={t("저장한 레시피")} action={user ? <TextButton label={t("레시피 박스")} onPress={() => router.push("/collections")} /> : undefined}>
         {saved.length ? (
           <CardGrid items={saved} />
-        ) : serverSaved.loading ? (
+        ) : savedLoading ? (
           <Skeleton height={120} />
         ) : (
-          <EmptyState icon="bookmark-outline" title={t("저장한 레시피가 없어요")} body={t("레시피에서 책갈피를 누르면 인터넷이 없어도 볼 수 있어요.")} />
+          <EmptyState icon="heart-outline" title={t("아직 찜한 레시피가 없어요")} body={t("레시피에서 하트를 누르면 여기에 모여요.")} />
         )}
       </Section>
 
@@ -297,7 +289,7 @@ export default function Kitchen() {
             icon="flask-outline"
             title={t("발효 기록은 로그인하면 써요")}
             body={t("며칠째인지, 다음에 뭘 할지 알림으로 알려 드려요.")}
-            action={<SecondaryButton label={t("로그인")} onPress={() => requireLogin(t("발효 기록을 쓰려면 로그인이 필요해요."))} />}
+            action={<SecondaryButton label={t("로그인")} onPress={() => openLogin(t("발효 기록을 쓰려면 로그인이 필요해요."))} />}
           />
         ) : batches.loading && !batches.data ? (
           <Skeleton height={80} />

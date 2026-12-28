@@ -8,7 +8,7 @@ import { haptic } from "@/lib/haptics";
 import { MEAL_SLOTS, mealSlotLabel } from "@/lib/labels";
 import { savedCards, useSavedMap } from "@/lib/offline";
 import { isAd, minutesLabel, visibleCards } from "@/lib/recipes";
-import { requireLogin, useIsAdult, useIsPaid, useUser } from "@/lib/session";
+import { openLogin, useIsAdult, useIsPaid, useUser } from "@/lib/session";
 import { shoppingV3, toggleShoppingItem, useShoppingState } from "@/lib/shopping";
 import { useAsync } from "@/lib/useAsync";
 import { PrimaryButton, SecondaryButton, TextButton } from "@/ui/Button";
@@ -100,7 +100,7 @@ export function WeeklyPlan({ back }: { back?: boolean }) {
   if (!user) {
     return (
       <Screen tabs={!back} topBar={topBar} headline={{ strong: t("주간 식단") }} subtitle={t("한 주 끼니를 한눈에 짜요")}>
-        <EmptyState icon="calendar-outline" title={t("로그인하면 식단을 짤 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => requireLogin(t("식단은 로그인하면 쓸 수 있어요."))} />} />
+        <EmptyState icon="calendar-outline" title={t("로그인하면 식단을 짤 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => openLogin(t("식단은 로그인하면 쓸 수 있어요."))} />} />
         <ShoppingCard />
       </Screen>
     );

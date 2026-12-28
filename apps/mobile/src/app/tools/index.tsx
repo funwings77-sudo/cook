@@ -3,7 +3,7 @@ import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { t } from "@sotdam/shared";
 import { GROUP_LABEL, TOOLS } from "@/features/tools";
-import { useIsAdult, useUser } from "@/lib/session";
+import { requireLogin, useIsAdult, useUser } from "@/lib/session";
 import { TextButton } from "@/ui/Button";
 import { Screen, Section } from "@/ui/Screen";
 import { Text } from "@/ui/Text";
@@ -44,7 +44,7 @@ export default function Tools() {
       {!adult ? (
         <TextButton
           label={t("술 빚기 계산기는 성인 확인 뒤에 보여요")}
-          onPress={() => router.push(user ? "/adult-verify" : { pathname: "/login", params: { reason: t("성인 확인은 로그인한 뒤에 할 수 있어요.") } })}
+          onPress={() => requireLogin(t("성인 확인은 로그인한 뒤에 할 수 있어요."), () => router.push("/adult-verify")) && router.push("/adult-verify")}
         />
       ) : null}
     </Screen>

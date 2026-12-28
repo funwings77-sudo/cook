@@ -3,7 +3,7 @@ import { router } from "expo-router";
 import { LiveRow } from "@/features/LiveRow";
 import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
-import { requireLogin, useUser } from "@/lib/session";
+import { openLogin, useUser } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { SecondaryButton } from "@/ui/Button";
 import { Screen } from "@/ui/Screen";
@@ -19,7 +19,7 @@ export default function MyLives() {
   return (
     <Screen back title={t("내 라이브")} headline={{ soft: t("신청했거나 결제한"), strong: t("내 라이브") }} onRefresh={res.reload} refreshing={false}>
       {!user ? (
-        <EmptyState icon="tv-outline" title={t("로그인하면 내 라이브를 볼 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => requireLogin(t("내 라이브는 로그인하면 볼 수 있어요."))} />} />
+        <EmptyState icon="tv-outline" title={t("로그인하면 내 라이브를 볼 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => openLogin(t("내 라이브는 로그인하면 볼 수 있어요."))} />} />
       ) : res.loading && !res.data ? (
         <Skeleton height={110} />
       ) : res.error ? (

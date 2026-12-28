@@ -19,6 +19,7 @@ import { requestVoicePermission, useVoiceCommands, voiceAvailable, type VoiceCom
 import { Checklist } from "@/ui/Checklist";
 import { Cover } from "@/ui/Cover";
 import { FadeIn } from "@/ui/FadeIn";
+import { goBack } from "@/ui/V5";
 import { Sheet } from "@/ui/Sheet";
 import { CookFoods, CookLines, CookRefs, CookTools, PlanCard, cardTitle } from "@/ui/CookCards";
 import { StepPhoto } from "@/ui/StepPhoto";
@@ -42,7 +43,7 @@ export default function CookScreen() {
     return (
       <View style={[styles.root, { paddingTop: insets.top + 16, paddingHorizontal: space.screenX, gap: 12 }]}>
         <StatusBar style="dark" />
-        <ExitButton onPress={() => router.back()} />
+        <ExitButton onPress={() => goBack()} />
         {res.loading ? <Skeleton height={200} /> : <ErrorState error={res.error} onRetry={res.reload} />}
       </View>
     );
@@ -51,14 +52,14 @@ export default function CookScreen() {
     return (
       <View style={[styles.root, { paddingTop: insets.top + 16, paddingHorizontal: space.screenX, gap: 16 }]}>
         <StatusBar style="dark" />
-        <ExitButton onPress={() => router.back()} />
+        <ExitButton onPress={() => goBack()} />
         <Text variant="title" color={color.cookText}>
           {t("이 레시피는 잠겨 있어요")}
         </Text>
         <Text variant="body" color={color.cookMuted}>
           {t("레시피 화면에서 잠금을 풀면 요리 모드로 끝까지 따라 할 수 있어요.")}
         </Text>
-        <PrimaryButton label={t("레시피로 돌아가기")} tone="light" onPress={() => router.back()} />
+        <PrimaryButton label={t("레시피로 돌아가기")} tone="light" onPress={() => goBack()} />
       </View>
     );
   }
@@ -141,7 +142,7 @@ function CookMode({ r }: { r: RecipeDetail }) {
         style: "destructive",
         onPress: () => {
           timersRef.current.forEach((tm) => cancelNotification(tm.notifId));
-          router.back();
+          goBack();
         },
       },
     ]);

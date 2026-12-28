@@ -2,6 +2,7 @@ import { type ReactNode } from "react";
 import { RefreshControl, ScrollView, StyleSheet, View, type ScrollViewProps } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text } from "./Text";
+import { useScrollTop } from "./ScrollTop";
 import { skyBg, space, usePalette } from "./theme";
 import { OfflineBanner } from "./States";
 import { Headline, TopBar } from "./V5";
@@ -61,12 +62,15 @@ export function ScreenHeader({ title, subtitle, headline, topTitle, topBar, back
 export function Screen({ title, subtitle, headline, topTitle, topBar, back, right, children, tabs, scroll = true, refreshing, onRefresh, footer, contentStyle }: Props) {
   const p = usePalette();
   const insets = useSafeAreaInsets();
+  const top = useScrollTop();
   const header = <ScreenHeader title={title} subtitle={subtitle} headline={headline} topTitle={topTitle} topBar={topBar} back={back} right={right} />;
   return (
     <View style={[styles.root, skyBg(p), { paddingTop: insets.top }]}>
       <OfflineBanner />
       {scroll ? (
         <ScrollView
+          ref={top.ref}
+          {...top.scrollProps}
           contentInsetAdjustmentBehavior="never"
           contentContainerStyle={[
             styles.content,
@@ -86,6 +90,7 @@ export function Screen({ title, subtitle, headline, topTitle, topBar, back, righ
         </View>
       )}
       {footer ? <View style={[styles.footer, { paddingBottom: insets.bottom + 16 }]}>{footer}</View> : null}
+      {scroll ? top.button((tabs ? TAB_BAR_SPACE - 16 : 20) + (footer ? 76 : 0) + insets.bottom) : null}
     </View>
   );
 }

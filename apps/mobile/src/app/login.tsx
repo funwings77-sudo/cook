@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { KeyboardAvoidingView, Linking, Platform, StyleSheet, Switch, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Linking, StyleSheet, Switch, TextInput, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { t } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { WEB_URL } from "@/lib/config";
-import { login, loginWithSns, signup } from "@/lib/session";
+import { login, loginClosed, loginWithSns, signup } from "@/lib/session";
 import { PrimaryButton, SecondaryButton, TextButton } from "@/ui/Button";
+import { PasswordInput } from "@/ui/PasswordInput";
 import { Screen } from "@/ui/Screen";
 import { Text } from "@/ui/Text";
 import { fonts, glass, radius, size, usePalette } from "@/ui/theme";
@@ -30,6 +31,7 @@ export default function Login() {
   useEffect(() => {
     api.auth.oauthProviders().then(setSns).catch(() => setSns([]));
   }, []);
+  useEffect(() => loginClosed, []);
   const snsLogin = async (provider: string) => {
     setSnsBusy(provider);
     setErr(null);
@@ -66,7 +68,7 @@ export default function Login() {
 
   const input = [styles.input, glass(p), { color: p.text }];
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
       <Screen
         back
         title={mode === "login" ? t("로그인") : t("가입하기")}
@@ -90,15 +92,16 @@ export default function Login() {
             onChangeText={setEmail}
             accessibilityLabel={t("이메일")}
           />
-          <TextInput
+          <PasswordInput
             style={input}
             placeholder={t("비밀번호(8자 이상)")}
             placeholderTextColor={p.muted}
-            secureTextEntry
             autoComplete={mode === "login" ? "current-password" : "new-password"}
             textContentType={mode === "login" ? "password" : "newPassword"}
             value={password}
             onChangeText={setPassword}
+            returnKeyType="go"
+            onSubmitEditing={() => valid && !busy && void submit()}
             accessibilityLabel={t("비밀번호")}
           />
           {mode === "signup" ? (

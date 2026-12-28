@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, StyleSheet, TextInput, View } from "react-native";
 import { router } from "expo-router";
 import { getLocale, t } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
@@ -7,6 +7,7 @@ import { haptic } from "@/lib/haptics";
 import { logout } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { PrimaryButton, SecondaryButton } from "@/ui/Button";
+import { PasswordInput } from "@/ui/PasswordInput";
 import { Screen } from "@/ui/Screen";
 import { ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
@@ -54,7 +55,7 @@ export default function DeleteAccount() {
     t("웹 정기 결제는 다음 결제부터 멈춰요. 앱 스토어 구독은 스토어에서 직접 해지해 주세요."),
   ];
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
       <Screen
         back
         title={t("회원 탈퇴")}
@@ -91,12 +92,10 @@ export default function DeleteAccount() {
           ) : (
             <View style={{ gap: 12 }}>
               {needsPassword ? (
-                <TextInput
+                <PasswordInput
                   style={input}
                   placeholder={t("비밀번호")}
                   placeholderTextColor={p.muted}
-                  secureTextEntry
-                  autoCapitalize="none"
                   textContentType="password"
                   autoComplete="current-password"
                   value={password}

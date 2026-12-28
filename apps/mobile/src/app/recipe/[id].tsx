@@ -5,10 +5,11 @@ import { Image } from "expo-image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { countryName, coverLabel, ingredientEmoji, regionLabel, getLocale, nutritionSourceLabel, serverWord, withRecipeText, RECIPE_AUTO_TRANSLATE, coverNote, levelLabel, safetyLabel, t, won, themeLabel, themeEmoji, type Ingredient, type Product, type RecipeDetail, type ReportTarget, stepScene, licenseLink, showsAsWritten, aiMade } from "@sotdam/shared";
+import { flagEmoji } from "@/features/CountryRegionSheet";
 import { api, errorKind } from "@/lib/api";
 import { track } from "@/lib/events";
 import { haptic } from "@/lib/haptics";
-import { loadRecipe, saveOffline, unsaveOffline, useIsSaved, usePantry } from "@/lib/offline";
+import { loadRecipe, usePantry } from "@/lib/offline";
 import { addRecipeToShopping } from "@/lib/shopping";
 import { allergenLabel, cookingMethodLabel, courseLabel } from "@/lib/labels";
 import { amountText } from "@/features/recipe/amount";
@@ -24,6 +25,7 @@ import { Chip } from "@/ui/Chip";
 import { usePrefs } from "@/lib/prefs";
 import { minutesLabel } from "@/lib/recipes";
 import { FadeIn } from "@/ui/FadeIn";
+import { useToggleSave } from "@/lib/saveRecipe";
 import { requireLogin, useIsAdult, useIsPaid, useUser } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { addToCart, useCartCount } from "@/lib/cart";
@@ -34,6 +36,7 @@ import { TipSheet } from "@/features/TipSheet";
 import { SecondaryButton, TextButton } from "@/ui/Button";
 import { StepScenePanels } from "@/ui/StepScene";
 import { Cover } from "@/ui/Cover";
+import { useScrollTop } from "@/ui/ScrollTop";
 import { EmptyState, ErrorState, OfflineBanner, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { fonts, glass, onPhoto, press, r5, size, skyBg, space, usePalette } from "@/ui/theme";
@@ -108,7 +111,8 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
   const pantry = usePantry();
   const unit = usePrefs((s) => s.unit);
   const avoid = usePrefs((s) => s.avoidIngredients);
-  const saved = useIsSaved(r.id);
+  const { saved, toggle: toggleSave } = useToggleSave(r);
+  const top = useScrollTop();
   const [servings, setServings] = useState(r.servings);
   const [more, setMore] = useState(false);
   const [unlock, setUnlock] = useState(false);
@@ -125,7 +129,12 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
   const [descOpen, setDescOpen] = useState(false);
   const [origOpen, setOrigOpen] = useState(false);
   const { review: reviewParam } = useLocalSearchParams<{ review?: string }>();
-  const [review, setReview] = useState(reviewParam === "1" ? 1 : 0); // 커질 때마다 후기 쓰기 창이 열린다
+  const [review, setReview] = useState(0); // 커질 때마다 후기 쓰기 창이 열린다
+  useEffect(() => {
+    if (!reviewParam) return;
+    setReview((n) => n + 1);
+    router.setParams({ review: undefined }); // 다음에 또 '후기 쓰기'로 와도 다시 열리게
+  }, [reviewParam]);
   const user = useUser();
   const ownerOnly = !!r.ownerOnly || r.status === "PRIVATE";
 
@@ -149,18 +158,6 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
   const avoidHits = r.ingredients.filter((i) => avoid.some((a) => i.name.includes(a))).map((i) => i.name);
   const has = (i: Ingredient) => pantry.some((x) => i.name.includes(x));
   const amount = (i: Ingredient) => amountText(i, mode, r.servings, servings);
-
-  const toggleSave = async () => {
-    if (!requireLogin(t("레시피를 저장하려면 로그인이 필요해요."))) return;
-    haptic.tap();
-    if (saved) {
-      unsaveOffline(r.id);
-      api.recipes.unsave(r.id).catch(() => undefined);
-    } else {
-      saveOffline(r);
-      api.recipes.save(r.id).catch(() => undefined);
-    }
-  };
 
   const addShopping = () => {
     if (added) return router.push("/shopping");
@@ -192,7 +189,9 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
   const origIng = orig && orig.ingredients.length === r.ingredients.length ? orig.ingredients : null;
   const real = showsAsWritten(r); // 실물 레시피 · 사람이 단계 사진을 올린 레시피: 번호 · 글 · 실제 단계 사진을 한눈에(DESIGN §22.1)
   const origSteps = orig && orig.steps.length === r.steps.length ? orig.steps : null;
-  const subtitle = [orig?.title, t("{n}인분", { n: servings }), !orig ? countryName[r.country] ?? r.country : null].filter(Boolean).join(" · ");
+  // 웹과 같게: 국기 · 나라 · 원래 이름 · 인분. 나라를 정하지 않은 요리(ZZ)는 원래 이름이 있으면 '기타'를 뺀다
+  const place = orig?.title && r.country === "ZZ" ? null : `${flagEmoji(r.country)} ${r.country === "ZZ" ? t("기타") : countryName[r.country] ?? r.country}`;
+  const subtitle = [place, place && r.region ? regionLabel(r.region) : null, orig?.title, t("{n}인분", { n: servings })].filter(Boolean).join(" · ");
   const [checked, setChecked] = useState<Set<number>>(() => new Set());
   const toggleCheck = (idx: number) => {
     haptic.tap();
@@ -212,14 +211,14 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
   const openCreator = () => router.push({ pathname: "/creators/[handle]", params: { handle: r.creator.handle } });
   return (
     <View style={[{ flex: 1 }, skyBg(p)]}>
-      <ScrollView contentContainerStyle={{ paddingBottom: 110 + insets.bottom }} contentInsetAdjustmentBehavior="never">
-        {/* 사진 위쪽 가득(약 42%) + 뒤로·하트 원 + 오른쪽 아래 시간 배지 */}
+      <ScrollView ref={top.ref} {...top.scrollProps} contentContainerStyle={{ paddingBottom: 110 + insets.bottom }} contentInsetAdjustmentBehavior="never">
+        {/* 사진 위쪽 가득(약 42%) + 뒤로·홈 원 + 오른쪽 아래 시간 배지 */}
         <View style={{ height: heroH, backgroundColor: p.photo }}>
           <Cover uri={r.coverUrl} category={r.category} dish={r} emojiSize={64} style={StyleSheet.absoluteFill} placeholderColor={dominant(r)} />
           <View style={[styles.topScrim, { height: insets.top + 90 }]} pointerEvents="none" />
           <View style={[styles.heroBar, { top: insets.top + 6 }]}>
             <IconCircle icon="chevron-back" label={t("이전")} tone="scrim" onPress={goBack} />
-            <IconCircle icon={saved ? "bookmark" : "bookmark-outline"} label={saved ? t("저장 취소") : t("저장")} tone="scrim" color={saved ? onPhoto.gold : "#ffffff"} onPress={toggleSave} />
+            <IconCircle icon="home-outline" label={t("홈")} tone="scrim" onPress={() => router.dismissTo("/")} />
           </View>
           <View style={styles.heroBadges} pointerEvents="none">
             <SponsorBadge sponsor={r.sponsor} overlay />
@@ -229,9 +228,8 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
           </View>
         </View>
 
-        {/* 사진 위로 올라오는 시트(DESIGN §17.5): 둥근 위 모서리 + 손잡이 */}
+        {/* 사진 위로 올라오는 시트(DESIGN §17.5): 둥근 위 모서리 */}
         <View style={[styles.sheet, { backgroundColor: p.bg }]}>
-          <View style={[styles.handle, { backgroundColor: p.glassLine }]} />
           {fromCache ? <OfflineBanner /> : null}
           {wantText ? (
             <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }} accessibilityLiveRegion="polite">
@@ -252,12 +250,12 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
             </View>
           ) : null}
 
-          {/* 굵은 제목 + muted 부제(원어 이름 · 인원) */}
+          {/* 굵은 제목 + muted 부제(국기 · 나라 · 원어 이름 · 인원) */}
           <View style={{ gap: 4 }}>
             <Text variant="title" accessibilityRole="header">
               {r.title}
             </Text>
-            <Text variant="body" color={p.muted} numberOfLines={2}>
+            <Text variant="body" color={p.muted}>
               {subtitle}
             </Text>
           </View>
@@ -763,6 +761,8 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
         </View>
       </ScrollView>
 
+      {top.button(insets.bottom + 92)}
+
       {/* 화면 아래 고정 막대(DESIGN.md 14.3): 저장 ♡ | 세로 선 | 시간·인분·난이도 | 오른쪽 '요리 시작' */}
       <View style={[styles.ctaWrap, { paddingBottom: insets.bottom, backgroundColor: p.bg, borderTopColor: p.line }]}>
         <Pressable
@@ -811,8 +811,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
 }
 
 const styles = StyleSheet.create({
-  sheet: { paddingHorizontal: space.screenX, gap: 14, marginTop: -28, paddingTop: 12, borderTopLeftRadius: 30, borderTopRightRadius: 30 },
-  handle: { alignSelf: "center", width: 40, height: 4, borderRadius: 2, marginBottom: 2 },
+  sheet: { paddingHorizontal: space.screenX, gap: 14, marginTop: -28, paddingTop: 20, borderTopLeftRadius: 30, borderTopRightRadius: 30 },
   bleed: { marginHorizontal: -space.screenX },
   topScrim: { position: "absolute", top: 0, left: 0, right: 0, backgroundImage: "linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 100%)" },
   heroBar: { position: "absolute", left: space.screenX, right: space.screenX, flexDirection: "row", justifyContent: "space-between", alignItems: "center" },

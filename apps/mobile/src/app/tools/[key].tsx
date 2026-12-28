@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from "react";
-import { KeyboardAvoidingView, Platform, StyleSheet, View } from "react-native";
+import { KeyboardAvoidingView, StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import {
   abvFromGravity, bakersFormula, brinePercent, bulkFermentHours, changeHydration, HOUSEHOLD_ML, hydrationEasy, hydrometerCorrection,
@@ -33,7 +33,7 @@ export default function Tool() {
     );
   }
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
       <Screen back title={t("도구")} headline={{ soft: t("계산 도구"), strong: t(tool.title) }} subtitle={t(tool.sub)}>
         <Calc k={tool.key} />
       </Screen>

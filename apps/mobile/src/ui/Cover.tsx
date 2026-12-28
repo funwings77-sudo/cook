@@ -68,9 +68,10 @@ export const Cover = memo(function Cover({
     >
       {!showImg ? (
         <View style={[StyleSheet.absoluteFill, styles.center]} importantForAccessibility="no-hide-descendants">
-          <Text style={art ? { fontSize: emojiSize * 1.5, lineHeight: emojiSize * 1.8, textShadowColor: "rgba(90,50,10,0.25)", textShadowOffset: { width: 0, height: 6 }, textShadowRadius: 14 } : { fontSize: 40, opacity: 0.9 }}>{art ? art.emoji : EMOJI[cat]}</Text>
+          {/* 줄 높이는 글자 크기의 1.4배 — 안드로이드는 이보다 낮으면 이모지 아래가 잘린다 */}
+          <Text style={art ? { fontSize: emojiSize * 1.5, lineHeight: emojiSize * 2.3, textShadowColor: "rgba(90,50,10,0.25)", textShadowOffset: { width: 0, height: 6 }, textShadowRadius: 14 } : { fontSize: 40, lineHeight: 56, opacity: 0.9 }}>{art ? art.emoji : EMOJI[cat]}</Text>
           {art?.accents.map((e, i) => (
-            <Text key={e} style={{ position: "absolute", left: ACCENT_SPOTS[i].left as `${number}%`, top: ACCENT_SPOTS[i].top as `${number}%`, fontSize: emojiSize * 0.62,
+            <Text key={e} style={{ position: "absolute", left: ACCENT_SPOTS[i].left as `${number}%`, top: ACCENT_SPOTS[i].top as `${number}%`, fontSize: emojiSize * 0.62, lineHeight: emojiSize * 0.88,
               transform: [{ translateX: -emojiSize * 0.31 }, { translateY: -emojiSize * 0.4 }, { rotate: ACCENT_SPOTS[i].rotate }], opacity: 0.9,
               textShadowColor: "rgba(90,50,10,0.25)", textShadowOffset: { width: 0, height: 4 }, textShadowRadius: 8 }}>{e}</Text>
           ))}

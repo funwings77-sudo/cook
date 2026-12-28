@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from "react";
+import { Alert } from "react-native";
 import { router } from "expo-router";
 import * as Crypto from "expo-crypto";
 import * as WebBrowser from "expo-web-browser";
@@ -8,7 +10,7 @@ import { api, errorKind, setApiToken } from "./api";
 import { keys, tokenStore } from "./storage";
 import { createPersistedStore, useStore } from "./store";
 import { prefsStore } from "./prefs";
-import { pantryStore } from "./offline";
+import { pantryStore, savedIdsStore } from "./offline";
 import { purchasesLogIn, purchasesLogOut } from "./purchases";
 import { registerPush, unregisterPush } from "./push";
 import { refreshUnread, setUnread } from "./inbox";
@@ -125,6 +127,7 @@ export async function logout() {
   await tokenStore.clear();
   setApiToken(null);
   sessionStore.set({ user: null });
+  savedIdsStore.set([]);
   purchasesLogOut();
 }
 
@@ -132,9 +135,54 @@ export function setUser(user: User) {
   sessionStore.set({ user });
 }
 
-/** 저장·기록처럼 계정이 필요한 순간에만 로그인을 묻는다. */
-export function requireLogin(reason: string): boolean {
+// ── 로그인 화면으로 가는 문. 로그인 화면은 지금 화면 위에 뜨므로 닫히면 누르던 자리로 돌아온다.
+let loginOpen = false;
+let asking = false;
+let afterLogin: (() => void) | undefined;
+const loginListeners = new Set<() => void>();
+const setLoginOpen = (v: boolean) => {
+  loginOpen = v;
+  loginListeners.forEach((l) => l());
+};
+/** 로그인 화면이 떠 있는지. 아래에서 올라오는 시트(Modal)는 로그인 화면을 가리므로 그동안 비켜 있다가 되돌아온다. */
+export const useLoginOpen = () =>
+  useSyncExternalStore((l) => {
+    loginListeners.add(l);
+    return () => loginListeners.delete(l);
+  }, () => loginOpen, () => loginOpen);
+
+/** '로그인' 버튼처럼 이미 로그인하려고 누른 곳: 알림 없이 바로 로그인 화면으로. */
+export function openLogin(reason?: string, after?: () => void) {
+  if (loginOpen) return;
+  afterLogin = after;
+  setLoginOpen(true);
+  // 떠 있던 시트가 먼저 닫힌 뒤에 연다
+  setTimeout(() => router.push({ pathname: "/login", params: reason ? { reason } : {} }), 120);
+}
+
+/** 로그인 화면이 닫힐 때(login.tsx). 로그인했으면 가려던 곳으로 이어 간다. */
+export function loginClosed() {
+  const go = afterLogin;
+  afterLogin = undefined;
+  setLoginOpen(false);
+  if (go && isLoggedIn()) setTimeout(go, 350); // 로그인 화면이 내려간 뒤
+}
+
+/**
+ * 계정이 필요한 순간에만 로그인을 묻는다: 알림 "로그인 후 이용하실 수 있어요." → 로그인 화면 → 누르던 자리로.
+ * after 를 주면 로그인한 뒤 그 일(가려던 화면 열기)까지 이어서 한다.
+ */
+export function requireLogin(reason: string, after?: () => void): boolean {
   if (isLoggedIn()) return true;
-  router.push({ pathname: "/login", params: { reason } });
+  if (asking || loginOpen) return false;
+  asking = true;
+  const done = (go: boolean) => {
+    asking = false;
+    if (go) openLogin(reason, after);
+  };
+  Alert.alert(t("로그인 후 이용하실 수 있어요."), reason, [
+    { text: t("취소"), style: "cancel", onPress: () => done(false) },
+    { text: t("로그인"), onPress: () => done(true) },
+  ], { cancelable: true, onDismiss: () => { asking = false; } });
   return false;
 }

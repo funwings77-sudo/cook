@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { KeyboardAvoidingView, Platform, StyleSheet, View } from "react-native";
+import { KeyboardAvoidingView, StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { categoryLabel, t, type Category, type ImportResult, type Ingredient, type RecipeDetail, type RecipeDraft } from "@sotdam/shared";
@@ -91,7 +91,7 @@ export default function EditMyRecipe() {
   };
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
       <Screen
         back
         title={id ? t("레시피 고치기") : imported ? t("가져온 초안") : t("직접 쓰기")}

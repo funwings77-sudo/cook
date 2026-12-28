@@ -5,7 +5,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { t } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
-import { useUser } from "@/lib/session";
+import { openLogin, useUser } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { PrimaryButton, SecondaryButton } from "@/ui/Button";
 import { Cover } from "@/ui/Cover";
@@ -52,7 +52,7 @@ export default function Collections() {
   return (
     <Screen back title={t("레시피 박스")} headline={{ soft: t("저장한 레시피를"), strong: t("주제별로 묶어요") }} footer={user ? <PrimaryButton label={t("새 박스 만들기")} onPress={() => setOpen(true)} /> : undefined}>
       {!user ? (
-        <EmptyState icon="folder-open-outline" title={t("로그인하면 박스를 만들 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => router.push({ pathname: "/login", params: { reason: t("레시피 박스는 로그인하면 쓸 수 있어요.") } })} />} />
+        <EmptyState icon="folder-open-outline" title={t("로그인하면 박스를 만들 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => openLogin(t("레시피 박스는 로그인하면 쓸 수 있어요."))} />} />
       ) : list.loading && !list.data ? (
         <Skeleton height={140} />
       ) : list.error && !list.data ? (

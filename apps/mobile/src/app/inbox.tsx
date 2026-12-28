@@ -12,6 +12,7 @@ import { openNotification } from "@/lib/links";
 import { isV4Notification, v4NotificationLabel } from "@/lib/v4labels";
 import { useUser } from "@/lib/session";
 import { Headline, IconCircle, TopBar } from "@/ui/V5";
+import { useScrollTop } from "@/ui/ScrollTop";
 import { EmptyState, ErrorState, OfflineBanner, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { glass, radius, skyBg, space, usePalette } from "@/ui/theme";
@@ -44,6 +45,7 @@ const ICON: Partial<Record<AppNotification["type"], keyof typeof Ionicons.glyphM
 /** 알림함: 누르면 읽음 처리 + 링크 화면으로. */
 export default function Inbox() {
   const p = usePalette();
+  const top = useScrollTop();
   const insets = useSafeAreaInsets();
   const user = useUser();
   const [items, setItems] = useState<AppNotification[]>([]);
@@ -121,6 +123,8 @@ export default function Inbox() {
     <View style={[{ flex: 1, paddingTop: insets.top + 4 }, skyBg(p)]}>
       <OfflineBanner />
       <FlashList
+        ref={top.ref}
+        {...top.scrollProps}
         data={items}
         renderItem={renderItem}
         keyExtractor={(n) => String(n.id)}
@@ -147,6 +151,7 @@ export default function Inbox() {
           </View>
         }
       />
+      {top.button(insets.bottom + 20)}
     </View>
   );
 }

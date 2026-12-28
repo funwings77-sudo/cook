@@ -12,6 +12,7 @@ import { requireLogin, useUser } from "@/lib/session";
 import { PrimaryButton } from "@/ui/Button";
 import { Chip } from "@/ui/Chip";
 import { Field } from "@/ui/Field";
+import { useScrollTop } from "@/ui/ScrollTop";
 import { ScreenHeader } from "@/ui/Screen";
 import { EmptyState, ErrorState, OfflineBanner, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
@@ -20,6 +21,7 @@ import { glass, radius, skyBg, space, usePalette } from "@/ui/theme";
 /** 커뮤니티 Q&A: 게시판 · 전문가 상담 · 내 질문. */
 export default function Community() {
   const p = usePalette();
+  const top = useScrollTop();
   const insets = useSafeAreaInsets();
   const user = useUser();
   const [board, setBoard] = useState<Board>();
@@ -126,6 +128,8 @@ export default function Community() {
     <View style={[{ flex: 1, paddingTop: insets.top }, skyBg(p)]}>
       <OfflineBanner />
       <FlashList
+        ref={top.ref}
+        {...top.scrollProps}
         data={items}
         renderItem={renderItem}
         keyExtractor={(th) => String(th.id)}
@@ -137,6 +141,7 @@ export default function Community() {
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
       />
+      {top.button(insets.bottom + 96)}
       <View style={[styles.footer, { paddingBottom: insets.bottom + 12, backgroundColor: p.bgBottom }]}>
         <PrimaryButton label={t("질문하기")} onPress={() => requireLogin(t("질문하려면 로그인이 필요해요.")) && router.push("/community/ask")} />
       </View>

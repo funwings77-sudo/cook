@@ -8,6 +8,7 @@ import { api } from "@/lib/api";
 import { minutesLabel } from "@/lib/recipes";
 import { useAsync } from "@/lib/useAsync";
 import { Cover } from "@/ui/Cover";
+import { useScrollTop } from "@/ui/ScrollTop";
 import { ScreenHeader } from "@/ui/Screen";
 import { EmptyState, ErrorState, OfflineBanner, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
@@ -15,6 +16,7 @@ import { glass, radius, skyBg, space, usePalette } from "@/ui/theme";
 
 export default function Classes() {
   const p = usePalette();
+  const top = useScrollTop();
   const insets = useSafeAreaInsets();
   const list = useAsync(() => api.classes.list(), []);
 
@@ -44,6 +46,8 @@ export default function Classes() {
     <View style={[{ flex: 1, paddingTop: insets.top }, skyBg(p)]}>
       <OfflineBanner />
       <FlashList
+        ref={top.ref}
+        {...top.scrollProps}
         data={list.data ?? []}
         renderItem={renderItem}
         keyExtractor={(c) => String(c.id)}
@@ -58,6 +62,7 @@ export default function Classes() {
           </View>
         }
       />
+      {top.button(insets.bottom + 20)}
     </View>
   );
 }

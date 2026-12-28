@@ -6,7 +6,7 @@ import type { InventoryCategory, InventoryInput, InventoryItem, InventoryUseResu
 import { api, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { dayLabel } from "@/lib/labels";
-import { requireLogin, useUser } from "@/lib/session";
+import { openLogin, useUser } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { INVENTORY_CATEGORIES, INVENTORY_UNITS, inventoryCategoryLabel, unitLabel } from "@/lib/v4labels";
 import { IconButton, PrimaryButton, SecondaryButton, TextButton } from "@/ui/Button";
@@ -37,7 +37,7 @@ export default function Inventory() {
   if (!user) {
     return (
       <Screen back title={t("재고")} headline={{ soft: t("오래 두고 쓰는"), strong: t("재료 재고") }}>
-        <EmptyState icon="cube-outline" title={t("로그인하면 재고를 기록할 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => requireLogin(t("재고는 로그인하면 쓸 수 있어요."))} />} />
+        <EmptyState icon="cube-outline" title={t("로그인하면 재고를 기록할 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => openLogin(t("재고는 로그인하면 쓸 수 있어요."))} />} />
       </Screen>
     );
   }

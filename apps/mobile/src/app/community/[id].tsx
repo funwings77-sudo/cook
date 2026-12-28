@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -79,7 +79,7 @@ export default function ThreadScreen() {
   const th = d.thread;
   const answers = [...d.answers].sort((a, b) => Number(b.accepted) - Number(a.accepted));
   return (
-    <KeyboardAvoidingView style={[{ flex: 1 }, skyBg(p)]} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+    <KeyboardAvoidingView style={[{ flex: 1 }, skyBg(p)]} behavior="padding">
       <View style={{ paddingTop: insets.top }}>
         <OfflineBanner />
       </View>

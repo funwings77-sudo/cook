@@ -5,7 +5,7 @@ import { t, type TesterApplication } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
 import { dayLabel } from "@/lib/labels";
-import { requireLogin, useUser } from "@/lib/session";
+import { openLogin, useUser } from "@/lib/session";
 import { uploadImage } from "@/lib/upload";
 import { useAsync } from "@/lib/useAsync";
 import { testerAppStatusLabel } from "@/lib/v4labels";
@@ -32,7 +32,7 @@ export default function MyTesters() {
   return (
     <Screen back title={t("내 체험단")} headline={{ soft: t("지원한 체험단을"), strong: t("한눈에 봐요") }} onRefresh={() => (setList(null), res.reload())} refreshing={false}>
       {!user ? (
-        <EmptyState icon="gift-outline" title={t("로그인하면 체험단에 지원할 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => requireLogin(t("체험단은 로그인하면 쓸 수 있어요."))} />} />
+        <EmptyState icon="gift-outline" title={t("로그인하면 체험단에 지원할 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => openLogin(t("체험단은 로그인하면 쓸 수 있어요."))} />} />
       ) : res.loading && !res.data ? (
         <Skeleton height={110} />
       ) : res.error ? (

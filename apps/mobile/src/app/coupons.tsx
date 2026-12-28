@@ -4,7 +4,7 @@ import { router } from "expo-router";
 import { t, won, type MyCoupon } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { dayLabel } from "@/lib/labels";
-import { requireLogin, useUser } from "@/lib/session";
+import { openLogin, useUser } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { rememberProduct } from "@/lib/v4labels";
 import { SecondaryButton } from "@/ui/Button";
@@ -25,7 +25,7 @@ export default function Coupons() {
   return (
     <Screen back title={t("쿠폰")} headline={{ soft: t("주문할 때 쓰는"), strong: t("내 쿠폰") }} subtitle={t("받은 쿠폰은 장바구니에서 주문할 때 골라 써요.")} onRefresh={res.reload} refreshing={false}>
       {!user ? (
-        <EmptyState icon="ticket-outline" title={t("로그인하면 쿠폰을 받을 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => requireLogin(t("쿠폰은 로그인하면 볼 수 있어요."))} />} />
+        <EmptyState icon="ticket-outline" title={t("로그인하면 쿠폰을 받을 수 있어요")} action={<SecondaryButton label={t("로그인")} onPress={() => openLogin(t("쿠폰은 로그인하면 볼 수 있어요."))} />} />
       ) : (
         <>
           <View style={styles.wrap}>

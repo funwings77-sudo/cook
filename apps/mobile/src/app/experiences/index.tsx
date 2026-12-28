@@ -9,6 +9,7 @@ import { minutesLabel } from "@/lib/recipes";
 import { useIsAdult } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { Cover } from "@/ui/Cover";
+import { useScrollTop } from "@/ui/ScrollTop";
 import { ScreenHeader } from "@/ui/Screen";
 import { EmptyState, ErrorState, OfflineBanner, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
@@ -16,6 +17,7 @@ import { glass, radius, skyBg, space, usePalette } from "@/ui/theme";
 
 export default function Experiences() {
   const p = usePalette();
+  const top = useScrollTop();
   const insets = useSafeAreaInsets();
   const adult = useIsAdult();
   const list = useAsync(() => api.experiences.list(), [adult]);
@@ -47,6 +49,8 @@ export default function Experiences() {
     <View style={[{ flex: 1, paddingTop: insets.top }, skyBg(p)]}>
       <OfflineBanner />
       <FlashList
+        ref={top.ref}
+        {...top.scrollProps}
         data={items}
         renderItem={renderItem}
         keyExtractor={(e) => String(e.id)}
@@ -61,6 +65,7 @@ export default function Experiences() {
           </View>
         }
       />
+      {top.button(insets.bottom + 20)}
     </View>
   );
 }

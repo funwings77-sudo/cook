@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, StyleSheet, TextInput, View } from "react-native";
 import { router } from "expo-router";
 import { api, errorMessage } from "@/lib/api";
 import { setUser } from "@/lib/session";
@@ -38,7 +38,7 @@ export default function AdultVerify() {
 
   const input = [styles.input, glass(p), { color: p.text }];
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
       <Screen back title={t("성인 확인")} headline={{ soft: t("술 레시피를 보기 전에"), strong: t("나이를 확인해요") }} subtitle={t("술 빚기·담금주 레시피와 양조장 체험은 만 19세 이상만 볼 수 있어요.")} footer={<PrimaryButton label={t("확인하기")} onPress={submit} disabled={!valid} loading={busy} />}>
         <View style={{ gap: 12 }}>
           <TextInput style={input} placeholder={t("이름")} placeholderTextColor={p.muted} value={name} onChangeText={setName} accessibilityLabel={t("이름")} textContentType="name" />

@@ -22,6 +22,7 @@ import { SearchSuggest } from "@/features/SearchSuggest";
 import { CardGrid } from "@/ui/CardGrid";
 import { AdCardView, AdRowView, RecipeCardView, RecipeRowView } from "@/ui/RecipeCardView";
 import { readJson, writeJson } from "@/lib/storage";
+import { useScrollTop } from "@/ui/ScrollTop";
 import { TAB_BAR_SPACE } from "@/ui/Screen";
 import { CardGridSkeleton, EmptyState, ErrorState, OfflineBanner } from "@/ui/States";
 import { Text } from "@/ui/Text";
@@ -36,6 +37,7 @@ const sourceLabel = localized({ PUBLIC: "공개 레시피", CREATOR: "크리에�
 
 export default function Search() {
   const p = usePalette();
+  const top = useScrollTop();
   const insets = useSafeAreaInsets();
   // 결과 보기: 목록 줄(기본, DESIGN.md 14.2) 또는 2열 카드. 고른 것은 기기에 기억한다
   const [layout, setLayout] = useState<"list" | "grid">("list");
@@ -352,6 +354,8 @@ export default function Search() {
     <View style={[{ flex: 1, paddingTop: insets.top }, skyBg(p)]}>
       <OfflineBanner />
       <FlashList
+        ref={top.ref}
+        {...top.scrollProps}
         key={layout}
         data={hasResults ? items : []}
         renderItem={renderItem}
@@ -376,6 +380,7 @@ export default function Search() {
           ) : null
         }
       />
+      {top.button(TAB_BAR_SPACE - 16 + insets.bottom)}
       {suggestOpen ? (
         <SearchSuggest
           text={text}

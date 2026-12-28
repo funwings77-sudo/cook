@@ -193,7 +193,7 @@ export function Completion({ r }: { r: RecipeDetail }) {
       ) : null}
 
       <SecondaryButton label={t("✦ 다음 할 일 · 남은 음식 보관법 묻기")} fg={color.cookText} onPress={() => setHelper(true)} />
-      <SecondaryButton label={t("이용후기 쓰기")} icon="create-outline" fg={color.cookText} onPress={() => leave({ pathname: "/recipe/[id]", params: { id: String(r.id), review: "1" } }, true)} />
+      <SecondaryButton label={t("이용후기 쓰기")} icon="create-outline" fg={color.cookText} onPress={() => leave({ pathname: "/recipe/[id]", params: { id: String(r.id), review: "1" } })} />
       <PrimaryButton label={t("홈으로")} tone="light" accent={false} loading={leaving || photo?.state === "uploading"} onPress={() => leave("/")} />
       <AiHelperSheet recipe={r} visible={helper} onClose={() => setHelper(false)} />
     </ScrollView>

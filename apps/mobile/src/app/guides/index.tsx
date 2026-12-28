@@ -6,7 +6,7 @@ import { regionLabel, t } from "@sotdam/shared";
 import type { GuideType } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { GUIDE_TYPES, guideTypeLabel } from "@/lib/labels";
-import { useIsAdult, useUser } from "@/lib/session";
+import { requireLogin, useIsAdult, useUser } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { TextButton } from "@/ui/Button";
 import { Chip } from "@/ui/Chip";
@@ -40,7 +40,7 @@ export default function Guides() {
           <Chip key={gt} label={guideTypeLabel[gt]} selected={type === gt} onPress={() => setType(type === gt ? undefined : gt)} />
         ))}
       </View>
-      {!adult ? <TextButton label={t("민속주 이야기는 성인 확인 뒤에 보여요")} onPress={() => router.push(user ? "/adult-verify" : { pathname: "/login", params: { reason: t("성인 확인은 로그인한 뒤에 할 수 있어요.") } })} /> : null}
+      {!adult ? <TextButton label={t("민속주 이야기는 성인 확인 뒤에 보여요")} onPress={() => requireLogin(t("성인 확인은 로그인한 뒤에 할 수 있어요."), () => router.push("/adult-verify")) && router.push("/adult-verify")} /> : null}
       {res.loading && !res.data ? (
         <View style={{ gap: 10 }}>
           <Skeleton height={88} />

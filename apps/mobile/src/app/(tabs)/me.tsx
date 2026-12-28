@@ -14,7 +14,7 @@ import { STORE_SUBSCRIPTIONS_URL } from "@/lib/config";
 import { AVOID_ITEMS } from "@/lib/ingredients";
 import { prefsStore, setPrefs, usePrefs, type TextScale } from "@/lib/prefs";
 import { managementUrl } from "@/lib/purchases";
-import { logout, requireLogin, setUser, useUser } from "@/lib/session";
+import { logout, openLogin, requireLogin, setUser, useUser } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { PrimaryButton, SecondaryButton, TextButton } from "@/ui/Button";
 import { Chip } from "@/ui/Chip";
@@ -72,7 +72,7 @@ export default function Me() {
       setTeamBusy(false);
     }
   };
-  const need = (msg: string, go: () => void) => () => (user ? go() : requireLogin(msg));
+  const need = (msg: string, go: () => void) => () => requireLogin(msg, go) && go();
 
   // 설정은 기기에 바로 반영하고, 로그인했으면 잠시 뒤 서버에도 저장
   const pushTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -104,7 +104,7 @@ export default function Me() {
         {user ? (
           <ProfileRow initial={user.displayName.slice(0, 1)} title={t("{name}님", { name: user.displayName })} sub={user.email.endsWith("@sns.sotdam.invalid") ? t("SNS 간편 로그인 계정") : user.email} />
         ) : (
-          <ProfileRow title={t("로그인 · 가입")} sub={t("로그인하지 않아도 쓸 수 있어요")} onPress={() => requireLogin(t("로그인하면 저장한 레시피가 계정에 남아요."))} />
+          <ProfileRow title={t("로그인 · 가입")} sub={t("로그인하지 않아도 쓸 수 있어요")} onPress={() => openLogin(t("로그인하면 저장한 레시피가 계정에 남아요."))} />
         )}
         <DashedNotice
           label={PLAN_NAME[user?.plan ?? "FREE"]}
@@ -144,8 +144,10 @@ export default function Me() {
         <MenuList
           title={t("나의 활동")}
           items={[
-            { icon: "notifications-outline", label: t("알림"), badge: unread, onPress: () => (user ? router.push("/inbox") : requireLogin(t("알림은 로그인하면 볼 수 있어요."))) },
-            { icon: "receipt-outline", label: t("주문 · 예약 내역"), onPress: () => (user ? router.push("/orders") : requireLogin(t("내역은 로그인하면 볼 수 있어요."))) },
+            // 찜목록은 로그인해야 보인다(웹과 같게)
+            ...(user ? [{ icon: "heart-outline" as const, label: t("찜목록"), onPress: () => router.push("/saved") }] : []),
+            { icon: "notifications-outline", label: t("알림"), badge: unread, onPress: need(t("알림은 로그인하면 볼 수 있어요."), () => router.push("/inbox")) },
+            { icon: "receipt-outline", label: t("주문 · 예약 내역"), onPress: need(t("내역은 로그인하면 볼 수 있어요."), () => router.push("/orders")) },
             { icon: "bag-outline", label: t("장바구니"), badge: cartCount, onPress: () => router.push("/cart") },
           ]}
         />
