@@ -741,7 +741,7 @@ public class RecipeExtractService {
         }
         if (title == null || title.length() < 2) title = "영상에서 받아 적은 레시피";
         List<RecipeImporter.DraftIngredient> ings = sr.ingredients().stream()
-                .map(i -> new RecipeImporter.DraftIngredient(i.name(), i.household(), null, null)).toList();
+                .map(i -> new RecipeImporter.DraftIngredient(i.name(), i.household() == null ? "" : i.household(), RecipeImporter.gramsOf(i.household()), null)).toList();
         List<RecipeImporter.DraftStep> steps = new ArrayList<>();
         for (int i = 0; i < sr.steps().size(); i++) steps.add(new RecipeImporter.DraftStep(i + 1, sr.steps().get(i).text(), sr.steps().get(i).timerSeconds()));
         RecipeImporter.Draft draft = new RecipeImporter.Draft(title, null, sr.servings(), Math.max(1, seconds / 60), null, null, null, ings, steps, null, null);
@@ -804,7 +804,7 @@ public class RecipeExtractService {
                     List.of("영상 설명란에 재료 목록이 없어 솥담의 같은 요리 레시피로 초안을 만들었어요(" + NO_AI + ")"));
         }
         String ev = fromDescription ? "DESCRIPTION" : "TEXT";
-        String title = fromDescription && !meta.title().isBlank() ? DraftBuilder.cut(meta.title(), 120) : found.title();
+        String title = (fromDescription || found.title().isBlank()) && !meta.title().isBlank() ? DraftBuilder.cut(meta.title(), 120) : found.title();
         RecipeImporter.Draft draft = new RecipeImporter.Draft(title, found.summary(), found.servings(), found.minutes(), found.category(), found.country(),
                 found.course(), found.ingredients(), found.steps(), null, p.canonicalUrl());
         List<ExtractDtos.IngredientMeta> im = draft.ingredients().stream().map(i -> new ExtractDtos.IngredientMeta(i.name(), ev, null, null, null)).toList();

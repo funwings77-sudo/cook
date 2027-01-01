@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { ExtractJob, ExtractPhotoMode, ExtractResult, ImportResult, RecipeDraft } from "@sotdam/shared";
-import { t, localized } from "@sotdam/shared";
+import { t, tk, localized } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
@@ -21,6 +21,19 @@ type Tab = "PHOTO" | "VIDEO" | "URL" | "TEXT";
 const tabLabel: Record<Tab, string> = localized({ PHOTO: "사진·촬영", VIDEO: "영상", URL: "링크", TEXT: "글" });
 const modeLabel: Record<ExtractPhotoMode, string> = localized({ AUTO: "알아서", DISH: "완성된 요리", WRITTEN: "손글씨·책" });
 const engineLabel: Record<ImportResult["engine"], string> = localized({ STRUCTURED_DATA: "웹페이지 정보로 읽었어요", RULES: "규칙으로 읽었어요", AI: "AI가 읽었어요" });
+
+/** 서버가 보내는 안내 문장(화면에서 t()로 번역 — 여기 적어 두어야 번역 열쇠로 모인다) */
+export const IMPORT_TEXTS = [
+  tk("전체 시간이 적혀 있지 않아 순서에 적힌 시간을 더했어요"),
+  tk("요리 이름을 찾지 못했어요. 이름을 적어 주세요"),
+  tk("분량이 적혀 있지 않은 재료는 빈칸으로 뒀어요"),
+  tk("재료를 찾지 못했어요. '재료' 줄 아래에 한 줄에 하나씩 적으면 잘 읽어요"),
+  tk("만드는 순서를 찾지 못했어요. '1.' '2.'처럼 번호를 붙여 주세요"),
+  tk("사진은 가져오지 않아요. 원문 링크를 함께 저장해요"),
+] as const;
+
+/** 공유한 글("제목 https://…")에서 주소만 */
+const linkIn = (s: string) => s.match(/https?:\/\/[^\s<>"']+/)?.[0].replace(/[),.\]]+$/, "") ?? s.trim();
 
 type Photo = { file: File; url: string };
 type Phase =
@@ -229,7 +242,10 @@ export function ImportClient() {
       return runExtract(() => uploadExtractVideo(video.file, hint, (pct) => { if (!signal.aborted) setPhase({ kind: "running", uploadPct: pct }); }, signal));
     }
     if (tab === "URL" && isVideoLink(url)) return runExtract(() => api.myRecipes.extractLink({ url: url.trim(), dishHint: hint.trim() || undefined }));
-    const res = await imp.run(() => (tab === "URL" ? api.myRecipes.import({ url: url.trim() }) : api.myRecipes.import({ text: text.trim() })));
+    // 글 칸에 주소만 붙여 넣었으면 링크로 읽는다
+    const onlyLink = tab === "TEXT" && /^https?:\/\/\S+$/.test(text.trim());
+    if (onlyLink && isVideoLink(text.trim())) { setUrl(text.trim()); setTab("URL"); return runExtract(() => api.myRecipes.extractLink({ url: text.trim() }), { kind: "input" }, "URL"); }
+    const res = await imp.run(() => (tab === "URL" || onlyLink ? api.myRecipes.import({ url: onlyLink ? text.trim() : url.trim() }) : api.myRecipes.import({ text: text.trim() })));
     if (res) setPhase({ kind: "edit", draft: res.draft, plain: res });
   }
 
@@ -290,7 +306,7 @@ export function ImportClient() {
               </ResultCard>
             )}
             {phase.hints && <p className="mb-4 text-[13px] text-muted">{t("재료 아래 표시는 어디서 읽었는지예요. '추정'은 분량을 꼭 확인해 주세요. 고치면 표시가 사라져요.")}</p>}
-            <RecipeEditor initial={phase.draft} onSave={onSave} busy={save.busy} error={save.error} ingredientHints={phase.hints?.ingredients} stepHints={phase.hints?.steps} />
+            <RecipeEditor initial={phase.draft} onSave={onSave} busy={save.busy} error={save.error} ingredientHints={phase.hints?.ingredients} stepHints={phase.hints?.steps} leftover={phase.plain?.leftover} />
             <button type="button" onClick={restart} className="mt-3 min-h-12 w-full font-bold text-muted">{t("처음부터 다시")}</button>
           </div>
         ) : (
@@ -369,7 +385,7 @@ export function ImportClient() {
               {tab === "URL" && (
                 <>
                   <label className="block"><span className="mb-1 block text-[15px] font-bold">{t("레시피 · 영상 주소")}</span>
-                    <input className={inputCls} type="url" inputMode="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://" /></label>
+                    <input className={inputCls} type="url" inputMode="url" value={url} onChange={(e) => setUrl(e.target.value)} onPaste={(e) => { const v = e.clipboardData.getData("text"); if (/https?:\/\//.test(v)) { e.preventDefault(); setUrl(linkIn(v)); } }} placeholder="https://" /></label>
                   {videoLink && <HintInput value={hint} onChange={setHint} />}
                   <p className="text-[13px] text-muted">
                     {videoLink

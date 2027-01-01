@@ -61,6 +61,7 @@ export default function EditMyRecipe() {
   const [imported] = useState<ImportResult | null>(() => (id ? null : takePendingImport()));
   const existing = useAsync(() => api.recipes.get(Number(id)), [id], !!id);
   const [form, setForm] = useState<Form | null>(() => (id ? null : imported ? fromDraft(imported.draft) : blank));
+  const [rest, setRest] = useState<string[]>(imported?.leftover ?? []); // 어디에도 넣지 못한 줄
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   useEffect(() => {
@@ -110,8 +111,23 @@ export default function EditMyRecipe() {
             </Text>
             {imported.warnings.map((w) => (
               <Text key={w} variant="caption" color={p.muted}>
-                · {w}
+                · {t(w)}
               </Text>
+            ))}
+          </View>
+        ) : null}
+        {rest.length ? (
+          <View style={[styles.box, glass(p)]}>
+            <Text variant="bodyBold">{t("넣지 않은 줄 {n}개", { n: rest.length })}</Text>
+            <Text variant="caption" color={p.muted}>{t("재료인지 순서인지 알 수 없어 따로 뒀어요. 필요한 줄만 넣어 주세요. 그대로 두면 저장되지 않아요.")}</Text>
+            {rest.map((line, i) => (
+              <View key={`${i}-${line}`} style={{ gap: 6, marginTop: 8 }}>
+                <Text variant="body">{line}</Text>
+                <View style={{ flexDirection: "row", gap: 8 }}>
+                  <SecondaryButton label={t("재료에 넣기")} style={{ flex: 1 }} onPress={() => { set({ ingredients: [...form.ingredients, { name: line.slice(0, 80), household: "" }] }); setRest((xs) => xs.filter((_, n) => n !== i)); }} />
+                  <SecondaryButton label={t("순서에 넣기")} style={{ flex: 1 }} onPress={() => { set({ steps: [...form.steps, { text: line, timerMin: "" }] }); setRest((xs) => xs.filter((_, n) => n !== i)); }} />
+                </View>
+              </View>
             ))}
           </View>
         ) : null}

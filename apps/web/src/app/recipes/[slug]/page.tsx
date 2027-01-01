@@ -9,12 +9,15 @@ import { RecipeView } from "./RecipeView";
 
 export const dynamic = "force-dynamic";
 
+/** 내 레시피(나만 보기) 주소. 서버는 로그인을 몰라 404 를 받으므로, 브라우저가 내 계정으로 다시 불러온다 */
+const isMine = (slug: string) => /^my-\d+-[a-z0-9]+$/.test(slug);
+
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const [{ recipe }, { locale, st }] = await Promise.all([getRecipe(decodeURIComponent(slug)), serverI18n()]);
-  if (!recipe) return { title: st(tk("레시피")) };
+  if (!recipe) return { title: st(tk("레시피")), robots: isMine(decodeURIComponent(slug)) ? { index: false } : undefined };
   // 레시피 제목·요약은 사람이 쓴 글이라 그대로 두고, 요약이 없을 때 만드는 설명만 화면 언어로
   const description = recipe.summary || st(tk("{country} {title} 만드는 법을 한 단계씩 알려 줘요."), { country: serverCountryName(recipe.country, locale), title: recipe.title }).trim();
   return {
@@ -79,13 +82,14 @@ export default async function RecipePage({ params }: Props) {
   const { slug: raw } = await params;
   const slug = decodeURIComponent(raw);
   const res = await getRecipe(slug);
-  if (res.error === "notfound") notFound();
+  const mine = isMine(slug);
+  if (res.error === "notfound" && !mine) notFound();
   return (
     <>
       {res.recipe && !res.recipe.adultOnly && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(res.recipe) }} />
       )}
-      <RecipeView slug={slug} initial={res.recipe ?? null} initialError={res.error ?? null} />
+      <RecipeView slug={slug} initial={res.recipe ?? null} initialError={mine ? null : res.error ?? null} />
     </>
   );
 }

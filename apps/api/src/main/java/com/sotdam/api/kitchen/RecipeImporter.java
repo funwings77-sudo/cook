@@ -38,7 +38,10 @@ public class RecipeImporter {
     public record DraftStep(int order, String text, Integer timerSeconds) {}
     public record Draft(String title, String summary, Integer servings, Integer minutes, String category, String country, String course,
                         List<DraftIngredient> ingredients, List<DraftStep> steps, String coverUrl, String sourceUrl) {}
-    public record ImportResult(Draft draft, String source, String engine, List<String> warnings) {}
+    /** leftover: 이름 · 재료 · 순서 어디에도 넣지 못한 줄(버리지 않고 보여 준다) */
+    public record ImportResult(Draft draft, String source, String engine, List<String> warnings, List<String> leftover) {
+        public ImportResult(Draft draft, String source, String engine, List<String> warnings) { this(draft, source, engine, warnings, List.of()); }
+    }
 
     static final long MAX_BYTES = 2L * 1024 * 1024;
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).followRedirects(HttpClient.Redirect.NEVER).build();
@@ -78,11 +81,14 @@ public class RecipeImporter {
         }
         if (html == null) throw new ApiException(HttpStatus.UNPROCESSABLE_CONTENT, "FETCH_FAILED", "페이지를 불러오지 못했어요(이동이 너무 많아요)");
         Draft d = parseJsonLd(html, current.toString());
+        if (d == null || d.ingredients().isEmpty() || d.steps().isEmpty()) {
+            Draft md = parseMicrodata(html, current.toString());
+            if (md != null && (d == null || md.ingredients().size() + md.steps().size() > d.ingredients().size() + d.steps().size())) d = md;
+        }
         if (d == null) throw new ApiException(HttpStatus.UNPROCESSABLE_CONTENT, "NO_STRUCTURED_DATA",
                 "이 페이지에서 레시피 구조화 데이터를 찾지 못했어요. 레시피 글을 복사해서 '글 붙여넣기'로 가져와 주세요");
         List<String> warnings = new ArrayList<>(List.of("사진은 가져오지 않아요. 원문 링크를 함께 저장해요", "개인용으로만 저장돼요(공개·판매 불가)"));
-        if (d.ingredients().isEmpty()) warnings.add("재료를 찾지 못했어요. 직접 적어 주세요");
-        if (d.steps().isEmpty()) warnings.add("만드는 순서를 찾지 못했어요. 직접 적어 주세요");
+        addGaps(warnings, d.title(), d.ingredients(), d.steps());
         return new ImportResult(d, "URL", "STRUCTURED_DATA", warnings);
     }
 
@@ -97,13 +103,22 @@ public class RecipeImporter {
                 if (total > MAX_BYTES) throw new ApiException(HttpStatus.UNPROCESSABLE_CONTENT, "TOO_LARGE", "페이지가 너무 커요(2MB까지)");
                 out.write(buf, 0, n);
             }
-            Charset cs = StandardCharsets.UTF_8;
-            Matcher m = Pattern.compile("charset=([A-Za-z0-9_-]+)").matcher(res.headers().firstValue("Content-Type").orElse(""));
-            if (m.find()) try { cs = Charset.forName(m.group(1)); } catch (Exception ignored) {}
-            return out.toString(cs);
+            return decode(out.toByteArray(), res.headers().firstValue("Content-Type").orElse(""));
         } catch (IOException e) {
             throw new ApiException(HttpStatus.UNPROCESSABLE_CONTENT, "FETCH_FAILED", "페이지를 읽지 못했어요");
         }
+    }
+
+    private static final Pattern CHARSET = Pattern.compile("charset\\s*=\\s*[\"']?\\s*([A-Za-z0-9_-]+)", Pattern.CASE_INSENSITIVE);
+
+    /** 글자 집합: 응답 머리말 → 문서의 meta → UTF-8. 오래된 한국 사이트의 EUC-KR 도 읽는다 */
+    static String decode(byte[] body, String contentType) {
+        Matcher m = CHARSET.matcher(contentType);
+        boolean found = m.find();
+        if (!found) { m = CHARSET.matcher(new String(body, 0, Math.min(body.length, 4096), StandardCharsets.ISO_8859_1)); found = m.find(); }
+        Charset cs = StandardCharsets.UTF_8;
+        if (found) try { cs = Charset.forName(m.group(1).toLowerCase(Locale.ROOT).matches("euc-kr|ks_c_5601-1987|ksc5601") ? "MS949" : m.group(1)); } catch (Exception ignored) { /* 모르는 이름 — UTF-8 */ }
+        return new String(body, cs);
     }
 
     private static ApiException blocked() {
@@ -157,7 +172,10 @@ public class RecipeImporter {
         Matcher m = LD_JSON.matcher(html);
         while (m.find()) {
             JsonNode root;
-            try { root = Json.MAPPER.readTree(m.group(1).trim()); } catch (Exception e) { continue; }
+            String raw = m.group(1).trim().replaceFirst("^(?:<!--|//\\s*<!\\[CDATA\\[|<!\\[CDATA\\[)", "").replaceFirst("(?:-->|//\\s*]]>|]]>)$", "");
+            // 글 속 줄바꿈을 그대로 넣거나 끝에 쉼표를 남긴 페이지도 읽는다
+            try { root = Json.MAPPER.readTree(raw); }
+            catch (Exception e) { try { root = Json.MAPPER.readTree(raw.replaceAll("[\\x00-\\x1F]", " ").replaceAll(",\\s*([}\\]])", "$1")); } catch (Exception e2) { continue; } }
             JsonNode recipe = findRecipe(root, 0);
             if (recipe != null) return toDraft(recipe, sourceUrl);
         }
@@ -183,20 +201,20 @@ public class RecipeImporter {
     }
 
     private static Draft toDraft(JsonNode r, String sourceUrl) {
-        String title = clean(r.path("name").asText(""));
-        if (title.isBlank()) title = "가져온 레시피";
+        String title = oneLine(clean(r.path("name").asText(r.path("headline").asText(""))));
         String summary = clean(r.path("description").asText(""));
         if (summary.length() > 300) summary = summary.substring(0, 300);
         List<DraftIngredient> ings = new ArrayList<>();
         JsonNode list = r.has("recipeIngredient") ? r.get("recipeIngredient") : r.get("ingredients");
         if (list != null) {
-            if (list.isArray()) for (JsonNode x : list) { DraftIngredient i = parseIngredient(clean(x.asText(""))); if (i != null) ings.add(i); }
-            else for (String line : clean(list.asText("")).split("[\\n,]")) { DraftIngredient i = parseIngredient(line); if (i != null) ings.add(i); }
+            if (list.isArray()) for (JsonNode x : list) { DraftIngredient i = parseIngredient(oneLine(clean(x.isObject() ? x.path("name").asText("") : x.asText("")))); if (i != null) ings.add(i); }
+            else for (String line : clean(list.asText("")).split("\\n")) for (String one : RecipeTextParser.split(line)) { DraftIngredient i = parseIngredient(one); if (i != null) ings.add(i); }
         }
         List<String> texts = new ArrayList<>();
         collectInstructions(r.get("recipeInstructions"), texts, 0);
         List<DraftStep> steps = new ArrayList<>();
-        for (String t : texts) if (!t.isBlank() && steps.size() < 100) steps.add(new DraftStep(steps.size() + 1, t, timerOf(t)));
+        if (texts.size() == 1) texts = RecipeTextParser.steps(texts.get(0));
+        for (String t : texts) if (!t.isBlank() && steps.size() < MAX_ROWS) steps.add(new DraftStep(steps.size() + 1, t.length() > 1000 ? t.substring(0, 1000) : t, timerOf(t)));
         Integer minutes = isoMinutes(r.path("totalTime").asText(""));
         if (minutes == null) {
             Integer p = isoMinutes(r.path("prepTime").asText("")), c = isoMinutes(r.path("cookTime").asText(""));
@@ -212,7 +230,8 @@ public class RecipeImporter {
         if (n.isArray()) { for (JsonNode x : n) collectInstructions(x, out, depth + 1); return; }
         if (n.isObject()) {
             if (n.has("itemListElement")) { collectInstructions(n.get("itemListElement"), out, depth + 1); return; }
-            String t = clean(n.path("text").asText(n.path("name").asText("")));
+            String t = oneLine(clean(n.path("text").asText("")));
+            if (t.isBlank()) t = oneLine(clean(n.path("name").asText("")));
             if (!t.isBlank()) out.add(t);
             return;
         }
@@ -227,7 +246,7 @@ public class RecipeImporter {
         if (n == null || n.isNull()) return null;
         if (n.isArray()) { for (JsonNode x : n) { Integer v = firstInt(x); if (v != null) return v; } return null; }
         if (n.isNumber()) return n.asInt();
-        Matcher m = Pattern.compile("([0-9]+)").matcher(n.asText(""));
+        Matcher m = Pattern.compile("([0-9]{1,4})").matcher(n.asText(""));
         if (!m.find()) return null;
         int v = Integer.parseInt(m.group(1));
         return v >= 1 && v <= 100 ? v : null;
@@ -235,71 +254,103 @@ public class RecipeImporter {
 
     static Integer isoMinutes(String s) {
         if (s == null || s.isBlank()) return null;
-        Matcher m = Pattern.compile("^P(?:([0-9]+)D)?(?:T(?:([0-9]+)H)?(?:([0-9]+)M)?(?:([0-9]+)S)?)?$").matcher(s.trim().toUpperCase(Locale.ROOT));
-        if (!m.matches()) return null;
-        int d = m.group(1) == null ? 0 : Integer.parseInt(m.group(1)), h = m.group(2) == null ? 0 : Integer.parseInt(m.group(2));
-        int min = m.group(3) == null ? 0 : Integer.parseInt(m.group(3));
-        int total = d * 1440 + h * 60 + min;
-        return total == 0 ? null : total;
+        // P0Y0M0DT1H30M0.0S · PT90M · PT1.5H · "45 minutes"
+        Matcher m = Pattern.compile("^P(?:0+Y)?(?:0+M)?(?:0+W)?(?:([0-9]{1,3})D)?(?:T(?:([0-9]{1,4}(?:\\.[0-9]+)?)H)?(?:([0-9]{1,5}(?:\\.[0-9]+)?)M)?(?:[0-9.]+S)?)?$").matcher(s.trim().toUpperCase(Locale.ROOT));
+        if (!m.matches()) return RecipeTextParser.minutesIn(s);
+        double total = (m.group(1) == null ? 0 : Integer.parseInt(m.group(1)) * 1440) + (m.group(2) == null ? 0 : Double.parseDouble(m.group(2)) * 60)
+                + (m.group(3) == null ? 0 : Double.parseDouble(m.group(3)));
+        int v = (int) Math.round(total);
+        return v < 1 || v > 10_000 ? null : v;
+    }
+
+    private static String oneLine(String s) { return s.replaceAll("\\s*\\n\\s*", " ").trim(); }
+
+    // ───────── 마이크로데이터(itemprop) ─────────
+    private static final Pattern ITEM_RECIPE = Pattern.compile("<[a-z0-9]+[^>]*itemtype\\s*=\\s*[\"']?https?://schema\\.org/Recipe[\"'\\s>]", Pattern.CASE_INSENSITIVE);
+    private static final Pattern ITEMPROP = Pattern.compile("<([a-z0-9]+)([^>]*?\\sitemprop\\s*=\\s*[\"']?([A-Za-z ]+)[\"']?[^>]*)>", Pattern.CASE_INSENSITIVE);
+
+    /** JSON-LD 대신 HTML 에 schema.org 표시(itemprop)를 한 페이지. 표시가 없는 본문은 읽지 않는다 */
+    public static Draft parseMicrodata(String html, String sourceUrl) {
+        Matcher at = ITEM_RECIPE.matcher(html);
+        if (!at.find()) return null;
+        String h = html.substring(at.start());
+        String title = "", summary = "";
+        Integer servings = null, total = null, prep = null, cook = null;
+        List<DraftIngredient> ings = new ArrayList<>();
+        List<String> texts = new ArrayList<>();
+        Matcher m = ITEMPROP.matcher(h);
+        while (m.find()) {
+            String prop = m.group(3).trim(), attrs = m.group(2);
+            String value = attr(attrs, "content");
+            if (value == null) value = attr(attrs, "datetime");
+            if (value == null) value = inner(h, m.group(1), m.end());
+            switch (prop) {
+                case "name" -> { if (title.isBlank()) title = oneLine(clean(value)); }
+                case "description" -> { if (summary.isBlank()) summary = oneLine(clean(value)); }
+                case "recipeYield" -> { if (servings == null) servings = firstInt(Json.MAPPER.valueToTree(clean(value))); }
+                case "totalTime" -> total = isoMinutes(clean(value));
+                case "prepTime" -> prep = isoMinutes(clean(value));
+                case "cookTime" -> cook = isoMinutes(clean(value));
+                case "recipeIngredient", "ingredients" -> { DraftIngredient i = parseIngredient(oneLine(clean(value))); if (i != null && ings.size() < MAX_ROWS) ings.add(i); }
+                case "recipeInstructions" -> texts.addAll(RecipeTextParser.steps(clean(value.replaceAll("(?i)</(?:li|p|div)>", "\n"))));
+                default -> { }
+            }
+        }
+        if (ings.isEmpty() && texts.isEmpty()) return null;
+        List<DraftStep> steps = new ArrayList<>();
+        for (String t : texts) if (steps.size() < MAX_ROWS) steps.add(new DraftStep(steps.size() + 1, t.length() > 1000 ? t.substring(0, 1000) : t, timerOf(t)));
+        Integer minutes = total != null ? total : prep == null && cook == null ? null : Integer.valueOf((prep == null ? 0 : prep) + (cook == null ? 0 : cook));
+        if (title.length() > 160) title = title.substring(0, 160);
+        return new Draft(title, summary.isBlank() ? null : summary.length() > 300 ? summary.substring(0, 300) : summary, servings, minutes,
+                guessCategory(title, ings), null, guessCourse(title, ings), ings, steps, null, sourceUrl);
+    }
+
+    private static String attr(String attrs, String name) {
+        Matcher m = Pattern.compile("\\s" + name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)')", Pattern.CASE_INSENSITIVE).matcher(attrs);
+        return m.find() ? (m.group(1) != null ? m.group(1) : m.group(2)) : null;
+    }
+
+    /** 여는 태그 뒤부터 짝이 맞는 닫는 태그까지 */
+    private static String inner(String h, String tag, int from) {
+        Matcher m = Pattern.compile("<(/?)" + tag + "(?=[\\s>/])", Pattern.CASE_INSENSITIVE).matcher(h);
+        int depth = 1, limit = Math.min(h.length(), from + 60_000);
+        m.region(from, limit);
+        while (m.find()) { depth += m.group(1).isEmpty() ? 1 : -1; if (depth == 0) return h.substring(from, m.start()); }
+        return h.substring(from, Math.min(limit, from + 500));
     }
 
     /** 태그 제거 + 자주 쓰는 HTML 엔티티 풀기 */
     static String clean(String s) {
         if (s == null) return "";
         String t = s.replaceAll("(?i)<br\\s*/?>", "\n").replaceAll("<[^>]+>", " ");
-        t = t.replace("&nbsp;", " ").replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&#39;", "'").replace("&#x27;", "'");
-        Matcher m = Pattern.compile("&#([0-9]{2,6});").matcher(t);
-        StringBuilder sb = new StringBuilder();
-        while (m.find()) {
-            int cp = Integer.parseInt(m.group(1));
-            m.appendReplacement(sb, Matcher.quoteReplacement(Character.isValidCodePoint(cp) ? new String(Character.toChars(cp)) : ""));
-        }
-        m.appendTail(sb);
-        return sb.toString().replaceAll("[ \\t\\x0B\\f\\r]+", " ").replaceAll(" *\\n *", "\n").trim();
+        for (int i = 0; i < 2 && t.indexOf('&') >= 0; i++) t = org.springframework.web.util.HtmlUtils.htmlUnescape(t.replace("&apos;", "'").replace("&frasl;", "/")); // &amp;frac12; 처럼 두 번 싼 것도
+        t = t.replaceAll("<[^>]{1,200}>", " ");
+        return t.replace('\u00A0', ' ').replaceAll("[ \\t\\x0B\\f\\r]+", " ").replaceAll(" *\\n *", "\n").trim();
     }
 
-    // ───────── 분량 패턴 ─────────
-    private static final String UNITS = "밥숟가락|큰술|작은술|숟가락|티스푼|스푼|공기|컵|개|알|모|대|줌|꼬집|장|쪽|톨|마리|봉지|봉|팩|캔|병|조각|kg|g|ml|mL|L|l|cc|tbsp|tsp|cups|cup|oz|lb|T|t";
-    private static final Pattern GRAMS = Pattern.compile("([0-9]+(?:\\.[0-9]+)?)\\s*(kg|g|ml|mL|cc)(?![a-zA-Z])");
-    private static final Pattern AMOUNT_START = Pattern.compile("([0-9]|약간|적당량|조금|한\\s?줌|반\\s?(개|컵|큰술|모|대)|약\\s?[0-9])");
-    private static final Pattern LEADING_AMOUNT = Pattern.compile("^([0-9]+(?:[.,/][0-9]+)?(?:\\s*-\\s*[0-9]+)?\\s*(?:" + UNITS + ")?\\.?)\\s+(.+)$");
+    /** "밥 2공기", "밥: 2공기", "2 cups flour", "소금 약간" → 재료. 분량이 없으면 빈칸(지어내지 않는다) */
+    public static DraftIngredient parseIngredient(String raw) { return toIngredient(RecipeTextParser.item(raw)); }
 
-    /** "밥 2공기", "밥: 2공기", "2 cups flour", "소금 약간" → 재료 */
-    public static DraftIngredient parseIngredient(String raw) {
-        if (raw == null) return null;
-        String line = raw.replaceFirst("^\\s*[-*•·▪◦‣]+\\s*", "").replaceFirst("^\\s*[0-9]+[.)]\\s+(?=[가-힣a-zA-Z])", "").trim();
-        if (line.isEmpty() || line.length() > 200) return null;
-        String name, household;
-        String[] colon = line.split("\\s*[:：]\\s*|\\t+|\\s+-\\s+", 2);
-        if (colon.length == 2 && !colon[0].isBlank() && !colon[1].isBlank()) { name = colon[0].trim(); household = colon[1].trim(); }
-        else {
-            Matcher lead = LEADING_AMOUNT.matcher(line);
-            Matcher m = AMOUNT_START.matcher(line);
-            if (Character.isDigit(line.charAt(0)) && lead.matches()) { household = lead.group(1).trim(); name = lead.group(2).trim(); }
-            else if (m.find() && m.start() > 0) { name = line.substring(0, m.start()).trim(); household = line.substring(m.start()).trim(); }
-            else { name = line; household = ""; }
-        }
-        String note = null;
-        Matcher paren = Pattern.compile("\\(([^)]*)\\)").matcher(name);
-        if (paren.find()) { note = paren.group(1).trim(); name = name.replace(paren.group(0), "").trim(); }
-        if (name.isEmpty()) return null;
-        Double grams = null;
-        Matcher g = GRAMS.matcher(household);
-        if (g.find()) {
-            double v = Double.parseDouble(g.group(1));
-            grams = g.group(2).equals("kg") ? v * 1000 : v;
-        }
-        return new DraftIngredient(name.length() > 80 ? name.substring(0, 80) : name, household.isBlank() ? "적당량" : household, grams,
-                note == null || note.isBlank() ? null : note);
+    /** 분량 글에 적힌 무게(g · ml). 없으면 null */
+    public static Double gramsOf(String household) { return household == null ? null : RecipeTextParser.grams(household); }
+
+    private static DraftIngredient toIngredient(RecipeTextParser.Item i) {
+        return i == null ? null : new DraftIngredient(i.name(), i.amount(), RecipeTextParser.grams(i.amount()), i.note());
     }
+
+    private static final Pattern T_HOUR = Pattern.compile("([0-9]{1,3})\\s*시간(\\s*반)?|(한|두|세|네)\\s*시간(\\s*반)?");
+    private static final Pattern T_MIN = Pattern.compile("([0-9]{1,4})\\s*분(?!의|량|할|도|말)");
+    private static final Pattern T_SEC = Pattern.compile("([0-9]{1,4})\\s*초(?!기|록|밥|장)");
+    private static final Pattern T_EN_HOUR = Pattern.compile("([0-9]{1,3})\\s*(?:hours?|hrs?)\\b", Pattern.CASE_INSENSITIVE);
+    private static final Pattern T_EN_MIN = Pattern.compile("([0-9]{1,4})\\s*(?:minutes?|mins?)\\b", Pattern.CASE_INSENSITIVE);
 
     public static Integer timerOf(String text) {
-        Matcher h = Pattern.compile("([0-9]+)\\s*시간").matcher(text);
-        Matcher m = Pattern.compile("([0-9]+)\\s*분(?!의)").matcher(text);
-        Matcher s = Pattern.compile("([0-9]+)\\s*초").matcher(text);
-        Matcher en = Pattern.compile("([0-9]+)\\s*(minutes|minute|mins|min)\\b", Pattern.CASE_INSENSITIVE).matcher(text);
         int sec = 0;
-        if (h.find()) sec += Integer.parseInt(h.group(1)) * 3600;
+        Matcher h = T_HOUR.matcher(text), m = T_MIN.matcher(text), s = T_SEC.matcher(text), eh = T_EN_HOUR.matcher(text), en = T_EN_MIN.matcher(text);
+        if (h.find()) {
+            sec += (h.group(1) != null ? Integer.parseInt(h.group(1)) : "한두세네".indexOf(h.group(3)) + 1) * 3600;
+            if (h.group(2) != null || h.group(4) != null) sec += 1800;
+        } else if (eh.find()) sec += Integer.parseInt(eh.group(1)) * 3600;
         if (m.find()) sec += Integer.parseInt(m.group(1)) * 60;
         else if (en.find()) sec += Integer.parseInt(en.group(1)) * 60;
         if (s.find()) sec += Integer.parseInt(s.group(1));
@@ -320,76 +371,41 @@ public class RecipeImporter {
     }
 
     // ───────── TEXT ─────────
-    private static final Pattern ING_HEADER = Pattern.compile("^\\s*[\\[【<(#]*\\s*(재료|주재료|부재료|양념|양념장|소스|ingredients?)\\s*[\\]】>)]*\\s*(?:\\(([^)]*)\\))?\\s*[:：]?\\s*(.*)$",
-            Pattern.CASE_INSENSITIVE);
-    private static final Pattern STEP_HEADER = Pattern.compile("^\\s*[\\[【<(#]*\\s*(만드는\\s*법|만드는\\s*방법|조리\\s*법|조리\\s*순서|조리\\s*방법|요리\\s*순서|순서|방법|steps?|directions?|instructions?|method)\\s*[\\]】>)]*\\s*[:：]?\\s*$",
-            Pattern.CASE_INSENSITIVE);
-    private static final Pattern NUMBERED = Pattern.compile("^\\s*(?:(?:step\\s*)?[0-9]{1,2}\\s*[.)．:]|[\\u2460-\\u2473]|[0-9]{1,2}\\s+(?=[가-힣]))\\s*(.+)$", Pattern.CASE_INSENSITIVE);
+    /** 저장할 수 있는 재료 · 순서 수 */
+    static final int MAX_ROWS = 100;
 
     public ImportResult fromText(String text) {
         if (text == null || text.isBlank()) throw ApiException.invalid("레시피 글을 붙여 넣어 주세요");
         if (text.length() > 20_000) throw ApiException.invalid("글은 2만 자까지 가져올 수 있어요");
-        List<String> lines = text.replace("\r", "").lines().map(String::strip).toList();
-        String title = null;
+        RecipeTextParser.Parsed p = RecipeTextParser.parse(text);
+        List<String> leftover = new ArrayList<>(p.leftover());
         List<DraftIngredient> ings = new ArrayList<>();
-        List<String> stepTexts = new ArrayList<>();
-        List<String> header = new ArrayList<>();
-        String mode = "HEAD";
-        for (String line : lines) {
-            if (line.isEmpty()) continue;
-            Matcher ih = ING_HEADER.matcher(line);
-            if (ih.matches() && (ih.group(3) == null || ih.group(3).isBlank() || line.contains(":") || line.contains("："))) {
-                mode = "ING";
-                if (ih.group(2) != null) header.add(ih.group(2));
-                String rest = ih.group(3);
-                if (rest != null && !rest.isBlank()) for (String part : rest.split("[,，]")) { DraftIngredient d = parseIngredient(part); if (d != null) ings.add(d); }
-                continue;
-            }
-            if (STEP_HEADER.matcher(line).matches()) { mode = "STEP"; continue; }
-            if (title == null) { title = line.replaceFirst("^#+\\s*", "").trim(); continue; }
-            Matcher num = NUMBERED.matcher(line);
-            switch (mode) {
-                case "ING" -> {
-                    if (num.matches() && !AMOUNT_START.matcher(num.group(1)).lookingAt() && stepLike(num.group(1))) { mode = "STEP"; stepTexts.add(num.group(1).trim()); }
-                    else for (String part : line.split("[,，]")) { DraftIngredient d = parseIngredient(part); if (d != null) ings.add(d); }
-                }
-                case "STEP" -> stepTexts.add(num.matches() ? num.group(1).trim() : line.replaceFirst("^[-*•]\\s*", ""));
-                default -> {
-                    if (num.matches() && stepLike(num.group(1))) stepTexts.add(num.group(1).trim());
-                    else if (AMOUNT_START.matcher(line).find() && line.length() < 60 && !line.endsWith("요.") && !line.endsWith("다.")) {
-                        if (Pattern.compile("[0-9]+\\s*인분|[0-9]+\\s*분\\s*(?:소요|걸려|완성)?$|조리\\s*시간").matcher(line).find() && ings.isEmpty()) header.add(line);
-                        else for (String part : line.split("[,，]")) { DraftIngredient d = parseIngredient(part); if (d != null) ings.add(d); }
-                    } else header.add(line);
-                }
-            }
-        }
-        if (title == null) throw ApiException.invalid("레시피 글을 붙여 넣어 주세요");
-        String head = String.join(" ", header) + " " + title;
-        Integer servings = null, minutes = null;
-        Matcher sv = Pattern.compile("([0-9]+)\\s*인분").matcher(text);
-        if (sv.find()) servings = Math.min(50, Math.max(1, Integer.parseInt(sv.group(1))));
-        Matcher hm = Pattern.compile("([0-9]+)\\s*시간(?:\\s*([0-9]+)\\s*분)?").matcher(head);
-        Matcher mm = Pattern.compile("([0-9]+)\\s*분").matcher(head);
-        if (hm.find()) minutes = Integer.parseInt(hm.group(1)) * 60 + (hm.group(2) == null ? 0 : Integer.parseInt(hm.group(2)));
-        else if (mm.find()) minutes = Integer.parseInt(mm.group(1));
-        if (minutes == null) {
-            int sum = 0;
-            for (String s : stepTexts) { Integer t = timerOf(s); if (t != null) sum += t / 60; }
-            if (sum > 0) minutes = sum;
+        for (RecipeTextParser.Item i : p.items()) {
+            if (ings.size() < MAX_ROWS) ings.add(toIngredient(i)); else leftover.add((i.name() + " " + i.amount()).strip());
         }
         List<DraftStep> steps = new ArrayList<>();
-        for (String s : stepTexts) if (steps.size() < 100) steps.add(new DraftStep(steps.size() + 1, s.length() > 1000 ? s.substring(0, 1000) : s, timerOf(s)));
-        String summary = header.stream().filter(h -> !Pattern.compile("[0-9]+\\s*(인분|분|시간)").matcher(h).find()).findFirst().orElse(null);
-        List<String> warnings = new ArrayList<>(List.of("개인용으로만 저장돼요(공개·판매 불가)"));
-        if (ings.isEmpty()) warnings.add("재료를 찾지 못했어요. '재료' 줄 아래에 한 줄에 하나씩 적으면 잘 읽어요");
-        if (steps.isEmpty()) warnings.add("만드는 순서를 찾지 못했어요. '1.' '2.'처럼 번호를 붙여 주세요");
-        if (title.length() > 160) title = title.substring(0, 160);
-        return new ImportResult(new Draft(title, summary == null || summary.length() > 300 ? null : summary, servings, minutes,
-                guessCategory(title, ings), null, guessCourse(title, ings), ings.size() > 100 ? ings.subList(0, 100) : ings, steps, null, null), "TEXT", "RULES", warnings);
+        for (String s : p.steps()) {
+            if (steps.size() < MAX_ROWS) steps.add(new DraftStep(steps.size() + 1, s.length() > 1000 ? s.substring(0, 1000) : s, timerOf(s))); else leftover.add(s);
+            if (s.length() > 1000) leftover.add(s.substring(1000));
+        }
+        List<String> warnings = new ArrayList<>();
+        warnings.add("개인용으로만 저장돼요(공개·판매 불가)");
+        Integer minutes = p.minutes();
+        if (minutes == null) {
+            int sum = 0;
+            for (DraftStep s : steps) if (s.timerSeconds() != null) sum += s.timerSeconds() / 60;
+            if (sum > 0 && sum <= 10_000) { minutes = sum; warnings.add("전체 시간이 적혀 있지 않아 순서에 적힌 시간을 더했어요"); }
+        }
+        addGaps(warnings, p.title(), ings, steps);
+        return new ImportResult(new Draft(p.title(), p.summary(), p.servings(), minutes, guessCategory(p.title(), ings), null, guessCourse(p.title(), ings),
+                ings, steps, null, null), "TEXT", "RULES", warnings, leftover);
     }
 
-    /** "1. 대파를 썰어요"처럼 문장이면 순서, "1. 밥 2공기"처럼 짧은 재료 줄이면 아님 */
-    private static boolean stepLike(String s) {
-        return s.length() >= 12 || s.endsWith("요") || s.endsWith("요.") || s.endsWith("다.") || s.endsWith("다") || s.matches("(?i).*\\b(add|mix|bake|cook|stir|heat|boil)\\b.*");
+    /** 비어 있는 곳을 알려 준다 */
+    private static void addGaps(List<String> warnings, String title, List<DraftIngredient> ings, List<DraftStep> steps) {
+        if (title.isBlank()) warnings.add("요리 이름을 찾지 못했어요. 이름을 적어 주세요");
+        if (ings.isEmpty()) warnings.add("재료를 찾지 못했어요. '재료' 줄 아래에 한 줄에 하나씩 적으면 잘 읽어요");
+        else if (ings.stream().anyMatch(i -> i.household().isBlank())) warnings.add("분량이 적혀 있지 않은 재료는 빈칸으로 뒀어요");
+        if (steps.isEmpty()) warnings.add("만드는 순서를 찾지 못했어요. '1.' '2.'처럼 번호를 붙여 주세요");
     }
 }

@@ -117,7 +117,7 @@ export interface RecipeDraft {
   ingredients: Ingredient[]; steps: Pick<Step, "order" | "text" | "timerSeconds">[];
   coverUrl?: string; sourceUrl?: string;
 }
-export interface ImportResult { draft: RecipeDraft; source: "URL" | "TEXT" | "IMAGE"; engine: "STRUCTURED_DATA" | "RULES" | "AI"; warnings: string[] }
+export interface ImportResult { draft: RecipeDraft; source: "URL" | "TEXT" | "IMAGE"; engine: "STRUCTURED_DATA" | "RULES" | "AI"; warnings: string[]; /** 이름 · 재료 · 순서 어디에도 넣지 못한 줄 */ leftover?: string[] }
 export interface ImportRequest { url?: string; text?: string; imageUploadId?: string }
 
 // ───────── 사진 · 영상 · 영상 링크로 레시피 추출(AI · 작업으로 돌고 진행 상황을 묻는다) ─────────
