@@ -409,6 +409,12 @@ function CookMode({ r }: { r: RecipeDetail }) {
                 <Text variant="caption" color={color.cookMuted} style={{ marginTop: space.unit }}>{langNote}</Text>
               ) : null}
             </FadeIn>
+            {/* 원문 레시피는 재료 사전으로 알레르기를 확인하지 못한다 — 재료를 꺼내는 첫 화면에서 알린다 */}
+            {raw && step === 0 ? (
+              <View style={styles.needs}>
+                <Text variant="bodyBold" color={color.cookText}>{t("알레르기 재료를 확인하지 못했어요. 재료를 꼭 직접 확인해 주세요.")}</Text>
+              </View>
+            ) : null}
 
             {scene ? <StepFacts scene={scene} korean={uiLang === "ko"} /> : null}
             {card.kind === "STEP" ? (

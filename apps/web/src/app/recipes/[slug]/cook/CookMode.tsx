@@ -343,6 +343,8 @@ function CookSession({ recipe: r, onReload }: { recipe: RecipeDetail; onReload: 
             </p>
           )}
           {langNote && !r.locked && card.kind === "STEP" && <p className="mt-2 text-[13px] text-cook-muted">{langNote}</p>}
+          {/* 원문 레시피는 재료 사전으로 알레르기를 확인하지 못한다 — 재료를 꺼내는 첫 화면에서 알린다 */}
+          {raw && idx === 0 && <p role="note" className="mt-4 rounded-[14px] bg-cook-card px-4 py-3 text-[15px] font-semibold leading-relaxed">{t("알레르기 재료를 확인하지 못했어요. 재료를 꼭 직접 확인해 주세요.")}</p>}
 
           {scene && <StepFacts scene={scene} korean={uiLang === "ko"} className="mt-4" />}
           {card.kind === "STEP" ? (
