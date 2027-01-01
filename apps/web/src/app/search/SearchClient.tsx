@@ -15,7 +15,7 @@ import { CardGridSkeleton, EmptyState, ErrorState } from "@/components/states";
 import { FeedGrid } from "@/components/FeedGrid";
 import { CountryRegionSheet } from "@/components/CountryRegionSheet";
 import { SearchBox, rememberPick } from "@/components/SearchBox";
-import { ChevronRight, ClockIcon, FilterIcon, FridgeIcon, GridIcon, ListIcon, MinusIcon, PlusIcon, SearchIcon, SparkleIcon, XIcon } from "@/components/Icons";
+import { ChevronRight, ClockIcon, FilterIcon, GridIcon, ListIcon, MinusIcon, PlusIcon, SearchIcon, SparkleIcon, XIcon } from "@/components/Icons";
 import { ALLERGENS, COOKING_METHODS, COURSES, DIETS, KCAL_LIMITS, MAIN_COURSES, allergenLabel, cookingMethodLabel, courseLabel, dietLabel, recipeSourceLabel } from "@/lib/labels";
 import { EstimateTag } from "@/components/v3ui";
 import { won } from "@sotdam/shared";
@@ -197,10 +197,7 @@ export function SearchClient() {
         <ChevronRight size={20} className="shrink-0 text-faint" />
       </Link>
 
-      <div className="mt-2 grid grid-cols-4 gap-2">
-        <Link href="/kitchen/cook-now" className="glass flex min-h-24 flex-col items-center justify-center gap-2 rounded-[18px] border p-2 text-center text-[15px] font-bold">
-          <FridgeIcon size={28} className="text-sage" />{t("가진 재료로")}
-        </Link>
+      <div className="mt-2 grid grid-cols-3 gap-2">
         <BigTile on={mode === "country"} onClick={() => pickMode("country")} icon={<span className="text-2xl" aria-hidden>🌏</span>} label={t("나라로")} />
         <BigTile on={mode === "time"} onClick={() => pickMode("time")} icon={<ClockIcon size={28} />} label={t("시간으로")} />
         <BigTile on={mode === "theme"} onClick={() => pickMode("theme")} icon={<span className="text-2xl" aria-hidden>🏷️</span>} label={t("테마로")} />

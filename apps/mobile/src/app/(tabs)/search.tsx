@@ -221,7 +221,6 @@ export default function Search() {
         <Ionicons name="chevron-forward" size={18} color={p.muted} />
       </Pressable>
       <View style={styles.tiles}>
-        <BigTile icon="snow-outline" label={t("가진 재료로")} on={false} onPress={() => router.navigate("/fridge")} />
         <BigTile icon="earth-outline" label={t("나라로")} on={mode === "country"} onPress={() => setMode(mode === "country" ? null : "country")} />
         <BigTile icon="time-outline" label={t("시간으로")} on={mode === "time"} onPress={() => setMode(mode === "time" ? null : "time")} />
         <BigTile icon="pricetags-outline" label={t("테마로")} on={mode === "theme"} onPress={() => setMode(mode === "theme" ? null : "theme")} />
