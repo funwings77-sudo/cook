@@ -5,14 +5,9 @@ import com.sotdam.api.common.ApiException;
 import com.sotdam.api.common.Chosung;
 import com.sotdam.api.user.User;
 import com.sotdam.api.user.UserRepository;
-import jakarta.persistence.criteria.Predicate;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
-import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -100,84 +95,82 @@ public class RecipeService {
         List<String> pantry = q.have() != null && !q.have().isEmpty() ? q.have() : (viewer == null ? List.of() : viewer.getPantry());
         List<Long> locIds = q.q() == null || Chosung.isChosungQuery(q.q().replace(" ", "")) ? List.of() : localizedTitleIds(q.q());
 
-        Specification<Recipe> spec = (root, cq, cb) -> {
-            List<Predicate> ps = new ArrayList<>();
-            ps.add(cb.equal(root.get("status"), "PUBLISHED"));
-            if (!adult) ps.add(cb.isFalse(root.get("adultOnly")));
-            if (q.category() != null) ps.add(cb.equal(root.get("category"), q.category()));
-            if (q.country() != null) ps.add(cb.equal(root.get("country"), q.country().toUpperCase()));
-            if (q.level() != null) ps.add(cb.equal(root.get("difficulty"), q.level()));
-            if (q.maxMinutes() != null) ps.add(cb.le(root.get("totalMinutes"), q.maxMinutes()));
-            if (q.q() != null && !q.q().isBlank()) {
-                String k = q.q().replace(" ", "");
-                if (Chosung.isChosungQuery(k)) ps.add(cb.like(root.get("titleChosung"), "%" + k + "%"));
-                else {
-                    // 한국어 제목 · 재료 이름 · (다국어 별칭이 맞는) 재료 · 화면 언어 번역 제목
-                    List<Predicate> any = new ArrayList<>();
-                    any.add(cb.like(cb.function("replace", String.class, root.get("title"), cb.literal(" "), cb.literal("")), "%" + k + "%"));
-                    any.add(cb.like(root.get("ingredientNames"), "%" + k.toLowerCase() + "%"));
-                    if (aliasSlug != null) any.add(cb.like(root.get("ingredientSlugs"), "%|" + aliasSlug + "|%"));
-                    if (!locIds.isEmpty()) any.add(root.get("id").in(locIds));
-                    ps.add(cb.or(any.toArray(Predicate[]::new)));
-                }
-            }
-            // 번역하지 않은 원문 레시피는 재료를 확인하지 못한다: 못 먹는 재료·뺄 재료·알레르기를 고르면 보여 주지 않는다
-            if (!avoid.isEmpty() || f != null && (any(f.exclude()) || any(f.allergenFree()) || any(f.diets()))) ps.add(cb.isNull(root.get("textLanguage")));
-            for (String a : avoid) ps.add(cb.notLike(root.get("ingredientNames"), "%" + a.toLowerCase() + "%"));
-            if (f != null) {
-                if (f.exclude() != null) for (String x : f.exclude()) {
-                    if (x == null || x.isBlank()) continue;
-                    ps.add(cb.notLike(root.get("ingredientNames"), "%" + x.trim().toLowerCase() + "%"));
-                    String slug = ingredientDict == null ? null : ingredientDict.matchSlug(x);
-                    if (slug != null) ps.add(cb.notLike(root.get("ingredientSlugs"), "%|" + slug + "|%"));
-                }
-                if (f.diets() != null) for (String d : f.diets()) if (d != null && !d.isBlank()) ps.add(cb.like(root.get("diets"), "%|" + d.trim() + "|%"));
-                if (f.allergenFree() != null) for (String a : f.allergenFree())
-                    if (a != null && !a.isBlank()) ps.add(cb.notLike(root.get("allergens"), "%|" + a.trim() + "|%"));
-                if (f.maxCostKrw() != null) ps.add(cb.le(root.get("costPerServingKrw"), f.maxCostKrw()));
-                if (f.course() != null && !f.course().isBlank()) ps.add(cb.equal(root.get("course"), f.course().trim().toUpperCase()));
-                // v4(S1): 향토 지역 · 협찬 레시피 빼기(sponsored=false)
-                // 지역은 쉼표로 여러 개(같은 나라 안 다중 선택) — 하나라도 맞으면 보인다
-                if (f.region() != null && !f.region().isBlank()) {
-                    List<String> rs = java.util.Arrays.stream(f.region().split(",")).map(String::trim).filter(s -> !s.isEmpty()).distinct().limit(30).toList();
-                    if (rs.size() == 1) ps.add(cb.equal(root.get("region"), rs.get(0)));
-                    else if (!rs.isEmpty()) ps.add(root.get("region").in(rs));
-                }
-                if (Boolean.FALSE.equals(f.sponsored())) ps.add(cb.isNull(root.get("sponsorBriefId")));
-                if (Boolean.TRUE.equals(f.sponsored())) ps.add(cb.isNotNull(root.get("sponsorBriefId")));
-                // v6: 조리법 · 열량 상한(공식 열량, 없으면 추정 1인분 열량 — 모르는 레시피는 빠진다) · 출처
-                if (f.cookingMethod() != null && !f.cookingMethod().isBlank()) ps.add(cb.equal(root.get("cookingMethod"), f.cookingMethod().trim().toUpperCase()));
-                if (f.maxKcal() != null) ps.add(cb.le(root.get("kcalPerServing"), f.maxKcal()));
-                if ("PUBLIC".equalsIgnoreCase(f.source())) ps.add(cb.isNotNull(root.get("sourceKind")));
-                if ("CREATOR".equalsIgnoreCase(f.source())) ps.add(cb.isNull(root.get("sourceKind")));
-                if (Boolean.TRUE.equals(f.stepPhotos())) ps.add(cb.isTrue(root.get("stepPhotos")));
-                if (f.theme() != null && !f.theme().isBlank()) ps.add(cb.like(root.get("themes"), "%|" + f.theme().trim().toUpperCase() + "|%"));
-            }
-            return cb.and(ps.toArray(Predicate[]::new));
-        };
-
         int size = Math.min(Math.max(q.size(), 1), 50);
         boolean byHave = q.have() != null && !q.have().isEmpty();
-        Sort sort = switch (q.sort() == null ? "VERIFIED" : q.sort()) {
-            case "POPULAR" -> Sort.by(Sort.Order.desc("cookCount"), Sort.Order.desc("id"));
-            case "NEW" -> Sort.by(Sort.Order.desc("publishedAt"), Sort.Order.desc("id"));
-            // v6 열량 낮은 순: 1인분 열량을 모르는 레시피는 뒤로
-            case "KCAL_ASC" -> Sort.by(Sort.Order.asc("kcalPerServing").nullsLast(), Sort.Order.desc("id"));
-            default -> Sort.by(Sort.Order.desc("verified"), Sort.Order.desc("ratingSum"), Sort.Order.desc("id"));
-        };
-        // 사진 있는 레시피를 먼저(같은 순서 기준 안에서). 사진 없는 공개 레시피는 그림 표지로 뒤에 나온다
-        sort = Sort.by(Sort.Order.desc("hasCover")).and(sort);
+        // 거르기 · 정렬은 메모리 색인으로 하고 보여 줄 것만 DB 에서 읽는다 — 2만 개를 DB 에서 통째로 정렬하면 서버에서 수십 초가 걸린다
+        var match = matcher(q, f, adult, avoid, aliasSlug, java.util.Set.copyOf(locIds));
+        List<RecipeIndex.Row> found = index.published().stream()
+                .filter(r -> !byHave || !r.untranslated()) // 원문 레시피는 가진 재료와 견줄 수 없다
+                .filter(match).sorted(order(q.sort())).toList();
         if (byHave) {
             // 가진 재료 검색: 후보를 넉넉히 가져와 "가진 재료 수"로 다시 정렬
-            List<RecipeDtos.RecipeCard> all = recipes.findAll(spec, sort).stream().map(r -> mapper.card(r, pantry, people))
+            List<RecipeDtos.RecipeCard> all = index.load(recipes, found.stream().map(RecipeIndex.Row::id).toList()).stream().map(r -> mapper.card(r, pantry, people))
                     .filter(c -> c.haveCount() != null && c.haveCount() > 0)
                     .sorted(Comparator.comparing((RecipeDtos.RecipeCard c) -> (double) c.haveCount() / Math.max(1, c.totalIngredients())).reversed())
                     .toList();
             int from = Math.min(q.page() * size, all.size());
             return new PageResult<>(all.subList(from, Math.min(from + size, all.size())), q.page(), size, all.size());
         }
-        Page<Recipe> page = recipes.findAll(spec, PageRequest.of(Math.max(q.page(), 0), size, sort));
-        return new PageResult<>(page.map(r -> mapper.card(r, pantry, people)).getContent(), q.page(), size, page.getTotalElements());
+        List<Long> ids = found.stream().skip((long) Math.max(q.page(), 0) * size).limit(size).map(RecipeIndex.Row::id).toList();
+        return new PageResult<>(index.load(recipes, ids).stream().map(r -> mapper.card(r, pantry, people)).toList(), q.page(), size, found.size());
+    }
+
+    /** 찾기 조건 → 색인 한 줄이 맞는지 */
+    private java.util.function.Predicate<RecipeIndex.Row> matcher(Query q, Filters f, boolean adult, List<String> avoid, String aliasSlug, java.util.Set<Long> locIds) {
+        List<java.util.function.Predicate<RecipeIndex.Row>> ps = new ArrayList<>();
+        if (!adult) ps.add(r -> !r.adultOnly());
+        if (q.category() != null) ps.add(r -> q.category().equals(r.category()));
+        if (q.country() != null) { String c = q.country().toUpperCase(); ps.add(r -> c.equals(r.country())); }
+        if (q.level() != null) ps.add(r -> q.level().equals(r.difficulty()));
+        if (q.maxMinutes() != null) ps.add(r -> r.totalMinutes() <= q.maxMinutes());
+        if (q.q() != null && !q.q().isBlank()) {
+            String k = q.q().replace(" ", "").toLowerCase();
+            if (Chosung.isChosungQuery(k)) ps.add(r -> r.titleChosung().contains(k));
+            // 제목(대소문자 구별 없이) · 재료 이름 · (다국어 별칭이 맞는) 재료 · 화면 언어 번역 제목
+            else ps.add(r -> r.title().replace(" ", "").toLowerCase().contains(k) || r.ingredientNames().contains(k)
+                    || aliasSlug != null && r.ingredientSlugs().contains("|" + aliasSlug + "|") || locIds.contains(r.id()));
+        }
+        // 번역하지 않은 원문 레시피는 재료를 확인하지 못한다: 못 먹는 재료·뺄 재료·알레르기를 고르면 보여 주지 않는다
+        if (!avoid.isEmpty() || f != null && (any(f.exclude()) || any(f.allergenFree()) || any(f.diets()))) ps.add(r -> !r.untranslated());
+        for (String a : avoid) { String x = a.toLowerCase(); ps.add(r -> !r.ingredientNames().contains(x)); }
+        if (f == null) return r -> ps.stream().allMatch(p -> p.test(r));
+        if (f.exclude() != null) for (String x : f.exclude()) {
+            if (x == null || x.isBlank()) continue;
+            String name = x.trim().toLowerCase(), slug = ingredientDict == null ? null : ingredientDict.matchSlug(x);
+            ps.add(r -> !r.ingredientNames().contains(name) && (slug == null || !r.ingredientSlugs().contains("|" + slug + "|")));
+        }
+        if (f.diets() != null) for (String d : f.diets()) if (d != null && !d.isBlank()) { String x = "|" + d.trim() + "|"; ps.add(r -> r.diets().contains(x)); }
+        if (f.allergenFree() != null) for (String a : f.allergenFree()) if (a != null && !a.isBlank()) { String x = "|" + a.trim() + "|"; ps.add(r -> !r.allergens().contains(x)); }
+        if (f.maxCostKrw() != null) ps.add(r -> r.costPerServingKrw() != null && r.costPerServingKrw() <= f.maxCostKrw());
+        if (f.course() != null && !f.course().isBlank()) { String x = f.course().trim().toUpperCase(); ps.add(r -> x.equals(r.course())); }
+        // v4(S1): 향토 지역 · 협찬 레시피 빼기(sponsored=false)
+        // 지역은 쉼표로 여러 개(같은 나라 안 다중 선택) — 하나라도 맞으면 보인다
+        if (f.region() != null && !f.region().isBlank()) {
+            List<String> rs = java.util.Arrays.stream(f.region().split(",")).map(String::trim).filter(s -> !s.isEmpty()).distinct().limit(30).toList();
+            if (!rs.isEmpty()) ps.add(r -> r.region() != null && rs.contains(r.region()));
+        }
+        if (f.sponsored() != null) ps.add(r -> f.sponsored() == (r.sponsorBriefId() != null));
+        // v6: 조리법 · 열량 상한(공식 열량, 없으면 추정 1인분 열량 — 모르는 레시피는 빠진다) · 출처
+        if (f.cookingMethod() != null && !f.cookingMethod().isBlank()) { String x = f.cookingMethod().trim().toUpperCase(); ps.add(r -> x.equals(r.cookingMethod())); }
+        if (f.maxKcal() != null) ps.add(r -> r.kcalPerServing() != null && r.kcalPerServing() <= f.maxKcal());
+        if ("PUBLIC".equalsIgnoreCase(f.source())) ps.add(r -> r.sourceKind() != null);
+        if ("CREATOR".equalsIgnoreCase(f.source())) ps.add(r -> r.sourceKind() == null);
+        if (Boolean.TRUE.equals(f.stepPhotos())) ps.add(RecipeIndex.Row::stepPhotos);
+        if (f.theme() != null && !f.theme().isBlank()) { String x = "|" + f.theme().trim().toUpperCase() + "|"; ps.add(r -> r.themes().contains(x)); }
+        return r -> ps.stream().allMatch(p -> p.test(r));
+    }
+
+    /** 사진 있는 레시피를 먼저(같은 순서 기준 안에서). 사진 없는 공개 레시피는 그림 표지로 뒤에 나온다 */
+    private static Comparator<RecipeIndex.Row> order(String sort) {
+        Comparator<RecipeIndex.Row> newest = Comparator.comparingLong(RecipeIndex.Row::id).reversed();
+        Comparator<RecipeIndex.Row> by = switch (sort == null ? "VERIFIED" : sort) {
+            case "POPULAR" -> Comparator.comparingInt(RecipeIndex.Row::cookCount).reversed();
+            case "NEW" -> Comparator.comparing(RecipeIndex.Row::publishedAt, Comparator.nullsLast(Comparator.<java.time.Instant>naturalOrder())).reversed();
+            // v6 열량 낮은 순: 1인분 열량을 모르는 레시피는 뒤로
+            case "KCAL_ASC" -> Comparator.comparing(RecipeIndex.Row::kcalPerServing, Comparator.nullsLast(Comparator.<Integer>naturalOrder()));
+            default -> Comparator.comparing(RecipeIndex.Row::verified).reversed().thenComparing(Comparator.comparingLong(RecipeIndex.Row::ratingSum).reversed());
+        };
+        return Comparator.comparingInt(RecipeIndex.Row::hasCover).reversed().thenComparing(by).thenComparing(newest);
     }
 
     public Recipe load(String idOrSlug) {

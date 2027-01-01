@@ -19,7 +19,7 @@ import org.springframework.boot.test.context.SpringBootTest;
  */
 @EnabledIfSystemProperty(named = "sotdam.perf", matches = "true")
 @SpringBootTest(properties = {
-        "spring.datasource.url=jdbc:h2:mem:v6perf;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;NON_KEYWORDS=VALUE,MONTH,DAY,YEAR,KEY",
+        "spring.datasource.url=jdbc:h2:file:./target/v6perf/${random.uuid};MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;NON_KEYWORDS=VALUE,MONTH,DAY,YEAR,KEY",
         "sotdam.storage.dir=target/test-uploads-v6perf",
         "sotdam.import.public-recipes=true"})
 class V6PublicImportPerfTest {
@@ -27,6 +27,20 @@ class V6PublicImportPerfTest {
     @Autowired PublicRecipeImporter importer;
     @Autowired RecipeRepository recipes;
     @Autowired CookableService cookable;
+
+    @Autowired com.sotdam.api.recipe.RecipeService service;
+
+    /** 운영처럼 파일 DB · 작은 힙에서 목록이 빨라야 한다(레시피를 통째로 정렬하면 수십 초) */
+    @Test
+    void 목록_시간() {
+        for (int round = 0; round < 3; round++) for (String[] c : new String[][] {{"VERIFIED", null, null}, {"NEW", null, null}, {"VERIFIED", "ZZ", null}, {"VERIFIED", null, "김치"}}) {
+            long a = System.nanoTime();
+            var page = service.search(new com.sotdam.api.recipe.RecipeService.Query(c[2], null, c[1], null, null, null, c[0], 0, 24), null);
+            long ms = (System.nanoTime() - a) / 1_000_000;
+            System.out.println("v6 list " + round + " " + String.join("/", c[0], String.valueOf(c[1]), String.valueOf(c[2])) + " " + ms + "ms total " + page.total());
+            if (round > 0) assertThat(ms).isLessThan(1_500);
+        }
+    }
 
     static PantryDtos.PantryEntry e(String n) { return new PantryDtos.PantryEntry(n, null, null, null, null, null); }
 

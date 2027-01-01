@@ -1434,6 +1434,8 @@ def main() -> int:
             s["kept"] = left.get(key, 0)
             if gone > 0:  # WIKIBOOKS 는 나라별 문서에서 온 것도 세므로 음수가 될 수 있다
                 s["skipped"]["THIRD_PARTY_RIGHTS"] = gone
+    import countries
+    countries.apply(recipes)
     doc["recipes"] = recipes
     head = {k: v for k, v in doc.items() if k != "recipes"}
     body = json.dumps(head, ensure_ascii=False, indent=1)[:-2]

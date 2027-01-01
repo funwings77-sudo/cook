@@ -22,6 +22,7 @@ from collections import OrderedDict
 from xml.etree import ElementTree as E
 
 import prepare_public_recipes as P
+import countries
 import rights
 
 # 언어 → (이름공간, 제목 앞부분)
@@ -69,9 +70,11 @@ HAZARD = re.compile(  # 독버섯(금빛송이) · 쓴아몬드(향료는 괜찮
     r"|(?<!aroma d')(?<!extrait d')(?<!extrait d’)amandes? am[èe]res?\b(?!\))|gorzki\w+ migda|migda\w+ gorzki|(?<!essenza di )mandorle amare|amêndoas? amargas?|almendras? amargas?|горьк\w+ миндал|bittere mandeln|bittermandeln\b|bittermandler|bittere amandelen"
     r"|tatarak|kalmuswurzel|корень аира|folhas de losna|siemi\w+ konopn|hanfsamen|graines? de chanvre|鯨|クジラ|くじら", re.I)
 # 2026-12-28 에 위험해서 뺀 폴란드어 레시피(open_more.json 의 droppedIds)와 같은 글: 야생 버섯 · 씨와 꽃의 독 · 상온 기름 절임 · 덜 익힘
+# 읽어 보고 뺀 것: 집에서 만드는 표백제 · 장난으로 망가뜨린 글 · 개고기(국내 개 식용 금지)
+READ_OUT = {"ptwb-8332": "NOT_FOOD", "viwb-109054": "VANDALISM", "idwb-23390": "UNSAFE"}
 UNSAFE_IDS = {"plwb-" + x for x in "1440 2765 7773 7774 14306 15409 15765 16577 16851 17824 18065 18423 18665 18794 19090 19265 21698 21701 31418 31889".split()}
 NOT_FOOD = re.compile(
-    r"detergent|sabão|sabonete|sab[óo]n\b|jab[óo]n\b|\bsapone|\bsavon|\bseife|\bzeep\b|\bsåpe\b|\btvål|\bsæbe|мыло|мило\b|\bsabun|صابون|סבון|石鹸|石鹼|肥皂|shampoo|xampu|шампун|desinfet|inset[io]c|repelente|amaciante|\bcera (?:para|caseira)"
+    r"produtos de limpeza|água sanitária|detergent|sabão|sabonete|sab[óo]n\b|jab[óo]n\b|\bsapone|\bsavon|\bseife|\bzeep\b|\bsåpe\b|\btvål|\bsæbe|мыло|мило\b|\bsabun|صابون|סבון|石鹸|石鹼|肥皂|shampoo|xampu|шампун|desinfet|inset[io]c|repelente|amaciante|\bcera (?:para|caseira)"
     r"|perfume|hidratante|creme para (?:as )?m[ãa]os|cola caseira|tinta caseira|massa de modelar|play-?do|modelleer|trolldeig|salzteig|Ikke spiselig|lodtangen|cachorros?\b(?!.?quente)|für hunde|hundekeks|pour chien|собак|limpa[- ]|tira[- ]manchas|plast[ei]lin|knete\b|пластилин", re.I)
 QUOTED = re.compile(r"\{\{\s*Начало цитаты|©|\(c\)\s*\d{4}|all rights reserved|todos os direitos", re.I)  # 책 · 글을 그대로 따온 페이지
 OUTSIDE = re.compile(r"(?im)(?:lainnya di|baca juga|selengkapnya)\s*:\s*\S+\.\w{2,}|(?:sumber|quellen?|\bsource|\bfuente|\bfonte|\bbron|källa|\bkilde[r]?\b|источник\w*|джерел\w*|منابع?|מקור\w*|kaynak|nguồn|\bfont)\b[^\n]{0,40}(?:\n[^\n=]{0,160}){0,2}?https?://(?!\w+\.(?:wiki[pm]edia|wikibooks|wikisource|wiktionary)\.org)|(?:^|\n)\W*(?:Source|Quelle|Fonte|Bron|Sumber)\s*:\s*\S")
@@ -351,6 +354,10 @@ def source_of(r: dict) -> tuple[dict, str]:
     return m, m["attribution"] + (f" · 판 {r['rev']}" if r.get("rev") else "")
 
 
+# 기원이 따로 없는 집밥은 그 요리책이 쓰인 나라로 본다(레시피마다 읽고 정한 나라 extra/countries.json 이 먼저)
+HOME = {"pt": "BR", "fr": "FR", "ca": "ES", "es": "ES", "it": "IT", "de": "DE", "nl": "NL", "da": "DK", "sv": "SE", "no": "NO", "fi": "FI", "cs": "CZ", "ro": "RO", "id": "ID", "vi": "VN", "ja": "JP",
+        "zh": "CN", "ru": "RU", "uk": "UA", "pl": "PL", "he": "IL", "fa": "IR", "tr": "TR"}
+COUNTRIES = countries.load()
 SIGN = re.compile(  # 글 끝의 편집자 서명 · 날짜 · 몇 명분 · 다른 사이트 안내
     r"^(?:von: ?\S+|(?:[^.!?]{0,40}[,\s]\s*)?(?:am )?(?:\d{1,2}\.\s?\d{1,2}\.\s?\d{2,4}|\d{4}-\d\d-\d\d)|\d{1,3}(?:\.\d{1,3}){3}.*|\d{1,2} [^\W\d]{3,10} 20\d\d|untuk:? \d+ \w+|[a-z-]{2,10}:[^\W\d]\S+(?: \S+)?)$", re.I)
 
@@ -361,7 +368,9 @@ def record(r: dict) -> tuple[dict | None, str | None]:
     cats, body = " ".join(r["cat"]), " ".join(r["i"] + r["s"])
     if len(title) < 2 or GENERIC.match(title):
         return None, "NOT_A_DISH"
-    if r.get("id") in UNSAFE_IDS or FORBID.search(title + " " + body) or HAZARD.search(title + " " + body):
+    if r["id"] in READ_OUT:
+        return None, READ_OUT[r["id"]]
+    if r["id"] in UNSAFE_IDS or FORBID.search(title + " " + body) or HAZARD.search(title + " " + body):
         return None, "UNSAFE"
     if NOT_FOOD.search(title + " " + cats):
         return None, "NOT_FOOD"
@@ -404,13 +413,14 @@ def record(r: dict) -> tuple[dict | None, str | None]:
     meta, attribution = source_of(r)
     minutes = r["m"] if r["m"] and 0 < r["m"] <= 48 * 60 else None
     est = minutes or P.estimate_minutes("OTHER", steps, len(ings))
-    rec = OrderedDict([("originalId", "ORG-" + r["id"]), ("sourceKey", meta["key"]), ("title", title[:160]), ("summary", r.get("sum")),
+    rec = OrderedDict([("originalId", "ORG-" + r["id"]), ("sourceKey", meta["key"]), ("title", rights.GENERIC_TITLES.get("ORG-" + r["id"], title)[:160]), ("summary", r.get("sum")),
                        ("country", next((c for c, w in CUISINE if w.search(look)), None)), ("category", "BAKING" if BAKED.search(title if course in ("SOUP", "SALAD", "SAUCE", "DRINK", "PRESERVE") else look) else "COOKING"), ("course", course), ("cookingMethod", None),
                        ("level", P.level_of(len(ings), len(steps), est, "OTHER")), ("minutes", est), ("minutesEstimated", minutes is None),
                        ("servings", people if people and 0 < people <= 50 else None), ("adultOnly", adult), ("cover", None), ("ingredients", ings), ("steps", steps), ("tips", []),
                        ("textLanguage", r["l"]),
                        ("source", OrderedDict([("kind", meta["kind"]), ("name", meta["name"]), ("url", r["u"]), ("license", meta["license"]), ("attribution", attribution),
                                                ("originalId", r["id"]), ("originalLanguage", r["l"])]))])
+    rec["country"] = COUNTRIES.get(rec["originalId"]) or rec["country"] or HOME[r["l"]]
     rec["hash"] = P.content_hash(rec)
     return rec, None
 
