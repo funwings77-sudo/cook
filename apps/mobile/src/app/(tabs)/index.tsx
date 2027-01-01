@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { categoryLabel, countryName, ingredientName, levelLabel, nextActionText, solarTermText, type Category, type Level, type RecipeCard, t, tk } from "@sotdam/shared";
+import { categoryLabel, continentLabel, countryName, ingredientName, levelLabel, nextActionText, solarTermText, type Category, type Level, type RecipeCard, regionLabel, t, tk, wholeContinent } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useOnline } from "@/lib/network";
 import { savedCards, useLatestProgress, useSavedMap } from "@/lib/offline";
@@ -21,10 +21,10 @@ import { fonts, glass, r5, size, space, usePalette } from "@/ui/theme";
 import { GlassCard, IconCircle, SearchPill } from "@/ui/V5";
 import { SectionHead } from "@/ui/V6";
 import { FadeIn } from "@/ui/FadeIn";
+import { CountryRegionSheet, flagEmoji } from "@/features/CountryRegionSheet";
 import { RankRow } from "@/features/discover/RankRow";
 import { TextButton } from "@/ui/Button";
 
-const TOP_COUNTRIES = ["KR", "JP", "IT", "FR", "TH", "MX"];
 type Preset = { key: string; label: string; icon: keyof typeof Ionicons.glyphMap; q: { category?: Category; country?: string; maxMinutes?: number; sort?: "VERIFIED" | "POPULAR" | "NEW" | "KCAL_ASC" } };
 /** 분류 원(DESIGN §17.4 아이콘 원 + 아래 글자): 전체 · 나라 · 시간 · 가벼운 · 빵 · 발효 */
 const PRESETS: Preset[] = [
@@ -49,10 +49,11 @@ export default function Home() {
   const unread = useUnread();
 
   const [preset, setPreset] = useState("all");
-  const [country, setCountry] = useState<string>();
+  const [country, setCountry] = useState<string>(); // 나라 여러 개는 쉼표로
+  const [region, setRegion] = useState<string>();
   const [level, setLevel] = useState<Level>();
   const [filterOpen, setFilterOpen] = useState(false);
-  const [moreCountries, setMoreCountries] = useState(false);
+  const [countrySheet, setCountrySheet] = useState(false);
   const pq = PRESETS.find((x) => x.key === preset)?.q ?? {};
   const filtered = preset !== "all" || !!country || !!level;
 
@@ -60,14 +61,26 @@ export default function Home() {
   const list = useAsync(
     async () => {
       const [page, ad] = await Promise.all([
-        api.recipes.list({ ...pq, country: country ?? pq.country, level, size: 6, sort: pq.sort ?? "VERIFIED" }),
+        api.recipes.search({ ...pq, country: country ?? pq.country, region, level, size: 6, sort: pq.sort ?? "VERIFIED" }),
         paid ? Promise.resolve(null) : api.ads.serve("FEED").catch(() => null),
       ]);
       return withAd(page.items, ad, paid);
     },
-    [preset, country, level, paid, user?.id],
+    [preset, country, region, level, paid, user?.id],
     filtered,
   );
+
+  // 나라 거르기: 찾기 화면과 같은 여섯 대륙 시트
+  const picked = country ? country.split(",") : [];
+  const regions = region ? region.split(",") : [];
+  const countries = useAsync(() => api.recipes.countries(), [], countrySheet || picked.length > 1);
+  const countryList = countries.data
+    ? countries.data.filter((x) => x.count > 0 && (countryName[x.country] || x.country === "ZZ")).sort((a, b) => Number(a.country === "ZZ") - Number(b.country === "ZZ"))
+    : Object.keys(countryName).map((c) => ({ country: c, count: -1 }));
+  const whole = countries.data ? wholeContinent(picked, countryList.map((x) => x.country)) : null;
+  const firstCountry = picked.length ? countryName[picked[0]] ?? t("기타") : "";
+  const placeName = whole ? continentLabel[whole] : picked.length > 1 ? t("{first} 외 {n}곳", { first: firstCountry, n: picked.length - 1 }) : firstCountry;
+  const regionText = !regions.length ? "" : regions.length > 1 ? t("{first} 외 {n}곳", { first: regionLabel(regions[0]), n: regions.length - 1 }) : regionLabel(regions[0]);
 
   const recommended = useMemo(() => (feed.data?.recommended ? visibleCards(feed.data.recommended, adult, paid) : undefined), [feed.data, adult, paid]);
   // 오늘의 추천: 사진 있는 첫 레시피(DESIGN.md 11.2 — 사진 없는 레시피는 앞쪽에 쓰지 않는다)
@@ -157,10 +170,12 @@ export default function Home() {
             {t("나라")}
           </Text>
           <View style={styles.wrap}>
-            {(moreCountries ? Object.keys(countryName) : TOP_COUNTRIES).map((c) => (
-              <Chip key={c} label={countryName[c]} selected={country === c} onPress={() => setCountry(country === c ? undefined : c)} />
-            ))}
-            {!moreCountries ? <Chip label={t("더 보기")} onPress={() => setMoreCountries(true)} /> : null}
+            <Chip
+              emoji={picked.length === 1 ? flagEmoji(picked[0]) : "🌏"}
+              label={picked.length ? [placeName, regionText].filter(Boolean).join(" · ") : t("나라·지역 고르기")}
+              selected={!!picked.length}
+              onPress={() => setCountrySheet(true)}
+            />
           </View>
           <Text variant="caption" color={p.muted} style={{ fontFamily: fonts.bold, marginTop: 4 }}>
             {t("난이도")}
@@ -175,12 +190,26 @@ export default function Home() {
               label={t("거르기 지우기")}
               onPress={() => {
                 setCountry(undefined);
+                setRegion(undefined);
                 setLevel(undefined);
               }}
             />
           ) : null}
         </View>
       ) : null}
+
+      <CountryRegionSheet
+        visible={countrySheet}
+        onClose={() => setCountrySheet(false)}
+        countries={countryList}
+        total={countries.data ? countries.data.reduce((n, x) => n + x.count, 0) : null}
+        picked={picked}
+        regions={regions}
+        onApply={(cs, rs) => {
+          setCountry(cs.length ? cs.join(",") : undefined);
+          setRegion(rs.length ? rs.join(",") : undefined);
+        }}
+      />
 
       {/* 분류 원: 고르면 호박 노랑 원 + 짙은 갈색 아이콘 */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.catRow}>
@@ -270,7 +299,7 @@ export default function Home() {
             <ErrorState error={current.error} onRetry={current.reload} />
           )
         ) : cards && cards.length ? (
-          <FadeIn key={`${preset}-${country}-${level}`}>
+          <FadeIn key={`${preset}-${country}-${region}-${level}`}>
             <CardGrid items={cards} />
           </FadeIn>
         ) : (
