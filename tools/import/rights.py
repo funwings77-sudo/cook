@@ -82,6 +82,8 @@ GENERIC_TITLES = {
     # 번역하지 않은 원문 레시피는 그 말의 일반 이름으로
     "ORG-dawb-3415": "Chokoladekage med mynte",
     "ORG-dawb-6997": "Köttbuller",
+    "ORG-eswb-3055": "Espaguetis con salsa de refresco de cola",
+    "ORG-frwb-21962": "Cocktail au rhum blanc, citron et grenadine",
     "ORG-frwb-22762": "Cocktail au rhum et citron vert",
     "ORG-itwb-11507": "Manzo alla birra scura",
     "ORG-itwb-18715": "Torta con riso soffiato e barrette al caramello",

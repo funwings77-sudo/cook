@@ -5,6 +5,7 @@
 
 덤프: https://dumps.wikimedia.org/<언어>wikibooks/latest/<언어>wikibooks-latest-pages-articles.xml.bz2 (본문 CC BY-SA 4.0).
 AI · 번역기를 쓰지 않는다. 위키 문법만 걷어내고, 재료 · 순서가 분명하지 않은 글은 버린다. 분량 · 온도 · 시간은 지어내지 않는다.
+좁은 규칙(recipes_of)이 놓친 글은 wikibooks_wide.py 로 한 번 더 읽는다. 읽어 보고 뺀 것은 extra/originals_removed.json.
 뺀 것: 헝가리어(책에서 옮긴 것으로 보이는 글이 많아 권리 미확인), 책 · 웹 글을 통째로 따온 페이지, 먹는 것이 아닌 것, 증류 · 독성 · 마약류.
 """
 import bz2
@@ -24,6 +25,7 @@ from xml.etree import ElementTree as E
 import prepare_public_recipes as P
 import countries
 import rights
+import wikibooks_wide as wide
 
 # 언어 → (이름공간, 제목 앞부분)
 SPACES = {'fr':('0','Livre de cuisine/'),'de':('0','Kochbuch/'),'it':('0','Libro di cucina/'),'nl':('0','Kookboek/'),'es':('0','Artes culinarias/Recetas/'),'pt':('0','Livro de receitas/'),'sv':('0','Kokboken/'),'ja':('0','料理本/'),
@@ -34,12 +36,20 @@ CAT_LINK = re.compile(r"\[\[\s*(?:cat[ée]gorie|kategorie|categor[ií]a|kategori
 LANG_LINK = re.compile(r"\[\[\s*(?:[a-z]{2,3}|zh-[a-z-]+|simple|w|s|commons)\s*:[^\]|]*\]\]")
 
 
+NUM_TPL = {'unité', 'température', 'nombre', 'nau', 'càc'}  # {{unité|180|°C}} — 숫자를 버리지 않는다
+
+
 def clean(x):
     x=re.sub(r'<!--.*?-->|<ref[^>]*/>|<ref.*?</ref>|<gallery.*?</gallery>','',x,flags=re.S)
     x=re.sub(r'<br\s*/?>','\n',x)
     for _ in range(4):
         def tp(m):
             p=[a.strip() for a in m[1].split('|')];n=p[0].lower()
+            if n in NUM_TPL:return ('/' if n=='càc' else ' ').join(a for a in p[1:] if a and '=' not in a)
+            if re.match(r'^\d+/\d+$',n):return n
+            if n in ('resumrecepta','infotaula recepta') and len(p)>3:
+                t=re.match(r'(\d+)\s*(hor|min)',p[3]);v=re.match(r'\d+',p[2])
+                return '\n'+('comensales = '+v[0]+'\n' if v else '')+('time = '+str(int(t[1])*(60 if t[2]=='hor' else 1))+' min\n' if t and not re.search(r'hor\w*\s*(?:i|\d)|[-–]',p[3]) else '')
             kv=[a for a in p[1:] if '=' in a and not a.startswith("'")];v=[a for a in p[1:] if '=' not in a and a]
             if kv and len(kv)>=2:return '\n'+'\n'.join(a for a in kv if a.split('=',1)[1].strip())+'\n'
             return v[-1] if v else (kv[0].split('=',1)[1] if kv else '')
@@ -71,12 +81,14 @@ HAZARD = re.compile(  # 독버섯(금빛송이) · 쓴아몬드(향료는 괜찮
     r"|tatarak|kalmuswurzel|корень аира|folhas de losna|siemi\w+ konopn|hanfsamen|graines? de chanvre|鯨|クジラ|くじら", re.I)
 # 2026-12-28 에 위험해서 뺀 폴란드어 레시피(open_more.json 의 droppedIds)와 같은 글: 야생 버섯 · 씨와 꽃의 독 · 상온 기름 절임 · 덜 익힘
 # 읽어 보고 뺀 것: 집에서 만드는 표백제 · 장난으로 망가뜨린 글 · 개고기(국내 개 식용 금지)
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "extra", "originals_removed.json"), encoding="utf-8") as _f:
+    REMOVED = json.load(_f)  # 읽어 보니 레시피가 아니거나(설명 글 · 도구) 위험한 것 {id: 까닭}
 READ_OUT = {"ptwb-8332": "NOT_FOOD", "viwb-109054": "VANDALISM", "idwb-23390": "UNSAFE"}
 UNSAFE_IDS = {"plwb-" + x for x in "1440 2765 7773 7774 14306 15409 15765 16577 16851 17824 18065 18423 18665 18794 19090 19265 21698 21701 31418 31889".split()}
 NOT_FOOD = re.compile(
     r"produtos de limpeza|água sanitária|detergent|sabão|sabonete|sab[óo]n\b|jab[óo]n\b|\bsapone|\bsavon|\bseife|\bzeep\b|\bsåpe\b|\btvål|\bsæbe|мыло|мило\b|\bsabun|صابون|סבון|石鹸|石鹼|肥皂|shampoo|xampu|шампун|desinfet|inset[io]c|repelente|amaciante|\bcera (?:para|caseira)"
     r"|perfume|hidratante|creme para (?:as )?m[ãa]os|cola caseira|tinta caseira|massa de modelar|play-?do|modelleer|trolldeig|salzteig|Ikke spiselig|lodtangen|cachorros?\b(?!.?quente)|für hunde|hundekeks|pour chien|собак|limpa[- ]|tira[- ]manchas|plast[ei]lin|knete\b|пластилин", re.I)
-QUOTED = re.compile(r"\{\{\s*Начало цитаты|©|\(c\)\s*\d{4}|all rights reserved|todos os direitos", re.I)  # 책 · 글을 그대로 따온 페이지
+QUOTED = re.compile(r"\{\{\s*Начало цитаты|©|\(c\)\s*\d{4}|all rights reserved|todos os direitos|CC-notice|站外导入|站外導入", re.I)  # 책 · 글을 그대로 따온 페이지
 OUTSIDE = re.compile(r"(?im)(?:lainnya di|baca juga|selengkapnya)\s*:\s*\S+\.\w{2,}|(?:sumber|quellen?|\bsource|\bfuente|\bfonte|\bbron|källa|\bkilde[r]?\b|источник\w*|джерел\w*|منابع?|מקור\w*|kaynak|nguồn|\bfont)\b[^\n]{0,40}(?:\n[^\n=]{0,160}){0,2}?https?://(?!\w+\.(?:wiki[pm]edia|wikibooks|wikisource|wiktionary)\.org)|(?:^|\n)\W*(?:Source|Quelle|Fonte|Bron|Sumber)\s*:\s*\S")
 ALCOHOL_DISH = re.compile(r"alco[oh]+l|álcool|алкогол|алкоголь|cocktail|c[óo]c?tel\b|coquetel|коктейл|koktail|kokteyl|drinkar|likör|liqueur|liquore|licor\b|likier|nalewk|настойк|наливк|ликёр|ликер|глинтвейн|пунш|\bpunch\b|ponche|\bbowle\b|glühwein|glögg|gløgg|sangr[ií]a|caipir|batida\b|quentão|mojito|margarita|カクテル|サングリア|鸡尾酒|湯割|wódk|krupnik\b.*miód|ponczu?\b|vin brulé|vin chaud|eierlik|рецепты алкоголь", re.I)
 ALCOHOL_IN = re.compile(r"cointreau|\bmartini\b|campari|vermout?h|limoncello|焼酎|日本酒|vodka|водк|wódk|cachaça|\brh?um\b|\brum\b|\bron\b|\bром\b|ромa?\b|tequila|\bgin\b|whisk|cognac|conhaque|coñac|коньяк|koniak|brandy|бренди|grappa|\bvin(?:ho|o|s)?\b|\bvi (?:blanc|negre|ranci)|\bwein|\brotwein|weißwein|\bwijn|\bvin\b|вин[оа]\b|\bwin[oa]\b|şarap|شراب|יין|ワイン|葡萄酒|\bbier|\bbeer|cervej|cerveza|\bbirra|пиво|piw[oa]\b|\böl\b|\bøl\b|ビール|champagne|champanh|prosecco|шампанск|szampan|lik[öo]r|liqueur|licor|liquore|ликёр|ликер|likier|araku?\b|spirytus|marsala|porto\b|portvin|sherry|jerez|amaretto|kirsch|aguardente|aguardiente|rượu|arak", re.I)
@@ -178,6 +190,11 @@ NAMES = {"fr": ("프랑스어", "Livre de cuisine"), "de": ("독일어", "Kochbu
          "cs": ("체코어", "Wikikuchařka"), "zh": ("중국어", "食谱"), "ru": ("러시아어", "Рецепт"), "pl": ("폴란드어", "Książka kucharska")}
 
 
+SERVES = re.compile(r"(?im)^(?:comensales|porties|portioner|porsjoner|提供人数|porții|număr_porții|порций|הגשה|annoksia|số người ăn|personnes|portions|cantidad para)\s*=\s*(\d{1,2})|(?:pour|per|für|para|voor|för|til|untuk|for)\s+(\d{1,2})\s*(?:pers|portion|porsi|comens|Pers)|(\d{1,2})\s*(?:fő|személy|portioner|порц|人分|人份|kişilik)")
+MINUTES = re.compile(r"(?im)^(?:tiempo|tijd|tid|tempo|time|czas|čas|время|זמן הכנה)\s*=\s*(\d{1,3})\s*(?:min|דק|мин|$)")
+GENERIC_HEAD = re.compile(r"^(?:рецепт|вариант|receita|receta|recette|ricetta|recept|resep|rezept|variant\w*|レシピ|基本.{0,4}レシピ|تهیه|دستور\w*)\W*\w{0,8}$", re.I)
+
+
 def extract(dumps: str, out_dir: str, lang: str) -> None:
     """덤프 → 재료와 순서가 모두 있는 레시피"""
     ns_want, prefix = SPACES[lang]
@@ -207,10 +224,16 @@ def extract(dumps: str, out_dir: str, lang: str) -> None:
                 if OUTSIDE.search(raw):
                     why["OUTSIDE_SOURCE"] += 1
                     continue
-                text, _imgs = clean(raw)
-                if not 250 <= len(text) <= 7000:
+                if lang == "it" and raw.count("{{Cocktail") > 5:
+                    got = wide.cocktails(title, page, rev, raw, sys.modules[__name__])
+                    why["COCKTAILS"] += len(got)
+                    out += got
                     continue
-                got = recipes_of(lang, title, page, rev, text)
+                text, _imgs = clean(raw)
+                got = recipes_of(lang, title, page, rev, text) if 250 <= len(text) <= 7000 else []
+                if not got and 60 <= len(text) <= 30000:  # 좁은 규칙이 놓친 글
+                    got = wide.recipes(lang, title, page, rev, clean(wide.links_first(raw))[0], sys.modules[__name__])
+                    why["WIDE"] += bool(got)
                 why["OK" if got else "INCOMPLETE"] += 1
                 out += got
     with open(os.path.join(out_dir, f"{lang}.json"), "w", encoding="utf-8") as f:
@@ -232,8 +255,8 @@ def recipes_of(lang: str, full_title: str, page: str, rev: str, text: str) -> li
         x=re.sub(r'__\w+__|^.*(?:>>>\]\]).*$','',o['x'],flags=re.M)
         x=re.sub(r'^\s*\{.*$|^\s*\|[-}].*$|^\s*!.*$','',x,flags=re.M);x=re.sub(r'^\s*\|?\s*(?:valign|style|width|align)[^|\n]*\|?','',x,flags=re.M)
         title=re.split(r'[/:]',o['t'])[-1].replace('_',' ').strip()
-        sv=re.search(r"(?im)^(?:comensales|porties|portioner|porsjoner|提供人数|porții|număr_porții|порций|הגשה|annoksia|số người ăn|personnes|portions|cantidad para)\s*=\s*(\d{1,2})|(?:pour|per|für|para|voor|för|til|untuk|for)\s+(\d{1,2})\s*(?:pers|portion|porsi|comens|Pers)|(\d{1,2})\s*(?:fő|személy|portioner|порц|人分|人份|kişilik)",x)
-        mn=re.search(r"(?im)^(?:tiempo|tijd|tid|tempo|time|czas|čas|время|זמן הכנה)\s*=\s*(\d{1,3})\s*(?:min|דק|мин|$)",x)
+        sv=SERVES.search(x)
+        mn=MINUTES.search(x)
         cats=re.findall(r'(?im)^(?:catégorie|kategorie|categoria|categoría|kategori|kategória|категория|категорія|categorie|رده|category|カテゴリ|kategorija)\s*[:=]\s*(.+)$',x)
         st=None;cur=None;rs=[];last=''
         for a in x.split('\n'):
@@ -272,7 +295,7 @@ def recipes_of(lang: str, full_title: str, page: str, rev: str, text: str) -> li
             continue
         # 한 글에 레시피가 여럿이면 바로 위 작은 제목으로 구분한다. 재료를 설명하는 글이면 그 작은 제목이 요리 이름이다
         h = re.sub(r"^\d+[.)]?\s*", "", r["h"]).strip()
-        named = 2 <= len(h) <= 60 and h.lower() != title.lower() and not re.search(r"^(?:рецепт|вариант|receita|receta|recette|ricetta|recept|resep|rezept|variant\w*|レシピ|基本.{0,4}レシピ|تهیه|دستور\w*)\W*\w{0,8}$", h, re.I)
+        named = 2 <= len(h) <= 60 and h.lower() != title.lower() and not GENERIC_HEAD.search(h)
         if re.search("^代表的な|شماره|^(?:Oppskrift|Opskrift|Variante?) ?\\d*$", h):
             named = False
         same = named and title.lower() in h.lower()
@@ -368,6 +391,8 @@ def record(r: dict) -> tuple[dict | None, str | None]:
     cats, body = " ".join(r["cat"]), " ".join(r["i"] + r["s"])
     if len(title) < 2 or GENERIC.match(title):
         return None, "NOT_A_DISH"
+    if r["id"] in REMOVED:
+        return None, "READ_OUT"
     if r["id"] in READ_OUT:
         return None, READ_OUT[r["id"]]
     if r["id"] in UNSAFE_IDS or FORBID.search(title + " " + body) or HAZARD.search(title + " " + body):
