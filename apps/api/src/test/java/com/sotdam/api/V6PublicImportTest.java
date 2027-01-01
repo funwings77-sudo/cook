@@ -323,6 +323,29 @@ class V6PublicImportTest {
     }
 
     @Test @Order(7)
+    void 나라를_여러_개_골라_찾는다() throws Exception {
+        long kr = get("/recipes?size=1&country=KR", null).get("total").asLong(), jp = get("/recipes?size=1&country=JP", null).get("total").asLong();
+        assertThat(kr).isPositive();
+        assertThat(jp).isPositive();
+        JsonNode both = get("/recipes?size=50&sort=NEW&country=kr,JP,KR", null);
+        assertThat(both.get("total").asLong()).isEqualTo(kr + jp);
+        for (JsonNode c : both.get("items")) assertThat(c.get("country").asText()).isIn("KR", "JP");
+        assertThat(get("/recipes?size=1&country=", null).get("total").asLong()).isEqualTo(get("/recipes?size=1", null).get("total").asLong());
+        long themesKr = 0, themesBoth = 0;
+        for (JsonNode c : get("/recipes/themes?country=KR", null)) themesKr += c.get("count").asLong();
+        for (JsonNode c : get("/recipes/themes?country=KR,JP", null)) themesBoth += c.get("count").asLong();
+        assertThat(themesBoth).isGreaterThanOrEqualTo(themesKr);
+        for (JsonNode c : get("/recipes/regions?country=KR,JP", null)) assertThat(c.get("country").asText()).isIn("KR", "JP");
+        // 지역별 수 + 지역 정보 없음(NONE) = 나라 전체 수
+        long byRegion = 0;
+        for (JsonNode c : get("/recipes/regions?country=KR", null)) byRegion += c.get("count").asLong();
+        long none = get("/recipes?size=1&country=KR&region=NONE", null).get("total").asLong();
+        assertThat(byRegion).isPositive();
+        assertThat(byRegion + none).isEqualTo(kr);
+        for (JsonNode c : get("/recipes?size=50&country=KR&region=NONE", null).get("items")) assertThat(c.path("region").asText("")).isEmpty();
+    }
+
+    @Test @Order(7)
     void 단계_사진_있는_레시피만_찾기() throws Exception {
         long soup = idOf("KR-MFDS-90002"), steam = idOf("KR-MFDS-90004");
         assertThat(ids(items("stepPhotos=true&source=PUBLIC", null))).isEmpty();

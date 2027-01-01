@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
-import { countryName, intlLocale, regionLabel, t } from "@sotdam/shared";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { continentEmoji, continentLabel, continentOf, countryName, groupByContinent, intlLocale, regionLabel, t, withNoRegion, type Continent } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAsync } from "@/lib/useAsync";
 import { PrimaryButton, SecondaryButton } from "@/ui/Button";
@@ -17,37 +17,45 @@ export function flagEmoji(code: string): string {
 }
 
 /**
- * 찾기 '나라로' 거르기 시트(웹 CountryRegionSheet 와 같은 칸): 나라는 하나만, 지역은 여러 곳.
+ * 찾기 '나라로' 거르기 시트(웹 CountryRegionSheet 와 같은 칸): 여섯 대륙 → 누른 대륙의 나라(여러 개) → 나라가 하나면 그 안의 지역(여러 곳).
  * 시트 안에서 고른 것은 '적용하기'를 눌러야 결과에 들어간다.
  */
-export function CountryRegionSheet({ visible, onClose, countries, total, country, regions, onApply }: {
+export function CountryRegionSheet({ visible, onClose, countries, total, picked, regions, onApply }: {
   visible: boolean;
   onClose: () => void;
   countries: { country: string; count: number }[];
   total: number | null;
-  country?: string;
+  picked: string[];
   regions: string[];
-  onApply: (country: string | undefined, regions: string[]) => void;
+  onApply: (countries: string[], regions: string[]) => void;
 }) {
   const p = usePalette();
-  const [draftCountry, setDraftCountry] = useState<string | undefined>(country);
+  const [draft, setDraft] = useState<string[]>(picked);
+  const [openKey, setOpenKey] = useState<Continent | "OTHER" | null>(null);
   const [draftRegions, setDraftRegions] = useState<string[]>(regions);
   useEffect(() => {
     if (visible) {
-      setDraftCountry(country);
+      setDraft(picked);
       setDraftRegions(regions);
+      setOpenKey(picked.length ? continentOf(picked[0]) : null);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible]);
-  const regionList = useAsync(() => api.recipes.regions(draftCountry), [draftCountry], visible && !!draftCountry);
+  const one = draft.length === 1 ? draft[0] : undefined; // 지역은 나라가 하나일 때만 고른다
+  const regionList = useAsync(() => api.recipes.regions(one), [one], visible && !!one);
   const num = (n: number) => n.toLocaleString(intlLocale());
   // 적용하면 보일 레시피 수(나라 · 지역 기준)
-  const regionTotal = draftRegions.reduce((n, r) => n + (regionList.data?.find((x) => x.region === r)?.count ?? 0), 0);
-  const countryCount = countries.find((x) => x.country === draftCountry)?.count;
-  const applyCount = !draftCountry ? total : draftRegions.length ? (regionList.data ? regionTotal : null) : countryCount != null && countryCount >= 0 ? countryCount : null;
+  const counts = new Map(countries.filter((x) => x.count >= 0).map((x) => [x.country, x.count]));
+  const regionRows = withNoRegion(regionList.data ?? [], one ? counts.get(one) : null);
+  const regionTotal = draftRegions.reduce((n, r) => n + (regionRows.find((x) => x.region === r)?.count ?? 0), 0);
+  const sum = (cs: string[]) => (counts.size ? cs.reduce((n, c) => n + (counts.get(c) ?? 0), 0) : null);
+  const applyCount = !draft.length ? total : draftRegions.length ? (regionList.data ? regionTotal : null) : sum(draft);
+  const groups = groupByContinent(countries.map((x) => x.country));
+  const shown = groups.find((g) => g.key === openKey);
+  const allShown = !!shown?.countries.length && shown.countries.every((c) => draft.includes(c));
 
-  const pickCountry = (c: string | undefined) => {
-    setDraftCountry(c);
+  const pick = (cs: string[]) => {
+    setDraft(cs);
     setDraftRegions([]);
   };
   const toggleRegion = (r: string) => setDraftRegions((rs) => (rs.includes(r) ? rs.filter((x) => x !== r) : [...rs, r]));
@@ -58,20 +66,81 @@ export function CountryRegionSheet({ visible, onClose, countries, total, country
         {t("나라·지역 고르기")}
       </Text>
       <ScrollView style={{ flexShrink: 1 }} contentContainerStyle={{ paddingBottom: 8 }}>
-        <Text variant="eyebrow" color={p.gold}>
-          {t("나라는 하나만 골라요")}
-        </Text>
-        <View style={styles.wrap} accessibilityRole="radiogroup">
-          <Chip label={total != null ? `${t("전체")} ${num(total)}` : t("전체")} selected={!draftCountry} onPress={() => pickCountry(undefined)} />
-          {countries.map(({ country: c, count }) => (
-            <Chip key={c} emoji={flagEmoji(c)} label={`${countryName[c] ?? t("기타")}${count >= 0 ? ` ${num(count)}` : ""}`} selected={draftCountry === c} onPress={() => pickCountry(c)} />
-          ))}
+        <View style={styles.head}>
+          <Text variant="eyebrow" color={p.gold} style={{ flexShrink: 1 }}>
+            {t("대륙을 누르면 나라가 나와요")}
+          </Text>
+          <Chip label={total != null ? `${t("전체")} ${num(total)}` : t("전체")} selected={!draft.length} onPress={() => pick([])} />
+        </View>
+        <View style={styles.grid}>
+          {groups.map((g) => {
+            const on = g.key === openKey;
+            const n = g.countries.filter((c) => draft.includes(c)).length;
+            const count = sum(g.countries);
+            return (
+              <Pressable
+                key={g.key}
+                accessibilityRole="button"
+                accessibilityState={{ expanded: on }}
+                accessibilityLabel={[continentLabel[g.key], count != null ? num(count) : "", n ? t("나라 {n}곳 골랐어요", { n }) : ""].filter(Boolean).join(", ")}
+                onPress={() => setOpenKey(on ? null : g.key)}
+                style={({ pressed }) => [styles.tile, { backgroundColor: on ? p.accentSoft : p.surface2, borderColor: on ? p.accent : p.line, opacity: pressed ? 0.8 : 1 }]}
+              >
+                <Text style={styles.emoji}>{continentEmoji[g.key]}</Text>
+                <Text variant="bodyBold" style={styles.tileText}>{continentLabel[g.key]}</Text>
+                {count != null ? <Text variant="caption" color={p.muted}>{num(count)}</Text> : null}
+                {n ? (
+                  <View style={[styles.badge, { backgroundColor: p.accent }]}>
+                    <Text variant="caption" color={p.onAccent}>{n}</Text>
+                  </View>
+                ) : null}
+              </Pressable>
+            );
+          })}
         </View>
 
-        {draftCountry ? (
+        {shown ? (
+          <View style={{ marginTop: 20 }}>
+            <Text variant="eyebrow" color={p.gold}>
+              {t("나라는 여러 개 고를 수 있어요")}
+            </Text>
+            {!shown.countries.length ? (
+              <Text variant="body" color={p.muted} style={{ marginTop: 8 }}>
+                {t("아직 레시피가 없어요")}
+              </Text>
+            ) : (
+              <View style={styles.wrap}>
+                {shown.countries.length > 1 ? (
+                  <Chip
+                    label={t("{name} 전체", { name: continentLabel[shown.key] })}
+                    selected={allShown}
+                    onPress={() => pick(allShown ? draft.filter((c) => !shown.countries.includes(c)) : [...new Set([...draft, ...shown.countries])])}
+                  />
+                ) : null}
+                {shown.countries.map((c) => (
+                  <Chip
+                    key={c}
+                    emoji={flagEmoji(c)}
+                    label={`${countryName[c] ?? t("기타")}${counts.has(c) ? ` ${num(counts.get(c)!)}` : ""}`}
+                    selected={draft.includes(c)}
+                    onPress={() => pick(draft.includes(c) ? draft.filter((x) => x !== c) : [...draft, c])}
+                  />
+                ))}
+              </View>
+            )}
+          </View>
+        ) : null}
+
+        {draft.length > 1 ? (
+          <Text variant="body" color={p.muted} style={{ marginTop: 18 }}>
+            {t("지역은 나라를 하나만 골랐을 때 고를 수 있어요")}
+          </Text>
+        ) : null}
+
+        {one ? (
           <View style={[styles.region, { borderTopColor: p.line }]}>
             <Text variant="eyebrow" color={p.gold}>
-              {t("지역은 여러 곳 고를 수 있어요")}
+              {countryName[one] ?? t("기타")} · {t("지역은 여러 곳 고를 수 있어요")}
             </Text>
             {regionList.loading ? (
               <Text variant="body" color={p.muted} style={{ marginTop: 8 }}>
@@ -85,8 +154,8 @@ export function CountryRegionSheet({ visible, onClose, countries, total, country
               </Text>
             ) : (
               <View style={styles.wrap}>
-                <Chip label={t("모든 지역")} selected={draftRegions.length === 0} onPress={() => setDraftRegions([])} />
-                {regionList.data.map((r) => (
+                <Chip label={counts.has(one) ? `${t("모든 지역")} ${num(counts.get(one)!)}` : t("모든 지역")} selected={draftRegions.length === 0} onPress={() => setDraftRegions([])} />
+                {regionRows.map((r) => (
                   <Chip key={r.region} check label={`${regionLabel(r.region)} ${num(r.count)}`} selected={draftRegions.includes(r.region)} onPress={() => toggleRegion(r.region)} />
                 ))}
               </View>
@@ -95,11 +164,11 @@ export function CountryRegionSheet({ visible, onClose, countries, total, country
         ) : null}
       </ScrollView>
       <View style={[styles.footer, { borderTopColor: p.line }]}>
-        <SecondaryButton label={t("처음부터")} onPress={() => pickCountry(undefined)} style={{ flex: 1 }} />
+        <SecondaryButton label={t("처음부터")} onPress={() => { pick([]); setOpenKey(null); }} style={{ flex: 1 }} />
         <PrimaryButton
           label={applyCount != null ? `${t("적용하기")} ${num(applyCount)}` : t("적용하기")}
           onPress={() => {
-            onApply(draftCountry, draftCountry ? draftRegions : []);
+            onApply(draft, one ? draftRegions : []);
             onClose();
           }}
           style={{ flex: 2 }}
@@ -110,6 +179,12 @@ export function CountryRegionSheet({ visible, onClose, countries, total, country
 }
 
 const styles = StyleSheet.create({
+  head: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
+  grid: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 },
+  tile: { flexBasis: "30%", flexGrow: 1, minHeight: 96, borderRadius: 18, borderWidth: 1, alignItems: "center", justifyContent: "center", paddingVertical: 8, paddingHorizontal: 4, gap: 2 },
+  tileText: { fontSize: 15, textAlign: "center" },
+  emoji: { fontSize: 24, lineHeight: 30 },
+  badge: { position: "absolute", top: 6, right: 6, minWidth: 24, height: 24, borderRadius: 12, paddingHorizontal: 6, alignItems: "center", justifyContent: "center" },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 10 },
   region: { marginTop: 22, paddingTop: 18, borderTopWidth: StyleSheet.hairlineWidth },
   footer: { flexDirection: "row", gap: 10, paddingTop: 14, marginTop: 6, borderTopWidth: StyleSheet.hairlineWidth },

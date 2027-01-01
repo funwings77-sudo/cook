@@ -4,7 +4,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Switch, View } from "react-na
 import { FlashList } from "@shopify/flash-list";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { countryName, intlLocale, regionLabel, won, type RecipeCard, type Allergen, type Course, type Diet, type RecipeQuery, type RecipeQueryV3, type RecipeTheme, t, localized, themeLabel, themeEmoji } from "@sotdam/shared";
+import { continentEmoji, continentLabel, countryName, intlLocale, NO_REGION, parseCountries, wholeContinent, regionLabel, won, type RecipeCard, type Allergen, type Course, type Diet, type RecipeQuery, type RecipeQueryV3, type RecipeTheme, t, localized, themeLabel, themeEmoji } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { usePantry } from "@/lib/offline";
 import { ALLERGENS, allergenLabel, COOKING_METHODS, cookingMethodLabel, COURSES, courseLabel, DIETS, dietLabel } from "@/lib/labels";
@@ -92,11 +92,15 @@ export default function Search() {
     return () => clearTimeout(id);
   }, [text]);
 
+  const picked = parseCountries(country); // 나라는 여러 개(쉼표)
+  const whole = countries.data ? wholeContinent(picked, countryList.map((x) => x.country)) : null;
+  const nameOf = (c: string) => countryName[c] ?? t("기타");
+  const placeName = whole ? continentLabel[whole] : picked.length > 1 ? t("{first} 외 {n}곳", { first: nameOf(picked[0]), n: picked.length - 1 }) : picked.length ? nameOf(picked[0]) : "";
   // 고른 나라 · 지역 요약 칩(누르면 지운다)
   const placeChip = country ? (
             <Chip
-              emoji={flagEmoji(country)}
-              label={`${countryName[country] ?? t("기타")}${regionList.length ? ` · ${regionList.length > 1 ? t("{first} 외 {n}곳", { first: regionLabel(regionList[0]), n: regionList.length - 1 }) : regionLabel(regionList[0])}` : ""}`}
+              emoji={whole ? continentEmoji[whole] : flagEmoji(picked[0] ?? "")}
+              label={`${placeName}${regionList.length ? ` · ${regionList.length > 1 ? t("{first} 외 {n}곳", { first: regionLabel(regionList[0]), n: regionList.length - 1 }) : regionLabel(regionList[0])}` : ""}`}
               trailing="close"
               accessibilityLabel={t("나라·지역 필터 지우기")}
               selected
@@ -249,7 +253,7 @@ export default function Search() {
             filters.stepPhotos ? t("단계 사진 있는 요리") : "",
             filters.sort === "KCAL_ASC" ? t("열량 낮은 순") : "",
             filters.servings ? t("{n}인분 기준", { n: filters.servings }) : "",
-            filters.region ? t("{region} 향토", { region: regionList.map(regionLabel).join(", ") }) : "",
+            filters.region === NO_REGION ? regionLabel(NO_REGION) : filters.region ? t("{region} 향토", { region: regionList.map(regionLabel).join(", ") }) : "",
             filters.sponsored === false ? t("협찬 레시피 빼고") : "",
           ]
             .filter(Boolean)
@@ -274,7 +278,7 @@ export default function Search() {
             selected={!country}
             onPress={() => { setCountry(undefined); setFilters((f) => ({ ...f, region: undefined })); }}
           />
-          {/* 나라 · 지역 거르기: 바텀시트에서 나라 하나 + 지역 여러 곳 */}
+          {/* 나라 · 지역 거르기: 바텀시트에서 대륙 → 나라 여러 개(나라가 하나면 지역도) */}
           <Chip icon="options-outline" label={t("나라·지역")} onPress={() => setRegionSheet(true)} />
           {placeChip}
         </View>
@@ -284,9 +288,9 @@ export default function Search() {
         onClose={() => setRegionSheet(false)}
         countries={countryList}
         total={countries.data ? countries.data.reduce((n, x) => n + x.count, 0) : null}
-        country={country}
+        picked={picked}
         regions={regionList}
-        onApply={(c, rs) => { setCountry(c); setFilters((f) => ({ ...f, region: rs.length ? rs.join(",") : undefined })); }}
+        onApply={(cs, rs) => { setCountry(cs.length ? cs.join(",") : undefined); setFilters((f) => ({ ...f, region: rs.length ? rs.join(",") : undefined })); }}
       />
       {mode === "theme" && themes.data?.length ? (
         <View style={styles.wrap}>
@@ -332,7 +336,7 @@ export default function Search() {
           <Pressable
             onPress={() => setRegionSheet(true)}
             accessibilityRole="button"
-            accessibilityLabel={country ? `${t("나라·지역 고르기")}, ${countryName[country] ?? t("기타")}${regionList.length ? ` · ${regionList.map(regionLabel).join(", ")}` : ""}` : t("나라·지역 고르기")}
+            accessibilityLabel={country ? `${t("나라·지역 고르기")}, ${placeName}${regionList.length ? ` · ${regionList.map(regionLabel).join(", ")}` : ""}` : t("나라·지역 고르기")}
             hitSlop={4}
             style={({ pressed }) => [styles.layoutBtn, press(pressed, "icon")]}
           >

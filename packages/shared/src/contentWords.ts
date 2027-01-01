@@ -38,9 +38,19 @@ const REGIONS: string[] = [
 ];
 const REGION_SET = new Set(REGIONS);
 
+/** 찾기에서 지역이 적혀 있지 않은 레시피를 가리키는 값(API region=NONE) */
+export const NO_REGION = "NONE";
+
+/** 지역별 수를 모두 더하면 나라 전체 수가 되도록, 지역이 적혀 있지 않은 레시피 수를 끝에 붙인다 */
+export function withNoRegion<T extends { region: string; count: number }>(list: T[], total: number | null | undefined): { region: string; count: number }[] {
+  const rest = total == null || !list.length ? 0 : total - list.reduce((n, r) => n + r.count, 0);
+  return rest > 0 ? [...list, { region: NO_REGION, count: rest }] : list;
+}
+
 /** 지역 이름을 지금 언어로(모르는 이름은 그대로) */
 export function regionLabel(region: string | null | undefined): string {
   if (!region) return "";
+  if (region === NO_REGION) return t("지역 정보 없음");
   return REGION_SET.has(region) ? t(region) : region;
 }
 

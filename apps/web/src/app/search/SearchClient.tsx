@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Allergen, Category, CookingMethod, Course, Diet, Level, RecipeCard, RecipeQueryV3 } from "@sotdam/shared";
-import { categoryLabel, levelLabel, countryName, intlLocale, regionLabel, t, localized, themeLabel, themeEmoji, type RecipeTheme } from "@sotdam/shared";
+import { categoryLabel, continentEmoji, continentLabel, levelLabel, countryName, parseCountries, wholeContinent, intlLocale, regionLabel, t, localized, themeLabel, themeEmoji, type RecipeTheme } from "@sotdam/shared";
 import type { RecipeQuery } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -56,6 +56,7 @@ export function SearchClient() {
   const [servings, setServings] = useState<number | null>(sp.get("servings") ? Number(sp.get("servings")) : null);
   // v4 향토 지역 · 협찬 빼기
   const [region, setRegion] = useState<string | null>(sp.get("region"));
+  const picked = parseCountries(ctry); // 나라는 여러 개(쉼표)
   // 지역은 쉼표로 여러 곳(같은 나라 안)
   const regionList = region ? region.split(",").filter(Boolean) : [];
   const [regionSheet, setRegionSheet] = useState(false);
@@ -107,12 +108,15 @@ export function SearchClient() {
   const countryList = countries.data ? countries.data.filter((x) => x.count > 0 && (countryName[x.country] || x.country === "ZZ")).map((x) => x.country).sort((a, b) => Number(a === "ZZ") - Number(b === "ZZ")) : Object.keys(countryName);
   const countryCount = new Map((countries.data ?? []).map((x) => [x.country, x.count]));
   const countryTotal = (countries.data ?? []).reduce((n, x) => n + x.count, 0);
+  const whole = countries.data ? wholeContinent(picked, countryList) : null;
+  const placeIcon = whole ? continentEmoji[whole] : picked.length ? flag(picked[0]) : "";
+  const placeName = whole ? continentLabel[whole] : picked.length > 1 ? t("{first} 외 {n}곳", { first: country(picked[0]), n: picked.length - 1 }) : picked.length ? country(picked[0]) : "";
   // 고른 나라 · 지역 요약 칩(✕ 로 지우기) — '나라로' 칩 줄과 결과 머리글 아래에 함께 쓴다
   const placeChip = ctry ? (
             <button type="button" onClick={() => { setCtry(null); setRegion(null); }} aria-label={t("나라·지역 필터 지우기")}
               className="group inline-flex min-h-12 shrink-0 items-center">
               <span className="sd-press-inner inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--sd-color-bg-neutral-solid)] px-4 text-t4 font-semibold text-[var(--sd-color-fg-on-neutral-solid)]">
-                <span aria-hidden>{flag(ctry)}</span>{country(ctry)}
+                <span aria-hidden>{placeIcon}</span>{placeName}
                 {regionList.length > 0 && <span>· {regionList.length > 1 ? t("{first} 외 {n}곳", { first: regionLabel(regionList[0]), n: regionList.length - 1 }) : regionLabel(regionList[0])}</span>}
                 <XIcon size={14} />
               </span>
@@ -225,7 +229,7 @@ export function SearchClient() {
           <Chip selected={!ctry} onClick={() => { setCtry(null); setRegion(null); }}>
             {t("전체")}{countries.data && <span className="text-[13px] opacity-70">{countryTotal.toLocaleString(intlLocale())}</span>}
           </Chip>
-          {/* 나라 · 지역 거르기: 바텀시트에서 나라 하나 + 지역 여러 곳 */}
+          {/* 나라 · 지역 거르기: 바텀시트에서 대륙 → 나라 여러 개(나라가 하나면 지역도) */}
           <Chip selected={false} onClick={() => setRegionSheet(true)} icon={<FilterIcon size={15} />}>
             {t("나라·지역")}
           </Chip>
@@ -238,9 +242,9 @@ export function SearchClient() {
         countries={countryList}
         counts={countryCount}
         total={countries.data ? countryTotal : null}
-        ctry={ctry}
+        picked={picked}
         regions={regionList}
-        onApply={(c, rs) => { setCtry(c); setRegion(rs.length ? rs.join(",") : null); }}
+        onApply={(cs, rs) => { setCtry(cs.length ? cs.join(",") : null); setRegion(rs.length ? rs.join(",") : null); }}
       />
       {mode === "theme" && (
         <div className="mt-4" aria-label={t("테마")}>
@@ -319,7 +323,7 @@ export function SearchClient() {
               ))}
               {/* 나라 · 지역 거르기(어느 찾기 방식에서든) */}
               <button type="button" onClick={() => setRegionSheet(true)} aria-haspopup="dialog"
-                aria-label={ctry ? `${t("나라·지역 고르기")}, ${country(ctry)}${regionList.length ? ` · ${regionList.map(regionLabel).join(", ")}` : ""}` : t("나라·지역 고르기")}
+                aria-label={ctry ? `${t("나라·지역 고르기")}, ${placeName}${regionList.length ? ` · ${regionList.map(regionLabel).join(", ")}` : ""}` : t("나라·지역 고르기")}
                 className={`sd-press-icon relative flex h-12 w-12 items-center justify-center rounded-full ${ctry ? "text-[var(--gold)]" : "text-sd-fg-subtle"}`}>
                 <FilterIcon size={20} />
                 {ctry && <span aria-hidden className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-[var(--gold)]" />}

@@ -115,12 +115,19 @@ public class RecipeService {
         return new PageResult<>(index.load(recipes, ids).stream().map(r -> mapper.card(r, pantry, people)).toList(), q.page(), size, found.size());
     }
 
+    /** 나라 조건: 쉼표로 여러 개('KR,JP') — 하나라도 맞으면 보인다. 비면 모든 나라 */
+    public static java.util.Set<String> countries(String csv) {
+        return csv == null ? java.util.Set.of() : java.util.Arrays.stream(csv.split(",")).map(s -> s.trim().toUpperCase(java.util.Locale.ROOT))
+                .filter(s -> !s.isEmpty()).limit(300).collect(java.util.stream.Collectors.toUnmodifiableSet());
+    }
+
     /** 찾기 조건 → 색인 한 줄이 맞는지 */
     private java.util.function.Predicate<RecipeIndex.Row> matcher(Query q, Filters f, boolean adult, List<String> avoid, String aliasSlug, java.util.Set<Long> locIds) {
         List<java.util.function.Predicate<RecipeIndex.Row>> ps = new ArrayList<>();
         if (!adult) ps.add(r -> !r.adultOnly());
         if (q.category() != null) ps.add(r -> q.category().equals(r.category()));
-        if (q.country() != null) { String c = q.country().toUpperCase(); ps.add(r -> c.equals(r.country())); }
+        var cs = countries(q.country());
+        if (!cs.isEmpty()) ps.add(r -> cs.contains(r.country()));
         if (q.level() != null) ps.add(r -> q.level().equals(r.difficulty()));
         if (q.maxMinutes() != null) ps.add(r -> r.totalMinutes() <= q.maxMinutes());
         if (q.q() != null && !q.q().isBlank()) {
@@ -147,7 +154,9 @@ public class RecipeService {
         // 지역은 쉼표로 여러 개(같은 나라 안 다중 선택) — 하나라도 맞으면 보인다
         if (f.region() != null && !f.region().isBlank()) {
             List<String> rs = java.util.Arrays.stream(f.region().split(",")).map(String::trim).filter(s -> !s.isEmpty()).distinct().limit(30).toList();
-            if (!rs.isEmpty()) ps.add(r -> r.region() != null && rs.contains(r.region()));
+            // NONE = 지역이 적혀 있지 않은 레시피
+            boolean none = rs.contains("NONE");
+            if (!rs.isEmpty()) ps.add(r -> r.region() == null || r.region().isBlank() ? none : rs.contains(r.region()));
         }
         if (f.sponsored() != null) ps.add(r -> f.sponsored() == (r.sponsorBriefId() != null));
         // v6: 조리법 · 열량 상한(공식 열량, 없으면 추정 1인분 열량 — 모르는 레시피는 빠진다) · 출처

@@ -9,6 +9,7 @@ export * from "./v6";
 export * from "./v6api";
 export * from "./api";
 export * from "./tokens";
+export * from "./continents";
 export * from "./calc";
 export * from "./styles";
 export * from "./dishArt";

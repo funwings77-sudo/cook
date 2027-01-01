@@ -96,12 +96,13 @@ public class MarketController {
     @GetMapping("/recipes/regions")
     @Transactional(readOnly = true)
     public List<RegionCount> regions(@RequestParam(required = false) String country) {
+        var only = com.sotdam.api.recipe.RecipeService.countries(country); // 쉼표로 여러 나라
         boolean adult = adult();
         Map<String, long[]> counts = new LinkedHashMap<>();
         Map<String, String[]> keys = new LinkedHashMap<>();
         for (var r : index.published()) {
             if (r.region() == null || r.region().isBlank() || (!adult && r.adultOnly())) continue;
-            if (country != null && !country.isBlank() && !country.equalsIgnoreCase(r.country())) continue;
+            if (!only.isEmpty() && !only.contains(r.country())) continue;
             String k = r.country() + "|" + r.region();
             counts.computeIfAbsent(k, x -> new long[1])[0]++;
             keys.putIfAbsent(k, new String[]{r.country(), r.region()});
@@ -136,12 +137,13 @@ public class MarketController {
     @GetMapping("/recipes/themes")
     @Transactional(readOnly = true)
     public List<ThemeCount> themes(@RequestParam(required = false) String country) {
+        var only = com.sotdam.api.recipe.RecipeService.countries(country); // 쉼표로 여러 나라
         boolean adult = adult();
         Map<String, long[]> counts = new LinkedHashMap<>();
         for (String c : com.sotdam.api.recipe.RecipeThemes.CODES) counts.put(c, new long[1]);
         for (var r : index.published()) {
             if (!adult && r.adultOnly()) continue;
-            if (country != null && !country.isBlank() && !country.equalsIgnoreCase(r.country())) continue;
+            if (!only.isEmpty() && !only.contains(r.country())) continue;
             for (String t : r.themeList()) { long[] c = counts.get(t); if (c != null) c[0]++; }
         }
         List<ThemeCount> out = new ArrayList<>();
