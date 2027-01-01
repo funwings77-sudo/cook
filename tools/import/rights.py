@@ -127,7 +127,7 @@ VERIFIED.update({"USDA": ("2026-12-07", RECORD), "NHLBI": ("2026-12-08", RECORD)
                  "USDA_SNAPED": ("2026-12-09", RECORD), "CALLEJA": ("2026-12-09", RECORD), "MANILA1919": ("2026-12-09", RECORD)})
 VERIFIED.update({k: ("2026-12-28", "LIVE") for k in ("WIKIBOOKS_PL", "FORKRECIPE", "ROMAINBELLANDE", "IMPORTMATTIE", "JPYUDA", "DANKNEY", "RDA_HANSIK")})
 # 번역하지 않고 원문 그대로 넣은 레시피(wikibooks_originals.py) — 덤프 · 저장소의 라이선스를 2027-01-01 에 확인
-VERIFIED.update({k: ("2027-01-01", "LIVE") for k in ["WIKISOURCE_PL"] + ["WIKIBOOKS_ORIG_" + x for x in (
+VERIFIED.update({k: ("2027-01-01", "LIVE") for k in ["WIKISOURCE_PL", "WIKIBOOKS_HU_ZILAHY"] + ["WIKIBOOKS_ORIG_" + x for x in (
     "FR DE IT NL ES PT SV JA TR UK NO VI FI DA FA RO ID CA HE CS ZH RU PL").split()]})
 PHOTO_CHANGE = "가로 480px 이하로 줄이고 WebP 로 바꿈"
 

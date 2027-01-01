@@ -6,7 +6,7 @@
 덤프: https://dumps.wikimedia.org/<언어>wikibooks/latest/<언어>wikibooks-latest-pages-articles.xml.bz2 (본문 CC BY-SA 4.0).
 AI · 번역기를 쓰지 않는다. 위키 문법만 걷어내고, 재료 · 순서가 분명하지 않은 글은 버린다. 분량 · 온도 · 시간은 지어내지 않는다.
 좁은 규칙(recipes_of)이 놓친 글은 wikibooks_wide.py 로 한 번 더 읽는다. 읽어 보고 뺀 것은 extra/originals_removed.json.
-뺀 것: 헝가리어(책에서 옮긴 것으로 보이는 글이 많아 권리 미확인), 책 · 웹 글을 통째로 따온 페이지, 먹는 것이 아닌 것, 증류 · 독성 · 마약류.
+헝가리어는 1892년 책 한 권만(zilahy.py). 뺀 것: 헝가리어 일반 요리책(책에서 옮긴 것으로 보이는 글이 많아 권리 미확인), 책 · 웹 글을 통째로 따온 페이지, 먹는 것이 아닌 것, 증류 · 독성 · 마약류.
 """
 import bz2
 import collections
@@ -26,6 +26,7 @@ import prepare_public_recipes as P
 import countries
 import rights
 import wikibooks_wide as wide
+import zilahy
 
 # 언어 → (이름공간, 제목 앞부분)
 SPACES = {'fr':('0','Livre de cuisine/'),'de':('0','Kochbuch/'),'it':('0','Libro di cucina/'),'nl':('0','Kookboek/'),'es':('0','Artes culinarias/Recetas/'),'pt':('0','Livro de receitas/'),'sv':('0','Kokboken/'),'ja':('0','料理本/'),
@@ -187,7 +188,7 @@ SA = "CC BY-SA 4.0"
 NAMES = {"fr": ("프랑스어", "Livre de cuisine"), "de": ("독일어", "Kochbuch"), "it": ("이탈리아어", "Libro di cucina"), "nl": ("네덜란드어", "Kookboek"), "es": ("스페인어", "Artes culinarias"), "pt": ("포르투갈어", "Livro de receitas"),
          "sv": ("스웨덴어", "Kokboken"), "ja": ("일본어", "料理本"), "tr": ("튀르키예어", "Yemek"), "uk": ("우크라이나어", "Рецепт"), "no": ("노르웨이어", "Kokebok"), "vi": ("베트남어", "Nấu ăn"), "fi": ("핀란드어", "Keittokirja"),
          "da": ("덴마크어", "WikiKogebogen"), "fa": ("페르시아어", "کتاب آشپزی"), "ro": ("루마니아어", "Carte de bucate"), "id": ("인도네시아어", "Resep"), "ca": ("카탈루냐어", "Llibre de cuina"), "he": ("히브리어", "ספר מתכונים"),
-         "cs": ("체코어", "Wikikuchařka"), "zh": ("중국어", "食谱"), "ru": ("러시아어", "Рецепт"), "pl": ("폴란드어", "Książka kucharska")}
+         "cs": ("체코어", "Wikikuchařka"), "zh": ("중국어", "食谱"), "ru": ("러시아어", "Рецепт"), "pl": ("폴란드어", "Książka kucharska"), "hu": ("헝가리어", "Zilahy Ágnes")}
 
 
 SERVES = re.compile(r"(?im)^(?:comensales|porties|portioner|porsjoner|提供人数|porții|număr_porții|порций|הגשה|annoksia|số người ăn|personnes|portions|cantidad para)\s*=\s*(\d{1,2})|(?:pour|per|für|para|voor|för|til|untuk|for)\s+(\d{1,2})\s*(?:pers|portion|porsi|comens|Pers)|(\d{1,2})\s*(?:fő|személy|portioner|порц|人分|人份|kişilik)")
@@ -197,6 +198,12 @@ GENERIC_HEAD = re.compile(r"^(?:рецепт|вариант|receita|receta|recet
 
 def extract(dumps: str, out_dir: str, lang: str) -> None:
     """덤프 → 재료와 순서가 모두 있는 레시피"""
+    if lang == "hu":  # 일반 요리책은 글의 출처를 알 수 없어 보호 기간이 끝난 1892년 책만
+        out, left = zilahy.extract(os.path.join(dumps, "huwikibooks-latest-pages-articles.xml.bz2"), sys.modules[__name__])
+        with open(os.path.join(out_dir, "hu.json"), "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False)
+        print(lang, len(out), {k: len(v) for k, v in left.items()})
+        return
     ns_want, prefix = SPACES[lang]
     out, why, seen = [], collections.Counter(), {}
     with bz2.open(os.path.join(dumps, f"{lang}wikibooks-latest-pages-articles.xml.bz2")) as f:
@@ -371,6 +378,10 @@ def source_of(r: dict) -> tuple[dict, str]:
         m = OrderedDict([("key", "WIKISOURCE_PL"), ("kind", "OPEN_LICENSE"), ("name", "Open Recipe Corpus — 폴란드 옛 요리책(폴란드어 위키문헌)"), ("url", "https://github.com/Rippy1911/open-recipe-corpus"),
                          ("license", SA), ("attribution", "저작권이 끝난 폴란드 요리책(pl.wikisource.org)을 Open Recipe Corpus(Airon)가 오늘날 단위 · 맞춤법으로 고친 글, CC BY-SA 4.0 · 폴란드어 원문 그대로")])
         return m, f"{b.get('author') or '작자 미상'}, 「{b['book']}」({b['year']}, 퍼블릭 도메인, pl.wikisource.org) · Open Recipe Corpus(Airon)가 오늘날 단위 · 맞춤법으로 고친 글, CC BY-SA 4.0 · 폴란드어 원문 그대로(번역 안 함)"
+    if r.get("zilahy"):
+        m = OrderedDict([("key", "WIKIBOOKS_HU_ZILAHY"), ("kind", "OPEN_LICENSE"), ("name", "질러히 아그네시 「Valódi magyar szakácskönyv」(1892, 헝가리어 위키책)"), ("url", "https://hu.wikibooks.org/wiki/Zilahy_%C3%81gnes"),
+                         ("license", SA), ("attribution", "Zilahy Ágnes(1848~1908), 「Valódi magyar szakácskönyv」(1892, 저작권 만료)를 헝가리어 위키책 기여자(hu.wikibooks.org)가 옮겨 적은 글, CC BY-SA 4.0 · 헝가리어 원문 그대로(형식만 정리) · 재료 이름은 솥담이 본문에서 뽑아 적음(분량은 만드는 법에)")])
+        return m, m["attribution"] + (f" · 판 {r['rev']}" if r.get("rev") else "")
     extra = " · Open Recipe Corpus(Airon)가 정리한 글" if r["l"] == "pl" else ""
     m = OrderedDict([("key", "WIKIBOOKS_ORIG_" + r["l"].upper()), ("kind", "OPEN_LICENSE"), ("name", f"Wikibooks 「{book}」 ({ko} 위키책 원문)"), ("url", f"https://{r['l']}.wikibooks.org/"),
                      ("license", SA), ("attribution", f"{ko} 위키책 「{book}」 기여자({r['l']}.wikibooks.org), CC BY-SA 4.0{extra} · {ko} 원문 그대로(형식만 정리)")])
@@ -379,7 +390,7 @@ def source_of(r: dict) -> tuple[dict, str]:
 
 # 기원이 따로 없는 집밥은 그 요리책이 쓰인 나라로 본다(레시피마다 읽고 정한 나라 extra/countries.json 이 먼저)
 HOME = {"pt": "BR", "fr": "FR", "ca": "ES", "es": "ES", "it": "IT", "de": "DE", "nl": "NL", "da": "DK", "sv": "SE", "no": "NO", "fi": "FI", "cs": "CZ", "ro": "RO", "id": "ID", "vi": "VN", "ja": "JP",
-        "zh": "CN", "ru": "RU", "uk": "UA", "pl": "PL", "he": "IL", "fa": "IR", "tr": "TR"}
+        "zh": "CN", "ru": "RU", "uk": "UA", "pl": "PL", "he": "IL", "fa": "IR", "tr": "TR", "hu": "HU"}
 COUNTRIES = countries.load()
 SIGN = re.compile(  # 글 끝의 편집자 서명 · 날짜 · 몇 명분 · 다른 사이트 안내
     r"^(?:von: ?\S+|(?:[^.!?]{0,40}[,\s]\s*)?(?:am )?(?:\d{1,2}\.\s?\d{1,2}\.\s?\d{2,4}|\d{4}-\d\d-\d\d)|\d{1,3}(?:\.\d{1,3}){3}.*|\d{1,2} [^\W\d]{3,10} 20\d\d|untuk:? \d+ \w+|[a-z-]{2,10}:[^\W\d]\S+(?: \S+)?)$", re.I)
@@ -431,15 +442,17 @@ def record(r: dict) -> tuple[dict | None, str | None]:
         steps.append({"text": s, "timerSeconds": sec} if sec else {"text": s})
     look = title + " | " + cats
     course = next((c for c, w in COURSE if w.search(title)), None) or next((c for c, w in COURSE if w.search(cats)), None)
+    course = r.get("course") or course
     wet = [bool(ALCOHOL_IN.search(NOT_ALCOHOL.sub(" ", i["name"]))) for i in ings]
     said = " ".join(said)
     adult = bool(ALCOHOL_DISH.search(look) or BAR.search(said) and any(wet) or any(wet) and not HEAT.search(said)
                  or wet[0] and len(ings) <= 8 and len(said) < 450 and course in (None, "DRINK"))  # 뜨거운 와인처럼 술이 주인공인 것
+    adult = r["adult"] if r.get("zilahy") else adult
     meta, attribution = source_of(r)
     minutes = r["m"] if r["m"] and 0 < r["m"] <= 48 * 60 else None
     est = minutes or P.estimate_minutes("OTHER", steps, len(ings))
     rec = OrderedDict([("originalId", "ORG-" + r["id"]), ("sourceKey", meta["key"]), ("title", rights.GENERIC_TITLES.get("ORG-" + r["id"], title)[:160]), ("summary", r.get("sum")),
-                       ("country", next((c for c, w in CUISINE if w.search(look)), None)), ("category", "BAKING" if BAKED.search(title if course in ("SOUP", "SALAD", "SAUCE", "DRINK", "PRESERVE") else look) else "COOKING"), ("course", course), ("cookingMethod", None),
+                       ("country", next((c for c, w in CUISINE if w.search(look)), None)), ("category", "BAKING" if r.get("baked") or BAKED.search(title if course in ("SOUP", "SALAD", "SAUCE", "DRINK", "PRESERVE") else look) else "COOKING"), ("course", course), ("cookingMethod", None),
                        ("level", P.level_of(len(ings), len(steps), est, "OTHER")), ("minutes", est), ("minutesEstimated", minutes is None),
                        ("servings", people if people and 0 < people <= 50 else None), ("adultOnly", adult), ("cover", None), ("ingredients", ings), ("steps", steps), ("tips", []),
                        ("textLanguage", r["l"]),
