@@ -20,5 +20,10 @@ public final class Months {
     }
     public static Instant startOf(YearMonth m) { return m.atDay(1).atStartOfDay(KST).toInstant(); }
     public static Instant startOfDay(LocalDate d) { return d.atStartOfDay(KST).toInstant(); }
+    /** now 에서 ago 만큼 전. 지난달로 넘어가면 이번 달 첫 순간(매달 1일에 만든 시드가 지난달 정산에 섞이지 않게) */
+    public static Instant agoThisMonth(Instant now, java.time.Duration ago) {
+        Instant at = now.minus(ago), start = startOf(YearMonth.from(now.atZone(KST)));
+        return at.isBefore(start) ? start : at;
+    }
     public static ZonedDateTime nowKst() { return ZonedDateTime.now(KST); }
 }

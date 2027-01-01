@@ -256,7 +256,7 @@ public class DataSeeder implements ApplicationRunner {
         backdated(master, carbonara, "COOK_COMPLETE", 10, prev);
 
         // ─── 이번 달 거래 ───
-        billing.recordSubscriptionPayment(member.getId(), "PLUS", "MONTHLY", "WEB_PG", 5_900, "seed-cur-plus", Instant.now().minus(Duration.ofHours(1)));
+        billing.recordSubscriptionPayment(member.getId(), "PLUS", "MONTHLY", "WEB_PG", 5_900, "seed-cur-plus", Months.agoThisMonth(Instant.now(), Duration.ofHours(1)));
         billing.purchase(member.getId(), "RECIPE", duck.getId(), null, "WEB_PG", "seed-duck");
         billing.purchase(member.getId(), "TIP", kimchi.getId(), 3_000L, "WEB_PG", "seed-tip");
         billing.purchase(free.getId(), "CLASS", knife.getId(), null, "WEB_PG", "seed-class");

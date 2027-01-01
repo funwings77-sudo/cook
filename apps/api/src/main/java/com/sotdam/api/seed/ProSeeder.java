@@ -183,18 +183,19 @@ public class ProSeeder implements ApplicationRunner {
         jobs.save(b);
     }
 
-    /** 누룩 캠페인 노출(어제) → 클릭 → 누룩 2개 주문(같은 사용자, 7일 안) */
+    /** 누룩 캠페인 노출(어제, 1일이면 이번 달 첫 순간) → 클릭 → 누룩 2개 주문(같은 사용자, 7일 안) */
     private void seedCampaignChain(User u) {
         Campaign c = campaigns.findByStatusAndPlacement("ACTIVE", "FEED").stream()
                 .filter(x -> x.getLandingProductId() != null).min(java.util.Comparator.comparing(Campaign::getId)).orElse(null);
         if (c == null) return;
         Product p = products.findById(c.getLandingProductId()).orElse(null);
         if (p == null || p.isAdultOnly() || p.getStock() < 2) return;
-        Instant served = Instant.now().minus(Duration.ofDays(1));
+        Instant now = Instant.now(), served = Months.agoThisMonth(now, Duration.ofDays(1));
+        Instant clicked = served.plus(Duration.ofMinutes(1)).isBefore(now) ? served.plus(Duration.ofMinutes(1)) : served;
         AdImpression imp = new AdImpression();
         imp.setId(UUID.randomUUID().toString()); imp.setCampaignId(c.getId()); imp.setUserId(u.getId()); imp.setDeviceKey("u" + u.getId());
         imp.setServedAt(served); imp.setServedDate(served.atZone(Months.KST).toLocalDate()); imp.setYm(Months.ym(served));
-        imp.setCost(8); imp.setClicked(true); imp.setClickedAt(served.plus(Duration.ofMinutes(1))); imp.setClickUserId(u.getId());
+        imp.setCost(8); imp.setClicked(true); imp.setClickedAt(clicked); imp.setClickUserId(u.getId());
         impressions.save(imp);
         c.setImpressions(c.getImpressions() + 1); c.setClicks(c.getClicks() + 1); c.setSpent(c.getSpent() + 8);
         commerce.order(u.getId(), List.of(new CommerceService.Item(p.getId(), 2)), null);
