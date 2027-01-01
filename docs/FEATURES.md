@@ -248,6 +248,7 @@
 - (서버) `CookableQuery`에 `course?`, `cookingMethod?`, `source?` 거르기 추가(결과 카드에는 `course`·`cookingMethod`·`source`가 실려 칩으로 보여 줄 수 있다).
 - (서버) 새 엔드포인트: `GET /credits/recipes`(공개) → `RecipeCredit[]` `{kind, name, license, url, attribution, count}`; `GET /master/public-import` → `PublicImportStatus`; `POST /master/recipes/{id}/hide`·`/unhide`(ADMIN·SUPER_MASTER — 숨긴 공개 레시피는 다시 가져와도 숨긴 채). 정적 사진 `/seed/public/{kr|world}/…` 공개.
 - (서버) 가져오기는 설정 `sotdam.import.public-recipes=true`(기본 켬, 환경변수 `SOTDAM_IMPORT_PUBLIC`)일 때 시작 시 실행, 테스트는 `src/test/resources/config/application.yml`에서 끈다. 출처 id로 멱등, 내용 해시가 바뀐 것만 고치고, 파일에서 빠진 것은 숨긴다. 사전에 없는 재료 이름은 `new_ingredient_candidates`(자동 추가 안 함).
+- (서버, 2027-01-01) `RecipeSource.textLanguage?` 추가 — 번역하지 않은 원문 레시피의 본문 언어(예: `"it"`). 한국어 본문이면 없음. 이런 레시피는 알레르기 · 식단 · 재료 조건을 고르면 결과에서 빠지고 `GET /recipes/{id}/text`는 AI 번역 없이 원문을 준다.
 
 ## v6 화면 진행(웹·콘솔, 2026-12-06)
 - (웹) 찾기: '자세히 거르기'에 음식 종류(칩)·조리법(끓이기·볶기·찌기·굽기·튀기기)·1인분 열량(300/500/700kcal 이하)·출처(전체/공개 레시피/크리에이터), 정렬 '열량 낮은 순'. 주소 `cookingMethod`·`maxKcal`·`source`·`sort`에 남는다. 완료.

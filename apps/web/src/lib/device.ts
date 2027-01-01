@@ -147,7 +147,7 @@ export function speak(text: string, lang?: string) {
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   // lang을 주면 그 말로(요리 모드 '읽는 언어'), 없으면 글에 한글이 있으면 한국어 목소리, 아니면 화면 언어
-  u.lang = lang && isAppLocale(lang) ? intlLocale(lang) : /[가-힣]/.test(text) ? "ko-KR" : intlLocale(); u.rate = 0.95;
+  u.lang = lang ? (isAppLocale(lang) ? intlLocale(lang) : lang) : /[가-힣]/.test(text) ? "ko-KR" : intlLocale(); u.rate = 0.95;
   const voice = window.speechSynthesis.getVoices().find((v) => v.lang.replace("_", "-").toLowerCase().startsWith(u.lang.slice(0, 2).toLowerCase()));
   if (voice) u.voice = voice;
   u.onstart = () => emitSpeaking(true);

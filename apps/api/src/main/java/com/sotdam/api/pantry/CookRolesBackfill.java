@@ -49,7 +49,7 @@ public class CookRolesBackfill {
         if (dict.all().isEmpty()) return 0;
         Integer n = tx.execute(s -> {
             int count = 0;
-            for (Recipe r : recipes.findAll()) {
+            for (Recipe r : recipes.findByTextLanguageIsNull()) {
                 List<RecipeDtos.Ingredient> ings = r.getIngredients() == null ? List.of() : r.getIngredients();
                 if (CookRules.decode(r.getIngredientRoles()).size() == ings.size()) continue;
                 List<RecipeDtos.Ingredient> linked = new ArrayList<>(ings.size());

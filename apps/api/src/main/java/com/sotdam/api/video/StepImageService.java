@@ -141,7 +141,7 @@ public class StepImageService {
 
     /** 모든 레시피(어른용 제외)를 별점 많은 순으로. 만든 수를 돌려준다 */
     int runAll(int max) {
-        List<RecipeIndex.Row> rows = new ArrayList<>(index.published());
+        List<RecipeIndex.Row> rows = new ArrayList<>(index.published().stream().filter(r -> !r.untranslated()).toList()); // 번역 안 한 원문 레시피에는 만들지 않는다(비용)
         rows.sort(Comparator.comparingInt(RecipeIndex.Row::ratingCount).reversed()
                 .thenComparing(Comparator.comparingDouble(RecipeIndex.Row::rating).reversed())
                 .thenComparingLong(RecipeIndex.Row::id));

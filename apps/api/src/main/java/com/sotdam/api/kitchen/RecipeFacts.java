@@ -52,6 +52,7 @@ public class RecipeFacts {
     public RecipeDtos.RecipeCard card(Recipe r, List<String> pantry) { return mapper.card(r, pantry); }
 
     public Facts of(Recipe r) {
+        if (r.isUntranslated()) return new Facts(r.getCourse(), null, List.of(), List.of()); // 외국어 재료로는 식단·알레르기를 짐작하지 않는다
         JsonNode card = Json.MAPPER.valueToTree(mapper.card(r, null));
         String course = text(card, "course");
         Long cost = card.path("costPerServingKrw").isNumber() ? card.path("costPerServingKrw").asLong() : null;

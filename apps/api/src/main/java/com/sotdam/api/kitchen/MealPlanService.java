@@ -149,7 +149,7 @@ public class MealPlanService {
         List<String> avoid = u.getAvoidIngredients().stream().map(String::toLowerCase).toList();
 
         List<Cand> pool = new ArrayList<>();
-        for (Recipe r : recipes.findByStatus("PUBLISHED")) {
+        for (Recipe r : recipes.findByStatusAndTextLanguageIsNull("PUBLISHED")) {
             if (!RecipeFacts.visibleTo(r, u)) continue;
             if (avoid.stream().anyMatch(a -> r.getIngredientNames().contains(a))) continue;
             if (q.maxMinutes() != null && r.getTotalMinutes() > q.maxMinutes()) continue;

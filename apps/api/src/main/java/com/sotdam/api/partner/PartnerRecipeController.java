@@ -58,7 +58,7 @@ public class PartnerRecipeController {
         Set<Long> optedIn = profiles.findByDataLicenseOptInTrue().stream().map(CreatorProfile::getUserId).collect(Collectors.toSet());
         String query = q == null ? "" : q.trim().toLowerCase();
         int limit = Math.max(1, Math.min(size, 50));
-        List<Recipe> found = recipes.findByStatus("PUBLISHED").stream()
+        List<Recipe> found = recipes.findByStatusAndTextLanguageIsNull("PUBLISHED").stream()
                 .filter(r -> optedIn.contains(r.getCreatorId()) && "FREE".equals(r.getAccessType()))
                 .filter(r -> query.isEmpty() || r.getTitle().toLowerCase().contains(query)
                         || (r.getIngredientNames() != null && r.getIngredientNames().toLowerCase().contains(query)))

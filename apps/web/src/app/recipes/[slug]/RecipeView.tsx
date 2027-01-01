@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { MealSlot, Product, RecipeDetail, SafetyTag } from "@sotdam/shared";
-import { ingredientEmoji, safetyLabel, scaleGrams, serverWord, won, t, themeLabel, themeEmoji, coverLabel, coverNote, regionLabel, getLocale, intlLocale, withRecipeText, RECIPE_AUTO_TRANSLATE, stepScene, licenseLink, showsAsWritten, aiMade } from "@sotdam/shared";
+import { bodyLanguage, languageName, ingredientEmoji, safetyLabel, scaleGrams, serverWord, won, t, themeLabel, themeEmoji, coverLabel, coverNote, regionLabel, getLocale, intlLocale, withRecipeText, RECIPE_AUTO_TRANSLATE, stepScene, licenseLink, showsAsWritten, aiMade } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { askLogin } from "@/lib/askLogin";
 import { useAuth } from "@/lib/auth";
@@ -223,6 +223,8 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
   const resumable = !!progress && !progress.done && progress.step > 0;
   const startLabel = resumable ? t("{n}단계부터 이어서 하기", { n: progress!.step + 1 }) : t("요리 시작");
 
+  const bodyLang = bodyLanguage(base); // 번역하지 않은 원문 레시피면 그 원문의 말
+  const raw = bodyLang !== "ko";
   const o = r.original;
   const origIng = o && o.ingredients.length === r.ingredients.length ? o.ingredients : null;
   const origSteps = o && o.steps.length === r.steps.length ? o.steps : null;
@@ -267,14 +269,20 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
             : t("지금은 이 언어로 옮기지 못해 한국어로 보여요")}
         </p>
       )}
-      <h1 className="mt-4 text-[30px] font-extrabold leading-[1.25] tracking-[-0.035em]" lang={r === base ? "ko" : loc}>{r.title}</h1>
+      <h1 className="mt-4 text-[30px] font-extrabold leading-[1.25] tracking-[-0.035em]" lang={r === base ? bodyLang : loc} dir="auto">{r.title}</h1>
       <p className="mt-1 text-[14px] text-muted">
         {/* 원래 이름이 있으면 나라 옆에 함께. 나라를 정하지 않은 요리(ZZ)는 '기타' 대신 원래 이름만 */}
         {!(o?.title && r.country === "ZZ") && <><span aria-hidden>{flag(r.country)}</span> {country(r.country)}{r.region ? ` · ${regionLabel(r.region)}` : ""}{" · "}</>}
         {o?.title && <><span lang={o.language}>{o.title}</span>{" · "}</>}
-        {t("{n}인분", { n: r.servings })}
+        {raw && r.servings <= 1 ? t("원문 그대로({lang})", { lang: languageName(bodyLang) }) : t("{n}인분", { n: r.servings })}
       </p>
-      {r.summary && (
+      {raw && (
+        <p className="card mt-3 px-4 py-3 text-[14px] leading-relaxed" role="note">
+          <b>{t("아직 번역하지 않은 원문이에요({lang})", { lang: languageName(bodyLang) })}</b>
+          <span className="mt-0.5 block text-muted">{t("알레르기 재료를 확인하지 못했어요. 재료를 꼭 직접 확인해 주세요.")}</span>
+        </p>
+      )}
+      {r.summary && !(raw && loc === "ko" && /원문 레시피예요/.test(r.summary)) && (
         <div className="mt-2">
           <p id="recipe-desc" className={`text-[15px] leading-relaxed text-muted ${descOpen ? "" : "line-clamp-2"}`}>{r.summary}</p>
           {r.summary.length > 60 && (
@@ -296,7 +304,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
         if (r.rating > 0) cards.push({ key: "rating", label: t("만족도"), value: <><StarIcon size={15} filled className="mr-1 inline align-[-1px] text-star" />{r.rating.toFixed(1)}</> });
         const fill = [
           { key: "level", label: t("난이도"), value: <>{level(r.level)}</> },
-          { key: "servings", label: t("인분"), value: <>{t("{n}인분", { n: r.servings })}</> },
+          ...(raw && r.servings <= 1 ? [] : [{ key: "servings", label: t("인분"), value: <>{t("{n}인분", { n: r.servings })}</> }]),
         ];
         for (const f of fill) if (cards.length < 3) cards.push(f);
         const shown = new Set(cards.map((c) => c.key));
@@ -329,11 +337,13 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
       <section className="card mt-6 !border-[var(--sd-color-stroke-gold)] !bg-[var(--sd-color-bg-brand-weak)] px-4 pb-2 pt-3" aria-labelledby="ing-title">
         <div className="flex items-center justify-between gap-2">
           <h2 id="ing-title" className="sd-text-title">{t("재료")}</h2>
-          <div className="flex items-center" role="group" aria-label={t("인분")}>
+          {/* 원문 그대로인 레시피는 재료 줄에 적힌 분량을 셈해 바꿀 수 없어 인분을 조절하지 않는다 */}
+          {raw ? r.servings > 1 && <span className="min-h-12 content-center text-[16px] font-bold text-sage">{t("{n}인분 기준", { n: r.servings })}</span>
+          : <div className="flex items-center" role="group" aria-label={t("인분")}>
             <button type="button" aria-label={t("1인분 줄이기")} disabled={servings <= 1} onClick={() => setServings((s) => Math.max(1, s - 1))} className="flex h-12 w-12 items-center justify-center rounded-full bg-paper text-fg disabled:opacity-30"><MinusIcon size={20} /></button>
             <span className="min-w-[80px] text-center text-[16px] font-bold text-sage" aria-live="polite">{t("{n}인분 기준", { n: servings })}</span>
             <button type="button" aria-label={t("1인분 늘리기")} disabled={servings >= 20} onClick={() => setServings((s) => Math.min(20, s + 1))} className="flex h-12 w-12 items-center justify-center rounded-full bg-paper text-fg disabled:opacity-30"><PlusIcon size={20} /></button>
-          </div>
+          </div>}
         </div>
         {(gramsOk || (user && pantryItems.length > 0)) && (
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -359,7 +369,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
                     className="-ml-3 flex h-12 w-12 shrink-0 items-center justify-center"><CheckBox checked={done} /></button>
                   <span aria-hidden className={`mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-paper text-[24px] max-[359px]:hidden ${done ? "opacity-45" : ""}`}>{ingredientEmoji((base.ingredients[i] ?? ing).name)}</span>
                   <span className={`min-w-0 flex-1 ${done ? "opacity-45" : ""}`}>
-                    <span className={`block text-[17px] font-bold leading-snug ${done ? "line-through" : ""}`}>
+                    <span className={`block text-[17px] font-bold leading-snug ${done ? "line-through" : ""}`} dir={raw ? "auto" : undefined} lang={raw ? bodyLang : undefined}>
                       {ing.ingredientSlug ? <Link href={`/ingredients/${encodeURIComponent(ing.ingredientSlug)}`} className="inline-flex min-h-11 items-center hover:underline">{ing.name}</Link> : ing.name}
                       {origIng && <span lang={o!.language} className="ml-1 text-[13px] font-normal text-faint">/ {origIng[i]}</span>}
                     </span>
@@ -413,7 +423,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
                 <Link href={`/recipes/${r.slug}/cook?step=${s.order}`} aria-label={t("{n}단계부터 요리 모드로 보기", { n: s.order })} className="flex items-start gap-3 py-4">
                   <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sd-brand-solid text-[15px] font-bold tabular-nums text-sd-fg-on-brand">{s.order}</span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[17px] font-medium leading-[1.6]">{s.text}</span>
+                    <span className="block text-[17px] font-medium leading-[1.6]" dir={raw ? "auto" : undefined} lang={raw ? bodyLang : undefined}>{s.text}</span>
                     {origSteps && <span lang={o!.language} className="mt-1 line-clamp-1 block text-[13px] text-faint">{origSteps[i]}</span>}
                     {s.timerSeconds ? <span className="accent-soft mt-1.5 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[13px] font-bold"><ClockIcon size={12} /> {s.timerLabel ? `${s.timerLabel} ` : ""}{s.timerSeconds < 60 ? t("{n}초", { n: s.timerSeconds }) : minutesText(Math.round(s.timerSeconds / 60))}</span> : null}
                     {s.safety.length > 0 && <span className="mt-1.5 flex items-center gap-1.5 text-[13px] font-semibold"><span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-tomato" />{s.safety.map((tag) => safetyLabel[tag]).join(" ")}</span>}
@@ -532,7 +542,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
         <IngredientGuidesPanel recipe={r} />
         <RecipeToolsPanel recipe={r} />
 
-        <PairingsPanel recipe={r} />
+        {!raw && <PairingsPanel recipe={r} />}
 
         {/* 자세히 보기 */}
         {(r.advanced && Object.keys(r.advanced).length > 0) || r.ingredients.some((i) => i.grams) || r.sources.length > 0 ? (
@@ -806,7 +816,7 @@ function BottomActionBar({ r, servings, href, label, saved, onToggleSave }: { r:
         <span aria-hidden className="h-8 w-px shrink-0 bg-[var(--sd-color-stroke-neutral-muted)]" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-t6 font-bold">{r.minutesEstimated ? t("약") + " " : ""}{minutesText(r.minutes)}</p>
-          <p className="truncate text-t3 text-sd-fg-subtle">{t("{n}인분", { n: servings })} · {level(r.level)}</p>
+          <p className="truncate text-t3 text-sd-fg-subtle">{bodyLanguage(r) !== "ko" && r.servings <= 1 ? "" : `${t("{n}인분", { n: servings })} · `}{level(r.level)}</p>
         </div>
         <Link href={href} className={buttonCls("brandSolid", "medium", "shrink-0 px-6 text-t5")}>
           <PlayIcon size={16} /> {label}

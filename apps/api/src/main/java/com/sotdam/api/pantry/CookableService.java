@@ -81,7 +81,7 @@ public class CookableService {
         Snapshot s = snapshot;
         if (s != null && s.count() == count && Objects.equals(s.maxUpdated(), max) && s.dictVersion() == v && now - s.at() < SNAPSHOT_TTL_MS) return s.list();
         List<Prepared> list = new ArrayList<>();
-        for (Recipe r : recipes.findByStatus("PUBLISHED")) list.add(prepare(r));
+        for (Recipe r : recipes.findByStatusAndTextLanguageIsNull("PUBLISHED")) list.add(prepare(r));
         snapshot = new Snapshot(count, max, v, now, List.copyOf(list));
         return list;
     }

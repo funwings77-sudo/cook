@@ -73,6 +73,10 @@ public class RecipeTextService {
         List<IngredientText> koIng = d.ingredients() == null ? List.of() : d.ingredients().stream().map(i -> new IngredientText(i.name(), i.note())).toList();
         List<String> koTips = d.tips() == null ? List.of() : d.tips();
         String creator = d.creator() == null ? null : d.creator().displayName();
+        // 번역하지 않은 원문 레시피: 어느 언어로 물어도 원문 그대로(AI 번역을 부르지 않는다). 번역을 저장해 두면 아래 본문 비교로 그것을 쓴다
+        String body = d.source() == null ? null : d.source().textLanguage();
+        if (body != null && (body.equals(lang) || "ko".equals(lang) || texts.findByRecipeIdAndLang(d.id(), lang).isEmpty()))
+            return new Text(body, "CONTENT", d.title(), ko, d.summary(), koIng, koTips, creator);
         if ("ko".equals(lang)) return new Text("ko", "CONTENT", d.title(), ko, d.summary(), koIng, koTips, creator);
         if (d.locked()) throw ApiException.planRequired(); // 미리 보기 단계만 옮겨 두면 저장본이 반쪽이 된다
         String hash = hash(d.title(), ko, d.summary(), koIng, koTips, creator);

@@ -54,6 +54,16 @@ public class RecipeDerivation {
 
     /** 레시피 엔티티의 파생 필드를 채운다(저장은 호출한 쪽 트랜잭션이 한다). */
     public void derive(Recipe r) {
+        if (r.isUntranslated()) { // 한국어 사전으로는 외국어 재료를 알 수 없다 — 짐작하지 않고 비워 둔다(알레르기 거르기에서는 따로 뺀다)
+            r.setIngredientSlugs("");
+            r.setIngredientRoles("");
+            r.setAllergens("");
+            r.setDiets("");
+            r.setFlavors("");
+            r.setCostPerServingKrw(null);
+            r.setNutritionAuto(false);
+            return;
+        }
         List<RecipeDtos.Ingredient> ings = r.getIngredients() == null ? List.of() : r.getIngredients();
         List<AnalyzeLine> lines = new ArrayList<>();
         for (RecipeDtos.Ingredient i : ings) lines.add(new AnalyzeLine(i.name(), i.grams(), i.household()));
@@ -139,7 +149,7 @@ public class RecipeDerivation {
     @Transactional
     public int recomputeAll() {
         int n = 0;
-        for (Recipe r : recipes.findAll()) {
+        for (Recipe r : recipes.findByTextLanguageIsNull()) {
             derive(r);
             n++;
         }

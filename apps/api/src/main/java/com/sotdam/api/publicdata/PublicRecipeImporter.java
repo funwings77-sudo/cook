@@ -14,13 +14,16 @@ import com.sotdam.api.user.CreatorProfileRepository;
 import com.sotdam.api.user.User;
 import com.sotdam.api.user.UserRepository;
 import jakarta.persistence.EntityManager;
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
 import java.util.*;
+import java.util.zip.GZIPInputStream;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -64,12 +67,14 @@ public class PublicRecipeImporter {
     private final ResourceLoader resources;
     private final String filesBase;
     private final String defaultFile;
+    private final String originalsFile;
 
     public PublicRecipeImporter(EntityManager em, TransactionTemplate tx, UserRepository users, CreatorProfileRepository profiles,
                                 PasswordEncoder encoder, IngredientService dict, PublicImportEntities.Candidates candidates,
                                 PublicImportEntities.Runs runs, ResourceLoader resources,
                                 @Value("${sotdam.files-base-url}") String filesBase,
-                                @Value("${sotdam.import.public-recipes-file:classpath:import/public-recipes.json}") String defaultFile) {
+                                @Value("${sotdam.import.public-recipes-file:classpath:import/public-recipes.json}") String defaultFile,
+                                @Value("${sotdam.import.original-recipes-file:}") String originalsFile) {
         this.em = em;
         this.tx = tx;
         this.users = users;
@@ -81,12 +86,15 @@ public class PublicRecipeImporter {
         this.resources = resources;
         this.filesBase = filesBase.replaceAll("/$", "");
         this.defaultFile = defaultFile;
+        this.originalsFile = originalsFile;
     }
 
     public String defaultFile() { return defaultFile; }
 
     /** 설정된 파일(기본 classpath:import/public-recipes.json)을 읽어 가져온다 */
-    public Result run() { return run(resources.getResource(defaultFile)); }
+    public Result run() {
+        return run(resources.getResource(defaultFile), originalsFile == null || originalsFile.isBlank() ? null : resources.getResource(originalsFile));
+    }
 
     /** 파일 머리만 읽기(마스터 현황 — 아직 한 번도 가져오지 않았을 때) */
     public PublicRecipeFile readHeader() {
@@ -99,7 +107,10 @@ public class PublicRecipeImporter {
         }
     }
 
-    public synchronized Result run(Resource res) {
+    public Result run(Resource res) { return run(res, null); }
+
+    /** originals: 번역하지 않은 원문 레시피(한 줄에 하나씩인 .jsonl.gz, 첫 줄은 출처 머리말). 커서 한꺼번에 올리지 않고 묶음씩 읽어 넣는다 */
+    public synchronized Result run(Resource res, Resource originals) {
         long t0 = System.nanoTime();
         Instant started = Instant.now();
         byte[] bytes;
@@ -131,26 +142,31 @@ public class PublicRecipeImporter {
         }
         int[] counts = new int[3]; // created, updated, failed
         List<Map<String, String>> failures = new ArrayList<>();
-        for (int from = 0; from < todo.size(); from += BATCH) {
-            List<Item> batch = todo.subList(from, Math.min(from + BATCH, todo.size()));
-            tx.executeWithoutResult(s -> {
-                for (Item it : batch) {
-                    try {
-                        Object[] ex = existing.get(it.originalId());
-                        String why = upsert(it, ex == null ? null : (Long) ex[1], creatorId, metas.get(it.sourceKey()));
-                        if (why != null) {
-                            counts[2]++;
-                            failures.add(Map.of("id", it.originalId(), "reason", why));
-                        } else counts[ex == null ? 0 : 1]++;
-                    } catch (RuntimeException e) {
-                        counts[2]++;
-                        failures.add(Map.of("id", it.originalId(), "reason", "ERROR: " + String.valueOf(e.getMessage()).lines().findFirst().orElse("")));
-                        log.warn("공개 레시피 가져오기 실패 {}: {}", it.originalId(), e.toString());
+        for (int from = 0; from < todo.size(); from += BATCH)
+            save(todo.subList(from, Math.min(from + BATCH, todo.size())), existing, metas, creatorId, counts, failures);
+        PublicRecipeFile header = file.header();
+        if (originals != null && originals.exists()) {
+            try (BufferedReader in = new BufferedReader(new InputStreamReader(new GZIPInputStream(originals.getInputStream(), 1 << 16), StandardCharsets.UTF_8))) {
+                PublicRecipeFile head = Json.read(in.readLine(), PublicRecipeFile.class);
+                for (var m : head.sources()) metas.put(m.key(), m);
+                header = merge(header, head);
+                List<Item> batch = new ArrayList<>(BATCH);
+                for (String line; (line = in.readLine()) != null; ) {
+                    if (line.isBlank()) continue;
+                    Item it = Json.read(line, Item.class);
+                    if (it.originalId() == null || !inFile.add(it.originalId())) continue;
+                    Object[] ex = existing.get(it.originalId());
+                    if (ex != null && it.hash() != null && Objects.equals(ex[2], it.hash())) { unchanged++; continue; }
+                    batch.add(it);
+                    if (batch.size() == BATCH) {
+                        save(batch, existing, metas, creatorId, counts, failures);
+                        batch.clear();
                     }
                 }
-                em.flush();
-                em.clear();
-            });
+                if (!batch.isEmpty()) save(batch, existing, metas, creatorId, counts, failures);
+            } catch (IOException e) { // 읽다 멈추면 나머지를 '파일에서 빠진 것'으로 숨기지 않게 여기서 그만둔다
+                throw new IllegalStateException("원문 레시피 파일을 읽지 못했어요: " + originals, e);
+            }
         }
         // 파일에서 빠진 것은 숨긴다
         List<String> gone = existing.keySet().stream().filter(k -> !inFile.contains(k)).filter(k -> "PUBLISHED".equals(existing.get(k)[3])).sorted().toList();
@@ -175,13 +191,45 @@ public class PublicRecipeImporter {
         run.setRemovedCount(result.removed());
         run.setFailedCount(result.failed());
         run.setDurationMs(ms);
-        run.setSummaryJson(Json.write(file.header()));
+        run.setSummaryJson(Json.write(header));
         run.setFailuresJson(Json.write(failures));
         tx.executeWithoutResult(s -> runs.save(run));
         log.info("공개 레시피 가져오기: 새로 {} · 고침 {} · 그대로 {} · 숨김 {} · 실패 {} ({}ms)", result.created(), result.updated(),
                 result.unchanged(), result.removed(), result.failed(), ms);
         if (!failures.isEmpty()) log.info("가져오지 못한 레시피(처음 20개): {}", failures.subList(0, Math.min(20, failures.size())));
         return result;
+    }
+
+    /** 한 묶음을 한 트랜잭션으로 저장 */
+    private void save(List<Item> batch, Map<String, Object[]> existing, Map<String, PublicRecipeFile.SourceMeta> metas, long creatorId,
+                      int[] counts, List<Map<String, String>> failures) {
+        tx.executeWithoutResult(s -> {
+            for (Item it : batch) {
+                try {
+                    Object[] ex = existing.get(it.originalId());
+                    String why = upsert(it, ex == null ? null : (Long) ex[1], creatorId, metas.get(it.sourceKey()));
+                    if (why != null) {
+                        counts[2]++;
+                        failures.add(Map.of("id", it.originalId(), "reason", why));
+                    } else counts[ex == null ? 0 : 1]++;
+                } catch (RuntimeException e) {
+                    counts[2]++;
+                    failures.add(Map.of("id", it.originalId(), "reason", "ERROR: " + String.valueOf(e.getMessage()).lines().findFirst().orElse("")));
+                    log.warn("공개 레시피 가져오기 실패 {}: {}", it.originalId(), e.toString());
+                }
+            }
+            em.flush();
+            em.clear();
+        });
+    }
+
+    /** 두 파일의 출처·집계를 한 머리말로(출처 화면·마스터 현황이 함께 쓴다) */
+    private static PublicRecipeFile merge(PublicRecipeFile a, PublicRecipeFile b) {
+        List<PublicRecipeFile.SourceMeta> sources = new ArrayList<>(a.sources() == null ? List.of() : a.sources());
+        sources.addAll(b.sources());
+        Map<String, PublicRecipeFile.SourceSummary> summary = new LinkedHashMap<>(a.summary() == null ? Map.of() : a.summary());
+        if (b.summary() != null) summary.putAll(b.summary());
+        return new PublicRecipeFile(a.format(), sources, summary, a.dropped(), a.skipped(), null);
     }
 
     /** 레시피 하나 넣기/고치기. 넣지 않을 이유가 있으면 그 이유 */
@@ -262,6 +310,7 @@ public class PublicRecipeImporter {
         r.setSourceHash(it.hash());
         String lang = src != null && src.originalLanguage() != null ? src.originalLanguage() : "ko";
         r.setOriginalLanguage(lang);
+        r.setTextLanguage(it.textLanguage() == null || "ko".equals(it.textLanguage()) ? null : it.textLanguage());
         r.setOriginal("ko".equals(lang) ? null : it.original());
         r.setSources(new ArrayList<>(List.of(r.getSourceAttribution() == null ? r.getSourceName() : r.getSourceAttribution())));
         if (!SafetyChecker.problems(r).isEmpty()) {
@@ -288,6 +337,7 @@ public class PublicRecipeImporter {
     }
 
     private static String defaultSummary(Item it, PublicRecipeFile.SourceMeta meta) {
+        if (it.textLanguage() != null) return Locale.of(it.textLanguage()).getDisplayLanguage(Locale.KOREAN) + "로 적힌 원문 레시피예요. 아직 번역하지 않았어요.";
         String course = COURSE_KO.getOrDefault(it.course(), "요리");
         String main = it.ingredients().stream().limit(2).map(PublicRecipeFile.Ing::name).filter(Objects::nonNull).reduce((a, b) -> a + "·" + b).orElse("");
         String base = main.isEmpty() ? course + " 레시피예요." : main + ro(main) + " 만드는 " + course + " 레시피예요.";

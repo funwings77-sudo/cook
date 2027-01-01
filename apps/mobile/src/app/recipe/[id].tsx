@@ -4,7 +4,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { countryName, coverLabel, ingredientEmoji, regionLabel, getLocale, nutritionSourceLabel, serverWord, withRecipeText, RECIPE_AUTO_TRANSLATE, coverNote, levelLabel, safetyLabel, t, won, themeLabel, themeEmoji, type Ingredient, type Product, type RecipeDetail, type ReportTarget, stepScene, licenseLink, showsAsWritten, aiMade } from "@sotdam/shared";
+import { bodyLanguage, languageName, countryName, coverLabel, ingredientEmoji, regionLabel, getLocale, nutritionSourceLabel, serverWord, withRecipeText, RECIPE_AUTO_TRANSLATE, coverNote, levelLabel, safetyLabel, t, won, themeLabel, themeEmoji, type Ingredient, type Product, type RecipeDetail, type ReportTarget, stepScene, licenseLink, showsAsWritten, aiMade } from "@sotdam/shared";
 import { flagEmoji } from "@/features/CountryRegionSheet";
 import { api, errorKind } from "@/lib/api";
 import { track } from "@/lib/events";
@@ -185,13 +185,15 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
   const timeLabel = r.minutesEstimated ? t("약 {time}", { time: minutesLabel(r.minutes) }) : minutesLabel(r.minutes);
   const kcal = r.officialKcal ?? r.perServing?.kcal ?? r.nutrition?.kcal;
   // 번역 레시피: 원문 이름 + 원문 재료·단계(줄 수가 같을 때만 같은 줄로 맞춘다)
+  const bodyLang = bodyLanguage(base); // 번역하지 않은 원문 레시피면 그 원문의 말
+  const raw = bodyLang !== "ko";
   const orig = r.original;
   const origIng = orig && orig.ingredients.length === r.ingredients.length ? orig.ingredients : null;
   const real = showsAsWritten(r); // 실물 레시피 · 사람이 단계 사진을 올린 레시피: 번호 · 글 · 실제 단계 사진을 한눈에(DESIGN §22.1)
   const origSteps = orig && orig.steps.length === r.steps.length ? orig.steps : null;
   // 웹과 같게: 국기 · 나라 · 원래 이름 · 인분. 나라를 정하지 않은 요리(ZZ)는 원래 이름이 있으면 '기타'를 뺀다
   const place = orig?.title && r.country === "ZZ" ? null : `${flagEmoji(r.country)} ${r.country === "ZZ" ? t("기타") : countryName[r.country] ?? r.country}`;
-  const subtitle = [place, place && r.region ? regionLabel(r.region) : null, orig?.title, t("{n}인분", { n: servings })].filter(Boolean).join(" · ");
+  const subtitle = [place, place && r.region ? regionLabel(r.region) : null, orig?.title, raw && r.servings <= 1 ? t("원문 그대로({lang})", { lang: languageName(bodyLang) }) : t("{n}인분", { n: servings })].filter(Boolean).join(" · ");
   const [checked, setChecked] = useState<Set<number>>(() => new Set());
   const toggleCheck = (idx: number) => {
     haptic.tap();
@@ -277,7 +279,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
             const cards: { key: string; label: string; value: string; star?: boolean }[] = [{ key: "time", label: t("조리 시간"), value: timeLabel }];
             if (kcal) cards.push({ key: "kcal", label: r.officialKcal ? t("칼로리 · 공식") : t("칼로리"), value: `${kcal}kcal` });
             if (r.rating) cards.push({ key: "rating", label: t("만족도"), value: r.rating.toFixed(1), star: true });
-            for (const f of [{ key: "level", label: t("난이도"), value: levelLabel[r.level] }, { key: "servings", label: t("인분"), value: t("{n}인분", { n: r.servings }) }])
+            for (const f of [{ key: "level", label: t("난이도"), value: levelLabel[r.level] }, ...(raw && r.servings <= 1 ? [] : [{ key: "servings", label: t("인분"), value: t("{n}인분", { n: r.servings }) }])])
               if (cards.length < 3) cards.push(f);
             const levelShown = cards.some((c) => c.key === "level");
             return (
@@ -324,6 +326,15 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
             </View>
           ) : null}
 
+          {raw ? (
+            <View style={[styles.notice, glass(p)]}>
+              <Text variant="bodyBold">{t("아직 번역하지 않은 원문이에요({lang})", { lang: languageName(bodyLang) })}</Text>
+              <Text variant="body" color={p.muted}>
+                {t("알레르기 재료를 확인하지 못했어요. 재료를 꼭 직접 확인해 주세요.")}
+              </Text>
+            </View>
+          ) : null}
+
           {avoidHits.length ? (
             <View style={[styles.notice, glass(p, true), { borderColor: p.text }]}>
               <Text variant="bodyBold">
@@ -342,15 +353,16 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
               <Text variant="serif" accessibilityRole="header" style={{ flex: 1 }}>
                 {t("재료")} <Text variant="caption" color={p.muted}>{orig ? "Ingredients" : t("{n}가지", { n: r.ingredients.length })}</Text>
               </Text>
-              <Pressable accessibilityRole="button" accessibilityLabel={t("인분 줄이기")} onPress={() => setServings((s) => Math.max(1, s - 1))} hitSlop={4} style={[styles.stepBtn, { backgroundColor: p.bg }]}>
+              {/* 원문 그대로인 레시피는 재료 줄에 적힌 분량을 셈해 바꿀 수 없어 인분을 조절하지 않는다 */}
+              {raw ? null : <Pressable accessibilityRole="button" accessibilityLabel={t("인분 줄이기")} onPress={() => setServings((s) => Math.max(1, s - 1))} hitSlop={4} style={[styles.stepBtn, { backgroundColor: p.bg }]}>
                 <Ionicons name="remove" size={22} color={p.text} />
-              </Pressable>
-              <Text variant="caption" color={p.gold} accessibilityLabel={t("{n}인분 기준", { n: servings })} style={{ fontFamily: fonts.bold, minWidth: 64, textAlign: "center" }}>
+              </Pressable>}
+              {raw && r.servings <= 1 ? null : <Text variant="caption" color={p.gold} accessibilityLabel={t("{n}인분 기준", { n: servings })} style={{ fontFamily: fonts.bold, minWidth: 64, textAlign: "center" }}>
                 {t("{n}인분 기준", { n: servings })}
-              </Text>
-              <Pressable accessibilityRole="button" accessibilityLabel={t("인분 늘리기")} onPress={() => setServings((s) => Math.min(20, s + 1))} hitSlop={4} style={[styles.stepBtn, { backgroundColor: p.bg }]}>
+              </Text>}
+              {raw ? null : <Pressable accessibilityRole="button" accessibilityLabel={t("인분 늘리기")} onPress={() => setServings((s) => Math.min(20, s + 1))} hitSlop={4} style={[styles.stepBtn, { backgroundColor: p.bg }]}>
                 <Ionicons name="add" size={22} color={p.text} />
-              </Pressable>
+              </Pressable>}
             </View>
             <View style={styles.unitRow}>
               <Chip label={t("계량")} selected={mode === "HOUSEHOLD"} onPress={() => setMode("HOUSEHOLD")} />
@@ -606,7 +618,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
           {!fromCache ? <IngredientGuidesCard recipeId={r.id} /> : null}
           {!fromCache ? <RecipeToolsCard recipeId={r.id} /> : null}
           <NutritionCard r={r} />
-          {!fromCache ? <RecipePairingsCard r={r} /> : null}
+          {!fromCache && !raw ? <RecipePairingsCard r={r} /> : null}
 
           {user ? <NoteCard recipeId={r.id} /> : null}
           {!ownerOnly && !fromCache ? <CookReviews r={r} onReport={setReport} openWrite={review} /> : null}
@@ -778,7 +790,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
         <View style={styles.barInfo}>
           <Text variant="h2" numberOfLines={1}>{timeLabel}</Text>
           <Text variant="caption" color={p.faint} numberOfLines={1}>
-            {t("{n}인분", { n: servings })} · {levelLabel[r.level]}
+            {raw && r.servings <= 1 ? "" : `${t("{n}인분", { n: servings })} · `}{levelLabel[r.level]}
           </Text>
         </View>
         <Pressable

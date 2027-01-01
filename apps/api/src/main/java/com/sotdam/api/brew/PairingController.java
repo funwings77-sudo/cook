@@ -63,7 +63,7 @@ public class PairingController {
         if (d.isAlcoholic() && !adult) throw ApiException.adultRequired();
         Set<String> want = new HashSet<>(d.flavorList());
         record Scored(Recipe r, long overlap) {}
-        List<RecipeDtos.RecipeCard> cards = recipes.findByStatus("PUBLISHED").stream()
+        List<RecipeDtos.RecipeCard> cards = recipes.findByStatusAndTextLanguageIsNull("PUBLISHED").stream()
                 .filter(r -> adult || !r.isAdultOnly())
                 .map(r -> new Scored(r, flavorsOf(r).stream().filter(want::contains).count()))
                 .filter(s -> s.overlap() > 0)

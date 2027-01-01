@@ -43,12 +43,14 @@ public final class RecipeDtos {
 
     /** v6: 레시피 출처(공개 데이터·퍼블릭 도메인). 크리에이터 레시피는 null. translated = 영어 원문을 솥담이 번역한 레시피 */
     public record RecipeSource(String kind, String name, String license, String url, String attribution, Boolean translated,
-                               CoverCredit coverCredit) {
+                               CoverCredit coverCredit,
+                               // 번역하지 않은 원문 레시피의 본문 언어(한국어 본문이면 null)
+                               String textLanguage) {
         public static RecipeSource of(Recipe r) {
             if (r.getSourceKind() == null) return null;
-            boolean tr = r.getOriginalLanguage() != null && !"ko".equals(r.getOriginalLanguage());
+            boolean tr = r.getTextLanguage() == null && r.getOriginalLanguage() != null && !"ko".equals(r.getOriginalLanguage());
             return new RecipeSource(r.getSourceKind(), r.getSourceName(), r.getSourceLicense(), r.getSourceUrl(), r.getSourceAttribution(), tr ? Boolean.TRUE : null,
-                    r.getCoverUrl() == null ? null : r.getCoverCredit());
+                    r.getCoverUrl() == null ? null : r.getCoverCredit(), r.getTextLanguage());
         }
     }
 

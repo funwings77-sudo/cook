@@ -96,6 +96,8 @@ public class Recipe {
     private String sourceOriginalId;      // KR-MFDS-00018 · WD-BASED-…
     private String sourceHash;
     private String originalLanguage;
+    /** 본문(제목·재료·단계)의 언어. null = 한국어. 번역하지 않고 원문 그대로 넣은 공개 레시피에만 있다(재료 사전으로 알레르기·식단을 확인하지 못한다) */
+    private String textLanguage;
     @Convert(converter = RecipeJson.CoverCreditConv.class)
     @Column(name = "cover_credit_json")
     private RecipeDtos.CoverCredit coverCredit;     // 참고 사진(위키미디어 공용)의 저작자·라이선스
@@ -109,6 +111,9 @@ public class Recipe {
     private Integer officialKcal;         // 식약처 공식 1인분 열량
     private String cookingMethod;         // BOIL | STIR_FRY | STEAM | GRILL | FRY | OTHER
     private Integer kcalPerServing;       // 공식 열량, 없으면 nutrition ÷ 인원 — 저장할 때 계산(거르기·정렬용)
+
+    /** 번역하지 않은 원문 레시피인지 — 재료를 확인하지 못하므로 알레르기·식단·재고 맞추기·추천 식단에서 뺀다 */
+    public boolean isUntranslated() { return textLanguage != null; }
 
     public boolean isPublicSource() { return sourceKind != null; }
 

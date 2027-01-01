@@ -76,5 +76,26 @@ class PublishedFile(unittest.TestCase):
         self.assertEqual(twice, [])
 
 
+
+class Originals(unittest.TestCase):
+    """번역하지 않은 원문 레시피 파일(public-recipes-originals.jsonl.gz)"""
+
+    def test_published_file(self):
+        import wikibooks_originals as W
+        head, recs = W.load()
+        self.assertEqual(len(recs), len({r["originalId"] for r in recs}))
+        keys = {s["key"] for s in head["sources"]}
+        for r in recs:
+            self.assertEqual(R.recipe_status(r), "SHARE_ALIKE", r["originalId"])
+            self.assertIn(r["sourceKey"], keys)
+            self.assertTrue(r["textLanguage"] and r["textLanguage"] != "ko", r["originalId"])
+            self.assertTrue(r["source"]["url"].startswith("https://") and r["source"]["attribution"], r["originalId"])
+            self.assertTrue(r["ingredients"] and r["steps"] and not r.get("cover"), r["originalId"])
+            text = " ".join([r["title"]] + [i["name"] for i in r["ingredients"]] + [s["text"] for s in r["steps"]])
+            self.assertFalse(W.FORBID.search(text) or W.HAZARD.search(text), r["originalId"])
+        with open(W.LEDGER, encoding="utf-8-sig", newline="") as f:
+            self.assertEqual(sum(1 for _ in csv.reader(f)) - 1, len(recs))
+
+
 if __name__ == "__main__":
     unittest.main()

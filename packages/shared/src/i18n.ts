@@ -79,6 +79,15 @@ const listeners = new Set<(l: AppLocale) => void>();
 export const getLocale = (): AppLocale => current;
 export const intlLocale = (l: AppLocale = current): string => LOCALES.find((x) => x.code === l)?.intl ?? "ko-KR";
 
+/** 언어 이름을 화면 언어로(예: "이탈리아어"). 이름을 모르는 기기에서는 코드 그대로 */
+export function languageName(code: string): string {
+  try {
+    return new Intl.DisplayNames([intlLocale()], { type: "language" }).of(code) ?? code;
+  } catch {
+    return LOCALES.find((x) => x.code === code)?.name ?? code;
+  }
+}
+
 /** 언어를 바꾼다(번역을 불러온 뒤 알린다). 불러오기에 실패하면 한국어로 둔다 */
 export async function setLocale(l: AppLocale): Promise<AppLocale> {
   let next: Messages = {};

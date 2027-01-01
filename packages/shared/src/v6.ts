@@ -15,6 +15,7 @@ export interface RecipeSource {
   license: string;
   url: string;
   attribution?: string; // 표기 문구(출처 띠·출처 화면에 그대로)
+  textLanguage?: string; // 번역하지 않은 원문 레시피의 본문 언어(예: "it"). 한국어 본문이면 없음
   translated?: boolean; // 영어 원문을 솥담이 번역한 레시피("퍼블릭 도메인 레시피를 솥담이 번역했어요")
   coverCredit?: CoverCredit; // 대표 사진이 '참고 사진'(같은 요리의 자유 라이선스 사진)일 때 — 저작자·라이선스를 꼭 함께 보여 준다
 }
@@ -161,6 +162,9 @@ export function originalText(r: { slug: string; steps: unknown[]; original?: Rec
   const steps = o.steps.map((s) => ({ text: cleanOriginal(s), needs: [] }));
   return steps.every((s) => s.text) ? { lang, source: "ORIGINAL", title: o.title, steps } : undefined;
 }
+
+/** 본문(제목 · 재료 · 단계)의 언어. 번역하지 않은 원문 레시피만 한국어가 아니다 */
+export const bodyLanguage = (r: { source?: RecipeSource | null }): string => r.source?.textLanguage ?? "ko";
 
 type Tr = (key: string, vars?: Record<string, string | number>) => string;
 

@@ -35,7 +35,9 @@ public record PublicRecipeFile(Integer format, List<SourceMeta> sources, Map<Str
                        // 출처가 밝힌 1인분 영양(식약처·USDA 등). 있으면 재료로 계산한 추정치 대신 쓴다
                        OfficialNutrition officialNutrition,
                        // cover 가 위키미디어 공용 '참고 사진'일 때 저작자·라이선스·원본 주소
-                       CoverCreditIn coverCredit) {}
+                       CoverCreditIn coverCredit,
+                       // 번역하지 않은 원문 레시피의 본문 언어(한국어면 없음)
+                       String textLanguage) {}
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record CoverCreditIn(String author, String license, String licenseUrl, String sourceUrl, String site, String match, String dish) {}

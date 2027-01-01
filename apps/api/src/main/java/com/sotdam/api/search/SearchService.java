@@ -145,6 +145,7 @@ public class SearchService {
 
     private static boolean visible(Entry e, boolean adult, List<String> avoid) {
         if (!adult && e.row().adultOnly()) return false;
+        if (!avoid.isEmpty() && e.row().untranslated()) return false; // 원문 레시피는 못 먹는 재료가 있는지 확인하지 못한다
         for (String a : avoid) if (e.row().ingredientNames().contains(a)) return false;
         return true;
     }
@@ -431,7 +432,7 @@ public class SearchService {
         for (RecipeIndex.Row r : index.published()) byId.put(r.id(), r);
         List<Long> ids = tr.recipeIds().stream().filter(id -> {
             RecipeIndex.Row r = byId.get(id);
-            return r != null && avoid.stream().noneMatch(a -> r.ingredientNames().contains(a));
+            return r != null && (avoid.isEmpty() || !r.untranslated()) && avoid.stream().noneMatch(a -> r.ingredientNames().contains(a));
         }).limit(10).toList();
         List<RecipeDtos.RecipeCard> cards = index.load(recipes, ids).stream().map(r -> mapper.card(r, pantry)).toList();
         return new Trending(lang, tr.basis(), tr.terms(), cards, tr.at());

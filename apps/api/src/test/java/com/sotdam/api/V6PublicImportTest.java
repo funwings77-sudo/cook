@@ -25,6 +25,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.FileSystemResource;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.ArrayNode;
@@ -38,7 +39,8 @@ import tools.jackson.databind.node.ObjectNode;
         "spring.datasource.url=jdbc:h2:mem:v6public;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;NON_KEYWORDS=VALUE,MONTH,DAY,YEAR,KEY",
         "sotdam.storage.dir=target/test-uploads-v6",
         "sotdam.import.public-recipes=true",
-        "sotdam.import.public-recipes-file=classpath:import/test-public-recipes.json"})
+        "sotdam.import.public-recipes-file=classpath:import/test-public-recipes.json",
+        "sotdam.import.original-recipes-file="})
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class V6PublicImportTest {
@@ -99,6 +101,40 @@ class V6PublicImportTest {
         assertThat(byOriginal("KR-MFDS-90005")).as("증류 레시피 제외").isNull();
         assertThat(byOriginal("WD-BASED-test-untranslated")).isNull();
         assertThat(byOriginal("WD-DANMUNZ-test-skipme")).isNull();
+    }
+
+    /** 번역하지 않은 원문 레시피(.jsonl.gz): 그대로 보이고, 재료를 모르므로 알레르기·식단·못 먹는 재료를 고르면 빠진다 */
+    @Test @Order(99)
+    void 원문_레시피는_원문_그대로_보이고_알레르기_거르기에서는_빠진다() throws Exception {
+        Path main = Files.createTempFile("v6-main", ".json"), gz = Files.createTempFile("v6-orig", ".jsonl.gz");
+        Files.write(main, new ClassPathResource("import/test-public-recipes.json").getContentAsByteArray());
+        String head = "{\"format\":1,\"sources\":[{\"key\":\"WB_IT\",\"kind\":\"OPEN_LICENSE\",\"name\":\"Wikibooks IT\",\"url\":\"https://it.wikibooks.org/\",\"license\":\"CC BY-SA 4.0\",\"attribution\":\"a\"}],\"summary\":{}}";
+        String one = "{\"originalId\":\"ORG-itwb-1\",\"sourceKey\":\"WB_IT\",\"title\":\"Frittata di prova\",\"country\":\"IT\",\"category\":\"COOKING\",\"level\":\"EASY\",\"minutes\":20,\"ingredients\":[{\"name\":\"3 uova\"},{\"name\":\"latte\",\"amount\":\"100ml\"}],"
+                + "\"steps\":[{\"text\":\"Sbattere le uova con il latte.\"},{\"text\":\"Cuocere per 5 minuti.\",\"timerSeconds\":300}],\"textLanguage\":\"it\",\"hash\":\"h1\","
+                + "\"source\":{\"kind\":\"OPEN_LICENSE\",\"name\":\"Wikibooks IT\",\"url\":\"https://it.wikibooks.org/wiki/x\",\"license\":\"CC BY-SA 4.0\",\"attribution\":\"a\",\"originalLanguage\":\"it\"}}";
+        try (var out = new java.util.zip.GZIPOutputStream(Files.newOutputStream(gz))) { out.write((head + "\n" + one + "\n").getBytes(java.nio.charset.StandardCharsets.UTF_8)); }
+        var res = importer.run(new FileSystemResource(main), new FileSystemResource(gz));
+        assertThat(res.created()).isEqualTo(1);
+        assertThat(res.failed()).isZero();
+        long id = idOf("ORG-itwb-1");
+        JsonNode d = get("/recipes/" + id, null);
+        assertThat(d.get("title").asText()).isEqualTo("Frittata di prova");
+        assertThat(d.get("source").get("textLanguage").asText()).isEqualTo("it");
+        assertThat(d.get("source").has("translated")).isFalse();
+        assertThat(d.get("summary").asText()).startsWith("이탈리아어로 적힌 원문 레시피");
+        assertThat(d.get("ingredients").get(1).get("household").asText()).isEqualTo("100ml");
+        assertThat(d.get("allergens")).isEmpty();
+        assertThat(d.get("diets")).as("모르는 재료로 비건이라고 하지 않는다").isEmpty();
+        assertThat(ids(items("q=Frittata", null))).containsExactly(id);
+        assertThat(ids(items("q=Frittata&allergenFree=EGG", null))).as("달걀이 있는지 모르니 빼고 보여 준다").isEmpty();
+        assertThat(ids(items("q=Frittata&exclude=" + java.net.URLEncoder.encode("달걀", java.nio.charset.StandardCharsets.UTF_8), null))).isEmpty();
+        JsonNode text = get("/recipes/" + id + "/text?lang=en", null);
+        assertThat(text.get("lang").asText()).isEqualTo("it");
+        assertThat(text.get("source").asText()).as("AI 번역을 부르지 않는다").isEqualTo("CONTENT");
+        var again = importer.run(new FileSystemResource(main), new FileSystemResource(gz));
+        assertThat(again.created() + again.updated() + again.removed()).isZero();
+        Files.deleteIfExists(main);
+        Files.deleteIfExists(gz);
     }
 
     @Test @Order(2)

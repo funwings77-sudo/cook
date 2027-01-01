@@ -111,7 +111,7 @@ public class StepVideoService {
         worker.submit(() -> {
             try {
                 int left = dailyLimit - (int) todayCount();
-                List<RecipeIndex.Row> rows = new ArrayList<>(index.published());
+                List<RecipeIndex.Row> rows = new ArrayList<>(index.published().stream().filter(r -> !r.untranslated()).toList()); // 번역 안 한 원문 레시피에는 만들지 않는다(비용)
                 rows.sort(Comparator.comparingInt(RecipeIndex.Row::ratingCount).reversed().thenComparing(Comparator.comparingDouble(RecipeIndex.Row::rating).reversed()));
                 for (RecipeIndex.Row row : rows) {
                     if (left <= 0) break;

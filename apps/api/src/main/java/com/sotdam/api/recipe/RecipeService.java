@@ -121,6 +121,8 @@ public class RecipeService {
                     ps.add(cb.or(any.toArray(Predicate[]::new)));
                 }
             }
+            // 번역하지 않은 원문 레시피는 재료를 확인하지 못한다: 못 먹는 재료·뺄 재료·알레르기를 고르면 보여 주지 않는다
+            if (!avoid.isEmpty() || f != null && (any(f.exclude()) || any(f.allergenFree()) || any(f.diets()))) ps.add(cb.isNull(root.get("textLanguage")));
             for (String a : avoid) ps.add(cb.notLike(root.get("ingredientNames"), "%" + a.toLowerCase() + "%"));
             if (f != null) {
                 if (f.exclude() != null) for (String x : f.exclude()) {
@@ -200,9 +202,11 @@ public class RecipeService {
         List<String> avoid = viewer == null ? List.of() : viewer.getAvoidIngredients().stream().map(String::toLowerCase).toList();
         return index.published().stream()
                 .filter(r -> adult || !r.adultOnly())
-                .filter(r -> avoid.stream().noneMatch(a -> r.ingredientNames().contains(a)))
+                .filter(r -> avoid.isEmpty() || !r.untranslated() && avoid.stream().noneMatch(a -> r.ingredientNames().contains(a)))
                 .toList();
     }
+
+    private static boolean any(List<String> l) { return l != null && l.stream().anyMatch(x -> x != null && !x.isBlank()); }
 
     static java.util.Set<String> ingredientSet(String names) {
         java.util.Set<String> out = new java.util.HashSet<>();

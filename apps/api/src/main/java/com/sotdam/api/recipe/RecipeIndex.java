@@ -29,7 +29,10 @@ public class RecipeIndex {
                       boolean adultOnly, int hasCover, long ratingSum, int ratingCount, String ingredientNames, String ingredientSlugs,
                       String themes, String sourceOriginalId, Instant publishedAt,
                       // 찾기 자동완성 순위(검수·요리 완료 수)
-                      boolean verified, int cookCount) {
+                      boolean verified, int cookCount,
+                      // 번역하지 않은 원문 레시피의 본문 언어(한국어면 null)
+                      String textLanguage) {
+        public boolean untranslated() { return textLanguage != null; }
         public double rating() { return ratingCount == 0 ? 0 : Math.round(ratingSum * 10.0 / ratingCount) / 10.0; }
         public List<String> themeList() {
             return themes == null ? List.of() : Arrays.stream(themes.split("[|]")).filter(x -> !x.isBlank()).toList();
@@ -80,7 +83,7 @@ public class RecipeIndex {
     private List<Row> read() {
         List<Object[]> raw = em.createQuery(
                 "select r.id, r.title, r.titleChosung, r.country, r.region, r.category, r.difficulty, r.adultOnly, r.hasCover, "
-                        + "r.ratingSum, r.ratingCount, r.ingredientNames, r.ingredientSlugs, r.themes, r.sourceOriginalId, r.publishedAt, r.verified, r.cookCount "
+                        + "r.ratingSum, r.ratingCount, r.ingredientNames, r.ingredientSlugs, r.themes, r.sourceOriginalId, r.publishedAt, r.verified, r.cookCount, r.textLanguage "
                         + "from Recipe r where r.status = 'PUBLISHED' order by r.id", Object[].class).getResultList();
         List<Row> out = new ArrayList<>(raw.size());
         for (Object[] o : raw) {
@@ -88,7 +91,7 @@ public class RecipeIndex {
                     nz((String) o[6]), Boolean.TRUE.equals(o[7]), o[8] == null ? 0 : ((Number) o[8]).intValue(),
                     o[9] == null ? 0 : ((Number) o[9]).longValue(), o[10] == null ? 0 : ((Number) o[10]).intValue(),
                     nz((String) o[11]), nz((String) o[12]), nz((String) o[13]), (String) o[14], (Instant) o[15],
-                    Boolean.TRUE.equals(o[16]), o[17] == null ? 0 : ((Number) o[17]).intValue()));
+                    Boolean.TRUE.equals(o[16]), o[17] == null ? 0 : ((Number) o[17]).intValue(), (String) o[18]));
         }
         return List.copyOf(out);
     }
