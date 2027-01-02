@@ -76,11 +76,33 @@ public class PlayDishes implements ApplicationRunner {
         Facts facts() { return new Facts(name, country, minutes, intro, ing, not, order, hero, kind, focus, timeChecked); }
     }
 
-    void forget() { at = 0; }
+    private final java.util.concurrent.atomic.AtomicInteger changed = new java.util.concurrent.atomic.AtomicInteger();
+    private final java.util.concurrent.atomic.AtomicBoolean refreshing = new java.util.concurrent.atomic.AtomicBoolean();
 
-    /** 지금 놀이에 낼 수 있는 요리. 1분 동안 기억한다 */
-    synchronized List<Live> live() {
-        if (System.currentTimeMillis() - at < KEEP_MS) return cache;
+    void forget() { changed.incrementAndGet(); at = 0; }
+
+    /** 서버가 뜨면 첫 손님이 기다리지 않게 미리 만들어 둔다 */
+    @org.springframework.context.event.EventListener(org.springframework.boot.context.event.ApplicationReadyEvent.class)
+    void warm() { refreshLater(); }
+
+    private void refreshLater() {
+        if (!refreshing.compareAndSet(false, true)) return;
+        Thread.ofVirtual().name("play-dishes").start(() -> {
+            try { build(); } catch (RuntimeException e) { log.warn("놀이방: 요리 목록 다시 만들기 실패: {}", e.toString()); } finally { refreshing.set(false); }
+        });
+    }
+
+    /** 지금 놀이에 낼 수 있는 요리. 1분이 지나면 있던 것을 바로 내고 뒤에서 다시 만든다. 콘솔에서 고친 뒤(at = 0)에는 새로 만들어 낸다 */
+    List<Live> live() {
+        long t = at;
+        if (t == 0) return build();
+        if (System.currentTimeMillis() - t >= KEEP_MS) refreshLater();
+        return cache;
+    }
+
+    private synchronized List<Live> build() {
+        if (at != 0 && System.currentTimeMillis() - at < KEEP_MS) return cache; // 기다리는 사이 다른 요청이 만들었다
+        int v = changed.get();
         List<Live> out = new ArrayList<>();
         record Row(long id, String code, String ref, String payload, String hash) {}
         for (Row x : jdbc.query("select id, code, recipe_ref, payload_json, recipe_hash from play_contents where status = 'LIVE' order by id",
@@ -101,11 +123,15 @@ public class PlayDishes implements ApplicationRunner {
         }
         cache = List.copyOf(out);
         at = System.currentTimeMillis();
+        if (v != changed.get() || out.isEmpty()) at = 0; // 만드는 사이에 고쳤거나 아직 레시피가 없으면 다음에 다시
         return cache;
     }
 
     Optional<Recipe> recipe(String ref) {
-        List<Long> ids = jdbc.queryForList("select id from recipes where (source_original_id = ? or slug = ?) and status = 'PUBLISHED' and adult_only = false order by id", Long.class, ref, ref);
+        // 'or' 로 묶으면 색인을 못 써 이만 개를 모두 읽는다(운영에서 한 번에 1초) → 하나씩 찾는다
+        List<Long> ids = List.of();
+        for (String col : List.of("source_original_id", "slug")) if (ids.isEmpty())
+            ids = jdbc.queryForList("select id from recipes where " + col + " = ? and status = 'PUBLISHED' and adult_only = false order by id", Long.class, ref);
         return ids.isEmpty() ? Optional.empty() : recipes.findById(ids.get(0));
     }
 

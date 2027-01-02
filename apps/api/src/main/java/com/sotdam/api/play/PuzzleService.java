@@ -277,8 +277,10 @@ public class PuzzleService {
     // ───────── 날마다 문제 고르기 ─────────
 
     Optional<Recipe> recipe(Puzzle z) {
-        List<Long> ids = jdbc.queryForList("select id from recipes where (source_original_id = ? or slug = ?) and status = 'PUBLISHED' and adult_only = false order by id",
-                Long.class, z.getRecipeRef(), z.getRecipeRef());
+        // 'or' 로 묶으면 색인을 못 써 이만 개를 모두 읽는다 → 하나씩 찾는다
+        List<Long> ids = List.of();
+        for (String col : List.of("source_original_id", "slug")) if (ids.isEmpty())
+            ids = jdbc.queryForList("select id from recipes where " + col + " = ? and status = 'PUBLISHED' and adult_only = false order by id", Long.class, z.getRecipeRef());
         return ids.isEmpty() ? Optional.empty() : recipes.findById(ids.get(0));
     }
 

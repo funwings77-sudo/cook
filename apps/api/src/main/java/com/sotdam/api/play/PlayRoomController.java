@@ -12,7 +12,8 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1/play")
 public class PlayRoomController {
     private final PlayRoom room;
-    private final CookableLimiter limiter = new CookableLimiter(120, "놀이 기록은");
+    // 수만 세는 알림이 많아도 결과 저장이 막히지 않게 따로 센다
+    private final CookableLimiter limiter = new CookableLimiter(120, "놀이 기록은"), counts = new CookableLimiter(240, "놀이 기록은");
 
     public PlayRoomController(PlayRoom room) { this.room = room; }
 
@@ -21,7 +22,8 @@ public class PlayRoomController {
     public record Report(String guest, String ingredient) {}
 
     private static Long uid() { return CurrentUser.idOptional().orElse(null); }
-    private void limit(HttpServletRequest req) { limiter.check(uid() != null ? "u:" + uid() : "ip:" + req.getRemoteAddr()); }
+    private void limit(HttpServletRequest req) { limit(limiter, req); }
+    private void limit(CookableLimiter x, HttpServletRequest req) { x.check(uid() != null ? "u:" + uid() : "ip:" + req.getRemoteAddr()); }
 
     @GetMapping("/today")
     public PlayRoom.Today today(@RequestParam(required = false) String guest) { return room.today(uid(), guest); }
@@ -36,7 +38,7 @@ public class PlayRoomController {
     public PlayRoom.Saved finish(@PathVariable String game, @RequestBody PlayRoom.Done b, HttpServletRequest req) { limit(req); return room.finish(uid(), b.guest(), game, b); }
 
     @PostMapping("/events")
-    public ResponseEntity<Void> event(@RequestBody Event b, HttpServletRequest req) { limit(req); room.event(b.game(), b.event(), b.id()); return ResponseEntity.noContent().build(); }
+    public ResponseEntity<Void> event(@RequestBody Event b, HttpServletRequest req) { limit(counts, req); room.event(b.game(), b.event(), b.id()); return ResponseEntity.noContent().build(); }
 
     @PostMapping("/merge-guest")
     public PlayRoom.Today merge(@RequestBody Guest b) { room.merge(CurrentUser.id(), b.guest()); return room.today(CurrentUser.id(), null); }
