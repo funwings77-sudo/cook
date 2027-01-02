@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { api } from "@/lib/api";
 import { dayLabel } from "@/lib/labels";
 import { useUser } from "@/lib/session";
@@ -36,7 +36,7 @@ export default function Certificates() {
               <View style={{ flex: 1 }}>
                 <Text variant="bodyBold">{c.classTitle}</Text>
                 <Text variant="caption" color={p.muted}>
-                  {c.creatorName} · {dayLabel(c.issuedAt)}
+                  {c.creatorName}, {dayLabel(c.issuedAt)}
                 </Text>
               </View>
               <Ionicons name="chevron-forward" size={20} color={p.muted} />

@@ -1,8 +1,8 @@
 import { memo, type ReactNode } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, type StyleProp, type ViewStyle } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { Text } from "./Text";
-import { color, glass, r5, size, press, usePalette } from "./theme";
+import { glass, size, press, usePalette } from "./theme";
 
 type PrimaryProps = {
   label: string;
@@ -13,16 +13,12 @@ type PrimaryProps = {
   /** (v6 호환용, v6.1에서는 쓰지 않음) */
   accent?: boolean;
   style?: StyleProp<ViewStyle>;
-  /** ink=v6 saffron 알약(기본), light=요리 모드의 짙은 알약 */
-  tone?: "ink" | "light";
 };
 
 /** 주요 버튼(v6.1, DESIGN.md 12.2): 높이 56~64, 모서리 16, orange 채움 + 흰 굵은 글자(가운데) + 화살표. 화면당 1~2곳. */
-export const PrimaryButton = memo(function PrimaryButton({ label, onPress, disabled, loading, large, style, tone = "ink" }: PrimaryProps) {
+export const PrimaryButton = memo(function PrimaryButton({ label, onPress, disabled, loading, large, style }: PrimaryProps) {
   const p = usePalette();
-  const light = tone === "light";
-  const bg = light ? color.cookText : p.accent;
-  const fg = light ? color.cookBg : p.onAccent;
+  const bg = p.accent, fg = p.onAccent;
   return (
     <Pressable
       accessibilityRole="button"
@@ -32,7 +28,7 @@ export const PrimaryButton = memo(function PrimaryButton({ label, onPress, disab
       onPress={onPress}
       style={({ pressed }) => [
         styles.primary,
-        { backgroundColor: bg, height: large ? size.buttonHLg : size.buttonH, opacity: disabled ? 0.45 : 1 },
+        { backgroundColor: bg, height: large ? 56 : 54, opacity: disabled ? 0.45 : 1 },
         !disabled && press(pressed, "md"),
         style,
       ]}
@@ -40,7 +36,7 @@ export const PrimaryButton = memo(function PrimaryButton({ label, onPress, disab
       <Text variant="button" color={fg} numberOfLines={1} style={styles.primaryLabel}>
         {label}
       </Text>
-      {loading ? <ActivityIndicator color={fg} /> : <Ionicons name="arrow-forward" size={20} color={fg} />}
+      {loading ? <ActivityIndicator color={fg} /> : null}
     </Pressable>
   );
 });
@@ -59,14 +55,14 @@ export const SecondaryButton = memo(function SecondaryButton({ label, onPress, i
       style={({ pressed }) => [
         styles.secondary,
         // fg를 직접 주는 곳은 요리 모드: 옅은 크림 면
-        fg ? { backgroundColor: pressed ? "rgba(60,40,15,0.12)" : "rgba(60,40,15,0.05)", borderWidth: 1, borderColor: "rgba(60,40,15,0.24)" } : glass(p, pressed),
+        glass(p, pressed),
         { opacity: disabled ? 0.45 : 1 },
         !disabled && press(pressed, "md"),
         style,
       ]}
     >
-      {icon ? <Ionicons name={icon} size={20} color={fg ?? p.text} /> : null}
-      <Text variant="bodyBold" color={fg ?? p.text}>
+      {icon ? <Ionicons name={icon} size={18} color={fg ?? p.text} /> : null}
+      <Text variant="bodyBold" color={fg ?? p.text} style={{ fontSize: 15 }}>
         {label}
       </Text>
     </Pressable>
@@ -78,7 +74,7 @@ export function TextButton({ label, onPress, color: c }: { label: string; onPres
   const p = usePalette();
   return (
     <Pressable accessibilityRole="button" onPress={onPress} hitSlop={8} style={styles.textBtn}>
-      <Text variant="bodyBold" color={c ?? p.muted} style={{ textDecorationLine: "underline" }}>
+      <Text variant="caption" color={c ?? p.muted} style={{ textDecorationLine: "underline" }}>
         {label}
       </Text>
     </Pressable>
@@ -109,17 +105,17 @@ export function IconButton({
       onPress={onPress}
       style={({ pressed }) => [styles.icon, bg ? { backgroundColor: bg } : glass(p), press(pressed, "icon")]}
     >
-      {children ?? (icon ? <Ionicons name={icon} size={22} color={fg ?? p.text} /> : null)}
+      {children ?? (icon ? <Ionicons name={icon} size={20} color={fg ?? p.text} /> : null)}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  primary: { borderRadius: 16, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingHorizontal: 20 },
+  primary: { borderRadius: 17, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingHorizontal: 20 },
   primaryLabel: { flexShrink: 1, textAlign: "center" },
   secondary: {
     minHeight: size.touchMin,
-    borderRadius: r5.pill,
+    borderRadius: 15,
     paddingHorizontal: 18,
     flexDirection: "row",
     alignItems: "center",
@@ -127,5 +123,5 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   textBtn: { minHeight: size.touchMin, justifyContent: "center", paddingHorizontal: 8 },
-  icon: { width: size.touchMin, height: size.touchMin, borderRadius: size.touchMin / 2, alignItems: "center", justifyContent: "center" },
+  icon: { width: 44, height: 44, margin: 2, borderRadius: 14, alignItems: "center", justifyContent: "center" },
 });

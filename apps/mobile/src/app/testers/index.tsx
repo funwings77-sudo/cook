@@ -68,7 +68,7 @@ export default function Testers() {
                   {c.title}
                 </Text>
                 <Text variant="caption" color={p.muted} numberOfLines={1}>
-                  {c.brand.displayName} · {t("{n}명 모집", { n: c.slots })} · {t("지원 {n}명", { n: c.applicants })}
+                  {c.brand.displayName}, {t("{n}명 모집", { n: c.slots })}, {t("지원 {n}명", { n: c.applicants })}
                 </Text>
                 <Text variant="caption" color={p.muted}>
                   {t("{date}까지 지원", { date: dayLabel(c.applyBy, false) })}

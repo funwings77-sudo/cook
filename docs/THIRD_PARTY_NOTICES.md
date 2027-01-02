@@ -11,15 +11,19 @@ Apache License 2.0 전문: https://www.apache.org/licenses/LICENSE-2.0
 
 # 글꼴
 
-## Noto Sans KR · Roboto (한국어 화면: 한글 Noto Sans KR, 영문 · 숫자 Roboto)
-- Google · 둘 다 SIL Open Font License 1.1
-- 쓰는 곳: 웹(next/font, `apps/web/src/app/layout.tsx`), 앱(`@expo-google-fonts/noto-sans-kr` · `@expo-google-fonts/roboto` 4벌씩, `apps/mobile/src/app/_layout.tsx`). 글꼴 파일은 고치지 않는다.
+## Pretendard (한국어 화면: 한글 · 영문 · 숫자)
+- 길형진(orioncactus) · SIL Open Font License 1.1 · https://github.com/orioncactus/pretendard (npm `pretendard` 에서 받음)
+- 쓰는 곳: 웹(`apps/web/src/app/fonts/`), 앱(`apps/mobile/assets/fonts/`, Medium · SemiBold). 글꼴 모양은 고치지 않는다.
 
 ## 언어별 웹 글꼴 (Google Fonts, next/font 로 빌드 때 받아 직접 싣는다)
 - Roboto (Google · SIL OFL 1.1), Noto Sans JP · SC · TC (Google · SIL OFL 1.1), Kanit (Cadson Demak · SIL OFL 1.1), Hind (Indian Type Foundry · SIL OFL 1.1)
 - 쓰는 곳: `apps/web/src/app/layout.tsx` · `globals.css` 의 `:lang()` 규칙(DESIGN §19.4). 글꼴 파일은 고치지 않는다.
 
 SIL OFL 1.1 전문: https://openfontlicense.org/open-font-license-official-text/
+
+## Flaticon UIcons (화면 아이콘)
+- Icons by Flaticon UIcons(https://www.flaticon.com/uicons) · 출처 표기 조건. 웹 · 앱의 '사진·레시피 출처' 화면에 표기한다.
+- 쓰는 곳: 웹은 SVG 경로(`packages/shared/src/iconPaths.ts`), 앱은 같은 경로로 만든 글꼴 `SotdamIcons`.
 
 ## 세계 지도 모양
 

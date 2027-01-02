@@ -1,9 +1,9 @@
 import { memo, type ReactNode } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { t } from "@sotdam/shared";
 import { Text } from "./Text";
-import { fonts, press, sdColor, space, usePalette } from "./theme";
+import { fonts, press, usePalette } from "./theme";
 
 /*
  * 납작한 묶음 화면 부품(DESIGN.md 14장) — 웹 SectionBand · MenuList · ShortcutRow 와 같은 모양.
@@ -12,7 +12,7 @@ import { fonts, press, sdColor, space, usePalette } from "./theme";
 
 /** 섹션 사이 굵은 띠: 화면 폭 끝까지 8, 바깥 바탕색 */
 export function SectionBand() {
-  return <View accessible={false} style={[styles.band, { backgroundColor: sdColor.bg.layerBasement }]} />;
+  return <View accessible={false} style={styles.band} />;
 }
 
 export type MenuItem = { icon: keyof typeof Ionicons.glyphMap; label: string; onPress: () => void; badge?: number };
@@ -23,20 +23,21 @@ export const MenuList = memo(function MenuList({ title, items }: { title?: strin
   return (
     <View style={styles.menu}>
       {title ? (
-        <Text variant="bodyBold" accessibilityRole="header" style={styles.menuTitle}>
+        <Text variant="h2" accessibilityRole="header">
           {title}
         </Text>
       ) : null}
+      <View style={styles.menuGrid}>
       {items.map((it) => (
         <Pressable
           key={it.label}
           onPress={it.onPress}
           accessibilityRole="button"
           accessibilityLabel={it.badge ? t("{label}, {n}개", { label: it.label, n: it.badge }) : it.label}
-          style={({ pressed }) => [styles.menuRow, pressed && { backgroundColor: sdColor.bg.transparentPressed }, press(pressed, "card", 1)]}
+          style={({ pressed }) => [styles.menuRow, { borderColor: p.line, backgroundColor: pressed ? p.surface : p.bg }, press(pressed, "card", 1)]}
         >
-          <Ionicons name={it.icon} size={22} color={p.text} />
-          <Text variant="body" numberOfLines={1} style={{ flex: 1 }}>
+          <Ionicons name={it.icon} size={20} color={p.text} />
+          <Text variant="body" numberOfLines={2} style={{ flex: 1, lineHeight: 19, letterSpacing: -0.4 }}>
             {it.label}
           </Text>
           {it.badge ? (
@@ -48,6 +49,7 @@ export const MenuList = memo(function MenuList({ title, items }: { title?: strin
           ) : null}
         </Pressable>
       ))}
+      </View>
     </View>
   );
 });
@@ -59,8 +61,8 @@ export const ShortcutRow = memo(function ShortcutRow({ items }: { items: { icon:
     <View style={styles.shortcuts}>
       {items.map((s) => (
         <Pressable key={s.label} onPress={s.onPress} accessibilityRole="button" accessibilityLabel={s.label} style={({ pressed }) => [styles.shortcut, press(pressed, "sm")]}>
-          <View style={[styles.circle, { backgroundColor: p.accentSoft }]}>
-            <Ionicons name={s.icon} size={24} color={p.gold} />
+          <View style={[styles.circle, { backgroundColor: p.surface }]}>
+            <Ionicons name={s.icon} size={20} color={p.text} />
           </View>
           <Text variant="caption" numberOfLines={1}>
             {s.label}
@@ -80,7 +82,7 @@ export function ProfileRow({ initial, title, sub, onPress, right }: { initial?: 
         {initial ? <Text variant="title">{initial}</Text> : <Ionicons name="person" size={30} color={p.muted} />}
       </View>
       <View style={{ flex: 1, minWidth: 0 }}>
-        <Text variant="h2" numberOfLines={1} style={{ fontSize: 22, lineHeight: 30 }}>
+        <Text variant="h2" numberOfLines={1} >
           {title}
         </Text>
         {sub ? (
@@ -105,7 +107,7 @@ export function ProfileRow({ initial, title, sub, onPress, right }: { initial?: 
 export function DashedNotice({ label, text, onPress }: { label: string; text: string; onPress: () => void }) {
   const p = usePalette();
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${label}, ${text}`} style={({ pressed }) => [styles.dashed, { borderColor: p.gold }, press(pressed, "card")]}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${label}, ${text}`} style={({ pressed }) => [styles.dashed, { borderColor: "#cfcbc2" }, press(pressed, "card")]}>
       <Text variant="bodyBold" color={p.gold} style={{ fontSize: 14 }}>
         {label}
       </Text>
@@ -120,16 +122,16 @@ export function DashedNotice({ label, text, onPress }: { label: string; text: st
 }
 
 const styles = StyleSheet.create({
-  band: { height: 8, marginHorizontal: -space.screenX, marginVertical: 8 },
-  menu: { paddingVertical: 8 },
-  menuTitle: { paddingVertical: 6 },
-  menuRow: { flexDirection: "row", alignItems: "center", gap: 14, minHeight: 52, marginHorizontal: -8, paddingHorizontal: 8, borderRadius: 12 },
+  band: { height: 4 },
+  menu: { gap: 10 },
+  menuGrid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  menuRow: { flexDirection: "row", alignItems: "center", gap: 11, minHeight: 54, flexGrow: 1, flexBasis: "47%", maxWidth: "49.2%", paddingHorizontal: 12, paddingVertical: 8, borderRadius: 17, borderWidth: 1 },
   badge: { minWidth: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center", paddingHorizontal: 6 },
   shortcuts: { flexDirection: "row", paddingVertical: 12 },
   shortcut: { flex: 1, alignItems: "center", gap: 8, minHeight: 48 },
-  circle: { width: 56, height: 56, borderRadius: 28, alignItems: "center", justifyContent: "center" },
+  circle: { width: 48, height: 48, borderRadius: 16, alignItems: "center", justifyContent: "center" },
   profile: { flexDirection: "row", alignItems: "center", gap: 16, paddingVertical: 12 },
-  avatar: { width: 64, height: 64, borderRadius: 32, alignItems: "center", justifyContent: "center" },
-  dashed: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, minHeight: 48, borderWidth: 1, borderStyle: "dashed", borderRadius: 12, paddingHorizontal: 16, paddingVertical: 12 },
+  avatar: { width: 56, height: 56, borderRadius: 28, alignItems: "center", justifyContent: "center" },
+  dashed: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, minHeight: 48, borderWidth: 1, borderStyle: "dashed", borderRadius: 17, paddingHorizontal: 16, paddingVertical: 12 },
   dashedRight: { flexDirection: "row", alignItems: "center", gap: 2, flexShrink: 1 },
 });

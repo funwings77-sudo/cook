@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { batchTempWarning, batchTrendText, starterFeed, type AiFermentHelpResult, type FermentBatch, t, tk, localized } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
@@ -65,7 +65,7 @@ export default function BatchDetail() {
     <Screen
       back
       title={t("발효 병")}
-      headline={{ soft: `${batchKindLabel[b.kind]} · ${t("{n}일째", { n: b.day })}${active ? "" : ` · ${t("끝냄")}`}`, strong: `${batchEmoji(b.kind)} ${b.name}` }}
+      headline={{ soft: `${batchKindLabel[b.kind]}, ${t("{n}일째", { n: b.day })}${active ? "" : `, ${t("끝냄")}`}`, strong: `${batchEmoji(b.kind)} ${b.name}` }}
       refreshing={false}
       onRefresh={res.reload}
       footer={active ? <PrimaryButton label={starter ? t("먹이 줬어요") : t("오늘 기록 남기기")} onPress={() => setSheet(starter ? "feed" : "log")} /> : undefined}
@@ -75,7 +75,7 @@ export default function BatchDetail() {
           <Text variant="bodyBold">{t("다음 먹이")}</Text>
           <Text variant="h2">{b.nextFeedAt ? dateTimeLabel(b.nextFeedAt) : t("먹이를 주면 다음 시간을 알려 드려요")}</Text>
           <Text variant="caption" color={p.muted}>
-            {b.feedEveryHours ? `${t("{n}시간마다", { n: b.feedEveryHours })} · ` : ""}{t("알림으로 알려 드려요")}
+            {b.feedEveryHours ? `${t("{n}시간마다", { n: b.feedEveryHours })}, ` : ""}{t("알림으로 알려 드려요")}
           </Text>
           <SecondaryButton label={t("온도·메모 기록")} icon="create-outline" onPress={() => setSheet("log")} />
         </View>
@@ -128,10 +128,10 @@ export default function BatchDetail() {
                 <View style={{ flex: 1, gap: 2 }}>
                   <Text variant="caption" color={p.muted}>
                     {dateTimeLabel(l.at)}
-                    {l.kind === "FEED" ? ` · ${t("먹이")}` : ""}
+                    {l.kind === "FEED" ? `, ${t("먹이")}` : ""}
                   </Text>
                   <Text variant="body">
-                    {[l.tempC !== undefined ? `${l.tempC}℃` : "", l.gravity !== undefined ? t("비중 {v}", { v: l.gravity.toFixed(3) }) : "", l.ph !== undefined ? `pH ${l.ph}` : ""].filter(Boolean).join(" · ") || (l.kind === "FEED" ? t("먹이 줬어요") : t("메모"))}
+                    {[l.tempC !== undefined ? `${l.tempC}℃` : "", l.gravity !== undefined ? t("비중 {v}", { v: l.gravity.toFixed(3) }) : "", l.ph !== undefined ? `pH ${l.ph}` : ""].filter(Boolean).join(", ") || (l.kind === "FEED" ? t("먹이 줬어요") : t("메모"))}
                   </Text>
                   {l.note ? (
                     <Text variant="caption" color={p.muted}>
@@ -150,11 +150,11 @@ export default function BatchDetail() {
 
       <ShareCard b={b} />
       {active ? (
-        <TextButton label={t("다 됐어요 · 이 병 끝내기")} onPress={() => setSheet("finish")} />
+        <TextButton label={t("다 됐어요, 이 병 끝내기")} onPress={() => setSheet("finish")} />
       ) : b.rating ? (
         <Text variant="body" color={p.muted}>
-          {t("끝낸 병이에요")} · {"★".repeat(b.rating)}
-          {b.finishNote ? ` · ${b.finishNote}` : ""}
+          {t("끝낸 병이에요")}, {t("{n}점", { n: b.rating })}
+          {b.finishNote ? `, ${b.finishNote}` : ""}
         </Text>
       ) : null}
       {msg ? (
@@ -383,7 +383,7 @@ function FeedSheet({ visible, b, onClose, onDone }: { visible: boolean; b: Ferme
           <Chip key={r.join(":")} label={r.join(" : ")} selected={ratio.join() === r.join()} onPress={() => setRatio(r)} />
         ))}
       </View>
-      <ResultCard title={t("가루 {flour}g · 물 {water}g", { flour: plan.flourG, water: plan.waterG })} summary={t("스타터 {starter}g에 넣어요 (스타터:가루:물 = {ratio})", { starter: plan.starterG, ratio: ratio.join(":") })} />
+      <ResultCard title={t("가루 {flour}g, 물 {water}g", { flour: plan.flourG, water: plan.waterG })} summary={t("스타터 {starter}g에 넣어요 (스타터:가루:물 = {ratio})", { starter: plan.starterG, ratio: ratio.join(":") })} />
       <Field label={t("메모 (안 써도 돼요)")} value={note} onChangeText={setNote} maxLength={200} />
       {msg ? (
         <Text variant="body" color={p.muted} accessibilityRole="alert">
@@ -487,7 +487,7 @@ function SeverityCard({ res }: { res: AiFermentHelpResult }) {
             </Text>
             {res.checks.map((c) => (
               <Text key={c} variant="body">
-                · {c}
+                {c}
               </Text>
             ))}
           </View>
@@ -497,7 +497,7 @@ function SeverityCard({ res }: { res: AiFermentHelpResult }) {
         {res.disclaimer}
       </Text>
       <Text variant="caption" color={p.muted}>
-        {res.engine === "AI" ? t("AI 답변") : t("기본 규칙 답변")} · {t("오늘 {n}번 더 물어볼 수 있어요", { n: res.remaining })}
+        {res.engine === "AI" ? t("AI 답변") : t("기본 규칙 답변")}, {t("오늘 {n}번 더 물어볼 수 있어요", { n: res.remaining })}
       </Text>
     </View>
   );

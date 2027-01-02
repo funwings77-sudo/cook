@@ -1,7 +1,6 @@
 import { Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { countryName, oldBookNote, t, type OldBook } from "@sotdam/shared";
-import { flagEmoji } from "@/features/CountryRegionSheet";
 import { MeasureRows, bookYear } from "@/features/recipe/OldMeasures";
 import { api } from "@/lib/api";
 import { useAsync } from "@/lib/useAsync";
@@ -28,14 +27,14 @@ export default function ShelfScreen() {
               <Pressable onPress={() => router.push({ pathname: "/recipe/[id]", params: { id: String(d.today!.recipe.id) } })} accessibilityRole="button" accessibilityLabel={`${t("오늘의 옛 레시피")}, ${d.today.recipe.title}`}>
                 <Cover uri={d.today.recipe.coverUrl} category={d.today.recipe.category} dish={d.today.recipe} emojiSize={72} style={{ width: "100%", aspectRatio: 4 / 3 }} />
                 <View style={{ padding: 16, paddingBottom: 4, gap: 8 }}>
-                  <SoftBadge label={`${t("오늘의 옛 레시피")} · ${d.today.book.about ? bookYear(d.today.book) : t("{n}년 전", { n: now - d.today.book.year })}`} />
+                  <SoftBadge label={`${t("오늘의 옛 레시피")}, ${d.today.book.about ? bookYear(d.today.book) : t("{n}년 전", { n: now - d.today.book.year })}`} />
                   <Text variant="h2">{d.today.recipe.title}</Text>
                 </View>
               </Pressable>
               <View style={{ paddingHorizontal: 16, paddingBottom: 12 }}><MeasureRows items={d.today.measures} /></View>
             </View>
           ) : null}
-          <Text variant="bodyBold">{t("책 {b}권 · 레시피 {n}개", { b: d.books.length, n: d.total.toLocaleString() })}</Text>
+          <Text variant="bodyBold">{t("책 {b}권, 레시피 {n}개", { b: d.books.length, n: d.total.toLocaleString() })}</Text>
           {eras.map((e) => (
             <View key={e} style={{ gap: 10 }}>
               <SectionHead title={t("{a}년 ~ {b}년", { a: e, b: e + 49 })} />
@@ -54,19 +53,19 @@ function BookRow({ b }: { b: OldBook }) {
   const p = usePalette();
   return (
     <Pressable onPress={() => router.push({ pathname: "/time-travel/[code]", params: { code: b.code } })} accessibilityRole="button" style={({ pressed }) => [styles.book, glass(p, pressed)]}>
-      <View style={styles.spine}><Text variant="bodyBold" color="#ffe9c0" allowFontScaling={false}>{b.about ? "18··" : b.year}</Text></View>
+      <View style={styles.spine}><Text variant="bodyBold" allowFontScaling={false}>{b.about ? "18··" : b.year}</Text></View>
       <View style={{ flex: 1, gap: 2 }}>
         <Text variant="bodyBold" numberOfLines={2}>{b.title}</Text>
-        <Text variant="caption" color={p.muted}>{flagEmoji(b.country)} {countryName[b.country] ?? b.country}{b.author ? ` · ${b.author}` : ""}</Text>
+        <Text variant="caption" color={p.muted}>{countryName[b.country] ?? b.country}{b.author ? `, ${b.author}` : ""}</Text>
         {oldBookNote[b.code] ? <Text variant="caption">{oldBookNote[b.code]}</Text> : null}
-        <Text variant="bodyBold" style={{ fontSize: 14 }}>{t("레시피 {n}개", { n: b.count.toLocaleString() })}{b.original ? ` · ${t("원문 그대로")}` : ""}</Text>
+        <Text variant="bodyBold" style={{ fontSize: 14 }}>{t("레시피 {n}개", { n: b.count.toLocaleString() })}{b.original ? `, ${t("원문 그대로")}` : ""}</Text>
       </View>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  today: { borderRadius: 24, overflow: "hidden" },
-  book: { flexDirection: "row", gap: 14, padding: 14, borderRadius: 20 },
-  spine: { width: 66, minHeight: 90, alignItems: "center", justifyContent: "center", backgroundColor: "#8c2f1b", borderLeftWidth: 6, borderLeftColor: "#5d2413", borderTopRightRadius: 10, borderBottomRightRadius: 10, borderTopLeftRadius: 4, borderBottomLeftRadius: 4 },
+  today: { borderRadius: 22, overflow: "hidden" },
+  book: { flexDirection: "row", gap: 14, padding: 13, borderRadius: 20 },
+  spine: { width: 66, minHeight: 90, alignItems: "center", justifyContent: "center", backgroundColor: "#f7f6f4", borderRadius: 14 },
 });

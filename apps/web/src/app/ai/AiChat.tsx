@@ -11,7 +11,7 @@ import { BackCircle } from "@/components/TopBar";
 import { Cover } from "@/components/Cover";
 import { RateTime, hasPhoto } from "@/components/RecipeCard";
 import { answerFree, answerTopic, type Ctx, type HelperTopic } from "@/components/AiHelper";
-import { MoreIcon, SendIcon, SparkleIcon } from "@/components/Icons";
+import { Ic, MoreIcon, SendIcon, SparkleIcon } from "@/components/Icons";
 
 /**
  * 솥담 AI 대화 화면(DESIGN §12.2). 답은 기존 데이터로 먼저 한다:
@@ -73,7 +73,7 @@ export function AiChat() {
       <header className="sticky-band sticky top-0 z-30 -mx-5 flex min-h-16 items-center gap-3 px-5 py-2">
         <BackCircle fallback="/" />
         <div className="flex min-w-0 flex-1 items-center justify-center gap-2.5">
-          <span aria-hidden className="accent-soft flex h-10 w-10 shrink-0 items-center justify-center rounded-full"><SparkleIcon size={20} /></span>
+          <span aria-hidden className="accent-soft flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px]"><SparkleIcon size={20} /></span>
           <span className="min-w-0 leading-tight">
             <h1 className="text-[17px] font-extrabold">{t("솥담 AI")}</h1>
             <span className="flex items-center gap-1.5 text-[13px] text-muted"><span aria-hidden className="h-2 w-2 rounded-full bg-[#5cc46f]" /> {t("대화 가능")}</span>
@@ -81,9 +81,9 @@ export function AiChat() {
         </div>
         <div className="relative">
           <button type="button" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-haspopup="menu" aria-label={t("더 보기")}
-            className="glass flex h-12 w-12 items-center justify-center rounded-full"><MoreIcon size={22} /></button>
+            className="border border-line bg-white flex h-12 w-12 items-center justify-center rounded-[15px]"><MoreIcon size={22} /></button>
           {menu && (
-            <div role="menu" className="card anim-fade absolute right-0 top-14 z-40 w-56 overflow-hidden p-1 shadow-soft">
+            <div role="menu" className="card anim-fade absolute right-0 top-14 z-40 w-56 overflow-hidden p-1">
               <button type="button" role="menuitem" onClick={() => { setTurns([]); setChosen([]); setMenu(false); }} className="flex min-h-12 w-full items-center rounded-[12px] px-3 text-left text-[15px] font-semibold hover:bg-glass-strong">{t("대화 새로 시작")}</button>
               <Link role="menuitem" href="/kitchen/cook-now" className="flex min-h-12 items-center rounded-[12px] px-3 text-[15px] font-semibold hover:bg-glass-strong">{t("가진 재료로 찾기")}</Link>
               <Link role="menuitem" href="/community" className="flex min-h-12 items-center rounded-[12px] px-3 text-[15px] font-semibold hover:bg-glass-strong">{t("커뮤니티에 물어보기")}</Link>
@@ -92,14 +92,14 @@ export function AiChat() {
         </div>
       </header>
 
-      <div className="mt-3 space-y-4" aria-live="polite">
+      <div className="mt-5 space-y-[22px]" aria-live="polite">
         <Bubble>{t("오늘은 무슨 요리를 해 볼까요? 먹고 싶은 걸 말하거나 아래에서 골라 봐요.")}</Bubble>
         <div className="grid grid-cols-2 gap-2" role="group" aria-label={t("추천 질문")}>
           {SUGGESTIONS.map((s) => {
             const on = chosen.includes(s.label);
             return (
               <button key={s.label} type="button" onClick={() => pick(s)} aria-pressed={on}
-                className={`min-h-12 rounded-[14px] border px-3 text-left text-[14px] font-semibold transition-colors ${on ? "border-sage text-sage" : "border-line text-fg hover:border-sage"}`}>
+                className={`min-h-[62px] rounded-[17px] border px-3.5 py-2.5 text-left text-[15px] leading-[21px] tracking-[-0.4px] transition-colors ${on ? "border-sage bg-sd-brand-weak" : "border-line bg-white hover:border-sage"}`}>
                 {t(s.label)}
               </button>
             );
@@ -108,7 +108,7 @@ export function AiChat() {
 
         {turns.map((tn) => (
           <div key={tn.id} className="space-y-3">
-            <p className="ml-auto w-fit max-w-[80%] rounded-[18px] rounded-br-[6px] bg-sage px-4 py-2.5 text-[15px] font-semibold text-on-sage">{tn.q}</p>
+            <p className="ml-auto w-fit max-w-[80%] rounded-[20px] rounded-br-[6px] bg-sage px-4 py-2.5 text-[15px] font-semibold text-on-sage">{tn.q}</p>
             {tn.a ?? <Bubble><span className="text-muted" role="status">{t("찾아보는 중…")}</span></Bubble>}
           </div>
         ))}
@@ -117,18 +117,18 @@ export function AiChat() {
 
       {/* 입력 알약 + 주황 보내기 */}
       <div className="in-col fixed bottom-0 z-30 bg-gradient-to-t from-[var(--sky-bottom)] via-[var(--sky-bottom)] to-transparent px-5 pb-4 pt-6" style={{ paddingBottom: "max(16px, env(safe-area-inset-bottom))" }}>
-        <form onSubmit={submit} className="flex items-center gap-2">
-          <label className="glass flex h-14 flex-1 items-center rounded-full px-5 focus-within:border-sage">
+        <form onSubmit={submit} className="flex h-14 items-center rounded-[18px] border border-line bg-white pl-[18px] pr-1.5 focus-within:border-sage">
+          <label className="flex h-full min-w-0 flex-1 items-center">
             <span className="sr-only">{t("질문 적기")}</span>
             <input value={text} onChange={(e) => setText(e.target.value)} enterKeyHint="send" maxLength={200} placeholder={t("AI에게 물어보세요")}
               className="h-12 w-full bg-transparent text-[16px] outline-none placeholder:text-muted" />
           </label>
           <button type="submit" aria-label={t("보내기")} disabled={!text.trim()}
-            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-sage text-on-sage shadow-soft disabled:opacity-50">
-            <SendIcon size={22} />
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[13px] bg-sage text-on-sage">
+            <Ic name="arrowRight" size={22} exact />
           </button>
         </form>
-        <p className="mt-1.5 text-center text-[13px] text-faint">{t("솥담 레시피·재료 사전으로 먼저 답해요. 건강·안전이 걱정되면 전문가와 상의해요.")}</p>
+        <p className="mx-1 mt-2.5 text-[13px] leading-[19px] text-muted">{t("솥담 레시피·재료 사전으로 먼저 답해요. 건강·안전이 걱정되면 전문가와 상의해요.")}</p>
       </div>
     </main>
   );
@@ -137,9 +137,9 @@ export function AiChat() {
 /** 도우미 말풍선(왼쪽, 면 색) */
 function Bubble({ children }: { children: ReactNode }) {
   return (
-    <div className="flex items-end gap-2">
-      <span aria-hidden className="accent-soft flex h-8 w-8 shrink-0 items-center justify-center rounded-full"><SparkleIcon size={15} /></span>
-      <div className="glass max-w-[85%] rounded-[18px] rounded-bl-[6px] px-4 py-3 text-[15px] leading-relaxed">{children}</div>
+    <div className="flex items-end gap-2.5">
+      <span aria-hidden className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-[12px] bg-sd-brand-weak"><SparkleIcon size={18} /></span>
+      <div className="min-w-0 flex-1 rounded-[20px] rounded-bl-[6px] bg-stone px-[17px] py-[15px] text-[16px] leading-[25px]">{children}</div>
     </div>
   );
 }
@@ -174,22 +174,22 @@ async function route(q: string, ctx: Ctx): Promise<ReactNode> {
   return (
     <div className="space-y-2">
       <Bubble>{word ? t("‘{word}’에 맞는 레시피를 골라 봤어요.", { word }) : t("말씀하신 조건에 맞는 레시피를 골라 봤어요.")}</Bubble>
-      <ul className="space-y-2 pl-10">
+      <ul className="space-y-2 pl-12">
         {list.map((r) => (
           <li key={r.id}>
-            <Link href={`/recipes/${encodeURIComponent(r.slug)}`} className="flex items-center gap-3">
-              <span className="h-16 w-16 shrink-0 overflow-hidden rounded-[14px]"><Cover src={r.coverUrl} alt="" category={r.category} iconSize={22} dish={r} /></span>
-              <span className="glass min-w-0 flex-1 rounded-[16px] px-3.5 py-2.5">
+            <Link href={`/recipes/${encodeURIComponent(r.slug)}`} className="card flex items-center gap-3 p-2.5">
+              <span className="h-16 w-16 shrink-0 overflow-hidden rounded-[15px]"><Cover src={r.coverUrl} alt="" category={r.category} iconSize={22} dish={r} /></span>
+              <span className="min-w-0 flex-1">
                 <span className="block truncate text-[15px] font-bold">{r.title}</span>
                 <RateTime rating={r.rating} minutes={r.minutes} className="mt-0.5" />
-                {r.sponsor && <span className="mt-0.5 block text-[13px] font-bold text-muted">{t("광고 · 협찬")}</span>}
+                {r.sponsor && <span className="mt-0.5 block text-[13px] font-bold text-muted">{t("광고, 협찬")}</span>}
               </span>
             </Link>
           </li>
         ))}
       </ul>
-      <p className="pl-10 text-[13px] text-faint">
-        {t("AI 없이 솥담 레시피에서 찾았어요")} · <Link href={`/search${more.size ? `?${more}` : ""}`} className="font-semibold text-muted underline">{t("더 보기")}</Link>
+      <p className="pl-12 text-[13px] text-muted">
+        {t("AI 없이 솥담 레시피에서 찾았어요")}, <Link href={`/search${more.size ? `?${more}` : ""}`} className="font-semibold text-muted underline">{t("더 보기")}</Link>
       </p>
     </div>
   );

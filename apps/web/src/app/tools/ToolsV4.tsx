@@ -28,8 +28,8 @@ function Result({ children }: { children: ReactNode }) {
 }
 function Tool({ id, title, sub, children, formula }: { id: string; title: string; sub: string; children: ReactNode; formula: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-24 rounded-[18px] glass p-5">
-      <h2 id={`${id}-t`} className="font-serif text-[20px] font-bold">{title}</h2>
+    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-24 card p-[18px]">
+      <h2 id={`${id}-t`} className="text-[20px] font-bold">{title}</h2>
       <p className="text-[14px] text-muted">{sub}</p>
       <div className="mt-4">{children}</div>
       <Details className="mt-4" summary={t("자세히 보기 (공식)")}><div className="space-y-1 text-[14px] text-muted">{formula}</div></Details>
@@ -86,7 +86,7 @@ export function WaterTool() {
       formula={<><p>{t("각 염을 물 1L에 1g 녹였을 때 늘어나는 이온 양(분자량 비율)으로 셈해요.")}</p><p>{t("순서: 베이킹소다(탄산수소염) → 황산마그네슘 → 소금 → 석고·염화칼슘, 칼슘이 모자라면 황산염·염화물 비율에 맞춰 채워요.")}</p><p>{t("수돗물 성분은 지역 수도사업소가 공개하는 수질 정보를 보면 돼요.")}</p></>}>
       <div className="grid gap-4">
         {([[t("지금 물(ppm)"), src, setSrc], [t("원하는 물(ppm)"), tgt, setTgt]] as const).map(([title, m, set]) => (
-          <fieldset key={title} className="rounded-[14px] glass p-3">
+          <fieldset key={title} className="rounded-[18px] border border-line p-3.5">
             <legend className="px-1 text-[14px] font-bold">{title}</legend>
             <div className="grid grid-cols-2 gap-2">
               {ION.map(([k, l]) => <N key={k} label={t(l)} value={m[k]} set={(x) => set({ ...m, [k]: x })} />)}
@@ -102,7 +102,7 @@ export function WaterTool() {
             {(Object.keys(SALT_LABEL) as (keyof typeof SALT_LABEL)[]).map((k) => <li key={k} className="flex justify-between gap-3"><span>{SALT_LABEL[k]}</span><b>{res.saltsG[k]}g</b></li>)}
           </ul>
           <p className="mt-3 font-bold">{t("넣은 뒤 예상(ppm)")}</p>
-          <p className="text-[14px]">{ION.map(([k, l]) => `${t(l)} ${res.result[k]}`).join(" · ")}</p>
+          <p className="text-[14px]">{ION.map(([k, l]) => `${t(l)} ${res.result[k]}`).join(", ")}</p>
         </Result>
       )}
     </Tool>
@@ -171,7 +171,7 @@ export function PrimingTool() {
         <N label={t("목표 탄산")} value={co2} set={setCo2} unit={t("부피")} />
       </div>
       {res && <Result><p>{t("백설탕")} <b className="text-[20px]">{res.sugarG}g</b></p><p className="text-[14px] text-muted">{t("병에 넣을 때는 끓여 식힌 물에 녹여 고르게 섞어요. 탄산이 너무 세지 않게 두꺼운 병을 써요.")}</p></Result>}
-      {c !== null && c > 3.5 && <p role="alert" className="mt-3 rounded-[14px] border-l-4 border-tomato bg-stone px-4 py-3 text-[15px] font-semibold">{t("3.5부피가 넘으면 일반 병이 터질 수 있어요. 압력에 견디는 병을 써요.")}</p>}
+      {c !== null && c > 3.5 && <p role="alert" className="mt-3 rounded-[14px] bg-sd-brand-weak text-[#80590a] px-4 py-3 text-[15px] font-semibold">{t("3.5부피가 넘으면 일반 병이 터질 수 있어요. 압력에 견디는 병을 써요.")}</p>}
     </Tool>
   );
 }
@@ -185,8 +185,8 @@ export function StyleTable() {
   const rows = FERMENT_STYLES.filter((s) => (adult || !ALCOHOL_BATCH_KINDS.includes(s.kind)) && (!kind || s.kind === kind));
   const g = (r: [number, number]) => (r[1] === 0 ? "—" : `${r[0].toFixed(3)}–${r[1].toFixed(3)}`);
   return (
-    <section id="styles" aria-labelledby="styles-t" className="scroll-mt-24 rounded-[18px] glass p-5">
-      <h2 id="styles-t" className="font-serif text-[20px] font-bold">{t("스타일표")} <span className="text-[14px] font-semibold text-muted">{t("솥담 자체 기준")}</span></h2>
+    <section id="styles" aria-labelledby="styles-t" className="scroll-mt-24 card p-[18px]">
+      <h2 id="styles-t" className="text-[20px] font-bold">{t("스타일표")} <span className="text-[14px] font-semibold text-muted">{t("솥담 자체 기준")}</span></h2>
       <p className="text-[14px] text-muted">{t("솥담이 직접 정리한 대략의 범위예요. 어떤 심사 기관·단체의 기준도 아니에요. 배치 화면에서 스타일을 고르면 내 기록과 비교해 줘요.")}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         <Chip selected={kind === null} onClick={() => setKind(null)}>{t("모두")}</Chip>
@@ -200,7 +200,7 @@ export function StyleTable() {
           <tbody>
             {rows.map((s) => (
               <tr key={s.code} className="border-b border-line align-top">
-                <td className="py-3 pr-3"><p className="font-bold">{t(s.name)}</p><p className="text-[13px] text-muted">{batchKindLabel[s.kind]} · {t(s.description)}</p></td>
+                <td className="py-3 pr-3"><p className="font-bold">{t(s.name)}</p><p className="text-[13px] text-muted">{batchKindLabel[s.kind]}, {t(s.description)}</p></td>
                 <td className="py-3 pr-3 whitespace-nowrap">{g(s.og)}</td>
                 <td className="py-3 pr-3 whitespace-nowrap">{g(s.fg)}</td>
                 <td className="py-3 whitespace-nowrap">{s.abv[1] === 0 ? "—" : `${s.abv[0]}–${s.abv[1]}%`}</td>

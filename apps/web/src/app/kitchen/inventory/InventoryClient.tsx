@@ -15,6 +15,7 @@ import { ConfirmCard, ResultCard } from "@/components/Cards";
 import { EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/states";
 import { ActionError, PageHead, useAction, useToast } from "@/components/v3ui";
 import { StatusPill } from "@/components/v4ui";
+import { MinusIcon, PlusIcon } from "@/components/Icons";
 
 const qtyText = (i: Pick<InventoryItem, "qty" | "unit">) => `${Number.isInteger(i.qty) ? i.qty : i.qty.toFixed(1)}${unitLabel[i.unit]}`;
 
@@ -55,7 +56,7 @@ export function InventoryClient() {
                       {groups.map((g) => (
                         <section key={g.c} aria-label={inventoryCategoryLabel[g.c]}>
                           <h2 className="mb-2 text-[15px] font-bold text-muted">{inventoryCategoryLabel[g.c]} {g.list.length}</h2>
-                          <ul className="divide-y divide-line rounded-[18px] glass">
+                          <ul className="divide-y divide-line card">
                             {g.list.map((i) => (
                               <li key={i.id} className="flex items-center gap-3 px-4 py-3">
                                 <button type="button" onClick={() => setEdit(i)} className="min-h-12 min-w-0 flex-1 text-left">
@@ -65,11 +66,11 @@ export function InventoryClient() {
                                     {i.expiringSoon && <StatusPill tone="dark">{t("곧 기한")}</StatusPill>}
                                   </span>
                                   <span className="block text-[13px] text-muted">
-                                    {[i.bestBefore && t("{date}까지", { date: dateText(i.bestBefore) }), i.lot && t("로트 {lot}", { lot: i.lot }), i.lowAt !== undefined && t("{amount} 아래면 알림", { amount: `${i.lowAt}${unitLabel[i.unit]}` })].filter(Boolean).join(" · ") || t("눌러서 고치기")}
+                                    {[i.bestBefore && t("{date}까지", { date: dateText(i.bestBefore) }), i.lot && t("로트 {lot}", { lot: i.lot }), i.lowAt !== undefined && t("{amount} 아래면 알림", { amount: `${i.lowAt}${unitLabel[i.unit]}` })].filter(Boolean).join(", ") || t("눌러서 고치기")}
                                   </span>
                                 </button>
                                 <span className="shrink-0 text-[17px] font-extrabold">{qtyText(i)}</span>
-                                <button type="button" onClick={() => setAdjust(i)} aria-label={t("{name} 수량 바꾸기", { name: i.name })} className="min-h-12 shrink-0 rounded-full bg-stone px-3 text-[14px] font-bold">±</button>
+                                <button type="button" onClick={() => setAdjust(i)} aria-label={t("{name} 수량 바꾸기", { name: i.name })} className="min-h-12 shrink-0 rounded-[15px] border border-line bg-white px-3 text-[14px] font-bold">±</button>
                               </li>
                             ))}
                           </ul>
@@ -91,7 +92,7 @@ export function InventoryClient() {
 function Pane({ items, low, expiring, onUsed }: { items: InventoryItem[]; low: number; expiring: number; onUsed: () => void }) {
   return (
     <div className="space-y-5">
-      <section className="rounded-[18px] glass p-5">
+      <section className="card p-[18px]">
         <h2 className="font-extrabold">{t("한눈에")}</h2>
         <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
           <div><dt className="text-[13px] text-muted">{t("재료")}</dt><dd className="text-[22px] font-extrabold">{items.length}</dd></div>
@@ -127,7 +128,7 @@ function UseForRecipe({ onUsed, disabled }: { onUsed: () => void; disabled: bool
     if (r) { setResult(r); onUsed(); }
   }
   return (
-    <section className="rounded-[18px] glass p-5">
+    <section className="card p-[18px]">
       <h2 className="font-extrabold">{t("레시피만큼 빼기")}</h2>
       <p className="mt-1 text-[14px] text-muted">{t("만든 레시피의 재료만큼 재고에서 한 번에 빼요. 빼기 전에 무엇이 빠지는지 먼저 보여 드려요.")}</p>
       {saved.loading ? <Skeleton className="mt-3 h-12" />
@@ -143,10 +144,10 @@ function UseForRecipe({ onUsed, disabled }: { onUsed: () => void; disabled: bool
             </label>
             <div className="flex items-center justify-between">
               <span className="text-[14px] font-bold">{t("인분")}</span>
-              <span className="flex items-center rounded-full bg-stone">
-                <button type="button" aria-label={t("1인분 줄이기")} disabled={servings <= 1} onClick={() => setServings((s) => s - 1)} className="h-12 w-12 text-xl disabled:opacity-30">−</button>
+              <span className="flex items-center rounded-[15px] border border-line bg-white">
+                <button type="button" aria-label={t("1인분 줄이기")} disabled={servings <= 1} onClick={() => setServings((s) => s - 1)} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><MinusIcon size={18} /></button>
                 <span className="w-8 text-center font-bold" aria-live="polite">{servings}</span>
-                <button type="button" aria-label={t("1인분 늘리기")} disabled={servings >= 20} onClick={() => setServings((s) => s + 1)} className="h-12 w-12 text-xl disabled:opacity-30">+</button>
+                <button type="button" aria-label={t("1인분 늘리기")} disabled={servings >= 20} onClick={() => setServings((s) => s + 1)} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><PlusIcon size={18} /></button>
               </span>
             </div>
             <SecondaryButton onClick={dry} disabled={!recipeId || act.busy || disabled} className="w-full">{act.busy && !preview ? t("확인하는 중…") : t("무엇이 빠지는지 보기")}</SecondaryButton>
@@ -233,7 +234,7 @@ function ItemForm({ base, onSaved }: { base: InventoryItem | null; onSaved: (msg
         </div>
       </Field>
       <PrimaryButton type="submit" disabled={act.busy}>{act.busy ? t("저장하는 중…") : t("저장")}</PrimaryButton>
-      {base && <button type="button" onClick={() => setDel(true)} className="min-h-12 w-full rounded-[18px] font-bold text-muted">{t("이 재료 지우기")}</button>}
+      {base && <button type="button" onClick={() => setDel(true)} className="min-h-12 w-full rounded-[20px] font-bold text-muted">{t("이 재료 지우기")}</button>}
       <ActionError error={act.error} />
       <ConfirmCard open={del} title={t("이 재료를 지울까요?")} confirmLabel={t("지우기")} accent={false} busy={act.busy}
         points={[t("'{name}' 기록이 없어져요.", { name: base?.name }), t("되돌릴 수 없어요.")]} onCancel={() => setDel(false)} onConfirm={remove} />

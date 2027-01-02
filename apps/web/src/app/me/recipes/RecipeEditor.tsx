@@ -6,7 +6,7 @@ import { categoryLabel, t } from "@sotdam/shared";
 import { COURSES, courseLabel } from "@/lib/labels";
 import { Field, PrimaryButton, inputCls } from "@/components/ui";
 import { ActionError } from "@/components/v3ui";
-import { XIcon } from "@/components/Icons";
+import { ChevronDown, ChevronUp, XIcon } from "@/components/Icons";
 
 export const emptyDraft = (): RecipeDraft => ({ title: "", servings: 2, ingredients: [{ name: "", household: "" }], steps: [{ order: 1, text: "" }] });
 
@@ -83,7 +83,7 @@ export function RecipeEditor({ initial, onSave, busy, error, saveLabel = t("저�
               <button type="button" aria-label={t("재료 {n} 빼기", { n: i + 1 })} onClick={() => set("ingredients", d.ingredients.filter((_, n) => n !== i))} className="flex h-12 w-12 shrink-0 items-center justify-center text-muted"><XIcon size={18} /></button>
               {ingredientHints?.[ing.name] && (
                 <p className="basis-full pl-1 text-[13px] leading-5">
-                  <span className={`mr-1 inline-flex rounded-full px-2 font-bold ${ingredientHints[ing.name].estimated ? "bg-tile-butter" : "glass text-muted"}`}>{ingredientHints[ing.name].label}</span>
+                  <span className={`mr-1 inline-flex rounded-[14px] px-2 font-bold ${ingredientHints[ing.name].estimated ? "bg-sd-brand-weak text-[#80590a]" : "bg-stone text-muted"}`}>{ingredientHints[ing.name].label}</span>
                   {ingredientHints[ing.name].estimated && <span className="text-muted">{t("분량을 확인해 주세요")}</span>}
                   {ingredientHints[ing.name].matched && <span className="ml-1 text-muted">· {t("솥담 재료: {name}", { name: ingredientHints[ing.name].matched! })}</span>}
                 </p>
@@ -98,20 +98,20 @@ export function RecipeEditor({ initial, onSave, busy, error, saveLabel = t("저�
         <legend className="mb-2 text-[15px] font-bold">{t("만드는 순서")}</legend>
         <ol className="space-y-2">
           {d.steps.map((s, i) => (
-            <li key={i} className="rounded-[14px] glass p-2">
+            <li key={i} className="rounded-[18px] border border-line p-3">
               <div className="flex gap-2">
                 <span className="flex h-12 w-8 shrink-0 items-center justify-center font-extrabold">{i + 1}</span>
                 <label className="flex-1"><span className="sr-only">{t("{n}단계", { n: i + 1 })}</span>
-                  <textarea rows={2} value={s.text} onChange={(e) => setStep(i, { text: e.target.value })} className="w-full rounded-[14px] border border-line bg-stone p-3 text-[16px] outline-none focus:border-fg" /></label>
+                  <textarea rows={2} value={s.text} onChange={(e) => setStep(i, { text: e.target.value })} className="w-full rounded-[16px] border border-line bg-white p-3 text-[16px] outline-none focus:border-sage" /></label>
               </div>
               <div className="mt-1 flex flex-wrap items-center gap-1 pl-10">
                 <label className="flex items-center gap-1 text-[14px] text-muted">{t("타이머(분)")}
                   <input className="h-12 w-16 rounded-[14px] border border-line bg-stone px-2 text-[15px] text-fg" inputMode="numeric"
                     value={s.timerSeconds ? Math.round(s.timerSeconds / 60) : ""} onChange={(e) => setStep(i, { timerSeconds: e.target.value ? Number(e.target.value) * 60 || undefined : undefined })} /></label>
-                {stepHints?.[s.text] && <span className="rounded-full glass px-2 text-[13px] font-bold leading-6 text-muted">{stepHints[s.text]}</span>}
+                {stepHints?.[s.text] && <span className="rounded-[9px] bg-stone px-2 text-[13px] font-bold leading-6 text-muted">{stepHints[s.text]}</span>}
                 <span className="flex-1" />
-                <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label={t("{n}단계 위로", { n: i + 1 })} className="h-12 w-12 disabled:opacity-30">↑</button>
-                <button type="button" onClick={() => move(i, 1)} disabled={i === d.steps.length - 1} aria-label={t("{n}단계 아래로", { n: i + 1 })} className="h-12 w-12 disabled:opacity-30">↓</button>
+                <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label={t("{n}단계 위로", { n: i + 1 })} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><ChevronUp size={18} /></button>
+                <button type="button" onClick={() => move(i, 1)} disabled={i === d.steps.length - 1} aria-label={t("{n}단계 아래로", { n: i + 1 })} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><ChevronDown size={18} /></button>
                 <button type="button" onClick={() => set("steps", renumber(d.steps.filter((_, n) => n !== i)))} aria-label={t("{n}단계 빼기", { n: i + 1 })} className="flex h-12 w-12 items-center justify-center text-muted"><XIcon size={18} /></button>
               </div>
             </li>
@@ -121,7 +121,7 @@ export function RecipeEditor({ initial, onSave, busy, error, saveLabel = t("저�
       </fieldset>
 
       {rest.length > 0 && (
-        <section className="rounded-[14px] glass p-4" aria-labelledby="leftover-title">
+        <section className="rounded-[18px] bg-stone p-4" aria-labelledby="leftover-title">
           <h2 id="leftover-title" className="text-[15px] font-bold">{t("넣지 않은 줄 {n}개", { n: rest.length })}</h2>
           <p className="mt-1 text-[13px] text-muted">{t("재료인지 순서인지 알 수 없어 따로 뒀어요. 필요한 줄만 넣어 주세요. 그대로 두면 저장되지 않아요.")}</p>
           <ul className="mt-3 space-y-2">
@@ -131,8 +131,8 @@ export function RecipeEditor({ initial, onSave, busy, error, saveLabel = t("저�
                 <li key={`${i}-${line}`} className="rounded-[14px] bg-stone px-3 py-2">
                   <p className="break-words text-[15px]">{line}</p>
                   <div className="mt-1 flex flex-wrap gap-2">
-                    <button type="button" className="glass min-h-12 rounded-full px-4 text-[14px] font-bold" onClick={() => { set("ingredients", [...d.ingredients, { name: line.slice(0, 80), household: "" }]); drop(); }}>{t("재료에 넣기")}</button>
-                    <button type="button" className="glass min-h-12 rounded-full px-4 text-[14px] font-bold" onClick={() => { set("steps", renumber([...d.steps, { order: 0, text: line }])); drop(); }}>{t("순서에 넣기")}</button>
+                    <button type="button" className="border border-line bg-white min-h-12 rounded-[15px] px-4 text-[14px] font-bold" onClick={() => { set("ingredients", [...d.ingredients, { name: line.slice(0, 80), household: "" }]); drop(); }}>{t("재료에 넣기")}</button>
+                    <button type="button" className="border border-line bg-white min-h-12 rounded-[15px] px-4 text-[14px] font-bold" onClick={() => { set("steps", renumber([...d.steps, { order: 0, text: line }])); drop(); }}>{t("순서에 넣기")}</button>
                   </div>
                 </li>
               );

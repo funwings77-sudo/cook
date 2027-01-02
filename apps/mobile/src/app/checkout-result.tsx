@@ -78,7 +78,7 @@ export default function CheckoutResult() {
             <ResultCard
               icon="checkmark-circle-outline"
               title={intent.kind === "BOOKING" ? t("예약했어요") : t("주문했어요")}
-              summary={`${intent.orderName} · ${won(intent.amountKrw)}`}
+              summary={`${intent.orderName}, ${won(intent.amountKrw)}`}
               actions={
                 <>
                   <SecondaryButton

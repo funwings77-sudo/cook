@@ -7,9 +7,10 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useCheckout } from "@/lib/checkout";
 import { useAsync } from "@/lib/hooks";
-import { PrimaryButton, Screen, SecondaryButton } from "@/components/ui";
+import { PrimaryButton, Screen } from "@/components/ui";
 import { ErrorState, Skeleton } from "@/components/states";
 import { PageHead } from "@/components/v3ui";
+import { CheckIcon, MinusIcon } from "@/components/Icons";
 
 const savings = (p: Plan) => (p.monthlyKrw > 0 ? Math.round((1 - p.yearlyKrw / (p.monthlyKrw * 12)) * 100) : 0);
 
@@ -41,16 +42,15 @@ export function PricingClient({ initial }: { initial?: Plan[] }) {
     <Screen>
       <PageHead title={t("요금제")} back="/me" soft={t("무료로도 충분하고,")} strong={t("더 쓰고 싶으면 구독")} sub={t("무료로도 충분히 요리할 수 있어요. 더 많이 쓰고 싶을 때 구독해요.")} />
 
-      <div role="radiogroup" aria-label={t("결제 주기")} className="mt-5 inline-flex rounded-[18px] bg-stone p-1">
+      <div role="radiogroup" aria-label={t("결제 주기")} className="segment mt-5">
         {(["MONTHLY", "YEARLY"] as const).map((p) => (
-          <button key={p} type="button" role="radio" aria-checked={period === p} onClick={() => setPeriod(p)}
-            className={`min-h-12 rounded-[24px] px-5 font-bold ${period === p ? "bg-sage text-on-sage" : ""}`}>
-            {p === "MONTHLY" ? t("매달") : `${t("1년")}${maxSave > 0 ? ` · ${t("최대 {n}% 아껴요", { n: maxSave })}` : ""}`}
+          <button key={p} type="button" role="radio" aria-checked={period === p} onClick={() => setPeriod(p)}>
+            {p === "MONTHLY" ? t("매달") : `${t("1년")}${maxSave > 0 ? `, ${t("최대 {n}% 아껴요", { n: maxSave })}` : ""}`}
           </button>
         ))}
       </div>
 
-      {(msg || pay.error) && <p role="status" className="anim-fade mt-4 rounded-[14px] glass p-4 font-semibold">{msg ?? pay.error}</p>}
+      {(msg || pay.error) && <p role="status" className="anim-fade mt-4 rounded-[18px] bg-stone px-4 py-[15px] text-[15px] font-semibold">{msg ?? pay.error}</p>}
 
       {plans.loading ? (
         <div className="mt-6 grid gap-3"><Skeleton className="h-80" /><Skeleton className="h-80" /><Skeleton className="h-80" /></div>
@@ -63,26 +63,28 @@ export function PricingClient({ initial }: { initial?: Plan[] }) {
             const price = period === "MONTHLY" ? p.monthlyKrw : p.yearlyKrw;
             const save = savings(p);
             return (
-              <article key={p.code} className={`flex flex-col rounded-[18px] p-5 ${p.code === featured ? "bg-olive text-white" : "bg-stone"}`}>
-                <h2 className="font-serif text-xl font-bold">{planName(p)}</h2>
-                <p className="mt-2 text-[28px] font-extrabold tracking-tight">
-                  {p.code === "FREE" ? "₩0" : won(price)}
-                  {p.code !== "FREE" && <span className="text-[15px] font-semibold opacity-75"> / {period === "MONTHLY" ? t("달") : t("년")}</span>}
+              <article key={p.code} className={`flex flex-col rounded-[24px] border p-5 ${p.code === featured ? "border-sage bg-sd-brand-weak" : "border-line bg-white"}`}>
+                <div className="flex items-center justify-between gap-3">
+                <h2 className="text-[19px] font-semibold leading-[27px] tracking-[-0.6px]">{planName(p)}</h2>
+                <p className="text-[20px] font-semibold tracking-[-0.6px]">
+                  {p.code === "FREE" ? won(0) : won(price)}
+                  {p.code !== "FREE" && <span className="text-[15px] font-medium text-muted"> / {period === "MONTHLY" ? t("달") : t("년")}</span>}
                 </p>
-                {p.code !== "FREE" && period === "YEARLY" && save > 0 && <p className="text-[14px] font-semibold opacity-85">{t("매달 내는 것보다 {n}% 아껴요 (한 달 {price})", { n: save, price: won(p.yearlyKrw / 12) })}</p>}
-                {p.trialDays > 0 && p.code !== "FREE" && <p className="mt-1 text-[14px] opacity-85">{t("처음 {n}일은 무료 체험이에요. 체험이 끝나기 전에 해지하면 돈이 나가지 않아요.", { n: p.trialDays })}</p>}
-                {p.seats > 1 && <p className="mt-1 text-[14px] opacity-85">{t("최대 {n}명이 함께 써요", { n: p.seats })}</p>}
-                <ul className="mt-4 flex-1 space-y-1.5 text-[15px]">
-                  {p.features.map((f) => <li key={f}>✓ {planFeature(f)}</li>)}
-                  <li>✓ {t("AI 재료 추천")} {p.limits.aiPantryPerMonth < 0 || p.limits.aiPantryPerMonth > 999 ? t("넉넉하게") : t("한 달 {n}번", { n: p.limits.aiPantryPerMonth })}</li>
-                  <li>✓ {t("발효 기록")} {p.limits.activeBatches < 0 || p.limits.activeBatches > 999 ? t("넉넉하게") : t("한 번에 {n}개", { n: p.limits.activeBatches })}</li>
-                  <li>{p.limits.ads ? `· ${t("광고가 보여요(요리 모드에는 없어요)")}` : `✓ ${t("광고 없이")}`}</li>
-                  {p.limits.offline && <li>✓ {t("인터넷 없이 보기")}</li>}
-                  {p.limits.classesIncluded && <li>✓ {t("클래스 포함")}</li>}
+                </div>
+                {p.code !== "FREE" && period === "YEARLY" && save > 0 && <p className="mt-1 text-[14px] leading-5 text-[#80590a]">{t("매달 내는 것보다 {n}% 아껴요 (한 달 {price})", { n: save, price: won(p.yearlyKrw / 12) })}</p>}
+                {p.trialDays > 0 && p.code !== "FREE" && <p className="mt-1 text-[14px] leading-5 text-muted">{t("처음 {n}일은 무료 체험이에요. 체험이 끝나기 전에 해지하면 돈이 나가지 않아요.", { n: p.trialDays })}</p>}
+                {p.seats > 1 && <p className="mt-1 text-[14px] leading-5 text-muted">{t("최대 {n}명이 함께 써요", { n: p.seats })}</p>}
+                <ul className="mt-3.5 flex-1 space-y-[7px] text-[15px] leading-[22px] [&_svg]:!mr-2.5 [&_svg]:text-[#b07d00]">
+                  {p.features.map((f) => <li key={f}><CheckIcon size={14} className="mr-1.5 inline align-[-1px]" />{planFeature(f)}</li>)}
+                  <li><CheckIcon size={14} className="mr-1.5 inline align-[-1px]" />{t("AI 재료 추천")} {p.limits.aiPantryPerMonth < 0 || p.limits.aiPantryPerMonth > 999 ? t("넉넉하게") : t("한 달 {n}번", { n: p.limits.aiPantryPerMonth })}</li>
+                  <li><CheckIcon size={14} className="mr-1.5 inline align-[-1px]" />{t("발효 기록")} {p.limits.activeBatches < 0 || p.limits.activeBatches > 999 ? t("넉넉하게") : t("한 번에 {n}개", { n: p.limits.activeBatches })}</li>
+                  <li>{p.limits.ads ? <MinusIcon size={14} className="mr-1.5 inline align-[-1px]" /> : <CheckIcon size={14} className="mr-1.5 inline align-[-1px]" />}{p.limits.ads ? t("광고가 보여요(요리 모드에는 없어요)") : t("광고 없이")}</li>
+                  {p.limits.offline && <li><CheckIcon size={14} className="mr-1.5 inline align-[-1px]" />{t("인터넷 없이 보기")}</li>}
+                  {p.limits.classesIncluded && <li><CheckIcon size={14} className="mr-1.5 inline align-[-1px]" />{t("클래스 포함")}</li>}
                 </ul>
-                <div className="mt-5">
+                <div className="mt-[18px]">
                   {p.code === "FREE" ? (
-                    <p className="text-center text-[14px] opacity-80">{current || !user ? t("지금 쓰고 있어요") : t("무료 기능은 언제나 그대로예요")}</p>
+                    <p className="text-[14px] leading-5 text-muted">{current || !user ? t("지금 쓰고 있어요") : t("무료 기능은 언제나 그대로예요")}</p>
                   ) : current ? (
                     <p className="text-center font-bold">{t("지금 쓰고 있어요")}</p>
                   ) : p.code === featured ? (
@@ -90,9 +92,9 @@ export function PricingClient({ initial }: { initial?: Plan[] }) {
                       {busy === p.code ? t("결제를 준비하는 중…") : p.trialDays ? t("무료 체험 시작") : t("구독하기")}
                     </PrimaryButton>
                   ) : (
-                    <SecondaryButton onClick={() => checkout(p.code as Exclude<PlanCode, "FREE">)} disabled={busy !== null} className="w-full bg-paper">
+                    <PrimaryButton accent={false} onClick={() => checkout(p.code as Exclude<PlanCode, "FREE">)} disabled={busy !== null}>
                       {busy === p.code ? t("결제를 준비하는 중…") : p.trialDays ? t("무료 체험 시작") : t("구독하기")}
-                    </SecondaryButton>
+                    </PrimaryButton>
                   )}
                 </div>
               </article>
@@ -101,7 +103,7 @@ export function PricingClient({ initial }: { initial?: Plan[] }) {
         </div>
       )}
 
-      <section className="mt-10 rounded-[18px] glass p-5 text-[15px]">
+      <section className="mt-[22px] rounded-[18px] bg-stone px-4 py-[15px] text-[14px] leading-[21px]">
         <h2 className="font-bold">{t("무료로 쓸 수 있는 것 (솔직하게 알려 드려요)")}</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
           <li>{t("무료 레시피는 처음부터 끝까지 다 볼 수 있고, 요리 모드·타이머·음성 명령도 다 돼요.")}</li>

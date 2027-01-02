@@ -8,6 +8,7 @@ import { askLogin } from "@/lib/askLogin";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
 import { guestKey } from "@/lib/play";
+import { inputCls } from "@/components/ui";
 import { ActionError, UserName, useAction } from "@/components/v3ui";
 
 /** 문제 아래 한 줄 대화. 정답 이야기가 나오므로 끝까지 푼 사람에게만 보인다 */
@@ -28,18 +29,18 @@ export function PotTalk({ date }: { date: string }) {
   }
   return (
     <section aria-labelledby="pot-talk" className="mt-7">
-      <h2 id="pot-talk" className="text-[19px] font-extrabold">{t("한 줄 이야기")}{d.count > 0 && <span className="ml-1.5 text-[15px] font-bold text-muted">{d.count}</span>}</h2>
+      <h2 id="pot-talk" className="sd-text-section">{t("한 줄 이야기")}{d.count > 0 && <span className="ml-1.5 text-[15px] font-medium text-muted">{d.count}</span>}</h2>
       <form onSubmit={say} className="mt-3 flex gap-2">
-        <input value={text} onChange={(e) => setText(e.target.value)} maxLength={200} aria-label={t("한 줄 이야기")} placeholder={t("이 요리, 먹어 봤나요?")} className="h-12 min-w-0 flex-1 rounded-full bg-stone px-5 text-[16px] outline-none focus-visible:ring-2" />
-        <button type="submit" disabled={act.busy || (!!user && !text.trim())} className="min-h-12 shrink-0 rounded-full bg-sd-brand-solid px-5 text-[16px] font-bold text-sd-fg-on-brand disabled:opacity-50">{t("남기기")}</button>
+        <input value={text} onChange={(e) => setText(e.target.value)} maxLength={200} aria-label={t("한 줄 이야기")} placeholder={t("이 요리, 먹어 봤나요?")} className={`${inputCls} min-w-0 flex-1`} />
+        <button type="submit" disabled={act.busy || (!!user && !text.trim())} className="h-[54px] shrink-0 rounded-[17px] bg-sd-brand-solid px-5 text-[16px] font-semibold text-sd-fg-on-brand disabled:opacity-50">{t("남기기")}</button>
       </form>
       <ActionError error={act.error} className="mt-2" />
       {d.items.length > 0 ? (
         <ul className="mt-3 space-y-2">
           {d.items.map((a) => (
-            <li key={a.id} className="rounded-[18px] bg-stone px-4 py-3">
+            <li key={a.id} className="rounded-[20px] border border-line px-4 py-3">
               <span className="text-[14px] text-muted"><UserName u={a.author} /></span>
-              <p className="mt-1 break-words text-[16px]">{a.body}</p>
+              <p className="mt-1 break-words text-[16px] leading-6">{a.body}</p>
             </li>
           ))}
         </ul>

@@ -15,14 +15,14 @@ export function StepPhoto({ src, alt, category, dish, caption, eager, className 
   const [broken, setBroken] = useState(false);
   const read = (el: HTMLImageElement | null) => { if (el?.complete && el.naturalWidth > 0) setWidth(el.naturalWidth); };
   return (
-    <figure className={`relative flex w-full justify-center overflow-hidden rounded-[22px] bg-cook-card ${broken ? "aspect-video" : width ? "" : "aspect-[3/2]"} ${className}`}>
+    <figure className={`relative flex w-full justify-center overflow-hidden rounded-[20px] bg-cook-card ${broken ? "aspect-video" : width ? "" : "aspect-[3/2]"} ${className}`}>
       {broken ? <Cover alt={alt} category={category} dish={dish} iconSize={48} /> : (
         // eslint-disable-next-line @next/next/no-img-element
         <img ref={read} src={src} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async"
           onLoad={(e) => read(e.currentTarget)} onError={() => setBroken(true)}
           className="block h-auto max-h-[52dvh] w-full object-contain" style={{ maxWidth: width ? width * 2 : undefined }} />
       )}
-      {caption && <figcaption className="absolute bottom-2 left-2 rounded-full bg-black/55 px-3 py-1 text-[13px] font-semibold text-white">{caption}</figcaption>}
+      {caption && <figcaption className="absolute bottom-2 left-2 rounded-[9px] bg-black/55 px-3 py-1 text-[13px] font-semibold text-white">{caption}</figcaption>}
     </figure>
   );
 }

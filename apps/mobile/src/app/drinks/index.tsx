@@ -45,7 +45,7 @@ export default function Drinks() {
               key={d.slug}
               icon={d.alcoholic ? "wine-outline" : "cafe-outline"}
               label={d.name}
-              sub={[d.alcoholic ? `${t("술")}${d.abvRange ? ` · ${d.abvRange}` : ""}` : t("무알코올"), t("{flavors}에 잘 맞아요", { flavors: d.flavors.slice(0, 3).map((f) => flavorLabel[f]).join("·") })].join(" · ")}
+              sub={[d.alcoholic ? `${t("술")}${d.abvRange ? `, ${d.abvRange}` : ""}` : t("무알코올"), t("{flavors}에 잘 맞아요", { flavors: d.flavors.slice(0, 3).map((f) => flavorLabel[f]).join("·") })].join(", ")}
               onPress={() => router.push({ pathname: "/drinks/[slug]", params: { slug: d.slug } })}
             />
           ))}

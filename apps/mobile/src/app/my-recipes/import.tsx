@@ -2,7 +2,7 @@ import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { Image } from "expo-image";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { t } from "@sotdam/shared";
 import type { ImportRequest } from "@sotdam/shared";
 import { api, errorCode, errorKind, errorMessage } from "@/lib/api";
@@ -106,7 +106,7 @@ export default function ImportRecipe() {
             <SecondaryButton label={t("사진첩")} icon="images-outline" onPress={async () => setPhoto((await pickMedia())?.uri ?? photo)} style={{ flex: 1 }} />
           </View>
           <Text variant="caption" color={p.muted}>
-            {imgLeft !== undefined ? t("AI가 사진 속 글을 읽어요 · 이번 달 {n}번 남았어요. 틀린 곳은 다음 화면에서 고칠 수 있어요.", { n: imgLeft }) : t("AI가 사진 속 글을 읽어요. 틀린 곳은 다음 화면에서 고칠 수 있어요.")}
+            {imgLeft !== undefined ? t("AI가 사진 속 글을 읽어요, 이번 달 {n}번 남았어요. 틀린 곳은 다음 화면에서 고칠 수 있어요.", { n: imgLeft }) : t("AI가 사진 속 글을 읽어요. 틀린 곳은 다음 화면에서 고칠 수 있어요.")}
           </Text>
         </View>
       )}

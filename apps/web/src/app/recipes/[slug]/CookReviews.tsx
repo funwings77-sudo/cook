@@ -14,7 +14,7 @@ import { PrimaryButton, SecondaryButton } from "@/components/ui";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { ActionError, FilePick, StarInput, UserName, useAction } from "@/components/v3ui";
 import { ReportButton } from "@/components/ReportSheet";
-import { HeartIcon, StarIcon } from "@/components/Icons";
+import { HeartIcon, StarIcon, StarRow } from "@/components/Icons";
 import { ConfirmCard } from "@/components/Cards";
 
 /**
@@ -68,22 +68,22 @@ export function CookReviews({ recipe, onToast }: { recipe: RecipeDetail; onToast
   const replace = (c: PublicCook) => setItems((xs) => xs.map((x) => (x.id === c.id ? c : x)));
 
   return (
-    <section id="cooks" className="glass mt-6 scroll-mt-4 rounded-[18px] p-4" aria-labelledby="cooks-title">
-      <div className="flex items-end justify-between gap-3">
-        <h2 id="cooks-title" className="dish-title text-[20px]">{t("이용후기")} {total > 0 && <span className="text-[14px] font-semibold text-muted">{t("{n}개", { n: total })}</span>}</h2>
+    <section id="cooks" className="mt-[26px] scroll-mt-4" aria-labelledby="cooks-title">
+      <div className="flex min-h-11 items-center justify-between gap-3">
+        <h2 id="cooks-title" className="sd-text-section">{t("이용후기")} {total > 0 && <span className="text-[14px] font-medium text-muted">{t("{n}개", { n: total })}</span>}</h2>
         {!writing && !editing && (sum?.mine
           ? <SecondaryButton onClick={() => edit(sum.mine!)}>{t("내 후기 고치기")}</SecondaryButton>
           : <SecondaryButton onClick={() => (user ? setWriting(true) : askLogin(`${location.pathname}#write-cook`))}>{t("후기 쓰기")}</SecondaryButton>)}
       </div>
       {!!sum?.ratingCount && (
-        <p className="mt-1 flex items-center gap-1 text-[15px]"><StarIcon size={16} filled className="text-star" /><b className="tabular-nums">{sum.rating.toFixed(1)}</b><span className="text-muted">· {t("{n}명이 별점을 남겼어요", { n: sum.ratingCount })}</span></p>
+        <p className="mt-1 flex items-center gap-1.5 text-[15px]"><StarIcon size={16} filled className="text-star" /><b className="font-semibold tabular-nums">{sum.rating.toFixed(1)}</b><span>{t("{n}명이 별점을 남겼어요", { n: sum.ratingCount })}</span></p>
       )}
       {editing ? <ReviewForm key={editing.id} recipe={recipe} initial={editing} onCancel={() => setEditing(null)} onDone={() => refresh(t("후기를 고쳤어요."))} />
         : writing && <ReviewForm recipe={recipe} onCancel={() => setWriting(false)} onDone={() => refresh(t("후기를 남겼어요. 고마워요!"))} />}
       <ConfirmCard open={!!removing} title={t("이 후기를 지울까요?")} points={[t("글과 별점, 사진과 영상이 함께 사라져요."), t("지운 뒤에는 되돌릴 수 없어요.")]}
         confirmLabel={t("지우기")} busy={del.busy} onConfirm={remove} onCancel={() => setRemoving(null)} />
       <ActionError className="mt-2" error={del.error} />
-      <div className="mt-4">
+      <div className="mt-3">
         {loading && !items.length ? <Skeleton className="h-48" />
           : error && !items.length ? <ErrorState compact error={error} onRetry={() => setTick((n) => n + 1)} />
           : !items.length ? <EmptyState emoji="📷" title={t("아직 후기가 없어요")} body={t("만들어 봤다면 맛은 어땠는지 첫 후기를 남겨 주세요.")} />
@@ -93,7 +93,7 @@ export function CookReviews({ recipe, onToast }: { recipe: RecipeDetail; onToast
                 {items.map((c) => <CookItem key={c.id} c={c} isCreator={isCreator} onChange={replace} onEdit={() => edit(c)} onRemove={() => setRemoving(c)} />)}
               </ul>
               {items.length < total && (
-                <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[18px] glass font-bold disabled:opacity-50">
+                <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[17px] border border-line font-semibold disabled:opacity-50">
                   {loading ? t("불러오는 중…") : t("후기 더 보기")}
                 </button>
               )}
@@ -126,7 +126,7 @@ function CookItem({ c, isCreator, onChange, onEdit, onRemove }: { c: PublicCook;
   }
 
   return (
-    <li className="overflow-hidden rounded-[18px] glass">
+    <li className="card overflow-hidden">
       {c.videoUrl ? (
         <video src={c.videoUrl} poster={c.photoUrl} controls muted playsInline preload="metadata" className="aspect-square w-full bg-black object-cover" />
       ) : c.photoUrl ? (
@@ -138,17 +138,17 @@ function CookItem({ c, isCreator, onChange, onEdit, onRemove }: { c: PublicCook;
           <UserName u={c.user} className="text-[14px]" />
           <span className="text-[13px] text-muted">{dateText(c.createdAt)}</span>
         </div>
-        {c.rating ? <p className="mt-1 text-star" aria-label={t("별점 {n}점", { n: c.rating })}>{"★".repeat(c.rating)}<span className="text-fg/20">{"★".repeat(5 - c.rating)}</span></p> : null}
+        {c.rating ? <p className="mt-1 text-star" aria-label={t("별점 {n}점", { n: c.rating })}><StarRow n={c.rating} /></p> : null}
         {c.comment && <p className="mt-1 whitespace-pre-line break-words text-[15px]">{c.comment}</p>}
         {c.creatorReply && (
-          <div className="mt-3 rounded-[14px] bg-stone px-3 py-2 text-[14px]">
+          <div className="mt-3 rounded-[18px] bg-stone px-4 py-3 text-[14px] leading-[21px]">
             <p className="font-bold">{t("크리에이터 답글")}</p>
             <p>{c.creatorReply.text}</p>
           </div>
         )}
         <div className="mt-2 flex items-center justify-between">
           <button type="button" onClick={like} aria-pressed={c.likedByMe} aria-label={t("좋아요 {n}개", { n: c.likes })} className="flex min-h-12 items-center gap-1.5 pr-3 text-[14px] font-semibold">
-            <HeartIcon size={20} filled={c.likedByMe} /> {c.likes}
+            <HeartIcon size={20} filled={c.likedByMe} className={c.likedByMe ? "text-[#e5482d]" : ""} /> {c.likes}
           </button>
           <span className="flex items-center">
             {isCreator && !c.creatorReply && <button type="button" onClick={() => setReplyOpen((o) => !o)} className="min-h-12 px-2 text-[14px] font-bold">{t("답글 달기")}</button>}
@@ -163,8 +163,8 @@ function CookItem({ c, isCreator, onChange, onEdit, onRemove }: { c: PublicCook;
         {replyOpen && (
           <form onSubmit={sendReply} className="mt-2 flex gap-2">
             <label className="flex-1"><span className="sr-only">{t("답글")}</span>
-              <input value={reply} maxLength={300} onChange={(e) => setReply(e.target.value)} placeholder={t("고마운 마음을 전해 봐요")} className="h-12 w-full rounded-[14px] border border-line bg-stone px-3 text-[15px] outline-none focus:border-fg" /></label>
-            <button type="submit" disabled={act.busy || !reply.trim()} className="h-12 rounded-full bg-sage px-4 font-bold text-on-sage disabled:opacity-50">{t("보내기")}</button>
+              <input value={reply} maxLength={300} onChange={(e) => setReply(e.target.value)} placeholder={t("고마운 마음을 전해 봐요")} className="h-12 w-full rounded-[14px] border border-line bg-white px-3 text-[15px] outline-none focus:border-fg" /></label>
+            <button type="submit" disabled={act.busy || !reply.trim()} className="h-12 rounded-[14px] bg-sage px-4 font-bold text-on-sage disabled:opacity-50">{t("보내기")}</button>
           </form>
         )}
         <ActionError className="mt-2" error={act.error} />
@@ -188,7 +188,7 @@ function ReviewForm({ recipe, initial, onCancel, onDone }: { recipe: RecipeDetai
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
   if (!user) {
-    return <p className="mt-3 rounded-[18px] bg-stone p-4 text-[15px]"><Link href={`/login?next=${encodeURIComponent(pathname ?? "/")}`} className="font-bold underline">{t("로그인")}</Link>{t("하면 후기를 쓸 수 있어요.")}</p>;
+    return <p className="mt-3 rounded-[20px] bg-stone p-4 text-[15px]"><Link href={`/login?next=${encodeURIComponent(pathname ?? "/")}`} className="font-bold underline">{t("로그인")}</Link>{t("하면 후기를 쓸 수 있어요.")}</p>;
   }
   const isVideo = !!file && file.type.startsWith("video/");
 
@@ -211,11 +211,11 @@ function ReviewForm({ recipe, initial, onCancel, onDone }: { recipe: RecipeDetai
   const empty = !rating && !comment.trim() && !file && !kept;
 
   return (
-    <form onSubmit={submit} className="anim-fade mt-4 space-y-4 rounded-[18px] glass p-5">
+    <form onSubmit={submit} className="card anim-fade mt-3 space-y-4 p-[18px]">
       <div><p className="text-[15px] font-bold">{t("별점")}</p><StarInput value={rating} onChange={setRating} /></div>
       <label className="block">
         <span className="mb-1 block text-[15px] font-bold">{t("후기")}</span>
-        <textarea value={comment} maxLength={500} rows={4} onChange={(e) => setComment(e.target.value)} placeholder={t("맛은 어땠는지, 바꿔 본 재료나 알려 주고 싶은 점을 적어 주세요.")} className="block w-full rounded-[14px] border border-line bg-stone px-4 py-3 text-[16px] outline-none focus:border-fg" />
+        <textarea value={comment} maxLength={500} rows={4} onChange={(e) => setComment(e.target.value)} placeholder={t("맛은 어땠는지, 바꿔 본 재료나 알려 주고 싶은 점을 적어 주세요.")} className="block w-full rounded-[16px] border border-line bg-white px-4 py-3 text-[16px] outline-none focus:border-fg" />
         <span className="mt-1 block text-right text-[13px] tabular-nums text-muted">{comment.length} / 500</span>
       </label>
       <div>
@@ -225,22 +225,22 @@ function ReviewForm({ recipe, initial, onCancel, onDone }: { recipe: RecipeDetai
             {keptVideo ? <video src={kept} muted playsInline className="aspect-square w-full object-cover" />
               // eslint-disable-next-line @next/next/no-img-element
               : <img src={kept} alt={t("전에 올린 사진")} className="aspect-square w-full object-cover" />}
-            <button type="button" onClick={() => setKept(null)} className="absolute right-1 top-1 min-h-12 rounded-full on-photo px-3 text-[13px] font-bold">{t("빼기")}</button>
+            <button type="button" onClick={() => setKept(null)} className="absolute right-1 top-1 min-h-12 rounded-[14px] on-photo px-3 text-[13px] font-bold">{t("빼기")}</button>
           </div>
         ) : preview ? (
           <div className="relative w-40 overflow-hidden rounded-[14px]">
             {isVideo ? <video src={preview} muted playsInline className="aspect-square w-full object-cover" />
               // eslint-disable-next-line @next/next/no-img-element
               : <img src={preview} alt={t("고른 사진")} className="aspect-square w-full object-cover" />}
-            <button type="button" onClick={() => { setFile(null); setPreview(null); }} className="absolute right-1 top-1 min-h-12 rounded-full on-photo px-3 text-[13px] font-bold">{t("빼기")}</button>
+            <button type="button" onClick={() => { setFile(null); setPreview(null); }} className="absolute right-1 top-1 min-h-12 rounded-[14px] on-photo px-3 text-[13px] font-bold">{t("빼기")}</button>
           </div>
         ) : (
-          <FilePick accept="image/jpeg,image/png,image/webp,image/heic,video/mp4" label={`📷 ${t("사진·영상 고르기")}`} onPick={(fs) => { setFile(fs[0]); setPreview(URL.createObjectURL(fs[0])); }} />
+          <FilePick accept="image/jpeg,image/png,image/webp,image/heic,video/mp4" icon="📷" label={t("사진·영상 고르기")} onPick={(fs) => { setFile(fs[0]); setPreview(URL.createObjectURL(fs[0])); }} />
         )}
       </div>
       <label className="flex min-h-12 items-center justify-between gap-3">
         <span><span className="block text-[15px] font-bold">{t("모두에게 보여 주기")}</span><span className="block text-[13px] text-muted">{t("끄면 내 기록에만 남아요.")}</span></span>
-        <input type="checkbox" checked={isPublic} onChange={(e) => setPublic(e.target.checked)} className="h-6 w-6" />
+        <input type="checkbox" checked={isPublic} onChange={(e) => setPublic(e.target.checked)} className="h-6 w-6 accent-[#f7be2b]" />
       </label>
       <ActionError error={act.error} />
       <PrimaryButton type="submit" disabled={act.busy || empty} accent={false}>{act.busy ? t("올리는 중…") : initial ? t("고친 후기 저장하기") : t("후기 남기기")}</PrimaryButton>

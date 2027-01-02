@@ -137,7 +137,7 @@ export function Water() {
       {grid(t("원하는 물(ppm)"), tgt, setTgt)}
       <NumField label={t("물 양(L)")} value={vol} onChange={setVol} />
       {res ? (
-        <ResultCard title={t("넣을 것 ({v}L 기준)", { v })} summary={t("넣은 뒤 예상(ppm): {list}", { list: ION.map(([k, l]) => `${t(l)} ${res.result[k]}`).join(" · ") })}>
+        <ResultCard title={t("넣을 것 ({v}L 기준)", { v })} summary={t("넣은 뒤 예상(ppm): {list}", { list: ION.map(([k, l]) => `${t(l)} ${res.result[k]}`).join(", ") })}>
           {(Object.keys(SALT_LABEL) as (keyof typeof SALT_LABEL)[]).map((k) => (
             <Line key={k} k={SALT_LABEL[k]} v={`${res.saltsG[k]}g`} />
           ))}
@@ -289,7 +289,7 @@ export function StyleTable() {
           <View key={s.code} style={[styles.notice, { borderColor: p.line, gap: 4 }]}>
             <Text variant="bodyBold">{t(s.name)}</Text>
             <Text variant="caption" color={p.muted}>
-              {batchKindLabel[s.kind]} · {t(s.description)}
+              {batchKindLabel[s.kind]}, {t(s.description)}
             </Text>
             {s.og[1] !== 0 ? (
               <>

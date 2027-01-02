@@ -7,6 +7,7 @@ import { useAsync } from "@/lib/useAsync";
 import { RankRow } from "@/features/discover/RankRow";
 import { Chip } from "@/ui/Chip";
 import { Screen } from "@/ui/Screen";
+import { Segmented } from "@/ui/Segmented";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 
 /** 인기 랭킹: 이번 주 · 이번 달, 분류별. 순위 변화 표시. */
@@ -18,14 +19,7 @@ export default function Ranking() {
   const items = (res.data ?? []).filter((e) => adult || !e.recipe.adultOnly);
   return (
     <Screen back title={t("랭킹")} headline={{ soft: t("많이 저장하고 끝까지 만든"), strong: t("인기 레시피") }} onRefresh={res.reload} refreshing={false}>
-      <View style={{ flexDirection: "row", gap: 8 }}>
-        <View style={{ flex: 1 }}>
-          <Chip label={t("이번 주")} selected={period === "WEEK"} onPress={() => setPeriod("WEEK")} />
-        </View>
-        <View style={{ flex: 1 }}>
-          <Chip label={t("이번 달")} selected={period === "MONTH"} onPress={() => setPeriod("MONTH")} />
-        </View>
-      </View>
+      <Segmented value={period} items={[{ v: "WEEK" as const, label: t("이번 주") }, { v: "MONTH" as const, label: t("이번 달") }]} onChange={setPeriod} />
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
         <Chip label={t("전체")} selected={!category} onPress={() => setCategory(undefined)} />
         {(Object.keys(categoryLabel) as Category[]).map((c) => (

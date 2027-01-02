@@ -19,19 +19,19 @@ export function ExperiencesClient() {
   return (
     <Screen>
       <PageHead title={t("체험")} soft={t("양조장과 스튜디오에서")} strong={t("직접 만들어 봐요")} />
-      <div className="mt-6">
+      <div className="mt-5">
         {q.loading || !ready ? <CardGridSkeleton count={4} /> : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
-          : !list.length ? <EmptyState emoji="🏡" title={t("지금 열린 체험이 없어요")} body={t("곧 새로운 체험이 올라와요.")} />
+          : !list.length ? <EmptyState emoji="🧪" title={t("지금 열린 체험이 없어요")} body={t("곧 새로운 체험이 올라와요.")} />
           : (
-            <div className="grid gap-4">
+            <div className="grid gap-3.5">
               {list.map((e) => (
-                <Link key={e.id} href={`/experiences/${e.id}`} className="block overflow-hidden rounded-[18px] bg-stone">
-                  <div className="aspect-[16/9]"><Cover src={e.coverUrl} alt={e.title} category={e.adultOnly ? "FERMENTATION" : "COOKING"} /></div>
-                  <div className="p-5">
-                    <h2 className="font-serif text-lg font-bold">{e.title}</h2>
-                    <p className="text-[14px] text-muted">{regionLabel(e.region)} · {minutesText(e.minutes)} · {e.host.displayName}</p>
+                <Link key={e.id} href={`/experiences/${e.id}`} className="block rounded-[24px] border border-line px-2 pb-[18px] pt-2">
+                  <div className="h-[178px] overflow-hidden rounded-[18px]"><Cover src={e.coverUrl} alt={e.title} category={e.adultOnly ? "FERMENTATION" : "COOKING"} /></div>
+                  <div className="px-2.5 pt-3.5">
+                    <h2 className="text-[18px] font-semibold leading-[26px] tracking-[-0.5px]">{e.title}</h2>
+                    <p className="text-[14px] text-muted">{regionLabel(e.region)}, {minutesText(e.minutes)}, {e.host.displayName}</p>
                     <p className="mt-2 line-clamp-2 text-[15px]">{e.summary}</p>
-                    <p className="mt-3 font-extrabold">{won(e.priceKrw)} <span className="text-[14px] font-normal text-muted">{t("/ 1명")}</span></p>
+                    <p className="mt-3 text-[18px] font-semibold">{won(e.priceKrw)} <span className="text-[14px] font-normal text-muted">{t("/ 1명")}</span></p>
                   </div>
                 </Link>
               ))}

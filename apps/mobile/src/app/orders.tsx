@@ -57,7 +57,7 @@ export default function Orders() {
                   {o.items}
                 </Text>
                 <Text variant="caption" color={p.muted}>
-                  {o.seller} · {dt(o.createdAt)}
+                  {o.seller}, {dt(o.createdAt)}
                 </Text>
               </View>
               <View style={{ alignItems: "flex-end" }}>
@@ -84,7 +84,7 @@ export default function Orders() {
                 {b.experience}
               </Text>
               <Text variant="caption" color={p.muted}>
-                {dt(b.startsAt)} · {t("{n}명", { n: b.people })}
+                {dt(b.startsAt)}, {t("{n}명", { n: b.people })}
               </Text>
             </View>
             <View style={{ alignItems: "flex-end" }}>

@@ -6,6 +6,7 @@ import { Screen, SectionTitle } from "@/components/ui";
 import { PageHead } from "@/components/v3ui";
 import { EmptyState } from "@/components/states";
 import { serverApi } from "@/lib/api";
+import { Ic } from "@/components/Icons";
 
 export async function generateMetadata(): Promise<Metadata> {
   return localeMeta({ title: tk("사진·레시피 출처"), description: tk("솥담에 쓴 사진의 작가와 라이선스, 공개 레시피의 출처예요.") });
@@ -14,6 +15,12 @@ export async function generateMetadata(): Promise<Metadata> {
 const kindLabel: Record<ImageCredit["kind"], string> = localized({ RECIPE: "레시피", CLASS: "클래스", GUIDE: "가이드", PRODUCT: "마켓 상품" });
 
 const recipeKindLabel: Record<RecipeCredit["kind"], string> = localized({ PUBLIC_DATA: "공공데이터", PUBLIC_DOMAIN: "퍼블릭 도메인", OPEN_LICENSE: "자유 라이선스(CC BY-SA)", SOTDAM: "솥담 작성" });
+
+/** 화면에 쓴 아이콘과 글꼴 */
+const assets = [
+  { name: "Flaticon UIcons", license: "Icons by Flaticon UIcons (flaticon.com)", url: "https://www.flaticon.com/uicons" },
+  { name: "Pretendard", license: "SIL Open Font License 1.1", url: "https://github.com/orioncactus/pretendard" },
+];
 
 async function load(): Promise<ImageCredit[] | null> {
   try {
@@ -44,19 +51,19 @@ export default async function CreditsPage() {
       ) : recipes.length === 0 ? (
         <EmptyState emoji="📖" title={t("아직 공개 레시피가 없어요")} />
       ) : (
-        <ul className="space-y-3">
+        <ul className="divide-y divide-line border-b border-line">
           {recipes.map((c) => (
-            <li key={c.url + c.name} className="glass rounded-[18px] p-4 text-[14px]">
+            <li key={c.url + c.name} className="py-4 text-[14px]">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="text-[13px] font-bold text-muted">{recipeKindLabel[c.kind]}</p>
-                  <p className="text-[16px] font-bold leading-snug text-fg">{c.name}</p>
+                  <p className="text-[16px] font-semibold leading-[23px] text-fg">{c.name}</p>
                 </div>
-                <span className="shrink-0 rounded-full bg-inverse px-3 py-1 text-[13px] font-bold text-inverse-fg">{t("레시피 {n}개", { n: c.count.toLocaleString(intlLocale()) })}</span>
+                <span className="shrink-0 rounded-[9px] bg-sd-brand-weak px-3 py-1 text-[13px] font-bold text-[#80590a]">{t("레시피 {n}개", { n: c.count.toLocaleString(intlLocale()) })}</span>
               </div>
-              <p className="mt-2 text-muted">{t("라이선스")} · {c.license}</p>
+              <p className="mt-2 text-muted">{t("라이선스")}, {c.license}</p>
               {c.attribution && <p className="mt-1">{c.attribution}</p>}
-              <a href={c.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-12 items-center break-all font-semibold underline">{t("원본 보기")} ↗</a>
+              <a href={c.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center font-semibold">{t("원본 보기")}<Ic name="arrowUpRight" size={16} exact className="ml-1 shrink-0" /></a>
             </li>
           ))}
         </ul>
@@ -81,15 +88,26 @@ export default async function CreditsPage() {
                   <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">{c.title}</a>
                 </p>
                 <p className="text-muted">
-                  {t("작가 {author}", { author: c.author })} ·{" "}
+                  {t("작가 {author}", { author: c.author })},{" "}
                   {c.licenseUrl ? <a href={c.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">{c.license}</a> : c.license}
-                  {c.note ? ` · ${c.note}` : ""}
+                  {c.note ? `, ${c.note}` : ""}
                 </p>
               </div>
             </li>
           ))}
         </ul>
       )}
+
+      <SectionTitle>{t("아이콘과 글꼴")}</SectionTitle>
+      <ul className="divide-y divide-line border-b border-line">
+        {assets.map((a) => (
+          <li key={a.url} className="py-4 text-[14px]">
+            <p className="text-[16px] font-semibold leading-[23px] text-fg">{a.name}</p>
+            <p className="mt-1 text-muted">{t("라이선스")}, {a.license}</p>
+            <a href={a.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center font-semibold">{t("원본 보기")}<Ic name="arrowUpRight" size={16} exact className="ml-1 shrink-0" /></a>
+          </li>
+        ))}
+      </ul>
     </Screen>
   );
 }

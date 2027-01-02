@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { router, useFocusEffect } from "expo-router";
 import { FlashList } from "@shopify/flash-list";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { serverWord, t } from "@sotdam/shared";
 import type { Board, Thread } from "@sotdam/shared";
 import { CookPhotos } from "@/features/play/PlayMore";
@@ -78,7 +78,7 @@ export default function Community() {
         <View style={styles.meta}>
           <Text variant="caption" color={p.muted}>
             {boardLabel[th.board]}
-            {th.expertRequested ? ` · ${t("전문가 상담")}` : ""}
+            {th.expertRequested ? `, ${t("전문가 상담")}` : ""}
           </Text>
           {th.acceptedAnswerId ? (
             <View style={styles.flag}>
@@ -94,8 +94,8 @@ export default function Community() {
           {th.body}
         </Text>
         <Text variant="caption" color={p.muted}>
-          {serverWord(th.author.displayName)} · {dateTimeLabel(th.createdAt)} · {t("답변 {n}", { n: th.answerCount })}
-          {th.photoUrls.length ? ` · ${t("사진 {n}", { n: th.photoUrls.length })}` : ""}
+          {serverWord(th.author.displayName)}, {dateTimeLabel(th.createdAt)}, {t("답변 {n}", { n: th.answerCount })}
+          {th.photoUrls.length ? `, ${t("사진 {n}", { n: th.photoUrls.length })}` : ""}
         </Text>
       </Pressable>
     ),

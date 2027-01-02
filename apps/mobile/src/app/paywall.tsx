@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { localized, planFeature, planName, t, won, type BillingPeriod, type Plan, type PlanCode } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
@@ -9,12 +9,12 @@ import { buyPackage, findPackage, getCurrentOffering, restore, storeReady } from
 import { refreshUser, requireLogin, useUser } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { PrimaryButton, TextButton } from "@/ui/Button";
-import { Chip } from "@/ui/Chip";
 import { Screen } from "@/ui/Screen";
 import { ConfirmSheet } from "@/ui/Confirm";
 import { ErrorState, Skeleton } from "@/ui/States";
+import { Segmented } from "@/ui/Segmented";
 import { Text } from "@/ui/Text";
-import { glass, radius, usePalette } from "@/ui/theme";
+import { glass, usePalette } from "@/ui/theme";
 
 const REASON: Record<string, string> = localized({
   ai: "오늘 쓸 수 있는 무료 AI 도우미를 다 썼어요. 구독하면 하루 30번까지 써요.",
@@ -111,14 +111,12 @@ export default function Paywall() {
         )
       }
     >
-      <View style={styles.row}>
-        <View style={{ flex: 1 }}>
-          <Chip label={t("매달")} selected={period === "MONTHLY"} onPress={() => setPeriod("MONTHLY")} />
-        </View>
-        <View style={{ flex: 1 }}>
-          <Chip label={maxSaving > 0 ? t("1년 (최대 {n}% 아껴요)", { n: maxSaving }) : t("1년")} selected={period === "YEARLY"} onPress={() => setPeriod("YEARLY")} />
-        </View>
-      </View>
+      <Segmented
+        label={t("결제 주기")}
+        value={period}
+        items={[{ v: "MONTHLY" as const, label: t("매달") }, { v: "YEARLY" as const, label: maxSaving > 0 ? t("1년 (최대 {n}% 아껴요)", { n: maxSaving }) : t("1년") }]}
+        onChange={setPeriod}
+      />
 
       {plans.loading ? (
         <>
@@ -138,7 +136,7 @@ export default function Paywall() {
               onPress={() => setCode(pl.code)}
               accessibilityRole="radio"
               accessibilityState={{ checked: on }}
-              style={[styles.plan, { borderColor: on ? p.text : p.line }]}
+              style={[styles.plan, { borderColor: on ? p.accent : p.line, backgroundColor: on ? p.accentSoft : p.bg }]}
             >
               <View style={styles.planHead}>
                 <Ionicons name={on ? "radio-button-on" : "radio-button-off"} size={22} color={p.text} />
@@ -154,14 +152,14 @@ export default function Paywall() {
                   </Text>
                   {period === "YEARLY" && savingPct(pl) > 0 ? (
                     <Text variant="caption" color={p.muted}>
-                      {t("한 달 {amount} · {n}% 아껴요", { amount: won(Math.round(pl.yearlyKrw / 12)), n: savingPct(pl) })}
+                      {t("한 달 {amount}, {n}% 아껴요", { amount: won(Math.round(pl.yearlyKrw / 12)), n: savingPct(pl) })}
                     </Text>
                   ) : null}
                 </View>
               </View>
               {pl.features.slice(0, 4).map((f) => (
                 <View key={f} style={styles.feature}>
-                  <Ionicons name="checkmark" size={18} color={p.success} />
+                  <Ionicons name="checkmark" size={14} color={p.text} />
                   <Text variant="body" style={{ flex: 1 }}>
                     {planFeature(f)}
                   </Text>
@@ -214,9 +212,8 @@ export default function Paywall() {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", gap: 8 },
-  plan: { borderRadius: radius.card, padding: 16, gap: 8, borderWidth: 2 },
+  plan: { borderRadius: 24, padding: 20, gap: 7, borderWidth: 1 },
   planHead: { flexDirection: "row", alignItems: "center", gap: 10 },
   feature: { flexDirection: "row", alignItems: "center", gap: 8 },
-  notReady: { minHeight: 56, borderRadius: radius.button, alignItems: "center", justifyContent: "center" },
+  notReady: { minHeight: 54, borderRadius: 17, alignItems: "center", justifyContent: "center" },
 });

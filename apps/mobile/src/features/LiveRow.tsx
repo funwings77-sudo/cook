@@ -30,7 +30,7 @@ export function LiveRow({ l }: { l: LiveSession }) {
           {l.title}
         </Text>
         <Text variant="caption" color={p.muted} numberOfLines={1}>
-          {l.creator.displayName} · {levelLabel[l.level]} · {minutesLabel(l.minutes)}
+          {l.creator.displayName}, {levelLabel[l.level]}, {minutesLabel(l.minutes)}
         </Text>
         <Text variant="caption" color={p.muted}>
           {dateTimeLabel(l.startsAt)}

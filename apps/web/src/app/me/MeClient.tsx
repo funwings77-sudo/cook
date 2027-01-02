@@ -13,12 +13,12 @@ import { useAsync } from "@/lib/hooks";
 import { readSettings, writeSettings, type LocalSettings } from "@/lib/storage";
 import { dateText } from "@/lib/format";
 import { CONSOLE_URL } from "@/lib/config";
-import { Chip, Field, Headline, IconCircle, MenuList, Screen, SecondaryButton, SectionBand, SectionTitle, ShortcutRow, TopBar, inputCls } from "@/components/ui";
+import { Chip, Field, IconCircle, MenuList, Screen, SecondaryButton, SectionBand, SectionTitle, ShortcutRow, inputCls } from "@/components/ui";
 import { moreLinks } from "@/components/Nav";
-import { ErrorState, LoginPrompt, Skeleton } from "@/components/states";
+import { ErrorState, Skeleton } from "@/components/states";
 import { PasswordInput } from "@/components/PasswordInput";
 import { Sheet } from "@/components/Sheet";
-import { BellIcon, ChevronRight, HeartIcon, XIcon } from "@/components/Icons";
+import { BellIcon, ChevronRight, HeartIcon, Ic, XIcon } from "@/components/Icons";
 import { useUnreadCount } from "@/lib/notifications";
 import { TeamBanner } from "@/components/TeamBanner";
 
@@ -35,29 +35,38 @@ export function MeClient() {
   if (!user) {
     return (
       <Screen>
-        <TopBar back={false} title={t("나")} />
-        <Headline className="mt-2" soft={t("반가워요,")} strong={t("솥담에 오셨네요")} />
-        <div className="mt-6"><LoginPrompt what={t("못 먹는 재료, 구독, 성인 확인을 관리할 수 있어요")} next="/me" /></div>
-        <SectionBand className="mt-6" />
+        <header className="flex min-h-[54px] items-center justify-between gap-3 pt-2">
+        <h1 className="text-[25px] font-semibold leading-[34px] tracking-[-0.9px]">{t("나")}</h1>
+      </header>
+        <section className="mt-5 flex items-center gap-3.5 rounded-[22px] bg-sd-brand-weak p-[18px]">
+          <div className="min-w-0 flex-1">
+            <p className="text-[16px] font-semibold leading-[23px]">{t("반가워요,")} {t("솥담에 오셨네요")}</p>
+            <p className="text-[14px] leading-5 text-muted">{t("로그인하면 {what}", { what: t("못 먹는 재료, 구독, 성인 확인을 관리할 수 있어요") })}</p>
+          </div>
+          <Link href="/login?next=%2Fme" className="sd-press flex h-[46px] shrink-0 items-center rounded-[14px] bg-sage px-[17px] text-[15px] font-semibold text-on-sage">{t("로그인하기")}</Link>
+        </section>
         <MoreLinks />
-        <div className="mt-6"><LocalPrefs /></div>
+        <div className="mt-[22px]"><LocalPrefs /></div>
       </Screen>
     );
   }
   const isCreator = user.roles.some((r) => r === "CREATOR" || r === "BUSINESS");
   return (
     <Screen>
-      <TopBar back={false} title={t("나")} right={<IconCircle label={t("알림")} href="/notifications"><BellIcon size={22} /></IconCircle>} />
+      <header className="flex min-h-[54px] items-center justify-between gap-3 pt-2">
+        <h1 className="text-[25px] font-semibold leading-[34px] tracking-[-0.9px]">{t("나")}</h1>
+        <IconCircle label={t("알림")} href="/notifications"><BellIcon size={19} /></IconCircle>
+      </header>
       {/* 프로필 줄(DESIGN §14.4): 카드 없이 원(64) + 이름 + 옅은 한 줄 */}
       <div className="flex items-center gap-4 py-3">
-        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-sd-neutral-weak text-2xl font-bold text-sd-fg">{user.displayName.slice(0, 1)}</span>
+        <span className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[19px] bg-sd-neutral-weak text-[22px] font-bold text-sd-fg">{user.displayName.slice(0, 1)}</span>
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-t8 font-bold tracking-[-0.02em]">{t("{name}님", { name: user.displayName })}</h1>
-          <p className="truncate text-t3 text-sd-fg-subtle">{user.email.endsWith("@sns.sotdam.invalid") ? t("SNS 간편 로그인 계정") : user.email}{user.adultVerified ? ` · ${t("성인 확인 완료")}` : ""}</p>
+          <h2 className="truncate text-[19px] font-semibold leading-[27px] tracking-[-0.6px]">{t("{name}님", { name: user.displayName })}</h2>
+          <p className="truncate text-t3 text-sd-fg-subtle">{user.email.endsWith("@sns.sotdam.invalid") ? t("SNS 간편 로그인 계정") : user.email}{user.adultVerified ? `, ${t("성인 확인 완료")}` : ""}</p>
         </div>
       </div>
       {/* 구독 안내 점선 상자 */}
-      <a href="#subscription" className="sd-press flex min-h-12 items-center justify-between gap-3 rounded-r3 border border-dashed border-sd-stroke-brand px-4 py-3">
+      <a href="#subscription" className="sd-press flex min-h-[58px] items-center justify-between gap-3 rounded-[18px] bg-sd-brand-weak px-[18px] py-3">
         <span className="text-t4 font-bold text-sd-fg-brand">{planName[user.plan] ?? user.plan}</span>
         <span className="flex min-w-0 items-center gap-1 text-t3 text-sd-fg-muted"><span className="truncate">{user.plan === "FREE" ? t("구독하면 광고 없이 모든 레시피를 볼 수 있어요") : t("구독 관리")}</span><ChevronRight size={14} /></span>
       </a>
@@ -71,7 +80,7 @@ export function MeClient() {
       <QuickLinks />
       <SectionBand />
       <MoreLinks shortcuts />
-      {isCreator && <a href={CONSOLE_URL} className="mt-3 flex min-h-12 items-center justify-between rounded-[18px] glass px-5 font-bold">{t("크리에이터 스튜디오 열기")} <span aria-hidden>↗</span></a>}
+      {isCreator && <a href={CONSOLE_URL} className="mt-[22px] flex min-h-[54px] items-center justify-between rounded-[17px] border border-line px-4 font-semibold">{t("크리에이터 스튜디오 열기")} <Ic name="arrowUpRight" size={18} exact /></a>}
 
       <SectionBand className="mt-4" />
       <Preferences />
@@ -80,7 +89,7 @@ export function MeClient() {
       <SectionTitle>{t("이 기기 설정")}</SectionTitle>
       <LocalPrefs />
 
-      <button type="button" onClick={() => { signOut(); router.push("/"); }} className="glass mt-10 min-h-14 w-full rounded-full font-bold">{t("로그아웃")}</button>
+      <button type="button" onClick={() => { signOut(); router.push("/"); }} className="border border-line bg-white mt-10 min-h-14 w-full rounded-[17px] font-bold">{t("로그아웃")}</button>
       <DeleteAccount />
     </Screen>
   );
@@ -93,7 +102,7 @@ function QuickLinks() {
     <MenuList title={t("나의 활동")} items={[
       { href: "/me/saved", icon: <HeartIcon size={20} />, label: t("찜목록") },
       { href: "/notifications", icon: <BellIcon size={20} />, label: t("알림"),
-        right: unread > 0 ? <span className="rounded-full bg-sd-brand-solid px-2 text-t3 font-bold leading-6 text-sd-fg-on-brand">{t("안 읽은 알림 {n}", { n: unread > 99 ? "99+" : unread })}</span> : undefined },
+        right: unread > 0 ? <span className="rounded-[14px] bg-sd-brand-solid px-2 text-t3 font-bold leading-6 text-sd-fg-on-brand">{t("안 읽은 알림 {n}", { n: unread > 99 ? "99+" : unread })}</span> : undefined },
       { href: "/me/payments", icon: "🧾", label: t("내 결제 내역") },
     ]} />
   );
@@ -119,7 +128,7 @@ function MoreLinks({ shortcuts = false }: { shortcuts?: boolean }) {
     ] },
     { title: t("혜택·체험"), links: [
       { href: "/me/coupons", emoji: "🎟️", label: t("내 쿠폰") }, { href: "/me/testers", emoji: "🧪", label: t("내 체험단") },
-      { href: "/testers", emoji: "📦", label: t("체험단 모집") }, { href: "/magazine", emoji: "📰", label: t("매거진") },
+      { href: "/testers", emoji: "🎁", label: t("체험단 모집") }, { href: "/magazine", emoji: "📖", label: t("매거진") },
     ] },
     { title: t("발효·양조"), links: [
       { href: "/kitchen/inventory", emoji: "🧂", label: t("재고") }, { href: "/kitchen/tastings", emoji: "🍶", label: t("시음 기록") },
@@ -167,7 +176,7 @@ function Preferences() {
       <p className="mb-3 text-[15px] text-muted">{t("알레르기가 있거나 안 먹는 재료를 적으면 추천에서 빼 줘요.")}</p>
       <div className="flex flex-wrap gap-2">
         {avoid.map((a) => (
-          <span key={a} className="inline-flex min-h-10 items-center gap-1 rounded-full bg-stone pl-4 pr-1 text-[15px] font-semibold">
+          <span key={a} className="inline-flex min-h-10 items-center gap-1 rounded-[14px] bg-stone pl-4 pr-1 text-[15px] font-semibold">
             {a}
             <button type="button" aria-label={t("{name} 빼기", { name: a })} onClick={() => { const next = avoid.filter((x) => x !== a); setAvoid(next); void save({ avoidIngredients: next }); }} className="flex h-10 w-10 items-center justify-center"><XIcon size={16} /></button>
           </span>
@@ -212,9 +221,9 @@ function SubscriptionBox() {
     <>
       <SectionTitle>{t("구독")}</SectionTitle>
       {q.loading ? <Skeleton className="h-28" /> : q.error ? <ErrorState compact error={q.error} onRetry={q.reload} /> : s && (
-        <div className="rounded-[18px] glass p-5">
+        <div className="card p-[18px]">
           <p className="text-lg font-extrabold">{planName[s.plan] ?? s.plan}</p>
-          <p className="text-[15px] text-muted">{statusText[s.status]}{s.currentPeriodEnd ? ` · ${s.willRenew ? t("{date}에 다음 결제", { date: dateText(s.currentPeriodEnd) }) : t("{date}까지", { date: dateText(s.currentPeriodEnd) })}` : ""}</p>
+          <p className="text-[15px] text-muted">{statusText[s.status]}{s.currentPeriodEnd ? `, ${s.willRenew ? t("{date}에 다음 결제", { date: dateText(s.currentPeriodEnd) }) : t("{date}까지", { date: dateText(s.currentPeriodEnd) })}` : ""}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {(s.plan === "FREE" || s.status === "EXPIRED" || s.status === "NONE") && <SecondaryButton href="/pricing">{t("요금제 보기")}</SecondaryButton>}
             {canCancel && <SecondaryButton onClick={() => { setStep("ask"); setMsg(null); setOpen(true); }}>{t("구독 해지")}</SecondaryButton>}
@@ -231,20 +240,20 @@ function SubscriptionBox() {
             <div className="space-y-3">
               {/* 확인 카드: 무엇이 일어나는지 한 장으로 */}
               <p className="text-[15px] font-bold">{t("해지하면 이렇게 돼요")}</p>
-              <ul className="space-y-2 rounded-[18px] glass p-4 text-[15px]">
-                <li>· {s?.currentPeriodEnd ? t("{date}까지 지금처럼 계속 쓸 수 있어요.", { date: dateText(s.currentPeriodEnd) }) : t("이번 기간 끝까지 지금처럼 계속 쓸 수 있어요.")}</li>
-                <li>· {t("그 뒤로는 결제되지 않고 무료로 바뀌어요.")}</li>
-                <li>· {t("저장한 레시피와 기록은 그대로 남아요.")}</li>
+              <ul className="list-disc space-y-1.5 rounded-[18px] bg-stone py-4 pl-9 pr-4 text-[15px]">
+                <li>{s?.currentPeriodEnd ? t("{date}까지 지금처럼 계속 쓸 수 있어요.", { date: dateText(s.currentPeriodEnd) }) : t("이번 기간 끝까지 지금처럼 계속 쓸 수 있어요.")}</li>
+                <li>{t("그 뒤로는 결제되지 않고 무료로 바뀌어요.")}</li>
+                <li>{t("저장한 레시피와 기록은 그대로 남아요.")}</li>
               </ul>
               {canPause && (
                 <button type="button" disabled={busy} onClick={() => run(() => api.billing.pause(1), t("1달 동안 멈췄어요. 그동안 결제되지 않아요."))}
-                  className="w-full rounded-[18px] glass p-4 text-left disabled:opacity-50">
+                  className="card w-full p-4 text-left disabled:opacity-50">
                   <span className="block font-bold">{t("대신 1달만 쉬어 갈래요")}</span>
                   <span className="block text-[14px] text-muted">{t("저장한 레시피와 기록은 그대로 있어요.")}</span>
                 </button>
               )}
               <button type="button" disabled={busy} onClick={() => run(() => api.billing.cancel(), t("해지했어요. 기간이 끝날 때까지는 계속 쓸 수 있어요."))}
-                className="min-h-14 w-full rounded-[18px] bg-inverse font-bold text-inverse-fg disabled:opacity-50">{busy ? t("처리하는 중…") : t("해지할게요")}</button>
+                className="min-h-[54px] w-full rounded-[17px] bg-sage font-bold text-on-sage disabled:opacity-50">{busy ? t("처리하는 중…") : t("해지할게요")}</button>
               <button type="button" onClick={() => setOpen(false)} className="min-h-12 w-full font-bold text-muted">{t("취소")}</button>
               {msg && <p role="alert" className="text-center">{msg}</p>}
             </div>
@@ -279,14 +288,14 @@ function AdultVerification() {
     <section id="adult" className="scroll-mt-24">
       <SectionTitle>{t("성인 확인")}</SectionTitle>
       {user?.adultVerified ? (
-        <p className="rounded-[18px] bg-stone p-5 text-[15px]">{t("성인 확인을 마쳤어요. 술 빚기·담금주 레시피와 전통주 상품을 볼 수 있어요.")}</p>
+        <p className="card p-[18px] text-[15px]">{t("성인 확인을 마쳤어요. 술 빚기·담금주 레시피와 전통주 상품을 볼 수 있어요.")}</p>
       ) : (
-        <form onSubmit={submit} className="space-y-3 rounded-[18px] bg-stone p-5">
+        <form onSubmit={submit} className="space-y-3 card p-[18px]">
           <p className="text-[15px] text-muted">{t("술 빚기·담금주 레시피는 만 19세 이상만 볼 수 있어요. 나중에는 휴대폰 본인 확인으로 바뀔 예정이에요.")}</p>
-          <Field label={t("이름")}><input className={`${inputCls} bg-paper`} required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></Field>
-          <Field label={t("생년월일")}><input className={`${inputCls} bg-paper`} required type="date" value={birthDate} onChange={(e) => setBirth(e.target.value)} autoComplete="bday" /></Field>
+          <Field label={t("이름")}><input className={inputCls} required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></Field>
+          <Field label={t("생년월일")}><input className={inputCls} required type="date" value={birthDate} onChange={(e) => setBirth(e.target.value)} autoComplete="bday" /></Field>
           {msg && <p role="status" className="font-semibold">{msg}</p>}
-          <SecondaryButton type="submit" disabled={busy} className="w-full bg-paper">{busy ? t("확인하는 중…") : t("확인하기")}</SecondaryButton>
+          <SecondaryButton type="submit" disabled={busy} className="w-full">{busy ? t("확인하는 중…") : t("확인하기")}</SecondaryButton>
         </form>
       )}
     </section>
@@ -298,28 +307,27 @@ function LocalPrefs() {
   useEffect(() => setS(readSettings()), []);
   const update = (next: LocalSettings) => { setS(next); writeSettings(next); };
   return (
-    <div className="space-y-4">
+    <div className="space-y-[22px]">
       <LanguagePicker />
-      <div className="flex items-center justify-between gap-4 rounded-[18px] bg-stone p-5">
+      <div className="flex items-center justify-between gap-3.5">
         <div>
-          <p className="font-bold">{t("보호자 설정")}</p>
-          <p className="text-[14px] text-muted">{t("불·칼·뜨거운 단계 전에 “어른이 옆에 있나요?”라고 물어봐요.")}</p>
+          <p className="text-[17px] font-semibold leading-[25px] tracking-[-0.6px]">{t("보호자 설정")}</p>
+          <p className="text-[14px] leading-[21px] text-muted">{t("불·칼·뜨거운 단계 전에 “어른이 옆에 있나요?”라고 물어봐요.")}</p>
         </div>
         <button type="button" role="switch" aria-checked={s.guardian} aria-label={t("보호자 설정")} onClick={() => update({ ...s, guardian: !s.guardian })}
-          className={`relative h-8 w-14 shrink-0 rounded-full transition-colors ${s.guardian ? "bg-olive" : "bg-sd-stroke-contrast"}`}>
-          <span className={`absolute top-1 h-6 w-6 rounded-full bg-white transition-all ${s.guardian ? "left-7" : "left-1"}`} />
+          className={`relative h-[30px] w-[50px] shrink-0 rounded-[15px] transition-colors ${s.guardian ? "bg-sage" : "bg-[#d6d3cc]"}`}>
+          <span className={`absolute top-[3px] h-6 w-6 rounded-full bg-white transition-all ${s.guardian ? "left-[23px]" : "left-[3px]"}`} />
         </button>
       </div>
-      <div className="rounded-[18px] bg-stone p-5">
-        <p className="font-bold">{t("글자 크기")}</p>
-        <div className="mt-3 flex gap-2">
+      <div>
+        <p className="mb-2.5 text-[17px] font-semibold leading-[25px] tracking-[-0.6px]">{t("글자 크기")}</p>
+        <div className="segment">
           {[{ v: 1, l: t("보통") }, { v: 1.15, l: t("크게") }, { v: 1.3, l: t("아주 크게") }].map((o) => (
-            <button key={o.v} type="button" aria-pressed={s.textScale === o.v} onClick={() => update({ ...s, textScale: o.v })}
-              className={`min-h-12 flex-1 rounded-full font-semibold ${s.textScale === o.v ? "bg-sage text-on-sage" : "bg-paper"}`}>{o.l}</button>
+            <button key={o.v} type="button" aria-pressed={s.textScale === o.v} onClick={() => update({ ...s, textScale: o.v })}>{o.l}</button>
           ))}
         </div>
+      <p className="mx-0.5 mt-[9px] text-[14px] leading-[21px] text-muted">{t("이 설정은 이 기기에만 저장돼요.")} <Link href="/safety" className="underline">{t("담금주 안전 수칙")}</Link></p>
       </div>
-      <p className="text-[13px] text-muted">{t("이 설정은 이 기기에만 저장돼요.")} <Link href="/safety" className="underline">{t("담금주 안전 수칙")}</Link></p>
     </div>
   );
 }
@@ -374,7 +382,7 @@ function DeleteAccount() {
           <div className="flex gap-2">
             <SecondaryButton type="button" onClick={() => setOpen(false)} disabled={busy} className="flex-1">{t("그만두기")}</SecondaryButton>
             <button type="submit" disabled={busy || !info || confirm.trim() !== word || (info.needsPassword && !password)}
-              className="min-h-14 flex-1 rounded-full bg-tomato font-bold text-white disabled:opacity-50">{busy ? t("탈퇴하는 중…") : t("탈퇴하기")}</button>
+              className="min-h-14 flex-1 rounded-[17px] bg-tomato font-bold text-white disabled:opacity-50">{busy ? t("탈퇴하는 중…") : t("탈퇴하기")}</button>
           </div>
         </form>
       </Sheet>

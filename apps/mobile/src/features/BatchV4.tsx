@@ -190,10 +190,10 @@ export function DeviceCard({ b, onChange }: { b: FermentBatch; onChange: (connec
               </Text>
             </>
           ) : (
-            <Text variant="body">{t("연결돼 있어요 · {date}에 만듦", { date: dateTimeLabel(tok.createdAt) })}</Text>
+            <Text variant="body">{t("연결돼 있어요, {date}에 만듦", { date: dateTimeLabel(tok.createdAt) })}</Text>
           )}
           <Text variant="caption" color={p.muted}>
-            {tok.lastReadingAt ? t("마지막 측정값 · {date}", { date: dateTimeLabel(tok.lastReadingAt) }) : t("아직 받은 측정값이 없어요.")}
+            {tok.lastReadingAt ? t("마지막 측정값, {date}", { date: dateTimeLabel(tok.lastReadingAt) }) : t("아직 받은 측정값이 없어요.")}
           </Text>
           <Text variant="caption" selectable color={p.muted} style={[styles.code, { backgroundColor: p.surface }]}>
             {`POST ${tok.endpoint}\n{ "token": "…", "gravity": 1.012, "tempC": 21.5, "ph": 4.1 }`}
@@ -282,7 +282,7 @@ export function ShareCard({ b }: { b: FermentBatch }) {
         ) : confirm ? (
           <ConfirmCard
             title={t("공개할까요?")}
-            points={[t("'{name}' · 재료와 일정만 공개해요.", { name: name.trim() }), alcohol ? t("술 레시피는 성인 확인을 한 사람에게만 보여요.") : t("누구나 볼 수 있어요."), t("내 레시피에서 언제든 내릴 수 있어요.")]}
+            points={[t("'{name}', 재료와 일정만 공개해요.", { name: name.trim() }), alcohol ? t("술 레시피는 성인 확인을 한 사람에게만 보여요.") : t("누구나 볼 수 있어요."), t("내 레시피에서 언제든 내릴 수 있어요.")]}
             confirmLabel={t("공개하기")}
             busy={busy}
             note={msg}

@@ -32,7 +32,7 @@ export default function MyApplications() {
               style={[styles.row, glass(p)]}
             >
               <Text variant="caption" color={p.muted}>
-                {a.job.studio.name} · {dayLabel(a.createdAt)}
+                {a.job.studio.name}, {dayLabel(a.createdAt)}
               </Text>
               <Text variant="bodyBold">{a.job.title}</Text>
               <Text variant="body">{applicationStatusLabel[a.status]}</Text>

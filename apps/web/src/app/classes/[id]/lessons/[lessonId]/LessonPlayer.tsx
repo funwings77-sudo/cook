@@ -10,7 +10,7 @@ import { minutesText } from "@/lib/format";
 import { SplitView } from "@/components/SplitView";
 import { Screen, SecondaryButton } from "@/components/ui";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
-import { LockIcon } from "@/components/Icons";
+import { CheckIcon, LockIcon } from "@/components/Icons";
 import { LessonList } from "../../LessonList";
 import { Assignment } from "./Assignment";
 import { useAction } from "@/components/v3ui";
@@ -49,7 +49,7 @@ export function LessonPlayer({ classId, lessonId }: { classId: number; lessonId:
       <div className="mt-2">
         <SplitView paneLabel={t("강의 목록")} pane={
           <section>
-            <h2 className="mb-3 text-lg font-extrabold">{t("강의 목록")}</h2>
+            <h2 className="mb-3 text-[19px] font-semibold leading-[27px] tracking-[-0.6px]">{t("강의 목록")}</h2>
             {lessons.loading ? <Skeleton className="h-64" /> : <LessonList classId={classId} lessons={list} currentId={lessonId} onLocked={() => setPaywall(true)} />}
           </section>
         }>
@@ -57,7 +57,7 @@ export function LessonPlayer({ classId, lessonId }: { classId: number; lessonId:
             <Video key={play.data.url} classId={classId} url={play.data.url} kind={play.data.kind} report={reportWatch} onExpired={play.reload}
               onEnded={() => { if (lesson && !lesson.completed) void markComplete(true); }} />
           ) : playErr === "plan" || playErr === "unauthorized" ? (
-            <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-[18px] glass p-6 text-center">
+            <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 card p-[18px] text-center">
               <LockIcon size={32} />
               <p className="text-[17px] font-extrabold">{playErr === "unauthorized" ? t("로그인하면 볼 수 있어요") : t("이 강의는 잠겨 있어요")}</p>
               {playErr === "unauthorized"
@@ -68,13 +68,13 @@ export function LessonPlayer({ classId, lessonId }: { classId: number; lessonId:
             <EmptyState emoji="🎬" title={t("아직 영상이 없어요")} body={t("크리에이터가 영상을 올리면 볼 수 있어요.")} />
           ) : <ErrorState error={play.error} onRetry={play.reload} />}
 
-          <h1 className="mt-5 font-serif text-[24px] font-bold leading-snug">{lesson ? t("{n}강. {title}", { n: lesson.order, title: lesson.title }) : t("강의")}</h1>
-          {lesson && <p className="text-[15px] text-muted">{minutesText(lesson.minutes)}{lesson.preview ? ` · ${t("미리 보기")}` : ""}</p>}
+          <h1 className="mt-5 text-[24px] font-bold leading-snug">{lesson ? t("{n}강. {title}", { n: lesson.order, title: lesson.title }) : t("강의")}</h1>
+          {lesson && <p className="text-[15px] text-muted">{minutesText(lesson.minutes)}{lesson.preview ? `, ${t("미리 보기")}` : ""}</p>}
           {lesson && canLearn && (
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <button type="button" onClick={() => markComplete(!lesson.completed)} disabled={done.busy} aria-pressed={!!lesson.completed}
-                className={`min-h-12 rounded-[18px] px-5 font-bold disabled:opacity-50 ${lesson.completed ? "bg-olive text-white" : "border border-line"}`}>
-                {lesson.completed ? `✓ ${t("다 봤어요")}` : t("다 봤어요")}
+                className={`min-h-12 rounded-[20px] px-5 font-bold disabled:opacity-50 ${lesson.completed ? "bg-sage text-on-sage" : "border border-line"}`}>
+                {lesson.completed && <CheckIcon size={15} className="mr-1.5 inline" />}{t("다 봤어요")}
               </button>
               {lesson.completed && <span className="text-[13px] text-muted">{t("다시 누르면 ‘안 봤어요’로 돌려요. 영상을 끝까지 보면 저절로 체크돼요.")}</span>}
               {done.error ? <p role="alert" className="w-full text-[14px] font-semibold">{t("진도를 저장하지 못했어요. 다시 해 봐요.")}</p> : null}
@@ -115,7 +115,7 @@ function Video({ classId, url, kind, report, onExpired, onEnded }: { classId: nu
 
   return (
     <div>
-      <video src={url} controls playsInline preload="metadata" className="aspect-video w-full rounded-[18px] bg-black"
+      <video src={url} controls playsInline preload="metadata" className="aspect-video w-full rounded-[20px] bg-black"
         onTimeUpdate={(e) => {
           const v = e.currentTarget;
           if (last.current !== null && !v.paused) {

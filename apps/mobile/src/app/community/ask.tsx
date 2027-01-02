@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { KeyboardAvoidingView, ScrollView, StyleSheet, Switch, View } from "react-native";
+import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from "react-native";
+import { Switch } from "@/ui/Switch";
 import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
 import { t } from "@sotdam/shared";

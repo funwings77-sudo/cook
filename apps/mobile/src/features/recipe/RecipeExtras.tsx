@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Switch } from "@/ui/Switch";
 import { router } from "expo-router";
 import { Image } from "expo-image";
 import { useVideoPlayer, VideoView } from "expo-video";
-import { Ionicons } from "@expo/vector-icons";
+import { Ic, Ionicons, StarRow } from "@/ui/Icon";
 import type { AiSubstituteResult, PublicCook, RecipeDetail, ReportTarget } from "@sotdam/shared";
 import { nutritionSourceLabel, t } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
@@ -258,9 +259,9 @@ export function CookReviews({ r, onReport, openWrite = 0 }: { r: RecipeDetail; o
       </View>
       {list.data?.ratingCount ? (
         <Text variant="body" color={p.muted}>
-          <Text variant="bodyBold" color={p.star}>★ </Text>
+          <Ic name="starFill" size={14} color={p.star} />
           <Text variant="bodyBold">{list.data.rating.toFixed(1)}</Text>
-          {` · ${t("{n}명이 별점을 남겼어요", { n: list.data.ratingCount })}`}
+          {`, ${t("{n}명이 별점을 남겼어요", { n: list.data.ratingCount })}`}
         </Text>
       ) : null}
       {list.loading && !items ? (
@@ -292,7 +293,7 @@ export function CookReviews({ r, onReport, openWrite = 0 }: { r: RecipeDetail; o
                   {c.user.displayName}
                   {c.user.badge ? <Text variant="caption" color={p.muted}>{`  ${badgeLabel[c.user.badge]}`}</Text> : null}
                 </Text>
-                {c.rating ? <Text variant="caption">{"★".repeat(c.rating)}</Text> : null}
+                {c.rating ? <StarRow n={c.rating} /> : null}
               </View>
               {c.comment ? (
                 <Text variant="body" numberOfLines={8}>
@@ -457,7 +458,7 @@ export function WriteReviewSheet({ recipeId, initial, visible, onClose, onDone }
             ) : (
               <View style={{ alignItems: "center", gap: 6 }}>
                 <Ionicons name="videocam" size={32} color={p.text} />
-                <Text variant="caption">{t("영상을 골랐어요")}{media.durationMs ? t(" · {n}초", { n: Math.round(media.durationMs / 1000) }) : ""}</Text>
+                <Text variant="caption">{t("영상을 골랐어요")}{media.durationMs ? t(", {n}초", { n: Math.round(media.durationMs / 1000) }) : ""}</Text>
               </View>
             )}
             <View style={styles.removeMedia}>
@@ -516,7 +517,7 @@ const styles = StyleSheet.create({
   nutriCell: { alignItems: "center", flex: 1 },
   review: { width: 240, borderRadius: radius.card, padding: 12, gap: 6 },
   reviewMedia: { width: "100%", aspectRatio: 1.3, borderRadius: radius.small, overflow: "hidden", alignItems: "center", justifyContent: "center" },
-  play: { width: 44, height: 44, borderRadius: 22, backgroundColor: "rgba(0,0,0,0.55)", alignItems: "center", justifyContent: "center" },
+  play: { width: 44, height: 44, borderRadius: 14, backgroundColor: "rgba(0,0,0,0.55)", alignItems: "center", justifyContent: "center" },
   reply: { borderRadius: 10, padding: 8, gap: 2 },
   reviewFoot: { flexDirection: "row", alignItems: "center" },
   small: { minWidth: size.touchMin, minHeight: size.touchMin, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 4 },

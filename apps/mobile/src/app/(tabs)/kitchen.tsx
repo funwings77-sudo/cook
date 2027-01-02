@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
-import { countryName, levelLabel, won, type AiPantryRecipeResult, t, tk, intlLocale } from "@sotdam/shared";
+import { Ic, Ionicons } from "@/ui/Icon";
+import { ingredientIcon, countryName, levelLabel, won, type AiPantryRecipeResult, t, tk, intlLocale } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { setPendingImport } from "@/lib/draft";
 import { haptic } from "@/lib/haptics";
@@ -39,7 +39,7 @@ const TILES = [
 const KITCHEN_ROWS = [
   { key: "inventory", label: tk("재고"), sub: tk("누룩·몰트·밀가루 남은 양과 기한"), icon: "cube-outline", href: "/inventory", login: true },
   { key: "brew", label: tk("양조 레시피"), sub: tk("공유된 기록을 내 병으로 복사"), icon: "library-outline", href: "/brew-recipes", login: false },
-  { key: "barcode", label: tk("바코드"), sub: tk("포장 숫자로 상품 찾기 · 냉장고에 넣기"), icon: "barcode-outline", href: "/barcode", login: false },
+  { key: "barcode", label: tk("바코드"), sub: tk("포장 숫자로 상품 찾기, 냉장고에 넣기"), icon: "barcode-outline", href: "/barcode", login: false },
 ] as const;
 
 /** 내 주방: 바로가기(장보기·식단·발효·도구) · 가진 재료 → AI 레시피 · 저장한 레시피 · 발효 중인 병 · 만든 기록. */
@@ -138,10 +138,10 @@ export default function Kitchen() {
             onPress={() => (tile.key === "meal" || tile.key === "batch") && !requireLogin(t("로그인하면 쓸 수 있어요.")) ? undefined : router.push(tile.href)}
             accessibilityRole="button"
             accessibilityLabel={tile.key === "shopping" && toBuy.length ? t("{label}, 살 것 {n}개", { label: t(tile.label), n: toBuy.length }) : t(tile.label)}
-            style={({ pressed }) => [styles.tile, glass(p), { opacity: pressed ? 0.8 : 1 }]}
+            style={({ pressed }) => [styles.tile, { backgroundColor: p.surface, opacity: pressed ? 0.8 : 1 }]}
           >
-            <Ionicons name={tile.icon} size={26} color={p.text} />
-            <Text variant="bodyBold">{t(tile.label)}</Text>
+            <Ionicons name={tile.icon} size={23} color={p.text} />
+            <Text variant="bodyBold" style={{ fontSize: 14, lineHeight: 19 }}>{t(tile.label)}</Text>
             {tile.key === "shopping" && toBuy.length ? (
               <View style={[styles.badge, { backgroundColor: p.olive }]}>
                 <Text variant="caption" color={p.onOlive}>
@@ -178,7 +178,7 @@ export default function Kitchen() {
         <Pressable onPress={() => router.push("/shopping")} accessibilityRole="button" style={[styles.shopSum, { backgroundColor: p.surface }]}>
           <Ionicons name="cart-outline" size={20} color={p.text} />
           <Text variant="body" style={{ flex: 1 }} numberOfLines={1}>
-            {t("살 것 {n}개", { n: toBuy.length })} · {toBuy.slice(0, 3).map((i) => i.name).join(", ")}
+            {t("살 것 {n}개", { n: toBuy.length })}, {toBuy.slice(0, 3).map((i) => i.name).join(", ")}
             {toBuy.length > 3 ? " …" : ""}
           </Text>
           {shopping.list.estTotalKrw ? (
@@ -199,11 +199,11 @@ export default function Kitchen() {
           <View style={{ flex: 1, gap: 4 }}>
             <Text variant="bodyBold">{t("지금 만들 수 있는 요리")}</Text>
             <Text variant="caption" color={p.muted} numberOfLines={1}>
-              {ZONES.map((z) => `${t(z.label)} ${zoneCounts[z.key] ?? 0}`).join(" · ")}
+              {ZONES.map((z) => `${t(z.label)} ${zoneCounts[z.key] ?? 0}`).join(", ")}
             </Text>
           </View>
           <View style={[styles.cookNowArrow, { backgroundColor: p.sage }]}>
-            <Ionicons name="arrow-forward" size={20} color={p.onSage} />
+            <Ionicons name="arrow-forward" size={18} color={p.onSage} />
           </View>
         </Pressable>
         <View style={styles.grid}>
@@ -216,13 +216,13 @@ export default function Kitchen() {
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: on }}
                 accessibilityLabel={t(it.name)}
-                style={[styles.pantry, on ? { backgroundColor: p.olive, borderColor: p.olive, borderWidth: 1 } : glass(p)]}
+                style={[styles.pantry, { borderWidth: 1, borderColor: on ? p.accent : p.surface, backgroundColor: on ? p.accentSoft : p.surface }]}
               >
-                <Text style={{ fontSize: 26 }}>{it.emoji}</Text>
+                <Ic name={ingredientIcon(it.name)} size={23} />
                 <Text variant="caption" color={on ? p.onOlive : p.text} numberOfLines={1}>
                   {t(it.name)}
                 </Text>
-                {on ? <Ionicons name="checkmark-circle" size={16} color={p.onOlive} style={styles.check} /> : null}
+                {on ? <Ionicons name="checkmark-circle" size={16} color={p.text} style={styles.check} /> : null}
               </Pressable>
             );
           })}
@@ -247,9 +247,9 @@ export default function Kitchen() {
               onPress={() => setMaxMin(m)}
               accessibilityRole="radio"
               accessibilityState={{ selected: maxMin === m }}
-              style={[styles.timeChip, { borderColor: maxMin === m ? p.text : p.line }]}
+              style={[styles.timeChip, { borderColor: maxMin === m ? p.accent : p.line, backgroundColor: maxMin === m ? p.accent : p.surface }]}
             >
-              <Text variant="caption">{m ? t("{n}분 안에", { n: m }) : t("시간 상관없이")}</Text>
+              <Text variant={maxMin === m ? "bodyBold" : "body"} style={{ fontSize: 15, lineHeight: 20 }}>{m ? t("{n}분 안에", { n: m }) : t("시간 상관없이")}</Text>
             </Pressable>
           ))}
         </View>
@@ -310,7 +310,7 @@ export default function Kitchen() {
                 <Text variant="body">{t("{n}일째", { n: b.day })}</Text>
                 {b.nextAction ? (
                   <Text variant="caption" color={p.muted}>
-                    {t("다음: {date} · {text}", { date: dayLabel(b.nextAction.at), text: b.nextAction.text })}
+                    {t("다음: {date}, {text}", { date: dayLabel(b.nextAction.at), text: b.nextAction.text })}
                   </Text>
                 ) : null}
               </View>
@@ -337,7 +337,7 @@ export default function Kitchen() {
               </Text>
               <Text variant="caption" color={p.muted}>
                 {new Date(c.cookedAt).toLocaleDateString(intlLocale(), { month: "numeric", day: "numeric" })}
-                {c.rating ? ` · ★${c.rating}` : ""}
+                {c.rating ? `, ${t("{n}점", { n: c.rating })}` : ""}
               </Text>
             </Pressable>
           ))}
@@ -352,7 +352,7 @@ export default function Kitchen() {
               </Text>
               <Text variant="caption" color={p.muted}>
                 {new Date(c.at).toLocaleDateString(intlLocale(), { month: "numeric", day: "numeric" })}
-                {c.rating ? ` · ★${c.rating}` : ""}
+                {c.rating ? `, ${t("{n}점", { n: c.rating })}` : ""}
               </Text>
             </View>
           ))}
@@ -370,13 +370,13 @@ function AiResult({ ai, adult }: { ai: AiPantryRecipeResult; adult: boolean }) {
   return (
     <FadeIn style={{ gap: 10 }}>
       <Text variant="caption" color={p.muted}>
-        {ai.engine === "AI" ? t("AI가 골랐어요") : t("재료가 맞는 순서로 골랐어요")} · {t("이번 달 남은 추천 {n}번", { n: ai.remaining })}
+        {ai.engine === "AI" ? t("AI가 골랐어요") : t("재료가 맞는 순서로 골랐어요")}, {t("이번 달 남은 추천 {n}번", { n: ai.remaining })}
       </Text>
       {matches.map((r) => (
         <ResultCard
           key={r.id}
           title={r.title}
-          summary={`${countryName[r.country] ?? r.country} · ${minutesLabel(r.minutes)} · ${levelLabel[r.level]}${r.haveCount !== undefined ? ` · ${t("재료 {total}개 중 {have}개 있어요", { total: r.totalIngredients, have: r.haveCount })}` : ""}`}
+          summary={`${countryName[r.country] ?? r.country}, ${minutesLabel(r.minutes)}, ${levelLabel[r.level]}${r.haveCount !== undefined ? `, ${t("재료 {total}개 중 {have}개 있어요", { total: r.totalIngredients, have: r.haveCount })}` : ""}`}
           actions={
             <>
               <SecondaryButton label={t("레시피 보기")} icon="book-outline" onPress={() => router.push({ pathname: "/recipe/[id]", params: { id: String(r.id) } })} />
@@ -390,8 +390,8 @@ function AiResult({ ai, adult }: { ai: AiPantryRecipeResult; adult: boolean }) {
       {idea ? (
         <ResultCard
           icon="sparkles-outline"
-          title={t("새 아이디어 · {title}", { title: idea.title })}
-          summary={[idea.summary, idea.minutes ? minutesLabel(idea.minutes) : "", t("{n}단계", { n: idea.steps.length })].filter(Boolean).join(" · ")}
+          title={t("새 아이디어, {title}", { title: idea.title })}
+          summary={[idea.summary, idea.minutes ? minutesLabel(idea.minutes) : "", t("{n}단계", { n: idea.steps.length })].filter(Boolean).join(", ")}
           actions={
             <>
               <SecondaryButton
@@ -432,20 +432,20 @@ function AiResult({ ai, adult }: { ai: AiPantryRecipeResult; adult: boolean }) {
 
 const styles = StyleSheet.create({
   tiles: { flexDirection: "row", gap: 8 },
-  list: { borderWidth: 1, borderRadius: 28, paddingHorizontal: 16 },
+  list: { borderWidth: 1, borderRadius: 22, paddingHorizontal: 18 },
   navRow: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 6 },
-  divider: { height: StyleSheet.hairlineWidth },
-  tile: { flex: 1, alignItems: "center", justifyContent: "center", gap: 6, borderWidth: 1, borderRadius: radius.card, paddingVertical: 14, minHeight: 84 },
-  badge: { position: "absolute", top: 6, right: 6, minWidth: 22, height: 22, borderRadius: 11, alignItems: "center", justifyContent: "center", paddingHorizontal: 6 },
+  divider: { height: 1 },
+  tile: { flex: 1, alignItems: "center", justifyContent: "center", gap: 9, borderRadius: 20, paddingVertical: 16, minHeight: 84 },
+  badge: { position: "absolute", top: 6, right: 6, minWidth: 22, height: 22, borderRadius: 8, alignItems: "center", justifyContent: "center", paddingHorizontal: 6 },
   shopSum: { flexDirection: "row", alignItems: "center", gap: 10, borderRadius: radius.small, paddingHorizontal: 14, minHeight: size.buttonH },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   wrapRow: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   cookNow: { flexDirection: "row", alignItems: "center", gap: 12, borderRadius: radius.card, paddingVertical: 10, paddingLeft: 16, paddingRight: 8, minHeight: 64 },
-  cookNowArrow: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center" },
-  pantry: { width: "23.5%", aspectRatio: 0.95, minHeight: size.touchMin, borderRadius: radius.small, alignItems: "center", justifyContent: "center", gap: 2 },
+  cookNowArrow: { width: 42, height: 42, borderRadius: 14, alignItems: "center", justifyContent: "center" },
+  pantry: { width: "23%", aspectRatio: 0.95, minHeight: size.touchMin, borderRadius: 17, alignItems: "center", justifyContent: "center", gap: 7 },
   check: { position: "absolute", top: 6, right: 6 },
   customChip: { flexDirection: "row", alignItems: "center", gap: 4, borderRadius: radius.chip, paddingHorizontal: 12, minHeight: size.touchMin },
-  timeChip: { borderWidth: 1, borderRadius: radius.chip, paddingHorizontal: 14, minHeight: size.touchMin, justifyContent: "center" },
+  timeChip: { borderWidth: 1, borderRadius: 14, paddingHorizontal: 15, minHeight: 42, justifyContent: "center" },
   jar: { flexDirection: "row", gap: 12, alignItems: "center", borderRadius: radius.card, padding: 14, borderWidth: 1, minHeight: size.buttonH },
   cookedImg: { width: 40, height: 40 },
   cookedRow: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 40 },

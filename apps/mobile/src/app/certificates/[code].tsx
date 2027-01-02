@@ -32,7 +32,7 @@ export default function CertificateView() {
               {t("「{title}」 {n}강({minutes})을 모두 마쳤어요.", { title: c.classTitle, n: c.lessons, minutes: minutesLabel(c.minutes) })}
             </Text>
             <Text variant="caption" color={p.muted} center>
-              {c.creatorName} · {dayLabel(c.issuedAt)}
+              {c.creatorName}, {dayLabel(c.issuedAt)}
             </Text>
             <Text variant="caption" color={p.muted} center selectable>
               {t("확인 번호 {code}", { code: c.code })}

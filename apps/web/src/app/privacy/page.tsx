@@ -56,7 +56,7 @@ function Table({ head, rows }: { head: Row; rows: Row[] }) {
 }
 
 function H({ n, children }: { n: number; children: React.ReactNode }) {
-  return <h2 className="mt-8 text-[18px] font-bold">{n}. {children}</h2>;
+  return <h2 className="mt-8 text-[19px] font-semibold leading-[27px] tracking-[-0.6px]">{n}. {children}</h2>;
 }
 
 export default function PrivacyPage() {

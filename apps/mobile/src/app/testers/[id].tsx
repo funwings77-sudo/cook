@@ -50,7 +50,7 @@ export default function TesterDetail() {
     <Screen
       back
       title={t("체험단")}
-      headline={{ soft: `${c.brand.displayName} · ${t("{n}명 모집", { n: c.slots })}`, strong: c.title }}
+      headline={{ soft: `${c.brand.displayName}, ${t("{n}명 모집", { n: c.slots })}`, strong: c.title }}
       footer={
         applied ? (
           <SecondaryButton label={t("내 체험단 보기")} icon="checkmark" onPress={() => router.push("/testers/mine")} />
@@ -72,7 +72,7 @@ export default function TesterDetail() {
             {c.product.title}
           </Text>
           <Text variant="caption" color={p.muted}>
-            {c.product.seller.displayName} · {won(c.product.priceKrw)}
+            {c.product.seller.displayName}, {won(c.product.priceKrw)}
           </Text>
           <TextButton
             label={t("상품 보기")}
@@ -86,16 +86,16 @@ export default function TesterDetail() {
       <Text variant="body">{c.description}</Text>
       <View style={{ gap: 4 }}>
         <Text variant="caption" color={p.muted}>
-          · {t("지원 마감 {date}", { date: dayLabel(c.applyBy) })} · {t("지원 {n}명", { n: c.applicants })}
+          {t("지원 마감 {date}", { date: dayLabel(c.applyBy) })}, {t("지원 {n}명", { n: c.applicants })}
         </Text>
         <Text variant="caption" color={p.muted}>
-          · {t("리뷰 기한 {date}", { date: dayLabel(c.reviewBy) })}
+          {t("리뷰 기한 {date}", { date: dayLabel(c.reviewBy) })}
         </Text>
         <Text variant="caption" color={p.muted}>
-          · {t("선정되면 배송지를 적어요. 배송지는 이 브랜드만 보고, 캠페인이 끝나고 30일 뒤 지워져요.")}
+          {t("선정되면 배송지를 적어요. 배송지는 이 브랜드만 보고, 캠페인이 끝나고 30일 뒤 지워져요.")}
         </Text>
         <Text variant="caption" color={p.muted}>
-          · {t("리뷰에는 '체험단' 표시가 붙어요.")}
+          {t("리뷰에는 '체험단' 표시가 붙어요.")}
         </Text>
       </View>
       {c.questions.length ? (

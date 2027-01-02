@@ -17,6 +17,7 @@ import { ActionError, UserName, useAction, useToast } from "@/components/v3ui";
 import { ReportButton } from "@/components/ReportSheet";
 import { errorKind } from "@/lib/errors";
 import { TopBar } from "@/components/TopBar";
+import { CheckIcon, Glyph } from "@/components/Icons";
 
 export function ThreadClient({ id }: { id: number }) {
   const { user, ready } = useAuth();
@@ -47,12 +48,12 @@ export function ThreadClient({ id }: { id: number }) {
           <>
             <article className="mt-3">
               <p className="flex flex-wrap items-center gap-1.5 text-[13px] font-bold">
-                <span className="rounded-full bg-stone px-2 leading-6">{boardLabel[th.board]}</span>
-                {th.expertRequested && <span className="rounded-full bg-olive px-2 leading-6 text-white">{t("전문가 상담")}</span>}
+                <span className="rounded-[14px] bg-stone px-2 leading-6">{boardLabel[th.board]}</span>
+                {th.expertRequested && <span className="rounded-[14px] bg-sd-brand-weak px-2 leading-6 text-[#80590a]">{t("전문가 상담")}</span>}
                 <span className="text-muted">{th.status === "ANSWERED" ? t("답을 찾았어요") : th.status === "CLOSED" ? t("닫힌 질문") : t("답을 기다려요")}</span>
               </p>
-              <h1 className="mt-2 font-serif text-[26px] font-bold leading-snug">{th.title}</h1>
-              <p className="mt-2 flex flex-wrap items-center gap-2 text-[14px] text-muted"><UserName u={th.author} /> · {dateTimeText(th.createdAt)}</p>
+              <h1 className="mt-2 text-[25px] font-semibold leading-[35px] tracking-[-0.9px]">{th.title}</h1>
+              <p className="mt-2 flex flex-wrap items-center gap-2 text-[14px] text-muted"><UserName u={th.author} /> {dateTimeText(th.createdAt)}</p>
               <p className="mt-4 whitespace-pre-line text-[16px] leading-7">{th.body}</p>
               {th.photoUrls.length > 0 && (
                 <div className="mt-4 grid grid-cols-2 gap-2">
@@ -64,24 +65,24 @@ export function ThreadClient({ id }: { id: number }) {
                   ))}
                 </div>
               )}
-              {th.recipe && <Link href={`/recipes/${th.recipe.slug}`} className="mt-4 inline-flex min-h-12 items-center rounded-full glass px-4 text-[15px] font-semibold">🍳 {th.recipe.title}</Link>}
+              {th.recipe && <Link href={`/recipes/${th.recipe.slug}`} className="mt-4 inline-flex min-h-12 items-center rounded-[15px] border border-line bg-white px-4 text-[15px] font-medium"><Glyph e="🍳" size={17} className="mr-1.5" />{th.recipe.title}</Link>}
               {th.expertRequested && !accepted && <p className="mt-4 rounded-[14px] bg-stone px-4 py-3 text-[14px]">{t("전문가 상담 질문이에요. 검수 크리에이터가 48시간 안에 답해요.")}</p>}
               <div className="mt-2 flex justify-end"><ReportButton targetType="THREAD" targetId={th.id} /></div>
             </article>
 
-            <h2 className="mt-6 text-lg font-extrabold">{t("답변 {n}개", { n: answers.length })}</h2>
+            <h2 className="mt-6 text-[19px] font-semibold leading-[27px] tracking-[-0.6px]">{t("답변 {n}개", { n: answers.length })}</h2>
             <ActionError className="mt-2" error={act.error} />
-            {!answers.length ? <p className="mt-3 rounded-[18px] glass p-5 text-[15px] text-muted">{t("아직 답변이 없어요. 아는 게 있다면 먼저 알려 주세요.")}</p> : (
+            {!answers.length ? <p className="mt-3 card p-[18px] text-[15px] text-muted">{t("아직 답변이 없어요. 아는 게 있다면 먼저 알려 주세요.")}</p> : (
               <ul className="mt-3 space-y-3">
                 {answers.map((a) => (
-                  <li key={a.id} className={`rounded-[18px] border p-5 ${a.accepted ? "border-ok-soft border-2" : "border-line"}`}>
-                    {a.accepted && <p className="mb-2 text-[14px] font-extrabold text-olive dark:text-ok">✓ {t("질문한 사람이 채택한 답이에요")}</p>}
-                    <p className="flex flex-wrap items-center gap-2 text-[14px] text-muted"><UserName u={a.author} /> · {dateTimeText(a.createdAt)}</p>
+                  <li key={a.id} className={`rounded-[20px] border p-5 ${a.accepted ? "border-ok-soft border-2" : "border-line"}`}>
+                    {a.accepted && <p className="mb-2 text-[14px] font-extrabold text-[#80590a]"><CheckIcon size={14} className="mr-1.5 inline align-[-1px]" />{t("질문한 사람이 채택한 답이에요")}</p>}
+                    <p className="flex flex-wrap items-center gap-2 text-[14px] text-muted"><UserName u={a.author} /> {dateTimeText(a.createdAt)}</p>
                     <p className="mt-2 whitespace-pre-line text-[16px] leading-7">{a.body}</p>
                     <div className="mt-2 flex flex-wrap items-center gap-2">
                       <button type="button" onClick={() => (user ? helpful(a) : askLogin())} disabled={a.helpfulByMe} aria-pressed={a.helpfulByMe}
-                        className={`min-h-12 rounded-full px-4 text-[14px] font-bold ${a.helpfulByMe ? "bg-sage text-on-sage" : "bg-stone"}`}>👍 {t("도움돼요 {n}", { n: a.helpful })}</button>
-                      {d.canAccept && !accepted && <button type="button" onClick={() => setAccepting(a)} className="min-h-12 rounded-full glass px-4 text-[14px] font-bold">{t("채택하기")}</button>}
+                        className={`min-h-12 rounded-[14px] px-4 text-[14px] font-bold ${a.helpfulByMe ? "border border-sage bg-sage text-on-sage" : "border border-line bg-stone"}`}><Glyph e="👍" size={17} className="mr-1.5" />{t("도움돼요 {n}", { n: a.helpful })}</button>
+                      {d.canAccept && !accepted && <button type="button" onClick={() => setAccepting(a)} className="min-h-12 rounded-[15px] border border-line bg-white px-4 text-[14px] font-bold">{t("채택하기")}</button>}
                       <span className="flex-1" />
                       <ReportButton targetType="ANSWER" targetId={a.id} />
                     </div>
@@ -111,17 +112,17 @@ function AnswerForm({ threadId, closed, onAnswered }: { threadId: number; closed
   const [body, setBody] = useState("");
   const act = useAction();
   if (closed) return <p className="mt-6 text-[15px] text-muted">{t("닫힌 질문이라 답을 더 달 수 없어요.")}</p>;
-  if (!user) return <p className="mt-6 rounded-[18px] bg-stone p-4 text-[15px]"><Link href={`/login?next=${encodeURIComponent(`/community/${threadId}`)}`} className="font-bold underline">{t("로그인")}</Link>{t("하면 답을 달 수 있어요.")}</p>;
+  if (!user) return <p className="mt-6 rounded-[18px] bg-stone px-4 py-[15px] text-[15px]"><Link href={`/login?next=${encodeURIComponent(`/community/${threadId}`)}`} className="font-bold underline">{t("로그인")}</Link>{t("하면 답을 달 수 있어요.")}</p>;
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const a = await act.run(() => api.community.answer(threadId, body.trim()));
     if (a) { setBody(""); onAnswered(a); }
   }
   return (
-    <form onSubmit={submit} className="mt-6 space-y-3 rounded-[18px] glass p-5">
+    <form onSubmit={submit} className="mt-6 space-y-3 card p-[18px]">
       <label className="block"><span className="mb-1 block text-[15px] font-bold">{t("답변 쓰기")}</span>
         <textarea required rows={4} maxLength={3000} value={body} onChange={(e) => setBody(e.target.value)} placeholder={t("해 본 방법과 이유를 쉬운 말로 알려 주세요")}
-          className="w-full rounded-[14px] border border-line bg-stone p-4 text-[16px] outline-none focus:border-fg" /></label>
+          className="w-full rounded-[16px] border border-line bg-white p-4 text-[16px] outline-none focus:border-sage" /></label>
       <ActionError error={act.error} />
       <PrimaryButton type="submit" disabled={act.busy || !body.trim()} accent={false}>{act.busy ? t("올리는 중…") : t("답변 올리기")}</PrimaryButton>
     </form>

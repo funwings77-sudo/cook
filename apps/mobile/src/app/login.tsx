@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { KeyboardAvoidingView, Linking, StyleSheet, Switch, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Linking, StyleSheet, TextInput, View } from "react-native";
+import { Switch } from "@/ui/Switch";
 import { router, useLocalSearchParams } from "expo-router";
 import { t } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";

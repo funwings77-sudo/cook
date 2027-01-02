@@ -35,14 +35,14 @@ export function MyRecipesClient() {
             {q.loading && !list ? <Skeleton className="h-64" /> : q.error && !list ? <ErrorState error={q.error} onRetry={q.reload} />
               : !list?.length ? <EmptyState emoji="📝" title={t("아직 내 레시피가 없어요")} body={t("좋아하는 레시피 링크나 손글씨 사진을 가져와 봐요.")} />
               : (
-                <ul className="divide-y divide-line rounded-[18px] glass">
+                <ul className="divide-y divide-line card">
                   {list.map((r) => (
                     <li key={r.id} className="flex items-center gap-3 px-3 py-3">
                       <Link href={`/recipes/${r.slug}`} className="flex min-w-0 flex-1 items-center gap-3">
                         <span className="h-16 w-16 shrink-0 overflow-hidden rounded-[14px]"><Cover src={r.coverUrl} alt="" category={r.category} iconSize={22} /></span>
                         <span className="min-w-0">
-                          <span className="block truncate font-serif font-bold">{r.title}</span>
-                          <span className="flex items-center gap-2 text-[13px] text-muted"><span className="rounded-full bg-inverse px-2 text-[13px] font-bold leading-5 text-inverse-fg">{t("나만 보기")}</span>{r.minutes ? minutesText(r.minutes) : ""}</span>
+                          <span className="block truncate font-bold">{r.title}</span>
+                          <span className="flex items-center gap-2 text-[13px] text-muted"><span className="rounded-[7px] bg-sd-brand-weak px-2 text-[13px] font-bold leading-5 text-[#80590a]">{t("나만 보기")}</span>{r.minutes ? minutesText(r.minutes) : ""}</span>
                         </span>
                       </Link>
                       <Link href={`/me/recipes/${r.id}`} className="flex min-h-12 items-center px-2 text-[14px] font-bold">{t("고치기")}</Link>

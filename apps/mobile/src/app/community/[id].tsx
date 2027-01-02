@@ -3,7 +3,7 @@ import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, TextInput, Vie
 import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { serverWord, t } from "@sotdam/shared";
 import type { Answer, ReportTarget, ThreadDetail } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
@@ -89,13 +89,13 @@ export default function ThreadScreen() {
           title={t("질문")}
           right={<IconCircle icon="flag-outline" label={t("이 질문 신고")} onPress={() => setReport({ type: "THREAD", id: th.id })} />}
         />
-        <Headline soft={`${boardLabel[th.board]}${th.expertRequested ? ` · ${t("전문가 상담")}` : ""}`} strong={th.title} />
+        <Headline soft={`${boardLabel[th.board]}${th.expertRequested ? `, ${t("전문가 상담")}` : ""}`} strong={th.title} />
         <Text variant="caption" color={p.muted}>
           {th.status === "OPEN" ? t("답변을 기다려요") : th.status === "ANSWERED" ? t("채택됨") : t("닫힘")}
         </Text>
         <Text variant="caption" color={p.muted}>
           {serverWord(th.author.displayName)}
-          {th.author.badge ? ` · ${badgeLabel[th.author.badge]}` : ""} · {dateTimeLabel(th.createdAt)}
+          {th.author.badge ? `, ${badgeLabel[th.author.badge]}` : ""}, {dateTimeLabel(th.createdAt)}
         </Text>
         <Text variant="body">{th.body}</Text>
         {th.photoUrls.length ? (

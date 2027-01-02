@@ -62,7 +62,7 @@ export default function Inventory() {
       </View>
       {low || soon ? (
         <Text variant="bodyBold" accessibilityLiveRegion="polite">
-          {[low ? t("부족 {n}개", { n: low }) : "", soon ? t("곧 기한 {n}개", { n: soon }) : ""].filter(Boolean).join(" · ")}
+          {[low ? t("부족 {n}개", { n: low }) : "", soon ? t("곧 기한 {n}개", { n: soon }) : ""].filter(Boolean).join(", ")}
         </Text>
       ) : null}
       {res.loading && !res.data ? (
@@ -90,9 +90,9 @@ export default function Inventory() {
                 </View>
                 <Text variant="caption" color={p.muted}>
                   {inventoryCategoryLabel[i.category]}
-                  {i.bestBefore ? ` · ${t("{date}까지", { date: dayLabel(i.bestBefore, false) })}` : ""}
-                  {i.lowAt !== undefined ? ` · ${t("{qty}{unit} 아래면 알림", { qty: i.lowAt, unit: unitLabel[i.unit] })}` : ""}
-                  {i.lot ? ` · ${i.lot}` : ""}
+                  {i.bestBefore ? `, ${t("{date}까지", { date: dayLabel(i.bestBefore, false) })}` : ""}
+                  {i.lowAt !== undefined ? `, ${t("{qty}{unit} 아래면 알림", { qty: i.lowAt, unit: unitLabel[i.unit] })}` : ""}
+                  {i.lot ? `, ${i.lot}` : ""}
                 </Text>
               </View>
               <Text variant="h2">
@@ -319,7 +319,7 @@ function UseSheet({ visible, initialRecipeId, onClose, onUsed }: { visible: bool
         <ConfirmCard
           title={t("이만큼 뺄까요?")}
           points={[
-            `${title} · ${t("{n}인분", { n: servings })}`,
+            `${title}, ${t("{n}인분", { n: servings })}`,
             ...(preview.used.length ? preview.used.map((u) => `${u.name} −${u.qty}${u.unit}`) : [t("재고에서 뺄 재료가 없어요.")]),
             ...(preview.missing.length ? [t("재고에 없는 재료: {names}", { names: preview.missing.map((m) => m.name).join(", ") })] : []),
           ]}
@@ -334,7 +334,7 @@ function UseSheet({ visible, initialRecipeId, onClose, onUsed }: { visible: bool
           <ResultCard
             icon="checkmark-circle-outline"
             title={t("재고에서 뺐어요")}
-            summary={result.used.length ? result.used.map((u) => `${u.name} −${u.qty}${u.unit}`).join(" · ") : t("뺀 재료가 없어요.")}
+            summary={result.used.length ? result.used.map((u) => `${u.name} −${u.qty}${u.unit}`).join(", ") : t("뺀 재료가 없어요.")}
           >
             {result.missing.length ? (
               <Text variant="caption" color={p.muted}>

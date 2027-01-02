@@ -78,11 +78,11 @@ function CouponRow({ c }: { c: MyCoupon }) {
           {c.promotion.title}
         </Text>
         <Text variant="caption" color={p.muted} numberOfLines={1}>
-          {c.promotion.brand.displayName} · {c.promotion.product.title}
+          {c.promotion.brand.displayName}, {c.promotion.product.title}
         </Text>
         <Text variant="caption" color={p.muted}>
-          {t("{amount} 할인", { amount: won(c.promotion.discountKrw) })}{c.promotion.minQty > 1 ? ` · ${t("{n}개 이상", { n: c.promotion.minQty })}` : ""} · {t("{date}까지", { date: dayLabel(c.expiresAt, false) })}
-          {c.orderNo ? ` · ${t("주문 {no}", { no: c.orderNo })}` : ""}
+          {t("{amount} 할인", { amount: won(c.promotion.discountKrw) })}{c.promotion.minQty > 1 ? `, ${t("{n}개 이상", { n: c.promotion.minQty })}` : ""}, {t("{date}까지", { date: dayLabel(c.expiresAt, false) })}
+          {c.orderNo ? `, ${t("주문 {no}", { no: c.orderNo })}` : ""}
         </Text>
       </View>
     </Pressable>

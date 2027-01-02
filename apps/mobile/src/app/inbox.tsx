@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { FlashList } from "@shopify/flash-list";
 import { useFocusEffect } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { intlLocale, notificationBody, notificationTitle, t } from "@sotdam/shared";
 import type { AppNotification } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";

@@ -1,11 +1,12 @@
 "use client";
 
 import { memo, useEffect, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
-import { GAME_ART, type BoxStyle, type GameDish, type GameNode, type GameRun, type Kid, type TextStyle } from "@sotdam/shared/games";
+import { skin, GAME_ART, type BoxStyle, type GameDish, type GameNode, type GameRun, type Kid, type TextStyle } from "@sotdam/shared/games";
 
 /** 놀이 명세(packages/shared/src/games)를 HTML 로 그린다. 숫자는 px, 누르기는 화면 전체에서 한 번에 받는다 */
 const SIDES = ["Top", "Right", "Bottom", "Left"] as const, CORNERS = ["TopLeft", "TopRight", "BottomRight", "BottomLeft"] as const;
-export function css(s: BoxStyle | TextStyle): CSSProperties {
+export function css(raw: BoxStyle | TextStyle, button = false): CSSProperties {
+  const s = skin(raw, button);
   const { padding, borderWidth, borderRadius, lineHeight, ...rest } = s as BoxStyle & TextStyle, o: Record<string, unknown> = { ...rest };
   if (padding !== undefined) for (const k of SIDES) o[`padding${k}`] ??= padding;
   if (borderWidth !== undefined) for (const k of SIDES) o[`border${k}Width`] ??= borderWidth;
@@ -28,12 +29,12 @@ function one(n: GameNode, key: number, d: Dishes, run: GameRun): ReactNode {
     const [i, c] = n.tile ?? [0, 1], src = d.get(n.d)?.photo ?? undefined;
     const img: CSSProperties = n.tile ? { position: "absolute", width: `${c * 100}%`, height: `${c * 100}%`, left: `${-(i % c) * 100}%`, top: `${-Math.floor(i / c) * 100}%` } : { width: "100%", height: "100%", transform: n.zoom && n.zoom > 1 ? `scale(${n.zoom})` : undefined, transformOrigin: n.at ? `${n.at[0]}% ${n.at[1]}%` : undefined, transition: n.zoom ? "transform .5s" : undefined };
     // eslint-disable-next-line @next/next/no-img-element
-    return <span key={key} className="pg-v" style={{ overflow: "hidden", backgroundColor: "#F4EDE2", ...css(n.s) }}><img src={src} alt={n.label ?? ""} draggable={false} className="pg-img" style={img} /></span>;
+    return <span key={key} className="pg-v" style={{ overflow: "hidden", backgroundColor: "#F7F6F4", ...css(n.s) }}><img src={src} alt={n.label ?? ""} draggable={false} className="pg-img" style={img} /></span>;
   }
   const kids = many(n.c, d, run), tr = n.tr ? { transition: `all ${n.tr}ms ease-out` } : undefined;
   if (n.t === "b") return (
     <button key={`${n.a}:${n.i}:${key}`} type="button" data-a={n.a} data-i={n.i} aria-disabled={n.off || undefined} aria-pressed={n.on === undefined ? undefined : n.on} aria-label={n.label}
-      className={`pg-v pg-b${fxClass(n.fx)}`} style={{ ...css(n.s), ...tr }}>{kids}</button>
+      className={`pg-v pg-b${fxClass(n.fx)}`} style={{ ...css(n.s, true), ...tr }}>{kids}</button>
   );
   return <div key={n.k ?? key} data-live={n.live} role={n.label ? "img" : undefined} aria-label={n.label} aria-hidden={n.hide || undefined} className={`pg-v${fxClass(n.fx)}`} style={{ ...css(n.s), ...(n.live ? css(run.live(n.live)) : undefined), ...tr }}>{kids}</div>;
 }
@@ -102,4 +103,4 @@ export function GameCanvas({ run, dishes, redraw, tick }: { run: GameRun; dishes
     </div>
   );
 }
-const px = (s: BoxStyle) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, typeof v === "number" && k !== "opacity" && k !== "zIndex" ? `${v}px` : String(v)]));
+const px = (s: BoxStyle) => Object.fromEntries(Object.entries(skin(s)).map(([k, v]) => [k, typeof v === "number" && k !== "opacity" && k !== "zIndex" ? `${v}px` : String(v)]));

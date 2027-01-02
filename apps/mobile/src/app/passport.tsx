@@ -1,7 +1,6 @@
 import { Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { CONTINENT_CODES, continentLabel, countryName, t, type Continent } from "@sotdam/shared";
-import { flagEmoji } from "@/features/CountryRegionSheet";
 import { api } from "@/lib/api";
 import { dayLabel } from "@/lib/labels";
 import { openLogin, useUser } from "@/lib/session";
@@ -21,7 +20,7 @@ export default function PassportScreen() {
   const user = useUser();
   const q = useAsync(() => api.puzzles.passport(), [user?.id], !!user);
   const d = q.data;
-  const name = (c: string) => `${flagEmoji(c)} ${countryName[c] ?? c}`;
+  const name = (c: string) => `${countryName[c] ?? c}`;
   return (
     <Screen back title={t("세계 한 솥 여권")} headline={{ soft: t("요리로 떠나는"), strong: t("세계 한 솥 여권") }} subtitle={t("요리를 끝내고 사진을 남기면 그 나라 도장이 찍혀요.")} onRefresh={user ? q.reload : undefined}>
       {!user ? (
@@ -49,7 +48,7 @@ export default function PassportScreen() {
                     accessibilityLabel={`${countryName[s.country] ?? s.country}, ${s.recipeTitle}`} style={({ pressed }) => [styles.stamp, glass(p, pressed)]}>
                     <Cover uri={s.photoUrl ?? undefined} style={styles.photo} rounded={14} />
                     <Text variant="bodyBold">{name(s.country)}</Text>
-                    <Text variant="caption" color={p.muted} numberOfLines={1}>{s.recipeTitle}{s.dishes > 1 ? ` · ${t("요리 {n}가지", { n: s.dishes })}` : ""}</Text>
+                    <Text variant="caption" color={p.muted} numberOfLines={1}>{s.recipeTitle}{s.dishes > 1 ? `, ${t("요리 {n}가지", { n: s.dishes })}` : ""}</Text>
                     <Text variant="caption" color={p.muted}>{dayLabel(s.firstAt)}</Text>
                   </Pressable>
                 ))}

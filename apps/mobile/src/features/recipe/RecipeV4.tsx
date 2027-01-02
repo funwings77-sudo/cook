@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Linking, Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { pairingReason, t, won, type FlavorTag, type IngredientGuide, type RecipeDetail, type RecipeGuides } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { addToCart } from "@/lib/cart";
@@ -12,7 +12,7 @@ import { flavorLabel, rememberProduct } from "@/lib/v4labels";
 import { SecondaryButton } from "@/ui/Button";
 import { Cover } from "@/ui/Cover";
 import { Text } from "@/ui/Text";
-import { glass, radius, size, usePalette } from "@/ui/theme";
+import { fonts, glass, radius, size, usePalette } from "@/ui/theme";
 import { StatusPill } from "@/ui/V4";
 
 /** 재료 고르는 법(농진청 자료): 재료마다 눌러 펼친다. 없거나 못 불러오면 숨긴다. */
@@ -46,7 +46,7 @@ export function GuideList({ guides, source }: { guides: IngredientGuide[]; sourc
               style={[styles.rowBetween, { minHeight: size.touchMin }]}
             >
               <View style={{ flex: 1 }}>
-                <Text variant="body" style={{ fontWeight: "700" }}>{g.ingredient}</Text>
+                <Text variant="bodyBold">{g.ingredient}</Text>
                 {g.months.length ? (
                   <Text variant="caption" color={p.muted}>
                     {t("제철 {months}", { months: g.months.map((m) => t("{m}월", { m })).join(", ") })}
@@ -58,7 +58,7 @@ export function GuideList({ guides, source }: { guides: IngredientGuide[]; sourc
             {isOpen
               ? parts.map(([label, xs]) => (
                   <View key={label} style={{ gap: 4, marginTop: 8, marginBottom: 6 }}>
-                    <Text variant="caption" color={p.muted} style={{ fontWeight: "700" }}>{label}</Text>
+                    <Text variant="caption" color={p.muted} style={{ fontFamily: fonts.bold }}>{label}</Text>
                     {xs.map((x, i) => (
                       <Text key={i} variant="body">• {x}</Text>
                     ))}
@@ -71,7 +71,7 @@ export function GuideList({ guides, source }: { guides: IngredientGuide[]; sourc
       {source ? (
         <Pressable onPress={() => Linking.openURL(source.url)} accessibilityRole="link" style={{ minHeight: size.touchMin, justifyContent: "center" }}>
           <Text variant="caption" color={p.muted}>
-            {t("출처")} · {source.attribution}
+            {t("출처")}, {source.attribution}
           </Text>
         </Pressable>
       ) : null}
@@ -115,7 +115,7 @@ export function RecipeToolsCard({ recipeId }: { recipeId: number }) {
               {x.title}
             </Text>
             <Text variant="caption" color={p.muted}>
-              {x.seller.displayName} · {won(x.priceKrw)}
+              {x.seller.displayName}, {won(x.priceKrw)}
             </Text>
           </View>
           {x.stock > 0 ? (

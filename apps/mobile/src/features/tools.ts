@@ -16,7 +16,7 @@ export const TOOLS: { key: ToolKey; title: string; sub: string; icon: keyof type
   { key: "starter", title: tk("스타터 먹이"), sub: tk("비율로 가루·물 그램"), icon: "nutrition-outline", group: "BAKE" },
   { key: "dough", title: tk("반죽 프리셋"), sub: tk("피자·베이글·바게트·식빵 기본 배합"), icon: "pizza-outline", group: "BAKE" },
   { key: "brine", title: tk("소금물 농도"), sub: tk("김치 절임물 %"), icon: "beaker-outline", group: "FERMENT" },
-  { key: "styles", title: tk("스타일표"), sub: tk("솥담 자체 기준 · 비중·도수 범위"), icon: "list-circle-outline", group: "FERMENT" },
+  { key: "styles", title: tk("스타일표"), sub: tk("솥담 자체 기준, 비중·도수 범위"), icon: "list-circle-outline", group: "FERMENT" },
   { key: "water", title: tk("물 미네랄 조정"), sub: tk("원하는 물에 맞춰 넣을 양"), icon: "water-outline", group: "LIQUOR", adult: true },
   { key: "mashph", title: tk("당화 pH 추정"), sub: tk("물 알칼리도·몰트 색으로"), icon: "flask-outline", group: "LIQUOR", adult: true },
   { key: "sulfite", title: tk("아황산 투입량"), sub: tk("과실주·사이더용"), icon: "eyedrop-outline", group: "LIQUOR", adult: true },
@@ -24,7 +24,7 @@ export const TOOLS: { key: ToolKey; title: string; sub: string; icon: keyof type
   { key: "makgeolli", title: tk("막걸리 단·이·삼양"), sub: tk("쌀·누룩·물 나누기와 날짜"), icon: "calendar-outline", group: "LIQUOR", adult: true },
   { key: "abv", title: tk("알코올 도수"), sub: tk("처음·나중 비중으로"), icon: "wine-outline", group: "LIQUOR", adult: true },
   { key: "hydrometer", title: tk("비중계 온도 보정"), sub: tk("잰 온도에 맞춰 바로잡기"), icon: "speedometer-outline", group: "LIQUOR", adult: true },
-  { key: "sugar", title: tk("당과 도수"), sub: tk("잠재 도수 · 목표 도수에 필요한 당"), icon: "cube-outline", group: "LIQUOR", adult: true },
+  { key: "sugar", title: tk("당과 도수"), sub: tk("잠재 도수, 목표 도수에 필요한 당"), icon: "cube-outline", group: "LIQUOR", adult: true },
   { key: "break", title: tk("당 1/3 분해 지점"), sub: tk("영양제 마지막 넣을 때"), icon: "git-commit-outline", group: "LIQUOR", adult: true },
   { key: "nutrient", title: tk("영양제 나눠 넣기"), sub: tk("미드·과실주 일정"), icon: "list-outline", group: "LIQUOR", adult: true },
 ];

@@ -93,11 +93,11 @@ export function ShareSheet({ open, onClose, target, onToast }: { open: boolean; 
   }
 
   const items: { key: string; label: string; glyph: string; bg: string; fg: string; onPress: () => void }[] = [
-    { key: "x", label: "X", glyph: "X", bg: "#1f1810", fg: "#ffffff", onPress: () => openWindow(`https://x.com/intent/post?text=${enc(text)}&url=${enc(target.url)}`) },
-    { key: "meta", label: "Facebook", glyph: "f", bg: "#f4ede2", fg: "#1f1810", onPress: () => openWindow(`https://www.facebook.com/sharer/sharer.php?u=${enc(target.url)}`) },
-    { key: "kakao", label: t("카카오톡"), glyph: "K", bg: "#f4ede2", fg: "#1f1810", onPress: () => void kakao() },
-    { key: "line", label: "LINE", glyph: "L", bg: "#f4ede2", fg: "#1f1810", onPress: () => openWindow(`https://social-plugins.line.me/lineit/share?url=${enc(target.url)}&text=${enc(text)}`) },
-    { key: "ig", label: "Instagram", glyph: "I", bg: "#f4ede2", fg: "#1f1810", onPress: () => void nativeOr(t("링크를 복사했어요. 인스타그램 스토리나 DM에 붙여 넣어 주세요.")) },
+    { key: "x", label: "X", glyph: "X", bg: "#f7f6f4", fg: "#1b1a18", onPress: () => openWindow(`https://x.com/intent/post?text=${enc(text)}&url=${enc(target.url)}`) },
+    { key: "meta", label: "Facebook", glyph: "f", bg: "#f7f6f4", fg: "#1b1a18", onPress: () => openWindow(`https://www.facebook.com/sharer/sharer.php?u=${enc(target.url)}`) },
+    { key: "kakao", label: t("카카오톡"), glyph: "K", bg: "#f7f6f4", fg: "#1b1a18", onPress: () => void kakao() },
+    { key: "line", label: "LINE", glyph: "L", bg: "#f7f6f4", fg: "#1b1a18", onPress: () => openWindow(`https://social-plugins.line.me/lineit/share?url=${enc(target.url)}&text=${enc(text)}`) },
+    { key: "ig", label: "Instagram", glyph: "I", bg: "#f7f6f4", fg: "#1b1a18", onPress: () => void nativeOr(t("링크를 복사했어요. 인스타그램 스토리나 DM에 붙여 넣어 주세요.")) },
   ];
 
   return (
@@ -107,7 +107,7 @@ export function ShareSheet({ open, onClose, target, onToast }: { open: boolean; 
           <li key={it.key}>
             <button type="button" onClick={it.onPress} aria-label={t("{name}(으)로 공유", { name: it.label })}
               className="group flex w-full flex-col items-center gap-2 py-1 text-t3 font-medium">
-              <span aria-hidden className="sd-press-inner flex h-14 w-14 items-center justify-center rounded-full border border-sd-stroke text-[22px] font-extrabold" style={{ backgroundColor: it.bg, color: it.fg }}>{it.glyph}</span>
+              <span aria-hidden className="sd-press-inner flex h-14 w-14 items-center justify-center rounded-[17px] text-[20px] font-semibold" style={{ backgroundColor: it.bg, color: it.fg }}>{it.glyph}</span>
               {it.label}
             </button>
           </li>
@@ -116,7 +116,7 @@ export function ShareSheet({ open, onClose, target, onToast }: { open: boolean; 
           <li>
             <button type="button" onClick={() => void nativeOr(t("주소를 복사했어요."))} aria-label={t("기기 공유 열기")}
               className="group flex w-full flex-col items-center gap-2 py-1 text-t3 font-medium">
-              <span aria-hidden className="sd-press-inner flex h-14 w-14 items-center justify-center rounded-full border border-sd-stroke bg-sd-neutral-weak"><ShareIcon size={22} /></span>
+              <span aria-hidden className="sd-press-inner flex h-14 w-14 items-center justify-center rounded-[17px] bg-sd-neutral-weak"><ShareIcon size={22} /></span>
               {t("더 보기")}
             </button>
           </li>
@@ -124,9 +124,9 @@ export function ShareSheet({ open, onClose, target, onToast }: { open: boolean; 
       </ul>
 
       {/* 링크 복사: 주소 + 복사 버튼 */}
-      <div className="mt-6 flex items-center gap-2 rounded-r4 border border-sd-stroke bg-sd-floating p-2 pl-4">
+      <div className="mt-6 flex items-center gap-2 rounded-[17px] border border-sd-stroke bg-white p-[5px] pl-4">
         <span className="min-w-0 flex-1 truncate text-t4 text-sd-fg-muted">{target.url}</span>
-        <button type="button" onClick={() => void copy()} className="sd-press-sm inline-flex h-12 shrink-0 items-center gap-1.5 rounded-full bg-sd-brand-solid px-4 text-t4 font-bold text-sd-fg-on-brand">
+        <button type="button" onClick={() => void copy()} className="sd-press-sm inline-flex h-11 shrink-0 items-center gap-1.5 rounded-[14px] bg-sd-brand-solid px-4 text-t4 font-semibold text-sd-fg-on-brand">
           {copied ? <><CheckIcon size={16} /> {t("복사됨")}</> : t("URL 복사")}
         </button>
       </div>

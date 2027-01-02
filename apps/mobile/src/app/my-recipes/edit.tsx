@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { KeyboardAvoidingView, StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { categoryLabel, t, type Category, type ImportResult, type Ingredient, type RecipeDetail, type RecipeDraft } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { takePendingImport } from "@/lib/draft";
@@ -107,11 +107,11 @@ export default function EditMyRecipe() {
               {imported.engine === "AI" ? t("AI가 사진을 읽었어요") : imported.engine === "STRUCTURED_DATA" ? t("페이지의 레시피 정보를 읽었어요") : t("글을 재료와 순서로 나눴어요")}
             </Text>
             <Text variant="caption" color={p.muted}>
-              {t("재료 {n}개 · 순서 {m}단계. 틀린 곳이 있으면 고쳐 주세요.", { n: draft.ingredients.length, m: draft.steps.length })}
+              {t("재료 {n}개, 순서 {m}단계. 틀린 곳이 있으면 고쳐 주세요.", { n: draft.ingredients.length, m: draft.steps.length })}
             </Text>
             {imported.warnings.map((w) => (
               <Text key={w} variant="caption" color={p.muted}>
-                · {t(w)}
+                {t(w)}
               </Text>
             ))}
           </View>

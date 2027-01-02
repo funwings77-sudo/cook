@@ -13,6 +13,7 @@ export { GAME_LOCALES, gt, loadGameWords, gameWord } from "./words";
 export { GAME_ART } from "./art";
 export * from "./host";
 export { putOk } from "./quiz";
+export { skin } from "./skin";
 export { QUEST, questGame } from "./adventure";
 
 /** 묶음 안의 차례: 첫 출시(설계안 1장)가 맨 앞 */

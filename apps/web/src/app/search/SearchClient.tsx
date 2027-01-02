@@ -4,18 +4,18 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Allergen, Category, CookingMethod, Course, Diet, Level, RecipeCard, RecipeQueryV3 } from "@sotdam/shared";
-import { categoryLabel, continentEmoji, continentLabel, levelLabel, countryName, parseCountries, wholeContinent, intlLocale, regionLabel, t, localized, themeLabel, themeEmoji, type RecipeTheme } from "@sotdam/shared";
+import { categoryLabel, continentLabel, levelLabel, countryName, parseCountries, wholeContinent, intlLocale, regionLabel, t, localized, themeLabel, themeEmoji, type RecipeTheme } from "@sotdam/shared";
 import type { RecipeQuery } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync, useDebounced } from "@/lib/hooks";
 import { country, flag } from "@/lib/format";
-import { Chip, Screen, SecondaryButton, SectionTitle } from "@/components/ui";
+import { Chip, MoreLink, Screen, SecondaryButton, SectionTitle, inputCls } from "@/components/ui";
 import { CardGridSkeleton, EmptyState, ErrorState } from "@/components/states";
 import { FeedGrid } from "@/components/FeedGrid";
 import { CountryRegionSheet } from "@/components/CountryRegionSheet";
 import { SearchBox, rememberPick } from "@/components/SearchBox";
-import { ChevronRight, ClockIcon, FilterIcon, GridIcon, ListIcon, MinusIcon, PlusIcon, SearchIcon, SparkleIcon, XIcon } from "@/components/Icons";
+import { CheckIcon, ChevronDown, ChevronRight, ClockIcon, FilterIcon, Glyph, GridIcon, Ic, ListIcon, MinusIcon, PlusIcon, SearchIcon, SparkleIcon, XIcon } from "@/components/Icons";
 import { ALLERGENS, COOKING_METHODS, COURSES, DIETS, KCAL_LIMITS, MAIN_COURSES, allergenLabel, cookingMethodLabel, courseLabel, dietLabel, recipeSourceLabel } from "@/lib/labels";
 import { EstimateTag } from "@/components/v3ui";
 import { won } from "@sotdam/shared";
@@ -28,7 +28,7 @@ const COSTS = [2000, 3000, 5000, 8000];
 type Source = NonNullable<RecipeQueryV3["source"]>;
 const SORTS = Object.keys(sortLabel) as Sort[];
 const list = (v: string | null) => (v ? v.split(",").filter(Boolean) : []);
-const selectCls = "h-12 rounded-full border border-line bg-glass px-4 text-[14px] font-semibold text-fg";
+const selectCls = "chip-select";
 
 export function SearchClient({ initial }: { initial?: RecipeCard[] }) {
   const sp = useSearchParams();
@@ -109,15 +109,14 @@ export function SearchClient({ initial }: { initial?: RecipeCard[] }) {
   const countryCount = new Map((countries.data ?? []).map((x) => [x.country, x.count]));
   const countryTotal = (countries.data ?? []).reduce((n, x) => n + x.count, 0);
   const whole = countries.data ? wholeContinent(picked, countryList) : null;
-  const placeIcon = whole ? continentEmoji[whole] : picked.length ? flag(picked[0]) : "";
   const placeName = whole ? continentLabel[whole] : picked.length > 1 ? t("{first} 외 {n}곳", { first: country(picked[0]), n: picked.length - 1 }) : picked.length ? country(picked[0]) : "";
   // 고른 나라 · 지역 요약 칩(✕ 로 지우기) — '나라로' 칩 줄과 결과 머리글 아래에 함께 쓴다
   const placeChip = ctry ? (
             <button type="button" onClick={() => { setCtry(null); setRegion(null); }} aria-label={t("나라·지역 필터 지우기")}
               className="group inline-flex min-h-12 shrink-0 items-center">
-              <span className="sd-press-inner inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--sd-color-bg-neutral-solid)] px-4 text-t4 font-semibold text-[var(--sd-color-fg-on-neutral-solid)]">
-                <span aria-hidden>{placeIcon}</span>{placeName}
-                {regionList.length > 0 && <span>· {regionList.length > 1 ? t("{first} 외 {n}곳", { first: regionLabel(regionList[0]), n: regionList.length - 1 }) : regionLabel(regionList[0])}</span>}
+              <span className="sd-press-inner inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-[14px] bg-[var(--sd-color-bg-neutral-solid)] px-4 text-t4 font-semibold text-[var(--sd-color-fg-on-neutral-solid)]">
+                <Ic name="globe" size={17} exact />{placeName}
+                {regionList.length > 0 && <span>, {regionList.length > 1 ? t("{first} 외 {n}곳", { first: regionLabel(regionList[0]), n: regionList.length - 1 }) : regionLabel(regionList[0])}</span>}
                 <XIcon size={14} />
               </span>
             </button>
@@ -170,10 +169,10 @@ export function SearchClient({ initial }: { initial?: RecipeCard[] }) {
 
   return (
     <Screen>
-      <header className="flex min-h-16 items-center pt-2">
-        <div className="min-w-0 flex-1 leading-tight">
-          <h1 className="text-[24px] font-extrabold tracking-[-0.03em]">{t("찾기")}</h1>
-          <p className="mt-0.5 text-[13px] text-muted">{t("재료·요리 이름, 초성으로도 찾아요")}</p>
+      <header className="pt-3">
+        <div className="min-w-0">
+          <h1 className="text-[25px] font-semibold leading-[31px] tracking-[-0.9px]">{t("찾기")}</h1>
+          <p className="mt-1 text-[14px] leading-5 text-muted">{t("재료·요리 이름, 초성으로도 찾아요")}</p>
         </div>
       </header>
       <div className="sticky-band sticky top-0 z-30 -mx-5 px-5 pb-2 pt-2">
@@ -185,12 +184,12 @@ export function SearchClient({ initial }: { initial?: RecipeCard[] }) {
             else if (b.kind === "course") setCourse(b.value);
             else setMethod(b.value);
           }}
-          trailing={<button type="button" aria-label={t("자세히 거르기")} aria-expanded={moreOpen} aria-controls="more-filters" onClick={() => setMoreOpen((o) => !o)} className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${moreOpen || extraCount ? "text-sage" : "text-fg"}`}><FilterIcon size={20} /></button>} />
+          trailing={<button type="button" aria-label={t("자세히 거르기")} aria-expanded={moreOpen} aria-controls="more-filters" onClick={() => setMoreOpen((o) => !o)} className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] ${moreOpen || extraCount ? "text-sage" : "text-fg"}`}><FilterIcon size={20} /></button>} />
       </div>
 
       {/* AI에게 물어보기 카드 */}
-      <Link href="/ai" className="card mt-2 flex items-center gap-3 p-3 pr-2">
-        <span aria-hidden className="accent-soft flex h-11 w-11 shrink-0 items-center justify-center rounded-full"><SparkleIcon size={20} /></span>
+      <Link href="/ai" className="card mt-3 flex min-h-[72px] items-center gap-[13px] px-[13px] py-3">
+        <span aria-hidden className="icon-tile is-warm"><SparkleIcon size={20} /></span>
         <span className="min-w-0 flex-1">
           <span className="block text-[15px] font-bold">{t("AI에게 물어보기")}</span>
           <span className="block truncate text-[13px] text-muted">{t("“든든한 고기 요리”처럼 말하면 골라 줘요")}</span>
@@ -199,36 +198,36 @@ export function SearchClient({ initial }: { initial?: RecipeCard[] }) {
       </Link>
 
       <div className="mt-2 grid grid-cols-3 gap-2">
-        <BigTile on={mode === "country"} onClick={() => pickMode("country")} icon={<span className="text-2xl" aria-hidden>🌏</span>} label={t("나라로")} />
-        <BigTile on={mode === "time"} onClick={() => pickMode("time")} icon={<ClockIcon size={28} />} label={t("시간으로")} />
-        <BigTile on={mode === "theme"} onClick={() => pickMode("theme")} icon={<span className="text-2xl" aria-hidden>🏷️</span>} label={t("테마로")} />
+        <BigTile on={mode === "country"} onClick={() => pickMode("country")} icon={<span aria-hidden><Glyph e="🌏" size={22} /></span>} label={t("나라로")} />
+        <BigTile on={mode === "time"} onClick={() => pickMode("time")} icon={<ClockIcon size={22} />} label={t("시간으로")} />
+        <BigTile on={mode === "theme"} onClick={() => pickMode("theme")} icon={<span aria-hidden><Glyph e="🏷️" size={22} /></span>} label={t("테마로")} />
       </div>
 
       {mode === "have" && (
         <div className="mt-4">
           {!user ? (
-            <p className="glass rounded-[18px] p-4 text-[15px]"><Link href="/login?next=/search" className="font-bold underline">{t("로그인")}</Link>{t("하고")} <b>{t("내 주방")}</b>{t("에 가진 재료를 골라 두면 바로 찾아 줘요.")}</p>
+            <p className="glass rounded-[20px] p-4 text-[15px]"><Link href="/login?next=/search" className="font-bold underline">{t("로그인")}</Link>{t("하고")} <b>{t("내 주방")}</b>{t("에 가진 재료를 골라 두면 바로 찾아 줘요.")}</p>
           ) : pantry.loading ? <p className="text-muted">{t("가진 재료를 불러오는 중이에요…")}</p>
             : pantry.error ? <ErrorState compact error={pantry.error} onRetry={pantry.reload} />
-            : !have.length ? <p className="glass rounded-[18px] p-4 text-[15px]">{t("아직 고른 재료가 없어요.")} <Link href="/kitchen" className="font-bold underline">{t("내 주방")}</Link>{t("에서 골라 봐요.")}</p>
+            : !have.length ? <p className="glass rounded-[20px] p-4 text-[15px]">{t("아직 고른 재료가 없어요.")} <Link href="/kitchen" className="font-bold underline">{t("내 주방")}</Link>{t("에서 골라 봐요.")}</p>
             : <p className="text-[15px] text-muted">{t("가진 재료 {n}개로 찾고 있어요: {items}", { n: have.length, items: have.slice(0, 6).join(", ") + (have.length > 6 ? " " + t("등") : "") })}</p>}
-          <Link href="/kitchen/cook-now" className="glass mt-3 flex min-h-16 items-center gap-3 rounded-[18px] p-4 shadow-soft">
-            <span aria-hidden className="text-2xl">🥕</span>
+          <Link href="/kitchen/cook-now" className="glass mt-3 flex min-h-16 items-center gap-3 rounded-[20px] p-4 shadow-soft">
+            <span aria-hidden><Glyph e="🥕" size={22} /></span>
             <span className="flex-1">
               <span className="block font-bold">{t("지금 만들 수 있는 요리 자세히 보기")}</span>
               <span className="block text-[13px] text-muted">{t("냉장고·양념까지 적으면 바로 / 조금만 사면 / 장보면 으로 나눠 줘요. 로그인 없이도 돼요.")}</span>
             </span>
-            <span aria-hidden className="text-muted">›</span>
+            <ChevronRight size={18} className="shrink-0 text-[#a19d94]" />
           </Link>
         </div>
       )}
       {mode === "country" && (
         <div className="mt-3 flex flex-wrap items-center gap-x-2" aria-label={t("나라")}>
-          <Chip selected={!ctry} onClick={() => { setCtry(null); setRegion(null); }}>
+          <Chip soft selected={!ctry} onClick={() => { setCtry(null); setRegion(null); }}>
             {t("전체")}{countries.data && <span className="text-[13px] opacity-70">{countryTotal.toLocaleString(intlLocale())}</span>}
           </Chip>
           {/* 나라 · 지역 거르기: 바텀시트에서 대륙 → 나라 여러 개(나라가 하나면 지역도) */}
-          <Chip selected={false} onClick={() => setRegionSheet(true)} icon={<FilterIcon size={15} />}>
+          <Chip soft selected={false} onClick={() => setRegionSheet(true)} icon={<FilterIcon size={15} />}>
             {t("나라·지역")}
           </Chip>
           {ctry && placeChip}
@@ -251,8 +250,8 @@ export function SearchClient({ initial }: { initial?: RecipeCard[] }) {
             : (
               <div className="flex flex-wrap gap-2">
                 {(themes.data ?? []).map((x) => (
-                  <Chip key={x.theme} selected={theme === x.theme} onClick={() => setTheme(theme === x.theme ? null : x.theme)}>
-                    <span aria-hidden>{themeEmoji[x.theme]}</span>{themeLabel[x.theme]} <span className="text-[13px] opacity-70">{x.count}</span>
+                  <Chip soft key={x.theme} selected={theme === x.theme} onClick={() => setTheme(theme === x.theme ? null : x.theme)}>
+                    <Glyph e={themeEmoji[x.theme]} size={17} />{themeLabel[x.theme]} <span className="text-[13px] opacity-70">{x.count}</span>
                   </Chip>
                 ))}
               </div>
@@ -261,12 +260,12 @@ export function SearchClient({ initial }: { initial?: RecipeCard[] }) {
       )}
       {mode === "time" && (
         <div className="mt-4 flex flex-wrap gap-2">
-          {TIMES.map((m) => <Chip key={m} selected={maxMinutes === m} onClick={() => setMax(maxMinutes === m ? null : m)}>{m < 60 ? t("{n}분 안에", { n: m }) : t("{n}시간 안에", { n: m / 60 })}</Chip>)}
+          {TIMES.map((m) => <Chip soft key={m} selected={maxMinutes === m} onClick={() => setMax(maxMinutes === m ? null : m)}>{m < 60 ? t("{n}분 안에", { n: m }) : t("{n}시간 안에", { n: m / 60 })}</Chip>)}
         </div>
       )}
 
       {/* 거르기는 3개까지만 */}
-      <div className="mt-4 flex flex-wrap gap-2" aria-label={t("거르기")}>
+      <div className="mt-5 flex flex-wrap gap-2" aria-label={t("거르기")}>
         <select aria-label={t("종류")} className={selectCls} value={cat} onChange={(e) => setCat(e.target.value as Category | "")}>
           <option value="">{t("모든 종류")}</option>
           {(Object.keys(categoryLabel) as Category[]).map((c) => <option key={c} value={c}>{categoryLabel[c]}</option>)}
@@ -279,10 +278,10 @@ export function SearchClient({ initial }: { initial?: RecipeCard[] }) {
           {(Object.keys(sortLabel) as Sort[]).map((s) => <option key={s} value={s}>{sortLabel[s]}</option>)}
         </select>
         <button type="button" onClick={() => setMoreOpen((o) => !o)} aria-expanded={moreOpen} aria-controls="more-filters"
-          className={`h-12 rounded-full px-4 text-[14px] font-semibold ${extraCount ? "bg-sage text-on-sage" : "border border-line"}`}>
-          {t("자세히 거르기")}{extraCount ? ` ${extraCount}` : ""}
+          className={`inline-flex h-[42px] items-center gap-[7px] rounded-[14px] border px-[15px] text-t4 font-medium ${extraCount ? "border-sd-stroke-brand bg-sd-brand-weak" : "border-line bg-white"}`}>
+          <FilterIcon size={16} />{t("자세히 거르기")}{extraCount ? ` ${extraCount}` : ""}
         </button>
-        <Chip selected={stepPhotos} icon="📷" onClick={() => setStepPhotos((v) => !v)}>{t("단계 사진 있는 요리")}</Chip>
+        <Chip soft className="!min-h-[42px]" selected={stepPhotos} icon="📷" onClick={() => setStepPhotos((v) => !v)}>{t("단계 사진 있는 요리")}</Chip>
       </div>
       {stepPhotos && <p className="mt-1 text-[13px] text-muted">{t("요리하는 과정을 실제로 찍은 사진이 있는 요리만 보여 줘요.")}</p>}
 
@@ -298,8 +297,8 @@ export function SearchClient({ initial }: { initial?: RecipeCard[] }) {
 
       {!active ? (
         <>
-          <p className="mt-10 text-center text-muted">{t("검색어를 쓰거나 위에서 하나를 골라 봐요.")}</p>
-          {!!popular.data?.length && <><SectionTitle>{t("인기 레시피")}</SectionTitle><FeedGrid items={popular.data} /></>}
+          <p className="mt-5 text-[14px] text-muted">{t("검색어를 쓰거나 위에서 하나를 골라 봐요.")}</p>
+          {!!popular.data?.length && <><SectionTitle action={<MoreLink href="/ranking" />}>{t("인기 레시피")}</SectionTitle><FeedGrid items={popular.data} /></>}
         </>
       ) : results.loading ? (
         <div className="mt-6"><CardGridSkeleton /></div>
@@ -314,18 +313,18 @@ export function SearchClient({ initial }: { initial?: RecipeCard[] }) {
       ) : results.data ? (
         <>
           <div className="mb-1 mt-6 flex items-start justify-between gap-2">
-            <p className="pt-3 text-[15px] text-muted">{t("{n}개를 찾았어요", { n: results.data.total })}{servings ? " · " + t("재료비는 {n}명 기준으로 다시 계산했어요(추정)", { n: servings }) : ""}{maxKcal || sort === "KCAL_ASC" ? " · " + t("열량을 모르는 레시피는 빼거나 뒤로 보냈어요") : ""}</p>
+            <p className="pt-3 text-[15px] text-muted">{t("{n}개를 찾았어요", { n: results.data.total })}{servings ? ", " + t("재료비는 {n}명 기준으로 다시 계산했어요(추정)", { n: servings }) : ""}{maxKcal || sort === "KCAL_ASC" ? ", " + t("열량을 모르는 레시피는 빼거나 뒤로 보냈어요") : ""}</p>
             <div role="group" aria-label={t("보기 방식")} className="flex shrink-0">
               {(["list", "grid"] as const).map((l) => (
                 <button key={l} type="button" onClick={() => chooseLayout(l)} aria-pressed={layout === l} aria-label={l === "list" ? t("목록으로 보기") : t("카드로 보기")}
-                  className={`sd-press-icon flex h-12 w-12 items-center justify-center rounded-full ${layout === l ? "text-sd-fg" : "text-sd-fg-subtle"}`}>
+                  className={`sd-press-icon flex h-12 w-12 items-center justify-center rounded-[14px] ${layout === l ? "text-sd-fg" : "text-sd-fg-subtle"}`}>
                   {l === "list" ? <ListIcon size={20} /> : <GridIcon size={20} />}
                 </button>
               ))}
               {/* 나라 · 지역 거르기(어느 찾기 방식에서든) */}
               <button type="button" onClick={() => setRegionSheet(true)} aria-haspopup="dialog"
-                aria-label={ctry ? `${t("나라·지역 고르기")}, ${placeName}${regionList.length ? ` · ${regionList.map(regionLabel).join(", ")}` : ""}` : t("나라·지역 고르기")}
-                className={`sd-press-icon relative flex h-12 w-12 items-center justify-center rounded-full ${ctry ? "text-[var(--gold)]" : "text-sd-fg-subtle"}`}>
+                aria-label={ctry ? `${t("나라·지역 고르기")}, ${placeName}${regionList.length ? `, ${regionList.map(regionLabel).join(", ")}` : ""}` : t("나라·지역 고르기")}
+                className={`sd-press-icon relative flex h-12 w-12 items-center justify-center rounded-[14px] ${ctry ? "text-[var(--gold)]" : "text-sd-fg-subtle"}`}>
                 <FilterIcon size={20} />
                 {ctry && <span aria-hidden className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-[var(--gold)]" />}
               </button>
@@ -359,7 +358,7 @@ export function SearchClient({ initial }: { initial?: RecipeCard[] }) {
 function BigTile({ on, onClick, icon, label }: { on: boolean; onClick: () => void; icon: React.ReactNode; label: string }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={on}
-      className={`flex min-h-24 flex-col items-center justify-center gap-2 rounded-[18px] border p-2 text-center text-[15px] font-bold ${on ? "accent-soft" : "glass"}`}>
+      className={`flex min-h-[84px] flex-col items-center justify-center gap-[7px] rounded-[20px] border p-2 text-center text-[14px] font-medium ${on ? "border-sd-stroke-brand bg-sd-brand-weak" : "border-transparent bg-stone"}`}>
       {icon}{label}
     </button>
   );
@@ -384,12 +383,12 @@ function MoreFilters(p: {
     setWord("");
   }
   return (
-    <section id="more-filters" aria-label={t("자세히 거르기")} className="anim-fade mt-4 space-y-5 rounded-[18px] glass p-5">
+    <section id="more-filters" aria-label={t("자세히 거르기")} className="card anim-fade mt-4 space-y-5 p-[18px]">
       <div>
         <p className="mb-2 text-[15px] font-bold">{t("빼고 싶은 재료")}</p>
         <div className="flex flex-wrap gap-2">
           {p.exclude.map((w) => (
-            <span key={w} className="inline-flex min-h-10 items-center gap-1 rounded-full bg-stone pl-4 pr-1 text-[15px] font-semibold">
+            <span key={w} className="inline-flex min-h-10 items-center gap-1 rounded-[14px] bg-stone pl-4 pr-1 text-[15px] font-semibold">
               {t("{name} 빼기", { name: w })}
               <button type="button" aria-label={t("{name} 다시 넣기", { name: w })} onClick={() => p.setExclude(p.exclude.filter((x) => x !== w))} className="flex h-10 w-10 items-center justify-center"><XIcon size={16} /></button>
             </span>
@@ -397,67 +396,67 @@ function MoreFilters(p: {
         </div>
         <form onSubmit={addWord} className="mt-2 flex gap-2">
           <label className="flex-1"><span className="sr-only">{t("빼고 싶은 재료")}</span>
-            <input value={word} onChange={(e) => setWord(e.target.value)} placeholder={t("예: 오이, 고수")} className="h-12 w-full rounded-[14px] border border-line bg-stone px-4 text-[16px] outline-none focus:border-fg" /></label>
-          <button type="submit" className="h-12 rounded-full bg-stone px-4 font-bold">{t("넣기")}</button>
+            <input value={word} onChange={(e) => setWord(e.target.value)} placeholder={t("예: 오이, 고수")} className={`${inputCls} !h-[50px]`} /></label>
+          <button type="submit" className="h-12 rounded-[14px] bg-stone px-4 font-bold">{t("넣기")}</button>
         </form>
       </div>
       <div>
         <p className="mb-2 text-[15px] font-bold">{t("식단")}</p>
         <div className="flex flex-wrap gap-2">
-          {DIETS.map((d) => <Chip key={d} selected={p.diets.includes(d)} onClick={() => p.setDiets(toggle(p.diets, d))}>{dietLabel[d]}</Chip>)}
+          {DIETS.map((d) => <Chip soft key={d} selected={p.diets.includes(d)} onClick={() => p.setDiets(toggle(p.diets, d))}>{dietLabel[d]}</Chip>)}
         </div>
       </div>
       <details className="group" open={p.allergenFree.length > 0 || undefined}>
         <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-[15px] font-bold">
-          {t("알레르기 없이")}{p.allergenFree.length ? ` (${p.allergenFree.length})` : ""}<span aria-hidden className="transition-transform group-open:rotate-180">⌄</span>
+          {t("알레르기 없이")}{p.allergenFree.length ? ` (${p.allergenFree.length})` : ""}<span aria-hidden className="transition-transform group-open:rotate-180"><ChevronDown size={18} /></span>
         </summary>
         <p className="mb-2 text-[13px] text-muted">{t("식약처 알레르기 표시 대상 19종이에요. 고른 재료가 들어간 레시피는 빼고 보여 줘요.")}</p>
         <div className="flex flex-wrap gap-2">
-          {ALLERGENS.map((a) => <Chip key={a} selected={p.allergenFree.includes(a)} onClick={() => p.setAllergenFree(toggle(p.allergenFree, a))}>{allergenLabel[a]}</Chip>)}
+          {ALLERGENS.map((a) => <Chip soft key={a} selected={p.allergenFree.includes(a)} onClick={() => p.setAllergenFree(toggle(p.allergenFree, a))}>{allergenLabel[a]}</Chip>)}
         </div>
       </details>
       <div>
         <p className="mb-2 flex items-center gap-2 text-[15px] font-bold">{t("1인분 재료비")} <EstimateTag /></p>
         <div className="flex flex-wrap gap-2">
-          {COSTS.map((c) => <Chip key={c} selected={p.maxCost === c} onClick={() => p.setMaxCost(p.maxCost === c ? null : c)}>{t("{price} 이하", { price: won(c) })}</Chip>)}
+          {COSTS.map((c) => <Chip soft key={c} selected={p.maxCost === c} onClick={() => p.setMaxCost(p.maxCost === c ? null : c)}>{t("{price} 이하", { price: won(c) })}</Chip>)}
         </div>
       </div>
       <div>
         <p className="mb-2 text-[15px] font-bold">{t("음식 종류")}</p>
         <div className="flex flex-wrap gap-2" role="group" aria-label={t("음식 종류")}>
-          <Chip selected={!p.course} onClick={() => p.setCourse("")}>{t("모두")}</Chip>
+          <Chip soft selected={!p.course} onClick={() => p.setCourse("")}>{t("모두")}</Chip>
           {[...MAIN_COURSES, ...COURSES.filter((c) => !MAIN_COURSES.includes(c))].map((c) => (
-            <Chip key={c} selected={p.course === c} onClick={() => p.setCourse(p.course === c ? "" : c)}>{courseLabel[c]}</Chip>
+            <Chip soft key={c} selected={p.course === c} onClick={() => p.setCourse(p.course === c ? "" : c)}>{courseLabel[c]}</Chip>
           ))}
         </div>
       </div>
       <div>
         <p className="mb-2 text-[15px] font-bold">{t("조리법")}</p>
         <div className="flex flex-wrap gap-2" role="group" aria-label={t("조리법")}>
-          <Chip selected={!p.method} onClick={() => p.setMethod("")}>{t("모두")}</Chip>
-          {COOKING_METHODS.map((m) => <Chip key={m} selected={p.method === m} onClick={() => p.setMethod(p.method === m ? "" : m)}>{cookingMethodLabel[m]}</Chip>)}
+          <Chip soft selected={!p.method} onClick={() => p.setMethod("")}>{t("모두")}</Chip>
+          {COOKING_METHODS.map((m) => <Chip soft key={m} selected={p.method === m} onClick={() => p.setMethod(p.method === m ? "" : m)}>{cookingMethodLabel[m]}</Chip>)}
         </div>
       </div>
       <div>
         <p className="mb-2 text-[15px] font-bold">{t("1인분 열량")}</p>
         <div className="flex flex-wrap gap-2" role="group" aria-label={t("1인분 열량")}>
-          <Chip selected={!p.maxKcal} onClick={() => p.setMaxKcal(null)}>{t("상관없이")}</Chip>
-          {KCAL_LIMITS.map((k) => <Chip key={k} selected={p.maxKcal === k} onClick={() => p.setMaxKcal(p.maxKcal === k ? null : k)}>{t("{n}kcal 이하", { n: k })}</Chip>)}
+          <Chip soft selected={!p.maxKcal} onClick={() => p.setMaxKcal(null)}>{t("상관없이")}</Chip>
+          {KCAL_LIMITS.map((k) => <Chip soft key={k} selected={p.maxKcal === k} onClick={() => p.setMaxKcal(p.maxKcal === k ? null : k)}>{t("{n}kcal 이하", { n: k })}</Chip>)}
         </div>
         <p className="mt-2 text-[13px] text-muted">{t("식약처 공식 열량이 있으면 그 값으로, 없으면 재료로 추정한 값으로 걸러요. 열량을 모르는 레시피는 빠져요.")}</p>
       </div>
       <div>
         <p className="mb-2 text-[15px] font-bold">{t("출처")}</p>
         <div className="flex flex-wrap gap-2" role="group" aria-label={t("출처")}>
-          <Chip selected={!p.source} onClick={() => p.setSource("")}>{t("전체")}</Chip>
-          {(["PUBLIC", "CREATOR"] as Source[]).map((s) => <Chip key={s} selected={p.source === s} onClick={() => p.setSource(p.source === s ? "" : s)}>{recipeSourceLabel[s]}</Chip>)}
+          <Chip soft selected={!p.source} onClick={() => p.setSource("")}>{t("전체")}</Chip>
+          {(["PUBLIC", "CREATOR"] as Source[]).map((s) => <Chip soft key={s} selected={p.source === s} onClick={() => p.setSource(p.source === s ? "" : s)}>{recipeSourceLabel[s]}</Chip>)}
         </div>
         <p className="mt-2 text-[13px] text-muted">{t("공개 레시피는 식약처 공공데이터와 퍼블릭 도메인 레시피를 솥담이 정리한 거예요.")}</p>
       </div>
       <div className="flex flex-wrap items-end gap-4">
         <div>
           <span className="mb-2 block text-[15px] font-bold" id="servings-label">{t("인원")}</span>
-          <div className="flex items-center rounded-full bg-stone" role="group" aria-labelledby="servings-label">
+          <div className="flex items-center rounded-[14px] bg-stone" role="group" aria-labelledby="servings-label">
             <button type="button" aria-label={t("한 명 줄이기")} disabled={!p.servings} onClick={() => p.setServings(p.servings && p.servings > 1 ? p.servings - 1 : null)} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><MinusIcon size={18} /></button>
             <span className="min-w-14 text-center font-bold" aria-live="polite">{p.servings ? t("{n}명", { n: p.servings }) : t("상관없음")}</span>
             <button type="button" aria-label={t("한 명 늘리기")} disabled={(p.servings ?? 0) >= 12} onClick={() => p.setServings((p.servings ?? 0) + 1)} className="flex h-12 w-12 items-center justify-center disabled:opacity-30"><PlusIcon size={18} /></button>
@@ -466,7 +465,7 @@ function MoreFilters(p: {
       </div>
       <div>
         <p className="mb-2 text-[15px] font-bold">{t("협찬 레시피")}</p>
-        <Chip selected={p.hideSponsored} onClick={() => p.setHideSponsored(!p.hideSponsored)}>{p.hideSponsored ? "✓ " : ""}{t("브랜드 협찬(광고) 레시피 빼고 보기")}</Chip>
+        <Chip soft selected={p.hideSponsored} onClick={() => p.setHideSponsored(!p.hideSponsored)}>{p.hideSponsored && <CheckIcon size={14} />}{t("브랜드 협찬(광고) 레시피 빼고 보기")}</Chip>
       </div>
       <button type="button" onClick={p.onReset} className="min-h-12 text-[15px] font-semibold text-muted underline">{t("거르기 모두 풀기")}</button>
     </section>

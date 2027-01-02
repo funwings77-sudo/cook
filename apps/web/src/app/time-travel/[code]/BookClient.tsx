@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { oldBookNote, oldUnit, t, type OldBook, type Page, type RecipeCard } from "@sotdam/shared";
 import { api } from "@/lib/api";
-import { country, flag } from "@/lib/format";
+import { country } from "@/lib/format";
 import { useAsync } from "@/lib/hooks";
 import { FeedGrid } from "@/components/FeedGrid";
 import { bookYear } from "@/components/OldMeasuresCard";
@@ -23,13 +23,13 @@ export function BookClient({ code, initial }: { code: string; initial?: { book: 
   }
   return (
     <Screen>
-      <PageHead title={t("요리책 시간 여행")} back="/time-travel" soft={b ? bookYear(b) : undefined} strong={b ? <span lang="und">{b.title}</span> : t("요리책 시간 여행")} sub={b ? `${flag(b.country)} ${country(b.country)}${b.author ? ` · ${b.author}` : ""}` : undefined} />
+      <PageHead title={t("요리책 시간 여행")} back="/time-travel" soft={b ? bookYear(b) : undefined} strong={b ? <span lang="und">{b.title}</span> : t("요리책 시간 여행")} sub={b ? `${country(b.country)}${b.author ? `, ${b.author}` : ""}` : undefined} />
       {q.error && !b ? <div className="mt-6"><ErrorState error={q.error} onRetry={q.reload} /></div> : !b ? <div className="mt-6"><CardGridSkeleton count={4} /></div> : (
         <>
-          {oldBookNote[b.code] && <p className="mt-4 text-[17px] leading-relaxed">{oldBookNote[b.code]}</p>}
-          {b.original && <p className="card mt-4 p-4 text-[15px] font-semibold">{t("아직 번역하지 않은 원문 레시피예요. 옛 계량은 오늘의 양으로 볼 수 있어요.")}</p>}
+          {oldBookNote[b.code] && <p className="mt-4 text-[16px] leading-[25px]">{oldBookNote[b.code]}</p>}
+          {b.original && <p className="mt-4 rounded-[20px] bg-sd-brand-weak px-[18px] py-4 text-[15px] leading-[23px]">{t("아직 번역하지 않은 원문 레시피예요. 옛 계량은 오늘의 양으로 볼 수 있어요.")}</p>}
           {units.length > 0 && (<><SectionTitle>{t("이 책에 나오는 단위")}</SectionTitle>
-            <dl className="card divide-y divide-line px-5">{units.map((u) => <div key={u.name} className="flex items-baseline justify-between gap-3 py-3 text-[16px]"><dt>{u.name}</dt><dd className="text-right font-extrabold">{u.now}</dd></div>)}</dl></>)}
+            <dl className="card divide-y divide-line px-5">{units.map((u) => <div key={u.name} className="flex items-baseline justify-between gap-3 py-3 text-[16px]"><dt>{u.name}</dt><dd className="text-right font-semibold">{u.now}</dd></div>)}</dl></>)}
           <SectionTitle>{t("레시피 {n}개", { n: b.count.toLocaleString() })}</SectionTitle>
           <FeedGrid items={items} layout="list" />
           {!!err && <ErrorState compact error={err} onRetry={() => void next()} />}

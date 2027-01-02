@@ -33,7 +33,7 @@ export default function Classes() {
             {item.title}
           </Text>
           <Text variant="caption" color={p.muted}>
-            {item.creator.displayName} · {t("{n}강", { n: item.lessons })} · {minutesLabel(item.minutes)} · {levelLabel[item.level]}
+            {item.creator.displayName}, {t("{n}강", { n: item.lessons })}, {minutesLabel(item.minutes)}, {levelLabel[item.level]}
           </Text>
           <Text variant="caption">{item.includedInMaster ? t("마스터 구독에 포함") : won(item.priceKrw)}</Text>
         </View>

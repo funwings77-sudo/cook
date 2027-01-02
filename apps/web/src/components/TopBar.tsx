@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { cameFrom } from "@/lib/askLogin";
-import { ArrowLeft, ArrowRight, FilterIcon, SearchIcon, SparkleIcon } from "./Icons";
+import { ArrowRight, ChevronLeft, FilterIcon, SearchIcon, SparkleIcon } from "./Icons";
 import { t } from "@sotdam/shared";
 
 /**
@@ -14,11 +14,11 @@ import { t } from "@sotdam/shared";
 export function IconCircle({ label, href, onClick, children, dot, pressed, className = "", photo }: {
   label: string; href?: string; onClick?: () => void; children: ReactNode; dot?: boolean; pressed?: boolean; className?: string; photo?: boolean;
 }) {
-  const cls = `${photo ? "on-photo" : "bg-[var(--sd-color-bg-neutral-weak)] text-fg"} sd-press-icon relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${className}`;
+  const cls = `${photo ? "on-photo" : "border border-line bg-white text-fg"} sd-press-icon relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] after:absolute after:-inset-0.5 ${className}`;
   const inner = (
     <>
       {children}
-      {dot && <span aria-hidden className="absolute right-2.5 top-2.5 h-2.5 w-2.5 rounded-full bg-sage ring-2 ring-[var(--sd-color-bg-neutral-weak)]" />}
+      {dot && <span aria-hidden className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-sage ring-2 ring-white" />}
     </>
   );
   if (href) return <Link href={href} aria-label={label} className={cls}>{inner}</Link>;
@@ -40,7 +40,7 @@ export function Greeting({ name, href, avatarUrl, fallback }: { name?: string | 
   const hello = useGreeting();
   return (
     <Link href={href} className="flex min-h-12 min-w-0 items-center gap-3">
-      <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-sage font-serif text-[16px] font-bold text-on-sage ring-2 ring-white/10">
+      <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-sage text-[16px] font-semibold text-on-sage">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {avatarUrl ? <img src={avatarUrl} alt="" className="h-full w-full object-cover" /> : (name ? name.slice(0, 1) : "솥")}
       </span>
@@ -130,7 +130,7 @@ export function BackCircle({ fallback = "/", photo }: { fallback?: string; photo
   const router = useRouter();
   return (
     <IconCircle label={t("이전 화면")} photo={photo} onClick={() => (canGoBackInApp() ? router.back() : router.push(fallback))}>
-      <ArrowLeft size={22} />
+      <ChevronLeft size={21} />
     </IconCircle>
   );
 }
@@ -143,10 +143,10 @@ export function TopBar({ title, back = true, backHref, left, right, className = 
   title?: ReactNode; back?: boolean; backHref?: string; left?: ReactNode; right?: ReactNode; className?: string;
 }) {
   return (
-    <header className={`flex min-h-16 items-center gap-3 py-2 ${className}`}>
-      <div className="flex min-w-12 flex-1 items-center gap-3">{left ?? (back ? <BackCircle fallback={backHref} /> : null)}</div>
-      {title && <p className="shrink-0 text-center font-serif text-[19px] font-bold tracking-[-0.01em]">{title}</p>}
-      <div className="flex min-w-12 flex-1 items-center justify-end gap-2">{right}</div>
+    <header className={`flex min-h-[60px] items-start gap-2 pt-1 ${className}`}>
+      <div className="flex min-h-11 min-w-11 flex-1 items-center gap-2">{left ?? (back ? <BackCircle fallback={backHref} /> : null)}</div>
+      {title && <p className="min-w-0 shrink truncate text-center text-[17px] font-semibold leading-[44px]">{title}</p>}
+      <div className="flex min-h-11 min-w-11 flex-1 items-center justify-end gap-2">{right}</div>
     </header>
   );
 }
@@ -162,20 +162,20 @@ export function SearchPill({ href, placeholder = t("레시피나 재료를 검�
   const [text, setText] = useState(defaultValue);
   const right = filterHref ? (
     <Link href={filterHref} aria-label={filterLabel} className="sd-press-icon mr-1 flex h-12 w-12 shrink-0 items-center justify-center">
-      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sd-brand-solid text-sd-fg-on-brand"><FilterIcon size={18} /></span>
+      <span className="flex h-11 w-11 items-center justify-center"><FilterIcon size={19} /></span>
     </Link>
   ) : recommendHref ? (
     <Link href={recommendHref} aria-label={recommendLabel}
-      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-sage">
+      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] text-sage">
       <SparkleIcon size={20} />
     </Link>
   ) : null;
   if (href) {
     return (
-      <div className="flex h-14 items-center gap-2 rounded-full border border-sd-stroke-muted bg-[var(--sd-color-bg-neutral-weak)] pl-4 pr-0">
+      <div className="flex h-[50px] items-center gap-2.5 rounded-[16px] border border-line bg-white pl-4 pr-0">
         <Link href={href} aria-label={label} className="flex min-h-12 min-w-0 flex-1 items-center gap-3">
-          <SearchIcon size={20} className="shrink-0 text-muted" />
-          <span className="flex-1 truncate text-[15px] text-muted">{placeholder}</span>
+          <SearchIcon size={20} className="shrink-0" />
+          <span className="flex-1 truncate text-[16px] text-muted">{placeholder}</span>
         </Link>
         {right}
       </div>
@@ -183,15 +183,15 @@ export function SearchPill({ href, placeholder = t("레시피나 재료를 검�
   }
   return (
     <form role="search" onSubmit={(e) => { e.preventDefault(); onSubmit?.(text.trim()); }}
-      className="flex h-14 items-center gap-2 rounded-full border border-sd-stroke-muted bg-[var(--sd-color-bg-neutral-weak)] pl-4 pr-0 focus-within:border-sd-stroke-brand">
-      <SearchIcon size={20} className="shrink-0 text-muted" />
+      className="flex h-[50px] items-center gap-2.5 rounded-[16px] border border-line bg-white pl-4 pr-0 focus-within:border-sd-stroke-brand">
+      <SearchIcon size={20} className="shrink-0" />
       <label className="flex-1">
         <span className="sr-only">{label}</span>
         <input value={text} onChange={(e) => setText(e.target.value)} type="search" enterKeyHint="search" placeholder={placeholder}
-          className="h-11 w-full bg-transparent text-[15px] outline-none placeholder:text-muted" />
+          className="h-11 w-full bg-transparent text-[16px] outline-none placeholder:text-muted" />
       </label>
       {right ?? (
-        <button type="submit" aria-label={t("찾기")} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-fg hover:text-sage">
+        <button type="submit" aria-label={t("찾기")} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] text-fg hover:text-sage">
           <ArrowRight size={20} />
         </button>
       )}

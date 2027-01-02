@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router, useFocusEffect } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ic } from "@/ui/Icon";
 import { t } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
@@ -72,7 +72,7 @@ export default function Collections() {
                   c.coverUrls.slice(0, 2).map((u) => <Cover key={u} uri={u} style={{ flex: 1, aspectRatio: 1 }} rounded={12} />)
                 ) : (
                   <View style={[styles.emojiBox, { backgroundColor: p.surface }]}>
-                    <Text style={{ fontSize: 36 }}>{c.emoji ?? "📁"}</Text>
+                    {c.emoji ? <Text style={{ fontSize: 30 }}>{c.emoji}</Text> : <Ic name="box" size={30} />}
                   </View>
                 )}
               </View>
@@ -122,5 +122,5 @@ const styles = StyleSheet.create({
   covers: { flexDirection: "row", gap: 6 },
   emojiBox: { flex: 1, aspectRatio: 2, borderRadius: 12, alignItems: "center", justifyContent: "center" },
   emojis: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  emoji: { width: 48, height: 48, borderRadius: 24, borderWidth: 1.5, alignItems: "center", justifyContent: "center" },
+  emoji: { width: 48, height: 48, borderRadius: 15, borderWidth: 1.5, alignItems: "center", justifyContent: "center" },
 });

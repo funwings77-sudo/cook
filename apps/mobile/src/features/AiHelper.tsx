@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
 import { router } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { hasIntent, nutritionSourceLabel, stripIntentWords, t, tk, type IngredientInfo, type RecipeDetail, type Substitute } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
@@ -110,7 +110,7 @@ export function AiHelperSheet({ visible, onClose, recipe, initial }: { visible: 
         kind: "text",
         title: name ? t("{name} 보관법", { name }) : t("남은 음식 보관법"),
         lines: name && !lines.length ? [t("재료 사전에 '{name}' 보관법이 아직 없어요.", { name }), ...BASIC_STORAGE.map((x) => t(x))] : [...BASIC_STORAGE.map((x) => t(x)), ...lines],
-        source: lines.length ? `${t("재료 사전")}${src ? ` · ${src}` : ""}` : undefined,
+        source: lines.length ? `${t("재료 사전")}${src ? `, ${src}` : ""}` : undefined,
       });
     } finally {
       setBusy(false);
@@ -175,7 +175,7 @@ export function AiHelperSheet({ visible, onClose, recipe, initial }: { visible: 
         kind: "text",
         title: info.name,
         lines: [...info.storage.slice(0, 2).map((s) => t("보관: {text}", { text: s })), ...info.substitutes.slice(0, 3).map((s) => `${t("대신: {name}", { name: s.name })}${s.ratio ? ` (${s.ratio})` : ""}`)],
-        source: info.source ? `${t("재료 사전")} · ${nutritionSourceLabel(info.source)}` : t("재료 사전"),
+        source: info.source ? `${t("재료 사전")}, ${nutritionSourceLabel(info.source)}` : t("재료 사전"),
         more: { label: t("재료 자세히 보기"), onPress: () => go(() => router.push({ pathname: "/ingredients/[slug]", params: { slug: info.slug } })) },
       });
     } else {
@@ -385,7 +385,7 @@ const styles = StyleSheet.create({
   qChip: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: size.touchMin, borderRadius: r5.pill, paddingHorizontal: 14 },
   input: { flexDirection: "row", alignItems: "center", borderRadius: r5.pill, borderWidth: 1, paddingLeft: 16, paddingRight: 4, minHeight: 56 },
   inputText: { flex: 1, fontFamily: fonts.regular, fontSize: 16, minHeight: 48 },
-  send: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center" },
+  send: { width: 48, height: 48, borderRadius: 15, alignItems: "center", justifyContent: "center" },
   answer: { borderRadius: 18, padding: 14, gap: 8 },
   line: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
   bullet: { width: 6, height: 6, borderRadius: 3, marginTop: 9 },

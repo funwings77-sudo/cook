@@ -11,6 +11,7 @@ import { Screen, SecondaryButton } from "@/components/ui";
 import { FeedGrid } from "@/components/FeedGrid";
 import { CardGridSkeleton, EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/states";
 import { PageHead } from "@/components/v3ui";
+import { ShieldIcon } from "@/components/Icons";
 
 export function FeedClient() {
   const { user, ready } = useAuth();
@@ -42,7 +43,7 @@ export function FeedClient() {
           {following.data && following.data.length > 0 && (
             <div className="mt-5 flex flex-wrap gap-2" aria-label={t("팔로우한 크리에이터")}>
               {following.data.map((c) => (
-                <Link key={c.id} href={`/creators/${encodeURIComponent(c.handle)}`} className="inline-flex min-h-12 items-center rounded-full glass px-4 text-[15px] font-semibold">{c.displayName}{c.verified ? " ✓" : ""}</Link>
+                <Link key={c.id} href={`/creators/${encodeURIComponent(c.handle)}`} className="inline-flex min-h-12 items-center rounded-[15px] border border-line bg-white px-4 text-[15px] font-medium">{c.displayName}{c.verified ? <ShieldIcon size={14} className="ml-1 inline align-[-2px] text-[#9a6b00]" /> : ""}</Link>
               ))}
             </div>
           )}
@@ -54,7 +55,7 @@ export function FeedClient() {
                 <>
                   <FeedGrid items={items} />
                   {items.length < total && (
-                    <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-6 min-h-12 w-full rounded-[18px] glass font-bold disabled:opacity-50">{loading ? t("불러오는 중…") : t("더 보기")}</button>
+                    <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-6 min-h-12 w-full rounded-[15px] border border-line bg-white font-bold disabled:opacity-50">{loading ? t("불러오는 중…") : t("더 보기")}</button>
                   )}
                 </>
               )}

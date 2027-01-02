@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
-import { FOOD_PIN, FOOD_TYPES, continentLabel, continentOf, countryName, foodTypeLabel, levelLabel, regionLabel, t, type CookingMethod, type FoodType, type Level, type MapFilter, type RecipeCard } from "@sotdam/shared";
-import { flagEmoji } from "@/features/CountryRegionSheet";
+import { FOOD_TYPES, continentLabel, continentOf, countryName, foodTypeLabel, levelLabel, regionLabel, t, type CookingMethod, type FoodType, type Level, type MapFilter, type RecipeCard } from "@sotdam/shared";
 import { bookYear } from "@/features/recipe/OldMeasures";
 import { api } from "@/lib/api";
 import { cookingMethodLabel } from "@/lib/labels";
@@ -11,14 +10,15 @@ import { useAsync } from "@/lib/useAsync";
 import { PrimaryButton, SecondaryButton, TextButton } from "@/ui/Button";
 import { Cover } from "@/ui/Cover";
 import { ErrorState, Skeleton } from "@/ui/States";
+import { Ic } from "@/ui/Icon";
 import { Text } from "@/ui/Text";
 import { fonts } from "@/ui/theme";
 import { FoodIcon } from "./WorldMap";
 
-/** 지도 카드 색: 크림 바탕 · 짙은 먹색 글자(웹과 같다) */
-export const INK = "#10262c", SUB = "#486066", CREAM = "#fdf3df";
+/** 지도 카드 색: 흰 바탕 + 회색 칸(웹과 같다) */
+export const INK = "#1b1a18", SUB = "#6e6b65", CREAM = "#ffffff";
 const num = (n: number) => n.toLocaleString();
-export const Head = ({ children }: { children: string }) => <Text variant="bodyBold" color={INK} accessibilityRole="header" style={{ fontSize: 17, marginTop: 8 }}>{children}</Text>;
+export const Head = ({ children }: { children: string }) => <Text variant="bodyBold" color={INK} accessibilityRole="header" style={{ fontSize: 17, lineHeight: 25, marginTop: 12 }}>{children}</Text>;
 
 /** 나라 하나를 자세히(웹 CountryCard와 같은 내용) */
 export function CountryCard({ code, region, filter, onRegion, onType, onDish, onClose }: {
@@ -32,7 +32,7 @@ export function CountryCard({ code, region, filter, onRegion, onType, onDish, on
     [t("사진 있는 것"), t("{n}개", { n: num(d.withPhoto) })],
     [t("30분 안에 되는 것"), t("{n}개", { n: num(d.quick) })],
     ...(d.avgMinutes ? [[t("보통 걸리는 시간"), minutesLabel(d.avgMinutes), t("가운데 값")] as [string, string, string]] : []),
-    ...(d.avgKcal ? [[t("1인분 열량"), `${num(d.avgKcal)}kcal`, t("가운데 값 · 추정")] as [string, string, string]] : []),
+    ...(d.avgKcal ? [[t("1인분 열량"), `${num(d.avgKcal)}kcal`, t("가운데 값, 추정")] as [string, string, string]] : []),
     ...(d.withStepPhotos ? [[t("단계 사진 있는 것"), t("{n}개", { n: num(d.withStepPhotos) })] as [string, string]] : []),
     ...(d.untranslated ? [[t("원문 그대로인 것"), t("{n}개", { n: num(d.untranslated) }), t("아직 번역 전")] as [string, string, string]] : []),
   ];
@@ -41,26 +41,26 @@ export function CountryCard({ code, region, filter, onRegion, onType, onDish, on
     <View>
       <View style={styles.card}>
         <View style={{ flexDirection: "row", alignItems: "center" }}>
-          <Text variant="title" color={INK} accessibilityRole="header" style={{ flex: 1, fontSize: 24, lineHeight: 31 }}>{flagEmoji(code)} {name}</Text>
-          <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={t("닫기")} style={styles.close}><Text color={INK} style={{ fontSize: 26, lineHeight: 30 }}>×</Text></Pressable>
+          <Text variant="title" color={INK} accessibilityRole="header" style={{ flex: 1, fontSize: 21, lineHeight: 29, letterSpacing: -0.7 }}>{name}</Text>
+          <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={t("닫기")} style={styles.close}><Ic name="close" size={19} /></Pressable>
         </View>
         {q.error && !d ? <ErrorState compact error={q.error} onRetry={q.reload} /> : !d ? <Skeleton height={240} /> : (
           <>
-            <Text variant="body" color={INK}>{continentLabel[continentOf(code)]} · {t("나라 {of}곳 가운데 레시피가 {rank}번째로 많아요", { of: d.ofCountries, rank: d.rank })}</Text>
+            <Text variant="caption" color={SUB}>{continentLabel[continentOf(code)]}, {t("나라 {of}곳 가운데 레시피가 {rank}번째로 많아요", { of: d.ofCountries, rank: d.rank })}</Text>
             <View style={styles.wrap}>
               {facts.map(([k, v, s]) => (
                 <View key={k} style={styles.fact} accessible accessibilityLabel={`${k} ${v}${s ? `, ${s}` : ""}`}>
-                  <Text variant="caption" color={SUB}>{k}</Text><Text variant="h2" color={INK}>{v}</Text>{s ? <Text variant="caption" color={SUB} style={{ fontSize: 12 }}>{s}</Text> : null}
+                  <Text variant="caption" color={SUB}>{k}</Text><Text variant="number">{v}</Text>{s ? <Text variant="caption" color={SUB} style={{ fontSize: 12 }}>{s}</Text> : null}
                 </View>
               ))}
             </View>
             {d.picks.length ? (
               <>
                 <Head>{t("대표 요리")}</Head>
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -16 }} contentContainerStyle={{ gap: 12, paddingHorizontal: 16 }}>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -18 }} contentContainerStyle={{ gap: 12, paddingHorizontal: 18 }}>
                   {d.picks.map((r) => (
                     <Pressable key={r.id} onPress={() => onDish(r)} accessibilityRole="button" accessibilityLabel={r.title} style={{ width: 136, gap: 4 }}>
-                      <Cover uri={r.coverUrl} category={r.category} dish={r} rounded={16} style={{ width: 136, height: 136 }} />
+                      <Cover uri={r.coverUrl} category={r.category} dish={r} rounded={15} style={{ width: 136, height: 136 }} />
                       <Text variant="bodyBold" color={INK} numberOfLines={2} style={{ fontSize: 15, lineHeight: 20 }}>{r.title}</Text>
                       <Text variant="caption" color={SUB}>{minutesLabel(r.minutes)}</Text>
                     </Pressable>
@@ -74,7 +74,7 @@ export function CountryCard({ code, region, filter, onRegion, onType, onDish, on
                 <Pressable key={x} onPress={() => onType(x)} accessibilityRole="button" accessibilityState={{ selected: filter.type === x }} accessibilityLabel={`${foodTypeLabel[x]} ${num(d.types[x]!)}`} style={[styles.bar, filter.type === x && styles.white]}>
                   <FoodIcon type={x} size={28} />
                   <Text variant="caption" color={INK} style={{ width: 104, fontFamily: fonts.bold }}>{foodTypeLabel[x]}</Text>
-                  <View style={styles.track}><View style={{ height: 10, borderRadius: 5, width: `${Math.max(2, (d.types[x]! / max) * 100)}%`, backgroundColor: FOOD_PIN[x].color }} /></View>
+                  <View style={styles.track}><View style={{ height: 10, borderRadius: 5, width: `${Math.max(2, (d.types[x]! / max) * 100)}%`, backgroundColor: "#f7be2b" }} /></View>
                   <Text variant="caption" color={INK} style={{ fontFamily: fonts.bold }}>{num(d.types[x]!)}</Text>
                 </Pressable>
               ))}
@@ -100,7 +100,7 @@ export function CountryCard({ code, region, filter, onRegion, onType, onDish, on
             {d.fastest || d.longest ? (
               <>
                 <Head>{t("가장 빠른 요리와 오래 걸리는 요리")}</Head>
-                {[["⚡", d.fastest] as const, ["🐢", d.longest] as const].map(([e, x]) => x ? (
+                {[["bolt", d.fastest] as const, ["clock", d.longest] as const].map(([e, x]) => x ? (
                   <Pressable key={e} onPress={() => router.push({ pathname: "/recipe/[id]", params: { id: String(x.id) } })} accessibilityRole="link" style={{ minHeight: 44, justifyContent: "center" }}><Text variant="bodyBold" color={INK} style={{ textDecorationLine: "underline" }}>{e} {x.title}</Text></Pressable>
                 ) : null)}
               </>
@@ -125,7 +125,7 @@ export function CountryCard({ code, region, filter, onRegion, onType, onDish, on
 }
 
 export function Tag({ label, dark, onPress }: { label: string; dark?: boolean; onPress?: () => void }) {
-  return <Pressable disabled={!onPress} onPress={onPress} accessibilityRole={onPress ? "button" : "text"} accessibilityState={onPress ? { selected: !!dark } : undefined} style={[styles.tag, onPress && { minHeight: 44 }, { backgroundColor: dark ? INK : "#fff" }]}><Text variant="caption" color={dark ? "#fff" : INK} style={{ fontFamily: fonts.bold }}>{label}</Text></Pressable>;
+  return <Pressable disabled={!onPress} onPress={onPress} accessibilityRole={onPress ? "button" : "text"} accessibilityState={onPress ? { selected: !!dark } : undefined} style={[styles.tag, onPress && styles.tagTap, { backgroundColor: dark ? "#fff5d9" : onPress ? "#fff" : "#f7f6f4" }, onPress && dark && { borderColor: "#f7be2b" }]}><Text variant="caption" color={INK}>{label}</Text></Pressable>;
 }
 
 function Dishes({ code, region, filter, onDish, onAll }: { code: string; region?: string; filter: MapFilter; onDish: (r: RecipeCard) => void; onAll: () => void }) {
@@ -137,14 +137,14 @@ function Dishes({ code, region, filter, onDish, onAll }: { code: string; region?
     try { const p = await api.worldMap.recipes(code, { ...filter, region, page: page + 1, size: 20 }); setMore((m) => [...m, ...p.items]); setPage(page + 1); } catch (e) { setErr(e); } finally { setBusy(false); }
   }
   return (
-    <View style={{ padding: 16, gap: 4 }}>
+    <View style={{ paddingHorizontal: 20, paddingVertical: 22, gap: 8 }}>
       <Text variant="h2">{region ? regionLabel(region) : countryName[code] ?? code} {q.data ? t("레시피 {n}개", { n: num(total) }) : ""}</Text>
       {region ? <TextButton label={t("나라 전체 보기")} onPress={onAll} /> : null}
       {q.error && !q.data ? <ErrorState compact error={q.error} onRetry={q.reload} /> : !q.data ? <Skeleton height={180} /> : items.map((r) => (
         <Pressable key={r.id} onPress={() => onDish(r)} accessibilityRole="button" style={styles.row}>
-          <Cover uri={r.coverUrl} category={r.category} dish={r} rounded={12} emojiSize={22} style={{ width: 56, height: 56 }} />
+          <Cover uri={r.coverUrl} category={r.category} dish={r} rounded={14} emojiSize={22} style={{ width: 56, height: 56 }} />
           <View style={{ flex: 1 }}><Text variant="bodyBold" numberOfLines={2}>{r.title}</Text>
-            <Text variant="caption" numberOfLines={1}>{[minutesLabel(r.minutes), t("재료 {n}가지", { n: r.totalIngredients }), r.region && regionLabel(r.region)].filter(Boolean).join(" · ")}</Text></View>
+            <Text variant="caption" numberOfLines={1}>{[minutesLabel(r.minutes), t("재료 {n}가지", { n: r.totalIngredients }), r.region && regionLabel(r.region)].filter(Boolean).join(", ")}</Text></View>
         </Pressable>
       ))}
       {err ? <ErrorState compact error={err} onRetry={() => void next()} /> : items.length < total ? <PrimaryButton loading={busy} label={t("더 보기 ({n}개 남음)", { n: num(total - items.length) })} onPress={() => void next()} /> : null}
@@ -153,14 +153,15 @@ function Dishes({ code, region, filter, onDish, onAll }: { code: string; region?
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: CREAM, padding: 16, gap: 10 },
+  card: { backgroundColor: CREAM, marginHorizontal: 20, borderWidth: 1, borderColor: "#eceae6", borderRadius: 22, padding: 18, gap: 10 },
   close: { width: 48, height: 48, alignItems: "center", justifyContent: "center", marginRight: -12 },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  fact: { flexBasis: "47%", flexGrow: 1, backgroundColor: "#fff", borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10 },
+  fact: { flexBasis: "47%", flexGrow: 1, backgroundColor: "#f7f6f4", borderRadius: 17, paddingHorizontal: 15, paddingVertical: 13 },
   bar: { minHeight: 46, flexDirection: "row", alignItems: "center", gap: 8, borderRadius: 12, paddingHorizontal: 4 },
-  white: { backgroundColor: "#fff" },
-  track: { flex: 1, height: 10, borderRadius: 5, backgroundColor: "#fff", overflow: "hidden" },
-  tag: { minHeight: 34, borderRadius: 999, paddingHorizontal: 13, justifyContent: "center" },
-  book: { minHeight: 48, flexDirection: "row", alignItems: "center", gap: 10, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8 },
-  row: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 8, minHeight: 64 },
+  white: { backgroundColor: "#f7f6f4" },
+  track: { flex: 1, height: 8, borderRadius: 4, backgroundColor: "#f7f6f4", overflow: "hidden" },
+  tag: { minHeight: 30, borderRadius: 10, paddingHorizontal: 11, justifyContent: "center" },
+  tagTap: { minHeight: 42, borderRadius: 14, borderWidth: 1, borderColor: "#eceae6", paddingHorizontal: 13 },
+  book: { minHeight: 48, flexDirection: "row", alignItems: "center", gap: 10, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 8 },
+  row: { flexDirection: "row", alignItems: "center", gap: 13, minHeight: 76, borderWidth: 1, borderColor: "#eceae6", borderRadius: 20, paddingVertical: 8, paddingLeft: 10, paddingRight: 16 },
 });

@@ -3,7 +3,6 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { t, type CookPhoto, type PuzzleTalk } from "@sotdam/shared";
-import { flagEmoji } from "@/features/CountryRegionSheet";
 import { api, errorMessage } from "@/lib/api";
 import { guestKey } from "@/lib/play";
 import { requireLogin, useUser } from "@/lib/session";
@@ -20,9 +19,9 @@ export function PlayMore() {
   return (
     <View style={{ gap: 8, marginTop: 12 }}>
       <Text variant="h2" accessibilityRole="header">{t("더 놀기")}</Text>
-      {x.past ? <SecondaryButton label={`📅 ${t("지난 문제")}`} onPress={() => router.push("/play-past")} /> : null}
-      {x.week ? <SecondaryButton label={`🥘 ${t("이번 주 한 솥")}`} onPress={() => router.push("/play-week")} /> : null}
-      {x.scramble ? <SecondaryButton label={`🔀 ${t("뒤죽박죽 조리법")}`} onPress={() => router.push("/play-scramble")} /> : null}
+      {x.past ? <SecondaryButton icon="calendar-outline" label={t("지난 문제")} onPress={() => router.push("/play-past")} /> : null}
+      {x.week ? <SecondaryButton icon="restaurant-outline" label={t("이번 주 한 솥")} onPress={() => router.push("/play-week")} /> : null}
+      {x.scramble ? <SecondaryButton icon="swap-horizontal" label={t("뒤죽박죽 조리법")} onPress={() => router.push("/play-scramble")} /> : null}
     </View>
   );
 }
@@ -80,7 +79,7 @@ export function CookPhotos({ items, showDish = true }: { items: CookPhoto[]; sho
       {items.map((x) => (
         <Pressable key={x.cook.id} style={styles.cell} onPress={() => router.push({ pathname: "/recipe/[id]", params: { id: String(x.recipeId) } })} accessibilityRole="button" accessibilityLabel={t("{name} 완성 사진", { name: x.recipeTitle })}>
           <Image source={x.cook.photoUrl} style={styles.photo} contentFit="cover" />
-          {showDish ? <Text variant="bodyBold" numberOfLines={1}>{flagEmoji(x.country)} {x.recipeTitle}</Text> : null}
+          {showDish ? <Text variant="bodyBold" numberOfLines={1}>{x.recipeTitle}</Text> : null}
           {x.cook.comment ? <Text variant="caption" numberOfLines={2}>{x.cook.comment}</Text> : null}
           <Text variant="caption" color={p.muted}>{x.cook.user.displayName}</Text>
         </Pressable>

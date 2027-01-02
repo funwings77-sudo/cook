@@ -91,7 +91,7 @@ export function UnlockSheet({ target, visible, onClose, onUnlocked }: { target: 
             ) : null}
             {showBuyOne ? (
               <SecondaryButton
-                label={isRecipe ? t("이 레시피만 사기 · {price}", { price: won(target.priceKrw!) }) : t("이 클래스만 사기 · {price}", { price: won(target.priceKrw!) })}
+                label={isRecipe ? t("이 레시피만 사기, {price}", { price: won(target.priceKrw!) }) : t("이 클래스만 사기, {price}", { price: won(target.priceKrw!) })}
                 onPress={() => requireLogin(isRecipe ? t("레시피를 사려면 로그인이 필요해요.") : t("클래스를 사려면 로그인이 필요해요.")) && setStep("confirm")}
               />
             ) : target.canBuyOne && !target.includedInMaster && target.kind === "CLASS" ? (

@@ -13,6 +13,7 @@ import { EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/stat
 import { RecipeCardView } from "@/components/RecipeCard";
 import { ActionError, useAction, useToast } from "@/components/v3ui";
 import { TopBar } from "@/components/TopBar";
+import { Glyph } from "@/components/Icons";
 
 export function CollectionDetail({ id }: { id: number }) {
   const { user, ready } = useAuth();
@@ -54,7 +55,7 @@ export function CollectionDetail({ id }: { id: number }) {
             ) : (
               <div className="mt-3 flex items-end justify-between gap-3">
                 <div>
-                  <h1 className="pt-2 text-[30px] font-extrabold leading-tight tracking-[-0.03em]"><span aria-hidden className="mr-1">{box.emoji || "📦"}</span>{box.name}</h1>
+                  <h1 className="pt-2 text-[30px] font-extrabold leading-tight tracking-[-0.03em]"><span aria-hidden className="mr-1">{box.emoji || <Glyph e="📦" size={20} />}</span>{box.name}</h1>
                   <p className="text-muted">{t("{n}개 담겨 있어요", { n: box.count })}</p>
                 </div>
                 <div className="flex gap-1">

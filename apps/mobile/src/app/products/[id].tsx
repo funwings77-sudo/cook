@@ -16,6 +16,7 @@ import { Field } from "@/ui/Field";
 import { Screen, Section } from "@/ui/Screen";
 import { Sheet } from "@/ui/Sheet";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
+import { StarRow } from "@/ui/Icon";
 import { Text } from "@/ui/Text";
 import { glass, radius, usePalette } from "@/ui/theme";
 import { CouponChips, PhotoField, RatingPicker, Stars, TesterBadge } from "@/ui/V4";
@@ -62,7 +63,7 @@ export default function ProductScreen() {
       footer={
         x.stock > 0 ? (
           <PrimaryButton
-            label={added ? t("담았어요 · 장바구니 보기") : t("장바구니에 담기")}
+            label={added ? t("담았어요, 장바구니 보기") : t("장바구니에 담기")}
             onPress={() => {
               if (added) return router.push("/cart");
               addToCart(x);
@@ -80,7 +81,7 @@ export default function ProductScreen() {
       <CouponChips productId={x.id} />
       {x.netGrams || x.ingredientsText || x.allergens?.length ? (
         <View style={[styles.card, glass(p)]}>
-          {x.netGrams ? <Text variant="body">{t("내용량 {n}g", { n: x.netGrams })}{x.unitPricePer100gKrw ? ` · ${t("100g당 {amount}", { amount: won(x.unitPricePer100gKrw) })}` : ""}</Text> : null}
+          {x.netGrams ? <Text variant="body">{t("내용량 {n}g", { n: x.netGrams })}{x.unitPricePer100gKrw ? `, ${t("100g당 {amount}", { amount: won(x.unitPricePer100gKrw) })}` : ""}</Text> : null}
           {x.ingredientsText ? (
             <Text variant="caption" color={p.muted}>
               {t("원재료: {text}", { text: x.ingredientsText })}
@@ -125,15 +126,10 @@ function ReviewRow({ r }: { r: ProductReview }) {
   return (
     <View style={[styles.card, glass(p)]}>
       <View style={styles.row}>
-        <Text variant="caption" color="#b86a00">
-          {"★".repeat(r.rating)}
-          <Text variant="caption" color={p.line}>
-            {"★".repeat(5 - r.rating)}
-          </Text>
-        </Text>
+        <StarRow n={r.rating} />
         {r.tester ? <TesterBadge /> : null}
         <Text variant="caption" color={p.muted} style={{ marginLeft: "auto" }}>
-          {r.user.displayName} · {new Date(r.createdAt).toLocaleDateString(intlLocale())}
+          {r.user.displayName}, {new Date(r.createdAt).toLocaleDateString(intlLocale())}
         </Text>
       </View>
       {r.photoUrl ? <Cover uri={r.photoUrl} style={{ width: "100%", aspectRatio: 1.6 }} rounded={radius.small} /> : null}

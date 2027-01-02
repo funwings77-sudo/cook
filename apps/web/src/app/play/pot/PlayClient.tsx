@@ -3,18 +3,18 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ApiClientError, cluesSeen, puzzleShareText, puzzleWord, t, type PuzzleState } from "@sotdam/shared";
+import { ApiClientError, cluesSeen, ingredientIcon, puzzleShareText, puzzleWord, t, type PuzzleState } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { errorMessage } from "@/lib/errors";
-import { country, flag } from "@/lib/format";
+import { country } from "@/lib/format";
 import { useAsync } from "@/lib/hooks";
 import { guestKey, rememberPlayed } from "@/lib/play";
 import { Cover } from "@/components/Cover";
 import { Screen } from "@/components/ui";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { PageHead } from "@/components/v3ui";
-import { Pot } from "@/components/play/Pot";
+import { Ic } from "@/components/Icons";
 import { PlayMore } from "@/components/play/PlayMore";
 import { PotTalk } from "@/components/play/PotTalk";
 import { Tray } from "@/components/play/Tray";
@@ -75,54 +75,52 @@ export function PlayClient({ initial, past }: { initial?: PuzzleState; past?: st
   const r = s?.answer?.recipe;
   return (
     <Screen>
-      <PageHead title={past ? t("지난 문제") : t("오늘의 한 솥")} soft={past ? dateText(past) : undefined} strong={end ? t("오늘의 요리를 알아봤어요") : t("어떤 요리일까요?")} back="/play" sub={end ? undefined : easy ? t("재료를 보고 어떤 요리인지 골라 보세요.") : t("재료를 적게 보고 맞힐수록 점수가 높아요.")} />
+      <PageHead right={s && !end ? <span role="img" aria-label={t("기회 {n}번", { n: s.triesLeft })} className="flex w-full items-center justify-end gap-1 text-[#e5482d]">{Array.from({ length: s.triesLeft }, (_, i) => <Ic key={i} name="heartFill" size={s.triesLeft > 3 ? 11 : 15} exact />)}</span> : undefined} title={past ? t("지난 문제") : t("오늘의 한 솥")} soft={past ? dateText(past) : undefined} strong={end ? t("오늘의 요리를 알아봤어요") : t("어떤 요리일까요?")} back="/play" sub={end ? undefined : easy ? t("재료를 보고 어떤 요리인지 골라 보세요.") : t("재료를 적게 보고 맞힐수록 점수가 높아요.")} />
       {!s && q.loading ? <Skeleton className="mt-5 h-[520px] rounded-[24px]" /> : !s && q.error ? <div className="mt-5"><ErrorState error={q.error} onRetry={q.reload} /></div>
         : !s ? <div className="mt-5"><EmptyState emoji="🍲" title={t("오늘 문제를 준비하고 있어요")} body={t("내일 다시 들러 주세요.")} /></div> : (
         <>
-          <section aria-label={t("문제")} className="mt-5 rounded-[24px] bg-[#1d1715] p-5 text-white">
-            <p className="flex items-center justify-between gap-2 text-[15px] font-bold">
-              <span>{s.easy ? (s.state === "WON" ? t("재료 {n}개 보고 맞혔어요", { n: cluesSeen(s) }) : end ? t("재료 {n}개 보고 정답을 확인했어요", { n: cluesSeen(s) }) : t("재료 {n}개를 보고 있어요", { n: s.clues.length })) : s.state === "LOST" ? t("0점") : end ? t("{n}점", { n: s.score }) : t("지금 맞히면 {n}점", { n: s.score })}</span>
-              {!end && <span className="text-[#ffd23f]">{t("기회 {n}번", { n: s.triesLeft })}</span>}
-            </p>
-            <ul aria-label={t("재료")} className="mt-4 flex min-h-[88px] flex-wrap content-start justify-center gap-2">
-              {s.clues.map((c) => <li key={c} className="anim-fade rounded-full bg-white px-4 py-2 text-[17px] font-bold text-[#1d1715]">{puzzleWord(s, c)}</li>)}
-              {Array.from({ length: s.total - s.clues.length }, (_, i) => <li key={`q${i}`} aria-hidden className="rounded-full border border-dashed border-white/50 px-4 py-2 text-[17px] font-bold text-white/70">?</li>)}
-            </ul>
-            <Pot className="mx-auto mt-2 h-auto w-[220px]" />
+          <section aria-label={t("문제")} className="mt-[18px]">
             {!end && (
               <>
-                <div className="mt-4 grid grid-cols-2 gap-2">
+                <ul aria-label={t("재료")} className="grid grid-cols-3 gap-2">
+                  {s.clues.map((c) => <li key={c} className="anim-fade flex min-h-[100px] flex-col items-center justify-center gap-[7px] rounded-[20px] bg-sd-brand-weak px-1.5 py-2 text-center text-[16px] font-semibold leading-[21px]"><Ic name={ingredientIcon(c)} size={28} exact />{puzzleWord(s, c)}</li>)}
+                  {Array.from({ length: s.total - s.clues.length }, (_, i) => <li key={`q${i}`} aria-hidden className="flex min-h-[100px] items-center justify-center rounded-[20px] bg-stone text-[#a19d94]"><Ic name="question" size={24} exact /></li>)}
+                </ul>
+                {s.clues.length < s.total && (
+                  <button type="button" onClick={hint} disabled={busy} className="mt-2.5 h-12 w-full text-[15px] font-semibold">{easy ? t("재료 하나 더 보기") : t("재료 하나 더 보기 (15점 줄어요)")}</button>
+                )}
+                <div className="mt-[18px] grid grid-cols-2 gap-2">
                   {s.options.map((o) => {
                     const no = s.wrong.includes(o);
                     return (
                       <button key={o} type="button" disabled={no || busy} onClick={() => guess(o)} aria-label={no ? t("{name}, 아니에요", { name: puzzleWord(s, o) }) : undefined}
-                        className={`min-h-14 rounded-[16px] px-2 text-[17px] font-bold ${no ? "border border-white/25 text-white/60 line-through" : "bg-[#3a302c] text-white"}`}>{puzzleWord(s, o)}</button>
+                        className={`sd-press min-h-[62px] rounded-[18px] border border-line px-2 text-[16px] font-semibold ${no ? "bg-stone text-muted line-through" : "bg-white"}`}>{puzzleWord(s, o)}</button>
                     );
                   })}
                 </div>
-                {s.clues.length < s.total && (
-                  <button type="button" onClick={hint} disabled={busy} className="mt-3 min-h-14 w-full rounded-full bg-[#ffd23f] px-5 text-[17px] font-extrabold text-[#1d1715]">{easy ? t("재료 하나 더 보기") : t("재료 하나 더 보기 (15점 줄어요)")}</button>
-                )}
               </>
             )}
+            <p className="mt-3 flex min-h-[54px] items-center justify-center gap-2 rounded-[17px] bg-sd-brand-weak px-4 text-center text-[16px] font-semibold">
+              {s.easy ? (s.state === "WON" ? t("재료 {n}개 보고 맞혔어요", { n: cluesSeen(s) }) : end ? t("재료 {n}개 보고 정답을 확인했어요", { n: cluesSeen(s) }) : t("재료 {n}개를 보고 있어요", { n: s.clues.length })) : s.state === "LOST" ? t("0점") : end ? t("{n}점", { n: s.score }) : t("지금 맞히면 {n}점", { n: s.score })}
+            </p>
             <p role="status" className="mt-3 min-h-6 text-center text-[15px] font-semibold">{msg}</p>
           </section>
 
           {end && s.answer && (
             <section aria-labelledby="pot-answer" className="mt-5">
               {r && <span className="mx-auto block aspect-[4/3] max-h-[34vh] max-w-full overflow-hidden rounded-[24px]"><Cover src={r.coverUrl} className="w-full" alt={s.answer.name} category={r.category} dish={r} iconSize={56} eager /></span>}
-              <p className="mt-4 text-[15px] font-bold text-muted"><span aria-hidden>{flag(s.answer.country)}</span> {country(s.answer.country)}</p>
-              <h2 id="pot-answer" ref={answerRef} tabIndex={-1} className="dish-title text-[28px] outline-none">{s.answer.name}</h2>
-              <p className="mt-2 text-[17px] leading-relaxed">{s.answer.story}</p>
+              <p className="mt-4 text-[15px] text-muted">{country(s.answer.country)}</p>
+              <h2 id="pot-answer" ref={answerRef} tabIndex={-1} className="mt-0.5 text-[25px] font-semibold leading-[34px] tracking-[-0.9px] outline-none">{s.answer.name}</h2>
+              <p className="mt-2 text-[16px] leading-[25px]">{s.answer.story}</p>
               {r && (
                 <>
-                  <button type="button" onClick={() => cook(r.slug)} className="sd-press mt-5 min-h-16 w-full rounded-full bg-sd-brand-solid px-6 text-[19px] font-extrabold text-sd-fg-on-brand">{t("이 요리 만들기")}</button>
-                  {r.source && <p className="mt-3 text-[13px] text-muted">{t("레시피 출처: {name}", { name: r.source.name })} · {r.source.license}{r.source.url && <> · <a href={r.source.url} target="_blank" rel="noopener noreferrer" className="underline">{t("원문 보기")}</a></>}</p>}
+                  <button type="button" onClick={() => cook(r.slug)} className="sd-press mt-5 h-[54px] w-full rounded-[17px] bg-sd-brand-solid px-6 text-[17px] font-semibold text-sd-fg-on-brand">{t("이 요리 만들기")}</button>
+                  {r.source && <p className="mt-3 text-[13px] text-muted">{t("레시피 출처: {name}", { name: r.source.name })}, {r.source.license}{r.source.url && <>, <a href={r.source.url} target="_blank" rel="noopener noreferrer" className="underline">{t("원문 보기")}</a></>}</p>}
                 </>
               )}
               <div className="mt-4 grid grid-cols-2 gap-2">
-                <button type="button" onClick={share} className="min-h-12 rounded-full border border-line px-4 text-[16px] font-bold">{t("결과 공유")}</button>
-                <Link href="/me/passport" className="flex min-h-12 items-center justify-center rounded-full border border-line px-4 text-[16px] font-bold">{t("내 여권 보기")}</Link>
+                <button type="button" onClick={share} className="h-[54px] rounded-[17px] border border-line px-4 text-[16px] font-semibold">{t("결과 공유")}</button>
+                <Link href="/me/passport" className="flex min-h-[54px] items-center justify-center rounded-[17px] border border-line px-4 text-center text-[16px] font-semibold">{t("내 여권 보기")}</Link>
               </div>
               <p role="status" className="mt-2 min-h-5 text-center text-[14px] text-muted">{shared}</p>
               {!past && <p className="mt-2 text-center text-[15px] text-muted">{t("다음 문제는 밤 12시에 나와요(한국 시간).")}</p>}
@@ -130,7 +128,7 @@ export function PlayClient({ initial, past }: { initial?: PuzzleState; past?: st
             </section>
           )}
           {end && tray.data && <div className="mt-6"><Tray tray={tray.data.tray} /></div>}
-          {end && <Link href="/play" className="mt-3 flex min-h-14 items-center justify-center rounded-full border border-line px-5 text-[17px] font-bold">{t("다른 놀이 하나 더")}</Link>}
+          {end && <Link href="/play" className="mt-3 flex min-h-[54px] items-center justify-center rounded-[17px] border border-line px-5 text-[16px] font-semibold">{t("다른 놀이 하나 더")}</Link>}
           {end && <PlayMore />}
         </>
       )}

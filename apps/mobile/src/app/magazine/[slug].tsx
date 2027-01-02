@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { t } from "@sotdam/shared";
 import { api, errorKind } from "@/lib/api";
 import { visibleCards } from "@/lib/recipes";

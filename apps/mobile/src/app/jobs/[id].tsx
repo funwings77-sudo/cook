@@ -34,7 +34,7 @@ export default function JobDetail() {
     <Screen
       back
       title={t("공고")}
-      headline={{ soft: `${j.studio.name} · ${regionLabel(j.region)}`, strong: j.title }}
+      headline={{ soft: `${j.studio.name}, ${regionLabel(j.region)}`, strong: j.title }}
       footer={
         applied ? (
           <SecondaryButton label={t("내 지원 보기")} icon="checkmark" onPress={() => router.push("/jobs/applications")} />
@@ -57,7 +57,7 @@ export default function JobDetail() {
         <Section title={t("이런 분을 찾아요")}>
           {j.requirements.map((r) => (
             <Text key={r} variant="body">
-              · {r}
+              {r}
             </Text>
           ))}
         </Section>
@@ -66,7 +66,7 @@ export default function JobDetail() {
         <Section title={t("함께하면")}>
           {j.benefits.map((r) => (
             <Text key={r} variant="body">
-              · {r}
+              {r}
             </Text>
           ))}
         </Section>

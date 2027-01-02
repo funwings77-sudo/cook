@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Linking, Pressable, Share, StyleSheet, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { t } from "@sotdam/shared";
 import { API_URL } from "@/lib/config";
 import { haptic } from "@/lib/haptics";
@@ -92,7 +92,7 @@ export function ShareSheet({ visible, onClose, url, title, text }: { visible: bo
 const styles = StyleSheet.create({
   grid: { flexDirection: "row", flexWrap: "wrap", rowGap: 16 },
   item: { width: "33.33%", alignItems: "center", gap: 8, minHeight: 48 },
-  circle: { width: 56, height: 56, borderRadius: 28, alignItems: "center", justifyContent: "center", borderWidth: StyleSheet.hairlineWidth },
+  circle: { width: 56, height: 56, borderRadius: 18, alignItems: "center", justifyContent: "center", borderWidth: StyleSheet.hairlineWidth },
   copyRow: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 24, borderWidth: 1, borderRadius: 16, paddingLeft: 16, padding: 6 },
   copyBtn: { flexDirection: "row", alignItems: "center", gap: 4, height: 48, borderRadius: 24, paddingHorizontal: 16 },
 });

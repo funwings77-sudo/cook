@@ -47,12 +47,12 @@ export default function IngredientGuide() {
           <Pill key={d} label={dietLabel[d]} strong />
         ))}
         {i.allergens.map((a) => (
-          <Pill key={a} label={`${t("알레르기")} · ${allergenLabel[a]}`} />
+          <Pill key={a} label={`${t("알레르기")}, ${allergenLabel[a]}`} />
         ))}
       </View>
       {i.seasonMonths.length ? (
         <Text variant="body">
-          {t("제철 {months}월", { months: i.seasonMonths.join("·") })}{i.pricePer100gKrw ? ` · ${t("100g에 {amount} 쯤(추정)", { amount: won(i.pricePer100gKrw) })}` : ""}
+          {t("제철 {months}월", { months: i.seasonMonths.join("·") })}{i.pricePer100gKrw ? `, ${t("100g에 {amount} 쯤(추정)", { amount: won(i.pricePer100gKrw) })}` : ""}
         </Text>
       ) : null}
       <SecondaryButton
@@ -75,7 +75,7 @@ export default function IngredientGuide() {
         <Section title={t("보관")}>
           {i.storage.map((line) => (
             <Text key={line} variant="body">
-              · {line}
+              {line}
             </Text>
           ))}
         </Section>
@@ -138,13 +138,13 @@ export default function IngredientGuide() {
                       {x.title}
                     </Text>
                     <Text variant="caption" color={p.muted}>
-                      {x.seller.displayName} · {won(x.priceKrw)}
-                      {x.netGrams ? ` · ${x.netGrams}g` : ""}
+                      {x.seller.displayName}, {won(x.priceKrw)}
+                      {x.netGrams ? `, ${x.netGrams}g` : ""}
                     </Text>
                     {x.unitPricePer100gKrw ? (
                       <Text variant="caption" color={x.unitPricePer100gKrw === cheapest ? p.text : p.muted}>
                         {t("100g에 {amount}", { amount: won(x.unitPricePer100gKrw) })}
-                        {x.unitPricePer100gKrw === cheapest && products.length > 1 ? ` · ${t("가장 싸요")}` : ""}
+                        {x.unitPricePer100gKrw === cheapest && products.length > 1 ? `, ${t("가장 싸요")}` : ""}
                       </Text>
                     ) : null}
                   </View>
@@ -171,7 +171,7 @@ export default function IngredientGuide() {
 
       {aliases.length ? (
         <Text variant="caption" color={p.muted}>
-          {t("다른 나라 이름:")} {aliases.map(([k, v]) => `${langLabel[k] ?? k} ${v[0]}`).join(" · ")}
+          {t("다른 나라 이름:")} {aliases.map(([k, v]) => `${langLabel[k] ?? k} ${v[0]}`).join(", ")}
         </Text>
       ) : null}
       <Text variant="caption" color={p.muted}>

@@ -49,13 +49,13 @@ export function SnsLogin({ next, over14 = false }: { next: string; over14?: bool
   }, []);
   if (!list || list.length === 0) return null;
   return (
-    <section aria-label={t("간편 로그인")} className="mt-8">
-      <div className="flex items-center gap-3 text-t3 text-sd-fg-muted">
+    <section aria-label={t("간편 로그인")} className="mt-3">
+      <div className="flex items-center gap-3 text-[14px] text-muted">
         <span className="h-px flex-1 bg-sd-stroke" />
         {t("간편 로그인")}
         <span className="h-px flex-1 bg-sd-stroke" />
       </div>
-      <div className="mt-4 space-y-2.5">
+      <div className="mt-[9px] space-y-[9px]">
         {list.filter((p) => PROVIDERS[p]).map((p) => (
           <button
             key={p}
@@ -64,7 +64,7 @@ export function SnsLogin({ next, over14 = false }: { next: string; over14?: bool
             onClick={() => { setBusy(p); setFailed(false); startOAuth(p, next, over14).catch(() => { setBusy(null); setFailed(true); }); }}
             className={buttonCls("neutralOutline", "large", "sd-press w-full gap-3")}
           >
-            <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-full border border-sd-stroke bg-sd-neutral-weak text-[15px] font-extrabold text-sd-fg">
+            <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-[9px] bg-sd-neutral-weak text-[15px] font-extrabold text-sd-fg">
               {PROVIDERS[p].letter}
             </span>
             {busy === p ? t("이동하는 중…") : PROVIDERS[p].label()}

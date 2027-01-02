@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { st } = await serverI18n();
   try {
     const j = await serverApi.jobs.get(Number(id));
-    return { title: `${j.title} · ${j.studio.name}`, description: j.description.slice(0, 120) };
+    return { title: `${j.title}, ${j.studio.name}`, description: j.description.slice(0, 120) };
   } catch {
     return { title: st(tk("채용 공고")) };
   }

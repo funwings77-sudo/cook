@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { AccessibilityInfo, Linking, Pressable, Share, StyleSheet, useWindowDimensions, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { ApiClientError, cluesSeen, countryName, puzzleShareText, puzzleWord, t, type PuzzleState } from "@sotdam/shared";
-import { flagEmoji } from "@/features/CountryRegionSheet";
 import { Clue, POT } from "@/features/play/PotCard";
 import { PlayMore, PotTalk } from "@/features/play/PlayMore";
 import { Tray } from "@/features/play/Tray";
@@ -18,6 +17,7 @@ import { Screen } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { usePalette } from "@/ui/theme";
+import { Ic } from "@/ui/Icon";
 
 const SHARE_URL = "https://sotdam.vercel.app/play/pot";
 
@@ -90,14 +90,14 @@ export default function PlayPot() {
         <>
           <View style={styles.pot}>
             <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-              <Text variant="bodyBold" color={POT.white}>{s.easy ? (s.state === "WON" ? t("재료 {n}개 보고 맞혔어요", { n: cluesSeen(s) }) : end ? t("재료 {n}개 보고 정답을 확인했어요", { n: cluesSeen(s) }) : t("재료 {n}개를 보고 있어요", { n: s.clues.length })) : s.state === "LOST" ? t("0점") : end ? t("{n}점", { n: s.score }) : t("지금 맞히면 {n}점", { n: s.score })}</Text>
-              {!end ? <Text variant="bodyBold" color={POT.egg}>{t("기회 {n}번", { n: s.triesLeft })}</Text> : null}
+              <Text variant="bodyBold">{s.easy ? (s.state === "WON" ? t("재료 {n}개 보고 맞혔어요", { n: cluesSeen(s) }) : end ? t("재료 {n}개 보고 정답을 확인했어요", { n: cluesSeen(s) }) : t("재료 {n}개를 보고 있어요", { n: s.clues.length })) : s.state === "LOST" ? t("0점") : end ? t("{n}점", { n: s.score }) : t("지금 맞히면 {n}점", { n: s.score })}</Text>
+              {!end ? <Text variant="body" color={p.gold}>{t("기회 {n}번", { n: s.triesLeft })}</Text> : null}
             </View>
             <View style={styles.clues} accessible accessibilityLabel={`${t("재료")}: ${s.clues.map((c) => puzzleWord(s, c)).join(", ")}`}>
               {s.clues.map((c) => <Clue key={c} label={puzzleWord(s, c)} />)}
               {Array.from({ length: s.total - s.clues.length }, (_, i) => <Clue key={`q${i}`} />)}
             </View>
-            <Text center style={{ fontSize: 64, lineHeight: 78 }}>🍲</Text>
+            <Ic name="pot" size={56} style={{ alignSelf: "center" }} />
             {!end ? (
               <>
                 <View style={styles.options}>
@@ -106,30 +106,30 @@ export default function PlayPot() {
                     return (
                       <Pressable key={o} disabled={no || busy} onPress={() => guess(o)} accessibilityRole="button" accessibilityLabel={no ? t("{name}, 아니에요", { name: puzzleWord(s, o) }) : puzzleWord(s, o)} accessibilityState={{ disabled: no }}
                         style={({ pressed }) => [styles.option, no ? styles.wrong : { backgroundColor: POT.option }, pressed && { opacity: 0.8 }]}>
-                        <Text variant="bodyBold" center color={no ? "rgba(255,255,255,0.6)" : POT.white} style={no ? { textDecorationLine: "line-through" } : undefined}>{puzzleWord(s, o)}</Text>
+                        <Text variant="bodyBold" center color={no ? "#a19d94" : p.text} style={no ? { textDecorationLine: "line-through" } : undefined}>{puzzleWord(s, o)}</Text>
                       </Pressable>
                     );
                   })}
                 </View>
                 {s.clues.length < s.total ? (
                   <Pressable onPress={hint} disabled={busy} accessibilityRole="button" style={({ pressed }) => [styles.hint, { opacity: pressed ? 0.85 : 1 }]}>
-                    <Text variant="bodyBold" color={POT.bg}>{s.easy ? t("재료 하나 더 보기") : t("재료 하나 더 보기 (15점 줄어요)")}</Text>
+                    <Text variant="bodyBold" >{s.easy ? t("재료 하나 더 보기") : t("재료 하나 더 보기 (15점 줄어요)")}</Text>
                   </Pressable>
                 ) : null}
               </>
             ) : null}
-            {msg ? <Text variant="bodyBold" center color={POT.white}>{msg}</Text> : null}
+            {msg ? <Text variant="bodyBold" center>{msg}</Text> : null}
           </View>
 
           {end && s.answer ? (
             <View style={{ gap: 12 }}>
               {r ? <Cover uri={r.coverUrl} category={r.category} style={[styles.photo, { maxWidth: Math.round(height * 0.45) }]} rounded={24} /> : null}
-              <Text variant="bodyBold" color={p.muted}>{flagEmoji(s.answer.country)} {countryName[s.answer.country] ?? s.answer.country}</Text>
+              <Text variant="bodyBold" color={p.muted}>{countryName[s.answer.country] ?? s.answer.country}</Text>
               <Text variant="title" accessibilityRole="header">{s.answer.name}</Text>
               <Text variant="body">{s.answer.story}</Text>
               {r ? <PrimaryButton large label={t("이 요리 만들기")} onPress={cook} /> : null}
               {r?.source ? (
-                <Text variant="caption" color={p.muted}>{t("레시피 출처: {name}", { name: r.source.name })} · {r.source.license}</Text>
+                <Text variant="caption" color={p.muted}>{t("레시피 출처: {name}", { name: r.source.name })}, {r.source.license}</Text>
               ) : null}
               {r?.source?.url ? <TextButton label={t("원문 보기")} onPress={() => void Linking.openURL(r.source!.url!).catch(() => undefined)} /> : null}
               <View style={{ flexDirection: "row", gap: 8 }}>
@@ -150,11 +150,11 @@ export default function PlayPot() {
 }
 
 const styles = StyleSheet.create({
-  pot: { backgroundColor: POT.bg, borderRadius: 24, padding: 18, gap: 14 },
+  pot: { backgroundColor: POT.bg, borderRadius: 22, padding: 18, gap: 14 },
   clues: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 8, minHeight: 84 },
   options: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  option: { flexBasis: "47%", flexGrow: 1, minHeight: 56, borderRadius: 16, alignItems: "center", justifyContent: "center", paddingHorizontal: 8 },
-  wrong: { borderWidth: 1, borderColor: "rgba(255,255,255,0.25)" },
-  hint: { minHeight: 56, borderRadius: 28, backgroundColor: POT.egg, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
+  option: { flexBasis: "47%", flexGrow: 1, minHeight: 56, borderRadius: 17, borderWidth: 1, borderColor: "#eceae6", alignItems: "center", justifyContent: "center", paddingHorizontal: 8 },
+  wrong: { backgroundColor: "transparent" },
+  hint: { minHeight: 54, borderRadius: 17, backgroundColor: POT.egg, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   photo: { width: "100%", aspectRatio: 4 / 3, alignSelf: "center" },
 });

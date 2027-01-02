@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { ScrollView, StyleSheet, Switch, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
+import { Switch } from "@/ui/Switch";
 import type { PantryEntry, PantryZone } from "@sotdam/shared";
 import { t, tk } from "@sotdam/shared";
 import { haptic } from "@/lib/haptics";
@@ -174,7 +175,7 @@ export function OptionsSheet({
         {o.exclude.length ? (
           <View style={styles.wrap}>
             {o.exclude.map((n) => (
-              <Chip key={n} label={`${n} ✕`} selected onPress={() => setO({ ...o, exclude: o.exclude.filter((x) => x !== n) })} />
+              <Chip key={n} label={n} trailing="close" soft selected onPress={() => setO({ ...o, exclude: o.exclude.filter((x) => x !== n) })} />
             ))}
           </View>
         ) : null}
@@ -220,7 +221,7 @@ export function SwitchRow({ label, sub, value, onChange }: { label: string; sub?
           </Text>
         ) : null}
       </View>
-      <Switch value={value} onValueChange={onChange} accessibilityLabel={label} trackColor={{ true: p.gold, false: p.divider }} />
+      <Switch value={value} onValueChange={onChange} accessibilityLabel={label} />
     </View>
   );
 }

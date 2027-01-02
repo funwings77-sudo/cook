@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { IngredientInfo, PriceCompare } from "@sotdam/shared";
-import { ingredientName, nutritionSourceLabel, t, won } from "@sotdam/shared";
+import { ingredientIcon, ingredientName, nutritionSourceLabel, t, won } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAsync } from "@/lib/hooks";
 import { allergenLabel, dietLabel, ingredientGroupLabel, langLabel } from "@/lib/labels";
@@ -13,6 +13,7 @@ import { EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { EstimateTag } from "@/components/v3ui";
 import { errorKind } from "@/lib/errors";
 import { TopBar } from "@/components/TopBar";
+import { Ic } from "@/components/Icons";
 
 export function IngredientClient({ slug }: { slug: string }) {
   const q = useAsync(() => api.ingredients.get(slug), [slug]);
@@ -39,12 +40,13 @@ function Main({ i }: { i: IngredientInfo }) {
   const aliases = Object.entries(i.aliases ?? {}).filter(([, v]) => v?.length);
   return (
     <article>
-      <p className="text-[14px] font-semibold text-muted">{t("재료 사전")} · {ingredientGroupLabel[i.group] ?? i.group}</p>
-      <h1 className="font-serif text-[30px] font-bold leading-tight">{ingredientName(i)}</h1>
+      <span aria-hidden className="mb-4 flex h-16 w-16 items-center justify-center rounded-[20px] bg-sd-brand-weak"><Ic name={ingredientIcon(i.name)} size={28} exact /></span>
+      <p className="text-[14px] text-muted">{t("재료 사전")}, {ingredientGroupLabel[i.group] ?? i.group}</p>
+      <h1 className="text-[25px] font-semibold leading-[35px] tracking-[-0.9px]">{ingredientName(i)}</h1>
       {(i.diets.length > 0 || i.allergens.length > 0) && (
         <div className="mt-3 flex flex-wrap gap-2">
-          {i.diets.map((d) => <span key={d} className="rounded-full bg-tile-sage px-3 py-1 text-[13px] font-bold">{dietLabel[d]}</span>)}
-          {i.allergens.map((a) => <span key={a} className="rounded-full glass px-3 py-1 text-[13px] font-bold">{t("알레르기")} · {allergenLabel[a]}</span>)}
+          {i.diets.map((d) => <span key={d} className="flex h-[30px] items-center rounded-[10px] bg-sd-brand-weak px-[11px] text-[14px] font-medium">{dietLabel[d]}</span>)}
+          {i.allergens.map((a) => <span key={a} className="flex h-[30px] items-center rounded-[10px] bg-stone px-[11px] text-[14px] font-medium">{t("알레르기")}, {allergenLabel[a]}</span>)}
         </div>
       )}
 
@@ -56,23 +58,23 @@ function Main({ i }: { i: IngredientInfo }) {
         <ol className="space-y-3">
           {i.prep.map((step, n) => (
             <li key={n} className="flex gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-stone text-[14px] font-extrabold">{n + 1}</span>
-              <p className="flex-1 pt-0.5 text-[16px]">{step}</p>
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-sd-brand-weak text-[14px] font-semibold">{n + 1}</span>
+              <p className="flex-1 pt-0.5 text-[16px] leading-[25px]">{step}</p>
             </li>
           ))}
         </ol>
       ) : <p className="text-muted">{t("손질법을 준비하고 있어요.")}</p>}
 
       <SectionTitle>{t("보관하기")}</SectionTitle>
-      {i.storage.length ? <ul className="space-y-2">{i.storage.map((tip, n) => <li key={n} className="rounded-[14px] glass px-4 py-3 text-[15px]">{tip}</li>)}</ul>
+      {i.storage.length ? <ul className="space-y-2">{i.storage.map((tip, n) => <li key={n} className="rounded-[18px] bg-stone px-4 py-3.5 text-[15px] leading-[23px]">{tip}</li>)}</ul>
         : <p className="text-muted">{t("보관법을 준비하고 있어요.")}</p>}
 
       <SectionTitle>{t("없으면 이걸로")}</SectionTitle>
       {i.substitutes.length ? (
-        <ul className="divide-y divide-line rounded-[18px] glass">
+        <ul className="divide-y divide-line rounded-[20px] border border-line">
           {i.substitutes.map((s, n) => (
             <li key={n} className="px-4 py-3">
-              <p className="font-bold">{s.slug ? <Link href={`/ingredients/${encodeURIComponent(s.slug)}`} className="underline">{s.name}</Link> : s.name} <span className="ml-1 text-[14px] font-semibold text-muted">{s.ratio}</span></p>
+              <p className="text-[16px] font-semibold">{s.slug ? <Link href={`/ingredients/${encodeURIComponent(s.slug)}`} className="underline">{s.name}</Link> : s.name} <span className="ml-1 text-[14px] font-medium text-muted">{s.ratio}</span></p>
               {s.note && <p className="text-[14px] text-muted">{s.note}</p>}
             </li>
           ))}
@@ -91,7 +93,7 @@ function Main({ i }: { i: IngredientInfo }) {
         </>
       )}
       <p className="mt-8 text-[13px] text-muted">{t("출처: {source}", { source: nutritionSourceLabel(i.source) })}</p>
-      <Link href={`/search?q=${encodeURIComponent(i.name)}`} className="mt-4 inline-flex min-h-12 items-center rounded-[18px] bg-stone px-5 font-bold">{t("{name}(으)로 만드는 레시피 찾기", { name: ingredientName(i) })}</Link>
+      <Link href={`/search?q=${encodeURIComponent(i.name)}`} className="mt-4 flex min-h-[54px] items-center justify-center rounded-[17px] bg-sage px-5 text-center text-[16px] font-semibold">{t("{name}(으)로 만드는 레시피 찾기", { name: ingredientName(i) })}</Link>
     </article>
   );
 }
@@ -102,10 +104,10 @@ function SeasonStrip({ months }: { months: number[] }) {
     <div>
       <ol className="grid grid-cols-12 gap-1" aria-label={months.length ? t("제철: {months}월", { months: months.join(", ") }) : t("제철 정보 없음")}>
         {Array.from({ length: 12 }, (_, k) => k + 1).map((m) => (
-          <li key={m} className={`flex h-12 items-center justify-center rounded-[10px] text-[13px] font-bold ${months.includes(m) ? "bg-olive text-white" : "bg-stone text-muted"} ${m === now ? "ring-2 ring-fg" : ""}`}>{m}</li>
+          <li key={m} className={`flex h-11 items-center justify-center rounded-[10px] text-[13px] ${months.includes(m) ? "bg-sage font-semibold" : "bg-stone text-muted"} ${m === now ? "ring-[1.5px] ring-fg" : ""}`}>{m}</li>
         ))}
       </ol>
-      <p className="mt-2 text-[14px] text-muted">{months.length ? (months.includes(now) ? t("지금이 제철이에요.") : t("제철은 {months}월이에요.", { months: months.join("·") })) : t("언제나 구하기 쉬운 재료예요.")}</p>
+      <p className="mt-2 text-[14px] text-muted">{months.length ? (months.includes(now) ? t("지금이 제철이에요.") : t("제철은 {months}월이에요.", { months: months.join(", ") })) : t("언제나 구하기 쉬운 재료예요.")}</p>
     </div>
   );
 }
@@ -114,21 +116,21 @@ function Pane({ i }: { i: IngredientInfo }) {
   const cmp = useAsync(() => api.ingredients.compare(i.slug), [i.slug]);
   return (
     <div className="space-y-5">
-      <section className="rounded-[18px] glass p-5">
-        <h2 className="flex items-center gap-2 text-lg font-extrabold">{t("100g 영양")} <EstimateTag /></h2>
+      <section className="rounded-[22px] border border-line p-[18px]">
+        <h2 className="flex items-center gap-2 text-[17px] font-semibold leading-[25px] tracking-[-0.5px]">{t("100g 영양")} <EstimateTag /></h2>
         {i.per100g ? (
           <dl className="mt-3 grid grid-cols-[1fr_auto] gap-y-1 text-[15px]">
-            <dt className="text-muted">{t("열량")}</dt><dd className="font-bold">{i.per100g.kcal}kcal</dd>
-            <dt className="text-muted">{t("탄수화물")}</dt><dd className="font-bold">{i.per100g.carbs}g</dd>
-            <dt className="text-muted">{t("단백질")}</dt><dd className="font-bold">{i.per100g.protein}g</dd>
-            <dt className="text-muted">{t("지방")}</dt><dd className="font-bold">{i.per100g.fat}g</dd>
-            <dt className="text-muted">{t("나트륨")}</dt><dd className="font-bold">{i.per100g.sodiumMg}mg</dd>
+            <dt className="text-muted">{t("열량")}</dt><dd className="font-semibold">{i.per100g.kcal}kcal</dd>
+            <dt className="text-muted">{t("탄수화물")}</dt><dd className="font-semibold">{i.per100g.carbs}g</dd>
+            <dt className="text-muted">{t("단백질")}</dt><dd className="font-semibold">{i.per100g.protein}g</dd>
+            <dt className="text-muted">{t("지방")}</dt><dd className="font-semibold">{i.per100g.fat}g</dd>
+            <dt className="text-muted">{t("나트륨")}</dt><dd className="font-semibold">{i.per100g.sodiumMg}mg</dd>
           </dl>
         ) : <p className="mt-2 text-[15px] text-muted">{t("영양 정보를 준비하고 있어요.")}</p>}
         <p className="mt-2 text-[13px] text-muted">{t("근사값이에요. 출처: {source}", { source: nutritionSourceLabel(i.source) })}</p>
       </section>
-      <section className="rounded-[18px] glass p-5">
-        <h2 className="text-lg font-extrabold">{t("마켓 100g당 가격")}</h2>
+      <section className="rounded-[22px] border border-line p-[18px]">
+        <h2 className="text-[17px] font-semibold leading-[25px] tracking-[-0.5px]">{t("마켓 100g당 가격")}</h2>
         {i.pricePer100gKrw !== undefined && (
           <p className="mt-1 flex items-center gap-2 text-[14px] text-muted">{t("시장 평균 {price}", { price: won(i.pricePer100gKrw) })} <EstimateTag /></p>
         )}
@@ -146,17 +148,17 @@ function Packaged({ slug }: { slug: string }) {
   const d = q.data;
   if (q.loading || q.error || !d || !d.items.length) return null;
   return (
-    <section className="rounded-[18px] glass p-5">
-      <h2 className="text-lg font-extrabold">{t("시판 제품 성분")}</h2>
+    <section className="rounded-[22px] border border-line p-[18px]">
+      <h2 className="text-[17px] font-semibold leading-[25px] tracking-[-0.5px]">{t("시판 제품 성분")}</h2>
       <p className="mt-1 text-[14px] text-muted">{t("가게에서 파는 제품의 100g당 영양과 알레르기 표시예요. 제품마다 달라요.")}</p>
       <ul className="mt-3 divide-y divide-line">
         {d.items.map((p) => (
           <li key={p.barcode} className="py-2">
             <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer" className="block min-h-12">
-              <span className="block text-[15px] font-semibold">{p.brand ? `${p.brand} · ` : ""}{p.name}</span>
+              <span className="block text-[15px] font-semibold">{p.brand ? `${p.brand}, ` : ""}{p.name}</span>
               <span className="block text-[13px] text-muted">
                 {[p.quantity, p.per100g?.kcal !== undefined ? `100g ${Math.round(p.per100g.kcal)}kcal` : null,
-                  p.per100g?.sodiumMg !== undefined ? t("나트륨 {mg}mg", { mg: Math.round(p.per100g.sodiumMg) }) : null].filter(Boolean).join(" · ")}
+                  p.per100g?.sodiumMg !== undefined ? t("나트륨 {mg}mg", { mg: Math.round(p.per100g.sodiumMg) }) : null].filter(Boolean).join(", ")}
               </span>
               {p.allergens.length > 0 && <span className="block text-[13px] font-semibold text-tomato">{t("알레르기: {list}", { list: p.allergens.map((a) => allergenLabel[a] ?? a).join(", ") })}</span>}
             </a>
@@ -164,7 +166,7 @@ function Packaged({ slug }: { slug: string }) {
         ))}
       </ul>
       {d.total > d.items.length && <p className="mt-2 text-[13px] text-muted">{t("모두 {n}개 중 일부예요.", { n: d.total })}</p>}
-      <p className="mt-3 text-[13px] text-muted">{t("출처: {source}", { source: d.attribution })} · <a href={d.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">openfoodfacts.org</a></p>
+      <p className="mt-3 text-[13px] text-muted">{t("출처: {source}", { source: d.attribution })}, <a href={d.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">openfoodfacts.org</a></p>
     </section>
   );
 }
@@ -181,10 +183,10 @@ function Compare({ data }: { data?: PriceCompare }) {
             <span className="h-12 w-12 shrink-0 overflow-hidden rounded-[10px]"><Cover src={p.imageUrl} alt="" iconSize={18} /></span>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[15px] font-semibold">{p.title}</span>
-              <span className="block text-[13px] text-muted">{p.seller.displayName} · {won(p.priceKrw)}{p.netGrams ? ` · ${p.netGrams}g` : ""}</span>
-              {cheapest !== undefined && p.unitPricePer100gKrw === cheapest && <span className="block text-[13px] font-bold text-olive dark:text-ok">{t("100g당 가장 싸요")}</span>}
+              <span className="block text-[13px] text-muted">{p.seller.displayName}, {won(p.priceKrw)}{p.netGrams ? `, ${p.netGrams}g` : ""}</span>
+              {cheapest !== undefined && p.unitPricePer100gKrw === cheapest && <span className="block text-[13px] font-semibold text-[#80590a]">{t("100g당 가장 싸요")}</span>}
             </span>
-            <span className="text-right text-[15px] font-extrabold">{p.unitPricePer100gKrw !== undefined ? won(p.unitPricePer100gKrw) : "–"}<span className="block text-[13px] font-normal text-muted">{t("100g당")}</span></span>
+            <span className="text-right text-[15px] font-semibold">{p.unitPricePer100gKrw !== undefined ? won(p.unitPricePer100gKrw) : "–"}<span className="block text-[13px] font-normal text-muted">{t("100g당")}</span></span>
           </Link>
         </li>
       ))}

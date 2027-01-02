@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { COMMON_SEASONINGS, t, tk, type CookableQuery, type CookableResult, type IngredientInfo, type PantryEntry, type PantryRecognize, type PantryZone } from "@sotdam/shared";
 import { api, errorKind } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
@@ -224,7 +224,7 @@ export function CookNowScreen({ back }: { back?: boolean }) {
         {user ? t("재료는 내 냉장고에 저장돼요. 비워 두면 저장된 냉장고와 재고로 찾아요.") : t("로그인하지 않아도 돼요. 재료는 이 기기에만 저장돼요.")}
       </Text>
       {/* 두는 곳 */}
-      <View style={[styles.segment, glass(p)]} accessibilityRole="tablist">
+      <View style={[styles.segment, { backgroundColor: p.surface }]} accessibilityRole="tablist">
         {ZONES.map((z) => {
           const on = zone === z.key;
           return (
@@ -234,9 +234,9 @@ export function CookNowScreen({ back }: { back?: boolean }) {
               accessibilityRole="tab"
               accessibilityState={{ selected: on }}
               accessibilityLabel={`${t(z.label)}, ${t("{n}개", { n: counts[z.key] })}`}
-              style={[styles.seg, on && { backgroundColor: p.accent }]}
+              style={[styles.seg, on && styles.segOn]}
             >
-              <Text variant="caption" color={on ? p.onAccent : p.muted} style={{ fontFamily: fonts.bold }} numberOfLines={1}>
+              <Text variant={on ? "bodyBold" : "body"} style={{ fontSize: 15, lineHeight: 20 }} numberOfLines={1}>
                 {t(z.label)}
                 {counts[z.key] ? ` ${counts[z.key]}` : ""}
               </Text>
@@ -258,7 +258,7 @@ export function CookNowScreen({ back }: { back?: boolean }) {
 
       {/* 입력 */}
       <View style={{ gap: 8 }}>
-        <View style={[styles.input, glass(p, true)]}>
+        <View style={[styles.input, glass(p)]}>
           <Ionicons name="add-circle-outline" size={22} color={p.muted} />
           <TextInput
             value={text}
@@ -432,9 +432,9 @@ function ItemChip({ e, onPress, onRemove }: { e: PantryEntry; onPress: () => voi
   const left = daysLeft(e.bestBefore);
   const due = dueLabel(left);
   const soon = left !== undefined && left <= 3;
-  const detail = [e.qty != null ? `${e.qty}${e.unit ?? ""}` : "", due ?? ""].filter(Boolean).join(" · ");
+  const detail = [e.qty != null ? `${e.qty}${e.unit ?? ""}` : "", due ?? ""].filter(Boolean).join(", ");
   return (
-    <View style={[styles.item, glass(p), soon && { borderColor: p.gold }]}>
+    <View style={[styles.item, glass(p), soon && { borderColor: p.accent, backgroundColor: p.accentSoft }]}>
       <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${e.name}${detail ? `, ${detail}` : ""}. ${t("눌러서 양·기한 고치기")}`} style={styles.itemMain}>
         <Text variant="bodyBold">{e.name}</Text>
         {detail ? (
@@ -490,11 +490,12 @@ function RecogCard({ recog, onPick, onClose }: { recog: Recog; onPick: (r: Pantr
 }
 
 const styles = StyleSheet.create({
-  segment: { flexDirection: "row", borderRadius: r5.pill, padding: 4, gap: 4 },
-  seg: { flex: 1, minHeight: size.touchMin, borderRadius: r5.pill, alignItems: "center", justifyContent: "center", paddingHorizontal: 4 },
-  input: { flexDirection: "row", alignItems: "center", gap: 8, borderRadius: r5.small, paddingLeft: 16, paddingRight: 4, minHeight: 56 },
+  segment: { flexDirection: "row", borderRadius: 16, padding: 4 },
+  segOn: { backgroundColor: "#ffffff", boxShadow: "0 1px 4px rgba(27,26,24,0.1)" },
+  seg: { flex: 1, minHeight: 44, borderRadius: 12, alignItems: "center", justifyContent: "center", paddingHorizontal: 4 },
+  input: { flexDirection: "row", alignItems: "center", gap: 8, borderRadius: 17, paddingLeft: 16, paddingRight: 5, minHeight: 54 },
   inputText: { flex: 1, fontFamily: fonts.regular, fontSize: 16, minHeight: 48, maxHeight: 120, paddingVertical: 12 },
-  addBtn: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center" },
+  addBtn: { width: 44, height: 44, borderRadius: 13, alignItems: "center", justifyContent: "center" },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   chipRow: { flexDirection: "row", gap: 8, paddingRight: 8 },
   item: { flexDirection: "row", alignItems: "center", borderRadius: r5.pill, paddingLeft: 16, minHeight: size.touchMin },

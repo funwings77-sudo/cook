@@ -33,7 +33,7 @@ export function StyleCard({ b, onChange }: { b: FermentBatch; onChange: (b: Ferm
   if (!styles.length) return null;
   const checks = b.styleCheck ?? {};
   return (
-    <section aria-label={t("스타일")} className="mt-5 rounded-[18px] glass p-5">
+    <section aria-label={t("스타일")} className="mt-5 card p-[18px]">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <label className="block flex-1">
           <span className="mb-1.5 block text-[15px] font-bold">{t("스타일")} <span className="text-[13px] font-semibold text-muted">{t("솥담 자체 기준")}</span></span>
@@ -55,7 +55,7 @@ export function StyleCard({ b, onChange }: { b: FermentBatch; onChange: (b: Ferm
                   <dt className="text-[13px] text-muted">{label}</dt>
                   <dd className="text-[13px] font-semibold">{r}</dd>
                   <dd className="mt-1">
-                    {c ? <span className={`inline-flex rounded-full px-2 text-[13px] font-bold leading-5 ${c === "IN" ? "bg-olive text-white" : "border border-sd-stroke-contrast bg-paper"}`}>{checkLabel[c]}</span>
+                    {c ? <span className={`inline-flex rounded-[7px] px-2 text-[13px] font-bold leading-5 ${c === "IN" ? "bg-sage text-on-sage" : "border border-line bg-white"}`}>{checkLabel[c]}</span>
                       : <span className="text-[13px] text-muted">{t("기록 전")}</span>}
                   </dd>
                 </div>
@@ -93,7 +93,7 @@ export function DeviceCard({ b, onChange }: { b: FermentBatch; onChange: (b: Fer
   }
 
   return (
-    <section className="rounded-[18px] glass p-5">
+    <section className="card p-[18px]">
       <h2 className="font-extrabold">{t("측정 기기 연결")}</h2>
       <p className="mt-1 text-[14px] text-muted">{t("비중계·온도계 같은 기기가 이 주소로 측정값을 보내면 기록에 자동으로 쌓여요(1분에 1번까지).")}</p>
       {q.loading ? <Skeleton className="mt-3 h-20" />
@@ -106,7 +106,7 @@ export function DeviceCard({ b, onChange }: { b: FermentBatch; onChange: (b: Fer
               <p className="text-[13px] font-bold text-muted">{t("보낼 주소")}</p>
               <div className="mt-1 flex items-center gap-2">
                 <code className="min-w-0 flex-1 break-all rounded-[10px] bg-stone px-3 py-2 text-[13px]">{tok.endpoint}</code>
-                <button type="button" onClick={() => copy(t("주소"), tok.endpoint)} className="min-h-12 shrink-0 rounded-full glass px-3 text-[14px] font-bold">{t("복사")}</button>
+                <button type="button" onClick={() => copy(t("주소"), tok.endpoint)} className="min-h-12 shrink-0 rounded-[15px] border border-line bg-white px-3 text-[14px] font-bold">{t("복사")}</button>
               </div>
             </div>
             {fresh ? (
@@ -114,12 +114,12 @@ export function DeviceCard({ b, onChange }: { b: FermentBatch; onChange: (b: Fer
                 <p className="text-[13px] font-bold text-muted">{t("토큰 — 지금 한 번만 보여요")}</p>
                 <div className="mt-1 flex items-center gap-2">
                   <code className="min-w-0 flex-1 break-all rounded-[10px] bg-stone px-3 py-2 text-[13px]">{fresh.token}</code>
-                  <button type="button" onClick={() => copy(t("토큰"), fresh.token)} className="min-h-12 shrink-0 rounded-full glass px-3 text-[14px] font-bold">{t("복사")}</button>
+                  <button type="button" onClick={() => copy(t("토큰"), fresh.token)} className="min-h-12 shrink-0 rounded-[15px] border border-line bg-white px-3 text-[14px] font-bold">{t("복사")}</button>
                 </div>
                 <p className="mt-1 text-[13px] text-muted">{t("기기 설정에 넣어 두세요. 잃어버리면 새로 만들면 돼요.")}</p>
               </div>
-            ) : <p className="text-[14px]">{t("연결돼 있어요 · {date}에 만듦", { date: dateTimeText(tok.createdAt) })}</p>}
-            <p className="text-[14px] text-muted">{tok.lastReadingAt ? t("마지막 측정값 · {date}", { date: dateTimeText(tok.lastReadingAt) }) : t("아직 받은 측정값이 없어요.")}</p>
+            ) : <p className="text-[14px]">{t("연결돼 있어요, {date}에 만듦", { date: dateTimeText(tok.createdAt) })}</p>}
+            <p className="text-[14px] text-muted">{tok.lastReadingAt ? t("마지막 측정값, {date}", { date: dateTimeText(tok.lastReadingAt) }) : t("아직 받은 측정값이 없어요.")}</p>
             <details className="text-[13px]">
               <summary className="flex min-h-12 cursor-pointer list-none items-center font-semibold underline">{t("보내는 형식 보기")}</summary>
               <pre className="overflow-x-auto rounded-[10px] bg-stone p-3 text-[13px]">{`POST ${tok.endpoint}\n{ "token": "…", "gravity": 1.012, "tempC": 21.5, "ph": 4.1 }`}</pre>
@@ -163,7 +163,7 @@ export function ShareCard({ b }: { b: FermentBatch }) {
     if (r) setDone(r);
   }
   return (
-    <section className="rounded-[18px] glass p-5">
+    <section className="card p-[18px]">
       <h2 className="font-extrabold">{t("레시피로 공유")}</h2>
       <p className="mt-1 text-[14px] text-muted">{t("재료와 일정을 다른 사람이 복사해 쓸 수 있게 공개해요. 내 기록 사진·메모는 공개되지 않아요.")}</p>
       {blocked ? <p className="mt-3 text-[14px] font-semibold">{t("술 레시피는 성인 확인을 한 사람만 공유할 수 있어요.")} <Link href="/me#adult" className="underline">{t("성인 확인하기")}</Link></p>

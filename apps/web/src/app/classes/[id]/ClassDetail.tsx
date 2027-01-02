@@ -20,6 +20,7 @@ import { TeamBanner } from "@/components/TeamBanner";
 import { LessonList } from "./LessonList";
 import { LiveCard } from "@/components/LiveCard";
 import { TopBar } from "@/components/TopBar";
+import { Glyph } from "@/components/Icons";
 
 const accessText: Record<ClassLessons["access"], string> = localized({
   OWNED: "산 클래스예요. 모든 강의를 볼 수 있어요.",
@@ -44,7 +45,7 @@ export function ClassDetail({ id }: { id: number }) {
         <div className="mt-2">
           <SplitView paneLabel={t("강의 목록")} pane={
             <section>
-              <h2 className="mb-3 text-lg font-extrabold">{t("강의 {n}개", { n: lessons.data?.lessons.length ?? course.data.lessons })}</h2>
+              <h2 className="mb-3 text-[19px] font-semibold leading-[27px] tracking-[-0.6px]">{t("강의 {n}개", { n: lessons.data?.lessons.length ?? course.data.lessons })}</h2>
               {lessons.loading ? <Skeleton className="h-64" /> : lessons.error ? <ErrorState compact error={lessons.error} onRetry={lessons.reload} />
                 : <LessonList classId={id} lessons={lessons.data?.lessons ?? []} onLocked={() => setPaywall(true)} />}
             </section>
@@ -65,9 +66,9 @@ function Overview({ c, lessons, onBought }: { c: ClassCourse; lessons?: ClassLes
   const hasAll = lessons && lessons.access !== "NONE";
   return (
     <article>
-      <div className="aspect-[16/9] overflow-hidden rounded-[18px]"><Cover src={c.coverUrl} alt={c.title} /></div>
-      <h1 className="mt-4 font-serif text-[28px] font-bold leading-tight">{c.title}</h1>
-      <p className="text-[15px] text-muted">{c.creator.displayName} · {t("{n}강", { n: c.lessons })} · {minutesText(c.minutes)} · {level(c.level)}</p>
+      <div className="aspect-[16/9] overflow-hidden rounded-[20px]"><Cover src={c.coverUrl} alt={c.title} /></div>
+      <h1 className="mt-4 text-[25px] font-semibold leading-[35px] tracking-[-0.9px]">{c.title}</h1>
+      <p className="text-[15px] text-muted">{c.creator.displayName}, {t("{n}강", { n: c.lessons })}, {minutesText(c.minutes)}, {level(c.level)}</p>
       <p className="mt-3 text-[16px]">{c.summary}</p>
       {lessons && <p className="mt-4 text-[15px] font-semibold">{accessText[lessons.access]}</p>}
       {lessons?.access === "NONE" && <TeamBanner className="mt-3" />}
@@ -116,19 +117,19 @@ function Progress({ classId, p, onIssued }: { classId: number; p: NonNullable<Cl
   const f = notEligible ? (err as ApiClientError).body.fields ?? {} : {};
   const remain = [f.remainingLessons && Number(f.remainingLessons) > 0 ? t("강의 {n}개", { n: f.remainingLessons }) : null, f.remainingAssignments && Number(f.remainingAssignments) > 0 ? t("과제 {n}개", { n: f.remainingAssignments }) : null].filter(Boolean);
   return (
-    <section aria-label={t("진도")} className="mt-5 rounded-[18px] glass p-5">
+    <section aria-label={t("진도")} className="mt-5 card p-[18px]">
       <div className="flex items-end justify-between">
         <p className="font-bold">{t("{total}강 중 {done}강 끝", { total: p.total, done: p.completed })}</p>
         <p className="text-[14px] text-muted">{Math.round(p.percent)}%</p>
       </div>
       <div className="mt-2 h-3 overflow-hidden rounded-full bg-stone" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(p.percent)} aria-label={t("진도")}>
-        <div className="h-full rounded-full bg-olive transition-[width] duration-300" style={{ width: `${Math.min(100, p.percent)}%` }} />
+        <div className="h-full rounded-full bg-sage transition-[width] duration-300" style={{ width: `${Math.min(100, p.percent)}%` }} />
       </div>
       {code ? (
-        <Link href={`/certificates/${encodeURIComponent(code)}`} className="mt-4 inline-flex min-h-12 items-center rounded-[18px] bg-stone px-5 font-bold">🎓 {t("수료 확인서 보기")}</Link>
+        <Link href={`/certificates/${encodeURIComponent(code)}`} className="mt-4 inline-flex min-h-12 items-center rounded-[15px] border border-line bg-white px-5 font-bold"><Glyph e="🎓" size={17} className="mr-1.5" />{t("수료 확인서 보기")}</Link>
       ) : (
         <div className="mt-4">
-          <button type="button" onClick={claim} disabled={act.busy || p.percent < 100} className="min-h-12 rounded-[18px] glass px-5 font-bold disabled:opacity-50">
+          <button type="button" onClick={claim} disabled={act.busy || p.percent < 100} className="min-h-12 rounded-[15px] border border-line bg-white px-5 font-bold disabled:opacity-50">
             {act.busy ? t("확인하는 중…") : t("수료 확인서 받기")}
           </button>
           {p.percent < 100 && <p className="mt-1 text-[13px] text-muted">{t("모든 강의를 보고 과제를 통과하면 받을 수 있어요.")}</p>}
@@ -147,7 +148,7 @@ function ClassLives({ classId }: { classId: number }) {
   if (q.loading || q.error || !q.data?.items.length) return null;
   return (
     <section aria-labelledby="class-lives" className="mt-8">
-      <h2 id="class-lives" className="mb-3 text-lg font-extrabold">{t("이 클래스의 라이브")}</h2>
+      <h2 id="class-lives" className="mb-3 text-[19px] font-semibold leading-[27px] tracking-[-0.6px]">{t("이 클래스의 라이브")}</h2>
       <ul className="space-y-3">{q.data.items.map((l) => <li key={l.id}><LiveCard l={l} /></li>)}</ul>
     </section>
   );

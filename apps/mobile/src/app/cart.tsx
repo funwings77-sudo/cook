@@ -75,7 +75,7 @@ export default function Cart() {
                 {i.title}
               </Text>
               <Text variant="caption" color={p.muted}>
-                {i.seller === MARKET_SELLER ? t(i.seller) : i.seller} · {won(i.priceKrw)}
+                {i.seller === MARKET_SELLER ? t(i.seller) : i.seller}, {won(i.priceKrw)}
               </Text>
               <View style={styles.qty}>
                 <IconButton icon="remove" label={t("하나 빼기")} onPress={() => (i.qty > 1 ? setQty(i.productId, i.qty - 1) : remove(i))} />
@@ -94,7 +94,7 @@ export default function Cart() {
       {coupons.node}
       {coupons.discount ? (
         <Text variant="bodyBold">
-          {t("쿠폰 −{discount} · 결제할 금액 약 {amount}", { discount: won(coupons.discount), amount: won(payable) })}
+          {t("쿠폰 −{discount}, 결제할 금액 약 {amount}", { discount: won(coupons.discount), amount: won(payable) })}
         </Text>
       ) : null}
       {undo ? (
@@ -121,7 +121,7 @@ export default function Cart() {
         amount={won(payable)}
         points={[
           t("{kinds}가지 상품, 모두 {n}개", { kinds: items.length, n: items.reduce((n, i) => n + i.qty, 0) }),
-          ...(coupons.couponIds.length ? [t("쿠폰 {n}장 · −{discount} (최종 금액은 결제 창에서 확인해요)", { n: coupons.couponIds.length, discount: won(coupons.discount) })] : []),
+          ...(coupons.couponIds.length ? [t("쿠폰 {n}장, −{discount} (최종 금액은 결제 창에서 확인해요)", { n: coupons.couponIds.length, discount: won(coupons.discount) })] : []),
 t("결제 창이 열리고, 결제가 끝나면 판매자에게 주문이 전달돼요."), t("주문 취소·환불은 판매자 안내를 따라요.")]}
         confirmLabel={t("결제하러 가기")}
         onConfirm={pay}

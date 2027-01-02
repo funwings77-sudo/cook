@@ -128,7 +128,7 @@ function PayPanel({ intent, token, app, onResult }: { intent: PaymentIntent; tok
   return (
     <div className="space-y-6">
       {dev && (
-        <div className="rounded-[18px] glass p-5">
+        <div className="card p-[18px]">
           <p className="font-bold">{t("개발용 테스트 결제예요")}</p>
           <p className="mt-1 text-[15px] text-muted">{t("결제 키가 없는 개발 서버라서 진짜 돈이 나가지 않아요. 버튼을 누르면 결제가 끝난 것처럼 처리돼요.")}</p>
         </div>
@@ -144,7 +144,7 @@ function PayPanel({ intent, token, app, onResult }: { intent: PaymentIntent; tok
         <p className="text-[15px] text-muted">{t("다음 화면에서 자동 결제에 쓸 카드를 등록해요. 등록이 끝나면 첫 결제가 되고 구독이 시작돼요.")}</p>
       )}
       <PaymentTerms intent={intent} />
-      {err && <p role="alert" className="rounded-[14px] glass p-4 font-semibold">{err}</p>}
+      {err && <p role="alert" className="rounded-[18px] bg-stone px-4 py-[15px] font-semibold">{err}</p>}
       <PrimaryButton onClick={() => { setErr(null); setConfirm(true); }} disabled={busy || (useWidget && !widgetReady)} large>{label}</PrimaryButton>
       {app && <AppReturn intent={{ ...intent, status: "READY" }} auto={false} />}
 
@@ -152,7 +152,7 @@ function PayPanel({ intent, token, app, onResult }: { intent: PaymentIntent; tok
         title={billing ? t("카드를 등록하고 구독할까요?") : t("결제할까요?")}
         confirmLabel={dev ? t("테스트 결제하기") : billing ? t("카드 등록하기") : t("결제하기")}
         points={[
-          <><b>{orderNameLabel(intent.orderName)}</b> · {won(intent.amountKrw)} {t("(부가세 포함)")}</>,
+          <><b>{orderNameLabel(intent.orderName)}</b>, {won(intent.amountKrw)} {t("(부가세 포함)")}</>,
           billing ? t("첫 결제 뒤로는 구독 기간마다 같은 카드로 자동 결제돼요. ‘나’에서 언제든 해지할 수 있어요.") : t("결제가 끝나면 바로 쓸 수 있어요."),
           dev ? t("개발용이라 실제로 청구되지 않아요.") : t("다음 화면에서 토스페이먼츠 결제창이 열려요."),
         ]} />

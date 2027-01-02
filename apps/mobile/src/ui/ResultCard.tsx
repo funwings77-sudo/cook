@@ -1,6 +1,6 @@
 import { memo, type ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { Text } from "./Text";
 import { glass, r5, softShadow, usePalette } from "./theme";
 

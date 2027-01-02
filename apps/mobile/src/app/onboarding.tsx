@@ -52,7 +52,7 @@ export default function Onboarding() {
         <View style={{ gap: 12 }}>
           {(
             [
-              { v: "HOUSEHOLD", t: t("컵 · 숟가락"), d: t("집에 있는 컵과 숟가락으로 재요") },
+              { v: "HOUSEHOLD", t: t("컵, 숟가락"), d: t("집에 있는 컵과 숟가락으로 재요") },
               { v: "METRIC", t: t("그램"), d: t("저울로 정확하게 재요") },
             ] as const
           ).map((o) => {

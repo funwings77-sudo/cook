@@ -1,9 +1,9 @@
 import { type ReactNode } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { t } from "@sotdam/shared";
 import { Text } from "./Text";
-import { fonts, glass, r5, size, space, press, usePalette, onPhoto } from "./theme";
+import { fonts, size, press, usePalette } from "./theme";
 
 /** v6.1 부품(DESIGN.md 12.2): 섹션 머리 · 행동 알약 · 정보 타일 · 체크박스 · 주황 옅은 배지 · 진행 원. */
 
@@ -22,7 +22,6 @@ export function SectionHead({ title, action, onAction }: { title: string; action
           <Text variant="caption" color={p.muted}>
             {action}
           </Text>
-          <Ionicons name="chevron-forward" size={14} color={p.muted} />
         </Pressable>
       ) : null}
     </View>
@@ -42,9 +41,9 @@ export function ActionPill({ label, icon, glyph, onPress, accent, done }: { labe
       style={({ pressed }) => [styles.action, accent ? { backgroundColor: p.accent } : { borderWidth: 1, borderColor: p.line, backgroundColor: pressed ? p.surface : "transparent" }, press(pressed, "md", 0.85)]}
     >
       {glyph ? (
-        <Text style={{ color: accent ? p.onAccent : p.gold, fontSize: 16, fontWeight: "700" }}>{glyph}</Text>
+        <Text style={{ color: accent ? p.onAccent : p.gold, fontSize: 16, fontFamily: fonts.bold }}>{glyph}</Text>
       ) : icon ? (
-        <Ionicons name={done ? "checkmark" : icon} size={17} color={accent ? fg : done ? p.success : p.gold} />
+        <Ionicons name={done ? "checkmark" : icon} size={17} color={fg} />
       ) : null}
       <Text variant="bodyBold" color={fg} style={{ fontSize: 14 }} numberOfLines={1}>
         {label}
@@ -57,7 +56,7 @@ export function ActionPill({ label, icon, glyph, onPress, accent, done }: { labe
 export function InfoTile({ label, value, unit, children, a11y }: { label: string; value?: string; unit?: string; children?: ReactNode; a11y?: string }) {
   const p = usePalette();
   return (
-    <View style={[styles.tile, glass(p)]} accessible accessibilityLabel={a11y ?? `${label} ${value ?? ""}${unit ?? ""}`}>
+    <View style={[styles.tile, { backgroundColor: p.surface }]} accessible accessibilityLabel={a11y ?? `${label} ${value ?? ""}${unit ?? ""}`}>
       <Text variant="caption" color={p.muted} numberOfLines={1}>
         {label}
       </Text>
@@ -89,14 +88,14 @@ export function LevelBars({ n }: { n: 1 | 2 | 3 }) {
 
 
 /** 주황 체크박스(v6.1): 체크 = orange 채움 + 흰 체크, 아니면 line 테두리. 보이는 크기 22, 누르는 곳은 부모 줄(48 이상). */
-export function CheckBox({ checked, size: d = 22 }: { checked: boolean; size?: number }) {
+export function CheckBox({ checked, size: d = 24 }: { checked: boolean; size?: number }) {
   const p = usePalette();
   return (
     <View
       importantForAccessibility="no-hide-descendants"
-      style={[styles.check, { width: d, height: d, borderRadius: 6 }, checked ? { backgroundColor: p.accent, borderColor: p.accent } : { borderColor: p.faint }]}
+      style={[styles.check, { width: d, height: d, borderRadius: 8 }, checked ? { backgroundColor: p.accent, borderColor: p.accent } : { borderColor: "#b9b5ac" }]}
     >
-      {checked ? <Ionicons name="checkmark" size={d - 6} color={p.onAccent} /> : null}
+      {checked ? <Ionicons name="checkmark" size={Math.round(d * 0.55)} color={p.onAccent} /> : null}
     </View>
   );
 }
@@ -104,9 +103,9 @@ export function CheckBox({ checked, size: d = 22 }: { checked: boolean; size?: n
 /** 주황 옅은 배지(orangeSoft 바탕 + orange 테두리·글자): '추천'·시간 배지. */
 export function SoftBadge({ label, icon, onPhoto: over }: { label: string; icon?: IconName; onPhoto?: boolean }) {
   const p = usePalette();
-  const fg = over ? onPhoto.text : p.gold;
+  const fg = over ? p.text : p.gold;
   return (
-    <View style={[styles.soft, { backgroundColor: over ? onPhoto.bg : p.accentSoft, borderColor: over ? onPhoto.line : "#e0b04a" }]}>
+    <View style={[styles.soft, { backgroundColor: over ? "#ffffff" : p.accentSoft }]}>
       {icon ? <Ionicons name={icon} size={13} color={fg} /> : null}
       <Text variant="caption" color={fg} style={{ fontFamily: fonts.bold }} numberOfLines={1}>
         {label}
@@ -149,10 +148,10 @@ export function ProgressRing({ pct, size: d = 56 }: { pct: number; size?: number
 const styles = StyleSheet.create({
   head: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 32 },
   headAction: { flexDirection: "row", alignItems: "center", gap: 2, minHeight: size.touchMin, paddingLeft: 8 },
-  action: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 40, borderRadius: r5.pill, paddingHorizontal: 14 },
-  tile: { flex: 1, borderRadius: 18, paddingHorizontal: 10, paddingVertical: 12, gap: 6, minHeight: 84 },
-  bars: { flexDirection: "row", alignItems: "flex-end", gap: 4, height: 28 },
+  action: { flexDirection: "row", alignItems: "center", gap: 7, minHeight: 44, borderRadius: 14, paddingHorizontal: 15 },
+  tile: { flex: 1, borderRadius: 17, paddingHorizontal: 15, paddingVertical: 13, gap: 2 },
+  bars: { flexDirection: "row", alignItems: "flex-end", gap: 4, height: 26 },
   barCell: { width: 10, borderRadius: 3 },
-  check: { borderWidth: 2, alignItems: "center", justifyContent: "center" },
-  soft: { flexDirection: "row", alignItems: "center", gap: 4, borderWidth: 1, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3, alignSelf: "flex-start" },
+  check: { borderWidth: 1.5, alignItems: "center", justifyContent: "center" },
+  soft: { flexDirection: "row", alignItems: "center", gap: 5, minHeight: 28, borderRadius: 9, paddingHorizontal: 9, paddingVertical: 3, alignSelf: "flex-start" },
 });

@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router, useFocusEffect } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { pantryHas, t, won, type Aisle, type ShoppingItem } from "@sotdam/shared";
 import { addCartLines } from "@/lib/cart";
 import { haptic } from "@/lib/haptics";
@@ -90,7 +90,7 @@ export default function Shopping() {
       back
       title={t("장보기")}
       headline={{ soft: t("사야 할 재료를"), strong: t("하나씩 지워요") }}
-      subtitle={list.items.length ? t("{left}개 남았어요 · 예상 {total} (추정)", { left, total: won(list.estTotalKrw) }) : undefined}
+      subtitle={list.items.length ? t("{left}개 남았어요, 예상 {total} (추정)", { left, total: won(list.estTotalKrw) }) : undefined}
       footer={
         checkedCount ? (
           <View style={{ gap: 8 }}>
@@ -122,7 +122,7 @@ export default function Shopping() {
       {inFridge.length ? (
         <View style={[styles.info, { backgroundColor: p.accentSoft, borderColor: "transparent", borderRadius: radius.card }]}>
           <Text variant="caption" color={p.text} style={{ flex: 1 }}>
-            {t("🧊 {n}개는 냉장고에 이미 있어요: {items}", { n: inFridge.length, items: inFridge.slice(0, 3).map((i) => i.name).join(", ") + (inFridge.length > 3 ? " " + t("등") : "") })}
+            {t("{n}개는 냉장고에 이미 있어요: {items}", { n: inFridge.length, items: inFridge.slice(0, 3).map((i) => i.name).join(", ") + (inFridge.length > 3 ? " " + t("등") : "") })}
           </Text>
           <TextButton label={t("목록에서 빼기")} color={p.gold} onPress={removeInFridge} />
         </View>
@@ -157,7 +157,7 @@ export default function Shopping() {
                     ) : null}
                     {i.recipes.length || i.product ? (
                       <Text variant="caption" color={p.muted} numberOfLines={1}>
-                        {[i.recipes.map((r) => r.title).join(", "), i.product ? t("마켓: {title} {price}", { title: i.product.title, price: won(i.product.priceKrw) }) : ""].filter(Boolean).join(" · ")}
+                        {[i.recipes.map((r) => r.title).join(", "), i.product ? t("마켓: {title} {price}", { title: i.product.title, price: won(i.product.priceKrw) }) : ""].filter(Boolean).join(", ")}
                       </Text>
                     ) : null}
                   </View>

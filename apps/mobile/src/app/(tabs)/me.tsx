@@ -1,10 +1,11 @@
 import { useCallback, useRef, useState } from "react";
-import { Linking, Pressable, StyleSheet, Switch, View } from "react-native";
+import { Linking, Pressable, StyleSheet, View } from "react-native";
+import { Switch } from "@/ui/Switch";
 import { router, useFocusEffect } from "expo-router";
 import { refreshUnread, useUnread } from "@/lib/inbox";
 import { useCartCount } from "@/lib/cart";
 import { ConfirmSheet } from "@/ui/Confirm";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { t, type Subscription, tk, localized, intlLocale } from "@sotdam/shared";
 import { LanguagePicker } from "@/ui/LanguagePicker";
 import { api, errorMessage } from "@/lib/api";
@@ -19,6 +20,7 @@ import { useAsync } from "@/lib/useAsync";
 import { PrimaryButton, SecondaryButton, TextButton } from "@/ui/Button";
 import { Chip } from "@/ui/Chip";
 import { Screen, Section } from "@/ui/Screen";
+import { Segmented } from "@/ui/Segmented";
 import { Text } from "@/ui/Text";
 import { DashedNotice, MenuList, ProfileRow, SectionBand, ShortcutRow } from "@/ui/Lists";
 import { glass, radius, size, usePalette } from "@/ui/theme";
@@ -104,7 +106,7 @@ export default function Me() {
         {user ? (
           <ProfileRow initial={user.displayName.slice(0, 1)} title={t("{name}님", { name: user.displayName })} sub={user.email.endsWith("@sns.sotdam.invalid") ? t("SNS 간편 로그인 계정") : user.email} />
         ) : (
-          <ProfileRow title={t("로그인 · 가입")} sub={t("로그인하지 않아도 쓸 수 있어요")} onPress={() => openLogin(t("로그인하면 저장한 레시피가 계정에 남아요."))} />
+          <ProfileRow title={t("로그인, 가입")} sub={t("로그인하지 않아도 쓸 수 있어요")} onPress={() => openLogin(t("로그인하면 저장한 레시피가 계정에 남아요."))} />
         )}
         <DashedNotice
           label={PLAN_NAME[user?.plan ?? "FREE"]}
@@ -124,7 +126,7 @@ export default function Me() {
             <Text variant="bodyBold">{team.data.status === "ACTIVE" ? t("{studio} 팀 이용권", { studio: team.data.studio }) : t("{studio}에서 팀 이용권에 초대했어요", { studio: team.data.studio })}</Text>
             <Text variant="caption" color={p.muted}>
               {team.data.status === "ACTIVE"
-                ? t("클래스를 모두 볼 수 있어요 · {date}까지", { date: dayLabel(team.data.expiresAt) })
+                ? t("클래스를 모두 볼 수 있어요, {date}까지", { date: dayLabel(team.data.expiresAt) })
                 : t("받으면 {date}까지 클래스를 모두 볼 수 있어요. 회사에서 내 진도와 수료 여부를 볼 수 있어요.", { date: dayLabel(team.data.expiresAt) })}
             </Text>
             {team.data.status === "ACTIVE" ? (
@@ -147,7 +149,7 @@ export default function Me() {
             // 찜목록은 로그인해야 보인다(웹과 같게)
             ...(user ? [{ icon: "heart-outline" as const, label: t("찜목록"), onPress: () => router.push("/saved") }] : []),
             { icon: "notifications-outline", label: t("알림"), badge: unread, onPress: need(t("알림은 로그인하면 볼 수 있어요."), () => router.push("/inbox")) },
-            { icon: "receipt-outline", label: t("주문 · 예약 내역"), onPress: need(t("내역은 로그인하면 볼 수 있어요."), () => router.push("/orders")) },
+            { icon: "receipt-outline", label: t("주문, 예약 내역"), onPress: need(t("내역은 로그인하면 볼 수 있어요."), () => router.push("/orders")) },
             { icon: "bag-outline", label: t("장바구니"), badge: cartCount, onPress: () => router.push("/cart") },
           ]}
         />
@@ -160,7 +162,7 @@ export default function Me() {
             { icon: "earth-outline", label: t("세계 한 솥 여권"), onPress: () => router.push("/passport") },
             { icon: "book-outline", label: t("요리책 시간 여행"), onPress: () => router.push("/time-travel") },
             { icon: "snow-outline", label: t("냉장고털기"), onPress: () => router.navigate("/fridge") },
-            { icon: "restaurant-outline", label: t("내 주방 · 저장한 레시피 · 장보기"), onPress: () => router.navigate("/kitchen") },
+            { icon: "restaurant-outline", label: t("내 주방, 저장한 레시피, 장보기"), onPress: () => router.navigate("/kitchen") },
             { icon: "sparkles-outline", label: t("솥담 AI에게 물어보기"), onPress: () => router.push("/ai") },
             { icon: "create-outline", label: t("내 레시피"), onPress: need(t("내 레시피는 로그인하면 쓸 수 있어요."), () => router.push("/my-recipes")) },
             { icon: "people-outline", label: t("팔로우"), onPress: () => router.push("/following") },
@@ -229,28 +231,20 @@ export default function Me() {
       </Section>
 
       <Section title={t("단위")}>
-        <View style={styles.row}>
-          <View style={{ flex: 1 }}>
-            <Chip label={t("컵 · 숟가락")} selected={unit === "HOUSEHOLD"} onPress={() => (setPrefs({ unit: "HOUSEHOLD" }), pushPrefs())} />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Chip label={t("그램")} selected={unit === "METRIC"} onPress={() => (setPrefs({ unit: "METRIC" }), pushPrefs())} />
-          </View>
-        </View>
+        <Segmented
+          label={t("단위")}
+          value={unit}
+          items={[{ v: "HOUSEHOLD" as const, label: t("컵, 숟가락") }, { v: "METRIC" as const, label: t("그램") }]}
+          onChange={(v) => (setPrefs({ unit: v }), pushPrefs())}
+        />
       </Section>
 
-      <Section title={`${t("언어")} · Language`}>
+      <Section title={`${t("언어")}, Language`}>
         <LanguagePicker />
       </Section>
 
       <Section title={t("글자 크기")}>
-        <View style={styles.row}>
-          {SCALES.map((o) => (
-            <View key={o.v} style={{ flex: 1 }}>
-              <Chip label={t(o.label)} selected={scale === o.v} onPress={() => setPrefs({ textScale: o.v })} />
-            </View>
-          ))}
-        </View>
+        <Segmented label={t("글자 크기")} value={scale} items={SCALES.map((o) => ({ v: o.v, label: t(o.label) }))} onChange={(v) => setPrefs({ textScale: v })} />
       </Section>
 
       <Section title={t("안전")}>
@@ -312,11 +306,8 @@ export default function Me() {
 
 const styles = StyleSheet.create({
   card: { borderRadius: radius.card, padding: 16, gap: 8, borderWidth: 1 },
-  list: { borderWidth: 1, borderRadius: 18, paddingHorizontal: 16 },
-  navRow: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56 },
-  badge: { minWidth: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center", paddingHorizontal: 6 },
   rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   row: { flexDirection: "row", gap: 8 },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  divider: { height: StyleSheet.hairlineWidth },
+  divider: { height: 1 },
 });

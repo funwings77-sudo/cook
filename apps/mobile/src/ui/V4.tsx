@@ -2,7 +2,7 @@ import { memo, useState, type ReactNode } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { Image } from "expo-image";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { t, won, type MyCoupon, type Promotion, type SponsorLabel } from "@sotdam/shared";
 import { api, errorCode, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
@@ -19,7 +19,7 @@ import { color, glass, radius, size, press, usePalette } from "./theme";
 export function AdLabel() {
   const p = usePalette();
   return (
-    <View style={[styles.tag, { borderColor: p.line, backgroundColor: p.bg }]} accessibilityLabel={t("광고")}>
+    <View style={[styles.tag, { backgroundColor: p.surface }]} accessibilityLabel={t("광고")}>
       <Text variant="caption" style={styles.bold}>
         {t("광고")}
       </Text>
@@ -32,9 +32,9 @@ export const SponsorBadge = memo(function SponsorBadge({ sponsor, overlay }: { s
   const p = usePalette();
   if (!sponsor) return null;
   return (
-    <View style={[styles.tag, overlay ? { backgroundColor: "rgba(255,255,255,0.92)", borderColor: "transparent" } : { borderColor: p.line }]}>
+    <View style={[styles.tag, overlay ? { backgroundColor: "#ffffff" } : { backgroundColor: p.surface }]}>
       <Text variant="caption" color={overlay ? color.ink : p.text} style={styles.bold} numberOfLines={1}>
-        {t("광고")} · {t("{brand} 협찬", { brand: sponsor.brand === "브랜드" ? t("브랜드") : sponsor.brand })}
+        {t("광고")}, {t("{brand} 협찬", { brand: sponsor.brand === "브랜드" ? t("브랜드") : sponsor.brand })}
       </Text>
     </View>
   );
@@ -44,7 +44,7 @@ export const SponsorBadge = memo(function SponsorBadge({ sponsor, overlay }: { s
 export function TesterBadge() {
   const p = usePalette();
   return (
-    <View style={[styles.tag, { backgroundColor: p.tileButter, borderColor: p.tileButter }]}>
+    <View style={[styles.tag, { backgroundColor: p.accentSoft }]}>
       <Text variant="caption" color={p.tileText} style={styles.bold}>
         {t("체험단")}
       </Text>
@@ -55,10 +55,10 @@ export function TesterBadge() {
 /** 작은 상태 알약 */
 export function StatusPill({ label, tone = "plain" }: { label: string; tone?: "plain" | "ok" | "dark" }) {
   const p = usePalette();
-  const bg = tone === "ok" ? p.olive : tone === "dark" ? p.accentSoft : p.surface;
-  const fg = tone === "ok" ? p.onOlive : tone === "dark" ? p.gold : p.text;
+  const bg = tone === "ok" ? p.accentSoft : tone === "dark" ? p.accentSoft : p.surface;
+  const fg = tone === "ok" ? p.gold : tone === "dark" ? p.gold : p.text;
   return (
-    <View style={[styles.tag, { backgroundColor: bg, borderColor: tone === "dark" ? p.gold : bg }]}>
+    <View style={[styles.tag, { backgroundColor: bg }]}>
       <Text variant="caption" color={fg} style={styles.bold} numberOfLines={1}>
         {label}
       </Text>
@@ -73,9 +73,7 @@ export function Stars({ value, count }: { value?: number; count?: number }) {
   const v = (value ?? 0).toFixed(1);
   return (
     <View style={styles.row} accessibilityLabel={`${t("별점 {v}점", { v })}${count !== undefined ? t(", 리뷰 {count}개", { count }) : ""}`}>
-      <Text variant="caption" color={p.star}>
-        ★
-      </Text>
+      <Ionicons name="star" size={14} color={p.star} />
       <Text variant="caption" style={styles.bold}>
         {v}
       </Text>
@@ -154,7 +152,7 @@ export function NavRow({ icon, label, sub, right, onPress }: { icon?: keyof type
       accessibilityLabel={sub ? `${label}, ${sub}` : label}
       style={({ pressed }) => [styles.navRow, glass(p), press(pressed, "card", 0.8)]}
     >
-      {icon ? <Ionicons name={icon} size={22} color={p.text} /> : null}
+      {icon ? <View style={[styles.navIcon, { backgroundColor: p.surface }]}><Ionicons name={icon} size={20} color={p.text} /></View> : null}
       <View style={{ flex: 1, gap: 2 }}>
         <Text variant="bodyBold">{label}</Text>
         {sub ? (
@@ -164,7 +162,7 @@ export function NavRow({ icon, label, sub, right, onPress }: { icon?: keyof type
         ) : null}
       </View>
       {right}
-      <Ionicons name="chevron-forward" size={20} color={p.muted} />
+      <Ionicons name="chevron-forward" size={18} color={p.faint} />
     </Pressable>
   );
 }
@@ -244,8 +242,8 @@ export function CouponChips({ recipeId, productId, title = t("받을 수 있는 
                 {x.title}
               </Text>
               <Text variant="caption" color={p.muted}>
-                {x.brand.displayName} · {t("{price} 할인", { price: won(x.discountKrw) })}{x.minQty > 1 ? t(" · {n}개 이상", { n: x.minQty }) : ""} · {t("{date}까지", { date: dayLabel(x.endsAt, false) })}
-                {x.remaining <= 20 && !out ? t(" · {n}장 남음", { n: x.remaining }) : ""}
+                {x.brand.displayName}, {t("{price} 할인", { price: won(x.discountKrw) })}{x.minQty > 1 ? t(", {n}개 이상", { n: x.minQty }) : ""}, {t("{date}까지", { date: dayLabel(x.endsAt, false) })}
+                {x.remaining <= 20 && !out ? t(", {n}장 남음", { n: x.remaining }) : ""}
               </Text>
             </View>
             <Pressable
@@ -320,7 +318,7 @@ export function useCouponPicker(lines: { productId: number; qty: number }[], ena
                   {c.promotion.title}
                 </Text>
                 <Text variant="caption" color={p.muted} numberOfLines={1}>
-                  {c.promotion.product.title} · {t("{date}까지", { date: dayLabel(c.expiresAt, false) })}
+                  {c.promotion.product.title}, {t("{date}까지", { date: dayLabel(c.expiresAt, false) })}
                 </Text>
               </View>
               <Text variant="bodyBold">−{won(c.promotion.discountKrw)}</Text>
@@ -341,14 +339,15 @@ export const v4styles = StyleSheet.create({
 });
 
 const styles = StyleSheet.create({
-  tag: { borderWidth: 1, borderRadius: radius.chip, paddingHorizontal: 8, paddingVertical: 1, alignSelf: "flex-start" },
-  bold: { fontWeight: "700" },
+  tag: { borderRadius: 9, paddingHorizontal: 9, paddingVertical: 4, alignSelf: "flex-start" },
+  bold: {},
   row: { flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" },
   star: { width: size.touchMin, height: size.touchMin, alignItems: "center", justifyContent: "center" },
   stepper: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: size.touchMin },
-  navRow: { flexDirection: "row", alignItems: "center", gap: 12, borderWidth: 1, borderRadius: radius.card, padding: 14, minHeight: size.buttonH },
+  navRow: { flexDirection: "row", alignItems: "center", gap: 13, borderWidth: 1, borderRadius: radius.card, paddingVertical: 12, paddingLeft: 13, paddingRight: 14, minHeight: 72 },
+  navIcon: { width: 46, height: 46, borderRadius: 14, alignItems: "center", justifyContent: "center" },
   preview: { width: "100%", height: 180, borderRadius: radius.small },
   card: { borderWidth: 1, borderRadius: radius.card, padding: 14, gap: 10 },
   couponRow: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: size.touchMin },
-  claim: { minHeight: size.touchMin, minWidth: 72, borderRadius: radius.chip, paddingHorizontal: 14, alignItems: "center", justifyContent: "center" },
+  claim: { minHeight: 44, minWidth: 72, borderRadius: 14, paddingHorizontal: 14, alignItems: "center", justifyContent: "center" },
 });

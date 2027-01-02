@@ -7,7 +7,7 @@ import { t, type PlayTray } from "@sotdam/shared";
 import { doneOf, gameOf, gt, isWeekend, leaveRun, memOf, myBest, openRun, QUEST, questGame, sendDone, setMem, setSlow, slowOn, usedDishes, type GameDish, type GameRun } from "@sotdam/shared/games";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { country, flag } from "@/lib/format";
+import { country } from "@/lib/format";
 import { useAsync } from "@/lib/hooks";
 import { guestKey } from "@/lib/play";
 import { isCalm, newId, PLAY_URL, playStore, useGameLocale } from "@/lib/playRoom";
@@ -92,25 +92,25 @@ export function GameClient({ code, quest, want }: { code: string; quest?: number
           : (
             <>
               <div className="mb-3 mt-2 flex items-start justify-between gap-3">
-                <p className="text-[16px] leading-relaxed text-muted">{gt(def.desc)}</p>
-                {v?.count && <b className="shrink-0 rounded-full bg-[#f4ede2] px-3 py-1 text-[15px] text-[#1f1810]">{v.count}</b>}
+                <p className="text-[15px] leading-[23px] text-muted">{gt(def.desc)}</p>
+                {v?.count && <b className="flex h-[30px] shrink-0 items-center rounded-[10px] bg-sd-brand-weak px-[11px] text-[14px] font-semibold">{v.count}</b>}
               </div>
               <GameCanvas run={run} dishes={dishes} redraw={redraw} tick={n} />
-              {def.timing && <button type="button" aria-pressed={slow} onClick={turn} className="mt-2 min-h-12 w-full rounded-full border border-line px-4 text-[16px] font-bold">{slow ? t("보통 빠르기로") : t("천천히 하기")}</button>}
+              {def.timing && <button type="button" aria-pressed={slow} onClick={turn} className="mt-2 min-h-[54px] w-full rounded-[17px] border border-line px-4 text-[16px] font-semibold">{slow ? t("보통 빠르기로") : t("천천히 하기")}</button>}
               <p className="mt-4 text-center text-[14px] text-muted">{gt(def.help)}</p>
             </>
           )}
     </Screen>
   );
 }
-const Back = () => <Link href="/play" className="mt-4 flex min-h-14 items-center justify-center rounded-full bg-sd-brand-solid px-6 text-[17px] font-bold text-sd-fg-on-brand">{t("놀이방으로")}</Link>;
+const Back = () => <Link href="/play" className="mt-4 flex min-h-[54px] items-center justify-center rounded-[17px] bg-sd-brand-solid px-6 text-[17px] font-semibold text-sd-fg-on-brand">{t("놀이방으로")}</Link>;
 
 /** 공통 결과: 사진 → 나라 · 시간 → 결과 한 문장 → 소개 → 이 요리 만들기 → 한 판 더 · 공유 → 출처 */
 function Result({ run, dish: d, best, tray, quest, again }: { run: GameRun; dish: GameDish; best: string | null; tray: PlayTray | null; quest?: number; again: () => void }) {
   const over = run.over!, ref = useRef<HTMLHeadingElement>(null), [said, setSaid] = useState(""), code = run.def.code, name = gt(d.name);
   useEffect(() => { ref.current?.focus({ preventScroll: true }); scrollTo({ top: 0 }); }, [run]);
   async function share() {
-    const text = `${t("솥담 놀이방")} · ${gt(run.def.title)}\n${over.share}\n${PLAY_URL}`;
+    const text = `${t("솥담 놀이방")}, ${gt(run.def.title)}\n${over.share}\n${PLAY_URL}`;
     if (typeof navigator.share === "function" && matchMedia("(pointer: coarse)").matches) {
       try { await navigator.share({ text }); tell(code, "share"); return; } catch (e) { if ((e as Error)?.name === "AbortError") return; }
     }
@@ -120,22 +120,22 @@ function Result({ run, dish: d, best, tray, quest, again }: { run: GameRun; dish
   return (
     <section aria-labelledby="play-over" className="anim-fade mt-2">
       <span className="mx-auto block aspect-[4/3] max-h-[40vh] max-w-full overflow-hidden rounded-[24px]"><Cover src={d.photo} alt={name} food eager className="w-full" /></span>
-      <p className="mt-4 text-[15px] font-bold text-muted"><span aria-hidden>{flag(d.country)}</span> {country(d.country)} · {h ? (m ? t("{h}시간 {m}분", { h, m }) : t("{h}시간", { h })) : t("{n}분", { n: d.minutes })}</p>
-      <h2 id="play-over" ref={ref} tabIndex={-1} className="mt-1 text-[24px] font-bold leading-snug outline-none">{over.text}</h2>
-      {best && <p className="mt-2 inline-block rounded-[14px] bg-[#fff3d1] px-3 py-1 text-[16px] font-bold text-[#1f1810]">{best}</p>}
+      <p className="mt-4 text-[15px] text-muted">{country(d.country)}, {h ? (m ? t("{h}시간 {m}분", { h, m }) : t("{h}시간", { h })) : t("{n}분", { n: d.minutes })}</p>
+      <h2 id="play-over" ref={ref} tabIndex={-1} className="mt-0.5 text-[25px] font-semibold leading-[34px] tracking-[-0.9px] outline-none">{over.text}</h2>
+      {best && <p className="mt-2 inline-block rounded-[10px] bg-sd-brand-weak px-3 py-1 text-[15px] font-semibold">{best}</p>}
       {over.line && <p className="mt-2 text-[16px]">{over.line}</p>}
-      <p className="mt-2 text-[16px] leading-relaxed"><b>{name}</b> · {gt(d.intro)}</p>
-      <Link href={`/recipes/${d.slug}`} onClick={() => tell(code, "to_recipe", run.id)} className="sd-press mt-4 flex min-h-16 items-center justify-center rounded-full bg-sd-brand-solid px-6 text-[19px] font-bold text-sd-fg-on-brand">{t("이 요리 만들기")}</Link>
+      <p className="mt-2 text-[16px] leading-relaxed"><b>{name}</b>, {gt(d.intro)}</p>
+      <Link href={`/recipes/${d.slug}`} onClick={() => tell(code, "to_recipe", run.id)} className="sd-press mt-4 flex min-h-[54px] items-center justify-center rounded-[17px] bg-sd-brand-solid px-6 text-[17px] font-semibold text-sd-fg-on-brand">{t("이 요리 만들기")}</Link>
       <div className="mt-3 grid grid-cols-2 gap-2">
         {quest !== undefined ? <Link href="/play/g/quest" className={small}>{t("지도로 돌아가기")}</Link> : <button type="button" onClick={again} className={small}>{t("한 판 더")}</button>}
         <button type="button" onClick={share} className={small}>{t("결과 공유")}</button>
       </div>
       <p role="status" className="mt-2 min-h-5 text-center text-[14px] text-muted">{said}</p>
-      {d.source && <p className="text-[14px] text-muted">{t("레시피 출처: {name}", { name: d.source.name ?? "" })} · {d.source.license}{d.source.url && <> · <a href={d.source.url} target="_blank" rel="noopener noreferrer" className="underline">{t("원문 보기")}</a></>}</p>}
-      {pc && <p className="mt-1 text-[14px] text-muted">{t("사진")}: {pc.url ? <a href={pc.url} target="_blank" rel="noopener noreferrer" className="underline">{pc.author || t("출처")}</a> : pc.author} · {pc.license} · {t("화면에 맞게 잘랐어요")}</p>}
+      {d.source && <p className="text-[14px] text-muted">{t("레시피 출처: {name}", { name: d.source.name ?? "" })}, {d.source.license}{d.source.url && <>, <a href={d.source.url} target="_blank" rel="noopener noreferrer" className="underline">{t("원문 보기")}</a></>}</p>}
+      {pc && <p className="mt-1 text-[14px] text-muted">{t("사진")}: {pc.url ? <a href={pc.url} target="_blank" rel="noopener noreferrer" className="underline">{pc.author || t("출처")}</a> : pc.author}, {pc.license}, {t("화면에 맞게 잘랐어요")}</p>}
       {tray && <div className="mt-6"><Tray tray={tray} /></div>}
-      <Link href="/play" className="mt-4 flex min-h-12 items-center justify-center rounded-full border border-line text-[16px] font-bold">{t("다른 놀이 고르기")}</Link>
+      <Link href="/play" className="mt-4 flex min-h-[54px] items-center justify-center rounded-[17px] border border-line text-[16px] font-semibold">{t("다른 놀이 고르기")}</Link>
     </section>
   );
 }
-const small = "flex min-h-12 items-center justify-center rounded-full border border-line px-4 text-[16px] font-bold";
+const small = "flex min-h-[54px] items-center justify-center rounded-[17px] border border-line px-4 text-[16px] font-semibold";

@@ -27,12 +27,12 @@ export function MyCertificatesClient() {
           : q.loading ? <Skeleton className="h-48" /> : q.error ? <ErrorState error={q.error} onRetry={q.reload} />
           : !q.data?.length ? <EmptyState emoji="🎓" title={t("아직 받은 확인서가 없어요")} body={t("클래스의 강의를 모두 보고 과제를 통과하면 받을 수 있어요.")} action={<SecondaryButton href="/classes">{t("클래스 보기")}</SecondaryButton>} />
           : (
-            <ul className="divide-y divide-line rounded-[18px] glass">
+            <ul className="divide-y divide-line card">
               {q.data.map((c) => (
                 <li key={c.code} className="flex flex-wrap items-center gap-2 px-4 py-3">
                   <Link href={`/certificates/${encodeURIComponent(c.code)}`} className="min-w-0 flex-1">
-                    <span className="block font-serif font-bold">{c.classTitle}</span>
-                    <span className="block text-[13px] text-muted">{c.creatorName} · {dateText(c.issuedAt)} · {c.code}</span>
+                    <span className="block font-bold">{c.classTitle}</span>
+                    <span className="block text-[13px] text-muted">{c.creatorName}, {dateText(c.issuedAt)}, {c.code}</span>
                   </Link>
                   <button type="button" onClick={() => copy(c.code)} className="min-h-12 px-3 text-[14px] font-bold">{copied === c.code ? t("복사했어요") : t("주소 복사")}</button>
                 </li>

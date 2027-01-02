@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router, useFocusEffect } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { t } from "@sotdam/shared";
 import type { RecipeCard } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
@@ -65,7 +65,7 @@ export default function MyRecipes() {
                   {r.title}
                 </Text>
                 <Text variant="caption" color={p.muted}>
-                  <Ionicons name="lock-closed-outline" size={12} /> {t("나만 보기")} · {minutesLabel(r.minutes)} · {t("재료 {n}개", { n: r.totalIngredients })}
+                  <Ionicons name="lock-closed-outline" size={12} /> {t("나만 보기")}, {minutesLabel(r.minutes)}, {t("재료 {n}개", { n: r.totalIngredients })}
                 </Text>
               </View>
             </Pressable>

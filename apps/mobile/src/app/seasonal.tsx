@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { ingredientName, solarTermText, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { dayLabel, guideTypeLabel } from "@/lib/labels";
@@ -57,7 +57,7 @@ export default function Seasonal() {
               <Text variant="body">{solarTermText(term).description}</Text>
               {term.foods.length ? (
                 <Text variant="caption" color={p.muted}>
-                  {t("이맘때 먹는 것: {foods}", { foods: solarTermText(term).foods.join(" · ") })}
+                  {t("이맘때 먹는 것: {foods}", { foods: solarTermText(term).foods.join(", ") })}
                 </Text>
               ) : null}
             </View>
@@ -106,7 +106,7 @@ export default function Seasonal() {
                     <View style={{ flex: 1 }}>
                       <Text variant="bodyBold">{d.name}</Text>
                       <Text variant="caption" color={p.muted} numberOfLines={3}>
-                        {d.occasion} · {d.description}
+                        {d.occasion}, {d.description}
                       </Text>
                     </View>
                     {d.guideSlug ? <Ionicons name="chevron-forward" size={20} color={p.muted} /> : null}
@@ -131,7 +131,7 @@ export default function Seasonal() {
                   <View style={{ flex: 1 }}>
                     <Text variant="bodyBold">{g.title}</Text>
                     <Text variant="caption" color={p.muted} numberOfLines={2}>
-                      {guideTypeLabel[g.type]} · {t("{n}분", { n: g.minutes })} · {g.summary}
+                      {guideTypeLabel[g.type]}, {t("{n}분", { n: g.minutes })}, {g.summary}
                     </Text>
                   </View>
                   <Ionicons name="chevron-forward" size={20} color={p.muted} />

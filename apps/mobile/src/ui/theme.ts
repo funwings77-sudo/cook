@@ -85,17 +85,17 @@ const white: Palette = {
   line: ember.line,
   divider: ember.line,
   // 선택된 재료 칩 등 '켜짐' 면: 초록 + 흰 글자
-  olive: "#2c7a4b",
-  onOlive: "#ffffff",
+  olive: ember.accent,
+  onOlive: ember.onAccent,
   saffron: ember.accent,
   tomato: ember.tomato,
   // 선택된 칩·잠금 배지: v9는 호박 노랑 채움 + 짙은 갈색 글자
   primaryBg: ember.accent,
   primaryText: ember.onAccent,
   // 분류 자리표시 타일: 밝은 따뜻한 톤(빈 회색 칸 금지)
-  tileCream: "#f8f0e2",
-  tileButter: "#fff0c9",
-  tileSage: "#eaf3e4",
+  tileCream: ember.surface,
+  tileButter: ember.accentSoft,
+  tileSage: ember.surface,
   tileText: ember.text,
   photo: ember.photoPlaceholder,
   dark: false,
@@ -127,12 +127,12 @@ export function usePalette(): Palette {
 
 /** 앱 바탕: 흰색. 이름은 v5 그대로. */
 export function skyBg(p: Palette): ViewStyle {
-  return { backgroundColor: p.bg, backgroundImage: `linear-gradient(180deg, ${p.bgTop} 0%, ${p.bgBottom} 100%)` };
+  return { backgroundColor: p.bg };
 }
 
-/** v6.1 면: surface + 얇은 hairline(유리·흐림 없음). strong이면 surface2. */
+/** 카드 · 보조 버튼(DESIGN §28): 흰 바탕 + 가는 선. strong이면 옅은 회색 면(선 없음). */
 export function glass(p: Palette, strong?: boolean): ViewStyle {
-  return { backgroundColor: strong ? p.glassStrong : p.glass, borderColor: p.glassLine, borderWidth: 1 };
+  return { backgroundColor: strong ? p.surface2 : p.bg, borderColor: strong ? p.surface2 : p.line, borderWidth: 1 };
 }
 
 /** 사진 위 반투명 검정 원(뒤로·공유·저장, 시간 알약). */
@@ -149,23 +149,23 @@ export function heroFade(strength: "soft" | "strong" = "strong"): ViewStyle {
 }
 
 /** 모서리(v9, DESIGN §18): 큰 카드 24 · 목록 카드 20 · 알약 999 · 원형 버튼 44(+여백으로 48) */
-export const r5 = { card: 24, small: 20, pill: 999, circle: 44 } as const;
+export const r5 = { card: 20, small: 18, pill: 14, circle: 44 } as const;
 
 /**
- * 글꼴 패밀리(DESIGN §19): 한국어는 웹과 같은 Noto Sans KR. Android는 굵기별 파일 이름으로 지정해야 한다.
- * 굵기는 400 · 500 · 600 · 700 네 단계만 — 예전 이름 heavy · serif 는 700(Bold)로 그린다.
+ * 글꼴 패밀리(DESIGN §19): 한국어는 웹과 같은 Pretendard(SIL OFL). Android는 굵기별 파일 이름으로 지정해야 한다.
+ * 굵기는 500 · 600 두 단계만(DESIGN §28) — 예전 이름은 남기고 둘 중 하나로 그린다.
  */
 export const fonts = {
-  regular: "NotoSansKR_400Regular",
-  medium: "NotoSansKR_500Medium",
-  semibold: "NotoSansKR_600SemiBold",
-  bold: "NotoSansKR_700Bold",
-  heavy: "NotoSansKR_700Bold",
-  serif: "NotoSansKR_700Bold",
+  regular: "Pretendard-Medium",
+  medium: "Pretendard-Medium",
+  semibold: "Pretendard-SemiBold",
+  bold: "Pretendard-SemiBold",
+  heavy: "Pretendard-SemiBold",
+  serif: "Pretendard-SemiBold",
 } as const;
 
 /** 카드 그림자: 흰 바탕에서는 아주 옅게만(테두리가 면을 나눈다). */
-export const softShadow: ViewStyle = { boxShadow: "0 4px 14px rgba(60,40,15,0.12)" };
+export const softShadow: ViewStyle = { boxShadow: "0 1px 4px rgba(27,26,24,0.1)" };
 
 /** 진한 그림자: 떠 있는 탭 막대·모달·떠 있는 행동 버튼에만. */
 export const floatingShadow: ViewStyle =

@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from "react";
-import { ScrollView, StyleSheet, Switch, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
+import { Switch } from "@/ui/Switch";
 import { router } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { t, tk, won, type Allergen, type Diet, type MealPlan, type MealSlot, type MealSuggestRequest } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { ALLERGENS, allergenLabel, DIETS, dietLabel, MEAL_SLOTS, mealSlotLabel } from "@/lib/labels";

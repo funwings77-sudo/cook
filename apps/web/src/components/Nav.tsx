@@ -11,7 +11,7 @@ import { t, tk } from "@sotdam/shared";
 const tabs = [
   { href: "/", label: tk("홈"), Icon: HomeIcon },
   { href: "/search", label: tk("찾기"), Icon: SearchIcon },
-  { href: "/kitchen/cook-now", label: tk("냉장고털기"), Icon: FridgeIcon },
+  { href: "/kitchen/cook-now", label: tk("냉장고"), Icon: FridgeIcon },
   { href: "/me/recipes/new", label: tk("가져오기"), Icon: ImportIcon },
   { href: "/me", label: tk("나"), Icon: UserIcon },
 ] as const;
@@ -53,8 +53,8 @@ export const isCookMode = (path: string | null) => !!path && /^\/recipes\/[^/]+\
 export const isFocusMode = (path: string | null) => isCookMode(path) || (!!path && (path.startsWith("/checkout") || path.startsWith("/play/g/")));
 
 /**
- * 떠 있는 하단 탭(DESIGN §18.3): 흰 알약 막대(높이 64, 옅은 테두리) 안 5칸(홈·찾기·냉장고털기·가져오기·나).
- * 고른 칸은 호박 노랑 알약으로 채우고 짙은 갈색 아이콘 + 굵은 글자, 나머지는 짙은 회갈색. 식단은 '나' 화면의 내 부엌에서 연다.
+ * 하단 탭(DESIGN §28): 화면 아래에 붙은 흰 막대(높이 76, 위쪽 가는 선) 안 5칸(홈·찾기·냉장고·가져오기·나).
+ * 고른 칸은 노랑 아이콘 칸(46×34) + 채운 아이콘 + 굵은 글자, 나머지는 회색 글자. 식단은 '나' 화면의 내 부엌에서 연다.
  */
 export function Nav() {
   const path = usePathname() ?? "/";
@@ -65,8 +65,8 @@ export function Nav() {
   if (isFocusMode(path) || /^\/recipes\/[^/]+\/?$/.test(path) || path === "/ai") return null;
 
   return (
-    <nav aria-label={t("주요 메뉴")} className="in-col pointer-events-none fixed bottom-3 z-40 px-4" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
-      <div className="shadow-tab pointer-events-auto grid h-16 grid-cols-5 items-center gap-0.5 rounded-full border border-[var(--sd-color-stroke-neutral-muted)] bg-paper px-1.5">
+    <nav aria-label={t("주요 메뉴")} className="in-col fixed bottom-0 z-40 border-t border-line bg-paper" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+      <div className="grid h-[76px] grid-cols-5 items-center px-2.5">
         {tabs.map(({ href, label, Icon }) => {
           // '나'(/me) 아래의 가져오기 화면에서는 '가져오기'만 켠다
           const on = (active(path, href) && !(href === "/me" && active(path, "/me/recipes/new"))) || (href === "/kitchen/cook-now" && path === "/fridge");
@@ -74,10 +74,12 @@ export function Nav() {
           const aria = badge ? (unread > 99 ? t("{label}, 안 읽은 알림 99개 넘게", { label: t(label) }) : t("{label}, 안 읽은 알림 {n}개", { label: t(label), n: unread })) : undefined;
           return (
             <Link key={href} href={href} aria-current={on ? "page" : undefined} aria-label={aria}
-              className={`sd-press-sm relative flex h-[52px] flex-col items-center justify-center gap-1 rounded-full ${on ? "bg-sd-brand-solid text-sd-fg-on-brand" : "text-sd-fg-muted hover:text-fg"}`}>
-              <Icon size={21} strokeWidth={on ? 2.3 : 1.8} />
-              <span className={`whitespace-nowrap text-[12px] leading-none tracking-[-0.02em] ${on ? "font-bold" : "font-medium"}`}>{t(label)}</span>
-              {badge && <span aria-hidden className={`absolute right-[24%] top-1.5 h-2.5 w-2.5 rounded-full ring-2 ${on ? "bg-[var(--sd-color-fg-on-brand-solid)] ring-[var(--sd-color-bg-brand-solid)]" : "bg-sage ring-[var(--paper)]"}`} />}
+              className={`sd-press-sm flex h-16 flex-col items-center justify-center gap-1 ${on ? "text-fg" : "text-sd-fg-muted hover:text-fg"}`}>
+              <span className={`relative flex h-[34px] w-[46px] items-center justify-center rounded-[12px] text-fg ${on ? "bg-sd-brand-solid" : ""}`}>
+                <Icon size={21} filled={on} />
+                {badge && <span aria-hidden className={`absolute right-1.5 top-0.5 h-2.5 w-2.5 rounded-full ring-2 ${on ? "bg-fg ring-[var(--sd-color-bg-brand-solid)]" : "bg-sage ring-[var(--paper)]"}`} />}
+              </span>
+              <span className={`max-w-full truncate text-[12px] leading-[15px] ${on ? "font-semibold" : "font-medium"}`}>{t(label)}</span>
             </Link>
           );
         })}

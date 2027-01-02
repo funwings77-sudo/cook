@@ -3,17 +3,17 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { ExtractJob, ExtractPhotoMode, ExtractResult, ImportResult, RecipeDraft } from "@sotdam/shared";
-import { t, tk, localized } from "@sotdam/shared";
+import { t, tk, localized, type IconKey } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
 import { uploadFile } from "@/lib/upload";
 import { PHOTO_MAX, VIDEO_MAX_BYTES, VIDEO_MAX_SECONDS, clock, compressPhoto, isVideoLink, uploadExtractVideo, videoDuration } from "@/lib/extractMedia";
-import { Chip, PrimaryButton, Screen, SecondaryButton, inputCls } from "@/components/ui";
+import { Chip, Note, PrimaryButton, Screen, SecondaryButton, inputCls } from "@/components/ui";
 import { LoginPrompt, Skeleton } from "@/components/states";
 import { ResultCard } from "@/components/Cards";
 import { ActionError, FilePick, PageHead, useAction } from "@/components/v3ui";
-import { XIcon } from "@/components/Icons";
+import { Glyph, Ic, XIcon } from "@/components/Icons";
 import { RecipeEditor, emptyDraft, type IngredientHint } from "../RecipeEditor";
 import { ExtractReview, hintsOf } from "./ExtractReview";
 
@@ -57,6 +57,8 @@ function loadJob(): SavedJob | null {
     return v && typeof v.id === "string" && ["PHOTO", "VIDEO", "URL"].includes(v.tab) ? v : null;
   } catch { return null; }
 }
+
+const tabIcon: Record<Tab, IconKey> = { PHOTO: "camera", VIDEO: "film", URL: "link", TEXT: "pencil" };
 
 export function ImportClient() {
   const { user, ready } = useAuth();
@@ -281,7 +283,7 @@ export function ImportClient() {
         sub={t("요리 사진, 손글씨·책 사진, 요리 영상, 영상 링크에서 재료와 순서를 읽어 와요.")} />
       {!ready ? <Skeleton className="mt-6 h-64" /> : !user ? <div className="mt-6"><LoginPrompt what={t("레시피를 가져올 수 있어요")} next="/me/recipes/new" /></div>
         : phase.kind === "local" ? (
-          <div className="mt-6 rounded-[20px] bg-stone p-5" role="status" aria-live="polite">
+          <div className="mt-6 card p-[18px]" role="status" aria-live="polite">
             <p className="text-[16px] font-bold">{phase.label}</p>
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-line" aria-hidden><div className="h-full bg-sage transition-[width]" style={{ width: `${phase.pct}%` }} /></div>
             {phase.preview && <p className="mt-3 line-clamp-2 text-[14px] text-muted">“{phase.preview}”</p>}
@@ -311,15 +313,16 @@ export function ImportClient() {
           </div>
         ) : (
           <div className="mt-6">
-            <div className="grid grid-cols-4 gap-2" role="tablist" aria-label={t("가져올 곳")}>
+            <div className="grid grid-cols-2 gap-2" role="tablist" aria-label={t("가져올 곳")}>
               {(Object.keys(tabLabel) as Tab[]).map((tb) => (
                 <button key={tb} type="button" role="tab" aria-selected={tab === tb} onClick={() => { setTab(tb); imp.clear(); setOcrNote(null); }}
-                  className={`min-h-12 rounded-full text-[15px] font-bold ${tab === tb ? "bg-sage text-on-sage" : "bg-stone"}`}>{tabLabel[tb]}</button>
+                  className={`sd-press flex flex-col gap-[18px] rounded-[22px] border p-[17px] text-left text-[17px] font-semibold leading-6 ${tab === tb ? "border-sage bg-sd-brand-weak" : "border-transparent bg-stone"}`}>
+                  <Ic name={tabIcon[tb]} size={26} exact />{tabLabel[tb]}</button>
               ))}
             </div>
-            <div className="mt-4 space-y-3" role="tabpanel">
+            <div className="mt-[22px] space-y-3.5" role="tabpanel">
               {noAi && tab !== "TEXT" && (
-                <p className="rounded-[14px] bg-stone px-4 py-3 text-[14px]">
+                <p className="rounded-[18px] bg-stone px-4 py-[15px] text-[14px] leading-[21px]">
                   {tab === "URL"
                     ? t("지금은 AI 없이 동작해요. 영상 링크는 설명란에 적힌 재료와 순서를 규칙으로 나눠 읽어요.")
                     : tab === "VIDEO" && !speech && browserSpeech
@@ -334,8 +337,8 @@ export function ImportClient() {
               {tab === "PHOTO" && (
                 <>
                   <div className="flex flex-wrap gap-2">
-                    <CameraPick accept="image/*" capture label={`📷 ${t("촬영하기")}`} onPick={addPhotos} disabled={photos.length >= PHOTO_MAX} />
-                    <FilePick accept="image/*" multiple label={`🖼️ ${t("앨범에서 고르기")}`} onPick={addPhotos} disabled={photos.length >= PHOTO_MAX} />
+                    <CameraPick accept="image/*" capture icon="📷" label={t("촬영하기")} onPick={addPhotos} disabled={photos.length >= PHOTO_MAX} />
+                    <FilePick accept="image/*" multiple icon="🖼️" label={t("앨범에서 고르기")} onPick={addPhotos} disabled={photos.length >= PHOTO_MAX} />
                   </div>
                   {photos.length > 0 && (
                     <ul className="grid grid-cols-4 gap-2" aria-label={t("고른 사진")}>
@@ -344,12 +347,12 @@ export function ImportClient() {
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={p.url} alt={t("사진 {n}", { n: i + 1 })} className="h-full w-full object-cover" />
                           <button type="button" onClick={() => removePhoto(i)} aria-label={t("사진 {n} 빼기", { n: i + 1 })}
-                            className="absolute right-1 top-1 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white"><XIcon size={16} /></button>
+                            className="absolute right-1 top-1 flex h-8 w-8 items-center justify-center rounded-[9px] bg-black/55 text-white"><XIcon size={16} /></button>
                         </li>
                       ))}
                     </ul>
                   )}
-                  <p className="text-[13px] text-muted">{t("{n}/{max}장 · 여러 장이면 함께 읽어요(예: 완성 사진 + 재료 사진, 책 두 쪽).", { n: photos.length, max: PHOTO_MAX })}</p>
+                  <p className="text-[13px] text-muted">{t("{n}/{max}장, 여러 장이면 함께 읽어요(예: 완성 사진 + 재료 사진, 책 두 쪽).", { n: photos.length, max: PHOTO_MAX })}</p>
                   <fieldset>
                     <legend className="mb-1 text-[15px] font-bold">{t("어떤 사진인가요")}</legend>
                     <div className="flex flex-wrap gap-2">
@@ -367,24 +370,24 @@ export function ImportClient() {
               {tab === "VIDEO" && (
                 <>
                   <div className="flex flex-wrap gap-2">
-                    <CameraPick accept="video/*" capture label={`🎥 ${t("영상 찍기")}`} onPick={(fs) => pickVideo(fs[0])} />
-                    <FilePick accept="video/mp4,video/quicktime,video/webm,video/*" label={`🎞️ ${video ? t("다른 영상 고르기") : t("영상 고르기")}`} onPick={(fs) => pickVideo(fs[0])} />
+                    <CameraPick accept="video/*" capture icon="🎥" label={t("영상 찍기")} onPick={(fs) => pickVideo(fs[0])} />
+                    <FilePick accept="video/mp4,video/quicktime,video/webm,video/*" icon="🎞️" label={video ? t("다른 영상 고르기") : t("영상 고르기")} onPick={(fs) => pickVideo(fs[0])} />
                   </div>
                   {video && (
-                    <p className="rounded-[14px] bg-stone px-4 py-3 text-[14px]">
+                    <p className="rounded-[18px] bg-stone px-4 py-[15px] text-[14px] leading-[21px]">
                       <b className="break-all">{video.file.name}</b><br />
-                      <span className="text-muted">{(video.file.size / 1024 / 1024).toFixed(1)}MB{video.seconds !== null ? ` · ${clock(video.seconds)}` : ""}</span>
+                      <span className="text-muted">{(video.file.size / 1024 / 1024).toFixed(1)}MB{video.seconds !== null ? `, ${clock(video.seconds)}` : ""}</span>
                     </p>
                   )}
                   <HintInput value={hint} onChange={setHint} required={noAi && !anySpeech} />
                   {!noAi && <p className="text-[13px] text-muted">
-                    {t("15분 · 300MB까지. 장면이 바뀌는 곳을 골라 보고, 영상 속 말을 받아 적어 분량과 순서를 맞춰요. 단계마다 영상의 몇 분 몇 초인지 표시해요. 다 읽은 영상은 바로 지워요.")}{left(uv)}
+                    {t("15분, 300MB까지. 장면이 바뀌는 곳을 골라 보고, 영상 속 말을 받아 적어 분량과 순서를 맞춰요. 단계마다 영상의 몇 분 몇 초인지 표시해요. 다 읽은 영상은 바로 지워요.")}{left(uv)}
                   </p>}
                 </>
               )}
               {tab === "URL" && (
                 <>
-                  <label className="block"><span className="mb-1 block text-[15px] font-bold">{t("레시피 · 영상 주소")}</span>
+                  <label className="block"><span className="mb-[7px] block text-[14px] font-semibold">{t("레시피, 영상 주소")}</span>
                     <input className={inputCls} type="url" inputMode="url" value={url} onChange={(e) => setUrl(e.target.value)} onPaste={(e) => { const v = e.clipboardData.getData("text"); if (/https?:\/\//.test(v)) { e.preventDefault(); setUrl(linkIn(v)); } }} placeholder="https://" /></label>
                   {videoLink && <HintInput value={hint} onChange={setHint} />}
                   <p className="text-[13px] text-muted">
@@ -394,11 +397,11 @@ export function ImportClient() {
                   </p>
                 </>
               )}
-              {ocrNote && <p className="rounded-[14px] bg-stone px-4 py-3 text-[14px]" role="status">{ocrNote}</p>}
+              {ocrNote && <p className="rounded-[18px] bg-stone px-4 py-[15px] text-[14px] leading-[21px]" role="status">{ocrNote}</p>}
               {tab === "TEXT" && (
-                <label className="block"><span className="mb-1 block text-[15px] font-bold">{t("레시피 글")}</span>
+                <label className="block"><span className="mb-[7px] block text-[14px] font-semibold">{t("레시피 글")}</span>
                   <textarea rows={10} value={text} onChange={(e) => setText(e.target.value)} placeholder={t("재료\n두부 1모\n된장 2큰술\n\n만드는 법\n1. 물을 끓여요")}
-                    className="w-full rounded-[14px] border border-line bg-stone p-4 text-[16px] outline-none focus:border-fg" /></label>
+                    className="w-full rounded-[16px] border border-line bg-white p-4 text-[16px] outline-none focus:border-sage" /></label>
               )}
               <ActionError error={imp.error}
                 limitText={tab === "VIDEO" ? t("영상 가져오기를 이번 달에 쓸 수 있는 만큼 다 썼어요.") : t("사진·링크 가져오기를 이번 달에 쓸 수 있는 만큼 다 썼어요.")}
@@ -406,7 +409,7 @@ export function ImportClient() {
               <PrimaryButton onClick={run} disabled={imp.busy || !canRun}>{imp.busy ? t("읽는 중…") : t("가져오기")}</PrimaryButton>
               <SecondaryButton onClick={() => setPhase({ kind: "edit", draft: emptyDraft() })} className="w-full">{t("직접 쓰기")}</SecondaryButton>
             </div>
-            <p className="mt-6 text-[13px] text-muted">{t("가져온 레시피는 나만 볼 수 있어요. 공개하거나 판매할 수 없어요.")}</p>
+            <Note>{t("가져온 레시피는 나만 볼 수 있어요. 공개하거나 판매할 수 없어요.")}</Note>
           </div>
         )}
     </Screen>
@@ -415,16 +418,16 @@ export function ImportClient() {
 
 function HintInput({ value, onChange, required }: { value: string; onChange: (v: string) => void; required?: boolean }) {
   return (
-    <label className="block"><span className="mb-1 block text-[15px] font-bold">{required ? t("요리 이름") : t("요리 이름(선택)")}</span>
-      <input className={inputCls} value={value} maxLength={60} onChange={(e) => onChange(e.target.value)} placeholder={t("알면 적어 주세요. 더 정확해져요 · 예: 김치찌개")} /></label>
+    <label className="block"><span className="mb-[7px] block text-[14px] font-semibold">{required ? t("요리 이름") : t("요리 이름(선택)")}</span>
+      <input className={inputCls} value={value} maxLength={60} onChange={(e) => onChange(e.target.value)} placeholder={t("알면 적어 주세요. 더 정확해져요, 예: 김치찌개")} /></label>
   );
 }
 
 /** 휴대폰에서 바로 카메라를 여는 고르기(capture). 컴퓨터에서는 파일 고르기와 같다 */
-function CameraPick({ accept, label, onPick, disabled, capture }: { accept: string; label: string; onPick: (files: File[]) => void; disabled?: boolean; capture?: boolean }) {
+function CameraPick({ accept, label, icon, onPick, disabled, capture }: { accept: string; label: string; icon?: string; onPick: (files: File[]) => void; disabled?: boolean; capture?: boolean }) {
   return (
-    <label className={`inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-sage px-5 text-[15px] font-bold text-on-sage ${disabled ? "pointer-events-none opacity-50" : ""}`}>
-      {label}
+    <label className={`inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-[15px] bg-sage px-5 text-[15px] font-bold text-on-sage ${disabled ? "pointer-events-none opacity-50" : ""}`}>
+      {icon && <Glyph e={icon} size={18} />}{label}
       <input type="file" accept={accept} capture={capture ? "environment" : undefined} className="sr-only" disabled={disabled}
         onChange={(e) => { const fs = Array.from(e.target.files ?? []); e.target.value = ""; if (fs.length) onPick(fs); }} />
     </label>
@@ -436,7 +439,7 @@ function RunningView({ phase, source, onCancel }: { phase: Extract<Phase, { kind
   const pct = uploading ? phase.uploadPct! : phase.job?.progress ?? 3;
   const stage = uploading ? t("영상을 올리는 중 {pct}%", { pct: phase.uploadPct! }) : phase.job ? t(phase.job.stage) : t("준비하는 중");
   return (
-    <section className="glass mt-6 rounded-[18px] p-6" aria-live="polite" aria-busy="true">
+    <section className="card mt-6 p-[18px]" aria-live="polite" aria-busy="true">
       <p className="text-[17px] font-bold">{stage}</p>
       <div className="mt-4 h-3 overflow-hidden rounded-full bg-stone" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
         <div className="h-full rounded-full bg-sage transition-all duration-700" style={{ width: `${Math.max(3, pct)}%` }} />

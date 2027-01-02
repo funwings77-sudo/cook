@@ -85,7 +85,7 @@ export function hintsOf(r: ExtractResult): { ingredients: Record<string, Ingredi
     if (m.heat) parts.push(t(HEAT_LABEL[m.heat]));
     if (m.cue) parts.push(t("기준: {cue}", { cue: m.cue }));
     if (!parts.length && m.evidence === "ESTIMATED") parts.push(t("추정"));
-    if (parts.length) steps[s.text] = parts.join(" · ");
+    if (parts.length) steps[s.text] = parts.join(", ");
   });
   return { ingredients, steps };
 }
@@ -93,7 +93,7 @@ export function hintsOf(r: ExtractResult): { ingredients: Record<string, Ingredi
 function confidenceText(c: number) {
   if (c >= 75) return { label: t("정확도 높음"), cls: "bg-tile-sage" };
   if (c >= 50) return { label: t("정확도 보통"), cls: "bg-tile-butter" };
-  return { label: t("정확도 낮음 · 꼭 확인"), cls: "bg-tile-butter" };
+  return { label: t("정확도 낮음, 꼭 확인"), cls: "bg-tile-butter" };
 }
 
 /**
@@ -127,13 +127,13 @@ export function ExtractReview({ result, onConfirm, onRetry, retrying }: {
     <div className="space-y-4">
       <ResultCard emoji="📥" title={result.draft.title || t("읽어 왔어요")}
         summary={<span className="inline-flex flex-wrap items-center gap-2">
-          <span className={`rounded-full px-2 text-[13px] font-bold leading-6 text-fg ${c.cls}`}>{c.label} {result.confidence}%</span>
-          {result.video && <span className="text-[13px]">{t("영상 {time} · 장면 {n}장", { time: clock(result.video.durationSeconds), n: result.video.frames })}{result.video.transcribed ? ` · ${t("말 받아 적음")}` : ""}</span>}
+          <span className={`rounded-[14px] px-2 text-[13px] font-bold leading-6 text-fg ${c.cls}`}>{c.label} {result.confidence}%</span>
+          {result.video && <span className="text-[13px]">{t("영상 {time}, 장면 {n}장", { time: clock(result.video.durationSeconds), n: result.video.frames })}{result.video.transcribed ? `, ${t("말 받아 적음")}` : ""}</span>}
           {result.link && <span className="text-[13px]">{result.link.description ? t("설명란을 읽었어요") : t("제목과 대표 장면만 읽었어요")}</span>}
         </span>}>
         <p className="text-[14px] text-muted">
-          {t("재료 {n}개 · 순서 {m}단계", { n: result.draft.ingredients.length, m: result.draft.steps.length })}
-          {(Object.keys(counts) as ExtractEvidence[]).map((e) => ` · ${evidenceLabel(e, result.source)} ${counts[e]}`).join("")}
+          {t("재료 {n}개, 순서 {m}단계", { n: result.draft.ingredients.length, m: result.draft.steps.length })}
+          {(Object.keys(counts) as ExtractEvidence[]).map((e) => `, ${evidenceLabel(e, result.source)} ${counts[e]}`).join("")}
         </p>
 
         {result.candidates.length > 0 && (
@@ -158,7 +158,7 @@ export function ExtractReview({ result, onConfirm, onRetry, retrying }: {
       </ResultCard>
 
       {estimated.length > 0 && (
-        <section className="glass rounded-[18px] p-5" aria-labelledby="estimated-title">
+        <section className="card p-[18px]" aria-labelledby="estimated-title">
           <h2 id="estimated-title" className="text-[16px] font-bold">{t("추정한 재료 {n}개 확인", { n: estimated.length })}</h2>
           <p className="mt-1 text-[13px] text-muted">{result.source === "PHOTO" ? t("사진에 보이지 않아 이 요리에 보통 쓰는 것으로 넣었어요. 맞는지 골라 주세요.") : t("영상 정보에 없어 보통 쓰는 것으로 넣었어요. 맞는지 골라 주세요.")}</p>
           <ul className="mt-3 space-y-2">
@@ -166,9 +166,9 @@ export function ExtractReview({ result, onConfirm, onRetry, retrying }: {
               <li key={i} className={`flex items-center gap-2 rounded-[14px] bg-stone px-3 py-2 ${removed.has(i) ? "opacity-50" : ""}`}>
                 <span className="min-w-0 flex-1 text-[15px]"><b className={removed.has(i) ? "line-through" : ""}>{ing.name}</b> <span className="text-muted">{ing.household}</span></span>
                 <button type="button" aria-pressed={kept.has(i)} onClick={() => { setKept((s) => new Set(s).add(i)); setRemoved((s) => { const n = new Set(s); n.delete(i); return n; }); }}
-                  className={`min-h-10 rounded-full px-3 text-[14px] font-bold ${kept.has(i) ? "bg-sage text-on-sage" : "glass"}`}>{t("넣기")}</button>
+                  className={`min-h-10 rounded-[14px] px-3 text-[14px] font-bold ${kept.has(i) ? "border border-sage bg-sage text-on-sage" : "border border-line bg-white"}`}>{t("넣기")}</button>
                 <button type="button" aria-pressed={removed.has(i)} onClick={() => { setRemoved((s) => new Set(s).add(i)); setKept((s) => { const n = new Set(s); n.delete(i); return n; }); }}
-                  className={`min-h-10 rounded-full px-3 text-[14px] font-bold ${removed.has(i) ? "bg-sage text-on-sage" : "glass"}`}>{t("빼기")}</button>
+                  className={`min-h-10 rounded-[14px] px-3 text-[14px] font-bold ${removed.has(i) ? "border border-sage bg-sage text-on-sage" : "border border-line bg-white"}`}>{t("빼기")}</button>
               </li>
             ))}
           </ul>
@@ -178,7 +178,7 @@ export function ExtractReview({ result, onConfirm, onRetry, retrying }: {
       {result.nutrition && <NutritionCard n={result.nutrition} servings={result.draft.servings} />}
 
       {result.novel && (
-        <section className="glass rounded-[18px] p-5" aria-labelledby="novel-title">
+        <section className="card p-[18px]" aria-labelledby="novel-title">
           <h2 id="novel-title" className="text-[16px] font-bold">{t("솥담에 없는 요리예요")}</h2>
           <p className="mt-1 text-[13px] text-muted">{result.method ? t("비교할 레시피가 없어, 근거를 한 번 더 대조해 재료 손질·분량·불 세기·조리 방식을 꼼꼼히 정리했어요.") : t("정밀 정리는 하지 못했어요. 처음 읽은 내용을 꼭 확인해 주세요.")}</p>
           {result.method && (
@@ -187,13 +187,13 @@ export function ExtractReview({ result, onConfirm, onRetry, retrying }: {
               {result.method.heatProfile && <div><dt className="text-[13px] font-bold text-muted">{t("불 조절")}</dt><dd>{result.method.heatProfile}</dd></div>}
               {result.method.techniques.length > 0 && (
                 <div><dt className="text-[13px] font-bold text-muted">{t("핵심 기법")}</dt>
-                  <dd className="mt-1 flex flex-wrap gap-1">{result.method.techniques.map((x) => <span key={x} className="rounded-full bg-tile-sage px-2 text-[13px] font-semibold leading-6">{x}</span>)}</dd></div>
+                  <dd className="mt-1 flex flex-wrap gap-1">{result.method.techniques.map((x) => <span key={x} className="rounded-[14px] bg-tile-sage px-2 text-[13px] font-semibold leading-6">{x}</span>)}</dd></div>
               )}
               {result.method.keyPoints.length > 0 && (
                 <div><dt className="text-[13px] font-bold text-muted">{t("맛을 좌우하는 점")}</dt>
                   <dd><ul className="list-disc space-y-0.5 pl-5">{result.method.keyPoints.map((x) => <li key={x}>{x}</li>)}</ul></dd></div>
               )}
-              {result.method.equipment.length > 0 && <div><dt className="text-[13px] font-bold text-muted">{t("도구")}</dt><dd>{result.method.equipment.join(" · ")}</dd></div>}
+              {result.method.equipment.length > 0 && <div><dt className="text-[13px] font-bold text-muted">{t("도구")}</dt><dd>{result.method.equipment.join(", ")}</dd></div>}
             </dl>
           )}
           {result.method && (
@@ -208,7 +208,7 @@ export function ExtractReview({ result, onConfirm, onRetry, retrying }: {
                   const m = result.stepMeta[i];
                   return (
                     <li key={i}>{st.text}
-                      {(m?.heat || m?.cue) && <span className="block text-[13px] text-muted">{[m?.heat ? t(HEAT_LABEL[m.heat]) : "", m?.cue ? t("기준: {cue}", { cue: m.cue }) : ""].filter(Boolean).join(" · ")}</span>}
+                      {(m?.heat || m?.cue) && <span className="block text-[13px] text-muted">{[m?.heat ? t(HEAT_LABEL[m.heat]) : "", m?.cue ? t("기준: {cue}", { cue: m.cue }) : ""].filter(Boolean).join(", ")}</span>}
                     </li>
                   );
                 })}
@@ -225,7 +225,7 @@ export function ExtractReview({ result, onConfirm, onRetry, retrying }: {
       )}
 
       {!result.novel && result.similar.length > 0 && (
-        <section className="glass rounded-[18px] p-5">
+        <section className="card p-[18px]">
           <h2 className="text-[16px] font-bold">{t("솥담에 같은 요리 레시피가 있어요")}</h2>
           <ul className="mt-2 space-y-1">
             {result.similar.map((s) => <li key={s.id}><Link href={`/recipes/${s.slug}`} className="text-[15px] font-semibold underline">{s.title}</Link></li>)}
@@ -242,7 +242,7 @@ export function ExtractReview({ result, onConfirm, onRetry, retrying }: {
       <ul className="list-disc space-y-1 pl-5 text-[13px] text-muted">{result.warnings.map((w, i) => <li key={i}>{t(w)}</li>)}</ul>
 
       <PrimaryButton onClick={confirm} disabled={retrying}>
-        {pending > 0 ? t("확인 안 한 {n}개는 넣고 고치러 가기", { n: pending }) : t("확인했어요 · 고치러 가기")}
+        {pending > 0 ? t("확인 안 한 {n}개는 넣고 고치러 가기", { n: pending }) : t("확인했어요, 고치러 가기")}
       </PrimaryButton>
     </div>
   );
@@ -255,9 +255,9 @@ function NutritionCard({ n, servings }: { n: ExtractNutrition; servings?: number
     [t("열량"), `${Math.round(v.kcal)}kcal`], [t("탄수화물"), `${v.carbs}g`], [t("단백질"), `${v.protein}g`], [t("지방"), `${v.fat}g`], [t("나트륨"), `${Math.round(v.sodiumMg)}mg`],
   ];
   return (
-    <section className="glass rounded-[18px] p-5" aria-labelledby="nutrition-title">
+    <section className="card p-[18px]" aria-labelledby="nutrition-title">
       <h2 id="nutrition-title" className="text-[16px] font-bold">
-        {n.perServing && servings ? t("영양 추정 · 1인분 ({n}인분 기준)", { n: servings }) : t("영양 추정 · 전체")}
+        {n.perServing && servings ? t("영양 추정, 1인분 ({n}인분 기준)", { n: servings }) : t("영양 추정, 전체")}
       </h2>
       <dl className="mt-3 grid grid-cols-5 gap-2 text-center">
         {rows.map(([k, val]) => (

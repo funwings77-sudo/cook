@@ -36,7 +36,7 @@ export default function Experiences() {
             {item.title}
           </Text>
           <Text variant="caption" color={p.muted}>
-            {regionLabel(item.region)} · {minutesLabel(item.minutes)}
+            {regionLabel(item.region)}, {minutesLabel(item.minutes)}
           </Text>
           <Text variant="caption">{t("1명 {amount}", { amount: won(item.priceKrw) })}</Text>
         </View>

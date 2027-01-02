@@ -45,7 +45,7 @@ export default function DrinkDetail() {
     );
   }
   return (
-    <Screen back title={t("음료")} headline={{ soft: d.alcoholic ? `${t("술")}${d.abvRange ? ` · ${d.abvRange}` : ""}` : t("무알코올"), strong: d.name }}>
+    <Screen back title={t("음료")} headline={{ soft: d.alcoholic ? `${t("술")}${d.abvRange ? `, ${d.abvRange}` : ""}` : t("무알코올"), strong: d.name }}>
       <Text variant="body">{d.description}</Text>
       {d.flavors.length ? (
         <View style={{ gap: 6 }}>

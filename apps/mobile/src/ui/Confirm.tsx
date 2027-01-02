@@ -1,5 +1,5 @@
 import { StyleSheet, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { t } from "@sotdam/shared";
 import { PrimaryButton, TextButton } from "./Button";
 import { Sheet } from "./Sheet";

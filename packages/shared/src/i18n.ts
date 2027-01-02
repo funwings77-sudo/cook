@@ -171,7 +171,11 @@ export function localized<T extends Record<string, string>>(obj: T): T {
   });
 }
 
-/** 나라 이름: 한국어는 우리 표, 다른 언어는 Intl.DisplayNames(없으면 우리 표 번역) */
+/** Intl.DisplayNames 가 없는 기기(안드로이드 앱)용 나라 이름표 { 언어: { 코드: 이름 } } */
+let regionNames: Record<string, Record<string, string>> = {};
+export const setRegionNames = (x: Record<string, Record<string, string>>) => { regionNames = x; };
+
+/** 나라 이름: 한국어는 우리 표, 다른 언어는 Intl.DisplayNames(없으면 실어 둔 이름표 → 우리 표 번역) */
 export function localizedCountryNames(ko: Record<string, string>): Record<string, string> {
   const cache = new Map<string, Intl.DisplayNames | null>();
   // 홍콩·마카오·팔레스타인은 긴 이름이 서버와 브라우저에서 다르다('홍콩(중국 특별행정구)' / '홍콩') → 짧은 이름으로 맞춘다
@@ -199,6 +203,8 @@ export function localizedCountryNames(ko: Record<string, string>): Record<string
         } catch {
           /* 아래로 */
         }
+        const named = regionNames[current]?.[key];
+        if (named) return named;
       }
       return typeof v === "string" ? t(v) : v;
     },

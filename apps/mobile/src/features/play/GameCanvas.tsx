@@ -2,6 +2,7 @@ import { memo, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { AccessibilityInfo, Pressable, View, type TextStyle as RNTextStyle, type ViewStyle } from "react-native";
 import { Image } from "expo-image";
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, type SharedValue } from "react-native-reanimated";
+import { skin } from "@sotdam/shared/games";
 import type { BoxStyle, GameDish, GameNode, GameRun, Kid, TextStyle, VNode } from "@sotdam/shared/games";
 import { Text } from "@/ui/Text";
 import { fonts } from "@/ui/theme";
@@ -21,9 +22,9 @@ export function moves(x: string): ViewStyle["transform"] {
   }
   return out as unknown as ViewStyle["transform"];
 }
-const native = (s: BoxStyle): ViewStyle => (s.transform ? { ...s, transform: moves(s.transform) } : s) as ViewStyle;
+const native = (raw: BoxStyle, button = false): ViewStyle => { const s = skin(raw, button); return (s.transform ? { ...s, transform: moves(s.transform) } : s) as ViewStyle; };
 const FONT: Record<string, string> = { "400": fonts.regular, "600": fonts.semibold, "700": fonts.bold, "800": fonts.heavy };
-const word = ({ fontWeight, ...s }: TextStyle): RNTextStyle => ({ flexShrink: 1, maxWidth: "100%", lineHeight: Math.round((s.fontSize ?? 16) * 1.4), ...s, fontFamily: FONT[fontWeight ?? "400"] });
+const word = (raw: TextStyle): RNTextStyle => { const { fontWeight, ...s } = skin(raw); return { flexShrink: 1, maxWidth: "100%", lineHeight: Math.round((s.fontSize ?? 16) * 1.4), ...s, fontFamily: FONT[fontWeight ?? "400"] }; };
 
 const FX: Record<Fx, object> = {
   pop: { animationName: { from: { transform: [{ scale: 0.7 }] }, to: { transform: [{ scale: 1 }] } }, animationDuration: 180, animationTimingFunction: "ease-out" },
@@ -31,7 +32,7 @@ const FX: Record<Fx, object> = {
   wink: { animationName: { from: { opacity: 1 }, to: { opacity: 0.55 } }, animationDuration: 700, animationIterationCount: "infinite", animationDirection: "alternate" },
 };
 // 움직임 줄이기: 반짝임은 굵은 테두리로 바꾸고 나머지는 없앤다
-const CALM_WINK: ViewStyle = { outlineColor: "#1F1810", outlineWidth: 4, outlineStyle: "solid" };
+const CALM_WINK: ViewStyle = { outlineColor: "#1B1A18", outlineWidth: 4, outlineStyle: "solid" };
 const slide = (ms?: number) => (ms ? { transitionProperty: "all" as const, transitionDuration: ms, transitionTimingFunction: "ease-out" as const } : undefined);
 
 interface Env { dishes: ReadonlyMap<string, GameDish>; run: GameRun; calm: boolean; live: SharedValue<Record<string, ViewStyle>>; press: (a: string, i: string) => void }
@@ -54,7 +55,7 @@ function one(n: GameNode, key: number, e: Env): ReactNode {
     const src = e.dishes.get(n.d)?.photo ?? undefined, [i, c] = n.tile ?? [0, 1];
     const img = n.tile ? { position: "absolute" as const, width: `${c * 100}%` as const, height: `${c * 100}%` as const, left: `${-(i % c) * 100}%` as const, top: `${-Math.floor(i / c) * 100}%` as const }
       : { width: "100%" as const, height: "100%" as const, ...(n.zoom && n.zoom > 1 ? { transform: [{ scale: n.zoom }], transformOrigin: n.at ? `${n.at[0]}% ${n.at[1]}%` : "center" } : {}) };
-    return <View key={key} style={[{ overflow: "hidden", backgroundColor: "#F4EDE2" }, native(n.s)]}><Image source={src} style={img} contentFit="cover" transition={0} accessible={!!n.label} accessibilityLabel={n.label} /></View>;
+    return <View key={key} style={[{ overflow: "hidden", backgroundColor: "#F7F6F4" }, native(n.s)]}><Image source={src} style={img} contentFit="cover" transition={0} accessible={!!n.label} accessibilityLabel={n.label} /></View>;
   }
   if (n.t === "b") return <Btn key={`${n.a}:${n.i}:${key}`} n={n} e={e} />;
   if (n.live) return <Live key={n.k ?? key} n={n} e={e} />;
@@ -68,7 +69,7 @@ function Btn({ n, e }: { n: Extract<GameNode, { t: "b" }>; e: Env }) {
   return (
     <Tap disabled={n.off} onPressIn={quick ? () => { down.current = true; go(); } : undefined} onPress={() => { if (down.current) down.current = false; else go(); }}
       accessibilityRole="button" accessibilityLabel={n.label} accessibilityState={{ disabled: !!n.off, selected: n.on }}
-      style={[native(n.s), fxOf(n.fx, e.calm), e.calm ? undefined : slide(n.tr)] as ViewStyle[]}>{many(n.c, e)}</Tap>
+      style={[native(n.s, true), fxOf(n.fx, e.calm), e.calm ? undefined : slide(n.tr)] as ViewStyle[]}>{many(n.c, e)}</Tap>
   );
 }
 const many = (k: Kid[], e: Env): ReactNode => k.map((n, i) => (n ? one(n, i, e) : null));
@@ -108,7 +109,7 @@ export function GameCanvas({ run, dishes, redraw, tick }: { run: GameRun; dishes
   return (
     <View style={{ gap: 12 }}>
       <View style={{ gap: 12 }}>{many(v.body, e)}</View>
-      <View style={{ minHeight: 48, justifyContent: "center" }}><Text variant="bodyBold" center color="#1F1810">{v.msg ?? ""}</Text></View>
+      <View style={{ minHeight: 48, justifyContent: "center" }}><Text variant="bodyBold" center color="#1B1A18">{v.msg ?? ""}</Text></View>
       {v.foot ? <View style={{ gap: 8 }}>{many(v.foot, e)}</View> : null}
     </View>
   );

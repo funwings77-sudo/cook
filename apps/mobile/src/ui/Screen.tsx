@@ -7,8 +7,8 @@ import { skyBg, space, usePalette } from "./theme";
 import { OfflineBanner } from "./States";
 import { Headline, TopBar } from "./V5";
 
-/** 탭 막대에 가리지 않도록 아래 여백(막대 60 + 떠 있는 14 + 여유). */
-export const TAB_BAR_SPACE = 112;
+/** 탭 막대에 가리지 않도록 아래 여백(막대 76 + 여유). */
+export const TAB_BAR_SPACE = 100;
 
 type HeaderProps = {
   /**
@@ -50,7 +50,7 @@ export function ScreenHeader({ title, subtitle, headline, topTitle, topBar, back
       {topBar ?? (back || right || top ? <TopBar back={back} title={top} right={right} /> : null)}
       {head ? <Headline soft={head.soft} strong={head.strong} style={{ marginTop: 4 }} /> : null}
       {subtitle ? (
-        <Text variant="body" color={p.muted}>
+        <Text variant="caption" color={p.muted}>
           {subtitle}
         </Text>
       ) : null}
@@ -89,17 +89,15 @@ export function Screen({ title, subtitle, headline, topTitle, topBar, back, righ
           {children}
         </View>
       )}
-      {footer ? <View style={[styles.footer, { paddingBottom: insets.bottom + 16 }]}>{footer}</View> : null}
+      {footer ? <View style={[styles.footer, { paddingBottom: insets.bottom + 12, backgroundColor: p.bg, borderTopWidth: 1, borderTopColor: p.line }]}>{footer}</View> : null}
       {scroll ? top.button((tabs ? TAB_BAR_SPACE - 16 : 20) + (footer ? 76 : 0) + insets.bottom) : null}
     </View>
   );
 }
 
 export function Section({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
-  const p = usePalette();
   return (
     <View style={styles.section}>
-      <View style={[styles.hairline, { backgroundColor: p.line }]} />
       <View style={styles.sectionHead}>
         <Text variant="h2" accessibilityRole="header" style={{ flex: 1 }}>
           {title}
@@ -114,10 +112,8 @@ export function Section({ title, action, children }: { title: string; action?: R
 const styles = StyleSheet.create({
   root: { flex: 1 },
   content: { paddingHorizontal: space.screenX, gap: 18 },
-  header: { gap: 6, paddingTop: 4 },
+  header: { gap: 4, paddingTop: 6 },
   footer: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: space.screenX, paddingTop: 10 },
-  // 잡지처럼: 섹션 위 가는 선 + 넉넉한 여백
-  section: { gap: space.block, marginTop: 28 },
-  hairline: { height: StyleSheet.hairlineWidth, marginBottom: 10 },
-  sectionHead: { flexDirection: "row", alignItems: "flex-end", gap: 8, minHeight: 32 },
+  section: { gap: 10, marginTop: 8 },
+  sectionHead: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 36 },
 });

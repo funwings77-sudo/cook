@@ -78,7 +78,7 @@ export default function Credits() {
       ) : (
         <View>
           {list.data.map((c) => (
-            <View key={`${c.kind}:${c.key}`} style={[styles.row, glass(p)]}>
+            <View key={`${c.kind}:${c.key}`} style={[styles.row, { borderBottomColor: p.line }]}>
               <Image source={{ uri: c.imageUrl }} style={[styles.thumb, { backgroundColor: p.surface }]} contentFit="cover" accessibilityIgnoresInvertColors />
               <View style={{ flex: 1, gap: 2 }}>
                 <Text variant="caption" color={p.muted}>{kindLabel[c.kind]}</Text>
@@ -87,7 +87,7 @@ export default function Credits() {
                 </Pressable>
                 <Pressable onPress={() => open(c.licenseUrl)} disabled={!c.licenseUrl} accessibilityRole="link" hitSlop={8} style={styles.link}>
                   <Text variant="caption" color={p.muted}>
-                    {t("작가 {author}", { author: c.author })} · {c.license}{c.note ? ` · ${c.note}` : ""}
+                    {t("작가 {author}", { author: c.author })}, {c.license}{c.note ? `, ${c.note}` : ""}
                   </Text>
                 </Pressable>
               </View>
@@ -95,15 +95,35 @@ export default function Credits() {
           ))}
         </View>
       )}
+
+      <Text variant="h2" accessibilityRole="header" style={{ marginTop: 12 }}>
+        {t("아이콘과 글꼴")}
+      </Text>
+      <View style={{ gap: 10 }}>
+        {ASSETS.map((c) => (
+          <View key={c.name} style={[styles.card, glass(p)]}>
+            <Pressable onPress={() => open(c.url)} accessibilityRole="link" accessibilityLabel={t("{name} 원본 열기", { name: c.name })} style={styles.linkLg}>
+              <Text variant="bodyBold" style={{ textDecorationLine: "underline" }}>{c.name}</Text>
+            </Pressable>
+            <Text variant="caption" color={p.muted}>{c.license}</Text>
+          </View>
+        ))}
+      </View>
     </Screen>
   );
 }
 
+/** 화면에 쓴 아이콘과 글꼴(웹 출처 화면과 같다) */
+const ASSETS = [
+  { name: "Flaticon UIcons", license: "Icons by Flaticon UIcons (flaticon.com)", url: "https://www.flaticon.com/uicons" },
+  { name: "Pretendard", license: "SIL Open Font License 1.1", url: "https://github.com/orioncactus/pretendard" },
+];
+
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", gap: 12, paddingVertical: 12, borderBottomWidth: StyleSheet.hairlineWidth, alignItems: "center" },
+  row: { flexDirection: "row", gap: 12, paddingVertical: 12, borderBottomWidth: 1, alignItems: "center" },
   thumb: { width: 72, height: 56, borderRadius: 12 },
   link: { minHeight: 32, justifyContent: "center" },
   linkLg: { minHeight: 48, justifyContent: "center" },
-  card: { borderRadius: 16, padding: 14, gap: 4 },
+  card: { borderRadius: 20, padding: 16, gap: 4 },
   cardHead: { flexDirection: "row", justifyContent: "space-between" },
 });

@@ -39,7 +39,7 @@ export default function LessonPlayer() {
               <Text variant="h2" color={color.cookText}>
                 {t("잠긴 강의예요")}
               </Text>
-              <PrimaryButton label={t("클래스로 돌아가기")} tone="light" onPress={() => router.back()} />
+              <PrimaryButton label={t("클래스로 돌아가기")} onPress={() => router.back()} />
             </View>
           ) : (
             <ErrorState error={play.error} onRetry={play.reload} />
@@ -65,7 +65,7 @@ export default function LessonPlayer() {
                   {t("이 강의에는 과제가 있어요. 클래스 화면에서 사진으로 낼 수 있어요.")}
                 </Text>
               ) : null}
-              <PrimaryButton label={t("클래스로 돌아가기")} tone="light" onPress={() => router.back()} />
+              <PrimaryButton label={t("클래스로 돌아가기")} onPress={() => router.back()} />
             </View>
           ) : null}
         </View>

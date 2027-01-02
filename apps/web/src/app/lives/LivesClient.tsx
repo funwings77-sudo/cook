@@ -4,7 +4,7 @@ import { useState } from "react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
-import { Chip, Headline, Screen, SecondaryButton, TopBar } from "@/components/ui";
+import { Headline, Note, Screen, SecondaryButton, TopBar } from "@/components/ui";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { LiveCard } from "@/components/LiveCard";
 import { t } from "@sotdam/shared";
@@ -20,10 +20,10 @@ export function LivesClient() {
     <Screen>
       <TopBar title={t("라이브")} right={user ? <SecondaryButton href="/me/lives">{t("내 라이브")}</SecondaryButton> : undefined} />
       <Headline className="mt-2" soft={t("크리에이터와 함께")} strong={t("라이브 강좌")} />
-      <p className="mt-2 text-[15px] text-muted">{t("크리에이터와 같은 시간에 함께 만들어요.")}</p>
-      <div className="mt-5 flex gap-2" role="tablist" aria-label={t("라이브 보기")}>
-        <Chip selected={tab === "UPCOMING"} onClick={() => { setTab("UPCOMING"); setPage(0); }}>{t("다가오는 라이브")}</Chip>
-        <Chip selected={tab === "ENDED"} onClick={() => { setTab("ENDED"); setPage(0); }}>{t("다시 보기")}</Chip>
+      <p className="mt-1.5 text-[15px] leading-[23px] text-muted">{t("크리에이터와 같은 시간에 함께 만들어요.")}</p>
+      <div className="segment mt-5" role="tablist" aria-label={t("라이브 보기")}>
+        <button type="button" role="tab" aria-selected={tab === "UPCOMING"} onClick={() => { setTab("UPCOMING"); setPage(0); }}>{t("다가오는 라이브")}</button>
+        <button type="button" role="tab" aria-selected={tab === "ENDED"} onClick={() => { setTab("ENDED"); setPage(0); }}>{t("다시 보기")}</button>
       </div>
       <div className="mt-5">
         {!ready || q.loading ? (
@@ -44,7 +44,7 @@ export function LivesClient() {
             </>
           )}
       </div>
-      <p className="mt-8 text-[13px] text-muted">{t("라이브는 크리에이터가 쓰는 방송 서비스에서 열려요. 입장 버튼은 시작 10분 전부터 눌러요.")}</p>
+      <Note icon="clock">{t("라이브는 크리에이터가 쓰는 방송 서비스에서 열려요. 입장 버튼은 시작 10분 전부터 눌러요.")}</Note>
     </Screen>
   );
 }

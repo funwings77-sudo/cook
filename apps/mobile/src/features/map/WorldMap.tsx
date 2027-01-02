@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from "react";
-import { Image as RNImage, Pressable, StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import { Image } from "expo-image";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming, type SharedValue } from "react-native-reanimated";
-import { CONTINENT_VIEW, COUNTRY_PIN, MAP_H, MAP_W, baseScale, clampView, clusterSpots, countryName, fitView, homeView, mapLabels, mapSpots, shortCount, spotName, spotsBox, t, zoomView, type Continent, type FoodType, type MapCluster, type MapPin, type MapView } from "@sotdam/shared";
+import { FOOD_PIN, emojiIcon, CONTINENT_VIEW, COUNTRY_PIN, MAP_H, MAP_W, baseScale, clampView, clusterSpots, countryName, fitView, homeView, mapLabels, mapSpots, shortCount, spotName, spotsBox, t, zoomView, type Continent, type FoodType, type MapCluster, type MapPin, type MapView } from "@sotdam/shared";
+import { Ic } from "@/ui/Icon";
 import { Text } from "@/ui/Text";
 import { fonts } from "@/ui/theme";
 
@@ -19,11 +20,10 @@ const DETAIL: [number, number, number, number, number][] = [
   [432, 48, 158, 112, require("../../../assets/map/d_europe.webp")], [770, 120, 125, 100, require("../../../assets/map/d_east.webp")],
   [730, 200, 150, 110, require("../../../assets/map/d_south.webp")], [225, 175, 115, 75, require("../../../assets/map/d_carib.webp")],
 ];
-const PIN: Record<FoodType, number> = {
-  SOUP: require("../../../assets/map/pin_SOUP.png"), RICE: require("../../../assets/map/pin_RICE.png"), MEAT: require("../../../assets/map/pin_MEAT.png"), SEA: require("../../../assets/map/pin_SEA.png"),
-  SIDE: require("../../../assets/map/pin_SIDE.png"), BAKE: require("../../../assets/map/pin_BAKE.png"), DRINK: require("../../../assets/map/pin_DRINK.png"), ETC: require("../../../assets/map/pin_ETC.png"),
-};
-export const FoodIcon = ({ type, size = 34 }: { type: FoodType; size?: number }) => <RNImage source={PIN[type]} style={{ width: size, height: size }} accessible={false} />;
+/** 음식 종류 아이콘 칸(회색 면 + 선 아이콘) */
+export const FoodIcon = ({ type, size = 46 }: { type: FoodType; size?: number }) => (
+  <View style={{ width: size, height: size, borderRadius: Math.round(size * 0.3), backgroundColor: "#f7f6f4", alignItems: "center", justifyContent: "center" }} accessible={false}><Ic name={emojiIcon(FOOD_PIN[type].emoji, "bowl")} size={Math.round(size * 0.46)} /></View>
+);
 
 export interface WorldMapHandle { flyCountry: (code: string) => void; flyContinent: (c: Continent | null) => void }
 
@@ -111,25 +111,26 @@ function Pin({ x, y, k, cx, cy, type, n, label, on, onPress, a11y }: {
   return (
     <Animated.View style={[styles.pin, st]} pointerEvents="box-none">
       <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={a11y} style={[styles.hit, on && styles.on]}>
-        {type ? <FoodIcon type={type} /> : <View style={styles.cluster}><Text variant="caption" color="#fff" style={{ fontFamily: fonts.bold, fontSize: 14, lineHeight: 18 }} allowFontScaling={false}>{shortCount(n)}</Text></View>}
+        {type ? <View style={styles.dot}><Ic name={emojiIcon(FOOD_PIN[type].emoji, "bowl")} size={17} /></View> : <View style={styles.cluster}><Text variant="caption" style={{ fontFamily: fonts.semibold, fontSize: 14, lineHeight: 18 }} allowFontScaling={false}>{shortCount(n)}</Text></View>}
       </Pressable>
-      {label ? <View style={styles.tag} pointerEvents="none"><Text variant="caption" color="#10262c" numberOfLines={1} allowFontScaling={false} style={{ fontFamily: fonts.bold, fontSize: 12, lineHeight: 15 }}>{label}</Text></View> : null}
+      {label ? <View style={styles.tag} pointerEvents="none"><Text variant="caption" numberOfLines={1} allowFontScaling={false} style={{ fontFamily: fonts.bold, fontSize: 12, lineHeight: 15 }}>{label}</Text></View> : null}
     </Animated.View>
   );
 }
 
 function Tool({ label, a11y, onPress, small }: { label: string; a11y?: string; onPress: () => void; small?: boolean }) {
-  return <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={a11y ?? label} style={({ pressed }) => [styles.tool, pressed && { opacity: 0.8 }]}><Text variant="bodyBold" color="#10262c" style={small ? { fontSize: 14 } : { fontSize: 22, lineHeight: 26 }}>{label}</Text></Pressable>;
+  return <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={a11y ?? label} style={({ pressed }) => [styles.tool, pressed && { opacity: 0.8 }]}><Text variant="bodyBold" style={small ? { fontSize: 14 } : { fontSize: 22, lineHeight: 26 }}>{label}</Text></Pressable>;
 }
 
 const styles = StyleSheet.create({
-  sea: { flex: 1, overflow: "hidden", backgroundColor: "#0c4a57" },
+  sea: { flex: 1, overflow: "hidden", backgroundColor: "#ffffff" },
   land: { position: "absolute", left: 0, top: 0, width: MAP_W, height: MAP_H, transformOrigin: "0 0" },
   pin: { position: "absolute", left: 0, top: 0, width: 120, alignItems: "center" },
-  hit: { width: 48, height: 48, alignItems: "center", justifyContent: "center", borderRadius: 24 },
-  on: { backgroundColor: "#fff", borderWidth: 3, borderColor: "#d8322a" },
-  cluster: { width: 40, height: 40, borderRadius: 20, backgroundColor: "#d8322a", borderWidth: 2.5, borderColor: "#fff", alignItems: "center", justifyContent: "center" },
-  tag: { marginTop: -5, borderRadius: 6, paddingHorizontal: 5, paddingVertical: 1, backgroundColor: "rgba(255,246,223,0.92)", maxWidth: 120 },
+  hit: { width: 48, height: 48, alignItems: "center", justifyContent: "center", borderRadius: 15 },
+  on: { backgroundColor: "#fff5d9", borderWidth: 2, borderColor: "#f7be2b" },
+  dot: { width: 34, height: 34, borderRadius: 17, backgroundColor: "#ffffff", borderWidth: 1, borderColor: "#eceae6", alignItems: "center", justifyContent: "center", boxShadow: "0 2px 6px rgba(27,26,24,0.16)" },
+  cluster: { minWidth: 34, height: 28, paddingHorizontal: 9, borderRadius: 9, backgroundColor: "#ffffff", boxShadow: "0 2px 6px rgba(27,26,24,0.16)", alignItems: "center", justifyContent: "center" },
+  tag: { marginTop: -5, borderRadius: 6, paddingHorizontal: 5, paddingVertical: 1, backgroundColor: "rgba(255,255,255,0.9)", maxWidth: 120 },
   tools: { position: "absolute", right: 12, bottom: 12, flexDirection: "row", gap: 6 },
-  tool: { minWidth: 48, height: 48, paddingHorizontal: 12, borderRadius: 14, backgroundColor: "#fff", alignItems: "center", justifyContent: "center" },
+  tool: { minWidth: 44, height: 44, paddingHorizontal: 12, borderRadius: 14, borderWidth: 1, borderColor: "#eceae6", backgroundColor: "#fff", alignItems: "center", justifyContent: "center" },
 });

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { localeMeta } from "@/lib/serverLocale";
-import { Screen } from "@/components/ui";
+import { Note, Screen } from "@/components/ui";
 import { PageHead } from "@/components/v3ui";
-import { t, tk } from "@sotdam/shared";
+import { t, tk, type IconKey } from "@sotdam/shared";
+import { Ic } from "@/components/Icons";
 
 export async function generateMetadata(): Promise<Metadata> {
   return localeMeta({ title: tk("담금주·발효 안전 수칙") });
@@ -17,19 +18,21 @@ const rules = [
   tk("판매하려면 주류 제조면허가 필요해요. 집에서 만든 술은 나눠 마시는 것까지만 해요."),
 ];
 
+const icons: IconKey[] = ["leaf", "flask", "drops", "eye", "user", "document"];
+
 export default function SafetyPage() {
   return (
     <Screen className="max-w-2xl">
       <PageHead title={t("안전 수칙")} soft={t("담금주·발효,")} strong={t("꼭 지킬 안전 수칙")} sub={t("안전하게 만들려면 꼭 지켜요.")} />
-      <ol className="mt-6 space-y-3">
+      <ol className="mt-5 space-y-2">
         {rules.map((r, i) => (
-          <li key={i} className="flex gap-3 rounded-[18px] bg-stone p-4">
-            <span aria-hidden className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-tomato" />
-            <span className="text-[16px]">{t(r)}</span>
+          <li key={i} className="card flex items-start gap-[13px] p-4">
+            <span aria-hidden className="icon-tile is-warm"><Ic name={icons[i]} size={21} exact /></span>
+            <span className="self-center text-[15px] leading-[23px]">{t(r)}</span>
           </li>
         ))}
       </ol>
-      <p className="mt-6 text-[13px] text-muted">{t("자세한 기준은 식품의약품안전처 안내를 따라요.")}</p>
+      <Note>{t("자세한 기준은 식품의약품안전처 안내를 따라요.")}</Note>
     </Screen>
   );
 }

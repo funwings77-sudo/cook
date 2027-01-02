@@ -3,7 +3,7 @@ import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, TextInput, Vie
 import { router, useLocalSearchParams } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useReducedMotion } from "react-native-reanimated";
-import { Ionicons } from "@expo/vector-icons";
+import { Ic, Ionicons } from "@/ui/Icon";
 import type { IngredientInfo, RecipeCard, RecipeDetail, Substitute } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
@@ -160,7 +160,7 @@ export default function AiChatScreen() {
     bot({
       text: name ? t("{name} 보관법이에요.", { name }) : t("남은 음식은 이렇게 보관해요."),
       lines: name && !lines.length ? [t("재료 사전에 '{name}' 보관법이 아직 없어요.", { name }), ...BASIC_STORAGE.map((x) => t(x))] : [...BASIC_STORAGE.map((x) => t(x)), ...lines],
-      source: lines.length ? `${t("재료 사전")}${src ? ` · ${src}` : ""}` : undefined,
+      source: lines.length ? `${t("재료 사전")}${src ? `, ${src}` : ""}` : undefined,
     });
   };
 
@@ -176,7 +176,7 @@ export default function AiChatScreen() {
     const info = await lookup(name);
     bot(
       info
-        ? { text: t("{name} 대신 쓸 재료예요.", { name: info.name }), subs: info.substitutes, source: info.source ? `${t("재료 사전")} · ${nutritionSourceLabel(info.source)}` : t("재료 사전") }
+        ? { text: t("{name} 대신 쓸 재료예요.", { name: info.name }), subs: info.substitutes, source: info.source ? `${t("재료 사전")}, ${nutritionSourceLabel(info.source)}` : t("재료 사전") }
         : { text: t("재료 사전에서 '{name}'을(를) 찾지 못했어요. 다른 이름으로 써 볼까요?", { name }) },
     );
   };
@@ -218,7 +218,7 @@ export default function AiChatScreen() {
         text: found.length ? t("'{key}'(으)로 찾은 요리예요.", { key }) : t("{name}에 대해 알려 드릴게요.", { name: info!.name }),
         recipes: found,
         lines: info ? [...info.storage.slice(0, 1).map((s) => t("보관: {text}", { text: s })), ...info.substitutes.slice(0, 2).map((s) => `${t("대신: {name}", { name: s.name })}${s.ratio ? ` (${s.ratio})` : ""}`)] : undefined,
-        source: info ? (info.source ? `${t("재료 사전")} · ${nutritionSourceLabel(info.source)}` : t("재료 사전")) : undefined,
+        source: info ? (info.source ? `${t("재료 사전")}, ${nutritionSourceLabel(info.source)}` : t("재료 사전")) : undefined,
         more: info ? { label: t("재료 자세히 보기"), onPress: () => router.push({ pathname: "/ingredients/[slug]", params: { slug: info.slug } }) } : undefined,
       });
     }
@@ -273,7 +273,7 @@ export default function AiChatScreen() {
         <IconCircle icon="chevron-back" label={t("이전")} onPress={goBack} />
         <View style={styles.headMid}>
           <View style={[styles.logo, { backgroundColor: p.accentSoft, borderColor: p.gold }]} importantForAccessibility="no-hide-descendants">
-            <Text style={{ color: p.gold, fontSize: 18, lineHeight: 22, fontFamily: fonts.bold }}>✦</Text>
+            <Ic name="sparkles" size={20} color={p.text} />
           </View>
           <View>
             <Text variant="bodyBold" accessibilityRole="header">
@@ -510,15 +510,10 @@ function BotAnswer({ m, onOpen, onPick }: { m: Extract<Msg, { role: "bot" }>; on
               {r.title}
             </Text>
             <Text variant="caption" color={p.muted} numberOfLines={1}>
-              {r.rating ? (
-                <Text variant="caption" color={p.star}>
-                  ★{" "}
-                </Text>
-              ) : null}
-              {r.rating ? `${r.rating.toFixed(1)} · ` : ""}
+              {r.rating ? `${t("{n}점", { n: r.rating.toFixed(1) })}, ` : ""}
               {minutesLabel(r.minutes)}
-              {r.sponsor ? ` · ${t("광고")} · ${r.sponsor.brand}` : ""}
-              {r.access !== "FREE" ? ` · ${t("잠김")}` : ""}
+              {r.sponsor ? `, ${t("광고")}, ${r.sponsor.brand}` : ""}
+              {r.access !== "FREE" ? `, ${t("잠김")}` : ""}
             </Text>
           </View>
           <Ionicons name="chevron-forward" size={18} color={p.faint} />
@@ -532,7 +527,7 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   head: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: space.screenX, minHeight: 60 },
   headMid: { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10 },
-  logo: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, alignItems: "center", justifyContent: "center" },
+  logo: { width: 44, height: 44, borderRadius: 14, alignItems: "center", justifyContent: "center" },
   status: { flexDirection: "row", alignItems: "center", gap: 5 },
   statusDot: { width: 8, height: 8, borderRadius: 4 },
   list: { paddingHorizontal: space.screenX, paddingTop: 8, paddingBottom: 16, gap: 12 },
@@ -543,14 +538,14 @@ const styles = StyleSheet.create({
   line: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
   bullet: { width: 6, height: 6, borderRadius: 3, marginTop: 9 },
   pickWrap: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  pick: { minHeight: 40, borderWidth: 1, borderRadius: r5.pill, paddingHorizontal: 14, justifyContent: "center" },
+  pick: { minHeight: 42, borderWidth: 1, borderRadius: r5.pill, paddingHorizontal: 14, justifyContent: "center" },
   more: { flexDirection: "row", alignItems: "center", gap: 4, minHeight: size.touchMin },
   recipeRow: { flexDirection: "row", alignItems: "center", gap: 10, maxWidth: "94%", minHeight: 64 },
   recipeImg: { width: 60, height: 60 },
   recipeBubble: { flex: 1, borderRadius: 18, paddingHorizontal: 14, paddingVertical: 10, gap: 2 },
   inputBar: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: space.screenX, paddingTop: 8 },
-  input: { flex: 1, height: 56, borderRadius: r5.pill, paddingHorizontal: 20, justifyContent: "center" },
+  input: { flex: 1, height: 54, borderRadius: 17, paddingHorizontal: 16, justifyContent: "center" },
   inputText: { fontFamily: fonts.regular, fontSize: 16, height: 54 },
-  send: { width: 56, height: 56, borderRadius: 28, alignItems: "center", justifyContent: "center" },
+  send: { width: 54, height: 54, borderRadius: 17, alignItems: "center", justifyContent: "center" },
   menu: { borderRadius: r5.small, paddingHorizontal: 14 },
 });

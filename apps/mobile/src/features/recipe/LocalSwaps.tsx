@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAsync } from "@/lib/useAsync";
@@ -16,7 +16,7 @@ export function LocalSwaps({ recipeId }: { recipeId: number }) {
   return (
     <View style={[styles.card, glass(p)]}>
       <Pressable onPress={() => setOpen((v) => !v)} accessibilityRole="button" accessibilityState={{ expanded: open }} style={styles.head}>
-        <Text variant="bodyBold" style={{ flex: 1 }}>🧺 {t("우리 동네 재료로 바꾸기")} · {t("{n}가지", { n: q.data.length })}</Text>
+        <Text variant="bodyBold" style={{ flex: 1 }}>{t("우리 동네 재료로 바꾸기")}, {t("{n}가지", { n: q.data.length })}</Text>
         <Ionicons name={open ? "chevron-up" : "chevron-down"} size={20} color={p.muted} />
       </Pressable>
       {open
@@ -25,7 +25,7 @@ export function LocalSwaps({ recipeId }: { recipeId: number }) {
               <Text variant="bodyBold">{s.ingredient}</Text>
               {s.options.map((o) => (
                 <View key={o.name} style={[styles.option, { backgroundColor: p.surface2 }]}>
-                  <Text variant="bodyBold">→ {o.name}</Text>
+                  <Text variant="bodyBold">{o.name}</Text>
                   <Text variant="caption" color={p.muted}>{o.ratio}</Text>
                   <Text variant="body">{o.taste}</Text>
                   {o.allergen ? <Text variant="caption" style={{ fontFamily: fonts.bold }}>{t("알레르기 확인: {name}", { name: o.allergen })}</Text> : null}

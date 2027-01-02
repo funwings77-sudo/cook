@@ -13,6 +13,7 @@ import { Screen } from "@/ui/Screen";
 import { ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { usePalette } from "@/ui/theme";
+import { Ic } from "@/ui/Icon";
 
 /** 지난 상차림 · 요리 도감(놀이에서 만난 요리, 실제로 만들었으면 숟가락 표시) */
 export default function PlayRecord() {
@@ -30,11 +31,11 @@ export default function PlayRecord() {
             {d.dishes.map((x) => (
               <Pressable key={x.code} style={styles.cell} onPress={() => router.push({ pathname: "/recipe/[id]", params: { id: x.slug } })} accessibilityRole="button" accessibilityLabel={`${l ? gt(x.name) : x.name}${x.cooked ? `, ${t("만들어 봤어요")}` : ""}`}>
                 <Cover uri={x.photo} category="COOKING" style={styles.photo} rounded={14} />
-                {x.cooked ? <View style={styles.spoon}><Text style={{ fontSize: 18 }} maxFontSizeMultiplier={1}>🥄</Text></View> : null}
+                {x.cooked ? <View style={styles.spoon}><Ic name="pot" size={15} /></View> : null}
                 <Text center variant="bodyBold" style={{ fontSize: 15, lineHeight: 20 }}>{l ? gt(x.name) : x.name}</Text>
               </Pressable>
             ))}
-            {Array.from({ length: Math.max(0, d.total - d.dishes.length) }, (_, i) => <View key={`q${i}`} style={styles.cell}><View style={[styles.photo, styles.none]}><Text variant="title" color="#8a7455">?</Text></View><Text center variant="caption" color={p.muted}>{t("아직")}</Text></View>)}
+            {Array.from({ length: Math.max(0, d.total - d.dishes.length) }, (_, i) => <View key={`q${i}`} style={styles.cell}><View style={[styles.photo, styles.none]}><Text variant="title" color="#6e6b65">?</Text></View><Text center variant="caption" color={p.muted}>{t("아직")}</Text></View>)}
             {Array.from({ length: (3 - (Math.max(d.total, d.dishes.length) % 3)) % 3 }, (_, i) => <View key={`e${i}`} style={styles.cell} />)}
           </View>
         </>
@@ -46,6 +47,6 @@ const styles = StyleSheet.create({
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
   cell: { flexBasis: "29%", flexGrow: 1, gap: 4 },
   photo: { width: "100%", aspectRatio: 4 / 3, borderRadius: 14 },
-  none: { backgroundColor: "#f4ede2", alignItems: "center", justifyContent: "center" },
-  spoon: { position: "absolute", right: 4, top: 4, width: 32, height: 32, borderRadius: 16, backgroundColor: "#fff", alignItems: "center", justifyContent: "center" },
+  none: { backgroundColor: "#f7f6f4", alignItems: "center", justifyContent: "center" },
+  spoon: { position: "absolute", right: 4, top: 4, width: 32, height: 32, borderRadius: 10, backgroundColor: "#fff", alignItems: "center", justifyContent: "center" },
 });

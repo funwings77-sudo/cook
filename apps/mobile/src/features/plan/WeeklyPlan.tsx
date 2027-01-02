@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, TextInput, View, useWindowDimensions } from "react-native";
 import { router } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { t, tk, won, type MealEntry, type MealPlan, type MealSlot, type RecipeCard } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
@@ -193,7 +193,7 @@ export function WeeklyPlan({ back }: { back?: boolean }) {
                 <View key={slot} style={[styles.slotCard, glass(p), current && { borderColor: p.gold, borderWidth: 1.5 }]}>
                   <Text variant="caption" color={current ? p.gold : p.muted} style={styles.slotLabel}>
                     {mealSlotLabel[slot]}
-                    {current ? t(" · 지금") : ""}
+                    {current ? t(", 지금") : ""}
                   </Text>
                   <View style={styles.slotRow}>
                     {days.map((d, i) => {
@@ -392,7 +392,7 @@ function CellSheet({ cell, onClose, onRemove, onAdded }: { cell: Cell | null; on
                   {m.recipe.title}
                 </Text>
                 <Text variant="caption" color={p.muted}>
-                  {t("{n}인분", { n: m.servings })} · {minutesLabel(m.recipe.minutes)}
+                  {t("{n}인분", { n: m.servings })}, {minutesLabel(m.recipe.minutes)}
                 </Text>
               </View>
             </Pressable>
@@ -441,7 +441,7 @@ function CellSheet({ cell, onClose, onRemove, onAdded }: { cell: Cell | null; on
                 </Text>
                 <Text variant="caption" color={p.muted}>
                   {minutesLabel(r.minutes)}
-                  {r.sponsor ? t(" · 광고 · {brand}", { brand: r.sponsor.brand }) : ""}
+                  {r.sponsor ? t(", 광고, {brand}", { brand: r.sponsor.brand }) : ""}
                 </Text>
               </View>
               <View style={[styles.addPill, { borderColor: p.gold }]}>
@@ -525,7 +525,7 @@ export function ShoppingCard() {
       )}
       <Pressable onPress={() => router.push("/shopping")} accessibilityRole="button" accessibilityLabel={t("장보기 리스트 전체 보기")} style={styles.shopMore}>
         <Text variant="bodyBold" color={p.gold} style={{ fontSize: 15 }}>
-          {items.length > shown.length ? t("{n}개 더 · 전체 보기", { n: items.length - shown.length }) : t("전체 보기")}
+          {items.length > shown.length ? t("{n}개 더, 전체 보기", { n: items.length - shown.length }) : t("전체 보기")}
         </Text>
         <Ionicons name="chevron-forward" size={16} color={p.gold} />
       </Pressable>
@@ -553,8 +553,8 @@ const styles = StyleSheet.create({
   pickRow: { flexDirection: "row", alignItems: "center", gap: 12, borderRadius: r5.small, padding: 8, paddingRight: 10, minHeight: 60 },
   pickMain: { flex: 1, flexDirection: "row", alignItems: "center", gap: 12, minHeight: size.touchMin },
   pickImg: { width: 44, height: 44 },
-  addPill: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
-  search: { flexDirection: "row", alignItems: "center", gap: 8, borderRadius: r5.pill, paddingHorizontal: 16, height: 48 },
+  addPill: { borderWidth: 1, borderRadius: 11, paddingHorizontal: 13, paddingVertical: 7 },
+  search: { flexDirection: "row", alignItems: "center", gap: 8, borderRadius: 16, paddingHorizontal: 16, height: 50 },
   searchInput: { flex: 1, fontFamily: fonts.regular, fontSize: 16, height: 46 },
   shop: { borderRadius: r5.small, padding: 16, gap: 4 },
   shopHead: { flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 6 },

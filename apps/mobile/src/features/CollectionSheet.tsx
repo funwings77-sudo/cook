@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ic, Ionicons } from "@/ui/Icon";
 import { t, type RecipeCollection } from "@sotdam/shared";
 import { api, errorKind, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
@@ -104,7 +104,7 @@ export function CollectionSheet({ recipeId, visible, onClose }: { recipeId: numb
                 accessibilityLabel={`${c.name}, ${t("레시피 {n}개", { n: c.count })}`}
                 style={[styles.row, glass(p)]}
               >
-                <Text style={{ fontSize: 22 }}>{c.emoji ?? "📁"}</Text>
+                {c.emoji ? <Text style={{ fontSize: 22 }}>{c.emoji}</Text> : <Ic name="box" size={22} />}
                 <View style={{ flex: 1 }}>
                   <Text variant="bodyBold">{c.name}</Text>
                   <Text variant="caption" color={p.muted}>

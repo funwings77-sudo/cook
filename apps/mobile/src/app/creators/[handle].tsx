@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { intlLocale, levelLabel, t, won } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
@@ -116,7 +116,7 @@ export default function CreatorPage() {
                   {k.title}
                 </Text>
                 <Text variant="caption" color={p.muted}>
-                  {t("{n}강", { n: k.lessons })} · {levelLabel[k.level]} · {k.includedInMaster ? t("마스터 포함") : won(k.priceKrw)}
+                  {t("{n}강", { n: k.lessons })}, {levelLabel[k.level]}, {k.includedInMaster ? t("마스터 포함") : won(k.priceKrw)}
                 </Text>
               </View>
               <Ionicons name="chevron-forward" size={20} color={p.muted} />

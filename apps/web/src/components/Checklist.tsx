@@ -18,10 +18,10 @@ export function Checklist({ items, dark, className = "", onPick }: {
     <ol className={`relative ${className}`}>
       {items.map((it, i) => {
         const dot = it.state === "done"
-          ? <span className="flex h-6 w-6 items-center justify-center rounded-full bg-olive text-white"><CheckIcon size={14} strokeWidth={3} /></span>
+          ? <span className="flex h-6 w-6 items-center justify-center rounded-[9px] bg-olive text-white"><CheckIcon size={14} strokeWidth={3} /></span>
           : it.state === "current"
             ? <span className="flex h-6 w-6 items-center justify-center"><span className="h-3.5 w-3.5 rounded-full bg-saffron" /></span>
-            : <span className={`h-6 w-6 rounded-full border-2 ${todo}`} />;
+            : <span className={`h-6 w-6 rounded-[9px] border-2 ${todo}`} />;
         const body = (
           <>
             <span className="relative flex flex-col items-center self-stretch">

@@ -16,6 +16,7 @@ import { ConfirmCard } from "@/components/Cards";
 import { EmptyState, ErrorState, LoginPrompt, Skeleton } from "@/components/states";
 import { ActionError, FilePick, PageHead, StarInput, useAction, useToast } from "@/components/v3ui";
 import { ScoreSlider } from "@/components/v4ui";
+import { Glyph, StarRow } from "@/components/Icons";
 
 type Scores = TastingNote["scores"];
 const SCORE_KEYS = Object.keys(tastingScoreLabel) as (keyof Scores)[];
@@ -56,19 +57,19 @@ export function TastingsClient() {
                   : !items.length ? <EmptyState emoji="🍶" title={t("아직 기록이 없어요")} body={t("맛을 점수로 남겨 두면 내 취향을 알 수 있어요.")} action={<div className="w-64"><PrimaryButton onClick={() => setEdit("new")}>{t("첫 기록 남기기")}</PrimaryButton></div>} />
                   : (
                     <>
-                      <ul className="divide-y divide-line rounded-[18px] glass">
+                      <ul className="divide-y divide-line card">
                         {items.map((n) => (
                           <li key={n.id}>
                             <button type="button" onClick={() => setEdit(n)} className="flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left">
                               {n.photoUrl
                                 // eslint-disable-next-line @next/next/no-img-element
                                 ? <img src={n.photoUrl} alt="" className="h-14 w-14 shrink-0 rounded-[12px] object-cover" />
-                                : <span aria-hidden className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[12px] bg-stone text-2xl">🍶</span>}
+                                : <span aria-hidden className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[12px] bg-stone"><Glyph e="🍶" size={22} /></span>}
                               <span className="min-w-0 flex-1">
                                 <span className="block truncate text-[16px] font-bold">{n.name}</span>
-                                <span className="block text-[13px] text-muted">{tastingKindLabel[n.kind]}{n.maker ? ` · ${n.maker}` : ""}{n.abv !== undefined && adult ? ` · ${n.abv}%` : ""} · {dateText(n.tastedAt)}</span>
+                                <span className="block text-[13px] text-muted">{tastingKindLabel[n.kind]}{n.maker ? `, ${n.maker}` : ""}{n.abv !== undefined && adult ? `, ${n.abv}%` : ""}, {dateText(n.tastedAt)}</span>
                               </span>
-                              <span className="shrink-0 text-star" aria-label={t("별점 {n}점", { n: n.rating })}>{"★".repeat(n.rating)}<span className="text-fg/20">{"★".repeat(Math.max(0, 5 - n.rating))}</span></span>
+                              <span className="shrink-0 text-star" aria-label={t("별점 {n}점", { n: n.rating })}><StarRow n={n.rating} /></span>
                             </button>
                           </li>
                         ))}
@@ -98,10 +99,10 @@ function StatsPane({ s, adult }: { s: AsyncState<TastingStats>; adult: boolean }
   if (s.loading) return <Skeleton className="h-64" />;
   if (s.error) return <ErrorState compact error={s.error} onRetry={s.reload} />;
   const d = s.data;
-  if (!d || d.total === 0) return <section className="rounded-[18px] glass p-5 text-[15px] text-muted">{t("기록이 쌓이면 종류별 평균 별점과 맛 점수를 보여 드려요.")}</section>;
+  if (!d || d.total === 0) return <section className="card p-[18px] text-[15px] text-muted">{t("기록이 쌓이면 종류별 평균 별점과 맛 점수를 보여 드려요.")}</section>;
   const byKind = d.byKind.filter((k) => adult || !ALCOHOL_TASTING_KINDS.includes(k.kind));
   return (
-    <section className="space-y-4 rounded-[18px] glass p-5">
+    <section className="space-y-4 card p-[18px]">
       <h2 className="font-extrabold">{t("내 기록 {n}개", { n: d.total })}</h2>
       <div>
         <p className="mb-2 text-[13px] font-bold text-muted">{t("평균 맛 점수")}</p>
@@ -109,7 +110,7 @@ function StatsPane({ s, adult }: { s: AsyncState<TastingStats>; adult: boolean }
           {SCORE_KEYS.map((k) => (
             <li key={k} className="flex items-center gap-2 text-[14px]">
               <span className="w-14 shrink-0">{tastingScoreLabel[k]}</span>
-              <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-stone" aria-hidden><span className="block h-full rounded-full bg-olive" style={{ width: `${(d.avgScores[k] / 5) * 100}%` }} /></span>
+              <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-stone" aria-hidden><span className="block h-full rounded-full bg-sage" style={{ width: `${(d.avgScores[k] / 5) * 100}%` }} /></span>
               <span className="w-8 text-right font-semibold">{d.avgScores[k].toFixed(1)}</span>
             </li>
           ))}
@@ -119,14 +120,14 @@ function StatsPane({ s, adult }: { s: AsyncState<TastingStats>; adult: boolean }
         <div>
           <p className="mb-2 text-[13px] font-bold text-muted">{t("종류별")}</p>
           <ul className="space-y-1 text-[14px]">
-            {byKind.map((k) => <li key={k.kind} className="flex justify-between"><span>{tastingKindLabel[k.kind]} {t("{n}개", { n: k.count })}</span><span className="font-semibold">★ {k.avgRating.toFixed(1)}</span></li>)}
+            {byKind.map((k) => <li key={k.kind} className="flex justify-between"><span>{tastingKindLabel[k.kind]} {t("{n}개", { n: k.count })}</span><span className="font-semibold"><Glyph e="★" size={17} className="mr-1.5" />{k.avgRating.toFixed(1)}</span></li>)}
           </ul>
         </div>
       )}
       {d.topRated.length > 0 && (
         <div>
           <p className="mb-2 text-[13px] font-bold text-muted">{t("가장 좋았던 것")}</p>
-          <ul className="space-y-1 text-[14px]">{d.topRated.filter((n) => adult || !ALCOHOL_TASTING_KINDS.includes(n.kind)).slice(0, 3).map((n) => <li key={n.id}>★ {n.rating} · {n.name}</li>)}</ul>
+          <ul className="space-y-1 text-[14px]">{d.topRated.filter((n) => adult || !ALCOHOL_TASTING_KINDS.includes(n.kind)).slice(0, 3).map((n) => <li key={n.id}><Glyph e="★" size={17} className="mr-1.5" />{n.rating}, {n.name}</li>)}</ul>
         </div>
       )}
     </section>
@@ -183,13 +184,13 @@ function TastingForm({ base, kinds, adult, onSaved }: { base: TastingNote | null
       <Field label={t("만든 곳(선택)")} hint={t("직접 적는 글이에요")}><input value={maker} onChange={(e) => setMaker(e.target.value)} maxLength={60} className={inputCls} /></Field>
       {alcohol && adult && <Field label={t("도수 %(선택)")}><input value={abv} onChange={(e) => setAbv(e.target.value)} inputMode="decimal" className={inputCls} /></Field>}
       <div><span className="mb-1 block text-[15px] font-bold">{t("별점")}</span><StarInput value={rating} onChange={setRating} /></div>
-      <fieldset className="space-y-1 rounded-[18px] glass p-4">
+      <fieldset className="space-y-1 card p-4">
         <legend className="px-1 text-[15px] font-bold">{t("맛 점수(0~5)")}</legend>
         {SCORE_KEYS.map((k) => <ScoreSlider key={k} label={tastingScoreLabel[k]} value={scores[k]} onChange={(n) => setScores((s) => ({ ...s, [k]: n }))} />)}
       </fieldset>
       <Field label={t("메모(선택)")}><textarea value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={500} rows={3} className={`${inputCls} h-auto py-3`} /></Field>
       <div className="flex flex-wrap items-center gap-3">
-        <FilePick accept="image/jpeg,image/png,image/webp,image/heic" label={up.busy ? t("올리는 중…") : photo || base?.photoUrl ? t("📷 사진 바꾸기") : t("📷 사진(선택)")} disabled={up.busy}
+        <FilePick accept="image/jpeg,image/png,image/webp,image/heic" label={up.busy ? t("올리는 중…") : photo || base?.photoUrl ? t("사진 바꾸기") : t("사진(선택)")} disabled={up.busy}
           onPick={async ([f]) => { const u = await up.run(() => uploadFile(f, "TASTING")); if (u) setPhoto({ id: u.id, url: u.url }); }} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {(photo?.url || base?.photoUrl) && <img src={photo?.url ?? base?.photoUrl} alt={t("기록 사진")} className="h-14 w-14 rounded-[10px] object-cover" />}
@@ -197,7 +198,7 @@ function TastingForm({ base, kinds, adult, onSaved }: { base: TastingNote | null
       </div>
       <ActionError error={up.error} />
       <PrimaryButton type="submit" disabled={act.busy || up.busy}>{act.busy ? t("저장하는 중…") : t("저장")}</PrimaryButton>
-      {base && <button type="button" onClick={() => setDel(true)} className="min-h-12 w-full rounded-[18px] font-bold text-muted">{t("이 기록 지우기")}</button>}
+      {base && <button type="button" onClick={() => setDel(true)} className="min-h-12 w-full rounded-[20px] font-bold text-muted">{t("이 기록 지우기")}</button>}
       <ActionError error={act.error} />
       <ConfirmCard open={del} title={t("이 기록을 지울까요?")} confirmLabel={t("지우기")} accent={false} busy={act.busy}
         points={[t("'{name}' 기록과 사진이 없어져요.", { name: base?.name }), t("되돌릴 수 없어요.")]} onCancel={() => setDel(false)} onConfirm={remove} />

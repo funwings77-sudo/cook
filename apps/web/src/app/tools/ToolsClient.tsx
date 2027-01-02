@@ -32,8 +32,8 @@ function Result({ children, estimate = true }: { children: ReactNode; estimate?:
 }
 function Tool({ id, title, sub, children, formula }: { id: string; title: string; sub: string; children: ReactNode; formula: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-24 rounded-[18px] glass p-5">
-      <h2 id={`${id}-t`} className="font-serif text-[20px] font-bold">{title}</h2>
+    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-24 card p-[18px]">
+      <h2 id={`${id}-t`} className="text-[20px] font-bold">{title}</h2>
       <p className="text-[14px] text-muted">{sub}</p>
       <div className="mt-4">{children}</div>
       <Details className="mt-4" summary={t("자세히 보기 (공식)")}><div className="space-y-1 text-[14px] text-muted">{formula}</div></Details>
@@ -61,7 +61,7 @@ export function ToolsClient() {
         {GROUPS.map((g) => (
           <div key={g.label} className="flex flex-wrap items-center gap-2">
             <span className="w-14 text-[14px] font-bold text-muted">{t(g.label)}</span>
-            {g.items.map(([id, l]) => <a key={id} href={`#${id}`} className="inline-flex min-h-12 items-center rounded-full glass px-4 text-[14px] font-semibold">{t(l)}</a>)}
+            {g.items.map(([id, l]) => <a key={id} href={`#${id}`} className="inline-flex min-h-12 items-center rounded-[15px] border border-line bg-white px-4 text-[14px] font-medium">{t(l)}</a>)}
           </div>
         ))}
       </nav>
@@ -85,7 +85,7 @@ function Bakers() {
   const tv = num(target);
   const changed = !f || !tv ? null : mode === "dough" ? scaleFormula(items, { doughG: tv }) : mode === "flour" ? scaleFormula(items, { flourG: tv }) : mode === "hydration" ? changeHydration(items, tv) : null;
   return (
-    <Tool id="bakers" title={t("베이커스 % · 스케일 · 수화율")} sub={t("밀가루를 100으로 두고 다른 재료 비율을 봐요. 양을 늘리거나 물만 바꿀 수 있어요.")}
+    <Tool id="bakers" title={t("베이커스 %, 스케일, 수화율")} sub={t("밀가루를 100으로 두고 다른 재료 비율을 봐요. 양을 늘리거나 물만 바꿀 수 있어요.")}
       formula={<><p>{t("베이커스 % = 재료 무게 ÷ 밀가루 무게 × 100")}</p><p>{t("수화율 = 물(우유 87%, 달걀 75% 등 물로 환산) ÷ 밀가루 × 100")}</p><p>{t("스타터는 100% 수화로 보고 절반은 밀가루, 절반은 물로 셉니다.")}</p><p>{t("수화율 바꾸기는 첫 번째 ‘물’ 재료만 고칩니다.")}</p></>}>
       <ul className="space-y-2">
         {rows.map((r, i) => (
@@ -99,7 +99,7 @@ function Bakers() {
       <button type="button" onClick={() => setRows([...rows, { name: "", grams: "" }])} className="mt-1 min-h-12 text-[15px] font-bold">{t("+ 재료 더하기")}</button>
       {!f ? <Result estimate={false}>{t("밀가루(강력분·중력분·통밀 등) 재료를 넣어 주세요.")}</Result> : (
         <Result>
-          <p><b>{t("수화율 {n}%", { n: f.hydrationPct })}</b> · {t("밀가루 {n}g", { n: f.flourG })} · {t("반죽 {n}g", { n: f.totalG })}</p>
+          <p><b>{t("수화율 {n}%", { n: f.hydrationPct })}</b>, {t("밀가루 {n}g", { n: f.flourG })}, {t("반죽 {n}g", { n: f.totalG })}</p>
           <ul className="mt-1 text-[15px]">{f.lines.map((l, i) => <li key={i}>{t(l.name)} {l.grams}g → <b>{l.pct}%</b></li>)}</ul>
         </Result>
       )}
@@ -108,7 +108,7 @@ function Bakers() {
           <div className="flex flex-wrap gap-2" role="group" aria-label={t("바꾸기")}>
             {([["dough", t("반죽 총량으로")], ["flour", t("밀가루 양으로")], ["hydration", t("수화율 바꾸기")]] as const).map(([k, l]) => (
               <button key={k} type="button" aria-pressed={mode === k} onClick={() => { setMode(mode === k ? "none" : k); setTarget(""); }}
-                className={`min-h-12 rounded-full px-4 text-[14px] font-semibold ${mode === k ? "bg-sage text-on-sage" : "bg-stone"}`}>{l}</button>
+                className={`min-h-12 rounded-[14px] px-4 text-[14px] font-medium ${mode === k ? "border border-sage bg-sage text-on-sage" : "border border-line bg-stone"}`}>{l}</button>
             ))}
           </div>
           {mode !== "none" && (
@@ -163,7 +163,7 @@ function Starter() {
       <div className="flex flex-wrap gap-2" role="group" aria-label={t("비율")}>
         {([[1, 1, 1], [1, 2, 2], [1, 5, 5]] as [number, number, number][]).map((r) => (
           <button key={r.join(":")} type="button" aria-pressed={ratio.join() === r.join()} onClick={() => setRatio(r)}
-            className={`min-h-12 rounded-full px-4 text-[14px] font-semibold ${ratio.join() === r.join() ? "bg-sage text-on-sage" : "bg-stone"}`}>{r.join(":")}</button>
+            className={`min-h-12 rounded-[14px] px-4 text-[14px] font-medium ${ratio.join() === r.join() ? "border border-sage bg-sage text-on-sage" : "border border-line bg-stone"}`}>{r.join(":")}</button>
         ))}
       </div>
       <div className="mt-3 max-w-xs"><N label={t("남길 스타터")} unit="g" value={keep} set={setKeep} /></div>
@@ -183,8 +183,8 @@ function Abv() {
       {res?.err ? <Result estimate={false}>{t(res.err)}</Result> : res?.v && (
         <Result>
           {t("약")} <b>{res.v.abv}%</b>
-          <div className="mt-2 h-3 overflow-hidden rounded-full bg-paper" role="img" aria-label={t("단맛이 {n}% 줄었어요", { n: Math.round(res.v.drop * 100) })}>
-            <div className="h-full rounded-full bg-olive" style={{ width: `${res.v.drop * 100}%` }} />
+          <div className="mt-2 h-3 overflow-hidden rounded-full bg-white" role="img" aria-label={t("단맛이 {n}% 줄었어요", { n: Math.round(res.v.drop * 100) })}>
+            <div className="h-full rounded-full bg-sage" style={{ width: `${res.v.drop * 100}%` }} />
           </div>
           <p className="mt-1 text-[14px] text-muted">{t("단맛이 {n}% 줄었어요", { n: Math.round(res.v.drop * 100) })}</p>
         </Result>
@@ -210,7 +210,7 @@ function Sugar() {
   const [sugar, setSugar] = useState("200"), [vol, setVol] = useState("1"), [target, setTarget] = useState("12"), [have, setHave] = useState("0");
   const s = num(sugar), v = num(vol), tg = num(target), h = num(have) ?? 0;
   return (
-    <Tool id="sugar" title={t("잠재 알코올 · 목표 도수 당량")} sub={t("넣은 당으로 나올 수 있는 도수, 또는 원하는 도수에 필요한 당을 봐요.")}
+    <Tool id="sugar" title={t("잠재 알코올, 목표 도수 당량")} sub={t("넣은 당으로 나올 수 있는 도수, 또는 원하는 도수에 필요한 당을 봐요.")}
       formula={<><p>{t("당 1g → 알코올 약 0.51g, 알코올 밀도 0.789g/ml")}</p><p>{t("잠재 도수(%) = 당(g) ÷ 부피(L) × 0.51 ÷ 0.789 ÷ 10")}</p><p>{t("필요한 당(g) = 목표 도수 × 10 × 0.789 ÷ 0.51 × 부피 − 이미 있는 당")}</p></>}>
       <div className="grid grid-cols-2 gap-3"><N label={t("당")} unit="g" value={sugar} set={setSugar} /><N label={t("전체 부피")} unit="L" value={vol} set={setVol} /></div>
       {s !== null && v ? <Result>{t("끝까지 발효되면 약")} <b>{potentialAbv(s, v)}%</b></Result> : null}
@@ -228,7 +228,7 @@ function Break() {
     <Tool id="break" title={t("당 1/3 분해 지점")} sub={t("영양제를 나눠 넣을 때 마지막으로 넣는 때를 알려 줘요.")}
       formula={<p>{t("1/3 지점 비중 = 처음 비중 − (처음 비중 − 기대 최종 비중) ÷ 3")}</p>}>
       <div className="grid grid-cols-3 gap-3"><N label={t("처음 비중")} value={og} set={setOg} /><N label={t("지금 비중")} value={cur} set={setCur} /><N label={t("기대 최종 비중")} value={fg} set={setFg} /></div>
-      {res && <Result>{t("1/3 지점은")} <b>{res.breakAt.toFixed(3)}</b> · {res.reached ? t("이미 지났어요. 영양제는 이제 그만 넣어요.") : t("아직이에요.")}</Result>}
+      {res && <Result>{t("1/3 지점은")} <b>{res.breakAt.toFixed(3)}</b>, {res.reached ? t("이미 지났어요. 영양제는 이제 그만 넣어요.") : t("아직이에요.")}</Result>}
     </Tool>
   );
 }
@@ -240,17 +240,17 @@ function Nutrient() {
   const res = o !== null && v !== null ? nutrientSchedule(o, v, need) : null;
   return (
     <Tool id="nutrient" title={t("영양제 나눠 넣기(미드·과실주)")} sub={t("효모 영양제 총량을 어림하고 4번에 나눠 넣는 일정을 짜요.")}
-      formula={<><p>{t("총량(g) ≈ (처음 비중 − 1) × 1000 × 부피(L) × 효모 요구도(낮음 0.0075 · 보통 0.009 ·높음 0.0125)")}</p><p>{t("24·48·72시간과 당 1/3 분해 지점에 똑같이 나눠 넣어요.")}</p></>}>
+      formula={<><p>{t("총량(g) ≈ (처음 비중 − 1) × 1000 × 부피(L) × 효모 요구도(낮음 0.0075, 보통 0.009 ·높음 0.0125)")}</p><p>{t("24·48·72시간과 당 1/3 분해 지점에 똑같이 나눠 넣어요.")}</p></>}>
       <div className="grid grid-cols-2 gap-3"><N label={t("처음 비중")} value={og} set={setOg} /><N label={t("부피")} unit="L" value={vol} set={setVol} /></div>
       <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t("효모 요구도")}>
         {([["LOW", t("적게 먹는 효모")], ["MEDIUM", t("보통")], ["HIGH", t("많이 먹는 효모")]] as const).map(([k, l]) => (
-          <button key={k} type="button" aria-pressed={need === k} onClick={() => setNeed(k)} className={`min-h-12 rounded-full px-4 text-[14px] font-semibold ${need === k ? "bg-sage text-on-sage" : "bg-stone"}`}>{l}</button>
+          <button key={k} type="button" aria-pressed={need === k} onClick={() => setNeed(k)} className={`min-h-12 rounded-[14px] px-4 text-[14px] font-medium ${need === k ? "border border-sage bg-sage text-on-sage" : "border border-line bg-stone"}`}>{l}</button>
         ))}
       </div>
       {res && (
         <Result>
           {t("총")} <b>{res.totalG}g</b>
-          <ul className="mt-1 text-[15px]">{res.additions.map((a) => <li key={a.at}>{t(a.at)} · {a.grams}g</li>)}</ul>
+          <ul className="mt-1 text-[15px]">{res.additions.map((a) => <li key={a.at}>{t(a.at)}, {a.grams}g</li>)}</ul>
           <p className="mt-1 text-[14px] text-muted">{t("제품 설명서에 적힌 용량을 넘기지 마세요.")}</p>
         </Result>
       )}
@@ -266,15 +266,15 @@ function Brew() {
   const warn = r ? makgeolliRatio(r, n, w).warnings : [];
   return (
     <Tool id="brew" title={t("막걸리 단양·이양·삼양 배합")} sub={t("쌀 총량을 단계별로 나누고 누룩·물 양과 날짜를 짜요.")}
-      formula={<><p>{t("쌀 나누기: 이양 1:2, 삼양 1:2:3 · 누룩은 밑술에 쌀 총량 × 누룩 %")}</p><p>{t("물 = 그 단계 쌀 × 물 % · 덧술 간격 3~4일, 마지막 덧술 뒤 2~3주에 거르기(흔히 쓰는 기본값)")}</p></>}>
+      formula={<><p>{t("쌀 나누기: 이양 1:2, 삼양 1:2:3, 누룩은 밑술에 쌀 총량 × 누룩 %")}</p><p>{t("물 = 그 단계 쌀 × 물 %, 덧술 간격 3~4일, 마지막 덧술 뒤 2~3주에 거르기(흔히 쓰는 기본값)")}</p></>}>
       <div className="flex flex-wrap gap-2" role="group" aria-label={t("빚는 방법")}>
-        {([1, 2, 3] as const).map((s) => <button key={s} type="button" aria-pressed={stages === s} onClick={() => setStages(s)} className={`min-h-12 rounded-full px-4 text-[14px] font-semibold ${stages === s ? "bg-sage text-on-sage" : "bg-stone"}`}>{[t("단양주"), t("이양주"), t("삼양주")][s - 1]}</button>)}
+        {([1, 2, 3] as const).map((s) => <button key={s} type="button" aria-pressed={stages === s} onClick={() => setStages(s)} className={`min-h-12 rounded-[14px] px-4 text-[14px] font-medium ${stages === s ? "border border-sage bg-sage text-on-sage" : "border border-line bg-stone"}`}>{[t("단양주"), t("이양주"), t("삼양주")][s - 1]}</button>)}
       </div>
       <div className="mt-3 grid grid-cols-3 gap-3"><N label={t("쌀 총량")} unit="g" value={rice} set={setRice} /><N label={t("누룩")} unit="%" value={nuruk} set={setNuruk} /><N label={t("물")} unit="%" value={water} set={setWater} /></div>
       {plan && (
         <Result>
-          <ul className="text-[15px]">{plan.steps.map((s) => <li key={s.name}><b>{t("{day}일째 {name}", { day: s.day, name: t(s.name) })}</b> · {t("쌀 {n}g", { n: s.riceG })}{s.nurukG ? " · " + t("누룩 {n}g", { n: s.nurukG }) : ""} · {t("물 {n}g", { n: s.waterG })}</li>)}</ul>
-          <p className="mt-1">{t("{day}일째쯤 걸러요 · 물 합계 {n}g", { day: plan.strainDay, n: plan.totalWaterG })}</p>
+          <ul className="text-[15px]">{plan.steps.map((s) => <li key={s.name}><b>{t("{day}일째 {name}", { day: s.day, name: t(s.name) })}</b>, {t("쌀 {n}g", { n: s.riceG })}{s.nurukG ? ", " + t("누룩 {n}g", { n: s.nurukG }) : ""}, {t("물 {n}g", { n: s.waterG })}</li>)}</ul>
+          <p className="mt-1">{t("{day}일째쯤 걸러요, 물 합계 {n}g", { day: plan.strainDay, n: plan.totalWaterG })}</p>
           {warn.map((x) => <p key={x} className="mt-1 text-[14px] font-semibold">{t(x)}</p>)}
         </Result>
       )}
@@ -307,14 +307,14 @@ function Measure() {
   const g = parsed ? toGrams(parsed.amount, parsed.unit, undefined, num(density) ?? 1) : null;
   return (
     <Tool id="measure" title={t("계량 변환")} sub={t("‘1과 1/2컵’, ‘2큰술’처럼 쓰면 그램으로 바꿔요.")}
-      formula={<><p>{t("한국 기준 1컵 200ml · 큰술 15ml · 작은술 5ml (미국 cup 240ml)")}</p><p>{t("그램 = 부피(ml) × 밀도(물 1, 밀가루 약 0.55, 설탕 약 0.85, 기름 약 0.92)")}</p><p>{t("쓸 수 있는 단위: {units}", { units: shownUnits().join(", ") })}</p></>}>
+      formula={<><p>{t("한국 기준 1컵 200ml, 큰술 15ml, 작은술 5ml (미국 cup 240ml)")}</p><p>{t("그램 = 부피(ml) × 밀도(물 1, 밀가루 약 0.55, 설탕 약 0.85, 기름 약 0.92)")}</p><p>{t("쓸 수 있는 단위: {units}", { units: shownUnits().join(", ") })}</p></>}>
       <div className="grid grid-cols-2 gap-3">
         <label className="block"><span className="mb-1 block text-[14px] font-bold">{t("분량")}</span><input className={inCls} value={text} onChange={(e) => setText(e.target.value)} /></label>
         <N label={t("밀도(물=1)")} value={density} set={setDensity} />
       </div>
       <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t("밀도 고르기")}>
         {([[t("물"), "1"], [t("밀가루"), "0.55"], [t("설탕"), "0.85"], [t("기름"), "0.92"], [t("꿀"), "1.4"]] as const).map(([l, d]) => (
-          <button key={l} type="button" aria-pressed={density === d} onClick={() => setDensity(d)} className={`min-h-12 rounded-full px-3 text-[14px] font-semibold ${density === d ? "bg-sage text-on-sage" : "bg-stone"}`}>{l}</button>
+          <button key={l} type="button" aria-pressed={density === d} onClick={() => setDensity(d)} className={`min-h-12 rounded-[14px] px-3 text-[14px] font-semibold ${density === d ? "border border-sage bg-sage text-on-sage" : "border border-line bg-stone"}`}>{l}</button>
         ))}
       </div>
       {!parsed ? <Result estimate={false}>{t("숫자와 단위로 써 주세요. 예: 2큰술, 200ml")}</Result>

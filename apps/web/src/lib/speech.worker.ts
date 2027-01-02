@@ -4,7 +4,7 @@
  * 화면이 멈추지 않도록 따로 돌고, 소리는 기기 밖으로 나가지 않는다. 모델은 처음 한 번 내려받아 브라우저가 보관한다.
  *
  * 받는 것: { audio: Float32Array(16kHz 모노), language }
- * 보내는 것: { type: "load", pct } · { type: "progress", pct, text } · { type: "done", segments } · { type: "error", message }
+ * 보내는 것: { type: "load", pct }, { type: "progress", pct, text }, { type: "done", segments }, { type: "error", message }
  */
 import { pipeline, env, type AutomaticSpeechRecognitionPipeline } from "@huggingface/transformers";
 

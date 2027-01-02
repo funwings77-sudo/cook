@@ -2,7 +2,7 @@ import { memo, type ReactNode } from "react";
 import { Pressable, StyleSheet, TextInput, View, type StyleProp, type ViewStyle } from "react-native";
 import { router } from "expo-router";
 import { Image } from "expo-image";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { t } from "@sotdam/shared";
 import { Text } from "./Text";
 import { fonts, glass, onPhoto, r5, scrimCircle, size, press, usePalette } from "./theme";
@@ -35,13 +35,13 @@ export const IconCircle = memo(function IconCircle({
   const p = usePalette();
   const bg: ViewStyle =
     tone === "white"
-      ? { backgroundColor: p.glassStrong }
+      ? { backgroundColor: p.bg }
       : tone === "ink"
         ? { backgroundColor: p.primaryBg }
         : tone === "accent"
           ? { backgroundColor: p.accent }
           : tone === "scrim"
-            ? { backgroundColor: scrimCircle, borderWidth: 1, borderColor: "rgba(255,255,255,0.14)" }
+            ? { backgroundColor: scrimCircle, borderWidth: 1, borderColor: onPhoto.line }
             : glass(p);
   const fg = fgOverride ?? (tone === "ink" ? p.primaryText : tone === "accent" ? p.onAccent : tone === "scrim" ? "#ffffff" : p.text);
   return (
@@ -50,7 +50,7 @@ export const IconCircle = memo(function IconCircle({
       accessibilityLabel={badge ? t("{label} {n}개", { label, n: badge }) : dot ? t("{label}, 새 소식 있음", { label }) : label}
       onPress={onPress}
       hitSlop={d < size.touchMin ? (size.touchMin - d) / 2 : undefined}
-      style={({ pressed }) => [styles.circle, { width: d, height: d, borderRadius: d / 2 }, bg, press(pressed, "icon")]}
+      style={({ pressed }) => [styles.circle, { width: d, height: d, borderRadius: Math.round(d * 0.32) }, bg, press(pressed, "icon")]}
     >
       <Ionicons name={icon} size={Math.round(d * 0.46)} color={fg} />
       {dot && !badge ? <View style={[styles.dot, { backgroundColor: p.accent, borderColor: p.surface }]} /> : null}
@@ -96,9 +96,10 @@ export function TopBar({
   const hello = timeGreeting();
   return (
     <View style={styles.bar}>
+      {back && title ? <Text variant="topTitle" accessibilityRole="header" numberOfLines={1} style={styles.mid}>{title}</Text> : null}
       <View style={[styles.side, { flex: 1 }]}>
         {back ? <IconCircle icon="chevron-back" label={t("이전")} onPress={onBack} /> : null}
-        {title ? (
+        {title && !back ? (
           <Text variant="topTitle" accessibilityRole="header" numberOfLines={1} style={styles.title}>
             {title}
           </Text>
@@ -115,14 +116,11 @@ export function TopBar({
               {profile.avatarUrl ? (
                 <Image source={{ uri: profile.avatarUrl }} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityIgnoresInvertColors />
               ) : (
-                <Ionicons name="person" size={20} color={p.muted} />
+                <Ionicons name="person" size={20} color={p.text} />
               )}
             </View>
             <View style={{ flexShrink: 1 }}>
-              <Text variant="caption" color={p.muted} numberOfLines={1}>
-                {hello}
-              </Text>
-              <Text variant="bodyBold" numberOfLines={1} style={{ fontSize: 17 }}>
+              <Text variant="body" numberOfLines={1} style={{ fontSize: 16, lineHeight: 22 }}>
                 {profile.name}
               </Text>
             </View>
@@ -140,9 +138,7 @@ export function Headline({ soft, strong, style }: { soft?: string; strong: strin
   return (
     <View style={style} accessible accessibilityRole="header" accessibilityLabel={soft ? `${soft} ${strong}` : strong}>
       {soft ? (
-        <Text variant="displaySoft" color={p.gold} style={{ marginBottom: 8 }}>
-          {soft}
-        </Text>
+        <Text variant="display">{soft}</Text>
       ) : null}
       <Text variant="display">{strong}</Text>
     </View>
@@ -180,7 +176,7 @@ export function SearchPill({
   filterOn?: boolean;
 }) {
   const p = usePalette();
-  const icon = <Ionicons name="search" size={20} color={p.muted} />;
+  const icon = <Ionicons name="search" size={20} color={p.text} />;
   const filter = onFilter ? (
     <Pressable
       onPress={onFilter}
@@ -189,7 +185,7 @@ export function SearchPill({
       accessibilityState={{ expanded: !!filterOn }}
       style={({ pressed }) => [styles.searchBtn, filterOn && { backgroundColor: p.accentSoft }, press(pressed, "icon")]}
     >
-      <Ionicons name={filterOn ? "funnel" : "funnel-outline"} size={19} color={filterOn ? p.gold : p.text} />
+      <Ionicons name={"options-outline"} size={20} color={filterOn ? p.gold : p.text} />
     </Pressable>
   ) : null;
   const suggest = onSuggest ? (
@@ -201,13 +197,13 @@ export function SearchPill({
       style={({ pressed }) => [styles.suggest, { backgroundColor: p.accent }, press(pressed, "md", 0.8)]}
     >
       <Text variant="bodyBold" color={p.onAccent} style={{ fontSize: 15 }}>
-        ✦ {suggestLabel}
+        {suggestLabel}
       </Text>
     </Pressable>
   ) : null;
   if (onChangeText) {
     return (
-      <View style={[styles.search, { backgroundColor: p.surface }]}>
+      <View style={[styles.search, { backgroundColor: p.bg, borderColor: p.line }]}>
         {icon}
         <TextInput
           value={value}
@@ -235,7 +231,7 @@ export function SearchPill({
     );
   }
   return (
-    <View style={[styles.search, { backgroundColor: p.surface }]}>
+    <View style={[styles.search, { backgroundColor: p.bg, borderColor: p.line }]}>
       <Pressable onPress={onPress} accessibilityRole="search" accessibilityLabel={inputLabel ?? placeholder} style={({ pressed }) => [styles.searchPress, press(pressed, "card", 0.8)]}>
         {icon}
         <Text variant="body" color={p.muted} numberOfLines={1} style={{ flex: 1 }}>
@@ -252,17 +248,17 @@ export function TimePill({ label, icon = "time-outline", tone = "sage", small }:
   const p = usePalette();
   const bg: ViewStyle =
     tone === "sage"
-      ? { backgroundColor: scrimCircle, borderWidth: 1, borderColor: onPhoto.line }
+      ? { backgroundColor: "#ffffff" }
       : tone === "white"
         ? { backgroundColor: p.glassStrong }
         : tone === "accent"
           ? { backgroundColor: p.accent }
           : glass(p);
-  const fg = tone === "sage" ? onPhoto.text : tone === "accent" ? p.onAccent : p.text;
+  const fg = tone === "accent" ? p.onAccent : p.text;
   return (
     <View style={[styles.pill, small && styles.pillSmall, bg]}>
-      {icon ? <Ionicons name={icon} size={small ? 13 : 15} color={tone === "white" && icon.startsWith("star") ? p.gold : fg} /> : null}
-      <Text variant="caption" color={fg} style={{ fontFamily: fonts.bold }} numberOfLines={1}>
+      {icon ? <Ionicons name={icon} size={small ? 13 : 15} color={icon.startsWith("star") ? p.star : fg} /> : null}
+      <Text variant="caption" color={fg} numberOfLines={1}>
         {label}
       </Text>
     </View>
@@ -328,15 +324,16 @@ const styles = StyleSheet.create({
   bar: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 56, gap: 8 },
   side: { flexDirection: "row", alignItems: "center", gap: 10, flexShrink: 1 },
   title: { flexShrink: 1 },
+  mid: { position: "absolute", left: 104, right: 104, textAlign: "center" },
   profile: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: size.touchMin, flexShrink: 1 },
-  avatar: { width: 40, height: 40, borderRadius: 20, overflow: "hidden", alignItems: "center", justifyContent: "center" },
-  search: { height: 56, borderRadius: r5.pill, flexDirection: "row", alignItems: "center", gap: 10, paddingLeft: 18, paddingRight: 4 },
+  avatar: { width: 46, height: 46, borderRadius: 23, overflow: "hidden", alignItems: "center", justifyContent: "center" },
+  search: { height: 52, borderRadius: 17, borderWidth: 1, flexDirection: "row", alignItems: "center", gap: 10, paddingLeft: 16, paddingRight: 4 },
   searchPress: { flex: 1, flexDirection: "row", alignItems: "center", gap: 10, alignSelf: "stretch" },
   searchInput: { flex: 1, fontFamily: fonts.regular, fontSize: 16, height: 48 },
-  searchBtn: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" },
+  searchBtn: { width: 44, height: 44, borderRadius: 14, alignItems: "center", justifyContent: "center" },
   suggest: { height: 44, borderRadius: r5.pill, paddingHorizontal: 16, alignItems: "center", justifyContent: "center", minWidth: 48 },
-  pill: { flexDirection: "row", alignItems: "center", gap: 5, borderRadius: r5.pill, paddingHorizontal: 12, paddingVertical: 7, alignSelf: "flex-start" },
-  pillSmall: { paddingHorizontal: 9, paddingVertical: 3 },
+  pill: { flexDirection: "row", alignItems: "center", gap: 5, minHeight: 30, borderRadius: 10, paddingHorizontal: 11, paddingVertical: 4, alignSelf: "flex-start" },
+  pillSmall: { minHeight: 28, borderRadius: 9, paddingHorizontal: 9, paddingVertical: 3 },
   row: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 8 },
-  rowIcon: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" },
+  rowIcon: { width: 46, height: 46, borderRadius: 14, alignItems: "center", justifyContent: "center" },
 });

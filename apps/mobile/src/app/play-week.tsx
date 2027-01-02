@@ -1,6 +1,5 @@
 import { router } from "expo-router";
 import { countryName, t } from "@sotdam/shared";
-import { flagEmoji } from "@/features/CountryRegionSheet";
 import { CookPhotos } from "@/features/play/PlayMore";
 import { api } from "@/lib/api";
 import { dayLabel } from "@/lib/labels";
@@ -22,7 +21,7 @@ export default function PlayWeek() {
       {!q.data && q.error ? <ErrorState error={q.error} onRetry={q.reload} /> : !q.data ? <Skeleton height={320} radius={24} /> : !w ? <EmptyState icon="restaurant-outline" title={t("이번 주 요리를 준비하고 있어요")} /> : (
         <>
           <Cover uri={w.recipe.coverUrl} category={w.recipe.category} style={{ width: "100%", aspectRatio: 4 / 3 }} rounded={24} />
-          <Text variant="bodyBold" color={p.muted}>{flagEmoji(w.country)} {countryName[w.country] ?? w.country}</Text>
+          <Text variant="bodyBold" color={p.muted}>{countryName[w.country] ?? w.country}</Text>
           <Text variant="title" accessibilityRole="header">{w.name}</Text>
           <Text variant="body">{w.story}</Text>
           <PrimaryButton large label={t("이 요리 만들기")} onPress={() => router.push({ pathname: "/recipe/[id]", params: { id: String(w.recipe.id) } })} />

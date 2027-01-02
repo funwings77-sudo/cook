@@ -6,7 +6,6 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
 import { guestKey } from "@/lib/play";
-import { Pot } from "./Pot";
 
 /** 홈 맨 위 '오늘의 한 솥' 카드: 첫 재료를 보여 주고 바로 풀러 간다. 낼 문제가 없으면 아무것도 그리지 않는다 */
 export function PotCard({ initial }: { initial?: PuzzleState }) {
@@ -16,21 +15,18 @@ export function PotCard({ initial }: { initial?: PuzzleState }) {
   if (!s) return null;
   const end = s.state === "WON" || s.state === "LOST";
   return (
-    <Link href="/play/pot" className="sd-press mt-4 block overflow-hidden rounded-[24px] bg-[#1d1715] p-5 text-white">
-      <span className="flex items-center gap-3">
-        <span className="min-w-0 flex-1">
-          <span className="block text-[14px] font-bold text-[#ffd23f]">{t("오늘의 한 솥")}</span>
-          <span className="mt-1 block text-[21px] font-extrabold leading-snug tracking-[-0.02em]">
+    <Link href="/play/pot" className="sd-press mt-[18px] flex items-center gap-3.5 rounded-[22px] bg-sd-brand-weak py-4 pl-[18px] pr-4">
+      <span className="min-w-0 flex-1">
+          <span className="block text-[14px] leading-5 text-muted">{t("오늘의 한 솥")}</span>
+          <span className="block text-[18px] font-semibold leading-[26px] tracking-[-0.5px]">
             {s.state === "WON" ? (s.easy ? t("재료 {n}개 보고 맞혔어요", { n: cluesSeen(s) }) : t("맞혔어요! {n}점", { n: s.score })) : s.state === "LOST" ? t("오늘의 정답은 {name}", { name: s.answer?.name ?? "" }) : t("어떤 요리일까요?")}
           </span>
-        </span>
-        <Pot className="h-16 w-auto shrink-0" />
+        {!end && <span className="mt-[9px] flex flex-wrap items-center gap-1.5">
+        {s.clues.map((c) => <span key={c} className="flex h-[30px] items-center rounded-[10px] bg-white px-3 text-[14px] font-semibold">{puzzleWord(s, c)}</span>)}
+        <span aria-hidden className="flex h-[30px] w-[30px] items-center justify-center rounded-[10px] border border-dashed border-[#b9a566] text-[14px]">?</span>
+        </span>}
       </span>
-      <span className="mt-3 flex flex-wrap items-center gap-2">
-        {!end && s.clues.map((c) => <span key={c} className="rounded-full bg-white px-3 py-1 text-[15px] font-bold text-[#1d1715]">{puzzleWord(s, c)}</span>)}
-        {!end && <span aria-hidden className="rounded-full border border-dashed border-white/50 px-3 py-1 text-[15px] font-bold text-white/80">?</span>}
-        <span className="ml-auto rounded-full bg-[#ffd23f] px-4 py-2 text-[15px] font-extrabold text-[#1d1715]">{end ? t("정답 보기") : s.state === "PLAYING" ? t("이어서 풀기") : t("맞혀 보기")}</span>
-      </span>
+        <span className="flex h-[46px] shrink-0 items-center rounded-[14px] bg-sd-brand-solid px-4 text-[15px] font-semibold">{end ? t("정답 보기") : s.state === "PLAYING" ? t("이어서 풀기") : t("맞혀 보기")}</span>
     </Link>
   );
 }

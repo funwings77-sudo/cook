@@ -6,7 +6,6 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useReducedMotion } from "react-native-reanimated";
 import { countryName, t, type PlayTray } from "@sotdam/shared";
 import { doneOf, gameOf, gt, isWeekend, leaveRun, memOf, myBest, openRun, QUEST, questGame, sendDone, setMem, setSlow, slowOn, usedDishes, type AnyGame, type GameDish, type GameRun } from "@sotdam/shared/games";
-import { flagEmoji } from "@/features/CountryRegionSheet";
 import { GameCanvas } from "@/features/play/GameCanvas";
 import { Tray } from "@/features/play/Tray";
 import { api } from "@/lib/api";
@@ -98,7 +97,7 @@ function Game({ def, quest, want }: { def: AnyGame; quest?: number; want?: strin
             <>
               <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 12 }}>
                 <Text variant="body" color={p.muted} style={{ flex: 1 }}>{gt(def.desc)}</Text>
-                {v?.count ? <View style={styles.count}><Text variant="bodyBold" color="#1f1810">{v.count}</Text></View> : null}
+                {v?.count ? <View style={styles.count}><Text variant="bodyBold" color="#1b1a18">{v.count}</Text></View> : null}
               </View>
               <GameCanvas run={run} dishes={dishes} redraw={redraw} tick={n} />
               {def.timing ? <SecondaryButton label={slow ? t("보통 빠르기로") : t("천천히 하기")} onPress={turn} /> : null}
@@ -113,32 +112,32 @@ function Game({ def, quest, want }: { def: AnyGame; quest?: number; want?: strin
 function Result({ run, dish: d, best, tray, quest, again }: { run: GameRun; dish: GameDish; best: string | null; tray: PlayTray | null; quest?: number; again: () => void }) {
   const p = usePalette(), over = run.over!, code = run.def.code, name = gt(d.name), pc = d.photoCredit, { height } = useWindowDimensions(), high = Math.round(height * 0.36);
   const share = async () => {
-    const r = await Share.share({ message: `${t("솥담 놀이방")} · ${gt(run.def.title)}\n${over.share}\n${PLAY_URL}` }).catch(() => null);
+    const r = await Share.share({ message: `${t("솥담 놀이방")}, ${gt(run.def.title)}\n${over.share}\n${PLAY_URL}` }).catch(() => null);
     if (r?.action === Share.sharedAction) tellPlay(code, "share");
   };
   const link = (u?: string | null) => () => void (u && Linking.openURL(u).catch(() => undefined));
   return (
     <View style={{ gap: 10 }}>
       <View style={{ alignItems: "center" }}><Cover uri={d.photo ?? undefined} category="COOKING" style={{ width: "100%", maxWidth: Math.round((high * 4) / 3), aspectRatio: 4 / 3 }} rounded={24} /></View>
-      <Text variant="bodyBold" color={p.muted}>{flagEmoji(d.country)} {countryName[d.country] ?? d.country} · {timeText(d.minutes)}</Text>
+      <Text variant="bodyBold" color={p.muted}>{countryName[d.country] ?? d.country}, {timeText(d.minutes)}</Text>
       <Text variant="title" accessibilityRole="header">{over.text}</Text>
-      {best ? <View style={styles.best}><Text variant="bodyBold" color="#1f1810">{best}</Text></View> : null}
+      {best ? <View style={styles.best}><Text variant="bodyBold" color="#1b1a18">{best}</Text></View> : null}
       {over.line ? <Text variant="body">{over.line}</Text> : null}
-      <Text variant="body">{name} · {gt(d.intro)}</Text>
+      <Text variant="body">{name}, {gt(d.intro)}</Text>
       <PrimaryButton large label={t("이 요리 만들기")} onPress={() => { tellPlay(code, "to_recipe", run.id); router.push({ pathname: "/recipe/[id]", params: { id: String(d.recipeId) } }); }} />
       <View style={{ flexDirection: "row", gap: 8 }}>
         {quest !== undefined ? <SecondaryButton label={t("지도로 돌아가기")} onPress={() => router.replace({ pathname: "/play-game", params: { code: "quest" } })} style={{ flex: 1 }} /> : <SecondaryButton label={t("한 판 더")} onPress={again} style={{ flex: 1 }} />}
         <SecondaryButton label={t("결과 공유")} icon="share-outline" onPress={share} style={{ flex: 1 }} />
       </View>
-      {d.source ? <Text variant="caption" color={p.muted}>{t("레시피 출처: {name}", { name: d.source.name ?? "" })} · {d.source.license}</Text> : null}
+      {d.source ? <Text variant="caption" color={p.muted}>{t("레시피 출처: {name}", { name: d.source.name ?? "" })}, {d.source.license}</Text> : null}
       {d.source?.url ? <TextButton label={t("원문 보기")} onPress={link(d.source.url)} /> : null}
-      {pc ? <Text variant="caption" color={p.muted} onPress={pc.url ? link(pc.url) : undefined} accessibilityRole={pc.url ? "link" : undefined}>{t("사진")}: {pc.author || t("출처")} · {pc.license} · {t("화면에 맞게 잘랐어요")}</Text> : null}
+      {pc ? <Text variant="caption" color={p.muted} onPress={pc.url ? link(pc.url) : undefined} accessibilityRole={pc.url ? "link" : undefined}>{t("사진")}: {pc.author || t("출처")}, {pc.license}, {t("화면에 맞게 잘랐어요")}</Text> : null}
       {tray ? <Tray tray={tray} /> : null}
       <SecondaryButton label={t("다른 놀이 고르기")} onPress={() => router.dismissTo("/play")} />
     </View>
   );
 }
 const styles = StyleSheet.create({
-  count: { backgroundColor: "#f4ede2", borderRadius: 16, paddingHorizontal: 12, paddingVertical: 4 },
-  best: { alignSelf: "flex-start", backgroundColor: "#fff3d1", borderRadius: 14, paddingHorizontal: 12, paddingVertical: 4 },
+  count: { backgroundColor: "#f7f6f4", borderRadius: 16, paddingHorizontal: 12, paddingVertical: 4 },
+  best: { alignSelf: "flex-start", backgroundColor: "#fff5d9", borderRadius: 14, paddingHorizontal: 12, paddingVertical: 4 },
 });

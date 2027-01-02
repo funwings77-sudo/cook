@@ -2,7 +2,6 @@ import { useState } from "react";
 import { AccessibilityInfo, Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
 import { t, type ScrambleCheck } from "@sotdam/shared";
-import { flagEmoji } from "@/features/CountryRegionSheet";
 import { POT } from "@/features/play/PotCard";
 import { api, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
@@ -12,6 +11,7 @@ import { Screen } from "@/ui/Screen";
 import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { glass, usePalette } from "@/ui/theme";
+import { Ic } from "@/ui/Icon";
 
 /** 뒤죽박죽 조리법: 단계를 차례대로 누른다. 판정은 서버가 한다 */
 export default function PlayScramble() {
@@ -46,7 +46,7 @@ export default function PlayScramble() {
     }
   };
   return (
-    <Screen back title={t("뒤죽박죽 조리법")} headline={{ strong: t("먼저 하는 일부터 눌러요") }} subtitle={s ? `${flagEmoji(s.country)} ${s.title}` : undefined}>
+    <Screen back title={t("뒤죽박죽 조리법")} headline={{ strong: t("먼저 하는 일부터 눌러요") }} subtitle={s ? `${s.title}` : undefined}>
       {q.error && !s ? <ErrorState error={q.error} onRetry={q.reload} /> : s === undefined ? <Skeleton height={320} radius={24} /> : !s ? <EmptyState icon="shuffle-outline" title={t("오늘 문제를 준비하고 있어요")} body={t("내일 다시 들러 주세요.")} /> : (
         <>
           {s.steps.map((x, i) => {
@@ -55,9 +55,9 @@ export default function PlayScramble() {
             return (
               <Pressable key={i} onPress={() => tap(i)} accessibilityRole="button" accessibilityState={{ selected: at >= 0 }} accessibilityLabel={`${at >= 0 ? `${at + 1}. ` : ""}${x}${ok === undefined ? "" : `, ${ok ? t("맞아요") : t("다른 자리예요")}`}`}
                 style={({ pressed }) => [styles.row, glass(p, pressed), at >= 0 && { borderColor: p.text }]}>
-                <View style={styles.no}><Text variant="bodyBold" color={POT.white}>{at >= 0 ? String(at + 1) : ""}</Text></View>
+                <View style={styles.no}><Text variant="bodyBold" >{at >= 0 ? String(at + 1) : ""}</Text></View>
                 <Text variant="body" style={{ flex: 1 }}>{x}</Text>
-                {ok === undefined ? null : <Text variant="bodyBold">{ok ? "✓" : "↻"}</Text>}
+                {ok === undefined ? null : <Ic name={ok ? "check" : "refresh"} size={16} />}
               </Pressable>
             );
           })}
@@ -73,5 +73,5 @@ export default function PlayScramble() {
 
 const styles = StyleSheet.create({
   row: { flexDirection: "row", gap: 12, alignItems: "flex-start", minHeight: 64, borderWidth: 2, borderRadius: 18, padding: 14 },
-  no: { width: 32, height: 32, borderRadius: 16, backgroundColor: POT.bg, alignItems: "center", justifyContent: "center" },
+  no: { width: 32, height: 32, borderRadius: 10, backgroundColor: POT.egg, alignItems: "center", justifyContent: "center" },
 });

@@ -172,7 +172,7 @@ function Bakers() {
     <>
       <Items rows={rows} setRows={setRows} />
       {f ? (
-        <ItemsResult title={t("수화율 {pct}%", { pct: f.hydrationPct })} summary={`${t("밀가루 {flour}g = 100% · 반죽 {total}g", { flour: f.flourG, total: f.totalG })} · ${hydrationEasy(f.hydrationPct, t)}`} items={f.lines} />
+        <ItemsResult title={t("수화율 {pct}%", { pct: f.hydrationPct })} summary={`${t("밀가루 {flour}g = 100%, 반죽 {total}g", { flour: f.flourG, total: f.totalG })}, ${hydrationEasy(f.hydrationPct, t)}`} items={f.lines} />
       ) : (
         <Err text={t("밀가루(강력분·중력분·통밀 등)를 한 줄 이상 넣어 주세요.")} />
       )}
@@ -272,7 +272,7 @@ function Starter() {
           <Chip key={x.join()} label={x.join(" : ")} selected={ratio.join() === x.join()} onPress={() => setRatio(x)} />
         ))}
       </View>
-      <ResultCard title={t("가루 {flour}g · 물 {water}g", { flour: r.flourG, water: r.waterG })} summary={t("스타터 {g}g에 섞어요. 비율이 클수록 천천히 올라와요.", { g: r.starterG })} />
+      <ResultCard title={t("가루 {flour}g, 물 {water}g", { flour: r.flourG, water: r.waterG })} summary={t("스타터 {g}g에 섞어요. 비율이 클수록 천천히 올라와요.", { g: r.starterG })} />
     </>
   );
 }
@@ -324,7 +324,7 @@ function Units() {
           <Chip key={l} label={l} selected={density === d} onPress={() => setDensity(d)} />
         ))}
       </View>
-      {g !== null ? <ResultCard title={t("약 {g}g", { g })} summary={t("한국 기준 1컵 200ml · 큰술 15ml · 작은술 5ml ({ml}ml × 밀도 {density})", { ml: HOUSEHOLD_ML[unit], density })} /> : null}
+      {g !== null ? <ResultCard title={t("약 {g}g", { g })} summary={t("한국 기준 1컵 200ml, 큰술 15ml, 작은술 5ml ({ml}ml × 밀도 {density})", { ml: HOUSEHOLD_ML[unit], density })} /> : null}
       <Est />
     </>
   );
@@ -488,11 +488,11 @@ function Makgeolli() {
         </Col>
       </Two>
       {r ? (
-        <ResultCard title={t("물 모두 {g}g · {day}일째 거르기", { g: r.totalWaterG, day: r.strainDay })}>
+        <ResultCard title={t("물 모두 {g}g, {day}일째 거르기", { g: r.totalWaterG, day: r.strainDay })}>
           <Checklist
             items={r.steps.map((s, i) => ({
               key: String(i),
-              title: `${t(s.name)}: ${t("쌀 {rice}g · 물 {water}g", { rice: s.riceG, water: s.waterG })}${s.nurukG ? ` · ${t("누룩 {g}g", { g: s.nurukG })}` : ""}`,
+              title: `${t(s.name)}: ${t("쌀 {rice}g, 물 {water}g", { rice: s.riceG, water: s.waterG })}${s.nurukG ? `, ${t("누룩 {g}g", { g: s.nurukG })}` : ""}`,
               sub: s.day === 0 ? t("첫날") : t("{day}일째", { day: s.day }),
               state: "upcoming" as const,
             }))}

@@ -10,6 +10,7 @@ import { guestKey } from "@/lib/play";
 import { Screen } from "@/components/ui";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { PageHead } from "@/components/v3ui";
+import { LockIcon } from "@/components/Icons";
 
 export function PastClient() {
   const { user, ready } = useAuth();
@@ -25,11 +26,11 @@ export function PastClient() {
               {d.items.map((x) => {
                 const row = (
                   <>
-                    <span className="min-w-0 flex-1"><span className="block text-[17px] font-bold">{dateText(x.date)}</span>{x.answer && <span className="block text-[15px] text-muted">{x.answer}</span>}</span>
-                    <span className="text-[15px] font-bold">{x.state === "WON" ? t("{n}점", { n: x.score }) : x.state === "LOST" ? t("0점") : x.state === "PLAYING" ? t("이어서 풀기") : x.open ? t("맞혀 보기") : "🔒"}</span>
+                    <span className="min-w-0 flex-1"><span className="block text-[16px] font-semibold tracking-[-0.4px]">{dateText(x.date)}</span>{x.answer && <span className="block text-[14px] leading-5 text-muted">{x.answer}</span>}</span>
+                    <span className="text-[15px] font-semibold">{x.state === "WON" ? t("{n}점", { n: x.score }) : x.state === "LOST" ? t("0점") : x.state === "PLAYING" ? t("이어서 풀기") : x.open ? t("맞혀 보기") : <LockIcon size={18} />}</span>
                   </>
                 );
-                const cls = "flex min-h-16 items-center gap-3 rounded-[18px] bg-stone px-5 py-2";
+                const cls = "flex min-h-[72px] items-center gap-3 rounded-[20px] border border-line px-[18px] py-2.5";
                 return <li key={x.date}>{x.open ? <Link href={`/play/${x.date}`} className={`sd-press ${cls}`}>{row}</Link> : <div className={`${cls} opacity-60`}>{row}<span className="sr-only">{t("내일 다시 열 수 있어요")}</span></div>}</li>;
               })}
             </ul>

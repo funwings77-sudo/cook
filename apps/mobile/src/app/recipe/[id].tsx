@@ -3,9 +3,8 @@ import { Linking, Pressable, ScrollView, StyleSheet, View, useWindowDimensions }
 import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
-import { bodyLanguage, languageName, countryName, coverLabel, ingredientEmoji, regionLabel, getLocale, nutritionSourceLabel, serverWord, withRecipeText, RECIPE_AUTO_TRANSLATE, coverNote, levelLabel, safetyLabel, t, won, themeLabel, themeEmoji, type Ingredient, type Product, type RecipeDetail, type ReportTarget, stepScene, licenseLink, showsAsWritten, aiMade } from "@sotdam/shared";
-import { flagEmoji } from "@/features/CountryRegionSheet";
+import { Ic, Ionicons } from "@/ui/Icon";
+import { bodyLanguage, languageName, countryName, coverLabel, ingredientIcon, regionLabel, getLocale, nutritionSourceLabel, serverWord, withRecipeText, RECIPE_AUTO_TRANSLATE, coverNote, levelLabel, safetyLabel, t, won, themeLabel, themeEmoji, type Ingredient, type Product, type RecipeDetail, type ReportTarget, stepScene, licenseLink, showsAsWritten, aiMade } from "@sotdam/shared";
 import { api, errorKind } from "@/lib/api";
 import { track } from "@/lib/events";
 import { haptic } from "@/lib/haptics";
@@ -37,12 +36,12 @@ import { CardGrid } from "@/ui/CardGrid";
 import { UnlockSheet } from "@/features/UnlockSheet";
 import { TipSheet } from "@/features/TipSheet";
 import { SecondaryButton, TextButton } from "@/ui/Button";
-import { StepScenePanels } from "@/ui/StepScene";
+import { StepSceneTile } from "@/ui/StepScene";
 import { Cover } from "@/ui/Cover";
 import { useScrollTop } from "@/ui/ScrollTop";
 import { EmptyState, ErrorState, OfflineBanner, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
-import { fonts, glass, onPhoto, press, r5, size, skyBg, space, usePalette } from "@/ui/theme";
+import { ember, fonts, glass, press, r5, size, skyBg, space, usePalette } from "@/ui/theme";
 import { goBack, IconCircle, TopBar } from "@/ui/V5";
 import { ActionPill, CheckBox, SectionHead, SoftBadge } from "@/ui/V6";
 import { dominant } from "@/ui/RecipeCardView";
@@ -195,8 +194,8 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
   const real = showsAsWritten(r); // 실물 레시피 · 사람이 단계 사진을 올린 레시피: 번호 · 글 · 실제 단계 사진을 한눈에(DESIGN §22.1)
   const origSteps = orig && orig.steps.length === r.steps.length ? orig.steps : null;
   // 웹과 같게: 국기 · 나라 · 원래 이름 · 인분. 나라를 정하지 않은 요리(ZZ)는 원래 이름이 있으면 '기타'를 뺀다
-  const place = orig?.title && r.country === "ZZ" ? null : `${flagEmoji(r.country)} ${r.country === "ZZ" ? t("기타") : countryName[r.country] ?? r.country}`;
-  const subtitle = [place, place && r.region ? regionLabel(r.region) : null, orig?.title, raw && r.servings <= 1 ? t("원문 그대로({lang})", { lang: languageName(bodyLang) }) : t("{n}인분", { n: servings })].filter(Boolean).join(" · ");
+  const place = orig?.title && r.country === "ZZ" ? null : `${r.country === "ZZ" ? t("기타") : countryName[r.country] ?? r.country}`;
+  const subtitle = [place, place && r.region ? regionLabel(r.region) : null, orig?.title, raw && r.servings <= 1 ? t("원문 그대로({lang})", { lang: languageName(bodyLang) }) : t("{n}인분", { n: servings })].filter(Boolean).join(", ");
   const [checked, setChecked] = useState<Set<number>>(() => new Set());
   const toggleCheck = (idx: number) => {
     haptic.tap();
@@ -260,7 +259,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
             <Text variant="title" accessibilityRole="header">
               {r.title}
             </Text>
-            <Text variant="body" color={p.muted}>
+            <Text variant="body" color={p.muted} style={{ lineHeight: 22 }}>
               {subtitle}
             </Text>
           </View>
@@ -280,7 +279,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
           {/* 요약 카드 3칸(2026-12-22 시안): 조리 시간 · 칼로리 · 만족도 — 값이 없는 칸은 난이도 · 인분으로 채운다 */}
           {(() => {
             const cards: { key: string; label: string; value: string; star?: boolean }[] = [{ key: "time", label: t("조리 시간"), value: timeLabel }];
-            if (kcal) cards.push({ key: "kcal", label: r.officialKcal ? t("칼로리 · 공식") : t("칼로리"), value: `${kcal}kcal` });
+            if (kcal) cards.push({ key: "kcal", label: r.officialKcal ? t("칼로리, 공식") : t("칼로리"), value: `${kcal}kcal` });
             if (r.rating) cards.push({ key: "rating", label: t("만족도"), value: r.rating.toFixed(1), star: true });
             for (const f of [{ key: "level", label: t("난이도"), value: levelLabel[r.level] }, ...(raw && r.servings <= 1 ? [] : [{ key: "servings", label: t("인분"), value: t("{n}인분", { n: r.servings }) }])])
               if (cards.length < 3) cards.push(f);
@@ -289,16 +288,16 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
               <View style={{ gap: 6 }}>
                 <View style={styles.statRow} accessible accessibilityLabel={cards.map((c) => `${c.label} ${c.value}`).join(", ") + (levelShown ? "" : `, ${t("난이도 {level}", { level: levelLabel[r.level] })}`)}>
                   {cards.map((c) => (
-                    <View key={c.key} style={[styles.statCard, { backgroundColor: p.surface, borderColor: p.line }]}>
+                    <View key={c.key} style={[styles.statCard, { backgroundColor: p.surface }]}>
                       <Text variant="caption" color={p.muted} numberOfLines={1}>{c.label}</Text>
-                      <Text variant="h2" style={{ fontFamily: fonts.bold, fontVariant: ["tabular-nums"] }} numberOfLines={1}>
-                        {c.star ? <Text variant="h2" color={p.star}>★ </Text> : null}
-                        {c.value}
-                      </Text>
+                      <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
+                        {c.star ? <Ic name="starFill" size={15} color={p.star} /> : null}
+                        <Text variant="number" style={{ flexShrink: 1, fontVariant: ["tabular-nums"] }} numberOfLines={1}>{c.value}</Text>
+                      </View>
                     </View>
                   ))}
                 </View>
-                {!levelShown ? <Text variant="caption" color={p.faint}>{t("난이도 {level}", { level: levelLabel[r.level] })}</Text> : null}
+                {!levelShown ? <Text variant="caption" color={p.muted}>{t("난이도 {level}", { level: levelLabel[r.level] })}</Text> : null}
               </View>
             );
           })()}
@@ -339,7 +338,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
           ) : null}
 
           {avoidHits.length ? (
-            <View style={[styles.notice, glass(p, true), { borderColor: p.text }]}>
+            <View style={[styles.notice, { backgroundColor: p.accentSoft }]}>
               <Text variant="bodyBold">
                 <Ionicons name="alert-circle-outline" size={16} /> {t("못 먹는 재료가 들어 있어요")}
               </Text>
@@ -351,19 +350,19 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
 
 
           {/* 재료 카드: 머리(재료 + N인분 기준 조절) → 체크(orange, 체크 = 취소선·흐리게) + 이름(/ 원어) + 양 */}
-          <View style={[styles.ingCard, { backgroundColor: p.accentSoft, borderColor: "#e0b04a", borderWidth: 1 }]}>
+          <View style={styles.ingCard}>
             <View style={styles.ingHead}>
-              <Text variant="serif" accessibilityRole="header" style={{ flex: 1 }}>
+              <Text variant="h2" accessibilityRole="header" style={{ flex: 1 }}>
                 {t("재료")} <Text variant="caption" color={p.muted}>{orig ? "Ingredients" : t("{n}가지", { n: r.ingredients.length })}</Text>
               </Text>
               {/* 원문 그대로인 레시피는 재료 줄에 적힌 분량을 셈해 바꿀 수 없어 인분을 조절하지 않는다 */}
-              {raw ? null : <Pressable accessibilityRole="button" accessibilityLabel={t("인분 줄이기")} onPress={() => setServings((s) => Math.max(1, s - 1))} hitSlop={4} style={[styles.stepBtn, { backgroundColor: p.bg }]}>
+              {raw ? null : <Pressable accessibilityRole="button" accessibilityLabel={t("인분 줄이기")} onPress={() => setServings((s) => Math.max(1, s - 1))} hitSlop={4} style={[styles.stepBtn, { borderColor: p.line}]}>
                 <Ionicons name="remove" size={22} color={p.text} />
               </Pressable>}
               {raw && r.servings <= 1 ? null : <Text variant="caption" color={p.gold} accessibilityLabel={t("{n}인분 기준", { n: servings })} style={{ fontFamily: fonts.bold, minWidth: 64, textAlign: "center" }}>
                 {t("{n}인분 기준", { n: servings })}
               </Text>}
-              {raw ? null : <Pressable accessibilityRole="button" accessibilityLabel={t("인분 늘리기")} onPress={() => setServings((s) => Math.min(20, s + 1))} hitSlop={4} style={[styles.stepBtn, { backgroundColor: p.bg }]}>
+              {raw ? null : <Pressable accessibilityRole="button" accessibilityLabel={t("인분 늘리기")} onPress={() => setServings((s) => Math.min(20, s + 1))} hitSlop={4} style={[styles.stepBtn, { borderColor: p.line}]}>
                 <Ionicons name="add" size={22} color={p.text} />
               </Pressable>}
             </View>
@@ -371,7 +370,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
               <Chip label={t("계량")} selected={mode === "HOUSEHOLD"} onPress={() => setMode("HOUSEHOLD")} />
               <Chip label={t("그램")} selected={mode === "METRIC"} onPress={() => setMode("METRIC")} />
               <Text variant="caption" color={p.faint} style={{ flex: 1 }} numberOfLines={2}>
-                {t("이름을 누르면 대체 재료·손질법")}{mode === "METRIC" ? ` · ${t("'약' 그램은 추정")}` : ""}
+                {t("이름을 누르면 대체 재료·손질법")}{mode === "METRIC" ? `, ${t("'약' 그램은 추정")}` : ""}
               </Text>
             </View>
             {r.ingredients.map((i, idx) => {
@@ -379,7 +378,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
               const on = checked.has(idx);
               const product: Product | undefined = i.sponsoredProductId ? productById.get(i.sponsoredProductId) : undefined;
               return (
-                <View key={`${i.name}-${idx}`} style={{ borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: p.divider }}>
+                <View key={`${i.name}-${idx}`} style={{ borderBottomWidth: 1, borderBottomColor: p.line }}>
                   <View style={styles.ing}>
                     <Pressable
                       onPress={() => toggleCheck(idx)}
@@ -388,10 +387,10 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
                       accessibilityLabel={t("{name} 준비했어요", { name: i.name })}
                       style={styles.ingCheck}
                     >
-                      <CheckBox checked={on} size={26} />
+                      <CheckBox checked={on} />
                     </Pressable>
-                    <View style={[styles.ingPic, { backgroundColor: p.bg, opacity: on ? 0.5 : 1 }]} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-                      <Text style={{ fontSize: 24, lineHeight: 32 }} maxFontSizeMultiplier={1.2}>{ingredientEmoji((base.ingredients[idx] ?? i).name)}</Text>
+                    <View style={[styles.ingPic, { backgroundColor: p.surface, opacity: on ? 0.5 : 1 }]} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+                      <Ic name={ingredientIcon((base.ingredients[idx] ?? i).name)} size={18} />
                     </View>
                     <Pressable
                       onPress={() => setIng({ name: i.name, slug: i.ingredientSlug })}
@@ -410,7 +409,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
                         </Text>
                         {i.note || ok ? (
                           <Text variant="caption" color={ok ? p.success : p.muted} numberOfLines={1}>
-                            {[ok ? t("집에 있어요") : null, i.note].filter(Boolean).join(" · ")}
+                            {[ok ? t("집에 있어요") : null, i.note].filter(Boolean).join(", ")}
                           </Text>
                         ) : null}
                       </View>
@@ -438,7 +437,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
               );
             })}
           </View>
-          <SecondaryButton label={added ? t("넣었어요 · 장보기 목록 보기") : t("빠진 재료 장보기에 넣기")} icon={added ? "checkmark" : "cart-outline"} onPress={addShopping} />
+          <SecondaryButton label={added ? t("넣었어요, 장보기 목록 보기") : t("빠진 재료 장보기에 넣기")} icon={added ? "checkmark" : "cart-outline"} onPress={addShopping} />
 
           {r.source ? <OldMeasures recipeId={r.id} /> : null}
           <Practice recipeId={r.id} />
@@ -448,7 +447,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.actions}>
             {!ownerOnly ? <ActionPill label={t("식단에 넣기")} icon="calendar-outline" onPress={() => requireLogin(t("식단은 로그인하면 쓸 수 있어요.")) && setMeal(true)} /> : null}
             {!ownerOnly && !fromCache ? <ActionPill label={t("후기 쓰기")} icon="create-outline" onPress={() => setReview((n) => n + 1)} /> : null}
-            <ActionPill label={t("AI에게 묻기")} glyph="✦" onPress={() => askAi()} />
+            <ActionPill label={t("AI에게 묻기")} icon="sparkles-outline" onPress={() => askAi()} />
             <ActionPill label={added ? t("장보기에 넣었어요") : t("장보기")} icon="cart-outline" done={added} onPress={addShopping} />
             <ActionPill label={t("대체 재료")} icon="swap-horizontal" onPress={() => askAi("substitute")} />
             <ActionPill label={t("공유")} icon="share-outline" onPress={share} />
@@ -460,7 +459,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
           {r.allergens?.length ? (
             <Text variant="caption" color={p.muted}>
               {t("알레르기 유발 재료: {list}", { list: r.allergens.map((a) => allergenLabel[a]).join(", ") })}
-              {r.course ? ` · ${courseLabel[r.course]}` : ""}
+              {r.course ? `, ${courseLabel[r.course]}` : ""}
             </Text>
           ) : null}
 
@@ -472,22 +471,23 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
               onPress={start}
               accessibilityRole="button"
               accessibilityLabel={`${t("{n}단계", { n: s.order })}. ${s.text}${s.timerSeconds ? `. ${t("타이머 {time}", { time: (s.timerSeconds < 60 ? t("{n}초", { n: s.timerSeconds }) : minutesLabel(Math.round(s.timerSeconds / 60))) })}` : ""}. ${t("눌러서 요리 모드로")}`}
-              style={({ pressed }) => [real ? [styles.stepRow, idx > 0 && { borderTopWidth: 1, borderTopColor: p.line }] : [styles.stepCard, { backgroundColor: p.surface }], { opacity: pressed ? 0.8 : 1 }]}
+              style={({ pressed }) => [real ? [styles.stepRow, idx > 0 && { borderTopWidth: 1, borderTopColor: p.line }] : [styles.stepCard, { borderColor: p.line }], { opacity: pressed ? 0.8 : 1 }]}
             >
-              {real ? null : s.imageUrl ? <Cover uri={s.imageUrl} category={r.category} style={styles.stepImg} /> : <StepScenePanels scene={stepScene(s.text, r.ingredients, r.steps.slice(0, idx).map((x) => x.text))} />}
+              {real || !s.imageUrl ? null : <Cover uri={s.imageUrl} category={r.category} style={styles.stepImg} />}
               <View style={real ? styles.stepRowBody : styles.stepBody}>
-              <View style={[styles.stepDot, real && styles.stepDotSmall, { backgroundColor: p.accent }]}>
-                <Text style={[styles.stepNum, real && { fontSize: 15, lineHeight: 20 }, { color: p.onAccent }]}>{s.order}</Text>
+              {!real && !s.imageUrl ? <StepSceneTile scene={stepScene(s.text, r.ingredients, r.steps.slice(0, idx).map((x) => x.text))} /> : null}
+              <View style={[styles.stepDot, { backgroundColor: p.surface }]}>
+                <Text variant="caption" style={{ fontFamily: fonts.semibold }}>{s.order}</Text>
               </View>
               <View style={{ flex: 1, gap: 4 }}>
-                <Text variant="body" style={real ? { fontSize: 17, lineHeight: 27 } : { fontSize: 18, lineHeight: 28 }}>{s.text}</Text>
+                <Text variant="body" style={{ fontSize: 16, lineHeight: 25 }}>{s.text}</Text>
                 {origSteps ? (
                   <Text variant="caption" color={p.faint} numberOfLines={2}>
                     {origSteps[idx]}
                   </Text>
                 ) : null}
                 {s.safety.length ? (
-                  <Text variant="caption" color={p.tomato}>
+                  <Text variant="caption" color={p.gold}>
                     {s.safety.map((sf) => safetyLabel[sf]).join(" ")}
                   </Text>
                 ) : null}
@@ -530,12 +530,12 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
             {!ownerOnly && !system && user?.id !== r.creator.id ? <FollowPill creatorId={r.creator.id} /> : null}
             {r.verified ? (
               <Text variant="caption" color={p.muted}>
-                · {t("전문가 검수")}
+                {t("전문가 검수")}
               </Text>
             ) : null}
             {r.cookingMethod && r.cookingMethod !== "OTHER" ? (
               <Text variant="caption" color={p.muted}>
-                · {cookingMethodLabel[r.cookingMethod]}
+                {cookingMethodLabel[r.cookingMethod]}
               </Text>
             ) : null}
           </View>
@@ -565,7 +565,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
             <View style={[styles.tipCard, glass(p)]}>
               <View style={{ flex: 1, gap: 8 }}>
                 <Text variant="h2" accessibilityRole="header">
-                  {t("💡 요리 팁")}
+                  {t("요리 팁")}
                 </Text>
                 {r.tips.map((tip, i) => (
                   <Text key={i} variant="body" color={p.muted}>
@@ -645,7 +645,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
                 : null}
               {r.nutrition ? (
                 <Text variant="caption" color={p.muted}>
-                  {t("1인분 {kcal}kcal · 탄수화물 {carbs}g · 단백질 {protein}g · 지방 {fat}g · 나트륨 {sodium}mg ({source})", { kcal: r.nutrition.kcal, carbs: r.nutrition.carbs, protein: r.nutrition.protein, fat: r.nutrition.fat, sodium: r.nutrition.sodiumMg, source: nutritionSourceLabel(r.nutrition.source) })}
+                  {t("1인분 {kcal}kcal, 탄수화물 {carbs}g, 단백질 {protein}g, 지방 {fat}g, 나트륨 {sodium}mg ({source})", { kcal: r.nutrition.kcal, carbs: r.nutrition.carbs, protein: r.nutrition.protein, fat: r.nutrition.fat, sodium: r.nutrition.sodiumMg, source: nutritionSourceLabel(r.nutrition.source) })}
                 </Text>
               ) : null}
             </View>
@@ -681,7 +681,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
                     ) : null}
                     {src.coverCredit?.match === "AI" ? (
                       <Text variant="caption" color={p.muted}>
-                        {coverLabel(src.coverCredit, t)} · {coverNote(src.coverCredit, t)} · {src.coverCredit.author}
+                        {coverLabel(src.coverCredit, t)}, {coverNote(src.coverCredit, t)}, {src.coverCredit.author}
                       </Text>
                     ) : src.coverCredit?.sourceUrl ? (
                       <Text
@@ -690,19 +690,19 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
                         accessibilityRole="link"
                         onPress={() => Linking.openURL(src.coverCredit!.sourceUrl!).catch(() => undefined)}
                       >
-                        {coverLabel(src.coverCredit, t)} · {coverNote(src.coverCredit, t)} · {src.coverCredit.author} · {src.coverCredit.license} · {t("크기를 줄였어요")} · {src.coverCredit.site} ↗
+                        {coverLabel(src.coverCredit, t)}, {coverNote(src.coverCredit, t)}, {src.coverCredit.author}, {src.coverCredit.license}, {t("크기를 줄였어요")}, {src.coverCredit.site} ↗
                       </Text>
                     ) : null}
                     {src.coverCredit?.match !== "AI" && src.coverCredit?.licenseUrl ? (
                       <Text variant="caption" color={p.muted} accessibilityRole="link" onPress={() => Linking.openURL(src.coverCredit!.licenseUrl!).catch(() => undefined)}>
-                        {t("사진")} · {t("라이선스: {license}", { license: src.coverCredit.license })} ↗
+                        {t("사진")}, {t("라이선스: {license}", { license: src.coverCredit.license })} ↗
                       </Text>
                     ) : null}
                   </>
                 ) : null}
                 {otherSources.length ? (
                   <Text variant="caption" color={p.muted}>
-                    {src ? t("데이터 출처") : t("출처")}: {otherSources.join(" · ")}
+                    {src ? t("데이터 출처") : t("출처")}: {otherSources.join(", ")}
                   </Text>
                 ) : null}
               </View>
@@ -730,7 +730,7 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
                         {x.title}
                       </Text>
                       <Text variant="caption" color={p.muted}>
-                        {x.seller.displayName} · {won(x.priceKrw)}
+                        {x.seller.displayName}, {won(x.priceKrw)}
                       </Text>
                     </View>
                     <SecondaryButton
@@ -791,13 +791,12 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
           accessibilityLabel={saved ? t("저장 취소") : t("저장")}
           style={({ pressed }) => [styles.barHeart, press(pressed, "icon")]}
         >
-          <Ionicons name={saved ? "heart" : "heart-outline"} size={26} color={saved ? p.gold : p.muted} />
+          <Ionicons name={saved ? "heart" : "heart-outline"} size={21} color={saved ? ember.heart : p.text} />
         </Pressable>
-        <View style={[styles.barDivider, { backgroundColor: p.line }]} />
         <View style={styles.barInfo}>
-          <Text variant="h2" numberOfLines={1}>{timeLabel}</Text>
-          <Text variant="caption" color={p.faint} numberOfLines={1}>
-            {raw && r.servings <= 1 ? "" : `${t("{n}인분", { n: servings })} · `}{levelLabel[r.level]}
+          <Text variant="bodyBold" numberOfLines={1}>{timeLabel}</Text>
+          <Text variant="caption" color={p.muted} numberOfLines={1}>
+            {raw && r.servings <= 1 ? "" : `${t("{n}인분", { n: servings })}, `}{levelLabel[r.level]}
           </Text>
         </View>
         <Pressable
@@ -830,37 +829,35 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
 }
 
 const styles = StyleSheet.create({
-  sheet: { paddingHorizontal: space.screenX, gap: 14, marginTop: -28, paddingTop: 20, borderTopLeftRadius: 30, borderTopRightRadius: 30 },
+  sheet: { paddingHorizontal: space.screenX, gap: 16, marginTop: -28, paddingTop: 24, borderTopLeftRadius: 28, borderTopRightRadius: 28 },
   bleed: { marginHorizontal: -space.screenX },
   topScrim: { position: "absolute", top: 0, left: 0, right: 0, backgroundImage: "linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 100%)" },
   heroBar: { position: "absolute", left: space.screenX, right: space.screenX, flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   heroBadges: { position: "absolute", left: space.screenX, right: space.screenX, bottom: 40, flexDirection: "row", alignItems: "flex-end", gap: 8 },
   statRow: { flexDirection: "row", gap: 8 },
-  statCard: { flex: 1, minWidth: 0, borderRadius: 16, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 10, gap: 2 },
-  follow: { height: 40, borderRadius: 20, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 4 },
+  statCard: { flex: 1, minWidth: 0, borderRadius: 17, paddingHorizontal: 14, paddingVertical: 13 },
+  follow: { height: 42, borderRadius: 14, borderWidth: 1, paddingHorizontal: 15, flexDirection: "row", alignItems: "center", gap: 6 },
   metaRow: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8 },
   creator: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: size.touchMin, flexShrink: 1 },
   avatar: { width: 28, height: 28, borderRadius: 14, overflow: "hidden", alignItems: "center", justifyContent: "center" },
   actions: { paddingHorizontal: space.screenX, gap: 8 },
   region: { flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", minHeight: size.touchMin, borderRadius: r5.pill, paddingHorizontal: 14 },
-  notice: { borderRadius: r5.small, padding: 16, gap: 6 },
-  ingCard: { borderRadius: r5.small, paddingHorizontal: 14, paddingTop: 12, paddingBottom: 4, marginTop: 6 },
+  notice: { borderRadius: 18, padding: 16, gap: 6 },
+  ingCard: { marginTop: 6 },
   ingHead: { flexDirection: "row", alignItems: "center", gap: 6 },
-  unitRow: { flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 8 },
-  stepBtn: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center" },
-  ing: { flexDirection: "row", alignItems: "center", minHeight: 56 },
-  ingCheck: { width: size.touchMin, height: size.touchMin, alignItems: "flex-start", justifyContent: "center", marginLeft: -2 },
-  ingPic: { width: 44, height: 44, borderRadius: 14, alignItems: "center", justifyContent: "center", marginRight: 10 },
+  unitRow: { flexDirection: "row", alignItems: "center", gap: 8, paddingTop: 10, paddingBottom: 6 },
+  stepBtn: { width: 44, height: 44, borderRadius: 14, borderWidth: 1, alignItems: "center", justifyContent: "center" },
+  ing: { flexDirection: "row", alignItems: "center", minHeight: 58 },
+  ingCheck: { width: 38, height: size.touchMin, alignItems: "flex-start", justifyContent: "center" },
+  ingPic: { width: 34, height: 34, borderRadius: 11, alignItems: "center", justifyContent: "center", marginRight: 11 },
   ingMain: { flex: 1, flexDirection: "row", alignItems: "center", gap: 10, minHeight: size.touchMin, paddingVertical: 6 },
-  sponsor: { flexDirection: "row", alignItems: "center", gap: 8, borderRadius: r5.pill, paddingHorizontal: 12, paddingVertical: 8, marginLeft: 46, marginBottom: 8 },
-  adTag: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 6 },
-  stepCard: { borderRadius: 24, overflow: "hidden" },
-  stepBody: { flexDirection: "row", alignItems: "flex-start", gap: 12, padding: 16, minHeight: 72 },
-  stepDot: { width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center" },
-  stepNum: { fontFamily: fonts.bold, fontSize: 18, lineHeight: 24 },
+  sponsor: { flexDirection: "row", alignItems: "center", gap: 8, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 8, marginLeft: 38, marginBottom: 8 },
+  adTag: { borderWidth: 1, borderRadius: 8, paddingHorizontal: 6 },
+  stepCard: { borderRadius: 20, borderWidth: 1, overflow: "hidden" },
+  stepBody: { flexDirection: "row", alignItems: "flex-start", gap: 13, padding: 14 },
+  stepDot: { width: 28, height: 28, borderRadius: 9, alignItems: "center", justifyContent: "center" },
   stepRow: { paddingVertical: 16 },
   stepRowBody: { flexDirection: "row", alignItems: "flex-start", gap: 12 },
-  stepDotSmall: { width: 28, height: 28, borderRadius: 14 },
   stepThumb: { width: 128, aspectRatio: 4 / 3 },
   stepImg: { width: "100%", aspectRatio: 4 / 3 },
   tipCard: { flexDirection: "row", gap: 12, borderRadius: r5.small, padding: 16, alignItems: "flex-start" },
@@ -872,10 +869,9 @@ const styles = StyleSheet.create({
   product: { flexDirection: "row", alignItems: "center", gap: 10, borderRadius: r5.small, padding: 10 },
   productImg: { width: 56, height: 56 },
   tipRow: { flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 16, marginTop: 8 },
-  ctaWrap: { position: "absolute", left: 0, right: 0, bottom: 0, flexDirection: "row", alignItems: "center", gap: 12, minHeight: 72, paddingHorizontal: space.screenX, borderTopWidth: StyleSheet.hairlineWidth },
-  cta: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, height: 48, borderRadius: 8, paddingHorizontal: 18 },
-  barHeart: { width: 48, height: 48, marginLeft: -12, alignItems: "center", justifyContent: "center", borderRadius: 24 },
-  barDivider: { width: StyleSheet.hairlineWidth, height: 32 },
+  ctaWrap: { position: "absolute", left: 0, right: 0, bottom: 0, flexDirection: "row", alignItems: "center", gap: 12, minHeight: 78, paddingHorizontal: space.screenX, borderTopWidth: 1 },
+  cta: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 9, height: 54, minWidth: 180, borderRadius: 17, paddingHorizontal: 20 },
+  barHeart: { width: 54, height: 54, alignItems: "center", justifyContent: "center", borderRadius: 17, borderWidth: 1, borderColor: ember.line },
   barInfo: { flex: 1, minWidth: 0 },
 });
 
@@ -910,9 +906,9 @@ function FollowPill({ creatorId }: { creatorId: number }) {
   return (
     <Pressable onPress={toggle} disabled={busy} accessibilityRole="button" accessibilityState={{ selected: following }} hitSlop={4}
       style={({ pressed }) => [{ marginLeft: "auto" }, press(pressed, "sm")]}>
-      <View style={[styles.follow, { backgroundColor: following ? p.surface2 : p.accent }]}>
-        {!following ? <Ionicons name="add" size={16} color={p.onAccent} /> : null}
-        <Text variant="bodyBold" color={following ? p.text : p.onAccent} style={{ fontSize: 14 }}>{following ? t("팔로잉") : t("팔로우")}</Text>
+      <View style={[styles.follow, { backgroundColor: following ? p.surface2 : p.bg, borderColor: p.line }]}>
+        {!following ? <Ionicons name="add" size={14} color={p.text} /> : null}
+        <Text variant="bodyBold" style={{ fontSize: 15 }}>{following ? t("팔로잉") : t("팔로우")}</Text>
       </View>
     </Pressable>
   );

@@ -36,8 +36,8 @@ export function JobClient({ id }: { id: number }) {
                   {j.featured && <Tag className="bg-tile-butter">{t("추천 공고")}</Tag>}
                   <Tag>{jobRoleLabel[j.role]}</Tag><Tag>{employmentLabel[j.employment]}</Tag><Tag>{regionLabel(j.region)}</Tag>
                 </div>
-                <h1 className="mt-3 font-serif text-[28px] font-bold leading-tight">{j.title}</h1>
-                <p className="mt-1 text-[15px] text-muted">{j.studio.name} · {j.salaryText}{j.closesAt ? ` · ${t("{date} 마감", { date: dateText(j.closesAt) })}` : ""}</p>
+                <h1 className="mt-3 text-[25px] font-semibold leading-[35px] tracking-[-0.9px]">{j.title}</h1>
+                <p className="mt-1 text-[15px] text-muted">{j.studio.name}, {j.salaryText}{j.closesAt ? `, ${t("{date} 마감", { date: dateText(j.closesAt) })}` : ""}</p>
                 {j.status !== "OPEN" && <p className="mt-3 rounded-[14px] bg-stone px-4 py-3 font-semibold">{t("지금은 지원을 받지 않는 공고예요.")}</p>}
                 <SectionTitle>{t("하는 일")}</SectionTitle>
                 <p className="whitespace-pre-line text-[16px] leading-7">{j.description}</p>
@@ -65,12 +65,12 @@ function Apply({ job }: { job: Job }) {
   useEffect(() => setApplied(!!job.appliedByMe), [job.appliedByMe]);
 
   if (applied) {
-    return <ResultCard emoji="📨" title={t("지원했어요")} summary={t("사업자가 확인하면 알림으로 알려 드려요.")} actions={<Link href="/me/applications" className="inline-flex min-h-12 items-center justify-center rounded-[18px] bg-stone font-bold">{t("내 지원 내역")}</Link>} />;
+    return <ResultCard emoji="📨" title={t("지원했어요")} summary={t("사업자가 확인하면 알림으로 알려 드려요.")} actions={<Link href="/me/applications" className="inline-flex min-h-12 items-center justify-center rounded-[15px] border border-line bg-white px-5 font-semibold">{t("내 지원 내역")}</Link>} />;
   }
   if (job.status !== "OPEN") return null;
   if (!user) {
     return (
-      <section className="rounded-[18px] glass p-5">
+      <section className="card p-[18px]">
         <h2 className="font-extrabold">{t("지원하기")}</h2>
         <p className="mt-1 text-[15px] text-muted">{t("로그인하면 수료 확인서와 함께 지원할 수 있어요.")}</p>
         <div className="mt-3"><PrimaryButton onClick={() => askLogin()}>{t("로그인하고 지원하기")}</PrimaryButton></div>
@@ -83,12 +83,12 @@ function Apply({ job }: { job: Job }) {
     if (r) setApplied(true);
   }
   return (
-    <section className="rounded-[18px] glass p-5">
+    <section className="card p-[18px]">
       <h2 className="font-extrabold">{t("지원하기")}</h2>
       <form onSubmit={(e) => { e.preventDefault(); setConfirm(true); }} className="mt-3 space-y-3">
         <label className="block"><span className="mb-1 block text-[15px] font-bold">{t("자기소개")}</span>
           <textarea required rows={5} maxLength={2000} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t("해 온 일과 하고 싶은 일을 적어요")}
-            className="w-full rounded-[14px] border border-line bg-stone p-3 text-[16px] outline-none focus:border-fg" /></label>
+            className="w-full rounded-[16px] border border-line bg-white p-3 text-[16px] outline-none focus:border-sage" /></label>
         <label className="block"><span className="mb-1 block text-[15px] font-bold">{t("포트폴리오 링크(선택)")}</span>
           <input className={inputCls} type="url" value={portfolio} onChange={(e) => setPortfolio(e.target.value)} placeholder="https://" /></label>
         <fieldset>

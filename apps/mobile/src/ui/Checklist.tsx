@@ -1,6 +1,6 @@
 import { memo, type ReactNode } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { color, t } from "@sotdam/shared";
 import { Text } from "./Text";
 import { usePalette } from "./theme";
@@ -16,7 +16,7 @@ export const Checklist = memo(function Checklist({ items, dark, onPress }: { ite
   const p = usePalette();
   const text = dark ? color.cookText : p.text;
   const muted = dark ? color.cookMuted : p.muted;
-  const line = dark ? color.cookLine : "#8c7d6b";
+  const line = dark ? color.cookLine : "#b9b5ac";
   const okColor = color.ok;
   return (
     <View accessibilityRole="list">

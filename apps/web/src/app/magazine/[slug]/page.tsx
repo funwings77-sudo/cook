@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { st } = await serverI18n();
   try {
     const m = await serverApi.magazine.get(slug);
-    return { title: `${m.title} · ${st(tk("매거진"))}`, description: m.intro.slice(0, 120) };
+    return { title: `${m.title}, ${st(tk("매거진"))}`, description: m.intro.slice(0, 120) };
   } catch {
     return { title: st(tk("매거진")) };
   }

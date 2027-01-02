@@ -5,7 +5,7 @@ import { Image } from "expo-image";
 import { StatusBar } from "expo-status-bar";
 import { useVideoPlayer, VideoView } from "expo-video";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { serverWord, t, type AdSlot, type Short } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
@@ -191,7 +191,7 @@ const ShortPage = memo(function ShortPage({ s, active, near, muted, onLike }: { 
           <Text variant="caption" color="#e8e8e2" numberOfLines={1}>
             {s.recipe.title}
           </Text>
-          <PrimaryButton label={t("레시피 열기")} tone="light" onPress={() => router.push({ pathname: "/recipe/[id]", params: { id: String(s.recipe.id) } })} style={{ marginTop: 6 }} />
+          <PrimaryButton label={t("레시피 열기")} onPress={() => router.push({ pathname: "/recipe/[id]", params: { id: String(s.recipe.id) } })} style={{ marginTop: 6 }} />
         </View>
         <View style={styles.side}>
           <Pressable onPress={() => onLike(s)} accessibilityRole="button" accessibilityState={{ selected: s.likedByMe }} accessibilityLabel={t("좋아요 {n}개", { n: s.likes })} style={styles.sideBtn}>
@@ -255,12 +255,12 @@ function AdPage({ ad }: { ad: AdSlot }) {
       <View style={[styles.bottom, { paddingBottom: insets.bottom + 16 }]}>
         <View style={{ flex: 1, gap: 6 }}>
           <Text variant="caption" color="#e8e8e2">
-            {t("광고")} · {serverWord(ad.advertiser)}
+            {t("광고")}, {serverWord(ad.advertiser)}
           </Text>
           <Text variant="h2" color="#fff" numberOfLines={3}>
             {ad.title}
           </Text>
-          {ad.landingRecipeId ? <PrimaryButton label={t("자세히 보기")} tone="light" accent={false} onPress={open} style={{ marginTop: 6 }} /> : null}
+          {ad.landingRecipeId ? <PrimaryButton label={t("자세히 보기")} accent={false} onPress={open} style={{ marginTop: 6 }} /> : null}
         </View>
       </View>
     </View>

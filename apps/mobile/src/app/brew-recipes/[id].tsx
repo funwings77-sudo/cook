@@ -78,21 +78,21 @@ export default function BrewRecipeDetail() {
     <Screen
       back
       title={t("양조 레시피")}
-      headline={{ soft: `${batchKindLabel[r.kind]} · ${r.author.displayName}`, strong: `${batchEmoji(r.kind)} ${r.name}` }}
+      headline={{ soft: `${batchKindLabel[r.kind]}, ${r.author.displayName}`, strong: `${batchEmoji(r.kind)} ${r.name}` }}
       footer={<PrimaryButton label={t("내 새 병으로 복사")} onPress={() => requireLogin(t("복사하려면 로그인이 필요해요.")) && setConfirm(true)} />}
     >
       <Text variant="body">{r.summary}</Text>
       <View style={[styles.card, glass(p)]}>
-        {style ? <Text variant="bodyBold">{t("스타일 · {name}", { name: t(style.name) })}</Text> : null}
+        {style ? <Text variant="bodyBold">{t("스타일, {name}", { name: t(style.name) })}</Text> : null}
         <Text variant="body">
-          {[r.volumeL ? `${r.volumeL}L` : "", r.og ? t("처음 비중 {v}", { v: r.og.toFixed(3) }) : "", r.fg ? t("마지막 비중 {v}", { v: r.fg.toFixed(3) }) : "", r.abv ? t("약 {abv}%", { abv: r.abv }) : ""].filter(Boolean).join(" · ") || t("수치 기록 없음")}
+          {[r.volumeL ? `${r.volumeL}L` : "", r.og ? t("처음 비중 {v}", { v: r.og.toFixed(3) }) : "", r.fg ? t("마지막 비중 {v}", { v: r.fg.toFixed(3) }) : "", r.abv ? t("약 {abv}%", { abv: r.abv }) : ""].filter(Boolean).join(", ") || t("수치 기록 없음")}
         </Text>
         {r.abv ? (
           <Text variant="caption" color={p.muted}>
             {t("도수는 비중으로 셈한 추정이에요.")}
           </Text>
         ) : null}
-        <SecondaryButton label={`${r.likedByMe ? "♥" : "♡"} ${t("좋아요 {n}", { n: r.likes })}`} onPress={toggleLike} />
+        <SecondaryButton icon={r.likedByMe ? "heart" : "heart-outline"} label={t("좋아요 {n}", { n: r.likes })} onPress={toggleLike} />
         <Text variant="caption" color={p.muted}>
           {t("{n}명이 복사했어요", { n: r.clones })}
         </Text>

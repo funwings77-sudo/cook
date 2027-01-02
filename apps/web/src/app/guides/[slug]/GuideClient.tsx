@@ -30,14 +30,14 @@ export function GuideClient({ slug }: { slug: string }) {
 function Body({ g }: { g: Guide }) {
   return (
     <article className="mt-2">
-      {g.coverUrl && <div className="aspect-[16/9] overflow-hidden rounded-[18px]"><Cover src={g.coverUrl} alt={g.title} /></div>}
+      {g.coverUrl && <div className="aspect-[16/9] overflow-hidden rounded-[20px]"><Cover src={g.coverUrl} alt={g.title} /></div>}
       <div className="mt-4 flex flex-wrap gap-2">
         <Tag>{guideTypeLabel[g.type]}</Tag>
         {g.region && <Tag>{regionLabel(g.region)}</Tag>}
         <Tag>{t("{time} 읽기", { time: minutesText(g.minutes) })}</Tag>
       </div>
-      <h1 className="mt-3 font-serif text-[30px] font-bold leading-tight">{g.title}</h1>
-      <p className="mt-2 text-[17px] text-muted">{g.summary}</p>
+      <h1 className="mt-3 text-[25px] font-semibold leading-[35px] tracking-[-0.9px]">{g.title}</h1>
+      <p className="mt-1.5 text-[15px] leading-[23px] text-muted">{g.summary}</p>
 
       {g.type === "FOLK_DRINK" && (
         <SafetyNotice className="mt-5" title={t("술은 성인만, 판매에는 면허가 필요해요")}>
@@ -46,14 +46,14 @@ function Body({ g }: { g: Guide }) {
       )}
       {g.type === "SAFETY" && <SafetyNotice className="mt-5" title={t("안전을 위한 가이드예요")}>{t("읽고 나서 아이와 함께 한 번 더 확인해요.")}</SafetyNotice>}
 
-      <div className="mt-6 space-y-8">
+      <div className="mt-[26px] space-y-[26px]">
         {g.sections.map((s, i) => (
           <section key={i}>
-            <h2 className="font-serif text-[22px] font-bold">{s.heading}</h2>
-            {s.imageUrl && <div className="mt-3 aspect-[16/9] overflow-hidden rounded-[18px]"><Cover src={s.imageUrl} alt={s.heading} /></div>}
-            {s.videoUrl && <video src={s.videoUrl} controls muted playsInline preload="metadata" className="mt-3 aspect-video w-full rounded-[18px] bg-black" />}
-            <p className="mt-3 whitespace-pre-line text-[16px] leading-7">{s.text}</p>
-            {s.tip && <p className="mt-3 rounded-[14px] bg-stone px-4 py-3 text-[15px]"><b>{t("도움말")}</b> · {s.tip}</p>}
+            <h2 className="sd-text-section">{s.heading}</h2>
+            {s.imageUrl && <div className="mt-3 aspect-[16/9] overflow-hidden rounded-[20px]"><Cover src={s.imageUrl} alt={s.heading} /></div>}
+            {s.videoUrl && <video src={s.videoUrl} controls muted playsInline preload="metadata" className="mt-3 aspect-video w-full rounded-[20px] bg-black" />}
+            <p className="mt-2 whitespace-pre-line text-[16px] leading-[25px]">{s.text}</p>
+            {s.tip && <p className="mt-3 rounded-[18px] bg-sd-brand-weak px-4 py-3.5 text-[15px] leading-[23px]"><b className="font-semibold">{t("도움말")}</b>, {s.tip}</p>}
           </section>
         ))}
       </div>
@@ -66,7 +66,7 @@ function Body({ g }: { g: Guide }) {
       )}
       {g.sources.length > 0 && (
         <div className="mt-8 text-[13px] text-muted">
-          <p className="font-bold">{t("출처")}</p>
+          <p className="font-semibold">{t("출처")}</p>
           <ul className="mt-1 list-disc pl-5">{g.sources.map((s, i) => <li key={i}>{serverWord(s)}</li>)}</ul>
         </div>
       )}

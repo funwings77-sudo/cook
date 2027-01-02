@@ -1,8 +1,8 @@
 import { memo } from "react";
 import { Pressable, StyleSheet } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { Glyph, Ionicons } from "@/ui/Icon";
 import { Text } from "./Text";
-import { r5, size, press, usePalette } from "./theme";
+import { r5, press, usePalette } from "./theme";
 
 /** 분류 칩(v9, DESIGN.md 18): 선택 = 호박 노랑 채움 + 짙은 갈색 글자, 나머지 = 먹색 면 + 옅은 테두리. */
 export const Chip = memo(function Chip({
@@ -14,6 +14,7 @@ export const Chip = memo(function Chip({
   trailing,
   accessibilityLabel,
   check,
+  soft = check,
 }: {
   label: string;
   selected?: boolean;
@@ -25,6 +26,8 @@ export const Chip = memo(function Chip({
   trailing?: keyof typeof Ionicons.glyphMap;
   accessibilityLabel?: string;
   check?: boolean;
+  /** 거르기 · 여러 개 고르기: 흰 바탕, 고르면 옅은 노랑 */
+  soft?: boolean;
 }) {
   const p = usePalette();
   return (
@@ -34,20 +37,20 @@ export const Chip = memo(function Chip({
       accessibilityLabel={accessibilityLabel ?? label}
       onPress={onPress}
       disabled={!onPress}
-      hitSlop={{ top: 5, bottom: 5 }}
+      hitSlop={{ top: 3, bottom: 3 }}
       style={({ pressed }) => [
         styles.chip,
         // v9(DESIGN §18): 고른 칩 = 호박 노랑 채움 + 짙은 갈색 글자, 나머지 = 먹색 면 + 옅은 테두리
-        selected ? { backgroundColor: p.accent, borderColor: p.accent, borderWidth: 1 } : { backgroundColor: p.surface2, borderColor: p.line, borderWidth: 1 },
+        { borderWidth: 1, borderColor: selected ? p.accent : p.line, backgroundColor: soft ? (selected ? p.accentSoft : p.bg) : selected ? p.accent : p.surface2 },
         press(pressed, "sm", 0.8),
       ]}
     >
       {icon ? <Ionicons name={icon} size={16} color={selected ? p.onAccent : p.text} /> : null}
-      {emoji ? <Text style={styles.emoji}>{emoji}</Text> : null}
-      <Text variant="bodyBold" color={selected ? p.onAccent : p.text} style={{ fontSize: 15 }}>
+      {emoji ? <Glyph e={emoji} size={17} /> : null}
+      <Text variant={selected && !soft ? "bodyBold" : "body"} color={p.text} style={{ fontSize: 15, lineHeight: 20 }}>
         {label}
       </Text>
-      {check && selected ? <Ionicons name="checkmark" size={18} color={p.onAccent} /> : null}
+      {check && selected ? <Ionicons name="checkmark" size={14} color={p.onAccent} /> : null}
       {trailing ? <Ionicons name={trailing} size={16} color={selected ? p.onAccent : p.muted} /> : null}
     </Pressable>
   );
@@ -55,14 +58,13 @@ export const Chip = memo(function Chip({
 
 const styles = StyleSheet.create({
   chip: {
-    // 보이는 높이 38(시안의 낮은 알약) + 위아래 여백 5로 터치 48
-    minHeight: size.touchMin - 10,
+    // 보이는 높이 42 + 위아래 여백 3으로 터치 48
+    minHeight: 42,
     borderRadius: r5.pill,
-    paddingHorizontal: 16,
+    paddingHorizontal: 15,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 6,
+    gap: 7,
   },
-  emoji: { fontSize: 18 },
 });

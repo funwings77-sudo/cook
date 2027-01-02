@@ -26,7 +26,7 @@ export function BatchChart({ logs, preferGravity }: { logs: FermentBatch["logs"]
       .filter((p) => Number.isFinite(p.t)).sort((a, b) => a.t - b.t);
   }, [logs, series]);
 
-  if (!available.length || !series) return <p className="rounded-[18px] glass p-5 text-[15px] text-muted">{t("온도·비중·pH를 적으면 그래프로 보여 줘요.")}</p>;
+  if (!available.length || !series) return <p className="card p-[18px] text-[15px] text-muted">{t("온도·비중·pH를 적으면 그래프로 보여 줘요.")}</p>;
   const m = META[series];
   const vmin = Math.min(...pts.map((p) => p.v)), vmax = Math.max(...pts.map((p) => p.v));
   const pad = (vmax - vmin) * 0.1 || (series === "gravity" ? 0.005 : 1);
@@ -47,11 +47,11 @@ export function BatchChart({ logs, preferGravity }: { logs: FermentBatch["logs"]
         <div className="mb-2 flex gap-2" role="group" aria-label={t("그래프 값 고르기")}>
           {available.map((k) => (
             <button key={k} type="button" aria-pressed={series === k} onClick={() => { setPick(k); setHover(null); }}
-              className={`min-h-12 rounded-full px-4 text-[14px] font-semibold ${series === k ? "bg-sage text-on-sage" : "bg-stone"}`}>{t(META[k].label)}</button>
+              className={`min-h-12 rounded-[14px] px-4 text-[14px] font-semibold ${series === k ? "border border-sage bg-sage text-on-sage" : "border border-line bg-stone"}`}>{t(META[k].label)}</button>
           ))}
         </div>
       )}
-      <div className="relative rounded-[18px] glass p-2 text-fg">
+      <div className="relative card p-2 text-fg">
         <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={summary} onMouseLeave={() => setHover(null)}>
           {ticks.map((v, i) => (
             <g key={i}>
@@ -71,7 +71,7 @@ export function BatchChart({ logs, preferGravity }: { logs: FermentBatch["logs"]
           ))}
         </svg>
         {h && (
-          <div className="pointer-events-none absolute top-2 rounded-[14px] border border-line bg-paper px-3 py-1.5 text-[13px] shadow-md"
+          <div className="pointer-events-none absolute top-2 rounded-[14px] border border-line bg-white px-3 py-1.5 text-[13px]"
             style={{ left: `clamp(8px, calc(${(x(h.t) / W) * 100}% - 60px), calc(100% - 140px))` }}>
             <span className="block text-muted">{dateTimeText(h.at)}</span><b>{t(m.label)} {fmt(h.v)}</b>
           </div>

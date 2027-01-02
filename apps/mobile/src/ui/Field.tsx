@@ -1,7 +1,7 @@
 import { forwardRef, type ComponentRef } from "react";
 import { StyleSheet, TextInput, View, type TextInputProps } from "react-native";
 import { Text } from "./Text";
-import { fonts, r5, size, usePalette } from "./theme";
+import { fonts, r5, usePalette } from "./theme";
 
 /** 이름표가 붙은 입력칸(높이 56, 여러 줄 가능). 이름표는 화면 읽기에도 그대로 쓴다. */
 export const Field = forwardRef<ComponentRef<typeof TextInput>, TextInputProps & { label?: string; hint?: string }>(function Field({ label, hint, style, multiline, ...rest }, ref) {
@@ -9,7 +9,7 @@ export const Field = forwardRef<ComponentRef<typeof TextInput>, TextInputProps &
   return (
     <View style={{ gap: 6 }}>
       {label ? (
-        <Text variant="caption" color={p.muted}>
+        <Text variant="caption" style={{ fontFamily: fonts.semibold }}>
           {label}
         </Text>
       ) : null}
@@ -20,7 +20,7 @@ export const Field = forwardRef<ComponentRef<typeof TextInput>, TextInputProps &
         multiline={multiline}
         textAlignVertical={multiline ? "top" : "center"}
         {...rest}
-        style={[styles.input, { borderColor: p.glassLine, color: p.text, backgroundColor: p.glassStrong }, multiline && styles.multi, style]}
+        style={[styles.input, { borderColor: p.glassLine, color: p.text, backgroundColor: p.bg }, multiline && styles.multi, style]}
       />
       {hint ? (
         <Text variant="caption" color={p.muted}>
@@ -51,6 +51,6 @@ export const num = (v: string): number | undefined => {
 };
 
 const styles = StyleSheet.create({
-  input: { minHeight: size.buttonH, borderWidth: 1, borderRadius: r5.pill, paddingHorizontal: 20, fontSize: 16, fontFamily: fonts.regular },
+  input: { minHeight: 54, borderWidth: 1, borderRadius: 16, paddingHorizontal: 16, fontSize: 16, fontFamily: fonts.medium, letterSpacing: -0.3 },
   multi: { minHeight: 120, paddingTop: 14, paddingBottom: 14, borderRadius: r5.small },
 });

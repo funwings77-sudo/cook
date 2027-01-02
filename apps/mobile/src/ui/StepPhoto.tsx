@@ -31,7 +31,7 @@ export function StepPhoto({ uri, label, category, dish, caption, style }: {
 }
 
 const styles = StyleSheet.create({
-  box: { width: "100%", alignItems: "center", borderRadius: 22, overflow: "hidden", marginBottom: 20, backgroundColor: color.cookCard },
+  box: { width: "100%", alignItems: "center", borderRadius: 22, overflow: "hidden", backgroundColor: color.cookCard },
   fallback: { aspectRatio: 16 / 9 },
-  tag: { position: "absolute", left: 8, bottom: 8, backgroundColor: "rgba(0,0,0,0.55)", borderRadius: 999, paddingHorizontal: 12, paddingVertical: 4 },
+  tag: { position: "absolute", left: 8, bottom: 8, backgroundColor: "rgba(0,0,0,0.55)", borderRadius: 9, paddingHorizontal: 12, paddingVertical: 4 },
 });

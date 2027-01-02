@@ -35,7 +35,7 @@ export function ReportSheet({ target, onClose }: { target: { type: ReportTarget;
     setBusy(true);
     setMsg(null);
     try {
-      await api.reports.create({ targetType: target.type, targetId: target.id, reason: detail.trim() ? `${reason} · ${detail.trim()}` : reason });
+      await api.reports.create({ targetType: target.type, targetId: target.id, reason: detail.trim() ? `${reason}, ${detail.trim()}` : reason });
       haptic.success();
       setDone(true);
     } catch (e) {

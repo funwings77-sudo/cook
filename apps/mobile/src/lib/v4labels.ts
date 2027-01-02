@@ -41,7 +41,7 @@ export const ALCOHOL_BATCH_KINDS: BatchKind[] = ["MAKGEOLLI", "YAKJU", "WINE", "
 /** 라이브 가격: 0원이면 무료, 마스터 포함이면 함께 적는다. */
 export function livePriceText(l: LiveSession): string {
   if (l.priceKrw <= 0) return t("무료");
-  return `${won(l.priceKrw)}${l.includedInMaster ? t(" · 마스터 패스 무료") : ""}`;
+  return `${won(l.priceKrw)}${l.includedInMaster ? t(", 마스터 패스 무료") : ""}`;
 }
 /** 입장 버튼이 열리는 때: 시작 10분 전부터 끝날 때까지 */
 export function joinWindow(l: LiveSession, now: number) {

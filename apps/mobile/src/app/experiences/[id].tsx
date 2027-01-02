@@ -77,7 +77,7 @@ export default function ExperienceDetail() {
       <Cover uri={e.coverUrl} style={{ width: "100%", aspectRatio: 1.5 }} rounded={radius.card} />
       <Headline soft={e.host.displayName} strong={e.title} />
       <Text variant="caption" color={p.muted}>
-        {regionLabel(e.region)} · {minutesLabel(e.minutes)}
+        {regionLabel(e.region)}, {minutesLabel(e.minutes)}
       </Text>
       <Text variant="body">{e.summary}</Text>
 
@@ -128,7 +128,7 @@ export default function ExperienceDetail() {
         title={t("이 일정으로 예약할까요?")}
         amount={won(e.priceKrw * people)}
         points={[
-          slot ? `${fmt(slot.startsAt)} · ${t("{n}명", { n: people })}` : "",
+          slot ? `${fmt(slot.startsAt)}, ${t("{n}명", { n: people })}` : "",
           t("결제 창이 열리고, 결제가 끝나면 예약이 확정돼요."),
           t("취소·환불은 체험 장소의 규정을 따라요."),
         ]}

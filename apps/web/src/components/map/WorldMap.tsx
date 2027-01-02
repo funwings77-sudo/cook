@@ -2,28 +2,30 @@
 
 import { memo, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from "react";
 import {
-  CONTINENT_VIEW, COUNTRY_PIN, FOOD_PIN, LAND, baseScale, clampView, clusterSpots, fitView, foodTypeLabel, heat, homeView, mapLabels, mapSpots, shortCount, spotName, spotsBox, t, zoomView,
+  CONTINENT_VIEW, COUNTRY_PIN, FOOD_PIN, ICON_PATHS, baseScale, clampView, clusterSpots, emojiIcon, fitView, foodTypeLabel, homeView, mapLabels, mapSpots, shortCount, spotName, spotsBox, t, zoomView,
   type Continent, type FoodType, type MapCluster, type MapPin, type MapView,
 } from "@sotdam/shared";
 import { country } from "@/lib/format";
+import { Ic } from "@/components/Icons";
 
+/** 시안(DESIGN §28)의 옅은 회색 지도: 레시피가 많을수록 조금 짙다 */
+export const MAP_LAND = "#f4f3f0";
+export const MAP_HEAT: readonly (readonly [number, string])[] = [[1000, "#cfccc4"], [200, "#dad7d0"], [30, "#e3e0da"], [1, "#eae8e3"]];
+const tone = (n: number) => MAP_HEAT.find(([m]) => n >= m)?.[1] ?? MAP_LAND;
+const foodIcon = (type: FoodType) => emojiIcon(FOOD_PIN[type].emoji, "bowl");
+
+/** 음식 종류 아이콘 칸(회색 면 + 선 아이콘) */
 export function FoodIcon({ type, size = 34 }: { type: FoodType; size?: number }) {
-  return <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden className="shrink-0"><FoodMark type={type} /></svg>;
+  return <span aria-hidden className="flex shrink-0 items-center justify-center bg-stone" style={{ width: size, height: size, borderRadius: Math.round(size * 0.3) }}><Ic name={foodIcon(type)} size={Math.round(size * (size > 40 ? 0.38 : 0.55))} exact /></span>;
 }
-const FoodMark = ({ type }: { type: FoodType }) => (
-  <>
-    <circle cx="16" cy="16" r="15.5" fill={FOOD_PIN[type].color} stroke="#fff" strokeWidth="2" />
-    <path d={FOOD_PIN[type].path} fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-  </>
-);
 
 /** 나라 모양(한 번만 그린다 — 지도를 끌 때는 바깥 g 만 움직인다) */
 const Land = memo(function Land({ shapes, counts, sel }: { shapes: Record<string, string>; counts: Record<string, number>; sel: string | null }) {
   return (
     <>
       {Object.entries(shapes).map(([c, d]) => (
-        <path key={c} d={d} fillRule="evenodd" data-c={counts[c] ? c : undefined} fill={c === sel ? "#fff0c2" : counts[c] ? heat(counts[c]) : LAND}
-          stroke={c === sel ? "#d8322a" : "#0c4a57"} strokeOpacity={c === sel ? 1 : 0.45} strokeWidth={c === sel ? 2 : 0.7} vectorEffect="non-scaling-stroke" className={counts[c] ? "cursor-pointer" : undefined} />
+        <path key={c} d={d} fillRule="evenodd" data-c={counts[c] ? c : undefined} fill={c === sel ? "#fff5d9" : counts[c] ? tone(counts[c]) : MAP_LAND}
+          stroke={c === sel ? "#f7be2b" : "#ffffff"} strokeWidth={c === sel ? 2 : 0.8} vectorEffect="non-scaling-stroke" className={counts[c] ? "cursor-pointer" : undefined} />
       ))}
     </>
   );
@@ -157,23 +159,27 @@ export function WorldMap({ pins, cont, sel, region, onPick, top = 0, ref }: {
           return (
             <g key={s.key} data-k={s.key} tabIndex={0} role="button" aria-label={aria} transform={`translate(${c.x} ${c.y})`} className="map-pin cursor-pointer"
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hit(c); } }}>
-              {on && <circle r="23" fill="#fff" stroke="#d8322a" strokeWidth="3" />}
-              {one ? <g transform="translate(-16 -16)"><FoodMark type={s.type} /></g> : (
-                <><circle r="19" fill="#d8322a" stroke="#fff" strokeWidth="2.5" /><text textAnchor="middle" y="5" fill="#fff" fontSize={shortCount(n).length > 3 ? 13 : 15} fontWeight="700" pointerEvents="none">{shortCount(n)}</text></>
+              {one ? (
+                <g className="map-tag"><circle r="19" fill={on ? "#fff5d9" : "#fff"} stroke={on ? "#f7be2b" : "#fff"} strokeWidth="2.5" /><g transform="translate(-9 -9) scale(.75)" pointerEvents="none"><path d={ICON_PATHS[foodIcon(s.type)]} fill="#151412" /></g></g>
+              ) : (
+                <g className="map-tag"><rect x={-tagW(n) / 2} y="-13" width={tagW(n)} height="26" rx="9" fill={on ? "#f7be2b" : "#fff"} /><text textAnchor="middle" y="4.5" fill="#1b1a18" fontSize="13" fontWeight="600" letterSpacing="-.3" pointerEvents="none">{shortCount(n)}</text></g>
               )}
-              {labels[i] && <text textAnchor="middle" y="36" fontSize="13" fontWeight="600" fill="#10262c" stroke="#fff6df" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke" pointerEvents="none">{labels[i]}</text>}
+              {/* 손가락으로 누르기 쉽게 넓힌 칸 */}
+              <circle r="22" fill="transparent" />
+              {labels[i] && <text textAnchor="middle" y={one ? 35 : 29} fontSize="13" fontWeight="600" fill="#1b1a18" stroke="#fff" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke" pointerEvents="none">{labels[i]}</text>}
             </g>
           );
         })}
       </svg>
-      {failed && <p role="alert" className="absolute inset-x-6 top-1/2 rounded-2xl bg-white p-4 text-center text-[15px] text-[#10262c]">{t("지도 그림을 불러오지 못했어요. 아래 목록은 그대로 볼 수 있어요.")}</p>}
-      <div className="absolute bottom-3 right-3 flex gap-1.5">
-        <button type="button" aria-label={t("지도 키우기")} onClick={() => zoom(1.8)} className="map-btn text-[22px]">+</button>
-        <button type="button" aria-label={t("지도 줄이기")} onClick={() => zoom(1 / 1.8)} className="map-btn text-[22px]">−</button>
-        <button type="button" onClick={() => go(homeView(cur.current.w, cur.current.h, topRef.current))} className="map-btn !w-auto px-3 text-[14px]">{t("전체")}</button>
+      {failed && <p role="alert" className="absolute inset-x-6 top-1/2 rounded-[20px] border border-line bg-white p-4 text-center text-[15px]">{t("지도 그림을 불러오지 못했어요. 아래 목록은 그대로 볼 수 있어요.")}</p>}
+      <div className="absolute bottom-1.5 right-5 flex gap-1.5">
+        <button type="button" aria-label={t("지도 키우기")} onClick={() => zoom(1.8)} className="map-btn"><Ic name="plus" size={16} exact /></button>
+        <button type="button" aria-label={t("지도 줄이기")} onClick={() => zoom(1 / 1.8)} className="map-btn"><Ic name="minus" size={16} exact /></button>
+        <button type="button" onClick={() => go(homeView(cur.current.w, cur.current.h, topRef.current))} aria-label={t("전체")} className="map-btn"><Ic name="globe" size={19} exact /></button>
       </div>
     </>
   );
 }
 
+const tagW = (n: number) => 18 + shortCount(n).length * 7.6;
 export const pinText = (type: FoodType) => foodTypeLabel[type];

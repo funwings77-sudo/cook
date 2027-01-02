@@ -127,7 +127,7 @@ export default function Barcode() {
         found.product ? (
           <ResultCard
             title={found.product.title}
-            summary={`${found.product.seller.displayName} · ${won(found.product.priceKrw)}`}
+            summary={`${found.product.seller.displayName}, ${won(found.product.priceKrw)}`}
             actions={
               <>
                 <SecondaryButton

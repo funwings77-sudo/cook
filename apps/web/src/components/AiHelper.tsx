@@ -70,12 +70,12 @@ export function AiHelperSheet({ open, onClose, recipe, initialTopic }: {
   return (
     <Sheet open={open} onClose={onClose} title={recipe ? t("다음 할 일") : t("AI 도우미")}>
       {/* 카드 1: 다음 할 일 */}
-      <section className="glass flex items-center gap-4 rounded-[18px] p-4">
+      <section className="flex items-center gap-4 rounded-[22px] bg-sd-brand-weak p-[18px]">
         <div className="min-w-0 flex-1">
           <p className="text-[17px] font-extrabold">{recipe ? t("완성 사진 남기기") : t("지금 만들 수 있는 요리")}</p>
           <p className="mt-0.5 text-[14px] text-muted">{recipe ? t("다 만들었다면 사진을 남겨 다른 사람에게 보여 줘요.") : t("냉장고 재료로 바로 만들 수 있는 요리를 찾아요.")}</p>
           <Link href={nextHref} onClick={() => { if (recipe) { onClose(); setTimeout(() => window.dispatchEvent(new HashChangeEvent("hashchange")), 50); } else onClose(); }}
-            className="mt-3 inline-flex min-h-12 items-center gap-2 rounded-full bg-sage px-5 text-[15px] font-bold text-on-sage">
+            className="mt-3 inline-flex min-h-12 items-center gap-2 rounded-[14px] bg-sage px-5 text-[15px] font-bold text-on-sage">
             {recipe ? <><CameraIcon size={18} /> {t("사진 올리기")}</> : <><SparkleIcon size={18} /> {t("찾아보기")}</>}
           </Link>
         </div>
@@ -83,12 +83,12 @@ export function AiHelperSheet({ open, onClose, recipe, initialTopic }: {
       </section>
 
       {/* 카드 2: 무엇이든 물어보기 */}
-      <section className="glass mt-3 rounded-[18px] p-4" aria-labelledby="ask-title">
+      <section className="mt-[22px]" aria-labelledby="ask-title">
         <h3 id="ask-title" className="text-[17px] font-extrabold">{t("무엇이든 물어보기")}</h3>
-        <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4" role="group" aria-label={t("추천 질문")}>
+        <div className="no-scrollbar -mx-5 mt-2.5 flex gap-2 overflow-x-auto px-5" role="group" aria-label={t("추천 질문")}>
           {SUGGESTIONS.map((s) => (
             <button key={s.topic} type="button" onClick={() => askTopic(s.topic)}
-              className="min-h-12 shrink-0 whitespace-nowrap rounded-full border border-line px-4 text-[14px] font-semibold hover:border-sage hover:text-sage">{t(s.label)}</button>
+              className="min-h-12 shrink-0 whitespace-nowrap rounded-[14px] border border-line px-4 text-[14px] font-medium hover:bg-stone">{t(s.label)}</button>
           ))}
         </div>
 
@@ -96,8 +96,8 @@ export function AiHelperSheet({ open, onClose, recipe, initialTopic }: {
           <ol className="mt-4 space-y-3" aria-live="polite">
             {turns.map((turn) => (
               <li key={turn.id} className="space-y-2">
-                <p className="ml-auto w-fit max-w-[85%] rounded-[18px] rounded-br-[6px] bg-sage px-4 py-2 text-[15px] font-semibold text-on-sage">{turn.q}</p>
-                <div className="surface2 max-w-[95%] rounded-[18px] rounded-bl-[6px] px-4 py-3 text-[15px] leading-relaxed">
+                <p className="ml-auto w-fit max-w-[85%] rounded-[20px] rounded-br-[6px] bg-sage px-4 py-2 text-[15px] font-semibold text-on-sage">{turn.q}</p>
+                <div className="surface2 max-w-[95%] rounded-[20px] rounded-bl-[6px] px-4 py-3 text-[15px] leading-relaxed">
                   {turn.a ?? <span className="text-muted" role="status">{t("찾아보는 중…")}</span>}
                 </div>
               </li>
@@ -106,7 +106,7 @@ export function AiHelperSheet({ open, onClose, recipe, initialTopic }: {
         )}
         <div ref={endRef} />
 
-        <form onSubmit={submit} className="surface2 mt-4 flex h-14 items-center gap-2 rounded-full pl-5 pr-1">
+        <form onSubmit={submit} className="mt-4 flex h-[54px] items-center gap-2 rounded-[17px] border border-line bg-white pl-4 pr-[5px]">
           <label className="flex-1">
             <span className="sr-only">{t("질문 적기")}</span>
             <input value={text} onChange={(e) => setText(e.target.value)} enterKeyHint="send" maxLength={200}
@@ -114,12 +114,12 @@ export function AiHelperSheet({ open, onClose, recipe, initialTopic }: {
               className="h-12 w-full bg-transparent text-[16px] outline-none placeholder:text-muted" />
           </label>
           <button type="submit" aria-label={t("보내기")} disabled={!text.trim()}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sage text-on-sage disabled:opacity-50">
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-sage text-on-sage disabled:opacity-50">
             <SendIcon size={20} />
           </button>
         </form>
         <p className="mt-2 text-[13px] text-muted">{t("솥담 재료 사전과 레시피 정보로 먼저 답해요. 건강·안전이 걱정되면 전문가와 상의해요.")}</p>
-        <Link href="/ai" onClick={onClose} className="mt-1 inline-flex min-h-12 items-center gap-1 text-[14px] font-bold text-sage"><SparkleIcon size={16} /> {t("솥담 AI와 대화 화면으로")}</Link>
+        <Link href="/ai" onClick={onClose} className="mt-1 inline-flex min-h-12 items-center gap-1 text-[14px] font-semibold"><SparkleIcon size={16} /> {t("솥담 AI와 대화 화면으로")}</Link>
       </section>
     </Sheet>
   );
@@ -171,7 +171,7 @@ async function dictFor(recipe: RecipeDetail, max = 3): Promise<IngredientInfo[]>
 }
 
 function Bullets({ items }: { items: string[] }) {
-  return <ul className="space-y-1">{items.map((item, i) => <li key={i} className="flex gap-2"><span aria-hidden className="text-sage">•</span><span className="flex-1">{item}</span></li>)}</ul>;
+  return <ul className="space-y-1">{items.map((item, i) => <li key={i} className="flex gap-2"><span aria-hidden className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-fg" /><span className="flex-1">{item}</span></li>)}</ul>;
 }
 function Source({ children }: { children: ReactNode }) {
   return <p className="mt-2 text-[13px] text-muted">{children}</p>;
@@ -206,7 +206,7 @@ export async function answerTopic(topic: HelperTopic, ctx: Ctx): Promise<ReactNo
         <div className="mt-2 flex flex-wrap gap-2">
           {names.map((n) => (
             <button key={n} type="button" onClick={() => ctx.ask(t("{name} 대신 뭘 써요?", { name: n }), () => substituteAnswer(n, ctx))}
-              className="min-h-12 rounded-full border border-line px-4 text-[14px] font-semibold hover:border-sage">{n}</button>
+              className="min-h-12 rounded-[14px] border border-line px-4 text-[14px] font-semibold hover:border-sage">{n}</button>
           ))}
         </div>
       </div>
@@ -240,7 +240,7 @@ async function leftoverAnswer(ctx: Ctx): Promise<ReactNode> {
     return (
       <div>
         <p>{t("가진 재료를 고르면 지금 바로 만들 수 있는 요리를 찾아 줘요.")}</p>
-        <Link href="/kitchen/cook-now" className="mt-2 inline-flex min-h-12 items-center rounded-full bg-sage px-5 font-bold text-on-sage">{t("재료 고르러 가기")}</Link>
+        <Link href="/kitchen/cook-now" className="mt-2 inline-flex min-h-12 items-center rounded-[14px] bg-sage px-5 font-bold text-on-sage">{t("재료 고르러 가기")}</Link>
       </div>
     );
   }
@@ -250,7 +250,7 @@ async function leftoverAnswer(ctx: Ctx): Promise<ReactNode> {
     return (
       <div>
         <p>{t("냉장고에 적어 둔 재료로는 아직 맞는 요리가 없어요. 재료를 더 적어 봐요.")}</p>
-        <Link href="/kitchen/cook-now" className="mt-2 inline-flex min-h-12 items-center rounded-full bg-sage px-5 font-bold text-on-sage">{t("재료 적으러 가기")}</Link>
+        <Link href="/kitchen/cook-now" className="mt-2 inline-flex min-h-12 items-center rounded-[14px] bg-sage px-5 font-bold text-on-sage">{t("재료 적으러 가기")}</Link>
       </div>
     );
   }
@@ -264,7 +264,7 @@ async function leftoverAnswer(ctx: Ctx): Promise<ReactNode> {
               <span className="h-12 w-12 shrink-0 overflow-hidden rounded-[14px]"><Cover src={c.recipe.coverUrl} alt="" category={c.recipe.category} iconSize={18} /></span>
               <span className="min-w-0 flex-1">
                 <span className="dish-title block truncate text-[16px]">{c.recipe.title}</span>
-                <span className="block truncate text-[13px] text-muted">{c.tier === "READY" ? t("바로 만들 수 있어요") : t("{n}개만 사면 돼요", { n: c.counts.missing })} · {minutesText(c.recipe.minutes)}</span>
+                <span className="block truncate text-[13px] text-muted">{c.tier === "READY" ? t("바로 만들 수 있어요") : t("{n}개만 사면 돼요", { n: c.counts.missing })}, {minutesText(c.recipe.minutes)}</span>
               </span>
             </Link>
           </li>
@@ -332,7 +332,7 @@ export async function answerFree(q: string, ctx: Ctx): Promise<ReactNode> {
         <div>
           <p className="font-bold"><Link href={`/ingredients/${encodeURIComponent(hit.slug)}`} className="underline underline-offset-4">{hit.name}</Link> {wantsPrep || !hit.storage.length ? t("손질법") : t("보관법")}</p>
           <div className="mt-1"><Bullets items={lines.slice(0, 4)} /></div>
-          <Source>{t("솥담 재료 사전")} · {nutritionSourceLabel(hit.source)}</Source>
+          <Source>{t("솥담 재료 사전")}, {nutritionSourceLabel(hit.source)}</Source>
         </div>
       );
     }

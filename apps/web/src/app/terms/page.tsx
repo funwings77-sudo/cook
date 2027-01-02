@@ -12,7 +12,7 @@ const EFFECTIVE = "2026년 12월 21일";
 export const metadata: Metadata = { title: "이용약관 · 솥담" };
 
 function H({ n, children }: { n: number; children: React.ReactNode }) {
-  return <h2 className="mt-8 text-[18px] font-bold">제{n}조 {children}</h2>;
+  return <h2 className="mt-8 text-[19px] font-semibold leading-[27px] tracking-[-0.6px]">제{n}조 {children}</h2>;
 }
 function L({ items }: { items: React.ReactNode[] }) {
   return <ol className="list-decimal space-y-2 pl-5">{items.map((x, i) => <li key={i}>{x}</li>)}</ol>;
@@ -142,7 +142,7 @@ export default function TermsPage() {
           <li>문의: {op.email ? <a className="underline" href={`mailto:${op.email}`}>{op.email}</a> : "—"}</li>
         </ul>
 
-        <h2 className="mt-8 text-[18px] font-bold">부칙</h2>
+        <h2 className="mt-8 text-[19px] font-semibold leading-[27px] tracking-[-0.6px]">부칙</h2>
         <p>이 약관은 {EFFECTIVE}부터 시행해요.</p>
       </div>
     </Screen>

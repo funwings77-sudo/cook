@@ -10,25 +10,26 @@ import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
 import { errorKind, errorMessage } from "@/lib/errors";
 import { dateText } from "@/lib/format";
+import { StarIcon } from "./Icons";
 
 /** '광고' 표기(표시광고법). 판촉 쿠폰·협찬 레시피·광고 자리에서 빼지 않는다. */
 export function AdLabel({ className = "" }: { className?: string }) {
-  return <span className={`inline-flex items-center rounded-full border border-line bg-paper px-2 text-[13px] font-bold leading-5 text-fg ${className}`}>{t("광고")}</span>;
+  return <span className={`inline-flex items-center rounded-[7px] bg-stone px-2 text-[13px] leading-5 text-muted ${className}`}>{t("광고")}</span>;
 }
 
 /** 협찬 레시피 표시: "광고 · {브랜드} 협찬" */
 export function SponsorBadge({ sponsor, className = "", overlay }: { sponsor?: SponsorLabel | null; className?: string; overlay?: boolean }) {
   if (!sponsor) return null;
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[13px] font-bold ${overlay ? "on-photo" : "border border-line text-fg"} ${className}`}>
-      {t("광고")} · {t("{brand} 협찬", { brand: sponsor.brand === "브랜드" ? t("브랜드") : sponsor.brand })}
+    <span className={`${overlay ? "photo-tag" : "inline-flex items-center gap-1 rounded-[9px] bg-stone px-2.5 py-0.5 text-[13px] text-fg"} ${className}`}>
+      {t("광고")}, {t("{brand} 협찬", { brand: sponsor.brand === "브랜드" ? t("브랜드") : sponsor.brand })}
     </span>
   );
 }
 
 /** 체험단 표시(무상 제공 고지) */
 export function TesterBadge({ className = "" }: { className?: string }) {
-  return <span className={`inline-flex items-center rounded-full bg-tile-butter px-2 text-[13px] font-bold leading-5 text-fg ${className}`}>{t("체험단")}</span>;
+  return <span className={`inline-flex items-center rounded-[7px] bg-tile-butter px-2 text-[13px] font-bold leading-5 text-fg ${className}`}>{t("체험단")}</span>;
 }
 
 /** 별점 표시(읽기 전용) */
@@ -36,7 +37,7 @@ export function Stars({ value, count, className = "" }: { value?: number; count?
   if (!value && !count) return null;
   return (
     <span className={`inline-flex items-center gap-1 text-[13px] text-muted ${className}`}>
-      <span aria-hidden className="text-star">★</span>
+      <StarIcon size={14} filled className="text-star" />
       <span className="font-semibold text-fg">{(value ?? 0).toFixed(1)}</span>
       {count !== undefined && <span>({count})</span>}
       <span className="sr-only">{t("별점 {score}점, 리뷰 {count}개", { score: (value ?? 0).toFixed(1), count: count ?? 0 })}</span>
@@ -77,8 +78,8 @@ export function Countdown({ to, className = "" }: { to: string; className?: stri
 
 /** 작은 행 단위 상태 줄(목록 상단 상태 문구용) */
 export function StatusPill({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "ok" | "dark" }) {
-  const cls = tone === "ok" ? "bg-olive text-white" : tone === "dark" ? "bg-sage text-on-sage" : "bg-stone text-fg";
-  return <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[13px] font-bold ${cls}`}>{children}</span>;
+  const cls = tone === "ok" ? "bg-sd-brand-weak text-[var(--gold)]" : tone === "dark" ? "bg-sage text-on-sage" : "bg-stone text-fg";
+  return <span className={`inline-flex items-center rounded-[9px] px-2.5 py-0.5 text-[13px] font-bold ${cls}`}>{children}</span>;
 }
 
 /**
@@ -108,7 +109,7 @@ export function CouponChips({ recipeId, productId, className = "", title = t("�
   }
 
   return (
-    <section aria-label={title} className={`rounded-[18px] glass p-4 ${className}`}>
+    <section aria-label={title} className={`rounded-[20px] glass p-4 ${className}`}>
       <p className="flex items-center gap-2 text-[15px] font-bold">{title} <AdLabel /></p>
       <ul className="mt-2 space-y-2">
         {list.map((p) => {
@@ -118,11 +119,11 @@ export function CouponChips({ recipeId, productId, className = "", title = t("�
               <span className="min-w-0 flex-1">
                 <span className="block text-[15px] font-semibold leading-snug">{p.title}</span>
                 <span className="block text-[13px] text-muted">
-                  {p.brand.displayName} · {t("{price} 할인", { price: won(p.discountKrw) })}{p.minQty > 1 ? ` · ${t("{n}개 이상", { n: p.minQty })}` : ""} · {t("{date}까지", { date: dateText(p.endsAt) })}{p.remaining <= 20 ? ` · ${t("{n}장 남음", { n: p.remaining })}` : ""}
+                  {p.brand.displayName}, {t("{price} 할인", { price: won(p.discountKrw) })}{p.minQty > 1 ? `, ${t("{n}개 이상", { n: p.minQty })}` : ""}, {t("{date}까지", { date: dateText(p.endsAt) })}{p.remaining <= 20 ? `, ${t("{n}장 남음", { n: p.remaining })}` : ""}
                 </span>
               </span>
               <button type="button" onClick={() => claim(p)} disabled={got || busy === p.id || p.remaining <= 0}
-                className={`min-h-12 shrink-0 rounded-full px-4 text-[14px] font-bold disabled:opacity-60 ${got ? "bg-stone text-muted" : "bg-sage text-on-sage"}`}>
+                className={`min-h-12 shrink-0 rounded-[14px] px-4 text-[14px] font-bold disabled:opacity-60 ${got ? "bg-stone text-muted" : "bg-sage text-on-sage"}`}>
                 {got ? t("받았어요") : p.remaining <= 0 ? t("다 나갔어요") : busy === p.id ? t("받는 중…") : t("받기")}
               </button>
             </li>
@@ -169,7 +170,7 @@ export function useCouponPicker(lines: { productId: number; qty: number }[], ena
               <input type="checkbox" checked={valid.includes(c.id)} onChange={() => toggle(c)} className="h-5 w-5 accent-olive" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[14px] font-semibold">{c.promotion.title}</span>
-                <span className="block text-[13px] text-muted">{c.promotion.product.title} · {t("{date}까지", { date: dateText(c.expiresAt) })}</span>
+                <span className="block text-[13px] text-muted">{c.promotion.product.title}, {t("{date}까지", { date: dateText(c.expiresAt) })}</span>
               </span>
               <span className="text-[14px] font-bold">−{won(c.promotion.discountKrw)}</span>
             </label>

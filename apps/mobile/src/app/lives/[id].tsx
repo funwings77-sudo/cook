@@ -105,7 +105,7 @@ function LiveBody({ l, setL, reload }: { l: LiveSession; setL: (l: LiveSession) 
     {
       key: "join",
       title: t("입장"),
-      sub: w.open ? t("지금 들어갈 수 있어요") : now < w.opens ? `${t("시작 10분 전부터")} · ${remainText(w.start - now)}` : t("끝났어요"),
+      sub: w.open ? t("지금 들어갈 수 있어요") : now < w.opens ? `${t("시작 10분 전부터")}, ${remainText(w.start - now)}` : t("끝났어요"),
       state: now >= w.ends ? "done" : w.open && !locked ? "current" : "upcoming",
     },
   ];
@@ -118,7 +118,7 @@ function LiveBody({ l, setL, reload }: { l: LiveSession; setL: (l: LiveSession) 
     );
 
   return (
-    <Screen back title={t("라이브")} headline={{ soft: `${l.creator.displayName}${l.creator.verified ? ` · ${t("인증 크리에이터")}` : ""}`, strong: l.title }} subtitle={dateTimeLabel(l.startsAt)} footer={footer} onRefresh={reload} refreshing={false}>
+    <Screen back title={t("라이브")} headline={{ soft: `${l.creator.displayName}${l.creator.verified ? `, ${t("인증 크리에이터")}` : ""}`, strong: l.title }} subtitle={dateTimeLabel(l.startsAt)} footer={footer} onRefresh={reload} refreshing={false}>
       <View>
         <Cover uri={l.coverUrl} style={styles.cover} rounded={radius.card} />
         {l.status === "LIVE" ? (
@@ -178,22 +178,22 @@ function LiveBody({ l, setL, reload }: { l: LiveSession; setL: (l: LiveSession) 
       <Text variant="body">{l.summary}</Text>
       <View style={{ gap: 4 }}>
         <Text variant="caption" color={p.muted}>
-          · {t("참석 신청 {n}명", { n: l.rsvpCount })}{l.capacity ? ` / ${t("정원 {n}명", { n: l.capacity })}` : ""}
+          {t("참석 신청 {n}명", { n: l.rsvpCount })}{l.capacity ? ` / ${t("정원 {n}명", { n: l.capacity })}` : ""}
         </Text>
         <Text variant="caption" color={p.muted}>
-          · {t("시작 30분 전에 알림을 보내요(신청한 사람).")}
+          {t("시작 30분 전에 알림을 보내요(신청한 사람).")}
         </Text>
         <Text variant="caption" color={p.muted}>
-          · {t("라이브는 크리에이터가 쓰는 방송 서비스에서 열려요.")}
+          {t("라이브는 크리에이터가 쓰는 방송 서비스에서 열려요.")}
         </Text>
         {l.includedInMaster ? (
           <Text variant="caption" color={p.muted}>
-            · {t("마스터 패스 구독자는 무료로 봐요.")}
+            {t("마스터 패스 구독자는 무료로 봐요.")}
           </Text>
         ) : null}
         {l.classId ? (
           <Text variant="caption" color={p.muted}>
-            · {t("이 클래스를 산 사람은 무료로 봐요.")}
+            {t("이 클래스를 산 사람은 무료로 봐요.")}
           </Text>
         ) : null}
       </View>

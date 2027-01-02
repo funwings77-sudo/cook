@@ -37,7 +37,7 @@ export function ReportButton({ targetType, targetId, label = t("신고"), classN
         {done ? (
           <div className="space-y-4">
             <p className="text-[16px]">{t("신고를 받았어요. 운영팀이 확인하고 알림으로 알려 드릴게요.")}</p>
-            <button type="button" onClick={() => setOpen(false)} className="min-h-12 w-full rounded-[18px] bg-stone font-bold">{t("닫기")}</button>
+            <button type="button" onClick={() => setOpen(false)} className="min-h-12 w-full rounded-[20px] bg-stone font-bold">{t("닫기")}</button>
           </div>
         ) : !user ? (
           <p className="text-[16px]">{t("로그인하면 신고할 수 있어요.")}</p>

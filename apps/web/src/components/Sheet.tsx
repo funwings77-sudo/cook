@@ -21,10 +21,10 @@ export function Sheet({ open, onClose, title, children, dark }: { open: boolean;
     <div className="fixed inset-0 z-[60] flex items-end justify-center" role="dialog" aria-modal="true" aria-label={title}>
       <button type="button" aria-label={t("닫기")} onClick={onClose} className="anim-fade absolute inset-0 bg-[var(--sd-color-bg-overlay)]" />
       <div ref={ref} tabIndex={-1}
-        className={`anim-sheet relative max-h-[88vh] w-full max-w-[var(--app-w)] overflow-y-auto rounded-t-[28px] border-t border-line p-6 pb-10 shadow-2xl outline-none ${dark ? "bg-cook-card text-cook-text" : "bg-paper text-fg"}`}>
+        className={`anim-sheet relative max-h-[88vh] w-full max-w-[var(--app-w)] overflow-y-auto rounded-t-[28px] p-5 pb-9 pt-6 outline-none ${dark ? "bg-cook-card text-cook-text" : "bg-paper text-fg"}`}>
         <div className="mb-4 flex items-start justify-between gap-3">
           <h2 className="screen-title">{title}</h2>
-          <button type="button" onClick={onClose} aria-label={t("닫기")} className={`-mr-2 -mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${dark ? "bg-cook-line" : "glass"}`}><XIcon /></button>
+          <button type="button" onClick={onClose} aria-label={t("닫기")} className={`-mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] ${dark ? "bg-cook-line" : "border border-line bg-white"}`}><XIcon size={19} /></button>
         </div>
         {children}
       </div>

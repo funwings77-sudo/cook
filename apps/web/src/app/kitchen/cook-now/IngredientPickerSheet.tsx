@@ -9,6 +9,7 @@ import { ingredientGroupLabel } from "@/lib/labels";
 import { Chip, PrimaryButton, inputCls } from "@/components/ui";
 import { ErrorState } from "@/components/states";
 import { Sheet } from "@/components/Sheet";
+import { Glyph } from "@/components/Icons";
 
 /**
  * 냉장고털기 '레시피 재료에서 고르기': 솥담 레시피에 많이 쓰인 재료를 분류별로 보여 주고 여러 개를 한 번에 고른다.
@@ -63,7 +64,7 @@ export function IngredientPickerSheet({ open, onClose, zoneName, seasoning, have
                 const owned = have(i.name);
                 return (
                   <Chip key={i.slug} selected={owned || isPicked(i.slug)} onClick={owned ? undefined : () => toggle(i)}>
-                    {(owned || isPicked(i.slug)) && <span aria-hidden>✓</span>}
+                    {(owned || isPicked(i.slug)) && <Glyph e="✓" size={20} className="mr-1.5" />}
                     {i.name}
                     <span className="text-[13px] opacity-70">{owned ? t("있음") : i.count.toLocaleString(intlLocale())}</span>
                   </Chip>

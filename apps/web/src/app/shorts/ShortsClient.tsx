@@ -12,7 +12,7 @@ import { useAuth } from "@/lib/auth";
 import { EmptyState, ErrorState } from "@/components/states";
 import { PageHead, useAction } from "@/components/v3ui";
 import { BackCircle } from "@/components/TopBar";
-import { HeartIcon } from "@/components/Icons";
+import { HeartIcon, PlayIcon, SpeakerIcon } from "@/components/Icons";
 
 type Item = Short | AdSlot;
 const isAd = (x: Item): x is AdSlot => (x as AdSlot).kind === "AD";
@@ -53,7 +53,7 @@ export function ShortsClient() {
       <main className="mx-auto max-w-md px-5 pb-32 pt-3">
         <PageHead title={t("숏폼")} soft={t("짧게 보고")} strong={t("바로 따라 해요")} />
         <div className="mt-6">
-          {loading || (!error && !done) ? <div className="skeleton aspect-[9/16] w-full rounded-[18px]" aria-busy="true" aria-label={t("불러오는 중이에요")} />
+          {loading || (!error && !done) ? <div className="skeleton aspect-[9/16] w-full rounded-[20px]" aria-busy="true" aria-label={t("불러오는 중이에요")} />
             : error ? <ErrorState error={error} onRetry={() => load()} />
             : <EmptyState emoji="🎬" title={t("아직 영상이 없어요")} body={t("요리 단계 영상과 인증 영상이 올라오면 여기서 볼 수 있어요.")} />}
         </div>
@@ -114,25 +114,25 @@ function ShortItem({ s: initial, index, muted, setMuted, reduced, onVisible }: {
   }
 
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-black text-white">
+    <div className="relative h-full w-full overflow-hidden rounded-[20px] bg-black text-white">
       <video ref={ref} src={s.videoUrl} poster={s.posterUrl} loop playsInline muted={muted} preload="metadata" onClick={togglePlay}
         className="h-full w-full object-cover" aria-label={s.caption} />
-      {s.videoUrl?.endsWith("#ai") && <span className="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-[13px] font-semibold">{t("AI로 만든 영상")}</span>}
+      {s.videoUrl?.endsWith("#ai") && <span className="absolute left-3 top-3 rounded-[9px] bg-black/55 px-3 py-1 text-[13px] font-semibold">{t("AI로 만든 영상")}</span>}
       {!playing && (
-        <button type="button" onClick={togglePlay} aria-label={t("재생")} className="absolute inset-0 m-auto flex h-16 w-16 items-center justify-center rounded-full bg-black/50 text-2xl">▶</button>
+        <button type="button" onClick={togglePlay} aria-label={t("재생")} className="absolute inset-0 m-auto flex h-16 w-16 items-center justify-center rounded-[20px] bg-black/50 text-white"><PlayIcon size={24} /></button>
       )}
       <button type="button" onClick={() => setMuted(!muted)} aria-label={muted ? t("소리 켜기") : t("소리 끄기")} aria-pressed={!muted}
-        className="absolute right-3 top-3 flex h-12 w-12 items-center justify-center rounded-full bg-black/45 text-xl">{muted ? "🔇" : "🔊"}</button>
+        className="absolute right-3 top-3 flex h-12 w-12 items-center justify-center rounded-[14px] bg-black/45 text-xl"><SpeakerIcon on={!muted} size={22} /></button>
       <div className="absolute bottom-24 right-3 flex flex-col items-center gap-1">
-        <button type="button" onClick={like} aria-pressed={s.likedByMe} aria-label={t("좋아요 {n}개", { n: s.likes })} className="flex h-12 w-12 items-center justify-center rounded-full bg-black/45">
+        <button type="button" onClick={like} aria-pressed={s.likedByMe} aria-label={t("좋아요 {n}개", { n: s.likes })} className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-black/45">
           <HeartIcon size={24} filled={s.likedByMe} />
         </button>
         <span className="text-[13px] font-bold">{s.likes}</span>
       </div>
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-16">
-        <p className="text-[13px] font-semibold text-white/80">{s.kind === "COOK" ? t("만든 사람 인증") : t("요리 단계")} · {serverWord(s.author.displayName)}</p>
+        <p className="text-[13px] font-semibold text-white/80">{s.kind === "COOK" ? t("만든 사람 인증") : t("요리 단계")}, {serverWord(s.author.displayName)}</p>
         <p className="mt-0.5 line-clamp-2 text-[16px] font-bold">{s.caption}</p>
-        <Link href={`/recipes/${s.recipe.slug}`} className="mt-2 inline-flex min-h-12 items-center rounded-[18px] bg-white px-5 font-bold text-ink">{t("레시피 보기")} · {s.recipe.title}</Link>
+        <Link href={`/recipes/${s.recipe.slug}`} className="mt-2 inline-flex min-h-12 items-center rounded-[15px] bg-white px-5 font-bold text-ink">{t("레시피 보기")}, {s.recipe.title}</Link>
         {act.error ? <p role="alert" className="mt-1 text-[13px]">{t("좋아요를 하지 못했어요.")}</p> : null}
       </div>
     </div>
@@ -147,11 +147,11 @@ function AdItem({ ad }: { ad: AdSlot }) {
     else if (ad.landingProductId) router.push(`/shop#product-${ad.landingProductId}`);
   }
   return (
-    <button type="button" onClick={open} className="relative h-full w-full overflow-hidden rounded-[18px] bg-stone text-left">
+    <button type="button" onClick={open} className="relative h-full w-full overflow-hidden rounded-[20px] bg-stone text-left">
       <Cover src={ad.imageUrl} alt={ad.title} food={false} iconSize={72} dish={{ title: ad.title }} />
-      <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[13px] font-bold text-ink">{ad.label ?? t("광고")}</span>
+      <span className="absolute left-3 top-3 rounded-[9px] bg-white/90 px-3 py-1 text-[13px] font-bold text-ink">{ad.label ?? t("광고")}</span>
       <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-16 text-white">
-        <span className="block text-[13px] text-white/80">{t("광고")} · {serverWord(ad.advertiser)}</span>
+        <span className="block text-[13px] text-white/80">{t("광고")}, {serverWord(ad.advertiser)}</span>
         <span className="block text-[17px] font-bold">{ad.title}</span>
       </span>
     </button>

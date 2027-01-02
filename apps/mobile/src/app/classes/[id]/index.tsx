@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback } from "react";
 import { Image } from "expo-image";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { levelLabel, won, type ClassLesson, type ClassLessons, t, localized } from "@sotdam/shared";
 import { api, errorCode, errorFields, errorMessage } from "@/lib/api";
 import { haptic } from "@/lib/haptics";
@@ -85,7 +85,7 @@ export default function ClassDetail() {
       <Cover uri={c.coverUrl} style={{ width: "100%", aspectRatio: 1.6 }} rounded={radius.card} />
       <Headline soft={c.creator.displayName} strong={c.title} />
       <Text variant="caption" color={p.muted}>
-        {t("{n}강", { n: c.lessons })} · {minutesLabel(c.minutes)} · {levelLabel[c.level]} · {c.includedInMaster ? t("마스터 구독에 포함") : won(c.priceKrw)}
+        {t("{n}강", { n: c.lessons })}, {minutesLabel(c.minutes)}, {levelLabel[c.level]}, {c.includedInMaster ? t("마스터 구독에 포함") : won(c.priceKrw)}
       </Text>
       <Text variant="body">{c.summary}</Text>
 
@@ -139,10 +139,10 @@ export default function ClassDetail() {
                       {l.title}
                     </Text>
                     <Text variant="caption" color={p.muted}>
-                      {t("{n}분", { n: l.minutes })}{l.preview ? ` · ${t("미리보기")}` : ""}
-                      {!l.hasVideo ? ` · ${t("영상 준비 중")}` : ""}
-                      {l.assignment ? ` · ${t("과제")}` : ""}
-                      {l.submission ? ` · ${SUB_STATUS[l.submission.status]}${l.submission.score !== undefined ? ` ${t("{n}점", { n: l.submission.score })}` : ""}` : ""}
+                      {t("{n}분", { n: l.minutes })}{l.preview ? `, ${t("미리보기")}` : ""}
+                      {!l.hasVideo ? `, ${t("영상 준비 중")}` : ""}
+                      {l.assignment ? `, ${t("과제")}` : ""}
+                      {l.submission ? `, ${SUB_STATUS[l.submission.status]}${l.submission.score !== undefined ? ` ${t("{n}점", { n: l.submission.score })}` : ""}` : ""}
                     </Text>
                   </View>
                   <Ionicons name={l.locked ? "lock-closed" : l.hasVideo ? "play-circle-outline" : "document-text-outline"} size={24} color={l.locked ? p.muted : p.text} />
@@ -221,7 +221,7 @@ function LessonSheet({ classId, lesson, onClose, onChanged }: { classId: number;
   return (
     <Sheet visible={!!lesson} onClose={onClose}>
       <Text variant="h2">
-        {t("{n}강", { n: lesson.order })} · {lesson.title}
+        {t("{n}강", { n: lesson.order })}, {lesson.title}
       </Text>
       <ScrollView style={{ maxHeight: 460 }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 12 }}>
         <SecondaryButton label={lesson.completed ? t("다 봤어요 표시 지우기") : t("다 봤어요")} icon={lesson.completed ? "close-circle-outline" : "checkmark-circle-outline"} onPress={markDone} disabled={busy !== null} />
@@ -232,7 +232,7 @@ function LessonSheet({ classId, lesson, onClose, onChanged }: { classId: number;
               <View style={[styles.card, glass(p)]}>
                 <Text variant="bodyBold">
                   {SUB_STATUS[sub.status]}
-                  {sub.score !== undefined ? ` · ${t("{n}점", { n: sub.score })}` : ""}
+                  {sub.score !== undefined ? `, ${t("{n}점", { n: sub.score })}` : ""}
                 </Text>
                 {sub.feedback ? (
                   <Text variant="body" color={p.muted}>

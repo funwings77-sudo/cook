@@ -8,7 +8,8 @@ import { useUser } from "@/lib/session";
 import { Text } from "@/ui/Text";
 import { fonts } from "@/ui/theme";
 
-export const POT = { bg: "#1d1715", egg: "#ffd23f", option: "#3a302c", white: "#ffffff" } as const;
+/** 놀이 색(DESIGN §28): 옅은 노랑 판 · 노랑 단추 · 흰 보기 칸, 글자는 모두 짙은 색 */
+export const POT = { bg: "#fff5d9", egg: "#f7be2b", option: "#ffffff", white: "#ffffff", ink: "#1b1a18" } as const;
 
 /** 홈 맨 위 '오늘의 한 솥' 카드: 첫 재료를 보여 주고 바로 풀러 간다. 낼 문제가 없거나 못 받으면 그리지 않는다 */
 export function PotCard() {
@@ -34,23 +35,19 @@ export function PotCard() {
   return (
     <Pressable onPress={() => router.push("/play-pot")} accessibilityRole="button" accessibilityLabel={`${t("오늘의 한 솥")}. ${head}${end ? "" : ` ${s.clues.map((c) => puzzleWord(s, c)).join(", ")}`}`}
       style={({ pressed }) => [styles.card, { opacity: pressed ? 0.9 : 1 }]}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-        <View style={{ flex: 1, gap: 2 }}>
-          <Text variant="caption" color={POT.egg} style={{ fontFamily: fonts.bold }}>
+      <View style={{ flex: 1 }}>
+          <Text variant="caption" color="#6e6b65">
             {t("오늘의 한 솥")}
           </Text>
-          <Text variant="h2" color={POT.white}>{head}</Text>
-        </View>
-        <Text style={{ fontSize: 44, lineHeight: 54 }}>🍲</Text>
+          <Text variant="number">{head}</Text>
+        {!end ? <View style={styles.row}>
+        {s.clues.map((c) => <Clue key={c} label={puzzleWord(s, c)} />)}
+          <Clue />
+        </View> : null}
       </View>
-      <View style={styles.row}>
-        {!end ? s.clues.map((c) => <Clue key={c} label={puzzleWord(s, c)} />) : null}
-        {!end ? <Clue /> : null}
-        <View style={{ flex: 1 }} />
         <View style={styles.go}>
-          <Text variant="bodyBold" color={POT.bg}>{end ? t("정답 보기") : s.state === "PLAYING" ? t("이어서 풀기") : t("맞혀 보기")}</Text>
+          <Text variant="bodyBold" style={{ fontSize: 15 }}>{end ? t("정답 보기") : s.state === "PLAYING" ? t("이어서 풀기") : t("맞혀 보기")}</Text>
         </View>
-      </View>
     </Pressable>
   );
 }
@@ -59,15 +56,15 @@ export function PotCard() {
 export function Clue({ label }: { label?: string }) {
   return (
     <View style={[styles.clue, label ? { backgroundColor: POT.white } : styles.closed]}>
-      <Text variant="bodyBold" color={label ? POT.bg : POT.white}>{label ?? "?"}</Text>
+      <Text variant="caption" style={label ? { fontFamily: fonts.semibold } : undefined}>{label ?? "?"}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: POT.bg, borderRadius: 24, padding: 18, gap: 12 },
-  row: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
-  clue: { minHeight: 38, borderRadius: 19, paddingHorizontal: 14, alignItems: "center", justifyContent: "center" },
-  closed: { borderWidth: 1, borderStyle: "dashed", borderColor: "rgba(255,255,255,0.5)" },
-  go: { backgroundColor: POT.egg, borderRadius: 22, minHeight: 44, paddingHorizontal: 18, justifyContent: "center" },
+  card: { flexDirection: "row", alignItems: "center", gap: 14, backgroundColor: "#fff5d9", borderRadius: 22, paddingVertical: 16, paddingLeft: 18, paddingRight: 16 },
+  row: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 6, marginTop: 9 },
+  clue: { minHeight: 30, minWidth: 30, borderRadius: 10, paddingHorizontal: 12, alignItems: "center", justifyContent: "center" },
+  closed: { paddingHorizontal: 0, borderWidth: 1, borderStyle: "dashed", borderColor: "#b9a566" },
+  go: { backgroundColor: "#f7be2b", borderRadius: 14, minHeight: 46, paddingHorizontal: 16, justifyContent: "center" },
 });

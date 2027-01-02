@@ -15,7 +15,7 @@ import { readJson, writeJson } from "@/lib/storage";
 import { country, flag, level, minutesText } from "@/lib/format";
 import { COOKING_METHODS, cookingMethodLabel, courseLabel } from "@/lib/labels";
 import { Cover } from "./Cover";
-import { ArrowLeft, HomeIcon, SearchIcon, ShieldIcon, XIcon } from "./Icons";
+import { ArrowLeft, Glyph, HomeIcon, SearchIcon, ShieldIcon, XIcon } from "./Icons";
 
 /*
  * 찾기 검색 화면(검색창을 누르면 앱 폭 전체로 열린다).
@@ -216,14 +216,14 @@ export function SearchBox({ value, onChange, onSearch, onBrowse, trailing, autoF
     <div role="dialog" aria-modal="true" aria-label={t("검색")} className="in-col anim-fade fixed inset-y-0 z-[55] flex flex-col bg-paper text-fg">
       {/* 머리: 뒤로 · 홈 · 제목 */}
       <header className="relative flex h-14 shrink-0 items-center px-2">
-        <button type="button" onClick={close} aria-label={t("검색 닫기")} className="sd-press-icon flex h-12 w-12 items-center justify-center rounded-full"><ArrowLeft size={24} /></button>
-        <Link href="/" onClick={close} aria-label={t("홈")} className="sd-press-icon flex h-12 w-12 items-center justify-center rounded-full"><HomeIcon size={22} /></Link>
+        <button type="button" onClick={close} aria-label={t("검색 닫기")} className="sd-press-icon flex h-12 w-12 items-center justify-center rounded-[14px]"><ArrowLeft size={24} /></button>
+        <Link href="/" onClick={close} aria-label={t("홈")} className="sd-press-icon flex h-12 w-12 items-center justify-center rounded-[14px]"><HomeIcon size={22} /></Link>
         <h2 className="pointer-events-none absolute inset-x-0 text-center text-[17px] font-bold">{t("검색")}</h2>
       </header>
 
       {/* 검색창: 오른쪽 돋보기(강조색)로 찾기 */}
       <div className="shrink-0 px-5 pb-2 pt-1">
-        <div className="flex h-14 items-center rounded-full border border-line bg-[var(--glass)] pl-5 pr-1 focus-within:border-[var(--gold)]">
+        <div className="flex h-14 items-center rounded-[17px] border border-line bg-white pl-5 pr-1 focus-within:border-[var(--gold)]">
           <label className="h-full flex-1">
             <span className="sr-only">{t("레시피 이름이나 재료")}</span>
             <input ref={inputRef} value={value} onChange={(e) => onChange(e.target.value)} onKeyDown={onKeyDown}
@@ -237,7 +237,7 @@ export function SearchBox({ value, onChange, onSearch, onBrowse, trailing, autoF
               className="flex h-12 w-10 shrink-0 items-center justify-center text-faint hover:text-fg"><XIcon size={18} /></button>
           )}
           <button type="button" aria-label={t("찾기")} onClick={() => (q ? search(q) : inputRef.current?.focus())}
-            className="sd-press-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-[var(--gold)]"><SearchIcon size={24} /></button>
+            className="sd-press-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] text-[var(--gold)]"><SearchIcon size={24} /></button>
         </div>
       </div>
       <p className="sr-only" aria-live="polite">{status}</p>
@@ -257,7 +257,7 @@ export function SearchBox({ value, onChange, onSearch, onBrowse, trailing, autoF
                     {recent.map((r, i) => {
                       const id = `${listId}-r${i}`;
                       return (
-                        <span key={r.q} className={`inline-flex h-9 shrink-0 items-center rounded-full border pl-3.5 ${activeId === id ? "border-[var(--gold)]" : "border-line"}`}>
+                        <span key={r.q} className={`inline-flex h-9 shrink-0 items-center rounded-[14px] border pl-3.5 ${activeId === id ? "border-[var(--gold)]" : "border-line"}`}>
                           <span id={id} role="option" aria-selected={activeId === id} onClick={() => search(r.q)} onPointerEnter={hover(id)}
                             className="max-w-[10rem] cursor-pointer truncate text-[14px]">{r.q}</span>
                           <button type="button" tabIndex={-1} aria-label={t("{q} 지우기", { q: r.q })} onClick={() => setRecentList(removeRecentSearch(recent, r.q))}
@@ -277,11 +277,11 @@ export function SearchBox({ value, onChange, onSearch, onBrowse, trailing, autoF
               <BigLabel right={trending.data ? (
                 <span className="truncate text-[13px] text-faint">
                   {trending.data.basis === "SEARCHES"
-                    ? t("최근 7일 · {time} 기준", { time: new Intl.DateTimeFormat(intlLocale(), { hour: "2-digit", minute: "2-digit" }).format(new Date(trending.data.updatedAt)) })
+                    ? t("최근 7일, {time} 기준", { time: new Intl.DateTimeFormat(intlLocale(), { hour: "2-digit", minute: "2-digit" }).format(new Date(trending.data.updatedAt)) })
                     : t("추천 검색어")}
                 </span>) : null}>{t("인기 검색어")}</BigLabel>
               {trending.loading ? (
-                <div className="flex gap-2">{Array.from({ length: 4 }, (_, i) => <span key={i} className="h-9 w-24 shrink-0 animate-pulse rounded-full bg-[var(--line)]" />)}</div>
+                <div className="flex gap-2">{Array.from({ length: 4 }, (_, i) => <span key={i} className="h-9 w-24 shrink-0 animate-pulse rounded-[14px] bg-[var(--line)]" />)}</div>
               ) : trending.error ? (
                 <p className="text-[14px] text-muted">{t("인기 검색어를 불러오지 못했어요.")} <button type="button" onClick={trending.reload} className="font-semibold underline">{t("다시 시도")}</button></p>
               ) : trending.data?.terms.length ? (
@@ -292,7 +292,7 @@ export function SearchBox({ value, onChange, onSearch, onBrowse, trailing, autoF
                     return (
                       <span key={x.term} id={id} role="option" aria-selected={activeId === id} aria-label={`${t("{n}위", { n: x.rank })}, ${x.term}${ch ? ", " + ch : ""}`}
                         onClick={() => search(x.term)} onPointerEnter={hover(id)}
-                        className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[14px] font-semibold text-[var(--gold)] ${activeId === id ? "bg-[var(--gold)]/25" : "bg-[var(--gold)]/12"}`}>
+                        className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-[14px] px-3.5 text-[14px] font-semibold text-[var(--gold)] ${activeId === id ? "bg-[var(--gold)]/25" : "bg-[var(--gold)]/12"}`}>
                         <span className="tabular-nums opacity-70">{x.rank}</span>{x.term}
                         {x.change === "NEW" ? <span aria-hidden className="text-[13px] font-extrabold">N</span>
                           : x.change === "UP" ? <span aria-hidden className="text-[13px] text-[#c8371a]">▲{x.diff}</span>
@@ -316,7 +316,7 @@ export function SearchBox({ value, onChange, onSearch, onBrowse, trailing, autoF
                         onClick={() => openRecipe(r)} onPointerEnter={hover(id)} className="w-[104px] shrink-0 cursor-pointer snap-start">
                         <div className={`relative aspect-square w-full overflow-hidden rounded-[14px] ${activeId === id ? "ring-2 ring-[var(--gold)]" : ""}`}>
                           <Cover src={r.coverUrl} alt="" category={r.category} dish={r} iconSize={22} />
-                          <span className={`absolute left-1.5 top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[13px] font-extrabold ${i < 3 ? "bg-[var(--gold)] text-white" : "bg-black/60 text-white"}`}>{i + 1}</span>
+                          <span className={`absolute left-1.5 top-1.5 flex h-5 min-w-5 items-center justify-center rounded-[8px] px-1 text-[13px] font-extrabold ${i < 3 ? "bg-[var(--gold)] text-white" : "bg-black/60 text-white"}`}>{i + 1}</span>
                         </div>
                         <p className="mt-1.5 line-clamp-2 text-[13px] font-semibold leading-[1.3]">{r.title}</p>
                       </div>
@@ -379,7 +379,7 @@ export function SearchBox({ value, onChange, onSearch, onBrowse, trailing, autoF
                       <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full"><Cover alt="" dish={{ title: x.name }} food={false} iconSize={14} /></span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[16px]"><Hl text={x.alias || x.name} q={q} /></span>
-                        <span className="block truncate text-[13px] text-faint">{x.alias ? `${x.name} · ` : ""}{t("레시피 {n}개", { n: x.recipeCount.toLocaleString(intlLocale()) })}</span>
+                        <span className="block truncate text-[13px] text-faint">{x.alias ? `${x.name}, ` : ""}{t("레시피 {n}개", { n: x.recipeCount.toLocaleString(intlLocale()) })}</span>
                       </span>
                     </div>
                   );
@@ -405,7 +405,7 @@ export function SearchBox({ value, onChange, onSearch, onBrowse, trailing, autoF
                         <span className="block truncate text-[13px] text-faint">
                           {h.match === "INGREDIENT" && h.ingredient
                             ? <>{t("재료")}: <Hl text={h.ingredient} q={q} /></>
-                            : <><span aria-hidden>{flag(r.country)}</span> {country(r.country)} · {minutesText(r.minutes)} · {level(r.level)}</>}
+                            : <>{country(r.country)}, {minutesText(r.minutes)}, {level(r.level)}</>}
                         </span>
                       </span>
                     </div>
@@ -435,7 +435,7 @@ export function SearchBox({ value, onChange, onSearch, onBrowse, trailing, autoF
   return (
     <>
       {/* 찾기 화면의 검색줄: 누르면 검색 화면이 열린다 */}
-      <div className="glass flex h-12 items-center gap-2 rounded-full pl-4 pr-0">
+      <div className="flex h-[52px] items-center gap-2 rounded-[17px] border border-line bg-white pl-4 pr-0.5">
         <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open}
           aria-label={value ? t("레시피 검색, 지금 검색어 {q}", { q: value }) : t("레시피 검색")}
           className="flex h-full min-w-0 flex-1 items-center gap-2 text-left">
@@ -443,7 +443,7 @@ export function SearchBox({ value, onChange, onSearch, onBrowse, trailing, autoF
           <span className={`flex-1 truncate text-[15px] ${value ? "text-fg" : "text-muted"}`}>{value || t("레시피나 재료를 검색하세요")}</span>
         </button>
         {value
-          ? <button type="button" aria-label={t("지우기")} onClick={() => onChange("")} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-fg"><XIcon size={20} /></button>
+          ? <button type="button" aria-label={t("지우기")} onClick={() => onChange("")} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] text-fg"><XIcon size={20} /></button>
           : trailing}
       </div>
       {open && typeof document !== "undefined" && createPortal(sheet, document.body)}
@@ -458,7 +458,7 @@ function BrowseRow({ title, items }: { title: string; items: { key: string; emoj
       <div className="-mx-5 flex gap-1 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
         {items.map((x) => (
           <button key={x.key} type="button" onClick={x.run} className="sd-press flex w-[68px] shrink-0 flex-col items-center gap-1.5 py-1">
-            <span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--glass)] text-[24px] ring-1 ring-[var(--line)]">{x.emoji}</span>
+            <span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-[18px] bg-stone"><Glyph e={x.emoji} size={22} /></span>
             <span className="line-clamp-2 text-center text-[13px] leading-[1.25]">{x.label}</span>
           </button>
         ))}

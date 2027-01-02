@@ -30,9 +30,9 @@ export function CheckoutSteps({ phase }: { phase: Phase }) {
 export function OrderSummary({ intent, phase }: { intent: Pick<PaymentIntent, "orderName" | "kind" | "amountKrw" | "orderNo" | "expiresAt">; phase: Phase }) {
   return (
     <div className="space-y-6">
-      <section className="rounded-[18px] glass p-5">
+      <section className="card p-[18px]">
         <h2 className="text-[15px] font-bold text-muted">{t("주문 내용")}</h2>
-        <p className="mt-2 font-serif text-[19px] font-bold leading-snug">{orderNameLabel(intent.orderName)}</p>
+        <p className="mt-2 text-[19px] font-bold leading-snug">{orderNameLabel(intent.orderName)}</p>
         <p className="text-[14px] text-muted">{kindLabel[intent.kind]}</p>
         <div className="mt-4 flex items-end justify-between border-t border-line pt-4">
           <span className="text-[15px] font-semibold">{t("결제 금액")}</span>
@@ -41,7 +41,7 @@ export function OrderSummary({ intent, phase }: { intent: Pick<PaymentIntent, "o
             <span className="block text-[13px] text-muted">{t("부가세 포함")}</span>
           </span>
         </div>
-        <p className="mt-3 text-[13px] text-muted">{t("주문 번호 {no}", { no: intent.orderNo })}{phase === "review" || phase === "pay" ? ` · ${t("{time}까지 결제할 수 있어요", { time: dateTimeText(intent.expiresAt) })}` : ""}</p>
+        <p className="mt-3 text-[13px] text-muted">{t("주문 번호 {no}", { no: intent.orderNo })}{phase === "review" || phase === "pay" ? `, ${t("{time}까지 결제할 수 있어요", { time: dateTimeText(intent.expiresAt) })}` : ""}</p>
       </section>
       <section className="px-1">
         <h2 className="mb-3 text-[15px] font-bold text-muted">{t("진행")}</h2>
@@ -77,7 +77,7 @@ export function PaymentTerms({ intent }: { intent: Pick<PaymentIntent, "kind" | 
   lines.push(t("가격은 부가세를 포함한 금액이에요."));
   lines.push(t("결제는 토스페이먼츠가 처리하고, 카드 번호는 솥담에 저장되지 않아요."));
   return (
-    <section className="rounded-[18px] glass p-5">
+    <section className="card p-[18px]">
       <h2 className="text-[15px] font-bold">{t("결제 전에 알아 두세요")}</h2>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-[14px] text-muted">{lines.map((l) => <li key={l}>{l}</li>)}</ul>
     </section>
@@ -109,7 +109,7 @@ export function PaymentResultCard({ intent, app, onRetryHref }: { intent: Paymen
   const title = done ? t("결제했어요") : intent.status === "CANCELED" ? t("결제를 취소했어요") : intent.status === "EXPIRED" ? t("결제 시간이 지났어요") : intent.status === "READY" ? t("아직 결제하지 않았어요") : t("결제가 되지 않았어요");
   return (
     <ResultCard emoji={done ? "🎉" : "🥄"} title={title}
-      summary={done ? `${orderNameLabel(intent.orderName)} · ${won(intent.amountKrw)} ${t("(부가세 포함)")}` : intent.failReason || `${orderNameLabel(intent.orderName)} · ${won(intent.amountKrw)}`}
+      summary={done ? `${orderNameLabel(intent.orderName)}, ${won(intent.amountKrw)} ${t("(부가세 포함)")}` : intent.failReason || `${orderNameLabel(intent.orderName)}, ${won(intent.amountKrw)}`}
       actions={app ? <AppReturn intent={intent} /> : done ? (
         <>
           <PrimaryButton href={link.href}>{t(link.label)}</PrimaryButton>

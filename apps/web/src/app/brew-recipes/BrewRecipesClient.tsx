@@ -8,20 +8,20 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync, useDebounced } from "@/lib/hooks";
 import { ALCOHOL_BATCH_KINDS, BATCH_KINDS, batchKindLabel } from "@/lib/labels";
-import { Chip, Screen, SecondaryButton, inputCls } from "@/components/ui";
+import { Chip, Note, Screen, SecondaryButton } from "@/components/ui";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { PageHead } from "@/components/v3ui";
-import { SearchIcon } from "@/components/Icons";
+import { Glyph, SearchIcon } from "@/components/Icons";
 
 export function BrewRecipeRow({ r, adult }: { r: BrewRecipe; adult: boolean }) {
   return (
-    <Link href={`/brew-recipes/${r.id}`} className="block rounded-[18px] glass p-4">
-      <p className="text-[13px] font-semibold text-muted">{batchKindLabel[r.kind]}{r.style ? ` · ${r.style}` : ""}{r.volumeL ? ` · ${r.volumeL}L` : ""}</p>
-      <h3 className="mt-0.5 font-serif text-[18px] font-bold leading-snug">{r.name}</h3>
+    <Link href={`/brew-recipes/${r.id}`} className="card block p-4">
+      <p className="text-[13px] font-semibold text-muted">{batchKindLabel[r.kind]}{r.style ? `, ${r.style}` : ""}{r.volumeL ? `, ${r.volumeL}L` : ""}</p>
+      <h3 className="mt-0.5 text-[18px] font-bold leading-snug">{r.name}</h3>
       <p className="mt-1 line-clamp-2 text-[14px] text-muted">{r.summary}</p>
       <p className="mt-2 flex flex-wrap gap-x-3 text-[13px] text-muted">
         <span>{r.author.displayName}</span>
-        <span>♥ {r.likes}</span>
+        <span><Glyph e="♥" size={17} className="mr-1.5" />{r.likes}</span>
         <span>{t("복사 {n}", { n: r.clones })}</span>
         {r.abv !== undefined && adult && <span>{t("도수 {abv}% (추정)", { abv: r.abv })}</span>}
       </p>
@@ -53,15 +53,15 @@ export function BrewRecipesClient() {
       {tab === "ALL" ? (
         <>
           <div className="mt-4 flex flex-wrap gap-2">
-            <label className="flex h-12 min-w-56 flex-1 items-center gap-2 rounded-full bg-stone px-4">
-              <SearchIcon size={18} className="text-muted" /><span className="sr-only">{t("레시피 찾기")}</span>
-              <input value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} type="search" placeholder={t("이름·재료로 찾기")} className="h-full flex-1 bg-transparent text-[16px] outline-none" />
+            <label className="flex h-[52px] w-full items-center gap-2.5 rounded-[17px] border border-line bg-white px-4 focus-within:border-sage">
+              <SearchIcon size={20} className="shrink-0" /><span className="sr-only">{t("레시피 찾기")}</span>
+              <input value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} type="search" placeholder={t("이름·재료로 찾기")} className="h-full flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted" />
             </label>
-            <select aria-label={t("종류")} value={kind} onChange={(e) => { setKind(e.target.value as BatchKind | ""); setPage(0); }} className={`${inputCls} h-12 w-auto`}>
+            <select aria-label={t("종류")} value={kind} onChange={(e) => { setKind(e.target.value as BatchKind | ""); setPage(0); }} className="chip-select">
               <option value="">{t("모든 종류")}</option>
               {kinds.map((k) => <option key={k} value={k}>{batchKindLabel[k]}</option>)}
             </select>
-            <select aria-label={t("정렬")} value={sort} onChange={(e) => { setSort(e.target.value as "POPULAR" | "NEW"); setPage(0); }} className={`${inputCls} h-12 w-auto`}>
+            <select aria-label={t("정렬")} value={sort} onChange={(e) => { setSort(e.target.value as "POPULAR" | "NEW"); setPage(0); }} className="chip-select">
               <option value="POPULAR">{t("인기 많은 순")}</option>
               <option value="NEW">{t("새로 올라온 순")}</option>
             </select>
@@ -87,11 +87,11 @@ export function BrewRecipesClient() {
         <div className="mt-5">
           {mine.loading ? <Skeleton className="h-40" />
             : mine.error ? <ErrorState error={mine.error} onRetry={mine.reload} />
-            : !mine.data?.length ? <EmptyState emoji="📚" title={t("공유한 레시피가 없어요")} body={t("내 주방의 발효 중인 병에서 '레시피로 공유'를 눌러 보세요.")} action={<Link href="/kitchen#batches" className="inline-flex min-h-12 items-center rounded-[18px] bg-sage px-6 font-bold text-on-sage">{t("내 배치 보기")}</Link>} />
+            : !mine.data?.length ? <EmptyState emoji="📚" title={t("공유한 레시피가 없어요")} body={t("내 주방의 발효 중인 병에서 '레시피로 공유'를 눌러 보세요.")} action={<Link href="/kitchen#batches" className="inline-flex min-h-12 items-center rounded-[15px] bg-sage px-6 font-bold text-on-sage">{t("내 배치 보기")}</Link>} />
             : <ul className="grid gap-3">{mine.data.map((r) => <li key={r.id}><BrewRecipeRow r={r} adult={adult} /></li>)}</ul>}
         </div>
       )}
-      {!adult && <p className="mt-6 text-[13px] text-muted">{t("술 레시피는 성인 확인을 한 사람에게만 보여요.")}</p>}
+      {!adult && <Note>{t("술 레시피는 성인 확인을 한 사람에게만 보여요.")}</Note>}
     </Screen>
   );
 }

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import { countryName, oldBookNote, oldUnit, t, type RecipeCard } from "@sotdam/shared";
-import { flagEmoji } from "@/features/CountryRegionSheet";
 import { bookYear } from "@/features/recipe/OldMeasures";
 import { api } from "@/lib/api";
 import { useAsync } from "@/lib/useAsync";
@@ -26,7 +25,7 @@ export default function BookScreen() {
     try { const r = await api.oldBooks.book(code, page + 1); setMore((m) => [...m, ...r.recipes.items]); setPage(page + 1); } catch (e) { setErr(e); } finally { setBusy(false); }
   }
   return (
-    <Screen back title={t("요리책 시간 여행")} headline={b ? { soft: bookYear(b), strong: b.title } : undefined} subtitle={b ? `${flagEmoji(b.country)} ${countryName[b.country] ?? b.country}${b.author ? ` · ${b.author}` : ""}` : undefined}>
+    <Screen back title={t("요리책 시간 여행")} headline={b ? { soft: bookYear(b), strong: b.title } : undefined} subtitle={b ? `${countryName[b.country] ?? b.country}${b.author ? `, ${b.author}` : ""}` : undefined}>
       {q.error && !b ? <ErrorState error={q.error} onRetry={q.reload} /> : !b ? <CardGridSkeleton count={4} /> : (
         <>
           {oldBookNote[b.code] ? <Text variant="body">{oldBookNote[b.code]}</Text> : null}

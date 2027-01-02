@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import { regionLabel, t } from "@sotdam/shared";
 import type { Employment, Job, JobRole } from "@sotdam/shared";
 import { api } from "@/lib/api";
@@ -89,13 +89,13 @@ function JobRow({ j }: { j: Job }) {
       <View style={{ flex: 1, gap: 2 }}>
         <Text variant="caption" color={p.muted}>
           {j.studio.name}
-          {j.featured ? ` · ${t("추천 공고")}` : ""}
+          {j.featured ? `, ${t("추천 공고")}` : ""}
         </Text>
         <Text variant="bodyBold" numberOfLines={2}>
           {j.title}
         </Text>
         <Text variant="caption" color={p.muted}>
-          {jobRoleLabel[j.role]} · {employmentLabel[j.employment]} · {regionLabel(j.region)} · {j.salaryText}
+          {jobRoleLabel[j.role]}, {employmentLabel[j.employment]}, {regionLabel(j.region)}, {j.salaryText}
         </Text>
         {j.appliedByMe ? <Text variant="caption">{t("지원했어요")}</Text> : null}
       </View>

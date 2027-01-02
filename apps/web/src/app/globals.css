@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fonts/pretendard/pretendard.css";
 
 /* v10(DESIGN §20)은 항상 흰 화면. 화면 코드에 남은 dark: 클래스(강조 초록)는 운영체제 설정과 상관없이 늘 같은 값으로 그린다. */
 @custom-variant dark (&:where(*));
@@ -27,10 +28,10 @@
   --sd-dimension-x4_5: 18px; --sd-dimension-x5: 20px; --sd-dimension-x6: 24px; --sd-dimension-x7: 28px;
   --sd-dimension-x8: 32px; --sd-dimension-x9: 36px; --sd-dimension-x10: 40px; --sd-dimension-x12: 48px;
   --sd-dimension-x13: 52px; --sd-dimension-x14: 56px; --sd-dimension-x16: 64px;
-  --sd-spacing-gutter: 18px;
+  --sd-spacing-gutter: 20px;
   --sd-spacing-between-chips: var(--sd-dimension-x2);
   --sd-spacing-component-y: var(--sd-dimension-x3);
-  --sd-spacing-section-y: var(--sd-dimension-x7);
+  --sd-spacing-section-y: 22px;
   --sd-spacing-between-text: var(--sd-dimension-x1_5);
 
   --sd-radius-r1: 4px; --sd-radius-r1_5: 6px; --sd-radius-r2: 8px; --sd-radius-r3: 12px; --sd-radius-r3_5: 14px;
@@ -55,59 +56,59 @@
   --sd-font-size-t5: 1rem; --sd-font-size-t6: 1.125rem; --sd-font-size-t7: 1.25rem; --sd-font-size-t8: 1.375rem;
   --sd-font-size-t9: 1.5rem; --sd-font-size-t10: 1.625rem; --sd-font-size-t11: 1.75rem; --sd-font-size-t12: 2rem;
   --sd-font-size-t13: 2.5rem; --sd-font-size-t14: 3rem;
-  --sd-font-weight-regular: 400; --sd-font-weight-medium: 500; --sd-font-weight-semibold: 600; --sd-font-weight-bold: 700; --sd-font-weight-heavy: 700;
+  --sd-font-weight-regular: 500; --sd-font-weight-medium: 500; --sd-font-weight-semibold: 600; --sd-font-weight-bold: 600; --sd-font-weight-heavy: 600;
 
-  --sd-shadow-s1: 0 1px 3px rgba(60, 40, 15, 0.12);
-  --sd-shadow-s2: 0 4px 14px rgba(60, 40, 15, 0.12);
-  --sd-shadow-s3: 0 8px 24px rgba(60, 40, 15, 0.20);
+  --sd-shadow-s1: 0 1px 4px rgba(27, 26, 24, 0.1);
+  --sd-shadow-s2: 0 2px 8px rgba(27, 26, 24, 0.14);
+  --sd-shadow-s3: 0 4px 14px rgba(27, 26, 24, 0.18);
 
   /* ── 2층 의미 색(솥담 ember) ── */
   /* v10(DESIGN §20): 흰 바탕 + 짙은 갈색 글자 + 호박 노랑 강조(값은 tokens.ts 의 sdColor 와 같다) */
-  --sd-color-bg-layer-basement: #f7f3ec;
+  --sd-color-bg-layer-basement: #f7f6f4;
   --sd-color-bg-layer-default: #ffffff;
   --sd-color-bg-layer-default-bottom: #ffffff;
-  --sd-color-bg-layer-floating: #faf6ef;
-  --sd-color-bg-layer-floating-pressed: #f4ede2;
-  --sd-color-bg-neutral-weak: #f4ede2;
-  --sd-color-bg-neutral-weak-pressed: #eae0d1;
-  --sd-color-bg-neutral-solid: #1f1810;
-  --sd-color-bg-neutral-solid-pressed: #3a2f23;
-  --sd-color-bg-brand-solid: #f5b71e;
-  --sd-color-bg-brand-solid-pressed: #e0a50f;
-  --sd-color-bg-brand-weak: #fff3d1;
-  --sd-color-bg-brand-weak-pressed: #ffe7a8;
-  --sd-color-bg-positive-weak: #e6f3ea;
-  --sd-color-bg-warning-weak: #fff0d6;
+  --sd-color-bg-layer-floating: #f7f6f4;
+  --sd-color-bg-layer-floating-pressed: #eceae6;
+  --sd-color-bg-neutral-weak: #f7f6f4;
+  --sd-color-bg-neutral-weak-pressed: #eceae6;
+  --sd-color-bg-neutral-solid: #1b1a18;
+  --sd-color-bg-neutral-solid-pressed: #3a3834;
+  --sd-color-bg-brand-solid: #f7be2b;
+  --sd-color-bg-brand-solid-pressed: #e9b01c;
+  --sd-color-bg-brand-weak: #fff5d9;
+  --sd-color-bg-brand-weak-pressed: #ffecb8;
+  --sd-color-bg-positive-weak: #fff5d9;
+  --sd-color-bg-warning-weak: #fff5d9;
   --sd-color-bg-safety-weak: #fdebe6;
-  --sd-color-bg-disabled: #eee8de;
-  --sd-color-bg-overlay: rgba(30,20,8,0.5);
-  --sd-color-bg-on-photo: rgba(24,16,8,0.72);
-  --sd-color-bg-transparent-pressed: rgba(60,40,15,0.06);
+  --sd-color-bg-disabled: #eceae6;
+  --sd-color-bg-overlay: rgba(27,26,24,0.45);
+  --sd-color-bg-on-photo: rgba(20,18,16,0.38);
+  --sd-color-bg-transparent-pressed: rgba(27,26,24,0.05);
 
-  --sd-color-fg-neutral: #1f1810;
-  --sd-color-fg-neutral-muted: #5c5044;
-  --sd-color-fg-neutral-subtle: #6f6254;
+  --sd-color-fg-neutral: #1b1a18;
+  --sd-color-fg-neutral-muted: #6e6b65;
+  --sd-color-fg-neutral-subtle: #6e6b65;
   --sd-color-fg-on-neutral-solid: #ffffff;
   /* 옅은 호박색 글자: 머리말 · 고른 탭 · 단계 번호 · 강조 글자 */
-  --sd-color-fg-gold: #8a5200;
-  --sd-color-stroke-gold: #e0b04a;
-  --sd-color-fg-brand: #8a5200;
+  --sd-color-fg-gold: #80590a;
+  --sd-color-stroke-gold: #f7be2b;
+  --sd-color-fg-brand: #80590a;
   /* 호박 노랑 바탕 위 글자는 짙은 갈색(흰 글자는 대비가 모자란다) */
-  --sd-color-fg-on-brand-solid: #402d00;
-  --sd-color-fg-positive: #2c7a4b;
-  --sd-color-fg-warning: #b86a00;
+  --sd-color-fg-on-brand-solid: #1b1a18;
+  --sd-color-fg-positive: #80590a;
+  --sd-color-fg-warning: #e59a00;
   --sd-color-fg-informative: #1f5f99;
   --sd-color-fg-safety: #c8371a;
-  --sd-color-fg-disabled: #a09382;
-  --sd-color-fg-placeholder: #6f6254;
+  --sd-color-fg-disabled: #a19d94;
+  --sd-color-fg-placeholder: #6e6b65;
 
-  --sd-color-stroke-neutral-weak: rgba(60,40,15,0.14);
-  --sd-color-stroke-neutral-muted: rgba(60,40,15,0.24);
-  --sd-color-stroke-neutral-contrast: #8c7d6b;
-  --sd-color-stroke-brand-solid: #f5b71e;
-  --sd-color-stroke-brand-weak: #e0b04a;
+  --sd-color-stroke-neutral-weak: #eceae6;
+  --sd-color-stroke-neutral-muted: #eceae6;
+  --sd-color-stroke-neutral-contrast: #b9b5ac;
+  --sd-color-stroke-brand-solid: #f7be2b;
+  --sd-color-stroke-brand-weak: #f7be2b;
   --sd-color-stroke-safety: #c8371a;
-  --sd-color-stroke-focus-ring: #8a5200;
+  --sd-color-stroke-focus-ring: #80590a;
 
   /* 눌렀을 때 줄어드는 비율(부품마다 .sd-press 가 덮어쓴다) */
   --sd-press-scale: 0.97;
@@ -127,9 +128,9 @@
   --app-w: 440px;
   --shadow-soft: var(--sd-shadow-s2);
   --shadow-tab: var(--sd-shadow-s3);
-  --photo-filter: saturate(1.14) contrast(1.04) brightness(1.04);
-  --photo-placeholder: #f4ede2;
-  --hero-fade: linear-gradient(180deg, rgba(24,16,8,0) 50%, rgba(24,16,8,0.7) 100%);
+  --photo-filter: none;
+  --photo-placeholder: #f7f6f4;
+  --hero-fade: linear-gradient(180deg, rgba(20,18,16,0) 50%, rgba(20,18,16,0.55) 100%);
 
   --paper: var(--sd-color-bg-layer-default);
   --stone: var(--glass);
@@ -138,9 +139,9 @@
   --faint: var(--sd-color-fg-neutral-subtle);
   --line: var(--sd-color-stroke-neutral-weak);
   --hair: var(--sd-color-stroke-neutral-weak);
-  --tile-cream: #f8f0e2;
-  --tile-butter: #fff0c9;
-  --tile-sage: #eaf3e4;
+  --tile-cream: #f7f6f4;
+  --tile-butter: #fff5d9;
+  --tile-sage: #f7f6f4;
   --inverse: var(--sd-color-bg-neutral-solid);
   --inverse-fg: var(--sd-color-fg-on-neutral-solid);
   color-scheme: light;
@@ -148,14 +149,14 @@
 
 /*
  * 언어별 글꼴(DESIGN §19.4): 그 언어(문자)에서 가장 많이 쓰는 웹폰트를 맨 앞에 둔다.
- * 뒤에는 늘 Noto Sans KR 을 두어 외국어 화면에 섞인 한글(원문 레시피 등)도 같은 한글 글꼴로 보인다.
- *   한국어 Roboto(영문 · 숫자) + Noto Sans KR(한글) · 라틴/키릴 문자 Roboto · 일본어 Noto Sans JP · 중국어 간체/번체 Noto Sans SC/TC · 태국어 Kanit · 힌디어 Hind
+ * 뒤에는 늘 Pretendard 를 두어 외국어 화면에 섞인 한글(원문 레시피 등)도 같은 한글 글꼴로 보인다.
+ *   한국어 Pretendard · 라틴/키릴 문자 Roboto · 일본어 Noto Sans JP · 중국어 간체/번체 Noto Sans SC/TC · 태국어 Kanit · 힌디어 Hind
  */
 :root {
-  /* 한국어 = Android 기본 조합: 영문 · 숫자는 Roboto, 한글은 Noto Sans KR(Roboto 에 한글이 없어 한글만 Noto 로 넘어간다) */
-  --sd-font-ko: var(--font-roboto), Roboto, var(--font-noto-kr), "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic";
+  /* 한국어 = Pretendard(SIL OFL, DESIGN §28). 보이는 글자 조각만 내려받는다 */
+  --sd-font-ko: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic";
   /* 다른 언어 화면에 섞인 한글용(영문 글꼴은 그 언어 것을 쓴다) */
-  --sd-font-hangul: var(--font-noto-kr), "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic";
+  --sd-font-hangul: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic";
   --sd-font-family: var(--sd-font-ko);
 }
 :root:is(:lang(en), :lang(de), :lang(es), :lang(fr), :lang(it), :lang(pt), :lang(tr), :lang(fil), :lang(ru)) { --sd-font-family: var(--font-roboto), Roboto, var(--sd-font-hangul); }
@@ -177,21 +178,21 @@
 }
 
 @theme inline {
-  --color-olive: #2c7a4b; /* 어두운 바탕에서도 보이는 '있어요' 초록(흰 글자 대비 6:1) */
-  --color-olive-deep: #1f5c37;
-  --color-ink: #111413;
-  --color-saffron: #f5b71e;
+  --color-olive: #1b1a18; /* 깔끔한 시안(DESIGN §28): 초록을 쓰지 않는다 — 짙은 면 */
+  --color-olive-deep: #3a3834;
+  --color-ink: #1b1a18;
+  --color-saffron: #f7be2b;
   --color-accent-soft: var(--accent-soft);
   --color-star: var(--star);
   --color-faint: var(--faint);
   --color-ok-soft: var(--ok);
   --color-tomato: #c8371a;
-  --color-ok: #2c7a4b;
+  --color-ok: #80590a;
   --color-cook-bg: #ffffff;
-  --color-cook-card: #faf6ef;
-  --color-cook-line: #e6dccd;
-  --color-cook-text: #1f1810;
-  --color-cook-muted: #5c5044;
+  --color-cook-card: #f7f6f4;
+  --color-cook-line: #eceae6;
+  --color-cook-text: #1b1a18;
+  --color-cook-muted: #6e6b65;
   --color-cook-warn: #a8321a;
 
   --color-paper: var(--paper);
@@ -263,14 +264,18 @@
   --font-sans: var(--sd-font-family), "Apple Color Emoji", var(--font-noto-emoji), system-ui, sans-serif;
   /* 제목도 같은 글꼴(굵기로만 나눈다). 예전 이름 --font-serif 를 쓰는 곳(.headline 등)이 그대로 따라온다 */
   --font-serif: var(--font-sans);
-  /* 굵기는 400 · 500 · 600 · 700 네 단계만(DESIGN §19). 화면 코드의 font-extrabold/black 은 700 으로 그린다 */
-  --font-weight-extrabold: 700;
-  --font-weight-black: 700;
+  /* 굵기는 두 가지만(DESIGN §28): 본문 500 · 강조 600 */
+  --font-weight-normal: 500;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+  --font-weight-black: 600;
 }
 
 html {
   font-size: calc(16px * var(--text-scale, 1));
-  /* Noto Sans KR 은 가변 글꼴(100~900)이라 가짜 굵게가 필요 없다 */
+  /* Pretendard 는 가변 글꼴이라 가짜 굵게가 필요 없다 */
   font-synthesis-weight: none;
 }
 
@@ -279,6 +284,8 @@ body {
   color: var(--fg);
   font-family: var(--font-sans);
   font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.3px;
   line-height: 1.5; /* 본문 16 / 행간 24 */
   -webkit-font-smoothing: antialiased;
   word-break: keep-all;
@@ -329,10 +336,10 @@ input::-ms-reveal { display: none; }
 }
 
 /* 면(예전 이름 glass): 어두운 카드 면 + 옅은 테두리. components 층이라 bg-* 유틸리티가 덮어쓸 수 있다. */
+@layer base { *, ::before, ::after { border-color: var(--line); } }
 @layer components {
   .glass {
     background-color: var(--glass);
-    border: 1px solid var(--line);
   }
   /* 사진 위 원형 버튼: 반투명 검정 + 흐림 */
   .on-photo {
@@ -340,29 +347,42 @@ input::-ms-reveal { display: none; }
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    /* 사진 위에서는 강조색도 밝은 호박색(흰 바탕용 짙은 갈색은 사진 위에서 안 보인다) */
-    --gold: #ffd88e; --star: #ffd88e; --fg: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    --gold: #fff; --star: #fff; --fg: #fff;
   }
+  /* 사진 위 이름표(시간 · 검수 · 유료): 흰 바탕 + 짙은 글자 */
+  .photo-tag { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; border-radius: 9px; background: #fff; color: var(--sd-color-fg-neutral); font-size: 13px; line-height: 1; font-weight: 600; white-space: nowrap; }
+  /* 카드 위 하트: 흰 원 32 */
+  .photo-heart { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: var(--sd-color-fg-neutral); }
+  .photo-heart.is-on { color: #e5482d; }
+  /* 나눠 고르기(냉장고 · 냉동실 …): 회색 통 + 흰 칸 */
+  /* 고르기 상자: 칩 모양 + 오른쪽 화살표 */
+  .chip-select { appearance: none; field-sizing: content; height: 42px; border-radius: 14px; border: 1px solid var(--line); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231B1A18' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 13px center; padding: 0 33px 0 15px; font-size: 15px; font-weight: 500; letter-spacing: -0.3px; color: var(--fg); }
+  .segment { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 4px; border-radius: 16px; background: var(--glass); }
+  .segment > * { display: flex; min-height: 44px; align-items: center; justify-content: center; border-radius: 12px; padding: 0 6px; text-align: center; font-size: 15px; font-weight: 500; color: var(--fg); }
+  .segment > [aria-pressed="true"], .segment > [aria-selected="true"], .segment > [aria-checked="true"], .segment > [aria-current="true"], .segment > [aria-current="page"] { background: #fff; font-weight: 600; box-shadow: var(--sd-shadow-s1); }
+  /* 아이콘 칸 46 */
+  .icon-tile { display: flex; width: 46px; height: 46px; flex: none; align-items: center; justify-content: center; border-radius: 14px; background: var(--glass); color: var(--fg); }
+  .icon-tile.is-warm { background: var(--sd-color-bg-brand-weak); }
   /* 음식 사진: 아주 약한 색 보정 + 불러오는 동안 따뜻한 색 */
-  .food-photo { filter: var(--photo-filter); background-color: var(--photo-placeholder); object-fit: cover; object-position: center 55%; }
+  .food-photo { background-color: var(--photo-placeholder); object-fit: cover; object-position: center 55%; }
   /* 사진이 다 받아지면 0.3초 서서히 나타나기(칸은 따뜻한 갈색으로 먼저 채워져 있다) */
   .photo-in { opacity: 0; transition: opacity 300ms ease-out; }
   .photo-in.is-loaded { opacity: 1; }
   /* 가장자리 비네트(18%) — 사진 위에 겹치는 칸 */
-  .photo-vignette { background: radial-gradient(ellipse at center, rgba(0,0,0,0) 58%, rgba(60,30,0,0.06) 100%); }
+  .photo-vignette { display: none; }
   /* 사진이 없거나 깨졌을 때: 분류 그림 + 밝은 따뜻한 그라데이션 */
-  .food-glyph { background: radial-gradient(120% 90% at 30% 20%, #fff6e3 0%, #fbe8c6 55%, #f3d6a2 100%); }
+  .food-glyph { background: var(--glass); color: var(--sd-color-fg-neutral); }
   /* 사진 위 글자 그림자(어두운 그라데이션과 함께 대비 확보) */
   .text-on-photo { color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,0.55); }
   .surface2 { background-color: var(--glass-strong); }
   .hero-fade { background-image: var(--hero-fade); }
   /* 주황 옅은 배지·고른 제안 칩(DESIGN §12.1 orangeSoft) */
   /* v9: 옅은 강조 배지는 호박 노랑 */
-  .accent-soft { background-color: var(--sd-color-bg-brand-weak); border: 1px solid var(--sd-color-stroke-gold); color: var(--gold); }
-  /* 카드(모서리 24 — DESIGN §18) */
-  .card { background-color: var(--glass); border: 1px solid var(--line); border-radius: 24px; }
-  .vignette { box-shadow: inset 0 0 80px rgba(60, 30, 0, 0.06); }
+  .accent-soft { background-color: var(--sd-color-bg-brand-weak); color: var(--sd-color-fg-neutral); }
+  /* 카드(흰 면 + 가는 선, 모서리 20 — DESIGN §28) */
+  .card { background-color: #fff; border: 1px solid var(--line); border-radius: 20px; }
+  .vignette { box-shadow: none; }
   .shadow-soft { box-shadow: var(--shadow-soft); }
   .shadow-tab { box-shadow: var(--shadow-tab); }
 }
@@ -371,23 +391,21 @@ input::-ms-reveal { display: none; }
 .divide-line > :not(:last-child) { border-color: var(--hair); }
 
 /* 두 톤 큰 제목 */
-/* 큰 제목(DESIGN §19): 28 / 700 / 행간 1.3 */
+/* 큰 제목(DESIGN §28): 25 / 600 / 행간 35. 앞 줄과 뒤 줄이 같은 크기로 이어진다 */
 .headline {
   font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 28px;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-size: 25px;
+  line-height: 1.4;
+  letter-spacing: -0.9px;
 }
 .headline-soft {
-  display: block; margin-bottom: 10px;
-  font-family: var(--font-sans); font-weight: 500; font-size: 15px; line-height: 1.4;
-  letter-spacing: -0.01em; color: var(--muted);
+  display: block;
 }
-.headline-strong { display: block; color: var(--fg); font-weight: 700; }
-.dish-title { font-family: var(--font-serif); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+.headline-strong { display: block; color: var(--fg); }
+.dish-title { font-family: var(--font-serif); font-weight: 600; letter-spacing: -0.4px; line-height: 1.35; }
 /* 작은 머리말: 섹션·카드 위 "오늘의 한 끼" 같은 줄 */
-.eyebrow { font-family: var(--font-sans); font-size: 14px; line-height: 1.5; font-weight: 600; letter-spacing: 0; color: var(--gold); }
+.eyebrow { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.3px; color: var(--muted); }
 /* (v7.1 금빛 짧은 선) v8에서는 장식을 쓰지 않는다 */
 .gold-rule { display: none; }
 /* 가는 선(잡지의 단 구분선) */
@@ -402,10 +420,10 @@ input::-ms-reveal { display: none; }
 
 .screen-title {
   font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 1.5rem; /* 중간 제목 24 / 700 */
-  letter-spacing: -0.02em;
-  line-height: 1.35;
+  font-weight: 600;
+  font-size: 1.3125rem; /* 중간 제목 21 */
+  letter-spacing: -0.7px;
+  line-height: 1.38;
 }
 
 :focus-visible {
@@ -445,11 +463,11 @@ input::-ms-reveal { display: none; }
 a, button, [role="button"], summary, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
 /* 글자 크기 계단(3층에서 쓰는 이름). 줄 높이 짝과 함께 */
-/* 글자 단계(DESIGN §19): 큰 제목 28/700 · 중간 제목 24/700 · 작은 제목 20/600 · 본문 16/400(행간 24) · 보조 14/400 · 캡션 12/500 */
-.sd-text-title { font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; }
-.sd-text-section { font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.015em; }
-.sd-text-body { font-size: 1rem; line-height: 1.5; font-weight: 400; }
-.sd-text-sub { font-size: 0.9375rem; line-height: 1.5; font-weight: 400; color: var(--sd-color-fg-neutral-muted); }
+/* 글자 단계(DESIGN §28): 큰 제목 25 · 중간 제목 21 · 섹션 19 (모두 600) · 본문 16 · 보조 14 · 캡션 13 (모두 500) */
+.sd-text-title { font-family: var(--font-serif); font-size: 1.3125rem; line-height: 1.38; font-weight: 600; letter-spacing: -0.7px; }
+.sd-text-section { font-family: var(--font-serif); font-size: 1.1875rem; line-height: 1.42; font-weight: 600; letter-spacing: -0.6px; }
+.sd-text-body { font-size: 1rem; line-height: 1.5; font-weight: 500; }
+.sd-text-sub { font-size: 0.875rem; line-height: 1.43; font-weight: 500; color: var(--sd-color-fg-neutral-muted); }
 .sd-text-caption { font-size: 0.8125rem; line-height: 1.5; font-weight: 500; color: var(--sd-color-fg-neutral-muted); }
 
 /* 움직임은 두 가지만: 시트가 올라오기(280ms), 완성 축하 */
@@ -501,32 +519,32 @@ a, button, [role="button"], summary, label { touch-action: manipulation; -webkit
 :is(.bg-sd-brand-solid, .bg-saffron, .bg-sage) > .text-white { color: var(--sd-color-fg-on-brand-solid); }
 
 /* 단계 그림(DESIGN §21): 재료 그림 크기를 칸 너비에 맞춘다 */
-.step-scene { background: #fff4de; }
+.step-scene { background: var(--sd-color-bg-brand-weak); }
 .scene-art { container-type: inline-size; }
 
 /* 세계 레시피 지도(DESIGN §26) */
-.map-btn { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: #fff; color: #10262c; font-weight: 700; line-height: 1; box-shadow: 0 1px 4px rgb(8 55 66 / 35%); }
+.map-btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--line); background: #fff; color: var(--fg); }
 .map-pin:focus { outline: none; }
-.map-pin:focus-visible > :first-child { stroke: #10262c; stroke-width: 4; }
+.map-pin:focus-visible > :first-child { stroke: #1b1a18; stroke-width: 2; }
+.map-tag { filter: drop-shadow(0 2px 5px rgba(27,26,24,.16)); }
 .map-page { background: #fff; }
-.map-sea { position: relative; overflow: hidden; height: 56dvh; min-height: 400px; background: #0c4a57; }
-.map-title { margin: 0; color: #fff; font-size: 26px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; text-shadow: 0 2px 8px #083742; }
-.map-page.is-big .map-sea { height: calc(100dvh - 180px); }
+.map-sea { position: relative; overflow: hidden; height: 376px; background: #fff; }
+.map-page.is-big .map-sea { height: calc(100dvh - 220px); min-height: 376px; }
 @media (min-width: 900px) {
   .map-page { position: fixed; inset: 0; z-index: 60; display: grid; grid-template-columns: minmax(0, 1fr) 400px; }
-  .map-sea, .map-page.is-big .map-sea { height: 100dvh; min-height: 0; }
-  .map-panel { overflow-y: auto; overscroll-behavior: contain; background: #fff; }
-  .map-title { font-size: clamp(28px, 3.2vw, 40px); }
-  .map-grow { display: none; }
+  .map-left { display: flex; min-width: 0; flex-direction: column; height: 100dvh; }
+  .map-sea, .map-page.is-big .map-sea { flex: 1; height: auto; min-height: 0; }
+  .map-panel { overflow-y: auto; overscroll-behavior: contain; border-left: 1px solid var(--line); background: #fff; }
+  .map-grow { display: none !important; }
 }
 
 /* 놀이방: 명세(React Native 모양)를 그리는 칸. 모두 세로로 쌓이고 줄어들지 않는다 */
-.pg { color: #1f1810; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.pg { color: #1b1a18; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 .pg-v { display: flex; flex-direction: column; position: relative; box-sizing: border-box; min-width: 0; flex-shrink: 0; border: 0 solid transparent; }
 .pg-b { font: inherit; color: inherit; background: none; padding: 0; margin: 0; cursor: pointer; text-align: center; transition: filter .18s; }
 .pg-b[aria-disabled="true"] { cursor: default; }
 .pg-b:not([aria-disabled="true"]):active { filter: brightness(.94); }
-.pg-b:focus-visible { outline: 3px solid #1f1810; outline-offset: 2px; z-index: 3; }
+.pg-b:focus-visible { outline: 3px solid #1b1a18; outline-offset: 2px; z-index: 3; }
 .pg-x { display: block; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; max-width: 100%; white-space: pre-wrap; }
 .pg-svg { display: block; width: 100%; height: 100%; pointer-events: none; }
 .pg-img { display: block; object-fit: cover; max-width: none; pointer-events: none; }
@@ -536,4 +554,4 @@ a, button, [role="button"], summary, label { touch-action: manipulation; -webkit
 @keyframes pg-pop { from { transform: scale(.7); } }
 @keyframes pg-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 @keyframes pg-wink { to { filter: brightness(.82) saturate(1.5); } }
-@media (prefers-reduced-motion: reduce) { .pg-pop, .pg-shake { animation: none; } .pg-wink { animation: none; outline: 4px solid #1f1810; } }
+@media (prefers-reduced-motion: reduce) { .pg-pop, .pg-shake { animation: none; } .pg-wink { animation: none; outline: 4px solid #1b1a18; } }

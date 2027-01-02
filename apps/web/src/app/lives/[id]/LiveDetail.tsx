@@ -22,6 +22,7 @@ import { ActionError, useAction } from "@/components/v3ui";
 import { remainText, StatusPill, useNow } from "@/components/v4ui";
 import { joinWindow, livePriceText } from "@/components/LiveCard";
 import { TopBar } from "@/components/TopBar";
+import { ShieldIcon } from "@/components/Icons";
 
 export function LiveDetail({ id }: { id: number }) {
   const { user, ready } = useAuth();
@@ -43,26 +44,26 @@ function LiveBody({ live, onChanged }: { live: LiveSession; onChanged: () => voi
     <div className="mt-2">
       <SplitView paneLabel={t("참석")} pane={<JoinPane l={l} onUpdate={(x) => { setL(x); }} onPaid={onChanged} />}>
         <article>
-          <div className="relative aspect-[16/9] overflow-hidden rounded-[18px]">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-[20px]">
             <Cover src={l.coverUrl} alt={l.title} iconSize={56} />
-            {l.status === "LIVE" && <span className="absolute left-3 top-3 rounded-full bg-inverse px-3 py-1 text-[13px] font-bold text-inverse-fg">{t("● 방송 중")}</span>}
+            {l.status === "LIVE" && <span className="absolute left-3 top-3 rounded-[9px] bg-sd-brand-weak px-3 py-1 text-[13px] font-bold text-[#80590a]">{t("● 방송 중")}</span>}
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
             <Tag>{level(l.level)}</Tag><Tag>{minutesText(l.minutes)}</Tag>
-            {l.classId && <Link href={`/classes/${l.classId}`} className="inline-flex min-h-8 items-center rounded-full bg-stone px-2.5 text-[13px] font-semibold underline">{t("클래스 라이브")}</Link>}
+            {l.classId && <Link href={`/classes/${l.classId}`} className="inline-flex min-h-8 items-center rounded-[10px] bg-stone px-2.5 text-[13px] font-semibold underline">{t("클래스 라이브")}</Link>}
           </div>
-          <h1 className="mt-3 font-serif text-[28px] font-bold leading-tight">{l.title}</h1>
+          <h1 className="mt-3 text-[25px] font-semibold leading-[35px] tracking-[-0.9px]">{l.title}</h1>
           <p className="mt-1 text-[15px] text-muted">
-            <Link href={`/creators/${encodeURIComponent(l.creator.handle)}`} className="font-semibold hover:underline">{l.creator.displayName}{l.creator.verified ? " ✓" : ""}</Link>
-            {" · "}{dateTimeText(l.startsAt)}
+            <Link href={`/creators/${encodeURIComponent(l.creator.handle)}`} className="font-semibold hover:underline">{l.creator.displayName}{l.creator.verified ? <ShieldIcon size={14} className="ml-1 inline align-[-2px] text-[#9a6b00]" /> : ""}</Link>
+            {", "}{dateTimeText(l.startsAt)}
           </p>
           <p className="mt-4 whitespace-pre-line text-[16px] leading-7">{l.summary}</p>
           <ul className="mt-6 space-y-1 text-[14px] text-muted">
-            <li>· {l.capacity ? t("참석 신청 {n}명 / 정원 {c}명", { n: l.rsvpCount, c: l.capacity }) : t("참석 신청 {n}명", { n: l.rsvpCount })}</li>
-            <li>· {t("시작 30분 전에 알림을 보내요(신청한 사람).")}</li>
-            <li>· {t("라이브는 크리에이터가 쓰는 방송 서비스에서 열려요.")}</li>
-            {l.includedInMaster && <li>· {t("마스터 패스 구독자는 무료로 봐요.")}</li>}
-            {l.classId && <li>· {t("이 클래스를 산 사람은 무료로 봐요.")}</li>}
+            <li>{l.capacity ? t("참석 신청 {n}명 / 정원 {c}명", { n: l.rsvpCount, c: l.capacity }) : t("참석 신청 {n}명", { n: l.rsvpCount })}</li>
+            <li>{t("시작 30분 전에 알림을 보내요(신청한 사람).")}</li>
+            <li>{t("라이브는 크리에이터가 쓰는 방송 서비스에서 열려요.")}</li>
+            {l.includedInMaster && <li>{t("마스터 패스 구독자는 무료로 봐요.")}</li>}
+            {l.classId && <li>{t("이 클래스를 산 사람은 무료로 봐요.")}</li>}
           </ul>
         </article>
       </SplitView>
@@ -102,17 +103,17 @@ function JoinPane({ l, onUpdate, onPaid }: { l: LiveSession; onUpdate: (l: LiveS
   const steps: { key: string; label: string; sub?: string; state: CheckState }[] = [
     { key: "rsvp", label: t("참석 신청"), sub: l.rsvpByMe ? t("신청했어요") : t("알림을 받으려면 신청해요"), state: l.rsvpByMe ? "done" : "current" },
     ...(l.priceKrw > 0 ? [{ key: "pay", label: t("결제"), sub: locked ? livePriceText(l) : liveAccessLabel[l.access], state: (locked ? (l.rsvpByMe ? "current" : "todo") : "done") as CheckState }] : []),
-    { key: "join", label: t("입장"), sub: w.open ? t("지금 들어갈 수 있어요") : now < w.opens ? t("시작 10분 전부터 · {remain}", { remain: remainText(start - now) }) : t("끝났어요"), state: (now >= w.ends || l.status === "ENDED" ? "done" : w.open && !locked ? "current" : "todo") as CheckState },
+    { key: "join", label: t("입장"), sub: w.open ? t("지금 들어갈 수 있어요") : now < w.opens ? t("시작 10분 전부터, {remain}", { remain: remainText(start - now) }) : t("끝났어요"), state: (now >= w.ends || l.status === "ENDED" ? "done" : w.open && !locked ? "current" : "todo") as CheckState },
   ];
 
   if (l.status === "CANCELED") {
-    return <section className="rounded-[18px] glass p-5"><p className="font-serif text-[18px] font-bold">{t("취소된 라이브예요")}</p><p className="mt-1 text-[15px] text-muted">{t("결제했다면 결제 수단으로 돌려받아요.")}</p></section>;
+    return <section className="card p-[18px]"><p className="text-[18px] font-bold">{t("취소된 라이브예요")}</p><p className="mt-1 text-[15px] text-muted">{t("결제했다면 결제 수단으로 돌려받아요.")}</p></section>;
   }
 
   if (l.status === "ENDED") {
     return (
-      <section className="rounded-[18px] glass p-5">
-        <p className="font-serif text-[18px] font-bold">{t("끝난 라이브예요")}</p>
+      <section className="card p-[18px]">
+        <p className="text-[18px] font-bold">{t("끝난 라이브예요")}</p>
         {l.replayAvailable ? (
           <>
             <p className="mt-1 text-[15px] text-muted">{t("다시 보기가 준비돼 있어요.")}</p>
@@ -132,12 +133,12 @@ function JoinPane({ l, onUpdate, onPaid }: { l: LiveSession; onUpdate: (l: LiveS
   }
 
   return (
-    <section className="rounded-[18px] glass p-5">
+    <section className="card p-[18px]">
       <div className="flex items-center justify-between gap-2">
         <p className="text-[22px] font-extrabold">{livePriceText(l)}</p>
         {l.status === "LIVE" ? <StatusPill tone="dark">{t("● 방송 중")}</StatusPill> : <StatusPill>{remainText(start - now)}</StatusPill>}
       </div>
-      {!locked && l.priceKrw > 0 && <p className="text-[14px] font-semibold text-olive dark:text-ok">{liveAccessLabel[l.access]}</p>}
+      {!locked && l.priceKrw > 0 && <p className="text-[14px] font-semibold text-[#80590a]">{liveAccessLabel[l.access]}</p>}
       <Checklist className="mt-4" items={steps} />
       <div className="mt-2 space-y-2">
         {locked ? (
@@ -164,7 +165,7 @@ function PayConfirm({ open, l, busy, error, onCancel, onConfirm }: { open: boole
   return (
     <ConfirmCard open={open} title={t("이 라이브를 결제할까요?")} confirmLabel={t("{price} 결제하기", { price: won(l.priceKrw) })} busy={busy} error={error}
       points={[
-        `${l.title} · ${dateTimeText(l.startsAt)} (${minutesText(l.minutes)})`,
+        `${l.title}, ${dateTimeText(l.startsAt)} (${minutesText(l.minutes)})`,
         t("결제하면 입장과 다시 보기(연결되면)를 쓸 수 있어요."),
         t("웹 결제 페이지에서 한 번 더 확인해요. 라이브가 취소되면 돌려받아요."),
       ]}

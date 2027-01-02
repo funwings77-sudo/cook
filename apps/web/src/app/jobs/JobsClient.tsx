@@ -8,12 +8,12 @@ import { api } from "@/lib/api";
 import { useDebounced } from "@/lib/hooks";
 import { dateText } from "@/lib/format";
 import { EMPLOYMENTS, JOB_ROLES, employmentLabel, jobRoleLabel } from "@/lib/labels";
-import { Chip, Screen } from "@/components/ui";
+import { Chip, IconCircle, Screen } from "@/components/ui";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { PageHead } from "@/components/v3ui";
-import { SearchIcon } from "@/components/Icons";
+import { CheckIcon, SearchIcon, SendIcon } from "@/components/Icons";
 
-const selectCls = "h-12 rounded-full bg-stone px-3 text-[15px] font-semibold text-fg";
+const selectCls = "chip-select";
 
 export function JobsClient() {
   const [text, setText] = useState("");
@@ -44,14 +44,14 @@ export function JobsClient() {
 
   return (
     <Screen className="max-w-3xl">
-      <PageHead title={t("채용")} soft={t("주방에서 일할")} strong={t("자리를 찾아요")} sub={t("주방·제과·제빵·양조 일자리를 찾아요.")} action={<Link href="/me/applications" className="min-h-12 shrink-0 px-2 text-[14px] font-bold leading-[48px]">{t("내 지원 내역")}</Link>} />
-      <label className="mt-5 flex h-14 items-center gap-3 rounded-[18px] bg-stone px-5">
-        <SearchIcon size={20} className="text-muted" />
+      <PageHead title={t("채용")} soft={t("주방에서 일할")} strong={t("자리를 찾아요")} sub={t("주방·제과·제빵·양조 일자리를 찾아요.")} right={<IconCircle href="/me/applications" label={t("내 지원 내역")}><SendIcon size={19} /></IconCircle>} />
+      <label className="flex h-[52px] items-center gap-2.5 rounded-[17px] border border-line bg-white px-4 focus-within:border-sage mt-5">
+        <SearchIcon size={20} className="shrink-0" />
         <span className="sr-only">{t("공고 찾기")}</span>
         <input value={text} onChange={(e) => setText(e.target.value)} type="search" placeholder={t("예: 페이스트리, 한식 조리")} className="h-full flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted" />
       </label>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <label><span className="sr-only">{t("지역")}</span><input value={region} onChange={(e) => setRegion(e.target.value)} placeholder={t("지역 (예: 서울)")} className="h-12 w-40 rounded-full bg-stone px-4 text-[15px] outline-none" /></label>
+      <div className="mt-2 flex flex-wrap gap-2">
+        <label><span className="sr-only">{t("지역")}</span><input value={region} onChange={(e) => setRegion(e.target.value)} placeholder={t("지역 (예: 서울)")} className="h-[42px] w-40 rounded-[14px] border border-line bg-white px-[15px] text-[15px] outline-none placeholder:text-muted focus:border-sage" /></label>
         <select aria-label={t("직무")} className={selectCls} value={role} onChange={(e) => setRole(e.target.value as JobRole | "")}>
           <option value="">{t("모든 직무")}</option>
           {JOB_ROLES.map((r) => <option key={r} value={r}>{jobRoleLabel[r]}</option>)}
@@ -61,7 +61,7 @@ export function JobsClient() {
         <Chip selected={emp === null} onClick={() => setEmp(null)}>{t("모두")}</Chip>
         {EMPLOYMENTS.map((e) => <Chip key={e} selected={emp === e} onClick={() => setEmp(e)}>{employmentLabel[e]}</Chip>)}
       </div>
-      <div className="mt-6">
+      <div className="mt-5">
         {loading && !items.length ? <Skeleton className="h-80" /> : error && !items.length ? <ErrorState error={error} onRetry={() => setTick((n) => n + 1)} />
           : !items.length ? <EmptyState emoji="💼" title={t("맞는 공고가 없어요")} body={t("조건을 줄여 다시 찾아봐요.")} />
           : (
@@ -69,20 +69,20 @@ export function JobsClient() {
               <ul className="space-y-3">
                 {items.map((j) => (
                   <li key={j.id}>
-                    <Link href={`/jobs/${j.id}`} className={`block rounded-[18px] border p-5 ${j.featured ? "border-fg" : "border-line"}`}>
+                    <Link href={`/jobs/${j.id}`} className={`block rounded-[20px] border p-[18px] ${j.featured ? "border-sage" : "border-line"}`}>
                       <p className="flex flex-wrap items-center gap-1.5 text-[13px] font-bold">
-                        {j.featured && <span className="rounded-full bg-tile-butter px-2 leading-5">{t("추천 공고")}</span>}
-                        <span className="rounded-full bg-stone px-2 leading-5">{jobRoleLabel[j.role]}</span>
-                        <span className="rounded-full bg-stone px-2 leading-5">{employmentLabel[j.employment]}</span>
-                        {j.appliedByMe && <span className="text-olive dark:text-ok">✓ {t("지원함")}</span>}
+                        {j.featured && <span className="rounded-[7px] bg-tile-butter px-2 leading-5">{t("추천 공고")}</span>}
+                        <span className="rounded-[7px] bg-stone px-2 leading-5">{jobRoleLabel[j.role]}</span>
+                        <span className="rounded-[7px] bg-stone px-2 leading-5">{employmentLabel[j.employment]}</span>
+                        {j.appliedByMe && <span className="text-[#80590a]"><CheckIcon size={14} className="mr-1.5 inline align-[-1px]" />{t("지원함")}</span>}
                       </p>
-                      <p className="mt-2 font-serif text-[18px] font-bold leading-snug">{j.title}</p>
-                      <p className="text-[14px] text-muted">{j.studio.name} · {regionLabel(j.region)} · {j.salaryText}{j.closesAt ? ` · ${t("{date} 마감", { date: dateText(j.closesAt) })}` : ""}</p>
+                      <p className="mt-2 text-[18px] font-bold leading-snug">{j.title}</p>
+                      <p className="text-[14px] text-muted">{j.studio.name}, {regionLabel(j.region)}, {j.salaryText}{j.closesAt ? `, ${t("{date} 마감", { date: dateText(j.closesAt) })}` : ""}</p>
                     </Link>
                   </li>
                 ))}
               </ul>
-              {items.length < total && <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[18px] glass font-bold disabled:opacity-50">{loading ? t("불러오는 중…") : t("더 보기")}</button>}
+              {items.length < total && <button type="button" onClick={() => setPage((p) => p + 1)} disabled={loading} className="mt-4 min-h-12 w-full rounded-[15px] border border-line bg-white font-bold disabled:opacity-50">{loading ? t("불러오는 중…") : t("더 보기")}</button>}
             </>
           )}
       </div>

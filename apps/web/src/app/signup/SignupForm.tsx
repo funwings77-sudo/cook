@@ -43,7 +43,7 @@ export function SignupForm() {
   return (
     <Screen className="max-w-md">
       <PageHead title={t("가입하기")} soft={t("무료로")} strong={t("솥담에 가입해요")} sub={t("가입은 무료예요. 저장, 내 주방, 발효 기록을 쓸 수 있어요.")} />
-      <form onSubmit={submit} className="mt-6 space-y-4">
+      <form onSubmit={submit} className="mt-[22px] space-y-3.5">
         <Field label={t("이름(별명)")}><input className={inputCls} autoComplete="nickname" required maxLength={20} value={displayName} onChange={(e) => setName(e.target.value)} /></Field>
         <Field label={t("이메일")}><input className={inputCls} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
         <Field label={t("비밀번호")} hint={t("8글자 이상")}><PasswordInput autoComplete="new-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
@@ -53,10 +53,10 @@ export function SignupForm() {
       </form>
       <SnsLogin next={next} over14={over14} />
 
-      <div className="mt-8 rounded-[18px] bg-stone p-5">
+      <div className="card mt-[26px] p-[18px]">
         <p className="font-bold">{t("레시피를 올리거나 가게를 운영해요?")}</p>
         <p className="mt-1 text-[15px] text-muted">{t("크리에이터 스튜디오에서 레시피·클래스·상품을 올리고 정산을 받을 수 있어요.")}</p>
-        <a href={`${CONSOLE_URL}/signup`} className="mt-3 inline-flex min-h-12 items-center rounded-[18px] bg-paper px-5 font-bold">{t("크리에이터·사업자로 시작 →")}</a>
+        <a href={`${CONSOLE_URL}/signup`} className="mt-3 inline-flex min-h-12 items-center rounded-[15px] border border-line bg-white px-5 font-semibold">{t("크리에이터·사업자로 시작 →")}</a>
       </div>
 
       <p className="mt-6 text-center text-[15px] text-muted">

@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { router, useLocalSearchParams } from "expo-router";
-import { ActivityIndicator, Pressable, StyleSheet, Switch, View } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
+import { Switch } from "@/ui/Switch";
 import { FlashList } from "@shopify/flash-list";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
-import { continentEmoji, continentLabel, countryName, intlLocale, NO_REGION, parseCountries, wholeContinent, regionLabel, won, type RecipeCard, type Allergen, type Course, type Diet, type RecipeQuery, type RecipeQueryV3, type RecipeTheme, t, localized, themeLabel, themeEmoji } from "@sotdam/shared";
+import { Ic, Ionicons } from "@/ui/Icon";
+import { continentLabel, countryName, intlLocale, NO_REGION, parseCountries, wholeContinent, regionLabel, won, type RecipeCard, type Allergen, type Course, type Diet, type RecipeQuery, type RecipeQueryV3, type RecipeTheme, t, localized, themeLabel, themeEmoji } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { usePantry } from "@/lib/offline";
 import { ALLERGENS, allergenLabel, COOKING_METHODS, cookingMethodLabel, COURSES, courseLabel, DIETS, dietLabel } from "@/lib/labels";
@@ -17,7 +18,7 @@ import { isAd, visibleCards, withAd, type FeedItem } from "@/lib/recipes";
 import { useIsAdult, useIsPaid } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
 import { Chip } from "@/ui/Chip";
-import { CountryRegionSheet, flagEmoji } from "@/features/CountryRegionSheet";
+import { CountryRegionSheet } from "@/features/CountryRegionSheet";
 import { SearchSuggest } from "@/features/SearchSuggest";
 import { CardGrid } from "@/ui/CardGrid";
 import { AdCardView, AdRowView, RecipeCardView, RecipeRowView } from "@/ui/RecipeCardView";
@@ -99,8 +100,8 @@ export default function Search() {
   // 고른 나라 · 지역 요약 칩(누르면 지운다)
   const placeChip = country ? (
             <Chip
-              emoji={whole ? continentEmoji[whole] : flagEmoji(picked[0] ?? "")}
-              label={`${placeName}${regionList.length ? ` · ${regionList.length > 1 ? t("{first} 외 {n}곳", { first: regionLabel(regionList[0]), n: regionList.length - 1 }) : regionLabel(regionList[0])}` : ""}`}
+              icon="earth-outline"
+              label={`${placeName}${regionList.length ? `, ${regionList.length > 1 ? t("{first} 외 {n}곳", { first: regionLabel(regionList[0]), n: regionList.length - 1 }) : regionLabel(regionList[0])}` : ""}`}
               trailing="close"
               accessibilityLabel={t("나라·지역 필터 지우기")}
               selected
@@ -180,11 +181,11 @@ export default function Search() {
   const hasResults = !!query && !res.loading && !res.error && realCount > 0;
 
   const header = (
-    <View style={{ gap: space.blockLg, paddingBottom: 16, paddingHorizontal: 6 }}>
+    <View style={{ gap: space.blockLg, paddingBottom: 16, paddingHorizontal: 4 }}>
       <TopBar title={t("찾기")} />
       <Headline strong={t("무엇을 찾아볼까요?")} />
       {/* 누르면 '검색 모드'(자동완성 · 최근 검색어 · 인기 검색어)가 화면 전체로 열린다 */}
-      <View style={[styles.search, glass(p)]}>
+      <View style={[styles.search, { borderWidth: 1, borderColor: p.line }]}>
         <Pressable
           onPress={() => setSuggestOpen(true)}
           accessibilityRole="search"
@@ -192,7 +193,7 @@ export default function Search() {
           accessibilityHint={t("누르면 자동완성과 최근 검색어가 열려요")}
           style={styles.searchField}
         >
-          <Ionicons name="search" size={20} color={p.muted} />
+          <Ionicons name="search" size={20} color={p.text} />
           <Text variant="body" color={text ? p.text : p.muted} numberOfLines={1} style={{ flex: 1 }}>
             {text || t("레시피나 재료를 검색하세요")}
           </Text>
@@ -209,8 +210,8 @@ export default function Search() {
         accessibilityLabel={t("AI에게 물어보기. 가진 재료·보관법·대체 재료를 물어봐요")}
         style={({ pressed }) => [styles.aiCard, glass(p), { opacity: pressed ? 0.85 : 1 }]}
       >
-        <View style={[styles.aiIcon, { backgroundColor: p.accentSoft, borderColor: p.gold }]}>
-          <Text style={{ color: p.gold, fontSize: 18, lineHeight: 22 }}>✦</Text>
+        <View style={[styles.aiIcon, { backgroundColor: p.accentSoft }]}>
+          <Ic name="sparkles" size={20} color="#9a6b00" />
         </View>
         <View style={{ flex: 1 }}>
           <Text variant="bodyBold">{t("AI에게 물어보기")}</Text>
@@ -230,20 +231,20 @@ export default function Search() {
           onPress={() => setFilterOpen(true)}
           accessibilityRole="button"
           accessibilityLabel={filterCount ? t("자세한 조건, {n}개 고름", { n: filterCount }) : t("자세한 조건")}
-          style={[styles.filterBtn, glass(p), filterCount ? { borderColor: p.text } : null]}
+          style={[styles.filterBtn, glass(p), filterCount ? { borderColor: p.accent, backgroundColor: p.accentSoft } : null]}
         >
           <Ionicons name="options-outline" size={18} color={p.text} />
-          <Text variant="bodyBold">{t("자세한 조건")}{filterCount ? ` ${filterCount}` : ""}</Text>
+          <Text variant="body" style={{ lineHeight: 20 }}>{t("자세한 조건")}{filterCount ? ` ${filterCount}` : ""}</Text>
         </Pressable>
-        <Chip emoji="📷" label={t("단계 사진 있는 요리")} selected={!!filters.stepPhotos} onPress={() => setFilters((f) => ({ ...f, stepPhotos: f.stepPhotos ? undefined : true }))} />
+        <Chip icon="camera-outline" soft label={t("단계 사진 있는 요리")} selected={!!filters.stepPhotos} onPress={() => setFilters((f) => ({ ...f, stepPhotos: f.stepPhotos ? undefined : true }))} />
         {filterCount ? <TextButton label={t("조건 지우기")} onPress={() => setFilters({})} /> : null}
       </View>
       {filterCount ? (
         <Text variant="caption" color={p.muted}>
           {[
-            filters.exclude?.length ? t("{items} 빼고", { items: filters.exclude.join("·") }) : "",
+            filters.exclude?.length ? t("{items} 빼고", { items: filters.exclude.join(", ") }) : "",
             ...(filters.diets ?? []).map((d) => dietLabel[d]),
-            filters.allergenFree?.length ? t("{items} 없이", { items: filters.allergenFree.map((a) => allergenLabel[a]).join("·") }) : "",
+            filters.allergenFree?.length ? t("{items} 없이", { items: filters.allergenFree.map((a) => allergenLabel[a]).join(", ") }) : "",
             filters.maxCostKrw ? t("1인분 {amount} 이하", { amount: won(filters.maxCostKrw) }) : "",
             filters.course ? courseLabel[filters.course] : "",
             filters.cookingMethod ? cookingMethodLabel[filters.cookingMethod] : "",
@@ -256,7 +257,7 @@ export default function Search() {
             filters.sponsored === false ? t("협찬 레시피 빼고") : "",
           ]
             .filter(Boolean)
-            .join(" · ")}
+            .join(", ")}
         </Text>
       ) : null}
       {mode === "have" && pantry.length === 0 ? (
@@ -335,7 +336,7 @@ export default function Search() {
           <Pressable
             onPress={() => setRegionSheet(true)}
             accessibilityRole="button"
-            accessibilityLabel={country ? `${t("나라·지역 고르기")}, ${placeName}${regionList.length ? ` · ${regionList.map(regionLabel).join(", ")}` : ""}` : t("나라·지역 고르기")}
+            accessibilityLabel={country ? `${t("나라·지역 고르기")}, ${placeName}${regionList.length ? `, ${regionList.map(regionLabel).join(", ")}` : ""}` : t("나라·지역 고르기")}
             hitSlop={4}
             style={({ pressed }) => [styles.layoutBtn, press(pressed, "icon")]}
           >
@@ -367,7 +368,7 @@ export default function Search() {
         keyExtractor={(it) => (isAd(it) ? `ad-${it.impressionId}` : String(it.id))}
         getItemType={(it) => (isAd(it) ? "ad" : "recipe")}
         ListHeaderComponent={header}
-        contentContainerStyle={{ paddingHorizontal: space.screenX - 6, paddingBottom: TAB_BAR_SPACE + insets.bottom }}
+        contentContainerStyle={{ paddingHorizontal: space.screenX - 4, paddingBottom: TAB_BAR_SPACE + insets.bottom }}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         onEndReached={loadMore}
@@ -377,7 +378,7 @@ export default function Search() {
             <View style={{ alignItems: "center", paddingVertical: 20, gap: 6 }}>
               {moreBusy ? <ActivityIndicator color={p.primaryText} /> : null}
               <Text variant="caption" color={p.muted}>
-                {t("{total}개 중 {n}개", { total: res.data.total, n: loaded })}{canMore ? ` · ${t("내리면 더 보여요")}` : ""}
+                {t("{total}개 중 {n}개", { total: res.data.total, n: loaded })}{canMore ? `, ${t("내리면 더 보여요")}` : ""}
               </Text>
             </View>
           ) : null
@@ -432,7 +433,7 @@ function FilterSheet({ visible, value, avoid, onClose, onApply }: { visible: boo
         <Field placeholder={t("예: 오이")} value={ex} onChangeText={setEx} onSubmitEditing={() => addEx(ex)} returnKeyType="done" accessibilityLabel={t("빼고 싶은 재료")} />
         <View style={styles.wrap}>
           {(f.exclude ?? []).map((n) => (
-            <Chip key={n} label={`${n} ✕`} selected onPress={() => setF({ ...f, exclude: toggle(f.exclude, n) })} />
+            <Chip key={n} label={n} trailing="close" soft selected onPress={() => setF({ ...f, exclude: toggle(f.exclude, n) })} />
           ))}
           {avoid
             .filter((n) => !(f.exclude ?? []).includes(n))
@@ -506,7 +507,7 @@ function FilterSheet({ visible, value, avoid, onClose, onApply }: { visible: boo
         <View style={styles.switchRow}>
           <View style={{ flex: 1 }}>
             <Text variant="bodyBold">{t("협찬 레시피 빼기")}</Text>
-            <Text variant="caption" color={p.muted}>{t("'광고 · 브랜드 협찬' 표시가 붙은 레시피를 결과에서 빼요.")}</Text>
+            <Text variant="caption" color={p.muted}>{t("'광고, 브랜드 협찬' 표시가 붙은 레시피를 결과에서 빼요.")}</Text>
           </View>
           <Switch
             value={f.sponsored === false}
@@ -527,10 +528,10 @@ function BigTile({ icon, label, on, onPress }: { icon: keyof typeof Ionicons.gly
       onPress={onPress}
       accessibilityRole="button"
       accessibilityState={{ selected: on }}
-      style={({ pressed }) => [styles.tile, on ? { backgroundColor: p.primaryBg, borderColor: p.primaryBg, borderWidth: 1 } : glass(p), { opacity: pressed ? 0.85 : 1 }]}
+      style={({ pressed }) => [styles.tile, { borderWidth: 1, borderColor: on ? p.accent : p.surface, backgroundColor: on ? p.accentSoft : p.surface }, { opacity: pressed ? 0.85 : 1 }]}
     >
-      <Ionicons name={icon} size={28} color={on ? p.primaryText : p.text} />
-      <Text variant="bodyBold" color={on ? p.primaryText : p.text} center>
+      <Ionicons name={icon} size={22} color={p.text} />
+      <Text variant="caption" center>
         {label}
       </Text>
     </Pressable>
@@ -540,22 +541,22 @@ function BigTile({ icon, label, on, onPress }: { icon: keyof typeof Ionicons.gly
 const LAYOUT_KEY = "sotdam.searchLayout.v1";
 
 const styles = StyleSheet.create({
-  aiCard: { flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 18, padding: 12, minHeight: 64 },
-  aiIcon: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, alignItems: "center", justifyContent: "center" },
-  search: { height: 52, borderRadius: r5.pill, flexDirection: "row", alignItems: "center", gap: 10, paddingLeft: 18, paddingRight: 4 },
-  searchBtn: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" },
+  aiCard: { flexDirection: "row", alignItems: "center", gap: 13, borderRadius: 20, padding: 13, minHeight: 72 },
+  aiIcon: { width: 46, height: 46, borderRadius: 14, alignItems: "center", justifyContent: "center" },
+  search: { height: 52, borderRadius: 17, flexDirection: "row", alignItems: "center", gap: 10, paddingLeft: 16, paddingRight: 4 },
+  searchBtn: { width: 44, height: 44, borderRadius: 14, alignItems: "center", justifyContent: "center" },
   searchField: { flex: 1, flexDirection: "row", alignItems: "center", gap: 10, minHeight: 52 },
   input: { flex: 1, fontSize: 16, fontFamily: fonts.regular, minHeight: size.touchMin },
-  tiles: { flexDirection: "row", gap: 10 },
-  tile: { flex: 1, minHeight: 96, borderRadius: r5.small, alignItems: "center", justifyContent: "center", gap: 6, padding: 8 },
+  tiles: { flexDirection: "row", gap: 8 },
+  tile: { flex: 1, minHeight: 84, borderRadius: 20, alignItems: "center", justifyContent: "center", gap: 7, padding: 8 },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   filterDot: { position: "absolute", right: 9, top: 9, width: 7, height: 7, borderRadius: 4 },
-  cell: { flex: 1, paddingHorizontal: 6, paddingBottom: 12 },
+  cell: { flex: 1, paddingHorizontal: 4, paddingBottom: 8 },
   listCell: { paddingHorizontal: 6 },
   sep: { height: StyleSheet.hairlineWidth, marginHorizontal: 6 },
   resultHead: { flexDirection: "row", alignItems: "center", gap: 2 },
-  layoutBtn: { width: 48, height: 48, alignItems: "center", justifyContent: "center", borderRadius: 24 },
+  layoutBtn: { width: 48, height: 48, alignItems: "center", justifyContent: "center", borderRadius: 15 },
   switchRow: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: size.touchMin },
   filterRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
-  filterBtn: { flexDirection: "row", alignItems: "center", gap: 6, borderRadius: r5.pill, paddingHorizontal: 16, minHeight: size.touchMin },
+  filterBtn: { flexDirection: "row", alignItems: "center", gap: 6, borderRadius: r5.pill, paddingHorizontal: 15, minHeight: 42 },
 });

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AccessibilityInfo, ActivityIndicator, BackHandler, Pressable, ScrollView, StyleSheet, TextInput, View, type StyleProp, type TextStyle } from "react-native";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
+import { Glyph, Ic, Ionicons } from "@/ui/Icon";
 import {
   addRecentSearch, cleanSearchTerm, COURSE_EMOJI, countryName, getLocale, intlLocale, levelLabel, METHOD_EMOJI, parseRecentSearches,
   removeRecentSearch, searchKey, splitSearchMatch, t, themeEmoji, themeLabel,
@@ -13,7 +13,6 @@ import { COOKING_METHODS, cookingMethodLabel, courseLabel } from "@/lib/labels";
 import { minutesLabel } from "@/lib/recipes";
 import { readJson, writeJson } from "@/lib/storage";
 import { useAsync } from "@/lib/useAsync";
-import { flagEmoji } from "@/features/CountryRegionSheet";
 import { Cover } from "@/ui/Cover";
 import { Text } from "@/ui/Text";
 import { fonts, press, skyBg, usePalette, type Palette } from "@/ui/theme";
@@ -224,7 +223,7 @@ export function SearchSuggest({ text, setText, onSearch, onBrowse, onClose }: {
               {trending.data ? (
                 <Text variant="caption" color={p.faint} style={{ fontSize: 13, flexShrink: 1 }} numberOfLines={1}>
                   {trending.data.basis === "SEARCHES"
-                    ? t("최근 7일 · {time} 기준", { time: new Intl.DateTimeFormat(intlLocale(), { hour: "2-digit", minute: "2-digit" }).format(new Date(trending.data.updatedAt)) })
+                    ? t("최근 7일, {time} 기준", { time: new Intl.DateTimeFormat(intlLocale(), { hour: "2-digit", minute: "2-digit" }).format(new Date(trending.data.updatedAt)) })
                     : t("추천 검색어")}
                 </Text>
               ) : null}
@@ -243,8 +242,8 @@ export function SearchSuggest({ text, setText, onSearch, onBrowse, onClose }: {
                         <Text style={[s.pillText, { color: p.gold, opacity: 0.7 }]}>{x.rank}</Text>
                         <Text style={[s.pillText, { color: p.gold }]} numberOfLines={1}>{x.term}</Text>
                         {x.change === "NEW" ? <Text style={{ fontFamily: fonts.heavy, fontSize: 13, color: p.gold }}>N</Text>
-                          : x.change === "UP" ? <Text style={{ fontSize: 13, color: "#c8371a" }}>▲{x.diff}</Text>
-                          : x.change === "DOWN" ? <Text style={{ fontSize: 13, color: "#1f5f99" }}>▼{x.diff}</Text> : null}
+                          : x.change === "UP" ? <Updown up n={x.diff} />
+                          : x.change === "DOWN" ? <Updown n={x.diff} /> : null}
                       </Pressable>
                     );
                   })}
@@ -261,8 +260,8 @@ export function SearchSuggest({ text, setText, onSearch, onBrowse, onClose }: {
                       style={({ pressed }) => [{ width: 104 }, press(pressed, "card")]}>
                       <View style={s.popThumb}>
                         <Cover uri={r.coverUrl} category={r.category} dish={r} style={StyleSheet.absoluteFill} />
-                        <View style={[s.popRank, { backgroundColor: i < 3 ? p.gold : "rgba(0,0,0,0.6)" }]}>
-                          <Text style={{ fontFamily: fonts.heavy, fontSize: 11, color: "#fff" }}>{i + 1}</Text>
+                        <View style={[s.popRank, { backgroundColor: i < 3 ? p.accent : "#ffffff" }]}>
+                          <Text style={{ fontFamily: fonts.heavy, fontSize: 12, lineHeight: 16 }}>{i + 1}</Text>
                         </View>
                       </View>
                       <Text variant="caption" style={{ fontFamily: fonts.bold, marginTop: 6 }} numberOfLines={2}>{r.title}</Text>
@@ -318,7 +317,7 @@ export function SearchSuggest({ text, setText, onSearch, onBrowse, onClose }: {
                     <View style={[s.thumb, { borderRadius: 24 }]}><Cover category={undefined} dish={{ title: x.name }} style={StyleSheet.absoluteFill} /></View>
                     <View style={{ flex: 1, minWidth: 0 }}>
                       <Hl text={x.alias || x.name} q={q} color={p.gold} base={s.rowText} />
-                      <Text variant="caption" color={p.faint} style={{ fontSize: 13 }} numberOfLines={1}>{x.alias ? `${x.name} · ` : ""}{t("레시피 {n}개", { n: x.recipeCount.toLocaleString(intlLocale()) })}</Text>
+                      <Text variant="caption" color={p.faint} style={{ fontSize: 13 }} numberOfLines={1}>{x.alias ? `${x.name}, ` : ""}{t("레시피 {n}개", { n: x.recipeCount.toLocaleString(intlLocale()) })}</Text>
                     </View>
                   </Pressable>
                 ))}
@@ -347,7 +346,7 @@ export function SearchSuggest({ text, setText, onSearch, onBrowse, onClose }: {
                           <Text variant="caption" color={p.faint} style={{ fontSize: 13 }} numberOfLines={1}>{t("재료")}: {h.ingredient}</Text>
                         ) : (
                           <Text variant="caption" color={p.faint} style={{ fontSize: 13 }} numberOfLines={1}>
-                            {flagEmoji(r.country)} {countryName[r.country] ?? r.country} · {minutesLabel(r.minutes)} · {levelLabel[r.level]}
+                            {countryName[r.country] ?? r.country}, {minutesLabel(r.minutes)}, {levelLabel[r.level]}
                           </Text>
                         )}
                       </View>
@@ -371,6 +370,11 @@ export function SearchSuggest({ text, setText, onSearch, onBrowse, onClose }: {
 
 type Styles = ReturnType<typeof makeStyles>;
 
+/** 오르내림: 위 · 아래 꺾쇠 + 계단 수 */
+const Updown = ({ up, n }: { up?: boolean; n: number }) => (
+  <View style={{ flexDirection: "row", alignItems: "center", gap: 1 }}><Ic name={up ? "chevronUp" : "chevronDown"} size={10} color="#6e6b65" /><Text variant="caption" color="#6e6b65" style={{ fontSize: 13, lineHeight: 18 }}>{n}</Text></View>
+);
+
 function BrowseRow({ p, s, title, items }: { p: Palette; s: Styles; title: string; items: { key: string; emoji: string; label: string; run: () => void }[] }) {
   return (
     <View style={{ marginTop: 10 }}>
@@ -378,7 +382,7 @@ function BrowseRow({ p, s, title, items }: { p: Palette; s: Styles; title: strin
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={s.bleed} contentContainerStyle={[s.hRow, { gap: 4, paddingHorizontal: 16 }]}>
         {items.map((x) => (
           <Pressable key={x.key} onPress={x.run} accessibilityRole="button" accessibilityLabel={x.label} style={({ pressed }) => [s.browseItem, press(pressed, "sm")]}>
-            <View style={[s.browseCircle, { backgroundColor: p.glass, borderColor: p.line }]}><Text style={{ fontSize: 24 }}>{x.emoji}</Text></View>
+            <View style={[s.browseCircle, { backgroundColor: p.surface }]}><Glyph e={x.emoji} size={22} /></View>
             <Text variant="caption" style={{ fontSize: 13, lineHeight: 15, textAlign: "center" }} numberOfLines={2}>{x.label}</Text>
           </Pressable>
         ))}
@@ -393,24 +397,24 @@ function makeStyles(p: Palette) {
     iconBtn: { width: 44, height: 48, alignItems: "center", justifyContent: "center" },
     title: { position: "absolute", left: 0, right: 0, textAlign: "center", zIndex: -1 },
     inputWrap: { paddingHorizontal: 20, paddingTop: 4, paddingBottom: 8 },
-    input: { height: 56, borderRadius: 999, borderWidth: 1, flexDirection: "row", alignItems: "center", paddingLeft: 20, paddingRight: 4 },
-    inputText: { flex: 1, height: 56, fontSize: 16, fontFamily: fonts.regular },
+    input: { height: 52, borderRadius: 17, borderWidth: 1, flexDirection: "row", alignItems: "center", paddingLeft: 16, paddingRight: 4 },
+    inputText: { flex: 1, height: 52, fontSize: 16, fontFamily: fonts.regular },
     clear: { width: 36, height: 48, alignItems: "center", justifyContent: "center" },
     searchBtn: { width: 48, height: 48, alignItems: "center", justifyContent: "center" },
     bigHead: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8, minHeight: 32, marginTop: 24, marginBottom: 8 },
-    bigLabel: { fontFamily: fonts.bold, fontSize: 17, lineHeight: 24, color: p.text },
+    bigLabel: { fontFamily: fonts.bold, fontSize: 17, lineHeight: 25, letterSpacing: -0.5, color: p.text },
     label: { fontFamily: fonts.bold, fontSize: 13, lineHeight: 18, color: p.muted, marginTop: 18, marginBottom: 4 },
     bleed: { marginHorizontal: -20 },
     hRow: { paddingHorizontal: 20, gap: 8 },
-    chip: { flexDirection: "row", alignItems: "center", borderWidth: 1, borderRadius: 999, height: 36, paddingLeft: 14 },
-    chipMain: { height: 36, justifyContent: "center" },
-    chipX: { width: 30, height: 36, alignItems: "center", justifyContent: "center" },
-    pill: { flexDirection: "row", alignItems: "center", gap: 6, height: 36, borderRadius: 999, paddingHorizontal: 14 },
+    chip: { flexDirection: "row", alignItems: "center", borderWidth: 1, borderRadius: 14, height: 42, paddingLeft: 15 },
+    chipMain: { height: 42, justifyContent: "center" },
+    chipX: { width: 30, height: 42, alignItems: "center", justifyContent: "center" },
+    pill: { flexDirection: "row", alignItems: "center", gap: 6, height: 42, borderRadius: 14, paddingHorizontal: 15 },
     pillText: { fontFamily: fonts.bold, fontSize: 14 },
-    popThumb: { width: 104, height: 104, borderRadius: 14, overflow: "hidden" },
-    popRank: { position: "absolute", left: 6, top: 6, minWidth: 20, height: 20, borderRadius: 10, paddingHorizontal: 5, alignItems: "center", justifyContent: "center" },
+    popThumb: { width: 104, height: 104, borderRadius: 15, overflow: "hidden" },
+    popRank: { position: "absolute", left: 6, top: 6, minWidth: 20, height: 22, borderRadius: 7, paddingHorizontal: 5, alignItems: "center", justifyContent: "center" },
     browseItem: { width: 68, alignItems: "center", gap: 6, paddingVertical: 4 },
-    browseCircle: { width: 56, height: 56, borderRadius: 28, borderWidth: 1, alignItems: "center", justifyContent: "center" },
+    browseCircle: { width: 56, height: 56, borderRadius: 18, alignItems: "center", justifyContent: "center" },
     row: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 48 },
     rowText: { fontSize: 16, lineHeight: 22, fontFamily: fonts.regular, color: p.text },
     thumb: { width: 48, height: 48, borderRadius: 12, overflow: "hidden" },

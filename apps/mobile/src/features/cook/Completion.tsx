@@ -4,7 +4,7 @@ import { router, type Href } from "expo-router";
 import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
+import { Ic, Ionicons } from "@/ui/Icon";
 import { color, countryName, t, type RecipeDetail } from "@sotdam/shared";
 import { api, errorMessage } from "@/lib/api";
 import { track } from "@/lib/events";
@@ -102,7 +102,7 @@ export function Completion({ r }: { r: RecipeDetail }) {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: color.cookBg }} contentContainerStyle={{ padding: space.screenX, paddingTop: insets.top + 24, paddingBottom: insets.bottom + 32, gap: 18 }}>
       <Animated.View style={{ alignItems: "center", gap: 8, opacity: fade, transform: [{ scale }] }}>
-        <Text style={{ fontSize: 64 }}>🎉</Text>
+        <Ic name="trophy" size={56} />
         <Text variant="serif" color={color.cookText} center accessibilityRole="header">
           {t("완성했어요!")}
         </Text>
@@ -138,7 +138,7 @@ export function Completion({ r }: { r: RecipeDetail }) {
         )}
         {canStamp ? (
           <Text variant="body" color={color.cookText}>
-            {stamped ? `🛂 ${t("{country} 도장을 받았어요!", { country: countryName[r.country] ?? r.country })}` : t("사진을 남기면 여권에 {country} 도장이 찍혀요.", { country: countryName[r.country] ?? r.country })}
+            {stamped ? t("{country} 도장을 받았어요!", { country: countryName[r.country] ?? r.country }) : t("사진을 남기면 여권에 {country} 도장이 찍혀요.", { country: countryName[r.country] ?? r.country })}
           </Text>
         ) : null}
         {stamped ? <SecondaryButton label={t("내 여권 보기")} fg={color.cookText} onPress={() => leave("/passport", true)} /> : null}
@@ -165,7 +165,7 @@ export function Completion({ r }: { r: RecipeDetail }) {
         <View style={styles.stars} accessibilityRole="radiogroup">
           {[1, 2, 3, 4, 5].map((n) => (
             <Pressable key={n} onPress={() => rate(n)} accessibilityRole="radio" accessibilityLabel={t("별 {n}개", { n })} accessibilityState={{ checked: rating === n }} style={styles.star}>
-              <Ionicons name={rating && n <= rating ? "star" : "star-outline"} size={34} color={rating && n <= rating ? "#b86a00" : color.cookMuted} />
+              <Ionicons name={rating && n <= rating ? "star" : "star-outline"} size={34} color={rating && n <= rating ? "#e59a00" : color.cookMuted} />
             </Pressable>
           ))}
         </View>
@@ -191,7 +191,7 @@ export function Completion({ r }: { r: RecipeDetail }) {
                     {n.title}
                   </Text>
                   <Text variant="caption" color={color.cookMuted}>
-                    {countryName[n.country] ?? n.country} · {minutesLabel(n.minutes)}
+                    {countryName[n.country] ?? n.country}, {minutesLabel(n.minutes)}
                   </Text>
                 </View>
                 <Ionicons name="chevron-forward" size={22} color={color.cookMuted} />
@@ -200,9 +200,9 @@ export function Completion({ r }: { r: RecipeDetail }) {
         </View>
       ) : null}
 
-      <SecondaryButton label={t("✦ 다음 할 일 · 남은 음식 보관법 묻기")} fg={color.cookText} onPress={() => setHelper(true)} />
+      <SecondaryButton label={t("다음 할 일, 남은 음식 보관법 묻기")} fg={color.cookText} onPress={() => setHelper(true)} />
       <SecondaryButton label={t("이용후기 쓰기")} icon="create-outline" fg={color.cookText} onPress={() => leave({ pathname: "/recipe/[id]", params: { id: String(r.id), review: "1" } })} />
-      <PrimaryButton label={t("홈으로")} tone="light" accent={false} loading={leaving || photo?.state === "uploading"} onPress={() => leave("/")} />
+      <PrimaryButton label={t("홈으로")} accent={false} loading={leaving || photo?.state === "uploading"} onPress={() => leave("/")} />
       <AiHelperSheet recipe={r} visible={helper} onClose={() => setHelper(false)} />
     </ScrollView>
   );

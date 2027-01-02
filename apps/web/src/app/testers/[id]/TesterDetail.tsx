@@ -31,15 +31,15 @@ export function TesterDetail({ id }: { id: number }) {
           <div className="mt-2">
             <SplitView paneLabel={t("지원하기")} pane={<Apply c={q.data} onApplied={q.reload} />}>
               <article>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[18px]">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[20px]">
                   <Cover src={q.data.product.imageUrl} alt={q.data.product.title} iconSize={56} />
                   <AdLabel className="absolute left-3 top-3" />
                 </div>
                 <div className="mt-4 flex flex-wrap gap-1.5"><StatusPill tone={q.data.status === "RECRUITING" ? "dark" : "plain"}>{testerCampaignStatusLabel[q.data.status]}</StatusPill></div>
-                <h1 className="mt-2 font-serif text-[28px] font-bold leading-tight">{q.data.title}</h1>
-                <p className="mt-1 text-[15px] text-muted">{q.data.brand.displayName} · <Link href={`/shop/${q.data.product.id}`} className="underline">{q.data.product.title}</Link></p>
+                <h1 className="mt-2 text-[25px] font-semibold leading-[35px] tracking-[-0.9px]">{q.data.title}</h1>
+                <p className="mt-1 text-[15px] text-muted">{q.data.brand.displayName}, <Link href={`/shop/${q.data.product.id}`} className="underline">{q.data.product.title}</Link></p>
                 <p className="mt-4 whitespace-pre-line text-[16px] leading-7">{q.data.description}</p>
-                <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-[18px] glass p-5 text-[15px]">
+                <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 card p-[18px] text-[15px]">
                   <dt className="text-muted">{t("모집")}</dt><dd>{t("{n}명 (지원 {applicants}명)", { n: q.data.slots, applicants: q.data.applicants })}</dd>
                   <dt className="text-muted">{t("지원 마감")}</dt><dd>{dateText(q.data.applyBy)}</dd>
                   <dt className="text-muted">{t("리뷰 마감")}</dt><dd>{dateText(q.data.reviewBy)}</dd>
@@ -69,7 +69,7 @@ function Apply({ c, onApplied }: { c: TesterCampaign; onApplied: () => void }) {
         actions={<SecondaryButton href="/me/testers" className="w-full">{t("내 체험단 보기")}</SecondaryButton>} />
     );
   }
-  if (c.status !== "RECRUITING") return <section className="rounded-[18px] glass p-5"><p className="font-bold">{t("지원을 받지 않는 모집이에요.")}</p></section>;
+  if (c.status !== "RECRUITING") return <section className="card p-[18px]"><p className="font-bold">{t("지원을 받지 않는 모집이에요.")}</p></section>;
 
   const ready = answers.every((a) => a.trim().length >= 2);
   async function submit() {
@@ -77,8 +77,8 @@ function Apply({ c, onApplied }: { c: TesterCampaign; onApplied: () => void }) {
     if (r) { setConfirm(false); setDone(true); onApplied(); }
   }
   return (
-    <section className="rounded-[18px] glass p-5">
-      <h2 className="text-lg font-extrabold">{t("지원하기")}</h2>
+    <section className="card p-[18px]">
+      <h2 className="text-[19px] font-semibold leading-[27px] tracking-[-0.6px]">{t("지원하기")}</h2>
       <div className="mt-3 space-y-4">
         {c.questions.map((qq, i) => (
           <Field key={i} label={`${i + 1}. ${qq}`}>

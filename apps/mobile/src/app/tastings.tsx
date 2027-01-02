@@ -19,6 +19,7 @@ import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { glass, radius, size, usePalette } from "@/ui/theme";
 import { PhotoField, RatingPicker, ScoreStepper } from "@/ui/V4";
+import { StarRow } from "@/ui/Icon";
 
 /** 시음 기록: 마신 술·먹은 발효 음식을 맛 점수로 남긴다(나만 봐요). 술 종류는 성인만. */
 export default function Tastings() {
@@ -58,14 +59,14 @@ export default function Tastings() {
         <View style={[styles.card, glass(p)]}>
           <Text variant="bodyBold">{t("모두 {n}개", { n: s.total })}</Text>
           <Text variant="caption" color={p.muted}>
-            {t("평균")} · {SCORE_KEYS.map((k) => `${tastingScoreLabel[k]} ${s.avgScores[k].toFixed(1)}`).join(" · ")}
+            {t("평균")}, {SCORE_KEYS.map((k) => `${tastingScoreLabel[k]} ${s.avgScores[k].toFixed(1)}`).join(", ")}
           </Text>
           <View style={styles.wrap}>
             {s.byKind
               .filter((b) => adult || !ALCOHOL_TASTING_KINDS.includes(b.kind))
               .map((b) => (
                 <Text key={b.kind} variant="caption">
-                  {tastingKindLabel[b.kind]} {t("{n}개", { n: b.count })} · ★{b.avgRating.toFixed(1)}
+                  {tastingKindLabel[b.kind]} {t("{n}개", { n: b.count })} , {t("{n}점", { n: b.avgRating.toFixed(1) })}
                 </Text>
               ))}
           </View>
@@ -103,12 +104,12 @@ export default function Tastings() {
                 </Text>
                 <Text variant="caption" color={p.muted} numberOfLines={1}>
                   {tastingKindLabel[tn.kind]}
-                  {tn.maker ? ` · ${tn.maker}` : ""}
-                  {tn.abv !== undefined ? ` · ${tn.abv}%` : ""} · {dayLabel(tn.tastedAt, false)}
+                  {tn.maker ? `, ${tn.maker}` : ""}
+                  {tn.abv !== undefined ? `, ${tn.abv}%` : ""}, {dayLabel(tn.tastedAt, false)}
                 </Text>
-                <Text variant="caption">{"★".repeat(tn.rating)}{"☆".repeat(5 - tn.rating)}</Text>
+                <StarRow n={tn.rating} />
                 <Text variant="caption" color={p.muted}>
-                  {SCORE_KEYS.map((k) => `${tastingScoreLabel[k]} ${tn.scores[k]}`).join(" · ")}
+                  {SCORE_KEYS.map((k) => `${tastingScoreLabel[k]} ${tn.scores[k]}`).join(", ")}
                 </Text>
               </View>
             </Pressable>

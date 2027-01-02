@@ -2,13 +2,16 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { ChevronDown, Ic, SearchIcon } from "@/components/Icons";
+import { BackCircle, IconCircle } from "@/components/TopBar";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CONTINENTS, FOOD_PIN, FOOD_TYPES, HEAT, LAND, continentLabel, continentOf, inContinent, foodTypeLabel, parseCountries, t, type Continent, type FoodType, type MapFilter, type RecipeCard, type WorldMap as World } from "@sotdam/shared";
+import { CONTINENTS, FOOD_TYPES, continentLabel, continentOf, inContinent, foodTypeLabel, parseCountries, t, type Continent, type FoodType, type MapFilter, type RecipeCard, type WorldMap as World } from "@sotdam/shared";
 import { api } from "@/lib/api";
-import { country, flag } from "@/lib/format";
+import { country } from "@/lib/format";
 import { useAsync, useDebounced } from "@/lib/hooks";
+import { CheckBox } from "@/components/ui";
 import { ErrorState, Skeleton } from "@/components/states";
-import { FoodIcon, WorldMap, type WorldMapHandle } from "@/components/map/WorldMap";
+import { FoodIcon, MAP_HEAT, MAP_LAND, WorldMap, type WorldMapHandle } from "@/components/map/WorldMap";
 import { CountryCard } from "@/components/map/CountryCard";
 import { DishCard } from "@/components/map/DishCard";
 
@@ -30,9 +33,7 @@ export function MapClient({ initial }: { initial?: World }) {
   const f: MapFilter = useMemo(() => ({ type: type || undefined, q: dq || undefined, old, photo }), [type, dq, old, photo]);
   const plain = !type && !dq && !old && !photo, key = JSON.stringify(f);
   const world = useAsync(() => api.worldMap.world(f), [key], true, `map:${key}`, plain ? initial : undefined);
-  const map = useRef<WorldMapHandle>(null), card = useRef<HTMLDivElement>(null), top = useRef<HTMLDivElement>(null);
-  const [topH, setTopH] = useState(112);
-  useEffect(() => { if (top.current) setTopH(top.current.offsetHeight + 12); }, [big]);
+  const map = useRef<WorldMapHandle>(null), card = useRef<HTMLDivElement>(null);
   // 거르는 동안에는 앞 지도를 그대로 둔다(깜빡이지 않게)
   const last = useRef<World | undefined>(initial);
   if (world.data) last.current = world.data;
@@ -55,39 +56,42 @@ export function MapClient({ initial }: { initial?: World }) {
 
   return (
     <div className={`map-page ${big ? "is-big" : ""}`}>
-      <section aria-label={t("지도")} className="map-sea">
-        <WorldMap ref={map} pins={pins} cont={cont} sel={sel?.code ?? null} region={sel?.region ?? null} onPick={(c, r) => pick(c, r)} top={topH} />
-        <div ref={top} className="pointer-events-none absolute inset-x-0 top-0 pl-4 pt-3">
-          <div className="flex items-start gap-2 pr-3">
-            <Link href="/" aria-label={t("뒤로")} className="pointer-events-auto grid h-11 w-9 shrink-0 place-items-center text-[26px] font-bold text-white">‹</Link>
-            <h1 className="map-title flex-1 pt-1">{t("세계 레시피 지도")}</h1>
-            <button type="button" onClick={() => setBig((v) => !v)} className="map-grow pointer-events-auto min-h-11 shrink-0 rounded-full bg-[#083742] px-3.5 text-[14px] font-bold text-white">{big ? t("작게 보기") : t("크게 보기")}</button>
-          </div>
-          <div role="group" aria-label={t("대륙")} className="no-scrollbar pointer-events-auto mt-1.5 flex gap-1.5 overflow-x-auto py-1 pr-4">
-            {[null, ...CONTINENTS].map((c) => (
-              <button key={c ?? "ALL"} type="button" aria-pressed={cont === c} onClick={() => continent(c)}
-                className={`min-h-11 shrink-0 rounded-full px-[15px] text-[15px] font-semibold ${cont === c ? "bg-white text-[#10262c]" : "bg-[#083742] text-white"}`}>{c ? continentLabel[c] : t("전체")}</button>
-            ))}
-          </div>
+      <div className="map-left">
+        <header className="flex min-h-[60px] items-center gap-2 px-5 pt-4">
+          <div className="flex min-w-11 flex-1"><BackCircle /></div>
+          <h1 className="min-w-0 truncate text-center text-[17px] font-semibold">{t("세계 레시피 지도")}</h1>
+          <div className="flex min-w-11 flex-1 justify-end"><IconCircle label={big ? t("작게 보기") : t("크게 보기")} pressed={big} onClick={() => setBig((v) => !v)} className="map-grow"><Ic name="expand" size={19} exact /></IconCircle></div>
+        </header>
+        <div role="group" aria-label={t("대륙")} className="no-scrollbar flex gap-2 overflow-x-auto px-5 py-4">
+          {[null, ...CONTINENTS].map((c) => (
+            <button key={c ?? "ALL"} type="button" aria-pressed={cont === c} onClick={() => continent(c)}
+              className={`h-[42px] shrink-0 rounded-[14px] border px-4 text-[15px] ${cont === c ? "border-sd-stroke-brand bg-sd-brand-solid font-semibold" : "border-line bg-stone"}`}>{c ? continentLabel[c] : t("전체")}</button>
+          ))}
         </div>
-      </section>
+        <section aria-label={t("지도")} className="map-sea">
+          <WorldMap ref={map} pins={pins} cont={cont} sel={sel?.code ?? null} region={sel?.region ?? null} onPick={(c, r) => pick(c, r)} />
+        </section>
+      </div>
 
-      <section aria-label={t("나라와 레시피")} className="map-panel">
-        <div className="grid gap-2 border-b border-line px-4 pb-3 pt-4">
+      <section aria-label={t("나라와 레시피")} className="map-panel px-5 pb-7 pt-[22px]">
+        <label className="flex h-[50px] items-center gap-2.5 rounded-[16px] border border-line px-4 focus-within:border-sage">
+          <SearchIcon size={20} className="shrink-0" />
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} maxLength={40} placeholder={t("요리, 재료, 지역 찾기")} aria-label={t("요리, 재료, 지역 찾기")}
-            className="h-12 w-full rounded-[12px] border border-[#6d8388] bg-white px-3.5 text-[16px] text-[#10262c]" />
-          <select value={type} onChange={(e) => setType(e.target.value as FoodType | "")} aria-label={t("음식 종류")} className="h-12 w-full rounded-[12px] border border-[#6d8388] bg-white px-3 text-[16px] text-[#10262c]">
+            className="h-full min-w-0 flex-1 bg-transparent text-[16px] !outline-none placeholder:text-muted" />
+        </label>
+        <div className="mt-2 flex">
+          <select value={type} onChange={(e) => setType(e.target.value as FoodType | "")} aria-label={t("음식 종류")} className="chip-select max-w-full">
             <option value="">{t("모든 음식")}</option>
-            {FOOD_TYPES.map((x) => <option key={x} value={x}>{`${FOOD_PIN[x].emoji} ${foodTypeLabel[x]}${w?.types[x] ? ` (${w.types[x]!.toLocaleString()})` : ""}`}</option>)}
+            {FOOD_TYPES.map((x) => <option key={x} value={x}>{`${foodTypeLabel[x]}${w?.types[x] ? ` (${w.types[x]!.toLocaleString()})` : ""}`}</option>)}
           </select>
-          <div className="flex flex-wrap gap-x-5">
-            <Check on={old} set={setOld}>{t("옛 요리책 레시피만")}</Check>
-            <Check on={photo} set={setPhoto}>{t("사진 있는 것만")}</Check>
-          </div>
-          <p aria-live="polite" className="flex items-center gap-2 text-[14px] text-muted">
-            {w ? t("나라 {c}곳 · 레시피 {n}개", { c: shown.length, n: total.toLocaleString() }) : t("세고 있어요")}{world.loading && w ? " …" : ""}
-            {!plain && <button type="button" onClick={clear} className="min-h-9 px-1 font-bold text-fg underline">{t("모두 풀기")}</button>}
-          </p>
+        </div>
+        <div className="mt-2 flex flex-wrap gap-x-5">
+          <Check on={old} set={setOld}>{t("옛 요리책 레시피만")}</Check>
+          <Check on={photo} set={setPhoto}>{t("사진 있는 것만")}</Check>
+        </div>
+        <div aria-live="polite" className="mb-2 mt-[22px] flex min-h-9 items-center justify-between gap-2">
+          <h2 className="sd-text-section">{w ? t("나라 {c}곳, 레시피 {n}개", { c: shown.length, n: total.toLocaleString() }) : t("세고 있어요")}{world.loading && w ? " …" : ""}</h2>
+          {!plain && <button type="button" onClick={clear} className="min-h-11 shrink-0 pl-2 text-[14px] text-muted">{t("모두 풀기")}</button>}
         </div>
 
         <div ref={card}>
@@ -95,16 +99,16 @@ export function MapClient({ initial }: { initial?: World }) {
             : sel && <CountryCard key={sel.code} code={sel.code} region={sel.region} filter={f} onRegion={(r) => setSel({ code: sel.code, region: r })} onType={(x) => setType((v) => (v === x ? "" : x))} onDish={(d) => { setDish(d); requestAnimationFrame(() => card.current?.scrollIntoView({ block: "start", behavior: "smooth" })); }} onClose={() => setSel(null)} />}
         </div>
 
-        {!sel && (world.error && !w ? <div className="p-4"><ErrorState error={world.error} onRetry={world.reload} /></div> : !w ? <div className="space-y-2 p-4">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-16" />)}</div>
-          : !shown.length ? <p className="p-6 text-center text-[16px] text-muted">{t("맞는 레시피가 없어요. 조건을 줄여 보세요.")}</p> : (
-            <ul>
+        {!sel && (world.error && !w ? <div><ErrorState error={world.error} onRetry={world.reload} /></div> : !w ? <div className="space-y-2">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-[76px]" />)}</div>
+          : !shown.length ? <p className="rounded-[22px] bg-stone p-6 text-center text-[15px] text-muted">{t("맞는 레시피가 없어요. 조건을 줄여 보세요.")}</p> : (
+            <ul className="space-y-2">
               {shown.map((p) => (
                 <li key={p.code}>
-                  <button type="button" onClick={() => pick(p.code, undefined, true)} className="sd-press grid w-full grid-cols-[34px_1fr_auto] items-center gap-3 border-b border-line px-4 py-3 text-left">
-                    <FoodIcon type={p.main} />
-                    <span className="min-w-0"><b className="block text-[16px] leading-snug"><span aria-hidden>{flag(p.code)}</span> {country(p.code)}</b>
-                      <small className="block truncate text-[14px] text-muted">{continentLabel[continentOf(p.code)]} · {p.top.title}</small></span>
-                    <span className="text-[15px] font-bold">{t("{n}개", { n: p.count.toLocaleString() })}</span>
+                  <button type="button" onClick={() => pick(p.code, undefined, true)} className="sd-press flex min-h-[76px] w-full items-center gap-[13px] rounded-[20px] border border-line py-2 pl-2.5 pr-4 text-left">
+                    <FoodIcon type={p.main} size={56} />
+                    <span className="min-w-0 flex-1"><b className="block text-[16px] font-semibold leading-[22px] tracking-[-0.4px]">{country(p.code)}</b>
+                      <small className="block truncate text-[14px] leading-5 text-muted">{continentLabel[continentOf(p.code)]}, {p.top.title}</small></span>
+                    <span className="text-[15px] font-semibold">{t("{n}개", { n: p.count.toLocaleString() })}</span>
                   </button>
                 </li>
               ))}
@@ -117,22 +121,22 @@ export function MapClient({ initial }: { initial?: World }) {
 }
 
 function Check({ on, set, children }: { on: boolean; set: (v: boolean) => void; children: string }) {
-  return <label className="flex min-h-11 cursor-pointer items-center gap-2 text-[15px]"><input type="checkbox" checked={on} onChange={(e) => set(e.target.checked)} className="h-5 w-5 accent-[#d8322a]" />{children}</label>;
+  return <label className="relative flex min-h-11 cursor-pointer items-center gap-[9px] text-[15px]"><input type="checkbox" checked={on} onChange={(e) => set(e.target.checked)} className="peer absolute inset-0 opacity-0" /><span className="rounded-[8px] peer-focus-visible:ring-2 peer-focus-visible:ring-sage"><CheckBox checked={on} /></span>{children}</label>;
 }
 
 function Guide() {
   return (
-    <details className="border-t border-line px-4 py-3 text-[14px] text-muted">
-      <summary className="flex min-h-11 cursor-pointer items-center font-bold text-fg">{t("지도 보는 법과 출처")}</summary>
-      <ul className="my-2 grid grid-cols-2 gap-2">{FOOD_TYPES.map((x) => <li key={x} className="flex items-center gap-2"><FoodIcon type={x} size={26} />{foodTypeLabel[x]}</li>)}</ul>
-      <p className="mt-2">{t("핀 그림은 그 나라에 가장 많은 음식 종류예요. 빨간 동그라미는 가까운 나라를 묶은 것이고, 숫자는 레시피 수예요.")}</p>
+    <details className="group mt-[22px] border-t border-line text-[14px] leading-[21px] text-muted">
+      <summary className="flex min-h-[54px] cursor-pointer list-none items-center justify-between text-[16px] text-fg [&::-webkit-details-marker]:hidden">{t("지도 보는 법과 출처")}<ChevronDown size={20} className="transition-transform group-open:rotate-180" /></summary>
+      <ul className="my-2 grid grid-cols-2 gap-2">{FOOD_TYPES.map((x) => <li key={x} className="flex items-center gap-2"><FoodIcon type={x} size={32} />{foodTypeLabel[x]}</li>)}</ul>
+      <p className="mt-2">{t("핀 그림은 그 나라에 가장 많은 음식 종류예요. 흰 숫자표는 가까운 나라를 묶은 것이고, 숫자는 레시피 수예요.")}</p>
       <ul className="my-2 flex flex-wrap gap-x-3 gap-y-1">
-        {[...HEAT].reverse().map(([m, c]) => <li key={m} className="flex items-center gap-1.5"><span className="h-4 w-4 rounded" style={{ background: c }} />{t("{n}개부터", { n: m.toLocaleString() })}</li>)}
-        <li className="flex items-center gap-1.5"><span className="h-4 w-4 rounded" style={{ background: LAND }} />{t("아직 없어요")}</li>
+        {[...MAP_HEAT].reverse().map(([m, c]) => <li key={m} className="flex items-center gap-1.5"><span className="h-4 w-4 rounded-[5px] border border-line" style={{ background: c }} />{t("{n}개부터", { n: m.toLocaleString() })}</li>)}
+        <li className="flex items-center gap-1.5"><span className="h-4 w-4 rounded-[5px] border border-line" style={{ background: MAP_LAND }} />{t("아직 없어요")}</li>
       </ul>
       <p>{t("솥담에 공개된 레시피를 센 값이에요. 음식 종류는 레시피에 적힌 종류와 재료로 나눴고, 알 수 없는 것은 '그 밖의 요리'예요. 술처럼 어른만 보는 레시피는 세지 않아요.")}</p>
       <p className="mt-1">{t("핀 자리는 나라와 지역의 대략 가운데예요. 국경 표시는 정치적 입장을 뜻하지 않아요.")}</p>
-      <p className="mt-1">{t("지도 그림")}: <a href="https://www.naturalearthdata.com" target="_blank" rel="noreferrer noopener" className="underline">Natural Earth</a> ({t("퍼블릭 도메인")}) · <Link href="/credits" className="underline">{t("레시피 출처")}</Link></p>
+      <p className="mt-1">{t("지도 그림")}: <a href="https://www.naturalearthdata.com" target="_blank" rel="noreferrer noopener" className="underline">Natural Earth</a> ({t("퍼블릭 도메인")}), <Link href="/credits" className="underline">{t("레시피 출처")}</Link></p>
     </details>
   );
 }

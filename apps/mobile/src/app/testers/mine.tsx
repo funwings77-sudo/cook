@@ -49,7 +49,7 @@ export default function MyTesters() {
                     {a.campaign.title}
                   </Text>
                   <Text variant="caption" color={p.muted}>
-                    {a.campaign.brand.displayName} · {t("리뷰 기한 {date}", { date: dayLabel(a.campaign.reviewBy, false) })}
+                    {a.campaign.brand.displayName}, {t("리뷰 기한 {date}", { date: dayLabel(a.campaign.reviewBy, false) })}
                   </Text>
                 </View>
               </View>
@@ -57,7 +57,7 @@ export default function MyTesters() {
                 <>
                   {a.shipping ? (
                     <Text variant="caption" color={p.muted}>
-                      {t("배송지: {name} · {address}", { name: a.shipping.name, address: a.shipping.address })}
+                      {t("배송지: {name}, {address}", { name: a.shipping.name, address: a.shipping.address })}
                     </Text>
                   ) : (
                     <Text variant="body">{t("선정됐어요! 상품을 받을 배송지를 적어 주세요.")}</Text>

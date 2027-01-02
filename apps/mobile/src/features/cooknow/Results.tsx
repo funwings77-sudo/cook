@@ -1,7 +1,7 @@
 import { memo, useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { router } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@/ui/Icon";
 import {
   BASIC_SEASONINGS,
   COOKABLE_MATCH,
@@ -18,7 +18,6 @@ import {
   type IngredientMatch,
   type IngredientRole,
 } from "@sotdam/shared";
-import { flagEmoji } from "@/features/CountryRegionSheet";
 import { haptic } from "@/lib/haptics";
 import { cookingMethodLabel, courseLabel } from "@/lib/labels";
 import { minutesLabel } from "@/lib/recipes";
@@ -165,7 +164,7 @@ function ByCountry({ list }: { list: CookableRecipe[] }) {
       {groups.map(([code, xs]) => (
         <View key={code} style={{ gap: 10 }}>
           <Text variant="h2" accessibilityRole="header">
-            {flagEmoji(code)} {countryName[code] ?? t("기타")} <Text variant="h2" color={p.muted}>{xs.length}</Text>
+            {countryName[code] ?? t("기타")} <Text variant="h2" color={p.muted}>{xs.length}</Text>
           </Text>
           {(all.includes(code) ? xs : xs.slice(0, 3)).map((c) => <CookRow key={c.recipe.id} c={c} />)}
           {xs.length > 3 && !all.includes(code) ? <SecondaryButton label={t("{n}개 더 보기", { n: xs.length - 3 })} onPress={() => setAll((v) => [...v, code])} /> : null}
@@ -228,7 +227,7 @@ const CookRow = memo(function CookRow({ c }: { c: CookableRecipe }) {
         <View style={{ flex: 1, gap: 4 }}>
           <View style={styles.meta}>
             {c.tier === "READY" ? (
-              <View style={[styles.tier, { backgroundColor: "#e6f3ea", borderColor: p.success }]}>
+              <View style={[styles.tier, { backgroundColor: "#fff5d9", borderColor: p.success }]}>
                 <Text variant="caption" color={p.success} style={{ fontFamily: fonts.bold }}>
                   {t("바로 가능")}
                 </Text>
@@ -241,9 +240,9 @@ const CookRow = memo(function CookRow({ c }: { c: CookableRecipe }) {
               </View>
             ) : null}
             <Text variant="caption" color={p.muted}>
-              ⏱ {minutesLabel(r.minutes)}
-              {r.course ? ` · ${courseLabel[r.course]}` : ""}
-              {r.cookingMethod && r.cookingMethod !== "OTHER" ? ` · ${cookingMethodLabel[r.cookingMethod]}` : ""}
+              {minutesLabel(r.minutes)}
+              {r.course ? `, ${courseLabel[r.course]}` : ""}
+              {r.cookingMethod && r.cookingMethod !== "OTHER" ? `, ${cookingMethodLabel[r.cookingMethod]}` : ""}
             </Text>
           </View>
           <Text variant="bodyBold" numberOfLines={2}>
@@ -273,7 +272,7 @@ const CookRow = memo(function CookRow({ c }: { c: CookableRecipe }) {
         {cookableReason(c)}
       </Text>
       <View style={styles.badges}>
-        {c.usesExpiring.length ? <Badge label={t("곧 기한 · {names}", { names: c.usesExpiring.join(", ") })} tone="warn" /> : null}
+        {c.usesExpiring.length ? <Badge label={t("곧 기한, {names}", { names: c.usesExpiring.join(", ") })} tone="warn" /> : null}
         {c.counts.substitute ? <Badge label={t("대체 {n}", { n: c.counts.substitute })} /> : null}
         {c.missingCostKrw ? <Badge label={t("{price} 추정", { price: won(c.missingCostKrw) })} /> : null}
       </View>
@@ -318,7 +317,7 @@ function IngredientLine({ i }: { i: IngredientMatch }) {
   const subs: string[] = [];
   if (i.status === "HAVE" && i.matchedWith && i.matchedWith !== i.name) subs.push(t("가진 {name}로 맞췄어요", { name: i.matchedWith }));
   if (i.status === "SUBSTITUTE" && i.substitute) {
-    subs.push(t("대신 {name} · {ratio}", { name: i.substitute.name, ratio: i.substitute.ratio }));
+    subs.push(t("대신 {name}, {ratio}", { name: i.substitute.name, ratio: i.substitute.ratio }));
     if (i.substitute.note) subs.push(i.substitute.note);
   }
   if (i.status === "STAPLE") subs.push(t("기본 양념"));
@@ -335,7 +334,7 @@ function IngredientLine({ i }: { i: IngredientMatch }) {
         </Text>
         {subs.length ? (
           <Text variant="caption" color={i.enough === false ? color.tomato : p.muted}>
-            {subs.join(" · ")}
+            {subs.join(", ")}
           </Text>
         ) : null}
       </View>
@@ -376,7 +375,7 @@ function BestBuys({ items }: { items: CookableResult["bestBuys"] }) {
           <View style={{ flex: 1 }}>
             <Text variant="bodyBold">{b.name}</Text>
             <Text variant="caption" color={p.muted}>
-              {t("요리 {n}개 더", { n: b.unlocks })}{b.priceKrw ? " · " + t("한 번 쓸 만큼 약 {price}(추정)", { price: won(b.priceKrw) }) : ""}
+              {t("요리 {n}개 더", { n: b.unlocks })}{b.priceKrw ? ", " + t("한 번 쓸 만큼 약 {price}(추정)", { price: won(b.priceKrw) }) : ""}
             </Text>
           </View>
           <SecondaryButton
@@ -402,7 +401,7 @@ function ZeroTips() {
       <Text variant="bodyBold">{t("아직 맞는 요리를 못 찾았어요")}</Text>
       {[t("재료를 몇 가지 더 넣어 보세요(달걀·양파·대파가 잘 맞아요)."), t("'자세히'에서 대체 재료 허용을 켜 보세요."), t("빠져도 되는 재료 수를 늘려 보세요."), t("기본 양념은 있다고 보기를 켜 보세요."), t("시간·식단 조건을 풀어 보세요.")].map((tip) => (
         <Text key={tip} variant="body" color={p.muted}>
-          · {tip}
+          {tip}
         </Text>
       ))}
     </GlassCard>
@@ -425,10 +424,10 @@ function HowWePicked() {
         <View style={{ gap: 6, paddingBottom: 12 }}>
           <Text variant="body">{t("레시피 재료를 한 줄씩 내 재료와 맞춰 봐요. 같은 재료 → 다른 이름 → 같은 종류 → 대체 재료 → 기본 양념 순서예요.")}</Text>
           <Text variant="body" color={p.muted}>
-            {t("재료 무게: 주재료 {main} · 부재료 {sub} · 양념 {seasoning} · 고명 {garnish} · 선택 재료는 점수에서 빼요.", { main: COOKABLE_WEIGHTS.MAIN, sub: COOKABLE_WEIGHTS.SUB, seasoning: COOKABLE_WEIGHTS.SEASONING, garnish: COOKABLE_WEIGHTS.GARNISH })}
+            {t("재료 무게: 주재료 {main}, 부재료 {sub}, 양념 {seasoning}, 고명 {garnish}, 선택 재료는 점수에서 빼요.", { main: COOKABLE_WEIGHTS.MAIN, sub: COOKABLE_WEIGHTS.SUB, seasoning: COOKABLE_WEIGHTS.SEASONING, garnish: COOKABLE_WEIGHTS.GARNISH })}
           </Text>
           <Text variant="body" color={p.muted}>
-            {t("맞춤 정도: 있음 {have} · 기본 양념 {staple} · 대체 {substitute} · 없음 {missing}. 양이 부족하면 절반만 쳐요.", { have: COOKABLE_MATCH.HAVE, staple: COOKABLE_MATCH.STAPLE, substitute: COOKABLE_MATCH.SUBSTITUTE, missing: COOKABLE_MATCH.MISSING })}
+            {t("맞춤 정도: 있음 {have}, 기본 양념 {staple}, 대체 {substitute}, 없음 {missing}. 양이 부족하면 절반만 쳐요.", { have: COOKABLE_MATCH.HAVE, staple: COOKABLE_MATCH.STAPLE, substitute: COOKABLE_MATCH.SUBSTITUTE, missing: COOKABLE_MATCH.MISSING })}
           </Text>
           <Text variant="body" color={p.muted}>
             {t("맞춤 % = 무게×맞춤 정도의 합 ÷ 무게의 합. 곧 기한인 재료를 쓰면 5점 더해요(최대 100).")}
@@ -449,18 +448,18 @@ const styles = StyleSheet.create({
   groupHead: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: size.touchMin },
   bleed: { marginHorizontal: -space.screenX },
   sortRow: { paddingHorizontal: space.screenX, gap: 8 },
-  tier: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 1 },
+  tier: { borderRadius: 9, paddingHorizontal: 9, paddingVertical: 4 },
   matchRow: { flexDirection: "row", alignItems: "center", gap: 8 },
-  row: { borderRadius: r5.small, padding: 12, gap: 8 },
+  row: { borderRadius: 20, padding: 12, gap: 10 },
   rowMain: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: size.touchMin },
   cover: { width: 76, height: 76 },
   meta: { flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" },
   bar: { height: 6, borderRadius: 3, overflow: "hidden" },
   barFill: { height: 6, borderRadius: 3 },
   badges: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
-  badge: { borderRadius: r5.pill, paddingHorizontal: 10, paddingVertical: 3, maxWidth: "100%" },
+  badge: { borderRadius: 9, paddingHorizontal: 9, paddingVertical: 4, maxWidth: "100%" },
   ing: { flexDirection: "row", alignItems: "flex-start", gap: 10, minHeight: 44, paddingVertical: 6 },
-  role: { borderRadius: r5.pill, paddingHorizontal: 8, paddingVertical: 2 },
+  role: { borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2 },
   buy: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 56 },
   how: { borderRadius: r5.small, paddingHorizontal: 14 },
 });
