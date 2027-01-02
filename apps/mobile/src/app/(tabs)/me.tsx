@@ -155,6 +155,9 @@ export default function Me() {
         <MenuList
           title={t("내 부엌")}
           items={[
+            { icon: "game-controller-outline", label: t("오늘의 한 솥"), onPress: () => router.push("/play") },
+            { icon: "earth-outline", label: t("세계 한 솥 여권"), onPress: () => router.push("/passport") },
+            { icon: "snow-outline", label: t("냉장고털기"), onPress: () => router.navigate("/fridge") },
             { icon: "restaurant-outline", label: t("내 주방 · 저장한 레시피 · 장보기"), onPress: () => router.navigate("/kitchen") },
             { icon: "sparkles-outline", label: t("솥담 AI에게 물어보기"), onPress: () => router.push("/ai") },
             { icon: "create-outline", label: t("내 레시피"), onPress: need(t("내 레시피는 로그인하면 쓸 수 있어요."), () => router.push("/my-recipes")) },
@@ -166,6 +169,9 @@ export default function Me() {
         <MenuList
           title={t("배움·일")}
           items={[
+            { icon: "book-outline", label: t("가이드"), onPress: () => router.push("/guides") },
+            { icon: "calculator-outline", label: t("도구"), onPress: () => router.push("/tools") },
+            { icon: "film-outline", label: t("숏폼"), onPress: () => router.push("/shorts") },
             { icon: "chatbubbles-outline", label: t("커뮤니티"), onPress: () => router.push("/community") },
             { icon: "briefcase-outline", label: t("채용"), onPress: () => router.push("/jobs") },
             { icon: "ribbon-outline", label: t("수료 확인서"), onPress: need(t("수료 확인서는 로그인하면 볼 수 있어요."), () => router.push("/certificates")) },

@@ -1,0 +1,722 @@
+[
+ {
+  "code": "bibimbap",
+  "answer": "비빔밥",
+  "country": "KR",
+  "difficulty": 1,
+  "recipeRef": "KR-KFI-RICE-12",
+  "clues": [
+   "소금",
+   "표고버섯",
+   "소고기",
+   "시금치",
+   "콩나물",
+   "고추장"
+  ],
+  "options": [
+   "비빔밥",
+   "콩나물국밥",
+   "육개장",
+   "김밥",
+   "불고기",
+   "잡채"
+  ],
+  "story": "나물과 고기를 밥 위에 색색으로 올리고 고추장에 비벼 먹어요."
+ },
+ {
+  "code": "japchae",
+  "answer": "잡채",
+  "country": "KR",
+  "difficulty": 1,
+  "recipeRef": "KR-MFDS-00825",
+  "clues": [
+   "설탕",
+   "양파",
+   "간장",
+   "당근",
+   "표고버섯",
+   "당면"
+  ],
+  "options": [
+   "갈비찜",
+   "잡채",
+   "비빔밥",
+   "장조림",
+   "궁중떡볶이",
+   "만둣국"
+  ],
+  "story": "쫄깃한 당면에 볶은 채소와 고기를 넣고 간장 양념에 버무려요."
+ },
+ {
+  "code": "samgyetang",
+  "answer": "삼계탕",
+  "country": "KR",
+  "difficulty": 1,
+  "recipeRef": "KR-MAFRA-0133",
+  "clues": [
+   "소금",
+   "대파",
+   "마늘",
+   "대추",
+   "찹쌀",
+   "닭고기"
+  ],
+  "options": [
+   "설렁탕",
+   "갈비탕",
+   "약밥",
+   "삼계탕",
+   "육개장",
+   "떡국"
+  ],
+  "story": "닭 속에 찹쌀과 마늘, 대추를 채워 푹 끓여요."
+ },
+ {
+  "code": "carbonara",
+  "answer": "카르보나라",
+  "country": "IT",
+  "difficulty": 1,
+  "recipeRef": "WB-carbonarapasta",
+  "clues": [
+   "소금",
+   "후추",
+   "양파",
+   "달걀노른자",
+   "판체타",
+   "파스타"
+  ],
+  "options": [
+   "라자냐",
+   "카르보나라",
+   "리소토",
+   "알리오 올리오",
+   "뇨키",
+   "카초 에 페페"
+  ],
+  "story": "생크림 대신 달걀노른자와 치즈로 걸쭉한 소스를 만들어요."
+ },
+ {
+  "code": "tiramisu",
+  "answer": "티라미수",
+  "country": "IT",
+  "difficulty": 1,
+  "recipeRef": "WD-BASED-tiramisu",
+  "clues": [
+   "설탕",
+   "달걀",
+   "코코아 가루",
+   "커피",
+   "레이디핑거 비스킷",
+   "마스카르포네 치즈"
+  ],
+  "options": [
+   "판나코타",
+   "브라우니",
+   "티라미수",
+   "크렘 브륄레",
+   "칸놀리",
+   "바스크 치즈케이크"
+  ],
+  "story": "커피에 적신 비스킷과 치즈 크림을 번갈아 쌓아 차게 굳혀요."
+ },
+ {
+  "code": "pad-thai",
+  "answer": "팟타이",
+  "country": "TH",
+  "difficulty": 2,
+  "recipeRef": "WB-padthai",
+  "clues": [
+   "달걀",
+   "새우",
+   "숙주",
+   "땅콩",
+   "타마린드 즙",
+   "쌀국수"
+  ],
+  "options": [
+   "분짜",
+   "나시고렝",
+   "팟타이",
+   "똠얌꿍",
+   "반미",
+   "월남쌈"
+  ],
+  "story": "타마린드가 새콤한 맛을 내고 땅콩이 고소함을 더해요."
+ },
+ {
+  "code": "summer-rolls",
+  "answer": "월남쌈",
+  "country": "VN",
+  "difficulty": 2,
+  "recipeRef": "WB-summerrolls",
+  "clues": [
+   "배추",
+   "상추",
+   "오이",
+   "새우",
+   "삶은 쌀국수",
+   "라이스페이퍼"
+  ],
+  "options": [
+   "반미",
+   "월남쌈",
+   "팟타이",
+   "분짜",
+   "똠얌꿍",
+   "쏨땀"
+  ],
+  "story": "튀기지 않고 채소와 새우를 얇은 라이스페이퍼에 돌돌 말아요."
+ },
+ {
+  "code": "guacamole",
+  "answer": "과카몰리",
+  "country": "MX",
+  "difficulty": 2,
+  "recipeRef": "WB-guacamolechilefree",
+  "clues": [
+   "소금",
+   "마늘",
+   "토마토",
+   "고수",
+   "라임즙",
+   "아보카도"
+  ],
+  "options": [
+   "살사",
+   "세비체",
+   "후무스",
+   "차지키",
+   "과카몰리",
+   "타불레"
+  ],
+  "story": "잘 익은 아보카도를 으깨 라임즙으로 맛을 내요."
+ },
+ {
+  "code": "hummus",
+  "answer": "후무스",
+  "country": "LB",
+  "difficulty": 2,
+  "recipeRef": "WD-BASED-hummus",
+  "clues": [
+   "마늘",
+   "올리브유",
+   "레몬즙",
+   "커민 가루",
+   "병아리콩",
+   "타히니"
+  ],
+  "options": [
+   "팔라펠",
+   "타불레",
+   "후무스",
+   "차지키",
+   "바바 가누쉬",
+   "과카몰리"
+  ],
+  "story": "삶은 병아리콩을 참깨 페이스트와 곱게 갈아 빵에 찍어 먹어요."
+ },
+ {
+  "code": "tom-yum",
+  "answer": "똠얌꿍",
+  "country": "TH",
+  "difficulty": 2,
+  "recipeRef": "UT-tom-yum-goong",
+  "clues": [
+   "고추",
+   "새우",
+   "버섯",
+   "라임즙",
+   "갈랑갈",
+   "레몬그라스"
+  ],
+  "options": [
+   "팟타이",
+   "똠얌꿍",
+   "쏨땀",
+   "팟끄라파오",
+   "마사만 커리",
+   "카오팟"
+  ],
+  "story": "레몬그라스와 라임으로 새콤하고 매콤한 국물을 내요."
+ },
+ {
+  "code": "gyudon",
+  "answer": "규동",
+  "country": "JP",
+  "difficulty": 2,
+  "recipeRef": "WB-gyudonjapanesebeefandricebowl",
+  "clues": [
+   "생강",
+   "양파",
+   "간장",
+   "미림",
+   "얇게 썬 소고기",
+   "밥"
+  ],
+  "options": [
+   "오야코동",
+   "가츠동",
+   "규동",
+   "라멘",
+   "돈카츠",
+   "오코노미야키"
+  ],
+  "story": "얇은 소고기와 양파를 달콤짭짤하게 졸여 밥에 얹어요."
+ },
+ {
+  "code": "okonomiyaki",
+  "answer": "오코노미야키",
+  "country": "JP",
+  "difficulty": 2,
+  "recipeRef": "KR-MAFRA-0483",
+  "clues": [
+   "소금",
+   "달걀",
+   "밀가루",
+   "마요네즈",
+   "가쓰오부시",
+   "양배추"
+  ],
+  "options": [
+   "우동",
+   "가라아게",
+   "야키소바",
+   "오코노미야키",
+   "규동",
+   "돈카츠"
+  ],
+  "story": "양배추를 듬뿍 넣어 부치고 마요네즈와 가쓰오부시를 올려요."
+ },
+ {
+  "code": "banh-mi",
+  "answer": "반미",
+  "country": "VN",
+  "difficulty": 2,
+  "recipeRef": "UT-banh-mi",
+  "clues": [
+   "설탕",
+   "고수",
+   "오이",
+   "당근",
+   "돼지고기",
+   "바게트"
+  ],
+  "options": [
+   "분짜",
+   "월남쌈",
+   "쏨땀",
+   "반미",
+   "쌀국수",
+   "짜조"
+  ],
+  "story": "바삭한 바게트에 새콤한 채소 절임과 고기를 끼워요."
+ },
+ {
+  "code": "shakshuka",
+  "answer": "샥슈카",
+  "country": "IL",
+  "difficulty": 3,
+  "recipeRef": "WB-shakshukai",
+  "clues": [
+   "소금",
+   "마늘",
+   "올리브유",
+   "고추",
+   "토마토",
+   "달걀"
+  ],
+  "options": [
+   "라따뚜이",
+   "굴라시",
+   "샥슈카",
+   "가스파초",
+   "무사카",
+   "팔라펠"
+  ],
+  "story": "매콤한 토마토소스에 달걀을 깨 넣어 반숙으로 익혀요."
+ },
+ {
+  "code": "paella",
+  "answer": "파에야",
+  "country": "ES",
+  "difficulty": 3,
+  "recipeRef": "DOC-EUROPE-es-paella-marisco",
+  "clues": [
+   "마늘",
+   "토마토",
+   "올리브유",
+   "새우",
+   "사프란",
+   "쌀"
+  ],
+  "options": [
+   "감바스 알 아히요",
+   "부야베스",
+   "파에야",
+   "가스파초",
+   "크로케타",
+   "스페인식 오믈렛"
+  ],
+  "story": "넓은 팬에 쌀을 얇게 깔고 사프란으로 노랗게 물들여요."
+ },
+ {
+  "code": "tabbouleh",
+  "answer": "타불레",
+  "country": "LB",
+  "difficulty": 3,
+  "recipeRef": "WD-BASED-tabouleh",
+  "clues": [
+   "소금",
+   "마늘",
+   "토마토",
+   "레몬즙",
+   "민트",
+   "불구르"
+  ],
+  "options": [
+   "파투시",
+   "타불레",
+   "후무스",
+   "그리스 샐러드",
+   "차지키",
+   "돌마"
+  ],
+  "story": "허브를 아주 많이 넣고 불구르를 조금 섞는 상큼한 샐러드예요."
+ },
+ {
+  "code": "goulash",
+  "answer": "굴라시",
+  "country": "HU",
+  "difficulty": 3,
+  "recipeRef": "WB-goulash",
+  "clues": [
+   "양파",
+   "마늘",
+   "감자",
+   "토마토",
+   "소고기",
+   "단 파프리카 가루"
+  ],
+  "options": [
+   "뵈프 부르기뇽",
+   "비프 스트로가노프",
+   "굴라시",
+   "아이리시 스튜",
+   "칠리 콘 카르네",
+   "슈니첼"
+  ],
+  "story": "파프리카 가루를 듬뿍 넣어 붉고 향긋하게 끓이는 소고기 요리예요."
+ },
+ {
+  "code": "biryani",
+  "answer": "비리야니",
+  "country": "IN",
+  "difficulty": 3,
+  "recipeRef": "WB-chickenbiryani",
+  "clues": [
+   "양파",
+   "닭고기",
+   "요거트",
+   "강황 가루",
+   "사프란",
+   "쌀"
+  ],
+  "options": [
+   "버터 치킨",
+   "팔락 파니르",
+   "탄두리 치킨",
+   "비리야니",
+   "사모사",
+   "도사"
+  ],
+  "story": "향신료에 재운 고기와 쌀을 함께 익혀 향이 밥에 배어요."
+ },
+ {
+  "code": "shepherds-pie",
+  "answer": "셰퍼드 파이",
+  "country": "GB",
+  "difficulty": 3,
+  "recipeRef": "WB-shepherdspieiii",
+  "clues": [
+   "밀가루",
+   "우유",
+   "당근",
+   "완두콩",
+   "감자",
+   "다진 양고기"
+  ],
+  "options": [
+   "콘월 패스티",
+   "키슈",
+   "셰퍼드 파이",
+   "요크셔 푸딩",
+   "라자냐",
+   "스테이크 앤 에일 파이"
+  ],
+  "story": "파이 껍질 대신 으깬 감자를 덮어 구워요."
+ },
+ {
+  "code": "schnitzel",
+  "answer": "슈니첼",
+  "country": "AT",
+  "difficulty": 3,
+  "recipeRef": "WD-BASED-schnitzel",
+  "clues": [
+   "밀가루",
+   "달걀",
+   "버터",
+   "레몬",
+   "빵가루",
+   "송아지고기"
+  ],
+  "options": [
+   "돈카츠",
+   "자우어브라텐",
+   "굴라시",
+   "슈니첼",
+   "브라트부르스트",
+   "키슈"
+  ],
+  "story": "얇게 두드린 송아지고기를 바삭하게 부쳐 레몬을 뿌려요."
+ },
+ {
+  "code": "baklava",
+  "answer": "바클라바",
+  "country": "TR",
+  "difficulty": 3,
+  "recipeRef": "DOC-TR-3-wb-baklava-walnut",
+  "clues": [
+   "설탕",
+   "버터",
+   "레몬즙",
+   "계핏가루",
+   "호두",
+   "필로 반죽"
+  ],
+  "options": [
+   "로쿰",
+   "할바",
+   "마카롱",
+   "바클라바",
+   "추로스",
+   "티라미수"
+  ],
+  "story": "종이처럼 얇은 반죽 사이에 호두를 넣고 시럽을 부어요."
+ },
+ {
+  "code": "ceviche",
+  "answer": "세비체",
+  "country": "PE",
+  "difficulty": 4,
+  "recipeRef": "WB-shrimpandseabassceviche",
+  "clues": [
+   "마늘",
+   "고수",
+   "적양파",
+   "새우",
+   "흰살생선",
+   "라임즙"
+  ],
+  "options": [
+   "로모 살타도",
+   "포케",
+   "세비체",
+   "과카몰리",
+   "감바스 알 아히요",
+   "타코"
+  ],
+  "story": "불 대신 라임즙의 신맛으로 생선 살을 단단하게 만들어요."
+ },
+ {
+  "code": "massaman",
+  "answer": "마사만 커리",
+  "country": "TH",
+  "difficulty": 4,
+  "recipeRef": "UT-massaman-curry",
+  "clues": [
+   "양파",
+   "감자",
+   "소고기",
+   "타마린드",
+   "땅콩",
+   "코코넛 밀크"
+  ],
+  "options": [
+   "똠얌꿍",
+   "똠카까이",
+   "카오소이",
+   "마사만 커리",
+   "팟타이",
+   "그린 커리"
+  ],
+  "story": "땅콩과 감자를 넣어 맵기보다 고소하고 부드러운 커리예요."
+ },
+ {
+  "code": "lomo-saltado",
+  "answer": "로모 살타도",
+  "country": "PE",
+  "difficulty": 4,
+  "recipeRef": "WB-lomosaltadoperuviansteakstirfry",
+  "clues": [
+   "마늘",
+   "고수",
+   "토마토",
+   "간장",
+   "감자",
+   "소고기 안심"
+  ],
+  "options": [
+   "세비체",
+   "페이조아다",
+   "로모 살타도",
+   "엠파나다",
+   "아사도",
+   "추로스"
+  ],
+  "story": "간장으로 볶은 소고기에 감자튀김을 섞는 페루 볶음 요리예요."
+ },
+ {
+  "code": "lu-rou-fan",
+  "answer": "루러우판",
+  "country": "TW",
+  "difficulty": 4,
+  "recipeRef": "DOC-TW-HK-tw-lurou",
+  "clues": [
+   "설탕",
+   "쪽파",
+   "간장",
+   "샬롯",
+   "오향분",
+   "삼겹살"
+  ],
+  "options": [
+   "우육면",
+   "루러우판",
+   "탕수육",
+   "마파두부",
+   "샤오룽바오",
+   "고추잡채"
+  ],
+  "story": "잘게 썬 삼겹살을 오향분과 간장에 졸여 밥에 얹어요."
+ },
+ {
+  "code": "spanakopita",
+  "answer": "스파나코피타",
+  "country": "GR",
+  "difficulty": 4,
+  "recipeRef": "WB-spanakopita",
+  "clues": [
+   "양파",
+   "달걀",
+   "딜",
+   "시금치",
+   "페타 치즈",
+   "필로 페이스트리"
+  ],
+  "options": [
+   "무사카",
+   "수블라키",
+   "차지키",
+   "스파나코피타",
+   "돌마",
+   "파스티치오"
+  ],
+  "story": "얇은 반죽에 시금치와 페타 치즈를 채워 바삭하게 구워요."
+ },
+ {
+  "code": "kare-kare",
+  "answer": "카레카레",
+  "country": "PH",
+  "difficulty": 5,
+  "recipeRef": "WB-karekareoxtailandvegetablesinpeanutsauce",
+  "clues": [
+   "마늘",
+   "양파",
+   "가지",
+   "줄기콩",
+   "땅콩",
+   "소꼬리"
+  ],
+  "options": [
+   "아도보",
+   "시니강",
+   "카레카레",
+   "레촌",
+   "판싯",
+   "룸피아"
+  ],
+  "story": "이름과 달리 카레 가루가 아니라 땅콩으로 걸쭉한 소스를 내요."
+ },
+ {
+  "code": "harira",
+  "answer": "하리라",
+  "country": "MA",
+  "difficulty": 5,
+  "recipeRef": "UT-harira",
+  "clues": [
+   "양파",
+   "토마토",
+   "셀러리",
+   "계피",
+   "병아리콩",
+   "렌틸콩"
+  ],
+  "options": [
+   "타진",
+   "하리라",
+   "파스티야",
+   "굴라시",
+   "팔라펠",
+   "미네스트로네"
+  ],
+  "story": "콩과 토마토를 향신료와 함께 걸쭉하게 끓인 수프예요."
+ },
+ {
+  "code": "rogan-josh",
+  "answer": "로간 조시",
+  "country": "IN",
+  "difficulty": 5,
+  "recipeRef": "UT-rogan-josh",
+  "clues": [
+   "소금",
+   "생강가루",
+   "정향",
+   "고춧가루",
+   "요구르트",
+   "양고기"
+  ],
+  "options": [
+   "팔락 파니르",
+   "달 마카니",
+   "로간 조시",
+   "버터 치킨",
+   "사모사",
+   "도사"
+  ],
+  "story": "붉고 순한 고춧가루로 색을 낸 양고기 커리예요."
+ },
+ {
+  "code": "bibingka",
+  "answer": "비빙카",
+  "country": "PH",
+  "difficulty": 5,
+  "recipeRef": "DOC-LATAM-PH-ph-bibingka",
+  "clues": [
+   "설탕",
+   "달걀",
+   "베이킹파우더",
+   "코코넛",
+   "찹쌀",
+   "바나나잎"
+  ],
+  "options": [
+   "할로할로",
+   "레체 플란",
+   "카스텔라",
+   "비빙카",
+   "찹쌀떡",
+   "펑리수"
+  ],
+  "story": "바나나잎을 깐 틀에 반죽을 부어 구워 은은한 향이 배어요."
+ }
+]

@@ -13,6 +13,7 @@ import { loadRecipe, usePantry } from "@/lib/offline";
 import { addRecipeToShopping } from "@/lib/shopping";
 import { allergenLabel, cookingMethodLabel, courseLabel } from "@/lib/labels";
 import { amountText } from "@/features/recipe/amount";
+import { LocalSwaps } from "@/features/recipe/LocalSwaps";
 import { CookReviews, IngredientSheet, NoteCard, NutritionCard } from "@/features/recipe/RecipeExtras";
 import { MealAddSheet } from "@/features/recipe/RecipeV6";
 import { IngredientGuidesCard, RecipePairingsCard, RecipeToolsCard } from "@/features/recipe/RecipeV4";
@@ -436,6 +437,8 @@ function RecipeBody({ r: base, fromCache, paid, reload }: { r: RecipeDetail; fro
             })}
           </View>
           <SecondaryButton label={added ? t("넣었어요 · 장보기 목록 보기") : t("빠진 재료 장보기에 넣기")} icon={added ? "checkmark" : "cart-outline"} onPress={addShopping} />
+
+          <LocalSwaps recipeId={r.id} />
 
           {/* 보조 행동(작은 알약 줄): 식단에 넣기 · AI에게 묻기 · 장보기 · 대체 재료 · 공유 · 박스 */}
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.actions}>

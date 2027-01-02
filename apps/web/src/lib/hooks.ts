@@ -9,13 +9,14 @@ const lastData = new Map<string, unknown>();
 
 /**
  * 간단한 데이터 불러오기 훅. enabled=false면 부르지 않는다. cacheKey 를 주면 전에 받은 응답을 곧바로 보여 주고(뼈대 없이)
- * 뒤에서 새로 받아 바꾼다(stale-while-revalidate).
+ * 뒤에서 새로 받아 바꾼다(stale-while-revalidate). initial = 서버가 미리 그려 둔 첫 응답(처음 HTML에 내용이 들어가게).
  */
-export function useAsync<T>(fn: () => Promise<T>, deps: unknown[], enabled = true, cacheKey?: string): AsyncState<T> {
-  const cached = cacheKey !== undefined && lastData.has(cacheKey) ? (lastData.get(cacheKey) as T) : undefined;
+export function useAsync<T>(fn: () => Promise<T>, deps: unknown[], enabled = true, cacheKey?: string, initial?: T): AsyncState<T> {
+  const cached = cacheKey !== undefined && lastData.has(cacheKey) ? (lastData.get(cacheKey) as T) : initial;
   const [data, setData] = useState<T | undefined>(cached);
   const [error, setError] = useState<unknown>(null);
   const [loading, setLoading] = useState(enabled && cached === undefined);
+  const firstRef = useRef(initial !== undefined);
   const [tick, setTick] = useState(0);
   const fnRef = useRef(fn);
   fnRef.current = fn;
@@ -26,8 +27,10 @@ export function useAsync<T>(fn: () => Promise<T>, deps: unknown[], enabled = tru
     if (!enabled) { setLoading(false); return; }
     let alive = true;
     const key = keyRef.current;
-    const hit = key !== undefined && lastData.has(key);
-    if (hit) { setData(lastData.get(key) as T); setLoading(false); } else setLoading(true);
+    const seeded = firstRef.current; // 서버가 준 첫 응답은 첫 요청에서만 쓴다(조건이 바뀌면 다시 기다린다)
+    firstRef.current = false;
+    const hit = seeded || (key !== undefined && lastData.has(key));
+    if (key !== undefined && lastData.has(key)) { setData(lastData.get(key) as T); setLoading(false); } else setLoading(!seeded);
     setError(null);
     fnRef.current().then(
       (d) => { if (key !== undefined) lastData.set(key, d); if (alive) { setData(d); setLoading(false); } },

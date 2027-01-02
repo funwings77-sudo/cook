@@ -291,3 +291,26 @@
 
 - 작성자: 시스템 계정 "솥담 공개 레시피"(`@sotdam-public`, `creator.kind = "SYSTEM"`). 모두 무료(`access = FREE`), 전문가 검수 표시 없음.
 - 가져오기: 시작할 때(`sotdam.import.public-recipes=true`) `classpath:import/public-recipes.json`을 읽는다. 파일은 `python -I tools/import/prepare_public_recipes.py <recipes_world_dataset> <번역 폴더>`로 만든다.
+
+## 오늘의 한 솥 · 여권 · 재료 바꾸기 (2027-01-02)
+
+| 메서드 | 주소 | 누가 | 설명 |
+|---|---|---|---|
+| GET | `/puzzles/today?guest=` | 누구나 | 오늘 문제와 내 진행(문제가 없으면 204). 정답은 끝난 뒤에만 |
+| POST | `/puzzles/today/hint` | 누구나 | `{guest,date,shown}` 재료 하나 더. 같은 `shown` 은 한 번만 |
+| POST | `/puzzles/today/guess` | 누구나 | `{guest,date,choice}` 답 고르기. 날짜가 바뀌었으면 409 |
+| POST | `/puzzles/today/open` | 누구나 | `{guest,date}` '이 요리 만들기'를 눌렀다 |
+| GET | `/me/passport` | 로그인 | 나라 도장(사진을 남긴 요리만) |
+| GET | `/recipes/{id}/swaps` | 누구나 | 구하기 어려운 재료 → 동네 재료, 비율, 달라지는 맛 |
+| GET | `/puzzles/past?guest=` | 누구나 | 지난 60일 문제. 무료는 하루 1개, 구독은 모두. 푸는 것은 위 주소에 `past`(GET 은 날짜, POST 는 `true`) |
+| GET | `/puzzles/extras` | 누구나 | 콘솔에서 켠 것: 지난 문제 · 이번 주 요리 · 뒤죽박죽 |
+| GET·POST | `/puzzles/talk` | 끝까지 푼 사람(쓰기는 로그인) | 한 줄 이야기. 하루에 커뮤니티 글 하나로 쌓인다 |
+| GET·POST | `/puzzles/scramble` · `/puzzles/scramble/{id}` | 누구나 | 섞인 단계 · 판정 `{order}` |
+| GET | `/community/photos?size=` | 누구나 | 공개한 완성 사진, 새것부터 |
+| GET·PUT·POST | `/master/puzzles/switches` · `/scrambles` | 관리자 | 다음 단계 기능 켜기 · 뒤죽박죽 검수 |
+| GET·PUT·POST | `/master/puzzles…` | 관리자 | 목록 · 고치기 · 확인(approve) · 숨기기(hide) · 후보(candidates) · 수치(stats) |
+
+`guest` 는 기기가 만든 임의 열쇠(개인정보 없음). 로그인하면 그 기록을 계정으로 옮기고, 비회원 기록은 90일 뒤 지운다.
+공개 데이터 레시피(`source_kind` 있음)는 `access_type` 과 관계없이 잠그지 않는다.
+
+문제의 `words` 는 화면 언어(Accept-Language)로 옮긴 이름이다. 이미 보이는 재료와 보기만 넣는다. 번역 파일은 `resources/play/words.json`.

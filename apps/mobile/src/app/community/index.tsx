@@ -6,7 +6,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { serverWord, t } from "@sotdam/shared";
 import type { Board, Thread } from "@sotdam/shared";
+import { CookPhotos } from "@/features/play/PlayMore";
 import { api } from "@/lib/api";
+import { useAsync } from "@/lib/useAsync";
 import { BOARDS, boardLabel, dateTimeLabel } from "@/lib/labels";
 import { requireLogin, useUser } from "@/lib/session";
 import { PrimaryButton } from "@/ui/Button";
@@ -61,6 +63,9 @@ export default function Community() {
       load(0);
     }, [load]),
   );
+
+  const photos = useAsync(() => api.puzzles.photos(6), []).data ?? [];
+  const plain = !board && !q && !expert && !mine;
 
   const renderItem = useCallback(
     ({ item: th }: { item: Thread }) => (
@@ -118,6 +123,8 @@ export default function Community() {
         </View>
       ) : error && !items.length ? (
         <ErrorState error={error} onRetry={() => load(0)} />
+      ) : !items.length && plain ? (
+        <EmptyState icon="restaurant-outline" title={t("오늘의 한 솥을 풀고 이야기해요")} body={t("문제를 풀면 아래에 한 줄을 남길 수 있어요.")} action={<PrimaryButton label={t("문제 풀러 가기")} onPress={() => router.push("/play")} />} />
       ) : !items.length ? (
         <EmptyState icon="chatbubbles-outline" title={t("아직 질문이 없어요")} body={t("처음으로 물어볼까요?")} />
       ) : null}
@@ -134,6 +141,12 @@ export default function Community() {
         renderItem={renderItem}
         keyExtractor={(th) => String(th.id)}
         ListHeaderComponent={header}
+        ListFooterComponent={plain && photos.length ? (
+          <View style={{ gap: 12, paddingTop: 24 }}>
+            <Text variant="h2" accessibilityRole="header">{t("방금 완성한 요리")}</Text>
+            <CookPhotos items={photos} />
+          </View>
+        ) : null}
         ItemSeparatorComponent={() => <View style={{ height: 10 }} />}
         contentContainerStyle={{ paddingHorizontal: space.screenX, paddingBottom: 120 + insets.bottom }}
         onEndReached={() => !loading && items.length < total && load(page + 1)}

@@ -23,7 +23,8 @@ import { SectionHead } from "@/ui/V6";
 import { FadeIn } from "@/ui/FadeIn";
 import { CountryRegionSheet, flagEmoji } from "@/features/CountryRegionSheet";
 import { RankRow } from "@/features/discover/RankRow";
-import { TextButton } from "@/ui/Button";
+import { SecondaryButton, TextButton } from "@/ui/Button";
+import { PotCard } from "@/features/play/PotCard";
 
 type Preset = { key: string; label: string; icon: keyof typeof Ionicons.glyphMap; q: { category?: Category; country?: string; maxMinutes?: number; sort?: "VERIFIED" | "POPULAR" | "NEW" | "KCAL_ASC" } };
 /** 분류 원(DESIGN §17.4 아이콘 원 + 아래 글자): 전체 · 나라 · 시간 · 가벼운 · 빵 · 발효 */
@@ -151,6 +152,9 @@ export default function Home() {
         </View>
       }
     >
+      {/* 오늘의 한 솥: 홈 맨 위에서 로그인 없이 바로 시작 */}
+      <PotCard />
+
       <Text variant="title" accessibilityRole="header" style={{ fontSize: 27, lineHeight: 35, letterSpacing: -0.9, marginTop: 4 }}>
         {t("오늘 뭐 만들어 볼까요?")}
       </Text>
@@ -162,6 +166,14 @@ export default function Home() {
         onFilter={() => setFilterOpen((v) => !v)}
         filterOn={filterOpen || !!country || !!level}
       />
+
+      {/* 바로 가기 네 개(DESIGN §25). 나머지 메뉴는 '나' 화면에 있다 */}
+      <View style={{ flexDirection: "row", gap: 8 }}>
+        <QuickTile emoji="🍲" label={t("게임")} onPress={() => router.push("/play")} />
+        <QuickTile emoji="🧊" label={t("냉장고털기")} onPress={() => router.navigate("/fridge")} />
+        <QuickTile emoji="🌏" label={t("세계 한 솥")} onPress={() => router.navigate({ pathname: "/search", params: { mode: "country" } })} />
+        <QuickTile emoji="🛂" label={t("내 기록")} onPress={() => router.push("/passport")} />
+      </View>
 
       {/* 거르기(깔때기): 나라 · 난이도 */}
       {filterOpen ? (
@@ -344,34 +356,17 @@ export default function Home() {
         </View>
       ) : null}
 
-      <View style={{ gap: 12 }}>
-        <SectionHead title={t("바로 가기")} />
-        <View style={styles.wrap}>
-          <LinkChip icon="sparkles-outline" label={t("솥담 AI")} onPress={() => router.push("/ai")} />
-          <LinkChip icon="snow-outline" label={t("냉장고털기")} onPress={() => router.navigate("/fridge")} />
-          <LinkChip icon="restaurant-outline" label={t("내 주방")} onPress={() => router.navigate("/kitchen")} />
-          <LinkChip icon="cart-outline" label={t("장보기")} onPress={() => router.push("/shopping")} />
-          <LinkChip icon="calendar-outline" label={t("식단")} onPress={() => router.navigate("/plan")} />
-          <LinkChip icon="film-outline" label={t("숏폼")} onPress={() => router.push("/shorts")} />
-          <LinkChip icon="book-outline" label={t("가이드")} onPress={() => router.push("/guides")} />
-          <LinkChip icon="calculator-outline" label={t("도구")} onPress={() => router.push("/tools")} />
-          <LinkChip icon="chatbubbles-outline" label={t("커뮤니티")} onPress={() => router.push("/community")} />
-          <LinkChip icon="radio-outline" label={t("라이브")} onPress={() => router.push("/lives")} />
-          <LinkChip icon="newspaper-outline" label={t("매거진")} onPress={() => router.push("/magazine")} />
-          <LinkChip icon="play-circle-outline" label={t("클래스")} onPress={() => router.push("/classes")} />
-          <LinkChip icon="ticket-outline" label={t("체험 예약")} onPress={() => router.push("/experiences")} />
-        </View>
-      </View>
+      <SecondaryButton label={t("전체 메뉴 보기")} icon="grid-outline" onPress={() => router.navigate("/me")} />
     </Screen>
   );
 }
 
-function LinkChip({ icon, label, onPress }: { icon: keyof typeof Ionicons.glyphMap; label: string; onPress: () => void }) {
+function QuickTile({ emoji, label, onPress }: { emoji: string; label: string; onPress: () => void }) {
   const p = usePalette();
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} style={({ pressed }) => [styles.link, glass(p), { opacity: pressed ? 0.8 : 1 }]}>
-      <Ionicons name={icon} size={20} color={p.text} />
-      <Text variant="bodyBold">{label}</Text>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} style={({ pressed }) => [styles.quick, glass(p), { opacity: pressed ? 0.8 : 1 }]}>
+      <Text style={{ fontSize: 26, lineHeight: 32 }}>{emoji}</Text>
+      <Text variant="caption" center numberOfLines={2} style={{ fontFamily: fonts.bold }}>{label}</Text>
     </Pressable>
   );
 }
@@ -392,5 +387,5 @@ const styles = StyleSheet.create({
   arrow: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center" },
   batch: { borderRadius: r5.small, padding: 14, flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56 },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  link: { minHeight: size.touchMin, borderRadius: r5.pill, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 16 },
+  quick: { flex: 1, minHeight: 84, borderRadius: r5.small, alignItems: "center", justifyContent: "center", gap: 4, padding: 6 },
 });

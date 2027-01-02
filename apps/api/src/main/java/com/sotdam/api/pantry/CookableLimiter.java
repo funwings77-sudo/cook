@@ -5,6 +5,7 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -13,9 +14,14 @@ import org.springframework.stereotype.Component;
 public class CookableLimiter {
     private static final long WINDOW_MS = 60_000;
     private final int perMinute;
+    private final String what;
     private final Map<String, Deque<Long>> hits = new ConcurrentHashMap<>();
 
-    public CookableLimiter(@Value("${sotdam.cookable.per-minute:30}") int perMinute) { this.perMinute = perMinute; }
+    @Autowired
+    public CookableLimiter(@Value("${sotdam.cookable.per-minute:30}") int perMinute) { this(perMinute, "재료 분석은"); }
+
+    /** 다른 기능에서 같은 방식으로 쓸 때(what = "…은") */
+    public CookableLimiter(int perMinute, String what) { this.perMinute = perMinute; this.what = what; }
 
     public void check(String key) {
         long now = System.currentTimeMillis();
@@ -23,7 +29,7 @@ public class CookableLimiter {
         Deque<Long> q = hits.computeIfAbsent(key, k -> new ArrayDeque<>());
         synchronized (q) {
             while (!q.isEmpty() && now - q.peekFirst() >= WINDOW_MS) q.pollFirst();
-            if (q.size() >= perMinute) throw ApiException.limit("잠시 후 다시 해 주세요. 재료 분석은 1분에 " + perMinute + "번까지 할 수 있어요");
+            if (q.size() >= perMinute) throw ApiException.limit("잠시 후 다시 해 주세요. " + what + " 1분에 " + perMinute + "번까지 할 수 있어요");
             q.addLast(now);
         }
     }

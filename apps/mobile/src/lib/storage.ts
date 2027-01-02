@@ -12,6 +12,8 @@ export const keys = {
   cookedLog: "sotdam.cookedLog.v1",
   batchNotifs: "sotdam.batchNotifs.v1",
   user: "sotdam.user.v1",
+  playGuest: "sotdam.playGuest.v1",
+  playDays: "sotdam.playDays.v1",
 } as const;
 
 const TOKEN_KEY = "sotdam.jwt";

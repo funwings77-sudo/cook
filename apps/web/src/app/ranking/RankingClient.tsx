@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Category } from "@sotdam/shared";
+import type { Category, RankingEntry } from "@sotdam/shared";
 import { categoryLabel, t } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAsync } from "@/lib/hooks";
@@ -10,10 +10,10 @@ import { EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { RankingList } from "@/components/RankingList";
 import { PageHead } from "@/components/v3ui";
 
-export function RankingClient() {
+export function RankingClient({ initial }: { initial?: RankingEntry[] }) {
   const [period, setPeriod] = useState<"WEEK" | "MONTH">("WEEK");
   const [cat, setCat] = useState<Category | null>(null);
-  const q = useAsync(() => api.recipes.ranking({ period, category: cat ?? undefined, size: 30 }), [period, cat]);
+  const q = useAsync(() => api.recipes.ranking({ period, category: cat ?? undefined, size: 30 }), [period, cat], true, undefined, initial);
   return (
     <Screen className="max-w-3xl">
       <PageHead title={t("인기 순위")} soft={t("많이 만들고 아끼는")} strong={t("인기 레시피")} sub={t("많이 보고, 저장하고, 끝까지 만든 레시피예요. ▲▼는 지난번보다 오르내린 순위예요.")} />

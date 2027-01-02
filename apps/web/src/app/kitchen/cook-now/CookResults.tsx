@@ -5,17 +5,17 @@ import { useState } from "react";
 import type { CookableRecipe, CookableResult, IngredientMatch, IngredientRole } from "@sotdam/shared";
 import { COOKABLE_MATCH, COOKABLE_WEIGHTS, intlLocale, localized, t, won } from "@sotdam/shared";
 import { errorKind } from "@/lib/errors";
-import { minutesText } from "@/lib/format";
+import { country, flag, minutesText } from "@/lib/format";
 import { Cover } from "@/components/Cover";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
-import { EstimateTag } from "@/components/v3ui";
+import { Details, EstimateTag } from "@/components/v3ui";
 import { cookingMethodLabel, courseLabel } from "@/lib/labels";
 import { CheckIcon, ChevronDown, XIcon } from "@/components/Icons";
 
-/** 정렬(화면에서): 만들 수 있는 순 · 빠진 재료 적은 순 · 가진 재료 많이 쓰는 순 · 곧 기한 재료 먼저 · 시간 짧은 순 */
-export type CookSort = "FIT" | "MISSING" | "USES" | "EXPIRING" | "TIME";
-const SORTS: CookSort[] = ["FIT", "MISSING", "USES", "EXPIRING", "TIME"];
-const sortLabel: Record<CookSort, string> = localized({ FIT: "만들 수 있는 순", MISSING: "빠진 재료 적은 순", USES: "가진 재료 많이 쓰는 순", EXPIRING: "곧 기한 재료 먼저", TIME: "시간 짧은 순" });
+/** 정렬(화면에서): 만들 수 있는 순 · 빠진 재료 적은 순 · 가진 재료 많이 쓰는 순 · 곧 기한 재료 먼저 · 시간 짧은 순 · 나라별(같은 재료 다른 나라) */
+export type CookSort = "FIT" | "MISSING" | "USES" | "EXPIRING" | "TIME" | "COUNTRY";
+const SORTS: CookSort[] = ["FIT", "MISSING", "USES", "EXPIRING", "TIME", "COUNTRY"];
+const sortLabel: Record<CookSort, string> = localized({ FIT: "만들 수 있는 순", COUNTRY: "나라별", MISSING: "빠진 재료 적은 순", USES: "가진 재료 많이 쓰는 순", EXPIRING: "곧 기한 재료 먼저", TIME: "시간 짧은 순" });
 const TIER_RANK = { READY: 0, ALMOST: 1, SHOPPING: 2 } as const;
 const fit = (a: CookableRecipe, b: CookableRecipe) => b.score - a.score || a.counts.missing - b.counts.missing;
 const byFit = (xs: CookableRecipe[]) => [...xs].sort(fit);
@@ -113,6 +113,8 @@ export function CookResults({ result, busy, error, onRetry, maxMissing, allowSub
                 empty={t("여기에 들어갈 요리가 없어요.")} />
               <Tier id="shopping" title={t("장보면 만들 수 있어요")} emoji="🧺" list={byFit(result.shopping)} onAddShopping={onAddShopping} collapsible />
             </>
+          ) : sort === "COUNTRY" ? (
+            <ByCountry list={sorted} onAddShopping={onAddShopping} />
           ) : (
             <section aria-label={t("{sort}으로 본 요리", { sort: sortLabel[sort] })} className="mt-4">
               <ul className="space-y-2.5">{sorted.map((c) => <CookRow key={c.recipe.id} c={c} onAddShopping={onAddShopping} />)}</ul>
@@ -124,6 +126,24 @@ export function CookResults({ result, busy, error, onRetry, maxMissing, allowSub
 
       <HowWePicked />
     </div>
+  );
+}
+
+/** 같은 재료 다른 나라: 나라마다 묶어 비교한다. 잘 맞는 요리가 있는 나라부터, 나라마다 3개씩 */
+function ByCountry({ list, onAddShopping }: { list: CookableRecipe[]; onAddShopping: AddShopping }) {
+  const groups = new Map<string, CookableRecipe[]>();
+  for (const c of list) groups.set(c.recipe.country, [...(groups.get(c.recipe.country) ?? []), c]);
+  return (
+    <>
+      <p className="mt-4 text-[15px] text-muted">{t("같은 재료로 {n}개 나라 요리를 만들 수 있어요.", { n: groups.size })}</p>
+      {[...groups].map(([code, xs]) => (
+        <section key={code} aria-label={country(code)} className="mt-5">
+          <h2 className="mb-3 text-[18px] font-extrabold"><span aria-hidden>{flag(code)}</span> {country(code)} <span className="text-[14px] font-semibold text-muted">{t("{n}개", { n: xs.length })}</span></h2>
+          <ul className="space-y-2.5">{xs.slice(0, 3).map((c) => <CookRow key={c.recipe.id} c={c} onAddShopping={onAddShopping} />)}</ul>
+          {xs.length > 3 && <Details summary={t("{n}개 더 보기", { n: xs.length - 3 })}><ul className="space-y-2.5">{xs.slice(3).map((c) => <CookRow key={c.recipe.id} c={c} onAddShopping={onAddShopping} />)}</ul></Details>}
+        </section>
+      ))}
+    </>
   );
 }
 

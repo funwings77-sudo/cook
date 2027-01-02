@@ -11,7 +11,7 @@ import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
 import { chime, hasVoice, speak, stopSpeaking, useVoiceCommands, useWakeLock, type VoiceCommand } from "@/lib/device";
 import { clearCookProgress, readCookProgress, readSettings, saveCookProgress } from "@/lib/storage";
-import { clock, minutesText } from "@/lib/format";
+import { clock, country, minutesText } from "@/lib/format";
 import { errorKind } from "@/lib/errors";
 import { Cover } from "@/components/Cover";
 import { PaywallSheet } from "@/components/PaywallSheet";
@@ -560,6 +560,8 @@ function CookLogForm({ recipe: r, rating }: { recipe: RecipeDetail; rating: numb
   const [note, setNote] = useState("");
   const [state, setState] = useState<"idle" | "uploading" | "saving" | "done">("idle");
   const [err, setErr] = useState<string | null>(null);
+  const canStamp = r.status === "PUBLISHED" && r.country !== "ZZ";
+  const stamped = canStamp && !!file;
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
   if (!token) {
@@ -568,8 +570,9 @@ function CookLogForm({ recipe: r, rating }: { recipe: RecipeDetail; rating: numb
   if (state === "done") {
     return (
       <div className="anim-fade mt-8 rounded-[22px] border border-cook-line p-5 text-left">
-        <p className="font-serif text-[19px] font-bold">{t("기록했어요")}</p>
+        <p className="font-serif text-[19px] font-bold">{stamped ? `🛂 ${t("{country} 도장을 받았어요!", { country: country(r.country) })}` : t("기록했어요")}</p>
         <p className="mt-1 text-[15px] text-cook-muted">{t("내 주방의 ‘만든 요리’에서 언제든 볼 수 있어요.")}</p>
+        {stamped && <Link href="/me/passport" className="mr-4 mt-3 inline-flex min-h-12 items-center font-bold underline">{t("내 여권 보기")}</Link>}
         <Link href="/kitchen#cooks" className="mt-3 inline-flex min-h-12 items-center font-bold underline">{t("만든 요리 보러 가기")}</Link>
         <Link href={`/recipes/${r.slug}#write-cook`} className="ml-4 inline-flex min-h-12 items-center font-bold underline">{t("이용후기 쓰기")}</Link>
       </div>
@@ -606,6 +609,7 @@ function CookLogForm({ recipe: r, rating }: { recipe: RecipeDetail; rating: numb
   return (
     <div className="mt-8 rounded-[22px] border border-cook-line p-5 text-left">
       <p className="font-bold">{t("사진 남기기")} <span className="text-[13px] font-normal text-cook-muted">{t("(안 해도 돼요)")}</span></p>
+      {canStamp && <p className="mt-1 text-[15px] text-cook-muted">{t("사진을 남기면 여권에 {country} 도장이 찍혀요.", { country: country(r.country) })}</p>}
       <label className="mt-3 flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-[22px] bg-cook-card text-cook-muted">
         {preview
           // eslint-disable-next-line @next/next/no-img-element

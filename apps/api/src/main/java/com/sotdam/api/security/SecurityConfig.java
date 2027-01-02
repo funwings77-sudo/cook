@@ -63,6 +63,9 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/v1/lives", "/api/v1/lives/*", "/api/v1/promotions", "/api/v1/tester-campaigns",
                         "/api/v1/tester-campaigns/*", "/api/v1/products/*", "/api/v1/products/*/reviews", "/api/v1/products/barcode/*", "/api/v1/magazine",
                         "/api/v1/magazine/*", "/api/v1/recipes/*/tools", "/api/v1/recipes/regions", "/api/v1/recipes/countries", "/api/v1/recipes/themes", "/api/v1/recipes/*/guides", "/api/v1/recipes/*/text").permitAll()
+                // 오늘의 한 솥(로그인 없이 · 판정은 서버) · 우리 동네 재료로 바꾸기
+                .requestMatchers(HttpMethod.GET, "/api/v1/puzzles/today", "/api/v1/puzzles/past", "/api/v1/puzzles/extras", "/api/v1/puzzles/talk", "/api/v1/puzzles/scramble", "/api/v1/community/photos", "/api/v1/recipes/*/swaps").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/puzzles/today/hint", "/api/v1/puzzles/today/guess", "/api/v1/puzzles/today/open", "/api/v1/puzzles/scramble/*").permitAll()
                 // 데이터 API: JWT 대신 X-Api-Key(PartnerApiKeyFilter가 확인)
                 .requestMatchers("/partner/v1/**").permitAll()
                 .requestMatchers("/api/v1/studio/**").hasAnyRole("CREATOR", "BUSINESS")

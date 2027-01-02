@@ -17,6 +17,7 @@ import { Sheet } from "@/components/Sheet";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { ActionError, FilePick, PageHead, UserName, useAction } from "@/components/v3ui";
 import { SearchIcon, XIcon } from "@/components/Icons";
+import { CookPhotos } from "@/components/play/CookPhotos";
 
 export function CommunityClient() {
   const sp = useSearchParams();
@@ -61,6 +62,9 @@ export function CommunityClient() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, page, ready, tick]);
 
+  const photos = useAsync(() => api.puzzles.photos(6), [user?.id], ready).data ?? [];
+  const plain = !board && !dq && !expert && !mine;
+
   function openAsk() {
     if (!user) { askLogin("/community?ask=1"); return; }
     setAskOpen(true);
@@ -86,7 +90,10 @@ export function CommunityClient() {
 
       <div className="mt-6">
         {loading && !items.length ? <Skeleton className="h-80" /> : error && !items.length ? <ErrorState error={error} onRetry={() => setTick((n) => n + 1)} />
-          : !items.length ? <EmptyState emoji="💬" title={mine ? t("아직 쓴 글이 없어요") : t("맞는 질문이 없어요")} body={t("궁금한 걸 처음으로 물어봐요.")} />
+          : !items.length && plain ? (
+            <EmptyState emoji="🍲" title={t("오늘의 한 솥을 풀고 이야기해요")} body={t("문제를 풀면 아래에 한 줄을 남길 수 있어요.")}
+              action={<PrimaryButton href="/play">{t("문제 풀러 가기")}</PrimaryButton>} />
+          ) : !items.length ? <EmptyState emoji="💬" title={mine ? t("아직 쓴 글이 없어요") : t("맞는 질문이 없어요")} body={t("궁금한 걸 처음으로 물어봐요.")} />
           : (
             <>
               <ul className="divide-y divide-line rounded-[18px] glass">
@@ -98,6 +105,12 @@ export function CommunityClient() {
             </>
           )}
       </div>
+      {plain && photos.length > 0 && (
+        <section aria-labelledby="cook-photos" className="mt-8">
+          <h2 id="cook-photos" className="text-[19px] font-extrabold">{t("방금 완성한 요리")}</h2>
+          <div className="mt-3"><CookPhotos items={photos} /></div>
+        </section>
+      )}
       <AskSheet open={askOpen} onClose={() => setAskOpen(false)} initialRecipeId={askRecipeId} defaultBoard={board ?? "COOKING"}
         onDone={(th) => { setAskOpen(false); router.push(`/community/${th.id}`); }} />
     </Screen>

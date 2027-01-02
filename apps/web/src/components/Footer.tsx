@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { isFocusMode } from "./Nav";
-import { t } from "@sotdam/shared";
+import { BUSINESS as B, t } from "@sotdam/shared";
 
 export function Footer() {
   const path = usePathname();
@@ -19,7 +19,9 @@ export function Footer() {
           <li>{t("술 관련 내용은 성인 확인을 한 사람에게만 보여요.")}</li>
         </ul>
         <p className="pt-1">
-          {t("(주)솥담(가칭) · 대표 홍길동 · 사업자등록번호 000-00-00000 · 통신판매업 신고 제0000-서울-0000호 · 고객센터 help@example.com")}
+          {B.company
+            ? [B.company, B.owner && t("대표 {name}", { name: B.owner }), B.regNo && t("사업자등록번호 {n}", { n: B.regNo }), B.mailOrderNo && t("통신판매업 신고 {n}", { n: B.mailOrderNo }), B.address, B.contact && t("고객센터 {n}", { n: B.contact })].filter(Boolean).join(" · ")
+            : t("사업자 정보와 고객센터를 준비하고 있어요.")}
         </p>
         <p className="flex flex-wrap gap-x-2">
           <Link href="/pricing" className="inline-flex min-h-11 items-center px-1.5">{t("요금제")}</Link>

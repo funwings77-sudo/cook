@@ -15,10 +15,12 @@ const tabs = [
   { href: "/me/recipes/new", label: tk("가져오기"), Icon: ImportIcon },
   { href: "/me", label: tk("나"), Icon: UserIcon },
 ] as const;
-/** 자주 쓰는 것 — 홈 '바로 가기' 줄과 '나' 화면 목록에서 연다 */
+/** 자주 쓰는 것 — '나' 화면 목록에서 연다 */
 const daily = [
+  { href: "/play", label: tk("오늘의 한 솥"), emoji: "🍲" },
+  { href: "/me/passport", label: tk("세계 한 솥 여권"), emoji: "🛂" },
   { href: "/shopping", label: tk("장보기"), emoji: "🛒" },
-  { href: "/kitchen", label: tk("내 주방"), emoji: "🍲" },
+  { href: "/kitchen", label: tk("내 주방"), emoji: "🧑‍🍳" },
   { href: "/ai", label: tk("솥담 AI"), emoji: "✦" },
   { href: "/community", label: tk("커뮤니티"), emoji: "💬" },
   { href: "/shorts", label: tk("숏폼"), emoji: "🎬" },

@@ -13,10 +13,10 @@ import { PageHead } from "@/components/v3ui";
 
 const savings = (p: Plan) => (p.monthlyKrw > 0 ? Math.round((1 - p.yearlyKrw / (p.monthlyKrw * 12)) * 100) : 0);
 
-export function PricingClient() {
+export function PricingClient({ initial }: { initial?: Plan[] }) {
   const { user, refresh } = useAuth();
   const pay = useCheckout();
-  const plans = useAsync(() => api.billing.plans(), []);
+  const plans = useAsync(() => api.billing.plans(), [], true, undefined, initial);
   const [period, setPeriod] = useState<BillingPeriod>("MONTHLY");
   const [busy, setBusy] = useState<PlanCode | null>(null);
   const [msg, setMsg] = useState<string | null>(null);

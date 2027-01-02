@@ -54,6 +54,8 @@ export function Completion({ r }: { r: RecipeDetail }) {
     AccessibilityInfo.announceForAccessibility(t("완성했어요!"));
   }, [scale, fade]);
 
+  const canStamp = isLoggedIn() && r.status === "PUBLISHED" && r.country !== "ZZ";
+  const stamped = canStamp && photo?.state === "done";
   const next = useAsync(() => api.recipes.similar(r.id, 2), [r.id]);
 
   const pick = async (camera: boolean) => {
@@ -134,6 +136,12 @@ export function Completion({ r }: { r: RecipeDetail }) {
             {t("사진을 남길까요? (안 해도 돼요)")}
           </Text>
         )}
+        {canStamp ? (
+          <Text variant="body" color={color.cookText}>
+            {stamped ? `🛂 ${t("{country} 도장을 받았어요!", { country: countryName[r.country] ?? r.country })}` : t("사진을 남기면 여권에 {country} 도장이 찍혀요.", { country: countryName[r.country] ?? r.country })}
+          </Text>
+        ) : null}
+        {stamped ? <SecondaryButton label={t("내 여권 보기")} fg={color.cookText} onPress={() => leave("/passport", true)} /> : null}
         <View style={{ flexDirection: "row", gap: 8 }}>
           <SecondaryButton label={t("사진 찍기")} icon="camera-outline" onPress={() => pick(true)} style={styles.btn} fg={color.cookText} />
           <SecondaryButton label={t("사진첩")} icon="images-outline" onPress={() => pick(false)} style={styles.btn} fg={color.cookText} />

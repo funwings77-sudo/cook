@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { Category, HomeFeed, RecipeCard, RecipeQuery } from "@sotdam/shared";
+import type { Category, HomeFeed, PuzzleState, RecipeCard, RecipeQuery } from "@sotdam/shared";
 import { categoryLabel, ingredientName, nextActionText, solarTermText, t, tk } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -19,7 +19,7 @@ import { Cover } from "@/components/Cover";
 import { BellIcon, BowlIcon, BreadIcon, ChevronRight, ClockIcon, FishIcon, GridIcon, JarIcon, LeafIcon, SearchIcon, SparkleIcon, UserIcon, UtensilsIcon } from "@/components/Icons";
 import { RankingList } from "@/components/RankingList";
 import { TeamBanner } from "@/components/TeamBanner";
-import { moreLinks } from "@/components/Nav";
+import { PotCard } from "@/components/play/PotCard";
 
 /** 분류 원(DESIGN §17.4 "아이콘 원 + 아래 글자"): 고르면 원이 주황이 되고 아래에 추천 6개 */
 type HomeCat = { key: string; label: string; query: RecipeQuery; more: string; Icon: (p: { size?: number; strokeWidth?: number }) => React.ReactNode };
@@ -32,17 +32,18 @@ const HOME_CATS: HomeCat[] = [
   { key: "BAKING", label: categoryLabel.BAKING, query: { category: "BAKING" as Category }, more: "/search?category=BAKING", Icon: BreadIcon },
   { key: "FERMENTATION", label: categoryLabel.FERMENTATION, query: { category: "FERMENTATION" as Category }, more: "/search?category=FERMENTATION", Icon: JarIcon },
 ];
-/** 바로 가기: 자주 찾는 시작점 + 탭에 없는 메뉴 전부(DESIGN §10.1) */
+/** 바로 가기 네 개(DESIGN §25). 나머지 메뉴는 모두 '나' 화면의 전체 메뉴에 있다 */
 const quick = [
+  { href: "/play", label: tk("게임"), emoji: "🍲" },
   { href: "/kitchen/cook-now", label: tk("냉장고털기"), emoji: "🧊" },
-  { href: "/search?mode=time&maxMinutes=30", label: tk("30분 요리"), emoji: "⏱" },
-  ...moreLinks,
+  { href: "/search?mode=country", label: tk("세계 한 솥"), emoji: "🌏" },
+  { href: "/me/passport", label: tk("내 기록"), emoji: "🛂" },
 ];
 
-export function HomeClient() {
+export function HomeClient({ initial, puzzle }: { initial?: HomeFeed; puzzle?: PuzzleState }) {
   const { user, ready } = useAuth();
   const unread = useUnreadCount(ready && !!user);
-  const feed = useAsync(() => api.home(), [user?.id], ready, `home:${user?.id ?? ""}`);
+  const feed = useAsync(() => api.home(), [user?.id], ready, `home:${user?.id ?? ""}`, initial);
   const [local, setLocal] = useState<CookProgress | null>(null);
   useEffect(() => setLocal(latestCookProgress()), []);
 
@@ -64,7 +65,7 @@ export function HomeClient() {
       if (hasPhoto(r) && r.id !== featured?.id && !popular.some((x) => x.id === r.id)) popular.push(r);
     }
   }
-  const loading = feed.loading || !ready;
+  const loading = (feed.loading || !ready) && !feed.data;
   const name = user?.displayName;
 
   return (
@@ -86,8 +87,19 @@ export function HomeClient() {
         </div>
       </header>
 
-      <h1 id="home-title" className="headline mt-5">{t("오늘 뭐 만들어 볼까요?")}</h1>
+      {/* 오늘의 한 솥: 홈 맨 위에서 로그인 없이 바로 시작 */}
+      <PotCard initial={puzzle} />
+
+      <h1 id="home-title" className="headline mt-6">{t("오늘 뭐 만들어 볼까요?")}</h1>
       <div className="mt-4"><SearchPill href="/search?focus=1" filterHref="/search?filters=1" placeholder={t("레시피·재료 검색")} /></div>
+
+      <nav aria-label={t("바로 가기")} className="mt-4 grid grid-cols-4 gap-2">
+        {quick.map((l) => (
+          <Link key={l.href} href={l.href} className="sd-press card flex min-h-[84px] flex-col items-center justify-center gap-1 px-1 py-3 text-center text-[15px] font-bold leading-tight">
+            <span aria-hidden className="text-[26px]">{l.emoji}</span>{t(l.label)}
+          </Link>
+        ))}
+      </nav>
 
       {/* 분류 원 줄 */}
       <div className="no-scrollbar -mx-5 mt-5 flex gap-1 overflow-x-auto px-4" role="group" aria-label={t("분류")}>
@@ -123,13 +135,6 @@ export function HomeClient() {
 
       {!cat && (
         <>
-          <section aria-labelledby="home-quick">
-            <SectionTitle><span id="home-quick">{t("바로 가기")}</span></SectionTitle>
-            <nav aria-labelledby="home-quick" className="no-scrollbar -mx-5 grid auto-cols-max grid-flow-col grid-rows-2 gap-x-2 overflow-x-auto px-5">
-              {quick.map((l) => <ChipLink key={l.href} href={l.href} icon={l.emoji}>{t(l.label)}</ChipLink>)}
-            </nav>
-          </section>
-
           {feed.data && feed.data.recommended.length > 1 && (
             <section aria-labelledby="home-more">
               <SectionTitle action={<MoreLink href="/search?sort=POPULAR" />}><span id="home-more">{t("더 골라 보기")}</span></SectionTitle>
@@ -138,6 +143,7 @@ export function HomeClient() {
           )}
 
           {feed.data && <V3Sections feed={feed.data} />}
+          <Link href="/me" className="sd-press mt-8 flex min-h-14 items-center justify-center rounded-full border border-line text-[16px] font-bold">{t("전체 메뉴 보기")}</Link>
         </>
       )}
     </Screen>

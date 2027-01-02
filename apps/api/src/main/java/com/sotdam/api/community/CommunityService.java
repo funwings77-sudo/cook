@@ -161,6 +161,18 @@ public class CommunityService {
         return new AnswerView(a.getId(), publicUsers.of(uid, PublicUsers.categoryOf(t.getBoard())), a.getBody(), a.getCreatedAt().toString(), false, 0, false);
     }
 
+    /** 오늘의 한 솥 한 줄 대화: 답변과 같은 자리에 쌓되, 글을 연 운영 계정에 줄마다 알림을 보내지 않는다 */
+    @Transactional
+    public void say(long uid, long threadId, String body) {
+        CommunityRepos.Thread t = visibleThread(threadId);
+        if ("CLOSED".equals(t.getStatus())) throw ApiException.conflict("닫힌 글이에요");
+        CommunityRepos.Answer a = new CommunityRepos.Answer();
+        a.setThreadId(threadId); a.setAuthorId(uid); a.setBody(body);
+        answers.save(a);
+        t.setAnswerCount(t.getAnswerCount() + 1);
+        t.setUpdatedAt(Instant.now());
+    }
+
     @Transactional
     public void accept(long uid, long answerId) {
         CommunityRepos.Answer a = answers.findById(answerId).filter(x -> !x.isHidden()).orElseThrow(() -> ApiException.notFound("답변"));

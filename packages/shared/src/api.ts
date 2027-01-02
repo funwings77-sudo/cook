@@ -10,6 +10,7 @@ import { v3Endpoints, mergeApi } from "./v3api";
 import { v4Endpoints } from "./v4api";
 import { v5Endpoints } from "./v5api";
 import { v6Endpoints } from "./v6api";
+import { playEndpoints } from "./play";
 import { getLocale } from "./i18n";
 
 /** 웹·앱·콘솔이 함께 쓰는 얇은 fetch 클라이언트. 토큰 저장 방식은 각 앱이 주입한다. */
@@ -57,7 +58,7 @@ export function createApi(opts: ClientOptions) {
   const del = <T>(p: string) => req<T>("DELETE", p);
 
   const http = { get, post, put, patch, del };
-  return mergeApi(mergeApi(mergeApi(mergeApi({
+  return mergeApi(mergeApi(mergeApi(mergeApi(mergeApi({
     auth: {
       signup: (b: { email: string; password: string; displayName: string; asRole?: "CREATOR" | "BUSINESS"; over14?: boolean }) => post<AuthResponse>("/auth/signup", b),
       login: (b: { email: string; password: string }) => post<AuthResponse>("/auth/login", b),
@@ -215,7 +216,7 @@ export function createApi(opts: ClientOptions) {
       payments: (q?: { status?: PaymentIntent["status"]; page?: number }) => get<Page<PaymentIntent & { userId: number; paymentKey?: string; method?: string }>>("/master/payments", q),
       cancelPayment: (orderNo: string, reason: string) => post<PaymentIntent>(`/master/payments/${orderNo}/cancel`, { reason }),
     },
-  }, v3Endpoints(http)), v4Endpoints(http)), v5Endpoints(http)), v6Endpoints(http));
+  }, v3Endpoints(http)), v4Endpoints(http)), v5Endpoints(http)), v6Endpoints(http)), playEndpoints(http));
 }
 export type Api = ReturnType<typeof createApi>;
 

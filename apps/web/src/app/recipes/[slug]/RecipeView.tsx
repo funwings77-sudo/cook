@@ -26,7 +26,7 @@ import { CardGridSkeleton, EmptyState, ErrorState, Skeleton } from "@/components
 import { FeedGrid } from "@/components/FeedGrid";
 import { HomeIcon, BulbIcon, CartIcon, ChevronDown, ChevronRight, ClockIcon, HeartIcon, LockIcon, MinusIcon, PlayIcon, PlusIcon, ShareIcon, ShieldIcon, SparkleIcon, StarIcon, SwapIcon } from "@/components/Icons";
 import { ReportButton } from "@/components/ReportSheet";
-import { CollectionsSheet, NoteEditor, NutritionCard, RecipeBadges, SubstituteSheet, amountFor, canShowGrams, type UnitMode } from "./RecipeExtras";
+import { CollectionsSheet, LocalSwaps, NoteEditor, NutritionCard, RecipeBadges, SubstituteSheet, amountFor, canShowGrams, type UnitMode } from "./RecipeExtras";
 import { CookReviews } from "./CookReviews";
 import { FlavorChips, IngredientGuidesPanel, PairingsPanel, RecipeToolsPanel } from "./RecipeV4";
 import { CouponChips, SponsorBadge } from "@/components/v4ui";
@@ -398,6 +398,7 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
         {user && <Link href="/shopping" className="inline-flex min-h-12 items-center text-[14px] font-semibold text-muted underline">{t("장보기 목록 보기")}</Link>}
         {checks.length > 0 && <button type="button" onClick={() => { setChecks([]); writeJson(checkKey, []); }} className="ml-auto min-h-12 text-[13px] font-semibold text-faint">{t("체크 모두 풀기")}</button>}
       </div>
+      <LocalSwaps recipeId={r.id} />
       <CouponChips recipeId={r.id} title={t("재료 할인 쿠폰")} className="mt-1" />
 
       {/* 보조 행동 줄(작은 테두리 알약) */}

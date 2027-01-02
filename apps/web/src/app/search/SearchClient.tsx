@@ -30,7 +30,7 @@ const SORTS = Object.keys(sortLabel) as Sort[];
 const list = (v: string | null) => (v ? v.split(",").filter(Boolean) : []);
 const selectCls = "h-12 rounded-full border border-line bg-glass px-4 text-[14px] font-semibold text-fg";
 
-export function SearchClient() {
+export function SearchClient({ initial }: { initial?: RecipeCard[] }) {
   const sp = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -151,6 +151,7 @@ export function SearchClient() {
       setExtra((e) => ({ key: qKey, items: [...(e.key === qKey ? e.items : []), ...r.items], page, done: r.items.length === 0 }));
     } catch { setMoreError(true); } finally { setMoreBusy(false); }
   }
+  const popular = useAsync(async () => (await api.recipes.list({ sort: "POPULAR", size: 6 })).items, [], ready && !active, "search-popular", initial);
   const noResults = !!results.data && results.data.items.length === 0;
   // 0건이면: 검색어가 있으면 낱말·초성·재료로 비슷한 레시피 3개(recipes.suggest), 없거나 실패하면 인기 레시피.
   const similar = useAsync(async () => {
@@ -296,7 +297,10 @@ export function SearchClient() {
       )}
 
       {!active ? (
-        <p className="mt-10 text-center text-muted">{t("검색어를 쓰거나 위에서 하나를 골라 봐요.")}</p>
+        <>
+          <p className="mt-10 text-center text-muted">{t("검색어를 쓰거나 위에서 하나를 골라 봐요.")}</p>
+          {!!popular.data?.length && <><SectionTitle>{t("인기 레시피")}</SectionTitle><FeedGrid items={popular.data} /></>}
+        </>
       ) : results.loading ? (
         <div className="mt-6"><CardGridSkeleton /></div>
       ) : results.error ? (

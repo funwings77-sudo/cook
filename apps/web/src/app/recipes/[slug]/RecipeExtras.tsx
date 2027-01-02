@@ -92,6 +92,34 @@ export function NutritionCard({ r }: { r: RecipeDetail }) {
   );
 }
 
+// ───────── 우리 동네 재료로 바꾸기 ─────────
+/** 한국 마트에서 구하기 어려운 재료가 있을 때만 보인다: 무엇으로 · 얼마나 · 맛이 어떻게 달라지는지. 로그인 없이 */
+export function LocalSwaps({ recipeId }: { recipeId: number }) {
+  const q = useAsync(() => api.recipes.swaps(recipeId), [recipeId]);
+  if (!q.data?.length) return null;
+  return (
+    <details className="card mt-4 p-4">
+      <summary className="flex min-h-12 cursor-pointer flex-wrap items-center gap-x-2 text-[17px] font-bold"><span aria-hidden>🧺</span>{t("우리 동네 재료로 바꾸기")} <span className="text-[14px] font-semibold text-muted">{t("{n}가지", { n: q.data.length })}</span></summary>
+      <ul className="divide-y divide-line">
+        {q.data.map((s) => (
+          <li key={s.ingredient} className="py-3">
+            <p className="text-[16px] font-bold">{s.ingredient}</p>
+            {s.options.map((o) => (
+              <div key={o.name} className="mt-2 rounded-[14px] bg-paper p-3">
+                <p className="text-[16px] font-bold">→ {o.name}</p>
+                <p className="text-[14px] text-muted">{o.ratio}</p>
+                <p className="mt-1 text-[15px]">{o.taste}</p>
+                {o.allergen && <p className="mt-1 text-[14px] font-bold">{t("알레르기 확인: {name}", { name: o.allergen })}</p>}
+              </div>
+            ))}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-[13px] text-muted">{t("어림한 비율이에요. 조금씩 넣고 맛을 보며 맞춰요.")}</p>
+    </details>
+  );
+}
+
 // ───────── 대체 재료(AI·규칙) ─────────
 export function SubstituteSheet({ recipeId, ingredient, onClose }: { recipeId: number; ingredient: string | null; onClose: () => void }) {
   const q = useAsync(() => api.ai.substitute(recipeId, ingredient!), [recipeId, ingredient], !!ingredient);

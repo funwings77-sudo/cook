@@ -8,6 +8,7 @@ import {
   COOKABLE_WEIGHTS,
   intlLocale,
   cookableReason,
+  countryName,
   localized,
   t,
   tk,
@@ -17,6 +18,7 @@ import {
   type IngredientMatch,
   type IngredientRole,
 } from "@sotdam/shared";
+import { flagEmoji } from "@/features/CountryRegionSheet";
 import { haptic } from "@/lib/haptics";
 import { cookingMethodLabel, courseLabel } from "@/lib/labels";
 import { minutesLabel } from "@/lib/recipes";
@@ -30,13 +32,14 @@ import { GlassCard } from "@/ui/V5";
 
 const roleLabel: Record<IngredientRole, string> = localized({ MAIN: "주재료", SUB: "부재료", SEASONING: "양념", GARNISH: "고명", OPTIONAL: "선택" });
 
-export type CookSort = "best" | "missing" | "uses" | "expiring" | "time";
+export type CookSort = "best" | "missing" | "uses" | "expiring" | "time" | "country";
 export const COOK_SORTS: { key: CookSort; label: string }[] = [
   { key: "best", label: tk("만들 수 있는 순") },
   { key: "missing", label: tk("빠진 재료 적은 순") },
   { key: "uses", label: tk("가진 재료 많이 쓰는 순") },
   { key: "expiring", label: tk("곧 기한 재료 먼저") },
   { key: "time", label: tk("시간 짧은 순") },
+  { key: "country", label: tk("나라별") }, // 같은 재료 다른 나라
 ];
 const TIER_RANK = { READY: 0, ALMOST: 1, SHOPPING: 2 } as const;
 const byScore = (a: CookableRecipe, b: CookableRecipe) => b.score - a.score;
@@ -47,6 +50,7 @@ const COMPARE: Record<CookSort, (a: CookableRecipe, b: CookableRecipe) => number
   uses: (a, b) => b.counts.have + b.counts.substitute - (a.counts.have + a.counts.substitute) || byScore(a, b),
   expiring: (a, b) => b.usesExpiring.length - a.usesExpiring.length || byScore(a, b),
   time: (a, b) => a.recipe.minutes - b.recipe.minutes || byBest(a, b),
+  country: byBest,
 };
 /** 하나의 목록으로 합쳐 정렬(서버 응답 그대로, 계약 변경 없음). 같은 레시피가 두 묶음에 있으면 앞 것만. */
 export function sortCookable(data: CookableResult, sort: CookSort, adult: boolean): CookableRecipe[] {
@@ -126,6 +130,8 @@ export function CookNowResults({ data, adult, maxMissing }: { data: CookableResu
                 </View>
               ) : null}
             </>
+          ) : sort === "country" ? (
+            <ByCountry list={all} />
           ) : (
             <View style={{ gap: 10 }}>
               {all.slice(0, shown).map((c) => (
@@ -141,6 +147,31 @@ export function CookNowResults({ data, adult, maxMissing }: { data: CookableResu
 
       <HowWePicked />
     </View>
+  );
+}
+
+/** 같은 재료 다른 나라: 나라마다 묶어 비교한다. 잘 맞는 요리가 있는 나라부터, 나라마다 3개씩 */
+function ByCountry({ list }: { list: CookableRecipe[] }) {
+  const p = usePalette();
+  const [all, setAll] = useState<string[]>([]);
+  const groups = useMemo(() => {
+    const m = new Map<string, CookableRecipe[]>();
+    for (const c of list) m.set(c.recipe.country, [...(m.get(c.recipe.country) ?? []), c]);
+    return [...m];
+  }, [list]);
+  return (
+    <>
+      <Text variant="body" color={p.muted}>{t("같은 재료로 {n}개 나라 요리를 만들 수 있어요.", { n: groups.length })}</Text>
+      {groups.map(([code, xs]) => (
+        <View key={code} style={{ gap: 10 }}>
+          <Text variant="h2" accessibilityRole="header">
+            {flagEmoji(code)} {countryName[code] ?? t("기타")} <Text variant="h2" color={p.muted}>{xs.length}</Text>
+          </Text>
+          {(all.includes(code) ? xs : xs.slice(0, 3)).map((c) => <CookRow key={c.recipe.id} c={c} />)}
+          {xs.length > 3 && !all.includes(code) ? <SecondaryButton label={t("{n}개 더 보기", { n: xs.length - 3 })} onPress={() => setAll((v) => [...v, code])} /> : null}
+        </View>
+      ))}
+    </>
   );
 }
 
