@@ -101,6 +101,13 @@ export function HomeClient({ initial, puzzle }: { initial?: HomeFeed; puzzle?: P
         ))}
       </nav>
 
+      {/* 세계 레시피 지도(DESIGN §26) */}
+      <Link href="/map" className="sd-press mt-3 flex min-h-[72px] items-center gap-3 rounded-[20px] bg-[#0c4a57] px-5 py-3 text-white">
+        <span aria-hidden className="text-[28px]">🗺️</span>
+        <span className="min-w-0 flex-1"><b className="block text-[17px]">{t("세계 레시피 지도")}</b><span className="block text-[14px] text-white/90">{t("나라를 눌러 그 나라 요리를 만나요")}</span></span>
+        <span aria-hidden className="text-[22px]">›</span>
+      </Link>
+
       {/* 분류 원 줄 */}
       <div className="no-scrollbar -mx-5 mt-5 flex gap-1 overflow-x-auto px-4" role="group" aria-label={t("분류")}>
         <CatCircle label={t("전체")} Icon={GridIcon} selected={!cat} onClick={() => setCatKey(null)} />

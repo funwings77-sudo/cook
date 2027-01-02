@@ -13,10 +13,13 @@ import java.util.TreeSet;
 public final class PuzzleRules {
     private PuzzleRules() {}
 
-    public static final int CLUES = 6, OPTIONS = 6, MAX_WRONG = 3, HINT_COST = 15, WRONG_COST = 20, MIN_SCORE = 10;
+    public static final int CLUES = 6, OPTIONS = 6, MAX_WRONG = 3, HINT_COST = 15, WRONG_COST = 20, MIN_SCORE = 10, EASY_OPTIONS = 4;
 
     /** 처음 1개 + 더 본 수 + 틀린 수(틀리면 다음 재료가 저절로 열린다) */
-    public static int shown(int hints, int wrong) { return Math.min(CLUES, 1 + hints + wrong); }
+    public static int shown(int hints, int wrong) { return shown(hints, wrong, false); }
+    public static int shown(int hints, int wrong, boolean easy) { return Math.min(CLUES, start(easy) + hints + wrong); }
+    /** 처음 보여 주는 재료 수: 쉬운 버전은 2개 */
+    public static int start(boolean easy) { return easy ? 2 : 1; }
 
     /** 지금 맞히면 받는 점수: 더 볼 때마다 −15, 틀릴 때마다 −20, 맞히면 적어도 10 */
     public static int score(int hints, int wrong) { return Math.max(MIN_SCORE, 100 - HINT_COST * hints - WRONG_COST * wrong); }

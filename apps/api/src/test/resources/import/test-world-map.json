@@ -1,0 +1,6401 @@
+{
+ "format": 1,
+ "sources": [
+  {
+   "key": "DANMUNZ",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "danmunz/recipes",
+   "url": "https://github.com/danmunz/recipes",
+   "license": "퍼블릭 도메인(저작자 기증)",
+   "attribution": "Dan Munz — github.com/danmunz/recipes (퍼블릭 도메인 레시피를 솥담이 번역)"
+  },
+  {
+   "key": "WIKIBOOKS_PL",
+   "kind": "OPEN_LICENSE",
+   "name": "Wikibooks 「Książka kucharska」 (폴란드어 위키책)",
+   "url": "https://pl.wikibooks.org/wiki/Książka_kucharska",
+   "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+   "attribution": "폴란드어 위키책 「Książka kucharska」 기여자(pl.wikibooks.org), CC BY-SA 4.0 · Open Recipe Corpus(Airon)의 영어 번역본을 바탕으로 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "FORKRECIPE",
+   "kind": "OPEN_LICENSE",
+   "name": "ForkRecipe Open Recipe Dataset",
+   "url": "https://github.com/futurechef/forkrecipe-recipes",
+   "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+   "attribution": "ForkRecipe Open Recipe Dataset © 2026 FoodML 및 기여자, CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "JPYUDA",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "jpyuda/recipes",
+   "url": "https://github.com/jpyuda/recipes",
+   "license": "퍼블릭 도메인 — 출처 표기 의무는 없지만 표기해요",
+   "attribution": "jpyuda/recipes(GitHub) 레시피(퍼블릭 도메인)를 솥담이 한국어로 옮기고 정리함"
+  },
+  {
+   "key": "DANKNEY",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "dankney/recipes",
+   "url": "https://github.com/dankney/recipes",
+   "license": "CC0 1.0 — 출처 표기 의무는 없지만 표기해요",
+   "attribution": "dankney/recipes(GitHub) 레시피(CC0)를 솥담이 한국어로 옮기고 정리함"
+  },
+  {
+   "key": "ROMAINBELLANDE",
+   "kind": "OPEN_LICENSE",
+   "name": "romainbellande/recipes (프랑스 가정식)",
+   "url": "https://github.com/romainbellande/recipes",
+   "license": "CC BY 4.0",
+   "attribution": "Recipes contributors(github.com/romainbellande/recipes), CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "IMPORTMATTIE",
+   "kind": "OPEN_LICENSE",
+   "name": "importmattie/recipes",
+   "url": "https://github.com/importmattie/recipes",
+   "license": "CC BY 4.0",
+   "attribution": "Mattie(github.com/importmattie/recipes), CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "RDA_HANSIK",
+   "kind": "PUBLIC_DATA",
+   "name": "농촌진흥청 한식요리정보",
+   "url": "https://www.data.go.kr/data/15137355/fileData.do",
+   "license": "공공데이터 이용허락범위 제한 없음(출처 표시)",
+   "attribution": "농촌진흥청 「한식요리정보」, 공공데이터포털(data.go.kr/data/15137355)"
+  },
+  {
+   "key": "KFI",
+   "kind": "PUBLIC_DATA",
+   "name": "한식진흥원 한식 정밀레시피(밥류)",
+   "url": "https://www.data.go.kr/data/15142529/fileData.do",
+   "license": "공공누리 제1유형(출처표시)",
+   "attribution": "한식진흥원 「한식 정밀레시피(밥류)」, 공공데이터포털(data.go.kr/data/15142529) — 공공누리 제1유형"
+  },
+  {
+   "key": "MAFF",
+   "kind": "PUBLIC_DATA",
+   "name": "農林水産省 うちの郷土料理",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/index.html",
+   "license": "公共データ利用規約 第1.0版(PDL1.0) · 출처표시 · 가공 표시",
+   "attribution": "출처: 農林水産省「うちの郷土料理」(https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/)를 솥담이 한국어로 옮기고 정리(가공)함"
+  },
+  {
+   "key": "EAT",
+   "kind": "PUBLIC_DATA",
+   "name": "aT 공공급식 요리별 요리방법 및 1인당 제공량",
+   "url": "https://www.data.go.kr/data/15117929/fileData.do",
+   "license": "공공데이터 이용허락범위 제한 없음(출처 표시)",
+   "attribution": "한국농수산식품유통공사 학교급식전자조달시스템(eaT) 「공공급식 요리별 요리방법 및 1인당 제공량」, 공공데이터포털(data.go.kr/data/15117929)"
+  },
+  {
+   "key": "SOTDAM_SCHOOL",
+   "kind": "SOTDAM",
+   "name": "솥담 작성 레시피(급식 메뉴)",
+   "url": "https://www.data.go.kr/data/15117929/fileData.do",
+   "license": "레시피 본문: 솥담 작성 · 급식 팁: 공공데이터 이용허락범위 제한 없음",
+   "attribution": "레시피: 솥담 작성. 급식 팁·1인 제공량·열량: 한국농수산식품유통공사 학교급식전자조달시스템(eaT) 「공공급식 요리별 요리방법 및 1인당 제공량」, 공공데이터포털(data.go.kr/data/15117929)"
+  },
+  {
+   "key": "WIKIM",
+   "kind": "SOTDAM",
+   "name": "세계김치연구소 김치 레시피(사실 정보를 솥담이 다시 씀)",
+   "url": "https://www.data.go.kr/data/15035943/fileData.do",
+   "license": "목록: 공공데이터 이용허락범위 제한 없음 · 재료·분량·순서(사실)를 바탕으로 솥담이 문장을 새로 씀",
+   "attribution": "참고: 한국식품연구원 부설 세계김치연구소 「김치콘텐츠통합플랫폼 레시피 목록」(data.go.kr/data/15035943), wikim.re.kr — 사진·원문 문장은 쓰지 않음"
+  },
+  {
+   "key": "RDA",
+   "kind": "PUBLIC_DATA",
+   "name": "농촌진흥청 국립식량과학원 농식품 이달의 식재료",
+   "url": "https://www.data.go.kr/data/15168024/openapi.do",
+   "license": "공공데이터 이용허락범위 제한 없음(출처 표시)",
+   "attribution": "농촌진흥청 국립식량과학원 「농식품 이달의 식재료」 오픈API(레시피·사진), 공공데이터포털(data.go.kr/data/15168024)"
+  },
+  {
+   "key": "MAFRA",
+   "kind": "PUBLIC_DATA",
+   "name": "농림수산식품교육문화정보원 레시피 기본·재료·과정정보",
+   "url": "https://www.data.go.kr/data/15057205/openapi.do",
+   "license": "공공데이터 이용허락범위 제한 없음(출처 표시)",
+   "attribution": "농림수산식품교육문화정보원 「레시피 기본정보·재료정보·과정정보」 오픈API, 농식품 공공데이터 포털(data.mafra.go.kr) / 공공데이터포털(data.go.kr/data/15057205·15058981·15056535)"
+  },
+  {
+   "key": "USDA",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "USDA MyPlate Kitchen",
+   "url": "https://www.myplate.gov/myplate-kitchen/recipes",
+   "license": "미국 연방정부 저작물 — 퍼블릭 도메인(17 U.S.C. §105)",
+   "attribution": "미국 농무부(USDA) MyPlate Kitchen 레시피(myplate.gov, 2026-01 폐쇄 — Internet Archive 보관본)를 솥담이 한국어로 옮김. USDA가 솥담을 보증하지 않아요."
+  },
+  {
+   "key": "WIKIBOOKS",
+   "kind": "OPEN_LICENSE",
+   "name": "Wikibooks Cookbook",
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Table_of_Contents",
+   "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+   "attribution": "Wikibooks Cookbook 기여자(en.wikibooks.org), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "MAFF_TRAD",
+   "kind": "PUBLIC_DATA",
+   "name": "農林水産省 にっぽん伝統食図鑑",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/",
+   "license": "公共データ利用規約 第1.0版(PDL1.0) · 출처표시 · 가공 표시",
+   "attribution": "출처: 農林水産省「にっぽん伝統食図鑑」(https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/)를 솥담이 한국어로 옮기고 정리(가공)함. 농림수산성이 만든 것이 아니에요."
+  },
+  {
+   "key": "CJCB",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "Chinese-Japanese Cook Book (1914)",
+   "url": "https://archive.org/details/chinesejapanesec00boss_1",
+   "license": "퍼블릭 도메인(1914년 미국 출판, 저자 사망 후 보호기간 만료)",
+   "attribution": "Sara Bosse · Onoto Watanna 『Chinese-Japanese Cook Book』(Rand McNally, 1914) 일본 요리편, Internet Archive(University of Alberta Library 스캔)를 솥담이 한국어로 옮기고 정리함"
+  },
+  {
+   "key": "NHLBI",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "NHLBI Healthy Eating Recipes (Keep the Beat™)",
+   "url": "https://www.nhlbi.nih.gov/health/heart-healthy-living/healthy-foods/healthy-eating-recipes",
+   "license": "미국 연방정부 저작물 — 퍼블릭 도메인(17 U.S.C. §105) · 지정 출처 문구 표기",
+   "attribution": "Recipe courtesy of Keep the Beat™, National Heart, Lung, and Blood Institute. — 미 국립심장폐혈액연구소(NHLBI) 레시피를 솥담이 한국어로 옮김. NHLBI가 솥담을 보증하지 않아요."
+  },
+  {
+   "key": "BOSTON1910",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "The Boston Cooking-School Cook Book (1910)",
+   "url": "https://www.gutenberg.org/ebooks/65061",
+   "license": "퍼블릭 도메인(1910년 미국 출판, 저자 1915년 사망 — 보호기간 만료)",
+   "attribution": "Fannie Merritt Farmer 『The Boston Cooking-School Cook Book』(Little, Brown, 1910년판)을 솥담이 한국어로 옮기고 오늘의 계량·오븐 온도로 정리함"
+  },
+  {
+   "key": "HOWTOCOOK",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "HowToCook 程序员做饭指南",
+   "url": "https://github.com/Anduin2017/HowToCook",
+   "license": "퍼블릭 도메인(Unlicense) — 출처 표기 의무는 없지만 표기해요",
+   "attribution": "HowToCook(github.com/Anduin2017/HowToCook) 기여자들, The Unlicense — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "WIKIBOOKS_DE",
+   "kind": "OPEN_LICENSE",
+   "name": "Wikibooks Kochbuch (독일어)",
+   "url": "https://de.wikibooks.org/wiki/Kochbuch",
+   "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+   "attribution": "Wikibooks 「Kochbuch」 기여자(de.wikibooks.org), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "WIKIBOOKS_RU",
+   "kind": "OPEN_LICENSE",
+   "name": "Викиучебник «Кулинарная книга» (러시아어 위키책)",
+   "url": "https://ru.wikibooks.org/wiki/Категория:Русская_кухня",
+   "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+   "attribution": "러시아어 위키책 「Кулинарная книга」 기여자(ru.wikibooks.org), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "WIKIBOOKS_FR",
+   "kind": "OPEN_LICENSE",
+   "name": "Wikilivres « Livre de cuisine » (프랑스어)",
+   "url": "https://fr.wikibooks.org/wiki/Livre_de_cuisine",
+   "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+   "attribution": "Wikilivres 「Livre de cuisine」 기여자(fr.wikibooks.org), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "ALLIED1916",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "Allied Cookery (1916)",
+   "url": "https://www.gutenberg.org/ebooks/44947",
+   "license": "퍼블릭 도메인(1916년 미국 출판 — 보호기간 만료)",
+   "attribution": "Grace Clergue Harrison · Gertrude Clergue 『Allied Cookery』(G. P. Putnam's Sons, 1916), Project Gutenberg #44947 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "BEETON1861",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "Mrs Beeton's Book of Household Management (1861)",
+   "url": "https://www.gutenberg.org/ebooks/10136",
+   "license": "퍼블릭 도메인(1861년 영국 출판, 저자 1865년 사망 — 보호기간 만료)",
+   "attribution": "Isabella Beeton 『The Book of Household Management』(1861), Project Gutenberg #10136 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "HEYL1905",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "Hedwig Heyl, Volks-Kochbuch (1905)",
+   "url": "https://www.gutenberg.org/ebooks/13921",
+   "license": "퍼블릭 도메인(저자 1934년 사망 — 보호기간 만료)",
+   "attribution": "Hedwig Heyl 『Volks-Kochbuch』(1905), Project Gutenberg #13921 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "CALLEJA",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "La Mejor Cocinera (Calleja)",
+   "url": "https://www.gutenberg.org/ebooks/8870",
+   "license": "퍼블릭 도메인(Project Gutenberg #8870, 저자 사망 후 보호기간 만료)",
+   "attribution": "Saturnino Calleja 『La Mejor Cocinera. Recetas de cocina』, Project Gutenberg #8870 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "EUSKADI",
+   "kind": "PUBLIC_DATA",
+   "name": "Open Data Euskadi — Platos típicos de Euskadi",
+   "url": "https://datos.gob.es/en/catalogo/a16003011-platos-tipicos-de-euskadi",
+   "license": "CC BY 4.0 — 출처표시 · 가공 표시(바스크 자치정부 공공데이터)",
+   "attribution": "Gobierno Vasco – Open Data Euskadi «Platos típicos de Euskadi», CC BY 4.0 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "WIKIBOOKS_ES",
+   "kind": "OPEN_LICENSE",
+   "name": "Wikilibros 요리책(스페인어 Wikibooks)",
+   "url": "https://es.wikibooks.org/wiki/Artes_culinarias",
+   "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+   "attribution": "스페인어 Wikibooks(Wikilibros) 「Artes culinarias」 기여자들 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "WIKIBOOKS_TL",
+   "kind": "OPEN_LICENSE",
+   "name": "Wikibooks 'Pagluluto'(타갈로그어)",
+   "url": "https://tl.wikibooks.org/wiki/Pagluluto",
+   "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+   "attribution": "타갈로그어 Wikibooks 「Pagluluto」 기여자들 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "WIKIBOOKS_PT",
+   "kind": "OPEN_LICENSE",
+   "name": "Wikilivros 'Livro de receitas'(포르투갈어 Wikibooks)",
+   "url": "https://pt.wikibooks.org/wiki/Livro_de_receitas",
+   "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+   "attribution": "포르투갈어 Wikibooks(Wikilivros) 「Livro de receitas」 기여자들 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "MANILA1919",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "The Manila Cook Book (1919)",
+   "url": "https://archive.org/details/cu31924059639215",
+   "license": "퍼블릭 도메인(1919년 출간, 저작권 만료)",
+   "attribution": "Union Church of Manila 여성회 엮음 『The Manila Cook Book』 3판(1919) — Internet Archive 스캔 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "COZINHEIRO_NACIONAL",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "Cozinheiro Nacional (19세기 브라질 요리책)",
+   "url": "https://archive.org/details/cozinheiro-nacional",
+   "license": "퍼블릭 도메인(19세기 출간, 저작권 만료)",
+   "attribution": "『Cozinheiro Nacional』(Livraria Garnier, 19세기 후반, 저자 미상) — Internet Archive 스캔 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "SOUTHWORTH1906",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "One Hundred & One Mexican Dishes (1906)",
+   "url": "https://www.gutenberg.org/ebooks/68235",
+   "license": "퍼블릭 도메인(1906년 미국 출간, 저작권 만료)",
+   "attribution": "May E. Southworth 『One Hundred & One Mexican Dishes』(1906) — Project Gutenberg 전자책 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "USDA_SNAPED",
+   "kind": "PUBLIC_DATA",
+   "name": "USDA SNAP-Ed · MyPlate Kitchen",
+   "url": "https://snaped.fns.usda.gov/resources/recipes-and-menus/healthy-thrifty-holiday-menus/cinco-de-mayo",
+   "license": "퍼블릭 도메인(미국 연방정부 저작물)",
+   "attribution": "미국 농무부(USDA) SNAP-Ed / MyPlate Kitchen — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "SP_AGRICULTURA",
+   "kind": "OPEN_LICENSE",
+   "name": "상파울루주 농업공급부 'Secretaria Na Cozinha'",
+   "url": "https://commons.wikimedia.org/wiki/File:Secretaria_Na_Cozinha-_Feijoada_leve.webm",
+   "license": "CC BY 3.0 — 출처를 밝히면 누구나 고쳐 쓰고 상업적으로 쓸 수 있어요",
+   "attribution": "Secretaria de Agricultura e Abastecimento do Estado de São Paulo 「Secretaria Na Cozinha」 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "BASED_COOKING",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "based.cooking",
+   "url": "https://based.cooking/",
+   "license": "퍼블릭 도메인(Unlicense)",
+   "attribution": "based.cooking 기여자들(퍼블릭 도메인) — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "TURABI1864",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "Turabi Efendi, Turkish Cookery Book (1864)",
+   "url": "https://wellcomecollection.org/works/adw7e3d5",
+   "license": "퍼블릭 도메인(Public Domain Mark 1.0) — 누구나 자유롭게 쓸 수 있어요",
+   "attribution": "Turabi Efendi, 『Turkish Cookery Book』(런던, 1864), Wellcome Collection 소장 스캔본(퍼블릭 도메인) — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "WIKIBOOKS_ZH",
+   "kind": "OPEN_LICENSE",
+   "name": "維基教科書 食譜(Wikibooks 중국어판)",
+   "url": "https://zh.wikibooks.org/wiki/食譜",
+   "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+   "attribution": "維基教科書(zh.wikibooks.org) 食譜 기여자들, CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "TW_HAKKA_OGDL",
+   "kind": "PUBLIC_DATA",
+   "name": "대만 客家委員會 하카 창작·경전 요리 레시피",
+   "url": "https://data.gov.tw/dataset/147690",
+   "license": "대만 정부데이터개방 이용약관 제1판(政府資料開放授權條款 第1版, OGDL-Taiwan 1.0) — 상업 이용·수정 허용, 출처 표기 필수",
+   "attribution": "資料來源：客家委員會「客家創意菜色及經典菜餚食譜」，政府資料開放平臺(https://data.gov.tw/dataset/147690)，依政府資料開放授權條款第1版提供 — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "BASED",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "based.cooking",
+   "url": "https://based.cooking/",
+   "license": "퍼블릭 도메인(Unlicense)",
+   "attribution": "based.cooking 기여자 — github.com/lukesmithxyz/based.cooking — 솥담이 한국어로 옮기고 정리함(가공)"
+  },
+  {
+   "key": "TACOFANCY",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "tacofancy",
+   "url": "https://github.com/sinker/tacofancy",
+   "license": "퍼블릭 도메인(Unlicense) — 출처 표기 의무는 없지만 표기해요",
+   "attribution": "tacofancy 기여자들의 레시피(퍼블릭 도메인, Unlicense)를 솥담이 한국어로 옮기고 정리함."
+  },
+  {
+   "key": "PUBLICDOMAINRECIPES",
+   "kind": "PUBLIC_DOMAIN",
+   "name": "Public Domain Recipes",
+   "url": "https://github.com/ronaldl29/public-domain-recipes",
+   "license": "퍼블릭 도메인(Unlicense) — 출처 표기 의무는 없지만 표기해요",
+   "attribution": "Public Domain Recipes 기여자들의 레시피(퍼블릭 도메인, Unlicense)를 솥담이 한국어로 옮기고 정리함."
+  },
+  {
+   "key": "MAFF_AFF",
+   "kind": "PUBLIC_DATA",
+   "name": "農林水産省 広報誌 aff(あふ)",
+   "url": "https://www.maff.go.jp/j/pr/aff/",
+   "license": "公共データ利用規約 第1.0版(PDL1.0) · 출처표시 · 가공 표시",
+   "attribution": "출처: 農林水産省 広報誌「aff(あふ)」(https://www.maff.go.jp/j/pr/aff/)를 솥담이 한국어로 옮기고 정리(가공)함. 농림수산성이 만든 것이 아니에요."
+  },
+  {
+   "key": "UK_FSA",
+   "kind": "OPEN_LICENSE",
+   "name": "UK Food Standards Agency",
+   "url": "https://www.food.gov.uk/",
+   "license": "Open Government Licence v3.0",
+   "attribution": "Contains public sector information licensed under the Open Government Licence v3.0 — 영국 식품기준청(food.gov.uk) 레시피를 솥담이 한국어로 옮기고 정리함."
+  },
+  {
+   "key": "MFDS",
+   "kind": "PUBLIC_DATA",
+   "name": "식품의약품안전처 조리식품의 레시피 DB",
+   "url": "https://www.data.go.kr/data/15060073/openapi.do",
+   "license": "공공데이터 이용허락범위 제한 없음(출처 표시)",
+   "attribution": "식품의약품안전처 「조리식품의 레시피 DB」(COOKRCP01), 식품안전나라 / 공공데이터포털(data.go.kr/data/15060073)"
+  },
+  {
+   "key": "UNITOOLS",
+   "kind": "OPEN_LICENSE",
+   "name": "UniTools World Recipes",
+   "url": "https://theunitools.com/en/data",
+   "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+   "attribution": "UniTools(theunitools.com) 「World Recipes」 2.0.0, CC BY-SA 4.0 (https://zenodo.org/records/22969098) — 솥담이 한국어로 옮기고 정리함(가공)"
+  }
+ ],
+ "summary": {
+  "MFDS": {
+   "input": 1156,
+   "kept": 1144,
+   "droppedDuplicates": 7,
+   "skipped": {
+    "NO_INGREDIENTS": 4,
+    "NO_STEPS": 1
+   }
+  },
+  "BASED": {
+   "input": 439,
+   "kept": 430,
+   "droppedDuplicates": 0,
+   "skipped": {
+    "TRANSLATOR_SKIP": 9
+   }
+  },
+  "DANMUNZ": {
+   "input": 14,
+   "kept": 7,
+   "droppedDuplicates": 0,
+   "skipped": {
+    "TRANSLATOR_SKIP": 7
+   }
+  },
+  "KFI": {
+   "input": 30,
+   "kept": 30,
+   "droppedDuplicates": 0,
+   "skipped": {}
+  },
+  "EAT": {
+   "input": 64,
+   "kept": 64,
+   "droppedDuplicates": 0,
+   "skipped": {}
+  },
+  "SOTDAM_SCHOOL": {
+   "input": 46,
+   "kept": 46,
+   "droppedDuplicates": 0,
+   "skipped": {}
+  },
+  "WIKIM": {
+   "input": 116,
+   "kept": 111,
+   "droppedDuplicates": 0,
+   "skipped": {
+    "NO_FACTS": 5
+   }
+  },
+  "MAFF": {
+   "input": 1365,
+   "kept": 513,
+   "droppedDuplicates": 0,
+   "skipped": {
+    "THIRD_PARTY_RIGHTS": 836
+   }
+  },
+  "RDA": {
+   "input": 617,
+   "kept": 607,
+   "droppedDuplicates": 10,
+   "skipped": {}
+  },
+  "MAFF_TRAD": {
+   "input": 54,
+   "kept": 46,
+   "droppedDuplicates": 0,
+   "skipped": {
+    "THIRD_PARTY_RIGHTS": 8
+   }
+  },
+  "CJCB": {
+   "input": 31,
+   "kept": 31,
+   "droppedDuplicates": 0,
+   "skipped": {}
+  },
+  "NHLBI": {
+   "input": 40,
+   "kept": 40,
+   "droppedDuplicates": 0,
+   "skipped": {}
+  },
+  "BOSTON1910": {
+   "input": 64,
+   "kept": 64,
+   "droppedDuplicates": 0,
+   "skipped": {}
+  },
+  "MAFRA": {
+   "input": 537,
+   "kept": 485,
+   "droppedDuplicates": 52,
+   "skipped": {}
+  },
+  "USDA": {
+   "input": 1082,
+   "kept": 189,
+   "droppedDuplicates": 3,
+   "skipped": {
+    "NON_FEDERAL_SOURCE": 890
+   }
+  },
+  "WIKIBOOKS": {
+   "input": 3066,
+   "kept": 3013,
+   "droppedDuplicates": 27,
+   "skipped": {
+    "TRANSLATOR_SKIP": 62
+   }
+  },
+  "UNITOOLS": {
+   "input": 501,
+   "kept": 328,
+   "droppedDuplicates": 159,
+   "skipped": {
+    "FOOD_SAFETY": 14
+   }
+  },
+  "WIKIBOOKS_PL": {
+   "input": 806,
+   "kept": 684,
+   "droppedDuplicates": 0,
+   "skipped": {
+    "ALCOHOL": 26,
+    "DUPLICATE": 4,
+    "RAW_FISH": 5,
+    "UNSAFE_STORAGE": 10,
+    "RAW_MEAT": 1,
+    "RAW_EGG": 17,
+    "WILD_MUSHROOM": 3,
+    "TOXIC_MUSHROOM": 2,
+    "WILD_BERRY": 1,
+    "INCOMPLETE": 39,
+    "UNSAFE_METHOD": 1,
+    "RAW": 1,
+    "UNDERCOOKED": 4,
+    "TOXIC": 6,
+    "REGULATION": 1,
+    "STORAGE": 1
+   }
+  },
+  "FORKRECIPE": {
+   "input": 575,
+   "kept": 251,
+   "droppedDuplicates": 0,
+   "skipped": {
+    "RATIO_ONLY": 286,
+    "ALCOHOL": 4,
+    "DUPLICATE": 7,
+    "UNSAFE_STORAGE": 9,
+    "INCOMPLETE": 2,
+    "STORAGE": 6,
+    "TOXIC": 1,
+    "RAW": 1,
+    "UNDERCOOKED": 5,
+    "RAW_EGG": 2,
+    "RAW_FISH": 1
+   }
+  },
+  "ROMAINBELLANDE": {
+   "input": 37,
+   "kept": 36,
+   "droppedDuplicates": 0,
+   "skipped": {
+    "UNDERCOOKED": 1
+   }
+  },
+  "IMPORTMATTIE": {
+   "input": 2,
+   "kept": 2,
+   "droppedDuplicates": 0,
+   "skipped": {}
+  },
+  "RDA_HANSIK": {
+   "input": 22,
+   "kept": 3,
+   "droppedDuplicates": 0,
+   "skipped": {
+    "DUPLICATE": 1,
+    "INCOMPLETE": 18
+   }
+  },
+  "JPYUDA": {
+   "input": 6,
+   "kept": 6,
+   "droppedDuplicates": 0,
+   "skipped": {}
+  },
+  "DANKNEY": {
+   "input": 2,
+   "kept": 1,
+   "droppedDuplicates": 0,
+   "skipped": {
+    "INCOMPLETE": 1
+   }
+  }
+ },
+ "dropped": [
+  {
+   "id": "KR-MFDS-00221",
+   "keptId": "KR-MFDS-00775",
+   "title": "구운주먹밥"
+  },
+  {
+   "id": "KR-MFDS-00774",
+   "keptId": "KR-MFDS-00224",
+   "title": "봄주먹밥"
+  },
+  {
+   "id": "KR-MFDS-00776",
+   "keptId": "KR-MFDS-00225",
+   "title": "깻잎장아찌롤"
+  },
+  {
+   "id": "KR-MFDS-00919",
+   "keptId": "KR-MFDS-00788",
+   "title": "버섯 리조또"
+  },
+  {
+   "id": "KR-MFDS-01034",
+   "keptId": "KR-MFDS-00807",
+   "title": "가지볶음"
+  },
+  {
+   "id": "KR-MFDS-01058",
+   "keptId": "KR-MFDS-00747",
+   "title": "자색고구마 호떡"
+  },
+  {
+   "id": "KR-MFDS-02957",
+   "keptId": "KR-MFDS-03064",
+   "title": "바지락 맑은국"
+  }
+ ],
+ "skipped": [
+  {
+   "id": "KR-MFDS-00691",
+   "reason": "NO_INGREDIENTS"
+  },
+  {
+   "id": "KR-MFDS-00692",
+   "reason": "NO_INGREDIENTS"
+  },
+  {
+   "id": "KR-MFDS-00799",
+   "reason": "NO_INGREDIENTS"
+  },
+  {
+   "id": "KR-MFDS-00831",
+   "reason": "NO_INGREDIENTS"
+  },
+  {
+   "id": "KR-MFDS-02980",
+   "reason": "NO_STEPS"
+  },
+  {
+   "id": "WD-BASED-cheese",
+   "reason": "TRANSLATOR_SKIP:원문에 만드는 순서가 없고 재료(도구 포함) 목록만 있어요"
+  },
+  {
+   "id": "WD-BASED-cream-cheese",
+   "reason": "TRANSLATOR_SKIP:원문에 만드는 순서가 없고 재료(도구 포함) 목록만 있어요"
+  },
+  {
+   "id": "WD-BASED-modern-borscht",
+   "reason": "TRANSLATOR_SKIP:원문에 조리 단계가 없어 번역할 수 없음"
+  },
+  {
+   "id": "WD-BASED-no-knead-bread",
+   "reason": "TRANSLATOR_SKIP:원문에 조리 단계가 없어 번역할 수 없음"
+  },
+  {
+   "id": "WD-BASED-peat-carrot-salad",
+   "reason": "TRANSLATOR_SKIP:원문에 조리 단계가 없어 번역할 수 없음"
+  },
+  {
+   "id": "WD-BASED-pretzels",
+   "reason": "TRANSLATOR_SKIP:양잿물(수산화나트륨) 용액에 담그는 과정이 있어 가정·어린이용으로 위험함"
+  },
+  {
+   "id": "WD-BASED-ricotta",
+   "reason": "TRANSLATOR_SKIP:원문에 조리 단계가 없어 번역할 수 없음"
+  },
+  {
+   "id": "WD-BASED-simple-pasta-cream-sauce",
+   "reason": "TRANSLATOR_SKIP:원문에 조리 단계가 없어 번역할 수 없음"
+  },
+  {
+   "id": "WD-BASED-steak-tartare",
+   "reason": "TRANSLATOR_SKIP:날 소고기와 날달걀노른자를 익히지 않고 먹는 요리라 어린이·가족용으로 안전하지 않음"
+  },
+  {
+   "id": "WD-DANMUNZ-corn-leek-parmesan-fritters",
+   "reason": "TRANSLATOR_SKIP:원문에 조리 단계가 없어 번역할 수 없음"
+  },
+  {
+   "id": "WD-DANMUNZ-oven-roasted-potatoes",
+   "reason": "TRANSLATOR_SKIP:원문에 조리 단계가 없어 번역할 수 없음"
+  },
+  {
+   "id": "WD-DANMUNZ-peach-almond-galette",
+   "reason": "TRANSLATOR_SKIP:원문에 조리 단계가 없어 번역할 수 없음"
+  },
+  {
+   "id": "WD-DANMUNZ-perfect-chicken-pot-pie",
+   "reason": "TRANSLATOR_SKIP:원문에 조리 단계가 없어 번역할 수 없음"
+  },
+  {
+   "id": "WD-DANMUNZ-saturday-morning-french-toast",
+   "reason": "TRANSLATOR_SKIP:원문에 실제 조리 단계 없이 굽기 요령만 있어 번역할 수 없음"
+  },
+  {
+   "id": "WD-DANMUNZ-sichuan_chili_oil",
+   "reason": "TRANSLATOR_SKIP:원문에 조리 단계가 없어 번역할 수 없음"
+  },
+  {
+   "id": "WD-DANMUNZ-sunday-steak-chili",
+   "reason": "TRANSLATOR_SKIP:원문에 조리 단계가 없어 번역할 수 없음"
+  },
+  {
+   "id": "DOC-LATAM-PH-mx-albondigas",
+   "reason": "THIRD_PARTY_RIGHTS:저자 사망 연도 미확인"
+  },
+  {
+   "id": "DOC-LATAM-PH-mx-chiles-rellenos",
+   "reason": "THIRD_PARTY_RIGHTS:저자 사망 연도 미확인"
+  },
+  {
+   "id": "DOC-LATAM-PH-mx-enchiladas-domestico",
+   "reason": "THIRD_PARTY_RIGHTS:저자 사망 연도 미확인"
+  },
+  {
+   "id": "DOC-LATAM-PH-mx-hot-tamal",
+   "reason": "THIRD_PARTY_RIGHTS:저자 사망 연도 미확인"
+  },
+  {
+   "id": "DOC-LATAM-PH-mx-mole-de-guajolote",
+   "reason": "THIRD_PARTY_RIGHTS:저자 사망 연도 미확인"
+  },
+  {
+   "id": "JP-MAFF-28_10_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_11_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_12_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-28_14_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_15_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_16_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_17_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_18_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_19_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-28_1_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_20_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_22_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_23_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_24_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_25_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_26_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_27_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_28_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_29_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-28_2_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_30_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_4_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_5_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_7_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_8_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-28_9_iwate",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-29_10_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_11_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_12_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_13_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_14_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_15_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_16_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_17_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_19_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_1_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_20_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_21_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_22_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_23_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_24_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_25_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_26_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_27_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_28_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_2_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_3_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_4_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_5_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_6_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_7_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_8_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-29_9_akita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-30_11_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_12_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_14_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_15_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_16_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_17_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_19_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_1_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_21_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_22_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_23_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-30_24_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_25_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_26_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_27_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_28_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_29_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_2_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_30_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_3_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_4_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_5_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_7_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_8_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-30_9_fukushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-31_10_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-31_11_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-31_12_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-31_13_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-31_14_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-31_15_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-31_16_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-31_17_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-31_18_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-31_19_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-31_1_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-31_20_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-31_21_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-31_22_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-31_24_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-31_25_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-31_27_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-31_28_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-31_2_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-31_30_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-31_3_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-31_4_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-31_5_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-31_7_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-31_9_tochigi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-32_11_gunma",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-32_22_gunma",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-32_26_gunma",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-32_27_gunma",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-33_10_saitama",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-33_11_saitama",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-33_14_saitama",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-33_15_saitama",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-33_19_saitama",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-33_1_saitama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-33_20_saitama",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-33_24_saitama",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-33_25_saitama",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-33_26_saitama",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-33_27_saitama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-33_28_saitama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-33_2_saitama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-33_4_saitama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-33_5_saitama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-33_6_saitama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-33_7_saitama",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-33_8_saitama",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-33_9_saitama",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-34_10_tokyo",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-34_11_tokyo",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-34_12_tokyo",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-34_16_tokyo",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-34_17_tokyo",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-34_18_tokyo",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-34_19_tokyo",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-34_1_tokyo",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-34_21_tokyo",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-34_23_tokyo",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-34_25_tokyo",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-34_26_tokyo",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-34_27_tokyo",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-34_28_tokyo",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-34_5_tokyo",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-34_6_tokyo",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-34_7_tokyo",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-34_8_tokyo",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-35_12_kanagawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-35_13_kanagawa",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-35_15_kanagawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-35_16_kanagawa",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-35_17_kanagawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-35_1_kanagawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-35_21_kanagawa",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-35_22_kanagawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-35_2_kanagawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-35_3_kanagawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-36_10_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_11_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_12_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_13_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_14_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_15_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_16_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_17_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_18_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_19_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-36_1_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_20_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_21_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_22_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_23_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_24_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_25_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_26_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_27_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-36_28_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_2_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_4_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_5_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_6_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_7_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_8_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-36_9_shizuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-37_10_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-37_13_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-37_14_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-37_15_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-37_16_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-37_19_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-37_1_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-37_20_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-37_21_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-37_22_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-37_23_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-37_24_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-37_25_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-37_26_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-37_29_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-37_30_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-37_3_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-37_4_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-37_6_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-37_7_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-37_8_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-37_9_toyama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-38_28_gifu",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-39_10_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-39_11_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-39_12_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-39_13_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-39_14_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-39_16_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-39_17_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-39_18_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-39_19_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-39_1_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-39_21_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-39_23_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-39_24_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-39_25_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-39_26_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-39_27_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-39_29_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-39_2_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-39_3_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-39_4_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-39_5_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-39_6_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-39_7_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-39_8_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-39_9_osaka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-40_14_hyogo",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-40_18_hyogo",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-41_11_okayama",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-41_17_okayama",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-41_20_okayama",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-41_9_okayama",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-42_10_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-42_11_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-42_12_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-42_13_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-42_15_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-42_16_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-42_17_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-42_18_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-42_19_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-42_20_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-42_21_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-42_22_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-42_24_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-42_25_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-42_26_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-42_29_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-42_3_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-42_4_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-42_6_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-42_8_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-42_9_hiroshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-43_15_yamaguchi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-43_16_yamaguchi",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-43_18_yamaguchi",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-43_1_yamaguchi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-43_27_yamaguchi",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-43_29_yamaguchi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-43_2_yamaguchi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-43_30_yamaguchi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-43_3_yamaguchi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_10_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_11_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_12_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_13_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_14_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_15_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-44_16_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_17_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_19_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-44_1_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-44_20_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-44_22_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_23_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_24_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_25_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_26_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_27_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_28_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-44_29_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_2_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-44_30_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_3_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-44_4_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_5_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_6_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_7_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_8_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-44_9_tokushima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-45_10_saga",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-45_11_saga",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-45_12_saga",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-45_14_saga",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-45_15_saga",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-45_16_saga",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-45_17_saga",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-45_22_saga",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-45_23_saga",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-45_24_saga",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-45_2_saga",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-45_3_saga",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-45_4_saga",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-45_5_saga",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-45_6_saga",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-45_8_saga",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-45_9_saga",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-46_12_nagasaki",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-46_16_nagasaki",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-46_17_nagasaki",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-46_18_nagasaki",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-46_23_nagasaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-46_24_nagasaki",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-46_26_nagasaki",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-46_29_nagasaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-46_4_nagasaki",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-46_7_nagasaki",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-46_8_nagasaki",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-47_10_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_11_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_12_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_13_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_14_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_15_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_16_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_17_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_18_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_19_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_1_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_20_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_21_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_22_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_23_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_24_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_25_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_26_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_27_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_28_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_29_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_2_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_30_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_3_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_4_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_5_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_6_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_7_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_8_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-47_9_okinawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-aburafu_don_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-aburagezushi_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-aburazomen_kagoshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-abute_kamo_fukuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-agonokoumani_shimane",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-ahodaki_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-aimaze_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-aimaze_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ajinomaruzushi_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-akado_zuke_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-akagaigarammushi_shimane",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-akakabu_zuke_niigata",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-akamochi_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ama_nattou_no_osekihan_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-amimeshi_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-anbin_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ankounotomozu_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-arame_maki_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-arametorakkaseinonitsuke_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-aso_takana_zuke_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-asuka_nabe_nara",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-atamaryori_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-atsuage_nitano_fukui",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-awabino_nigai_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-ayu_zushi_nara",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-azuki_houtou_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-bakke_miso_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-baniku_soba_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-barappa_manjyuu_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-barazushi_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-basashi_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-bekanabe_ishikawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-bekomochi_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-bokkake_fukui",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-botecha_ehime",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-bouri_wakayama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-buridaikon_ishikawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-butaae_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-butadon_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-butahoneyasai_kagoshima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-butamiso_kagoshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-chagayu_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-chameshi_fukui",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-chatenoaemono_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-chatsu_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-chikin_nanban_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-chikko_toufu_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-chouju_namasu_fukui",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-dagojiru_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-daikonzushi_ishikawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-dangojiru_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-dashi_yamagata",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-decchi_youkan_fukui",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-dengara_nara",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-dojonokenchinjiru_shimane",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-dongarajiru_yamagata",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-donko_jiru_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ebibochi_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ebiimotobodaranotaitan_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ebisu_ishikawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-fukano_yu_zarashi_ehime",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-fuki_dawara_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-fukinonitsuke_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-fukinotomiso_shimane",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-funamiso_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-funo_karashi_ae_fukui",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-furofukidaikon_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-furofukidaikon_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-furu_takuan_no_nimono_fukui",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-fusube_mochi_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-futatabi_dango_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-futomaki_zushi_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-fuukashi_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-gane_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ganeage_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ganjiru_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-garagara_oroshi_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-garigarinamasu_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-gimburozushi_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-goae_tottori",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-gohei_mochi_nagano",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-goheimochi_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-gojiru_fukui",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-gojiru_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-goma_gohan_aomori",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-goma_toufu_wakayama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-gomadashi_oita",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-gomokuinarizushi_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-gonpachi_no_abura_itame_wakayama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-gonza_fukui",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-haba_zouni_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-hachikutoendononimono_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-hakozushi_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-hamagurigohan_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-hamana_miso_fukui",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-hamonoyakimono_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-han_goroshi_nagano",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-haninnikunonuta_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-happa_zushi_fukui",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-harako_meshi_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-hasumushi_ishikawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-hatahatanoyuage_yamagata",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-hatto_jiru_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-hazetsukudani_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-hebomeshi_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-hegisoba_niigata_niigata",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-heshiko_fukui",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-heshiko_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-heso_daikon_no_nishime_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-hie_zushii_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-hino_kabura_zuke_ehime",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-hitashi_mame_nagano",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-hiyashi_shiru_miso_zitate_niigata",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-hiyashiru_yamagata",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-hocho_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-hone_kajiri_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-hoshi_kabocha_no_egomaae_nagano",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-hoshiimo_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-houba_maki_nagano",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-houraku_yaki_ehime",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-houtou_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-hoyano_sunomono_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-hyugadon_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ibara_mochi_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ichijiku_no_kanroni_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-igamanju_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-igamino_nitsuke_wakayama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-igisu_dofu_ehime",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-igoneri_niigata",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ika_menchi_aomori",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-ikameshi_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ikinari_dango_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-ikuranoshoyuzuke_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-imo_namasu_nagano",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-imoberaazuki_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-imogaranoitameniimogaranogomokuni_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-imomiso_niigata",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-imomochi_wakayama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-imonokukinoitameni_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-imotaki_ehime",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-inagono_tsuku_dani_nagano",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-inari_zushi_aomori",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-inobuta_nabe_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-inoko_mochi_wakayama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-iriko_mochi_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-irogohan_nara",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-isazanotamagotoji_ishikawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-iseudon_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ishigakimochi_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ishikarinabe_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ishirunabe_ishikawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-ita_wakame_tottori",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-itadori_no_nimono_nara",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-itadorinoaburaitame_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-itimonji_no_guruguru_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-iwanano_shioyaki_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-iwashi_zushi_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-iwashino_dango_jiru_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-iwashino_unohana_zuke_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-iwashinounohanazuke_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-izumiya_ehime",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-izushi_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-izushi_niitaga",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-jagaimo_to_hijiki_no_nimono_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-jakoten_ehime",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-jibuni_ishikawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-jidori_no_miso_koro_bakashi_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-jingisukan_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-jiriyaki_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-jojokiri_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-jurokusasagenogomamisoae_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-jyabara_daikon_no_nimono_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-jyuubako_iri_bota_mochi_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-kabochanoitokoni_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kaburazushi_ishikawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-kaisou_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kaisoyose_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kaki_maburi_wakayama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kaki_mochi_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kaki_namasu_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kaki_namasu_nara",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kakimawashi_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kakimaze_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kakinoha_zushi_wakayama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kamonasunodengaku_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kanimaki_jiru_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kanzuke_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kappo_dori_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kara_namasu_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-karaimogohan_kagoshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-karakaini_yamagata",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-karashi_renkon_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-karimorinokasuzuke_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kashamochi_kagoshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kashikiri_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kashiwa_mochi_fukui",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kashiwa_no_sukiyaki_nara",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-kashiwanohikizuri_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kasubenonitsuke_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-kasuyose_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-katsudon_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-katuonotataki_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-keihan_kagoshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kenchan_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kensan_yaki_niigata",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kibimochi_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kibinagonohokaburi_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kigosho_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kiinaiokowa_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kinzanji_miso_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kinzanji_miso_wakayama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kirasumameshi_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kirazumochi_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kirizai_niigata",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kishazu_iri_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kishimen_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kishizu_ishikawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-kobumaki_fukui",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kobumaki_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kobuzushi_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-koikoku_nagano",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-koinoitozukuri_shimane",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-koinokaraage_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-kokera_sushi_wakayama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kokera_zushi_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-komodofu_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-konchin_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kone_tsuke_nagano",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-koneri_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kono_shirono_sugata_zushi_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-koppa_mochi_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-korogaki_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-korokakinamasu_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-koshimeshi_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kounago_no_kugini_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kousyuu_koume_zuke_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-kujaku_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kujira_jiru_niigata",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kujirajiru_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kujiramochi_yamagata",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-kujirano_tare_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kukitachihoshinonimono_yamagata",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-kurenonimono_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kurigohan_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kurodaseritohorensonoohitashi_shimane",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-kuromameni_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kushiasari_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kuzu_mochi_nara",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-kyuritokawaebinonimono_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-kyuuri_no_hiyajiru_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-makigaki_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-manbou_sumiso_ae_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-manganzitougarashitojakonotaitan_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-masunoankake_yamagata",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-matsumaezuke_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-matsutakegohan_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-maze_meshi_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-memaki_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-meno_mochi_arare_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-mettajiru_ishikawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-mibunanokarashiae_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-migaki_nishin_no_kouji_zuke_niigata",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-mikan_mochi_wakayama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-miki_kagoshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-mimi_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-minazuki_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-misodengaku_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-misonikomiudon_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-misooden_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-mitama_ishikawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-mitsumenobotamochi_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-mizuikanomadajiru_kagoshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-morokozushi_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-mosojiru_yamagata",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-mossozushi_oita",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-muroranyakitori_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-myouga_no_hayaki_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-nadoufu_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-naisho_meshi_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-nama_bushi_to_negi_no_nimono_nara",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-nama_yuba_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-namerou_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-nameta_gareino_nitsuke_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-nanatoko_zushi_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-nankan_ageno_maki_zushi_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-naraae_nara",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-nare_zushi_wakayama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-nasunoorandani_ishikawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-nasusoumen_ishikawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-nattomochi_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-negitosatsumaimononuta_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-nerikuri_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-niai_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-nigui_fukuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-nikudofu_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-nimiso_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-nina_niigata",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-nishin_sushi_fukui",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-nishinnasu_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-nishinsoba_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-nishinzuke_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-niwatorijiru_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-noppe_niigata",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-noppei_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-nousaba_fukuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-nozawana_zuke_nagano",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-nutaimo_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-obaku_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-obiten_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ogurarenkon_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ohagi_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ohantoohankayaku_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-okahijikinokarashiae_yamagata",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-okaisan_wakayama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-okatazushi_oita",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-okuzu_kake_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-onimanju_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-oquto_fukuoka",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-oroshi_soba_fukui",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-oshaka_kogori_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-oshibori_udon_nagano",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-oshimon_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-oshizushi_ishikawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-otsubo_fukui",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ozara_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-paitayaki_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-papaiyazuke_kagoshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-pinattsumiso_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-rakkasei_miso_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-rakkasei_no_nimame_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ramen_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-renkonno_suri_nagashi_jiru_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-renkonnokinpira_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-renkonnonimono_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ruibe_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ryukyu_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-ryukyunosunomono_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sabanosugatazushi_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sabazushi_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sakana_no_jifu_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sakana_no_tataki_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sakana_zushi_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sakemanju_oita",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-sakeno_kasuni_nagano",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sakeno_yakizuke_niigata",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sakenochanchanyaki_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-sakezushi_kagoshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sanga_yaki_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sangon_kagoshima",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-sanma_meshi_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sanma_no_kigaki_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sanma_zushi_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sanmano_surimi_shiru_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sanshonohanotsukudani_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sasa_dango_niigata",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sasa_zushi_nagano",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sasa_zushi_niigata",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-satsuma_ehime",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-satsumasumoji_kagoshima",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sawaranokobujime_ishikawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-seguro_iwashi_no_gomazuke_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-seidano_tamaji_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-seigaku_mochi_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-seige_fukui",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sekihan_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sekka_jiru_ehime",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-semmaizuke_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sendai_hakusai_no_tsuke_mono_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sendai_zouni_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-senzanki_ehime",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-serino_yogoshi_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-setakano_takana_zuke_fukuoka",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-shakuno_tenpura_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-shibazuke_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-shimi_daikon_no_otaue_no_nimono_nagano",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-shimikonnyaku_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-shimotukare_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-shiobikisushi_yamagata",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-shiozuke_takenoko_no_tenpura_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-shiromisonozoni_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-shishamonokanroni_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-shiso_maki_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-shouga_meshi_wakayama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-shouga_misooden_aomori",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-shouyu_meshi_ehime",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-shouyu_nomi_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-shouyu_okowa_niigata",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sioika_no_sunomono_nagano",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-soboronatto_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-somage_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sorakitamochi_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sudarebunogomazuae_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-suizen_ishikawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-suko_fukui",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sumi_tsukare_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-sumisosomen_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-suno_shui_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-tachinomisoshiru_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-tachiuo_ryouri_wakayama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-taganemochi_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-tai_soumen_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-taikabura_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-taimen_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-taimonokorobashi_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-tainokaramushi_ishikawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-taipiien_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-takatsu_no_torimeshi_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-takenoko_gohan_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-takenoko_jiru_nagano",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-takenokokombu_ishikawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-takenokonokinomeae_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-takenokonosanshouni_shimane",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-takenokotofuki_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-tako_meshi_ehime",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-tako_meshi_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-tako_meshi_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-takomeshi_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-tamagokanten_yamagata",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-tanabata_houtou_nagano",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-taranokotsuke_ishikawa",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-taraosa_oita",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-tekone_zushi_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-tenmon_dou_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-tenyose_nagano",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-teppojiru_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-teppou_maki_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-tezukurisashimikonnyaku_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-tobi_tsuki_dango_fukui",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-tofunoumezuzuke_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-toganjiru_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-tojiko_mame_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-tokishirazu_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-toridose_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-torimeshi_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-torino_motsuni_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-torisashi_kagoshima",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-toriten_oita",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-toshi_torizen_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-toufu_dengaku_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-toufuno_misozuke_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-touhei_nabe_fukuoka",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-toukibi_meshi_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-toyamakabukasujiru_yamagata",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-tsubon_jiru_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-tsuganijiru_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-tsumireni_shimane",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-tsuwa_buki_no_abura_itame_miyazaki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-tukekenchin_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-tukino_shizuku_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-udotoshimidaikonnodonkoroni_yamagata",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-ujikintoki_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-ukoginokiriae_yamagata",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-unagidofu_shimane",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-unaginohobikini_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-urajiro_manjuu_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-urino_teppou_zuke_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-utsubo_ryouri_wakayama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-uzumi_wakayama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-wakame_zushi_wakayama",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-wakasagitorenkonnosuzuke_ibaraki",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-warabi_mochi_nara",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-warabitataki_yamagata",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-warigo_bentou_kagawa",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-yakiayu_no_kanroni_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:회사·매체"
+  },
+  {
+   "id": "JP-MAFF-yakome_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-yama_surume_no_kinpira_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-yangome_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-yasaino_tsuke_mono_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-yaseuma_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-yatara_nagano",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-yoshida_no_udon_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-yubeshi_kumamoto",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-yude_rakkasei_chiba",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-yudemochi_oita",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-yukinanofusubezuke_yamagata",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFF-yuugao_no_miso_shiru_yama_nashi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-yuzunokawani_oita",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-zangi_hokkaido",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-zemmainoitameni_kochi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-zenmaino_nimono_niigata",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-zoni_aichi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-zouni_mie",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-zuikino_suzuke_niigata",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-zuikinotaitan_kyoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFF-zunda_mochi_miyagi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFFTRAD-gyozya_ninniku_syouyu_duke",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFFTRAD-hosigaki",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFFTRAD-hoto",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFFTRAD-kaburazusi_daikonzusi",
+   "reason": "THIRD_PARTY_RIGHTS:책·자료집"
+  },
+  {
+   "id": "JP-MAFFTRAD-komeko",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFFTRAD-ruibe",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFFTRAD-simidaikon",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "JP-MAFFTRAD-zunda",
+   "reason": "THIRD_PARTY_RIGHTS:개인"
+  },
+  {
+   "id": "WB-butterbeer",
+   "reason": "THIRD_PARTY_RIGHTS:소설 속 음료(해리 포터)"
+  }
+ ],
+ "recipes": [
+  {
+   "originalId": "DOC-TR-1-turabi-002-tavuk-suyu",
+   "sourceKey": "TURABI1864",
+   "title": "타북 수유(닭 육수)",
+   "summary": "손질한 닭을 양파·셀러리와 함께 푹 끓여 거른 닭 육수예요. 이 책에서 '2번 육수'로 쓰여요.",
+   "country": "TR",
+   "category": "COOKING",
+   "course": "SOUP",
+   "cookingMethod": "BOIL",
+   "level": "EASY",
+   "minutes": 35,
+   "minutesEstimated": true,
+   "servings": 4,
+   "officialKcal": null,
+   "adultOnly": false,
+   "cover": null,
+   "ingredients": [
+    {
+     "name": "닭",
+     "amount": "2~3마리",
+     "grams": null,
+     "note": "깨끗이 손질",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "적당량",
+     "grams": null,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "1~2개",
+     "grams": 300.0,
+     "note": "가로로 자름",
+     "group": null
+    },
+    {
+     "name": "셀러리",
+     "amount": "반 줄기",
+     "grams": null,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "2.8~3.4L",
+     "grams": 3100.0,
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    {
+     "text": "냄비에 손질한 닭 2~3마리, 적당량의 소금, 가로로 자른 양파 1~2개, 셀러리 반 줄기, 물 2.8~3.4L를 넣고 불에 올려요."
+    },
+    {
+     "text": "끓기 시작하면 거품을 잘 걷어 내요."
+    },
+    {
+     "text": "닭이 아주 부드러워질 때까지 약한 불로 뭉근히 끓여요."
+    },
+    {
+     "text": "체에 걸러 육수로 써요."
+    }
+   ],
+   "tips": [
+    "이 책의 다른 레시피에서 '2번 육수'라고 하면 이 닭 육수를 말해요."
+   ],
+   "region": null,
+   "themes": [],
+   "original": {
+    "language": "en",
+    "title": "Tâwuk-Sûyu — Fowl broth or stock for soups, &c.",
+    "ingredients": [
+     "fowl",
+     "salt",
+     "onion",
+     "celery",
+     "water",
+     "rice"
+    ],
+    "steps": [
+     "Put in a stewpan two or three well-cleaned fowls, sufficient salt, one or two onions cut cross- wise, half a stick of celery, five or six pints of water ;",
+     "put the pan on the fire",
+     "As soon as boiling commences, skim it well,",
+     "and let it simmer till the fowls are quite tender ;",
+     "then pass the broth through a sieve, and it is ready for use"
+    ]
+   },
+   "source": {
+    "kind": "PUBLIC_DOMAIN",
+    "name": "Turabi Efendi, Turkish Cookery Book (1864)",
+    "url": "https://wellcomecollection.org/works/adw7e3d5",
+    "license": "퍼블릭 도메인(Public Domain Mark 1.0) — 누구나 자유롭게 쓸 수 있어요",
+    "attribution": "Turabi Efendi, 『Turkish Cookery Book』(런던, 1864) 레시피 No.2 「Tâwuk-Sûyu」, Wellcome Collection 소장 스캔본(퍼블릭 도메인) — 솥담이 한국어로 옮기고 정리함(가공)",
+    "originalId": "DOC-TR-1-turabi-002-tavuk-suyu",
+    "originalLanguage": "en"
+   },
+   "hash": "88087a998f59fe70fbea49b638394081"
+  },
+  {
+   "originalId": "DOC-TR-1-turabi-004-sehriye-corbasi",
+   "sourceKey": "TURABI1864",
+   "title": "셰흐리예 초르바스(닭 간·염통 버미첼리 수프)",
+   "summary": "닭 육수에 닭 염통과 간을 잘게 썰어 넣고 가는 국수(버미첼리)를 끓인 수프예요.",
+   "country": "TR",
+   "category": "COOKING",
+   "course": "SOUP",
+   "cookingMethod": "BOIL",
+   "level": "EASY",
+   "minutes": 35,
+   "minutesEstimated": true,
+   "servings": 4,
+   "officialKcal": null,
+   "adultOnly": false,
+   "cover": null,
+   "ingredients": [
+    {
+     "name": "닭 육수",
+     "amount": "1.7~2.3L",
+     "grams": 2000.0,
+     "note": "2번 레시피의 닭 육수",
+     "group": null
+    },
+    {
+     "name": "닭 염통과 간",
+     "amount": "닭 여러 마리 분량",
+     "grams": null,
+     "note": "반쯤 익혀 잘게 깍둑썰기",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "grams": null,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "버미첼리(가는 국수)",
+     "amount": "140~170g",
+     "grams": 155.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "흰 후추",
+     "amount": "약간",
+     "grams": null,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "시나몬 가루",
+     "amount": "약간",
+     "grams": null,
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    {
+     "text": "냄비에 닭 육수 1.7~2.3L, 반쯤 익혀 잘게 깍둑썬 닭 염통과 간, 소금 약간을 넣고 불에 올려요."
+    },
+    {
+     "text": "끓으면 버미첼리 140~170g을 넣고 부드러워질 때까지 끓여요."
+    },
+    {
+     "text": "불에서 내려 그릇에 담고 흰 후추와 시나몬 가루를 조금 뿌려요."
+    }
+   ],
+   "tips": [],
+   "region": null,
+   "themes": [],
+   "original": {
+    "language": "en",
+    "title": "Shâriyye Chòrbassi — Vermicelli soup",
+    "ingredients": [
+     "broth",
+     "hearts",
+     "livers",
+     "mixed vermicelli",
+     "white pepper",
+     "cinnamon"
+    ],
+    "steps": [
+     "Put three or four pints of broth (No. 2) in a stewpan with the hearts and the livers of several chickens, half cooked and cut into small dice, and a little salt;",
+     "put it on the fire",
+     "When boiling,",
+     "add five or six ounces of mixed vermicelli,",
+     "and let it boil till tender ;",
+     "then remove the pan,",
+     "and pour the contents in a tureen,",
+     "sprinkle a little white pepper and cinnamon over,"
+    ]
+   },
+   "source": {
+    "kind": "PUBLIC_DOMAIN",
+    "name": "Turabi Efendi, Turkish Cookery Book (1864)",
+    "url": "https://wellcomecollection.org/works/adw7e3d5",
+    "license": "퍼블릭 도메인(Public Domain Mark 1.0) — 누구나 자유롭게 쓸 수 있어요",
+    "attribution": "Turabi Efendi, 『Turkish Cookery Book』(런던, 1864) 레시피 No.4 「Shâriyye Chòrbassi」, Wellcome Collection 소장 스캔본(퍼블릭 도메인) — 솥담이 한국어로 옮기고 정리함(가공)",
+    "originalId": "DOC-TR-1-turabi-004-sehriye-corbasi",
+    "originalLanguage": "en"
+   },
+   "hash": "f266d2ced07eb6c0fd86731fa918f81b"
+  },
+  {
+   "originalId": "DOC-TR-1-turabi-008-terbiyeli-ciger-corbasi",
+   "sourceKey": "TURABI1864",
+   "title": "테르비옐리 지에르 초르바스(양 허파 달걀 레몬 수프)",
+   "summary": "양이나 어린 양의 허파를 잘게 썰어 육수에 끓이고 달걀노른자·레몬 소스로 마무리하는 수프예요.",
+   "country": "TR",
+   "category": "COOKING",
+   "course": "SOUP",
+   "cookingMethod": "BOIL",
+   "level": "EASY",
+   "minutes": 45,
+   "minutesEstimated": true,
+   "servings": 4,
+   "officialKcal": null,
+   "adultOnly": false,
+   "cover": null,
+   "ingredients": [
+    {
+     "name": "양 또는 어린 양 허파",
+     "amount": "1개 분량",
+     "grams": null,
+     "note": "작게 깍둑썰기",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "grams": null,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "조금",
+     "grams": null,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "고기 육수",
+     "amount": "1.7~2.3L",
+     "grams": 2000.0,
+     "note": "1번 레시피",
+     "group": null
+    },
+    {
+     "name": "달걀노른자",
+     "amount": "2~3개",
+     "grams": 125.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "레몬즙",
+     "amount": "레몬 1~2개 분량",
+     "grams": 150.0,
+     "note": "또는 와인 식초 약간",
+     "group": null
+    },
+    {
+     "name": "시나몬 가루",
+     "amount": "약간",
+     "grams": null,
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    {
+     "text": "허파를 작게 깍둑썰어 냄비에 담고 소금 약간과 물을 조금 넣어 불에 올려요."
+    },
+    {
+     "text": "허파가 거의 익으면 고기 육수 1.7~2.3L를 붓고, 허파가 완전히 익을 때까지 약한 불로 끓여요."
+    },
+    {
+     "text": "작은 냄비에 달걀노른자 2~3개와 레몬 1~2개의 즙(또는 와인 식초 약간)을 넣고 풀어요."
+    },
+    {
+     "text": "약한 불에서 나무 주걱으로 저어 살짝 걸쭉해지면 불에서 내려요."
+    },
+    {
+     "text": "달걀 소스를 수프에 조금씩 부으며 빠르게 저어 달걀이 엉기지 않게 해요."
+    },
+    {
+     "text": "그릇에 담고 시나몬 가루를 조금 뿌려요."
+    }
+   ],
+   "tips": [],
+   "region": null,
+   "themes": [],
+   "original": {
+    "language": "en",
+    "title": "Tèrbiÿyeli Jìghèr Chorbassi — Liver soup, with sauce",
+    "ingredients": [
+     "lamb's or sheep's lights",
+     "salt",
+     "water",
+     "broth",
+     "egg yolk",
+     "lemon juice",
+     "wine vinegar",
+     "cinnamon"
+    ],
+    "steps": [
+     "Get a lamb’s or sheep’s lights and cut it into small dice, put them in a stewpan with a little salt, and a small quantity of water ;",
+     "put it on the fire until the lights are nearly cooked,",
+     "then add three or four pints of broth (No. 1),",
+     "and let it simmer till the pieces of lights are quite done",
+     "Then beat up the yolks of two or three eggs in a small saucepan, wTith the juice of one or two lemons, or with a little wine vinegar,",
+     "and stir it on a slow fire with a wooden spoon till a little thick ;",
+     "then take it off and pour it gradually into the soup, stirring it quickly at the same time, to prevent the eggs from curdling ;",
+     "then pour the soup into a tureen,",
+     "sprinkle a little cinnamon over,"
+    ]
+   },
+   "source": {
+    "kind": "PUBLIC_DOMAIN",
+    "name": "Turabi Efendi, Turkish Cookery Book (1864)",
+    "url": "https://wellcomecollection.org/works/adw7e3d5",
+    "license": "퍼블릭 도메인(Public Domain Mark 1.0) — 누구나 자유롭게 쓸 수 있어요",
+    "attribution": "Turabi Efendi, 『Turkish Cookery Book』(런던, 1864) 레시피 No.8 「Tèrbiÿyeli Jìghèr Chorbassi」, Wellcome Collection 소장 스캔본(퍼블릭 도메인) — 솥담이 한국어로 옮기고 정리함(가공)",
+    "originalId": "DOC-TR-1-turabi-008-terbiyeli-ciger-corbasi",
+    "originalLanguage": "en"
+   },
+   "hash": "84335f7623de27b8a6e58deec406f5a7"
+  },
+  {
+   "originalId": "DOC-TR-1-turabi-009-pirinc-corbasi",
+   "sourceKey": "TURABI1864",
+   "title": "피린치 초르바스(달걀 소스 쌀 수프)",
+   "summary": "육수에 쌀을 넣어 부드럽게 끓이고 달걀노른자 소스로 마무리하는 쌀 수프예요.",
+   "country": "TR",
+   "category": "COOKING",
+   "course": "SOUP",
+   "cookingMethod": "BOIL",
+   "level": "EASY",
+   "minutes": 35,
+   "minutesEstimated": true,
+   "servings": 4,
+   "officialKcal": null,
+   "adultOnly": false,
+   "cover": null,
+   "ingredients": [
+    {
+     "name": "쌀",
+     "amount": "85~110g",
+     "grams": 97.5,
+     "note": "씻어 둠",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "grams": null,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "고기 육수 또는 닭 육수",
+     "amount": "1.7~2.3L",
+     "grams": 2000.0,
+     "note": "1번 또는 2번 레시피",
+     "group": null
+    },
+    {
+     "name": "달걀노른자",
+     "amount": "1~2개",
+     "grams": 75.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "레몬즙 또는 와인 식초",
+     "amount": "약간",
+     "grams": null,
+     "note": "달걀 소스용",
+     "group": null
+    },
+    {
+     "name": "시나몬 가루",
+     "amount": "약간",
+     "grams": null,
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    {
+     "text": "좋은 쌀 85~110g을 씻어 냄비에 담고 소금 약간과 육수 1.7~2.3L를 부어요."
+    },
+    {
+     "text": "불에 올려 쌀이 부드러워질 때까지 약하게 끓여요."
+    },
+    {
+     "text": "달걀노른자 1~2개를 레몬즙(또는 식초)과 풀어 약한 불에서 살짝 걸쭉하게 저은 뒤, 수프에 조금씩 넣으며 저어요."
+    },
+    {
+     "text": "그릇에 담고 시나몬 가루를 조금 뿌려요."
+    }
+   ],
+   "tips": [
+    "달걀 소스는 3번 새콤한 수프와 같은 방법으로 만들어요."
+   ],
+   "region": null,
+   "themes": [],
+   "original": {
+    "language": "en",
+    "title": "Pìrinj Chòrbassi — Rice soup, with sauce",
+    "ingredients": [
+     "rice",
+     "salt",
+     "broth",
+     "egg yolk",
+     "cinnamon"
+    ],
+    "steps": [
+     "Wash three or four ounces of the best rice, put it into a stewpan, with a little salt, and three or four pints of broth (No. 1 or No. 2);",
+     "set the pan on the fire,",
+     "and let it boil gently till the rice is soft ;",
+     "then add the yolk of one or two eggs prepared as above, pour the soup into a tureen,",
+     "sprinkle a little cinnamon over,"
+    ]
+   },
+   "source": {
+    "kind": "PUBLIC_DOMAIN",
+    "name": "Turabi Efendi, Turkish Cookery Book (1864)",
+    "url": "https://wellcomecollection.org/works/adw7e3d5",
+    "license": "퍼블릭 도메인(Public Domain Mark 1.0) — 누구나 자유롭게 쓸 수 있어요",
+    "attribution": "Turabi Efendi, 『Turkish Cookery Book』(런던, 1864) 레시피 No.9 「Pìrinj Chòrbassi」, Wellcome Collection 소장 스캔본(퍼블릭 도메인) — 솥담이 한국어로 옮기고 정리함(가공)",
+    "originalId": "DOC-TR-1-turabi-009-pirinc-corbasi",
+    "originalLanguage": "en"
+   },
+   "hash": "a31bd6d5366666c8ff41613507c5a9a2"
+  },
+  {
+   "originalId": "DOC-TR-1-turabi-010-iskembe-corbasi",
+   "sourceKey": "TURABI1864",
+   "title": "이시켐베 초르바스(소 양 수프)",
+   "summary": "소의 양(위)을 삶아 잘게 다진 뒤 육수와 달걀 소스로 마무리하는 수프예요.",
+   "country": "TR",
+   "category": "COOKING",
+   "course": "SOUP",
+   "cookingMethod": "BOIL",
+   "level": "EASY",
+   "minutes": 45,
+   "minutesEstimated": true,
+   "servings": 4,
+   "officialKcal": null,
+   "adultOnly": false,
+   "cover": "/seed/public/photos/d00024222ce9c312.webp",
+   "ingredients": [
+    {
+     "name": "소 양(위)",
+     "amount": "1.4kg",
+     "grams": 1400.0,
+     "note": "깨끗이 손질한 생것",
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "1.1L",
+     "grams": 1100.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "적당량",
+     "grams": null,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "고기 육수",
+     "amount": "570ml~1.1L",
+     "grams": 570.0,
+     "note": "1번 레시피",
+     "group": null
+    },
+    {
+     "name": "달걀노른자",
+     "amount": "2~3개",
+     "grams": 125.0,
+     "note": "레몬즙과 함께 달걀 소스로",
+     "group": null
+    }
+   ],
+   "steps": [
+    {
+     "text": "깨끗이 손질한 생 소 양 1.4kg을 냄비에 담고 물 1.1L와 적당량의 소금을 넣어 불에 올려요."
+    },
+    {
+     "text": "끓으면 거품을 잘 걷고 부드러워질 때까지 약한 불로 삶아요."
+    },
+    {
+     "text": "불에서 내려 기름을 걷고, 양을 건져 아주 잘게 다져요."
+    },
+    {
+     "text": "남은 국물을 체에 걸러 냄비에 다시 담고 다진 양을 넣어요."
+    },
+    {
+     "text": "고기 육수 570ml~1.1L를 더해 다시 불에 올리고 10분쯤 약하게 끓여요.",
+     "timerSeconds": 600
+    },
+    {
+     "text": "8번 수프처럼 달걀노른자 2~3개로 만든 달걀 소스를 넣고 저어 내요."
+    }
+   ],
+   "tips": [],
+   "region": null,
+   "themes": [],
+   "original": {
+    "language": "en",
+    "title": "`Iskèmbè Chòrbassi — Tripe soup, with sauce",
+    "ingredients": [
+     "bullock's tripe",
+     "water",
+     "salt",
+     "broth",
+     "eggs"
+    ],
+    "steps": [
+     "Get three pounds of well-cleaned and uncooked bullock’s tripe, put it into a stewpan with two pints of water, sufficient salt ;",
+     "put it on the fire",
+     "When boiling, skim it well,",
+     "and let it simmer until tender ;",
+     "then take it off and skim off the fat,",
+     "take out the tripe,",
+     "and chop it up very hue ;",
+     "put it again in the pan with what liquor is left, which you have previously passed through a sieve,",
+     "add one or two pints of broth (No. 1), set it again on the fire,",
+     "and let it simmer for ten minutes or so ;",
+     "then add the yolks of two or three eggs prepared as in No. 8,",
+     "and serve"
+    ]
+   },
+   "source": {
+    "kind": "PUBLIC_DOMAIN",
+    "name": "Turabi Efendi, Turkish Cookery Book (1864)",
+    "url": "https://wellcomecollection.org/works/adw7e3d5",
+    "license": "퍼블릭 도메인(Public Domain Mark 1.0) — 누구나 자유롭게 쓸 수 있어요",
+    "attribution": "Turabi Efendi, 『Turkish Cookery Book』(런던, 1864) 레시피 No.10 「`Iskèmbè Chòrbassi」, Wellcome Collection 소장 스캔본(퍼블릭 도메인) — 솥담이 한국어로 옮기고 정리함(가공)",
+    "originalId": "DOC-TR-1-turabi-010-iskembe-corbasi",
+    "originalLanguage": "en"
+   },
+   "coverCredit": {
+    "author": "Bin im Garten",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shkembe-chorba_in_Kardzhali_2011.JPG",
+    "site": "Wikimedia Commons",
+    "match": "SIMILAR",
+    "dish": "양탕"
+   },
+   "hash": "37dfd04a9ee6346dbd9ae11e65dbdf9b"
+  },
+  {
+   "originalId": "DOC-TR-3-wb-baklava-pistachio",
+   "sourceKey": "WIKIBOOKS",
+   "title": "피스타치오 바클라바",
+   "summary": "계피와 함께 다진 피스타치오를 필로 사이에 넣어 굽고, 꿀 레몬 시럽을 끼얹는 바클라바예요.",
+   "country": "TR",
+   "category": "BAKING",
+   "course": "DESSERT",
+   "cookingMethod": "GRILL",
+   "level": "CHALLENGE",
+   "minutes": 100,
+   "minutesEstimated": true,
+   "servings": 4,
+   "officialKcal": null,
+   "adultOnly": false,
+   "cover": "/seed/public/photos/a37ba1a9f982e339.webp",
+   "ingredients": [
+    {
+     "name": "설탕",
+     "amount": "4컵(800g)",
+     "grams": 800.0,
+     "note": null,
+     "group": "시럽"
+    },
+    {
+     "name": "물",
+     "amount": "2컵(480ml)",
+     "grams": 480.0,
+     "note": null,
+     "group": "시럽"
+    },
+    {
+     "name": "시나몬 스틱",
+     "amount": "2개",
+     "grams": null,
+     "note": "7.5cm 길이",
+     "group": "시럽"
+    },
+    {
+     "name": "꿀",
+     "amount": "¾컵(180ml)",
+     "grams": 243.0,
+     "note": null,
+     "group": "시럽"
+    },
+    {
+     "name": "레몬즙",
+     "amount": "1큰술",
+     "grams": 15.0,
+     "note": null,
+     "group": "시럽"
+    },
+    {
+     "name": "피스타치오",
+     "amount": "680g",
+     "grams": 680.0,
+     "note": null,
+     "group": "견과 소"
+    },
+    {
+     "name": "계핏가루",
+     "amount": "2작은술",
+     "grams": 5.5,
+     "note": null,
+     "group": "견과 소"
+    },
+    {
+     "name": "필로 반죽",
+     "amount": "454g",
+     "grams": 454.0,
+     "note": "실온에 둔 것",
+     "group": "페이스트리"
+    },
+    {
+     "name": "무염 버터",
+     "amount": "570g",
+     "grams": 570.0,
+     "note": "녹인 것",
+     "group": "페이스트리"
+    }
+   ],
+   "steps": [
+    {
+     "text": "냉동 필로를 쓰면 비닐 포장째 해동하고, 쓰기 직전까지 열지 않아요. 급하면 밀봉된 채로 따뜻한 물에 담가 해동해도 돼요."
+    },
+    {
+     "text": "푸드 프로세서에 피스타치오와 계핏가루를 넣고 곱게 다져요. 가루가 되면 안 돼요."
+    },
+    {
+     "text": "큰 냄비에 설탕, 꿀, 물, 시나몬 스틱, 레몬즙을 넣고 잘 저은 뒤 당도계로 105°C(소프트볼 단계)가 될 때까지 끓여요. 불에서 내려 거품을 걷고 식힌 뒤 시나몬 스틱을 건져요. 레몬은 시럽이 식으면서 결정이 생기지 않게 해 주는 중요한 재료예요."
+    },
+    {
+     "text": "시럽이 끓는 동안 냄비에 버터를 녹여요. 정제 버터로 만들어도 되지만 꼭 그럴 필요는 없어요."
+    },
+    {
+     "text": "오븐을 180°C로 예열해요."
+    },
+    {
+     "text": "필로를 꺼내 펼쳐요. 틀 안쪽에 녹인 버터를 바르고, 쓰지 않는 필로는 젖은 행주로 덮어 마르지 않게 해요. 버터는 아주 묽게 녹은 상태여야 해요. 필로 6장을 1장씩 깔며 장마다 버터를 바르고, 윗면에 쓸 6장은 따로 남겨 두어요."
+    },
+    {
+     "text": "첫 6장을 깐 뒤 마지막 장 위에 견과 소를 한 줌 뿌려요. 필로를 1장 더 깔고 같은 방법을 남겨 둔 6장이 될 때까지 되풀이해요. 남겨 둔 6장을 장마다 버터를 바르며 맨 위에 덮어요. 잘 드는 칼로 바닥까지 마름모 모양으로 자르고, 윗면에 물을 살짝 뿌려요."
+    },
+    {
+     "text": "예열한 오븐에서 60분, 또는 윗면이 중간 정도의 황금색이 될 때까지 구워요. 꺼내자마자 뜨거운 바클라바 위에 식힌 시럽을 국자로 끼얹어요.",
+     "timerSeconds": 3600
+    },
+    {
+     "text": "5~15분 두었다가 틀을 45도까지 기울여 남는 시럽을 따라 내요. 실온 가까이 식은 뒤 먹어요.",
+     "timerSeconds": 900
+    }
+   ],
+   "tips": [
+    "시럽은 꿀을 늘리고 설탕을 줄여도 돼요.",
+    "당도계, 필로 크기만 한 오븐 틀, 5~7cm 너비의 붓이 있으면 편해요."
+   ],
+   "region": null,
+   "themes": [],
+   "original": {
+    "language": "en",
+    "title": "Baklava with Pistachio Nuts",
+    "ingredients": [
+     "Syrup: 4 cups white granulated sugar",
+     "Syrup: 2 cups water",
+     "Syrup: 2 cinnamon sticks, each 3 inches long",
+     "Syrup: ¾ cups honey",
+     "Syrup: 1 tbsp lemon juice",
+     "Nut mixture: 1½ lb pistachio nuts",
+     "Nut mixture: 2 tsp cinnamon powder",
+     "Pastry: 1 lb phyllo dough, at room temperature",
+     "Pastry: 1¼ lb unsalted butter, melted",
+     "Equipment: Tall large pot for making syrup",
+     "Equipment: Candy thermometer",
+     "Equipment: Baking pan about the size of the phyllo sheets",
+     "Equipment: 2–3-inch paintbrush for applying melted butter"
+    ],
+    "steps": [
+     "If using frozen store-bought phyllo, thaw it inside its plastic package. Don’t open it until you’re ready to use it. If you’re in a hurry you can thaw it in its sealed plastic package in warm water.",
+     "Chop the nuts with the powdered cinnamon in a food processor. You want a fine chop, not powder.",
+     "Combine the sugar, honey, water, cinnamon sticks, and lemon juice in a large pot. Stir well and boil until the mixture reaches 220°F (100°C) on a candy thermometer (soft ball stage). Remove it from heat, skim the top, and let cool. Remove the cinnamon sticks. The lemon is an important ingredient in the syrup as it keeps it from crystallizing while cooling.",
+     "Melt the butter in a saucepan while the syrup is boiling. You can clarify the butter but it’s not necessary.",
+     "Preheat your oven to 350°F (180°C).",
+     "Open the phyllo and unfold it. Brush the inside of the baking pan with melted butter. While assembling, cover the unused phyllo with a damp towel to prevent it from drying out. Make sure your butter is very liquid when you start. Put 6 sheets of phyllo in the pan, brushing each sheet with melted butter. Set aside another 6 sheets which will be used for the top layers.",
+     "After the first 6 sheets, sprinkle a handful of the nut mixture over the last sheet. Add another sheet and repeat the process until you get to the last 6 sheets. Place the last 6 sheets on top of the rest, brushing each with butter. With a very sharp knife, cut the pastry into diamond shapes, all the way through. Sprinkle the top with water.",
+     "Put the pastry into the preheated oven and bake for 1 hour or until the tops of the pastry are medium golden brown. When done, remove from the oven and ladle the cool syrup over the hot pastry.",
+     "Let it sit for about 5–15 minutes, then drain off the excess syrup by tilting the pan as much as 45 degrees. Let it cool to near room temperature before eating."
+    ]
+   },
+   "source": {
+    "kind": "OPEN_LICENSE",
+    "name": "Wikibooks Cookbook",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Baklava_with_Pistachio_Nuts",
+    "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+    "attribution": "Wikibooks 「Cookbook:Baklava with Pistachio Nuts」 기여자(편집 기록: https://en.wikibooks.org/w/index.php?title=Cookbook%3ABaklava_with_Pistachio_Nuts&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+    "originalId": "DOC-TR-3-wb-baklava-pistachio",
+    "originalLanguage": "en"
+   },
+   "coverCredit": {
+    "author": "Willis Lam",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pistachio_Baklava_from_Park_Gyros_(30927911192).jpg",
+    "site": "Wikimedia Commons",
+    "match": "SAME",
+    "dish": "피스타치오 바클라바"
+   },
+   "hash": "4b140721d5c1d77e3ab02659df5058b5"
+  },
+  {
+   "originalId": "DOC-TR-3-wb-baklava-walnut",
+   "sourceKey": "WIKIBOOKS",
+   "title": "바클라바(호두)",
+   "summary": "버터 바른 필로 반죽 사이에 계피·정향 호두를 넣어 구운 뒤 레몬 바닐라 시럽을 붓는 바클라바예요.",
+   "country": "TR",
+   "category": "BAKING",
+   "course": "DESSERT",
+   "cookingMethod": "GRILL",
+   "level": "CHALLENGE",
+   "minutes": 125,
+   "minutesEstimated": true,
+   "servings": 4,
+   "officialKcal": null,
+   "adultOnly": false,
+   "cover": "/seed/public/commons/4f59e6c581a5b835.webp",
+   "ingredients": [
+    {
+     "name": "필로 반죽",
+     "amount": "454g",
+     "grams": 454.0,
+     "note": null,
+     "group": "페이스트리"
+    },
+    {
+     "name": "호두",
+     "amount": "4~5컵(약 400~500g)",
+     "grams": 450.0,
+     "note": "굵게 다진 것",
+     "group": "페이스트리"
+    },
+    {
+     "name": "설탕",
+     "amount": "½컵(100g)",
+     "grams": 100.0,
+     "note": null,
+     "group": "페이스트리"
+    },
+    {
+     "name": "정향 가루",
+     "amount": "¼작은술",
+     "grams": 0.7,
+     "note": null,
+     "group": "페이스트리"
+    },
+    {
+     "name": "계핏가루",
+     "amount": "1작은술",
+     "grams": 2.8,
+     "note": null,
+     "group": "페이스트리"
+    },
+    {
+     "name": "무염 버터",
+     "amount": "340g",
+     "grams": 340.0,
+     "note": null,
+     "group": "페이스트리"
+    },
+    {
+     "name": "물",
+     "amount": "2½컵(600ml)",
+     "grams": 600.0,
+     "note": null,
+     "group": "시럽"
+    },
+    {
+     "name": "설탕",
+     "amount": "3컵(600g)",
+     "grams": 600.0,
+     "note": null,
+     "group": "시럽"
+    },
+    {
+     "name": "레몬즙",
+     "amount": "3작은술",
+     "grams": 15.0,
+     "note": null,
+     "group": "시럽"
+    },
+    {
+     "name": "바닐라 익스트랙",
+     "amount": "1작은술",
+     "grams": 5.0,
+     "note": null,
+     "group": "시럽"
+    }
+   ],
+   "steps": [
+    {
+     "text": "호두, 계피, 정향, 설탕을 섞어요. 냄비에 버터를 녹여요."
+    },
+    {
+     "text": "36×27cm 틀 안쪽에 붓으로 녹인 버터를 발라요."
+    },
+    {
+     "text": "틀 바닥에 필로 1장을 깔고 남는 부분은 안으로 접어 넣어요."
+    },
+    {
+     "text": "방향을 번갈아 가며 필로를 1장씩 깔고, 장마다 윗면에 녹인 버터를 발라요."
+    },
+    {
+     "text": "이렇게 5번 되풀이해 5겹을 만들어요."
+    },
+    {
+     "text": "6번째 장 위에 호두 소를 고르게 뿌려요."
+    },
+    {
+     "text": "호두 소를 다 쓸 때까지 같은 방법으로 쌓고, 마지막에 버터 바른 필로 6장으로 윗면을 덮어요."
+    },
+    {
+     "text": "잘 드는 칼로 마름모 모양으로 잘라요."
+    },
+    {
+     "text": "150°C 오븐에서 90분쯤, 연한 갈색이 날 때까지 구워요.",
+     "timerSeconds": 5400
+    },
+    {
+     "text": "시럽 재료를 모두 냄비에 넣고 10분 끓인 뒤 식혀요.",
+     "timerSeconds": 600
+    },
+    {
+     "text": "식힌 시럽을 뜨거운 바클라바 위에 부어요."
+    }
+   ],
+   "tips": [],
+   "region": null,
+   "themes": [],
+   "original": {
+    "language": "en",
+    "title": "Baklava I",
+    "ingredients": [
+     "Pastry: 1 pound (454 g) phyllo dough",
+     "Pastry: 4–5 cup walnuts, chopped coarsely",
+     "Pastry: ½ cup white granulated sugar",
+     "Pastry: ¼ tsp ground cloves",
+     "Pastry: 1 tsp cinnamon",
+     "Pastry: ¾ pound (340 g) sweet butter",
+     "Syrup: 2 ½ cups of water",
+     "Syrup: 3 cups white granulated sugar",
+     "Syrup: 3 tsp lemon juice",
+     "Syrup: 1 tsp vanilla extract"
+    ],
+    "steps": [
+     "Combine nuts, cinnamon, cloves, and sugar. Melt butter in a saucepan.",
+     "Use a pastry brush to brush inside of a 14 x 10.5-inch (36 x 27 cm) pan with melted butter.",
+     "Line bottom of pan with one piece of Phyllo dough. Fold under excess Phyllo.",
+     "Alternate sides with each piece of Phyllo, brushing the top of each layer with melted butter.",
+     "Repeat 5 times, making 5 layers.",
+     "On the 6th sheet, sprinkle evenly with nut mixture.",
+     "Continue until all nut mixture is used and last 6 buttered sheets of Phyllo form top crust.",
+     "Use a sharp knife to cut into diamond shapes.",
+     "Bake at 300 °F (150 °C) for about 1 ½ hours or until lightly brown.",
+     "Combine syrup ingredients. Boil syrup for about 10 minutes and then allow to cool.",
+     "Pour cooled syrup over hot pastry. Enjoy!"
+    ]
+   },
+   "source": {
+    "kind": "OPEN_LICENSE",
+    "name": "Wikibooks Cookbook",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Baklava_I",
+    "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+    "attribution": "Wikibooks 「Cookbook:Baklava I」 기여자(편집 기록: https://en.wikibooks.org/w/index.php?title=Cookbook%3ABaklava_I&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+    "originalId": "DOC-TR-3-wb-baklava-walnut",
+    "originalLanguage": "en"
+   },
+   "coverCredit": {
+    "author": "Eylem Başak Ekinci",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baklavas.jpg",
+    "site": "Wikimedia Commons",
+    "match": "SAME",
+    "dish": null
+   },
+   "hash": "05649e344123056ae55d2602e86e4e0d"
+  },
+  {
+   "originalId": "DOC-TR-3-wb-borek-triangle",
+   "sourceKey": "WIKIBOOKS",
+   "title": "뵈렉(삼각 필로 파이)",
+   "summary": "뵈렉은 얇은 반죽으로 소를 감싼 튀르키예 페이스트리를 두루 이르는 말이에요. 시판 필로로 소를 싸서 삼각형으로 접어 튀기거나 구워요.",
+   "country": "TR",
+   "category": "BAKING",
+   "course": "SIDE",
+   "cookingMethod": "FRY",
+   "level": "MEDIUM",
+   "minutes": 50,
+   "minutesEstimated": true,
+   "servings": 4,
+   "officialKcal": null,
+   "adultOnly": false,
+   "cover": null,
+   "ingredients": [
+    {
+     "name": "소",
+     "amount": "2컵(480ml)",
+     "grams": 480.0,
+     "note": "치즈(페이니를리)·다진 고기·닭고기·시금치 소 중 준비한 것",
+     "group": null
+    },
+    {
+     "name": "유프카 또는 필로 반죽",
+     "amount": "1상자",
+     "grams": null,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "녹인 버터 또는 식물성 기름",
+     "amount": "적당량",
+     "grams": null,
+     "note": "땅콩·헤이즐넛·호두·아몬드·포도씨유 등 냄새 없는 기름",
+     "group": null
+    },
+    {
+     "name": "튀김 기름",
+     "amount": "적당량",
+     "grams": null,
+     "note": "튀길 때",
+     "group": null
+    }
+   ],
+   "steps": [
+    {
+     "text": "필로 반죽을 상자에서 꺼내 찢어지지 않게 조심히 펼쳐요. 평평하게 펴고 깨끗한 젖은 행주로 덮어 마르지 않게 해요. 이게 중요해요."
+    },
+    {
+     "text": "재빨리 필로를 세로로 3등분해요. 1줄만 꺼내 놓고 나머지 2줄은 젖은 행주로 덮어 두어요."
+    },
+    {
+     "text": "필로 1줄에 녹인 버터를 바르고, 한쪽 끝에 소를 1작은술 수북이 올려요."
+    },
+    {
+     "text": "오른쪽 아래 모서리를 소 위로 접어 올려 삼각형을 만들어요."
+    },
+    {
+     "text": "이번에는 오른쪽 위 모서리를 왼쪽으로 접어요."
+    },
+    {
+     "text": "줄 끝에 닿을 때까지 같은 방법으로 삼각형 모양을 유지하며 접어요."
+    },
+    {
+     "text": "남는 반죽은 잘라 내고, 젖은 손가락으로 가장자리를 문질러 삼각형 끝부분을 눌러 붙여요."
+    },
+    {
+     "text": "170°C 기름에 노릇하게 튀기거나 175°C 오븐에서 15분 구워요.",
+     "timerSeconds": 900
+    }
+   ],
+   "tips": [
+    "익히기 전의 뵈렉은 냉동 보관하기 좋아요. 냉동한 것은 165°C 오븐에서 30분 구워요.",
+    "냉동한 뵈렉은 기름에 바로 튀기지 마세요. 기름이 튀어 화상이나 불이 날 수 있어요. 뚜껑 덮은 팬에 2~3개씩 지져도 돼요."
+   ],
+   "region": null,
+   "themes": [],
+   "original": {
+    "language": "en",
+    "title": "Börek (Turkish Filled Pastries)",
+    "ingredients": [
+     "Fillings: Peynirli börek (white cheese filling) — see separate recipe",
+     "Fillings: Kıymalı börek (minced meat filling)",
+     "Fillings: Tavuklu börek (chicken filling)",
+     "Fillings: Ispanaklı börek (spinach filling)",
+     "Assembly: 2 cups prepared filling (see above)",
+     "Assembly: 1 box yufka/phyllo pastry sheets",
+     "Assembly: Melted butter or high-quality vegetable oil (e.g. peanut, hazelnut, walnut, almond, grapeseed; avoid anything with a greasy taste such as corn oil)"
+    ],
+    "steps": [
+     "Remove the phyllo sheets from the container. Unfold carefully so as not to break them. Lay them flat and cover with a clean, damp tea towel to prevent them from drying out—this is important.",
+     "Working quickly, cut the phyllo into lengthwise thirds (step 1 in the diagram). Lay one of these out and cover the other two with the damp tea towel.",
+     "Brush the strip of phyllo with the melted butter. Place a heaped teaspoonful of filling on one end of the strip (step 2 in the diagram).",
+     "Fold the right lower corner upward over the filling to form a triangle (step 3 in the diagram).",
+     "Now fold the right upper corner over to the left (step 4 in the diagram).",
+     "Continue folding in this manner until you reach the end of the strip.",
+     "Trim of any excess dough and seal the edges by rubbing a damp finger over the dough and pressing the edge of the triangle where the strip ends.",
+     "Fry in oil at 340°F until golden brown or bake at 350°F for 15 minutes."
+    ]
+   },
+   "source": {
+    "kind": "OPEN_LICENSE",
+    "name": "Wikibooks Cookbook",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Börek_(Turkish_Filled_Pastries)",
+    "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+    "attribution": "Wikibooks 「Cookbook:Börek (Turkish Filled Pastries)」 기여자(편집 기록: https://en.wikibooks.org/w/index.php?title=Cookbook%3AB%C3%B6rek_%28Turkish_Filled_Pastries%29&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+    "originalId": "DOC-TR-3-wb-borek-triangle",
+    "originalLanguage": "en"
+   },
+   "hash": "810b0d5dd03beb50c9d469c5dca5d64d"
+  },
+  {
+   "originalId": "JP-MAFF-28_13_iwate",
+   "sourceKey": "MAFF",
+   "title": "이모노코지루(토란국)",
+   "summary": "토란이 잘 자라는 이와테현 기타카미강 유역에서 가을 토란 수확철에 끓이는 간장 맛 국이다. 닭고기·두부·버섯과 함께 끓이며, 집집이 먹을 뿐 아니라 이 국을 먹으려고 사람들이 모이기도 한다.",
+   "country": "JP",
+   "category": "COOKING",
+   "course": "SOUP",
+   "cookingMethod": "BOIL",
+   "level": "MEDIUM",
+   "minutes": 50,
+   "minutesEstimated": true,
+   "servings": 5,
+   "officialKcal": null,
+   "adultOnly": false,
+   "cover": null,
+   "ingredients": [
+    {
+     "name": "토란",
+     "amount": "1kg",
+     "grams": 1000.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "실곤약",
+     "amount": "250g",
+     "grams": 250.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "닭고기",
+     "amount": "150g",
+     "grams": 150.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "두부",
+     "amount": "200g",
+     "grams": 200.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "만가닥버섯",
+     "amount": "100g",
+     "grams": 100.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "대파",
+     "amount": "150g",
+     "grams": 150.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "닭뼈 육수(닭뼈 1마리분, 물 2,500ml, 대파, 생강)",
+     "amount": "1,000ml",
+     "grams": 0.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "물",
+     "amount": "1,500ml",
+     "grams": 500.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "청주",
+     "amount": "25ml",
+     "grams": 27.5,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "간장",
+     "amount": "200ml",
+     "grams": 220.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "2큰술",
+     "grams": 36.0,
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    {
+     "text": "닭뼈는 물에 잘 씻어 냄비에 넣고, 물과 대파 푸른 부분, 얇게 썬 생강을 넣어 불에 올린다. 중간에 거품을 걷으며 30분 정도 은근히 끓여 육수를 낸다.",
+     "timerSeconds": 1800
+    },
+    {
+     "text": "토란은 씻어 흙을 털고 칼로 껍질을 긁어 낸 뒤 큼직하게 썰어 소금물에 담근다."
+    },
+    {
+     "text": "닭고기는 껍질을 벗겨 3cm 크기로 썬다."
+    },
+    {
+     "text": "두부는 3cm 깍둑썰기, 만가닥버섯은 송이를 나누고, 대파는 어슷하게 얇게 썬다."
+    },
+    {
+     "text": "냄비에 1단계의 닭뼈 육수와 물을 넣어 끓이고, 토란·곤약·닭고기와 간장 2큰술을 넣어 끓인다."
+    },
+    {
+     "text": "토란이 부드러워지면 청주·간장·소금으로 간하고, 두부와 대파를 넣어 한소끔 끓이면 완성이다. 닭뼈 육수는 넉넉히 나오니 남은 것은 다른 요리에 쓴다."
+    }
+   ],
+   "tips": [
+    "무·당근·우엉을 넣거나, 돼지고기와 된장으로 끓이는 지역도 있다."
+   ],
+   "region": "이와테현",
+   "themes": [
+    "LOCAL"
+   ],
+   "original": null,
+   "source": {
+    "kind": "PUBLIC_DATA",
+    "name": "農林水産省 うちの郷土料理",
+    "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/28_13_iwate.html",
+    "license": "公共データ利用規約 第1.0版(PDL1.0) · 출처표시 · 가공 표시",
+    "attribution": "출처: 農林水産省「うちの郷土料理」(https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/)를 솥담이 한국어로 옮기고 정리(가공)함 · 원문 레시피 제공: 岩手県食の匠ふたごいものこ母ちゃんの会",
+    "originalId": "JP-MAFF-28_13_iwate",
+    "originalLanguage": "ja"
+   },
+   "hash": "6caca519e2d95284a0ae13c4ea6f6bd8"
+  },
+  {
+   "originalId": "JP-MAFF-28_21_iwate",
+   "sourceKey": "MAFF",
+   "title": "두부 덴가쿠(마늘 된장 두부 꼬치구이)",
+   "summary": "콩 농사가 활발했던 이와테현 북부에서 단단하게 만든 두부를 꼬치에 꿰어 숯불에 굽고 마늘 된장을 발라 먹는 음식이다. 행사 때 니시메와 함께 차렸고, 12월 '다이코쿠사마의 해넘이' 행사에 올리는 콩 요리 가운데 하나였다.",
+   "country": "JP",
+   "category": "COOKING",
+   "course": "SIDE",
+   "cookingMethod": "GRILL",
+   "level": "EASY",
+   "minutes": 35,
+   "minutesEstimated": true,
+   "servings": 4,
+   "officialKcal": null,
+   "adultOnly": false,
+   "cover": "/seed/public/photos/05ebda4695945027.webp",
+   "ingredients": [
+    {
+     "name": "두부(단단한 것)",
+     "amount": "적당량",
+     "grams": null,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "된장",
+     "amount": "500g",
+     "grams": 500.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "큰 통 2개",
+     "grams": 10.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "청주",
+     "amount": "90ml",
+     "grams": 99.0,
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    {
+     "text": "조금 단단하게 만든 두부를 직사각형으로 잘라 꼬치에 꿴다."
+    },
+    {
+     "text": "마늘은 껍질을 벗겨 갈고, 된장과 청주 등을 넣어 잘 갠다."
+    },
+    {
+     "text": "1단계의 두부를 숯불에 양면을 잘 구운 뒤 2단계의 마늘 된장을 발라 굽는다."
+    }
+   ],
+   "tips": [
+    "된장에 머위 꽃봉오리나 산초를 넣기도 한다.",
+    "무즙을 곁들이면 소화에 좋다고 한다."
+   ],
+   "region": "이와테현",
+   "themes": [
+    "LOCAL",
+    "FESTIVE"
+   ],
+   "original": null,
+   "source": {
+    "kind": "PUBLIC_DATA",
+    "name": "農林水産省 うちの郷土料理",
+    "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/28_21_iwate.html",
+    "license": "公共データ利用規約 第1.0版(PDL1.0) · 출처표시 · 가공 표시",
+    "attribution": "출처: 農林水産省「うちの郷土料理」(https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/)를 솥담이 한국어로 옮기고 정리(가공)함 · 원문 레시피 제공: 岩手県食の匠はしかみ桂水会",
+    "originalId": "JP-MAFF-28_21_iwate",
+    "originalLanguage": "ja"
+   },
+   "coverCredit": {
+    "author": "kmsnk",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:NAMESHI-DENGKU1.jpg",
+    "site": "Wikimedia Commons",
+    "match": "SIMILAR",
+    "dish": null
+   },
+   "hash": "4631ee55aa39b54d34c87e2e4f0b4794"
+  },
+  {
+   "originalId": "JP-MAFF-28_3_iwate",
+   "sourceKey": "MAFF",
+   "title": "마메부지루(호두 경단국)",
+   "summary": "이와테현 구지시 야마가타초의 향토 음식으로, 멸치·다시마 육수의 간장 국물에 채소와 구운 두부, 호두를 넣은 밀가루 경단 '마메부'를 넣고 끓인다. 관혼상제와 설 같은 행사 음식이며, 경사에는 경단을 크게, 조사에는 작게 빚는다고 한다.",
+   "country": "JP",
+   "category": "COOKING",
+   "course": "SOUP",
+   "cookingMethod": "BOIL",
+   "level": "MEDIUM",
+   "minutes": 45,
+   "minutesEstimated": true,
+   "servings": 4,
+   "officialKcal": null,
+   "adultOnly": false,
+   "cover": "/seed/public/commons/1722664dae9ceb48.webp",
+   "ingredients": [
+    {
+     "name": "밀가루",
+     "amount": "200g",
+     "grams": 200.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "깐 호두",
+     "amount": "30g",
+     "grams": 30.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "당근",
+     "amount": "70g",
+     "grams": 70.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "우엉",
+     "amount": "80g",
+     "grams": 80.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "구운 두부",
+     "amount": "150g",
+     "grams": 150.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "유부",
+     "amount": "40g",
+     "grams": 40.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "박고지",
+     "amount": "10g",
+     "grams": 10.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "말린 만가닥버섯",
+     "amount": "15g",
+     "grams": 15.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "간장",
+     "amount": "45ml",
+     "grams": 49.5,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "육수용 다시마",
+     "amount": "15cm",
+     "grams": null,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "멸치",
+     "amount": "5~6마리",
+     "grams": null,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "감자전분",
+     "amount": "약간",
+     "grams": null,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "grams": null,
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    {
+     "text": "적당량의 물에 다시마와 멸치를 넣어 다시 육수를 낸다."
+    },
+    {
+     "text": "당근과 우엉은 은행잎 모양, 유부는 채, 구운 두부는 마름모꼴로 썰고, 박고지는 1.5cm 길이로 자른다. 말린 만가닥버섯은 물에 불려 둔다."
+    },
+    {
+     "text": "밀가루에 소금을 조금 넣고 물로 치대 엄지만 한 크기로 나눈 뒤, 깐 호두를 넣어 속이 나오지 않게 동글린다(빚은 마메부는 붙지 않게 감자전분을 묻혀 둔다)."
+    },
+    {
+     "text": "냄비에 1단계의 육수와 2단계의 채소를 넣고 불에 올려, 채소가 익으면 간장·소금으로 간하고 3단계의 마메부를 넣어 끓인다. 마메부가 떠오르면 다시 간을 맞춰 완성한다."
+    }
+   ],
+   "tips": [
+    "지역에 따라 경단 속에 호두와 흑설탕을 함께 넣거나 국물을 걸쭉하게 하기도 한다."
+   ],
+   "region": "이와테현",
+   "themes": [
+    "LOCAL",
+    "FESTIVE"
+   ],
+   "original": null,
+   "source": {
+    "kind": "PUBLIC_DATA",
+    "name": "農林水産省 うちの郷土料理",
+    "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/28_3_iwate.html",
+    "license": "公共データ利用規約 第1.0版(PDL1.0) · 출처표시 · 가공 표시",
+    "attribution": "출처: 農林水産省「うちの郷土料理」(https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/)를 솥담이 한국어로 옮기고 정리(가공)함 · 원문 레시피 제공: 岩手県食の匠山形町生活改善協議会",
+    "originalId": "JP-MAFF-28_3_iwate",
+    "originalLanguage": "ja"
+   },
+   "coverCredit": {
+    "author": "Datemasa",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mamebujiru.JPG",
+    "site": "Wikimedia Commons",
+    "match": "SAME",
+    "dish": null
+   },
+   "hash": "cd80cec0d48a203dccfe5901e31da7c3"
+  },
+  {
+   "originalId": "JP-MAFF-28_6_iwate",
+   "sourceKey": "MAFF",
+   "title": "이치노세키 전통 떡 요리",
+   "summary": "이와테현 남부 이치노세키 일대에는 설·명절·오히간·오본 등 철마다 떡을 먹는 '떡 달력'이 있어 해마다 60번 넘게 떡을 먹는다. 갓 친 떡을 팥, 새우, 풋콩, 생강, 우엉, 호두, 들깨 등 갖가지 고물과 양념에 버무린다.",
+   "country": "JP",
+   "category": "COOKING",
+   "course": "DESSERT",
+   "cookingMethod": "OTHER",
+   "level": "CHALLENGE",
+   "minutes": 45,
+   "minutesEstimated": true,
+   "servings": 4,
+   "officialKcal": null,
+   "adultOnly": false,
+   "cover": null,
+   "ingredients": [
+    {
+     "name": "팥, 설탕, 소금",
+     "amount": "적당량",
+     "grams": null,
+     "note": null,
+     "group": "팥떡"
+    },
+    {
+     "name": "민물새우, 청주, 간장 약간, 기름",
+     "amount": "적당량",
+     "grams": null,
+     "note": null,
+     "group": "새우떡"
+    },
+    {
+     "name": "삶은 풋콩, 설탕, 소금, 간장",
+     "amount": "적당량",
+     "grams": null,
+     "note": null,
+     "group": "즌다떡"
+    },
+    {
+     "name": "말린 표고버섯, 당근, 생강, 설탕, 간장, 청주",
+     "amount": "적당량",
+     "grams": null,
+     "note": null,
+     "group": "생강떡"
+    },
+    {
+     "name": "다진 닭고기(살코기)",
+     "amount": "20g",
+     "grams": 20.0,
+     "note": null,
+     "group": "후스베떡"
+    },
+    {
+     "name": "우엉",
+     "amount": "200g",
+     "grams": 200.0,
+     "note": null,
+     "group": "후스베떡"
+    },
+    {
+     "name": "간장",
+     "amount": "3큰술",
+     "grams": 49.5,
+     "note": null,
+     "group": "후스베떡"
+    },
+    {
+     "name": "청주",
+     "amount": "2큰술",
+     "grams": 33.0,
+     "note": null,
+     "group": "후스베떡"
+    },
+    {
+     "name": "기름",
+     "amount": "약간",
+     "grams": null,
+     "note": null,
+     "group": "후스베떡"
+    },
+    {
+     "name": "다시 육수",
+     "amount": "180~250ml",
+     "grams": 215.0,
+     "note": null,
+     "group": "후스베떡"
+    },
+    {
+     "name": "고추",
+     "amount": "1개",
+     "grams": 10.0,
+     "note": null,
+     "group": "후스베떡"
+    },
+    {
+     "name": "호두, 설탕, 소금",
+     "amount": "적당량",
+     "grams": null,
+     "note": null,
+     "group": "호두떡"
+    },
+    {
+     "name": "들깨, 설탕, 간장, 소금",
+     "amount": "적당량",
+     "grams": null,
+     "note": null,
+     "group": "들깨떡"
+    },
+    {
+     "name": "낫토, 대파, 간장 또는 소금",
+     "amount": "적당량",
+     "grams": null,
+     "note": null,
+     "group": "낫토떡"
+    },
+    {
+     "name": "무, 당근, 우엉, 어묵(흉사에는 유부), 미나리, 제철 채소",
+     "amount": "적당량",
+     "grams": null,
+     "note": null,
+     "group": "떡국떡"
+    }
+   ],
+   "steps": [
+    {
+     "text": "[팥떡] 팥을 삶아 으깨고 설탕·소금으로 간한 뒤, 갓 친 떡을 떼어 팥소를 묻힌다."
+    },
+    {
+     "text": "[새우떡] 새우는 씻어 물기를 빼고 기름에 볶아 간장과 청주로 간한 뒤, 갓 친 떡을 떼어 버무린다."
+    },
+    {
+     "text": "[즌다떡] 삶은 풋콩을 절구에 넣어 으깨고 설탕·소금으로 간한다."
+    },
+    {
+     "text": "[생강떡] 표고와 당근을 다시 육수에 끓여 간하고 감자전분을 넣어 걸쭉하게 한 뒤 생강즙을 넣는다."
+    },
+    {
+     "text": "[후스베떡] 우엉은 껍질째 갈아 기름에 볶다가 물을 붓고, 다진 닭고기를 넣어 우엉에 어우러지게 젓는다. 간장과 청주로 간하고 마지막에 고추를 넣은 뒤 갓 친 떡을 떼어 넣는다. 부드럽게 하려면 육수를 늘린다."
+    },
+    {
+     "text": "[호두떡] 호두를 잘 갈아 양념한다. 물기를 뺀 두부를 넣기도 한다."
+    },
+    {
+     "text": "[들깨떡] 들깨는 프라이팬에 볶아 절구에 간다. 물을 넣고 설탕·간장·소금으로 간한 뒤, 갓 친 떡을 떼어 간 들깨에 버무린다."
+    }
+   ],
+   "tips": [
+    "요즘은 치즈, 카레, 토마토 같은 서양 재료와도 곁들인다."
+   ],
+   "region": "이와테현",
+   "themes": [
+    "LOCAL",
+    "FESTIVE"
+   ],
+   "original": null,
+   "source": {
+    "kind": "PUBLIC_DATA",
+    "name": "農林水産省 うちの郷土料理",
+    "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/28_6_iwate.html",
+    "license": "公共データ利用規約 第1.0版(PDL1.0) · 출처표시 · 가공 표시",
+    "attribution": "출처: 農林水産省「うちの郷土料理」(https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/)를 솥담이 한국어로 옮기고 정리(가공)함 · 원문 레시피 제공: 岩手県食の匠花泉出前餅つきグループ",
+    "originalId": "JP-MAFF-28_6_iwate",
+    "originalLanguage": "ja"
+   },
+   "hash": "3c7769eaf0783e3390f6fa8e70e48ee5"
+  },
+  {
+   "originalId": "DOC-ZFREE-151",
+   "sourceKey": "PUBLICDOMAINRECIPES",
+   "title": "펜넬 그라탱",
+   "summary": "얇게 썬 펜넬에 치즈와 빵가루를 듬뿍 뿌려 오븐에 구운 요리예요.",
+   "country": "IT",
+   "category": "COOKING",
+   "course": "SIDE",
+   "cookingMethod": "GRILL",
+   "level": "MEDIUM",
+   "minutes": 65,
+   "minutesEstimated": true,
+   "servings": 3,
+   "officialKcal": null,
+   "adultOnly": false,
+   "cover": null,
+   "ingredients": [
+    {
+     "name": "펜넬",
+     "amount": "3개",
+     "grams": null,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "치즈",
+     "amount": "적당량",
+     "grams": null,
+     "note": "간 것",
+     "group": null
+    },
+    {
+     "name": "빵가루",
+     "amount": "적당량",
+     "grams": null,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "올리브유",
+     "amount": "적당량",
+     "grams": null,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "grams": null,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "후추",
+     "amount": "약간",
+     "grams": null,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "향신료",
+     "amount": "약간",
+     "grams": null,
+     "note": "좋아하는 것",
+     "group": null
+    }
+   ],
+   "steps": [
+    {
+     "text": "펜넬을 깨끗이 씻고 싱싱한 잎은 따로 둬요."
+    },
+    {
+     "text": "펜넬을 0.5cm 두께로 썰어 오븐 그릇에 담아요."
+    },
+    {
+     "text": "물을 바닥에 살짝 깔릴 만큼만 부어요."
+    },
+    {
+     "text": "소금, 후추, 향신료를 뿌리고 올리브유를 둘러요."
+    },
+    {
+     "text": "치즈를 넉넉히 뿌리고 빵가루도 듬뿍 뿌려요."
+    },
+    {
+     "text": "따로 둔 잎을 위에 올려요."
+    },
+    {
+     "text": "200°C 오븐에서 펜넬이 속까지 부드러워질 때까지 약 45분 구워요.",
+     "timerSeconds": 2700
+    }
+   ],
+   "tips": [],
+   "region": null,
+   "themes": [],
+   "original": {
+    "language": "en",
+    "title": "Fennels au gratin",
+    "ingredients": [
+     "3 fennels",
+     "grated bread",
+     "grated cheese",
+     "extra-virgin olive oil",
+     "spices (optional)"
+    ],
+    "steps": [
+     "Clean the fennels. If they are fresh enough, set aside the leaves.",
+     "Cut the fennels in slices about 0.5 cm thick and place them in a casserole.",
+     "Add a couple of millimeters of water. It is not strictly necessary but helps bake the fennels. You should avoid it when the fennels are very tender.",
+     "Season with salt, pepper and spices you like.",
+     "Sprinkle generously with grated cheese.",
+     "Sprinkle with plenty of grated bread.",
+     "If you kept them, place the leaves on top.",
+     "Bake at 200 °C for about 45 minutes, until the fennels are soft throughout the layer."
+    ]
+   },
+   "source": {
+    "kind": "PUBLIC_DOMAIN",
+    "name": "Public Domain Recipes",
+    "url": "https://publicdomainrecipes.com/fennels-au-gratin",
+    "license": "퍼블릭 도메인(Unlicense) — 출처 표기 의무는 없지만 표기해요",
+    "attribution": "Public Domain Recipes 기여자들의 레시피(퍼블릭 도메인, Unlicense)를 솥담이 한국어로 옮기고 정리함.",
+    "originalId": "DOC-ZFREE-151",
+    "originalLanguage": "en"
+   },
+   "hash": "c3d68445210725d3a8d32748db3c9d3d"
+  },
+  {
+   "originalId": "DOC-ZFREE-251",
+   "sourceKey": "PUBLICDOMAINRECIPES",
+   "title": "토마토 파스타 미네스트로네",
+   "summary": "채소와 흰콩, 짧은 파스타를 토마토 국물에 끓인 이탈리아 수프예요.",
+   "country": "IT",
+   "category": "COOKING",
+   "course": "SOUP",
+   "cookingMethod": "STIR_FRY",
+   "level": "CHALLENGE",
+   "minutes": 60,
+   "minutesEstimated": true,
+   "servings": 6,
+   "officialKcal": null,
+   "adultOnly": false,
+   "cover": "/seed/public/photos/6d541b44494e5c21.webp",
+   "ingredients": [
+    {
+     "name": "올리브유",
+     "amount": "2큰술",
+     "grams": 27.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "1개",
+     "grams": 200.0,
+     "note": "깍둑썰기",
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "4쪽",
+     "grams": 20.0,
+     "note": "다진 것",
+     "group": null
+    },
+    {
+     "name": "셀러리",
+     "amount": "2대",
+     "grams": null,
+     "note": "깍둑썰기",
+     "group": null
+    },
+    {
+     "name": "당근",
+     "amount": "1개",
+     "grams": 150.0,
+     "note": "큰 것, 깍둑썰기",
+     "group": null
+    },
+    {
+     "name": "주키니",
+     "amount": "1개",
+     "grams": null,
+     "note": "깍둑썰기",
+     "group": null
+    },
+    {
+     "name": "오레가노",
+     "amount": "1작은술",
+     "grams": 5.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "말린 바질",
+     "amount": "1작은술",
+     "grams": 5.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "닭 육수",
+     "amount": "6컵(1.4L)",
+     "grams": 1400.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "다진 토마토 통조림",
+     "amount": "800g",
+     "grams": 800.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "으깬 토마토 통조림",
+     "amount": "1.6kg",
+     "grams": 1600.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "흰강낭콩 통조림",
+     "amount": "425g",
+     "grams": 425.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "엘보 파스타",
+     "amount": "1/2컵",
+     "grams": 100.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "파슬리",
+     "amount": "2큰술",
+     "grams": 30.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "파르메산 치즈",
+     "amount": "1/3컵",
+     "grams": 66.7,
+     "note": "없어도 돼요",
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "grams": null,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "후추",
+     "amount": "약간",
+     "grams": null,
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    {
+     "text": "냄비에 올리브유를 두르고 양파가 투명해질 때까지 3~4분 볶아요.",
+     "timerSeconds": 240
+    },
+    {
+     "text": "마늘을 넣고 30~45초 볶아요.",
+     "timerSeconds": 45
+    },
+    {
+     "text": "셀러리와 당근을 넣고 채소가 부드러워질 때까지 5~6분 볶아요.",
+     "timerSeconds": 360
+    },
+    {
+     "text": "주키니, 바질, 오레가노, 소금, 후추를 넣고 2~3분 볶아요.",
+     "timerSeconds": 180
+    },
+    {
+     "text": "닭 육수와 토마토 통조림을 모두 넣고 끓여요."
+    },
+    {
+     "text": "끓으면 불을 줄여 10분 뭉근히 끓여요.",
+     "timerSeconds": 600
+    },
+    {
+     "text": "파스타와 흰강낭콩을 넣고 10~15분 더 끓여요.",
+     "timerSeconds": 900
+    },
+    {
+     "text": "파슬리를 넣고 파르메산 치즈를 올려 내요."
+    }
+   ],
+   "tips": [],
+   "region": null,
+   "themes": [],
+   "original": {
+    "language": "en",
+    "title": "Minestrone Soup",
+    "ingredients": [
+     "2 tbsp olive oil",
+     "1 white onion, diced",
+     "4 garlic cloves, minced",
+     "2 celery ribs, diced",
+     "1 large carrot, peeled and diced",
+     "1 medium zuccini, diced",
+     "1 tsp oregano",
+     "1 tsp dried basil",
+     "48oz (6 cups) chicken broth",
+     "1 28oz can of diced tomatoes",
+     "2 28oz cans of crushed tomatoes",
+     "1 15oz can of cannellini beans",
+     "1/2 cup elbow pasta",
+     "2 tbsp parsley leaves",
+     "1/3 cup parmesan cheese (optional)"
+    ],
+    "steps": [
+     "Pour olive oil into pot and cook the onion for 3-4 minutes, or until the onion is translucent.",
+     "Add garlic, cook for 30-45 seconds.",
+     "Add celery and carrot, cook for 5-6 minutes, or until the vegetables become soft.",
+     "Add zuccini, basil, oregano, salt, and pepper, cooking for 2-3 minutes.",
+     "Add broth, diced tomatoes, and crushed tomatoes. Cook until the soup boils, then bring it down to a simmer.",
+     "Simmer for 10 minutes, then add the pasta and beans. Cook for another 10-15 minutes.",
+     "Add parsley and serve with cheese as a topping."
+    ]
+   },
+   "source": {
+    "kind": "PUBLIC_DOMAIN",
+    "name": "Public Domain Recipes",
+    "url": "https://publicdomainrecipes.com/minestrone-soup",
+    "license": "퍼블릭 도메인(Unlicense) — 출처 표기 의무는 없지만 표기해요",
+    "attribution": "Public Domain Recipes 기여자들의 레시피(퍼블릭 도메인, Unlicense)를 솥담이 한국어로 옮기고 정리함.",
+    "originalId": "DOC-ZFREE-251",
+    "originalLanguage": "en"
+   },
+   "coverCredit": {
+    "author": "Katelikesbees",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_minestrone_soup.jpg",
+    "site": "Wikimedia Commons",
+    "match": "SAME",
+    "dish": "토마토 파스타 미네스트로네"
+   },
+   "hash": "601b952ba7225f094671f2d8944ff653"
+  },
+  {
+   "originalId": "DOC-ZFREE-272",
+   "sourceKey": "PUBLICDOMAINRECIPES",
+   "title": "양파잼",
+   "summary": "얇게 썬 양파를 설탕에 재웠다가 졸여 만드는 달콤한 잼이에요.",
+   "country": "IT",
+   "category": "COOKING",
+   "course": "PRESERVE",
+   "cookingMethod": "BOIL",
+   "level": "MEDIUM",
+   "minutes": 240,
+   "minutesEstimated": true,
+   "servings": 10,
+   "officialKcal": null,
+   "adultOnly": false,
+   "cover": "/seed/public/fill/12f8fc5a3bb132bd.webp",
+   "ingredients": [
+    {
+     "name": "양파",
+     "amount": "1kg",
+     "grams": 1000.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "500g",
+     "grams": 500.0,
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    {
+     "text": "양파의 껍질과 얇은 속껍질, 싹을 모두 없애요."
+    },
+    {
+     "text": "양파를 얇게 썰어 냄비에 담아요."
+    },
+    {
+     "text": "설탕을 넣고 잘 섞어요."
+    },
+    {
+     "text": "가끔 섞으며 2시간 그대로 둬요. 양파에서 물이 나와 시럽처럼 돼요.",
+     "timerSeconds": 7200
+    },
+    {
+     "text": "약한 불에 올려 30분 끓여요.",
+     "timerSeconds": 1800
+    },
+    {
+     "text": "뜨거운 잼을 유리병에 담고 바로 뚜껑을 닫아요."
+    },
+    {
+     "text": "병을 물에 담가 2시간 이상 끓여요.",
+     "timerSeconds": 7200
+    },
+    {
+     "text": "식혀서 병뚜껑이 잘 붙었는지 확인해요."
+    }
+   ],
+   "tips": [
+    "병을 끓이는 단계를 빼면 상할 수 있으니 꼭 지키고, 연 뒤에는 냉장고에 둬요."
+   ],
+   "region": null,
+   "themes": [],
+   "original": {
+    "language": "en",
+    "title": "Onion jam",
+    "ingredients": [
+     "1 kg onions",
+     "~500 g sugar"
+    ],
+    "steps": [
+     "Clean the onions. You must remove the skin, the skinny layers and any sprout. The sprout must be removed entirely (not just cut on top): to do so, you can cut the onion in half or in quarters and remove the greenish, most internal layers.",
+     "Cut the onions in thin slices. The length may vary: in general, shorter slices result in a little more thickness of the jam.",
+     "Weight the onions and put them in a pot.",
+     "Add half the weight in sugar and mix well.",
+     "Let the mixture rest for about two hours, mixing again now and then. After a few minutes, you should see the sugar started extracting water from the onions.",
+     "In a couple of hours, the onion slices should be sinked in a sort of syrup. Put the pot on low fire and boil for about 30 minutes. The syrup will dry a little and become more liquid, but will thicken once it cools down.",
+     "Pour boiling-hot jam in glass jars and close them immediately.",
+     "Boil the jars for at least another 2 hours in a bain-marie. This is necessary to inactivate microorganisms that may otherwise rot the jam or make it a lethal poison in a few months.",
+     "After boiling and cooling down the jars will go vacuum. The jam can be stored for several months."
+    ]
+   },
+   "source": {
+    "kind": "PUBLIC_DOMAIN",
+    "name": "Public Domain Recipes",
+    "url": "https://publicdomainrecipes.com/onion-jam",
+    "license": "퍼블릭 도메인(Unlicense) — 출처 표기 의무는 없지만 표기해요",
+    "attribution": "Public Domain Recipes 기여자들의 레시피(퍼블릭 도메인, Unlicense)를 솥담이 한국어로 옮기고 정리함.",
+    "originalId": "DOC-ZFREE-272",
+    "originalLanguage": "en"
+   },
+   "coverCredit": {
+    "author": "Karen and Brad Emerson",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_wine_onion_confit_(27629897452).jpg",
+    "site": "Wikimedia Commons",
+    "match": "SAME",
+    "dish": null
+   },
+   "hash": "5023c6fc682a20f4148e566483d674b1"
+  },
+  {
+   "originalId": "DOC-ZFREE-521",
+   "sourceKey": "TACOFANCY",
+   "title": "피망 토마토 소스",
+   "summary": "붉은 파프리카를 넣어 단맛을 낸 기본 토마토 소스예요.",
+   "country": "IT",
+   "category": "COOKING",
+   "course": "SAUCE",
+   "cookingMethod": "STIR_FRY",
+   "level": "EASY",
+   "minutes": 30,
+   "minutesEstimated": true,
+   "servings": 4,
+   "officialKcal": null,
+   "adultOnly": false,
+   "cover": null,
+   "ingredients": [
+    {
+     "name": "으깬 토마토 통조림",
+     "amount": "680g",
+     "grams": 680.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "올리브유",
+     "amount": "1큰술",
+     "grams": 13.5,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "양파",
+     "amount": "1/4~1/2개",
+     "grams": 75.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "마늘",
+     "amount": "2쪽",
+     "grams": 10.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "붉은 파프리카",
+     "amount": "1개",
+     "grams": 150.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "이탈리안 시즈닝",
+     "amount": "1작은술",
+     "grams": 5.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "소금",
+     "amount": "약간",
+     "grams": null,
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    {
+     "text": "양파, 마늘, 파프리카를 다져요."
+    },
+    {
+     "text": "팬에 올리브유를 두르고 양파와 마늘을 양파가 투명해질 때까지 볶아요."
+    },
+    {
+     "text": "소금, 이탈리안 시즈닝, 파프리카를 넣고 파프리카가 부드러워지기 시작할 때까지 볶아요."
+    },
+    {
+     "text": "토마토를 넣고 약한 불에서 뭉근히 끓여요."
+    }
+   ],
+   "tips": [],
+   "region": null,
+   "themes": [],
+   "original": {
+    "language": "en",
+    "title": "Above Average Tomato Sauce",
+    "ingredients": [
+     "1 24oz jar or can of crushed tomatos or tomato puree",
+     "1 T olive oil",
+     "1/4 to 1/2 of a medium onion",
+     "2 cloves garlic",
+     "1 red bell pepper",
+     "1 t Italian seasoning",
+     "salt to taste"
+    ],
+    "steps": [
+     "Chop onion, garlic and pepper.",
+     "Heat olive oil in a skillet and sautee the onion and garlic until the onion is translucent.",
+     "Add salt, Italian seasoning and bell pepper and sautee until the pepper begins to soften.",
+     "Add crushed tomatos and simmer while the rest of your meal cooks."
+    ]
+   },
+   "source": {
+    "kind": "PUBLIC_DOMAIN",
+    "name": "tacofancy",
+    "url": "https://github.com/sinker/tacofancy/blob/master/condiments/tomato_sauce_above_average.md",
+    "license": "퍼블릭 도메인(Unlicense) — 출처 표기 의무는 없지만 표기해요",
+    "attribution": "tacofancy 기여자들의 레시피(퍼블릭 도메인, Unlicense)를 솥담이 한국어로 옮기고 정리함.",
+    "originalId": "DOC-ZFREE-521",
+    "originalLanguage": "en"
+   },
+   "hash": "28d526cd28d7a27e0113edfce593edf7"
+  },
+  {
+   "originalId": "DOC-EUROPE-fr-crepe-suzette",
+   "sourceKey": "WIKIBOOKS_FR",
+   "title": "크레프 쉬제트(오렌지 버터 소스 크레프)",
+   "summary": "오렌지·레몬 향을 입힌 버터 소스에 크레프를 적셔 접고, 오렌지 리큐어로 플랑베해 내는 프랑스 디저트예요.",
+   "country": "FR",
+   "category": "COOKING",
+   "course": "DESSERT",
+   "cookingMethod": "OTHER",
+   "level": "MEDIUM",
+   "minutes": 45,
+   "minutesEstimated": true,
+   "servings": 4,
+   "officialKcal": null,
+   "adultOnly": true,
+   "cover": "/seed/public/commons/bfd868e9f1397e54.webp",
+   "ingredients": [
+    {
+     "name": "크레프",
+     "amount": "3장",
+     "grams": null,
+     "note": "미리 부친 것",
+     "group": null
+    },
+    {
+     "name": "각설탕",
+     "amount": "60g",
+     "grams": 60.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "버터",
+     "amount": "60g",
+     "grams": 60.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "오렌지",
+     "amount": "2개",
+     "grams": null,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "레몬",
+     "amount": "2개",
+     "grams": 200.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "오렌지 리큐어",
+     "amount": "100ml",
+     "grams": 100.0,
+     "note": null,
+     "group": null
+    },
+    {
+     "name": "설탕",
+     "amount": "10g",
+     "grams": 10.0,
+     "note": null,
+     "group": null
+    }
+   ],
+   "steps": [
+    {
+     "text": "각설탕 30g은 오렌지 1개 껍질에, 나머지 30g은 레몬 1개 껍질에 모서리를 문질러 향을 입혀요."
+    },
+    {
+     "text": "문지르지 않은 오렌지와 레몬은 껍질을 얇게 벗겨 제스트를 만들어요."
+    },
+    {
+     "text": "과일을 모두 즙을 짜고, 각설탕을 즙에 넣어 으깨 녹여요."
+    },
+    {
+     "text": "팬에 버터를 녹이고 제스트를 넣어 3분 익혀요.",
+     "timerSeconds": 180
+    },
+    {
+     "text": "과일즙을 넣고 3분 더 익혀요.",
+     "timerSeconds": 180
+    },
+    {
+     "text": "크레프 한 장을 팬에 올려 소스를 적시고, 뒤집어 4등분으로 접어요."
+    },
+    {
+     "text": "남은 크레프도 같은 방법으로 하고, 접은 크레프는 팬에 그대로 둬요."
+    },
+    {
+     "text": "불에서 내려 리큐어를 붓고 불을 붙여 플랑베한 뒤 설탕을 뿌려요."
+    },
+    {
+     "text": "뜨겁게 내요."
+    }
+   ],
+   "tips": [
+    "플랑베는 선택 사항이에요. 하지 않으면 술기운이 더 많이 남아요.",
+    "플랑베할 때는 꼭 불에서 내린 팬에 술을 붓고, 주변의 불붙기 쉬운 물건을 치워요."
+   ],
+   "region": null,
+   "themes": [],
+   "original": {
+    "language": "fr",
+    "title": "Crêpe Suzette",
+    "ingredients": [
+     "3 crêpes",
+     "60 g de sucre en morceaux",
+     "60 g de beurre",
+     "2 oranges",
+     "2 citrons",
+     "10 cl de liqueur d’orange",
+     "10 g de sucre en poudre"
+    ],
+    "steps": [
+     "Frotter les arêtes de 30 g de morceaux de sucre sur une orange et 30 g sur un citron ;",
+     "Zester l’orange et le citron non utilisés ;",
+     "Presser les fruits, écraser les sucres dans le jus ;",
+     "Fondre le beurre dans une poêle, ajouter les zestes, cuire 3 min ;",
+     "Ajouter le jus des fruits, cuire 3 min ;",
+     "Déposer une crêpe, l’imprégner, la tourner et la plier en 4 ;",
+     "Renouveler l’opération, en laissant les crêpes dans la poêle ;",
+     "Hors du feu verser la liqueur, flamber et saupoudrer de sucre en poudre ;",
+     "Servir chaud."
+    ]
+   },
+   "source": {
+    "kind": "OPEN_LICENSE",
+    "name": "Wikilivres « Livre de cuisine » (프랑스어)",
+    "url": "https://fr.wikibooks.org/wiki/Livre_de_cuisine/Crêpe_Suzette",
+    "license": "CC BY-SA 4.0 — 솥담이 옮긴 이 레시피도 CC BY-SA 4.0으로 누구나 쓸 수 있어요",
+    "attribution": "Wikibooks 「Livre de cuisine/Crêpe Suzette」 기여자(편집 기록: https://fr.wikibooks.org/w/index.php?title=Livre_de_cuisine/Crêpe_Suzette&action=history), CC BY-SA 4.0 — 솥담이 한국어로 옮기고 정리함(가공)",
+    "originalId": "DOC-EUROPE-fr-crepe-suzette",
+    "originalLanguage": "fr"
+   },
+   "coverCredit": {
+    "author": "Ocdp",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cr%C3%A9pe_Suzette_001.jpg",
+    "site": "Wikimedia Commons",
+    "match": "SAME",
+    "dish": null
+   },
+   "hash": "427169aa52780026eebf94b935f993b4"
+  }
+ ]
+}

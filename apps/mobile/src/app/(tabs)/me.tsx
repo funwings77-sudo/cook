@@ -155,8 +155,10 @@ export default function Me() {
         <MenuList
           title={t("내 부엌")}
           items={[
-            { icon: "game-controller-outline", label: t("오늘의 한 솥"), onPress: () => router.push("/play") },
+            { icon: "game-controller-outline", label: t("놀이방"), onPress: () => router.push("/play") },
+            { icon: "map-outline", label: t("세계 레시피 지도"), onPress: () => router.push("/map") },
             { icon: "earth-outline", label: t("세계 한 솥 여권"), onPress: () => router.push("/passport") },
+            { icon: "book-outline", label: t("요리책 시간 여행"), onPress: () => router.push("/time-travel") },
             { icon: "snow-outline", label: t("냉장고털기"), onPress: () => router.navigate("/fridge") },
             { icon: "restaurant-outline", label: t("내 주방 · 저장한 레시피 · 장보기"), onPress: () => router.navigate("/kitchen") },
             { icon: "sparkles-outline", label: t("솥담 AI에게 물어보기"), onPress: () => router.push("/ai") },

@@ -175,6 +175,13 @@ export default function Home() {
         <QuickTile emoji="🛂" label={t("내 기록")} onPress={() => router.push("/passport")} />
       </View>
 
+      {/* 세계 레시피 지도(DESIGN §26) */}
+      <Pressable onPress={() => router.push("/map")} accessibilityRole="button" style={({ pressed }) => [{ minHeight: 72, borderRadius: 20, backgroundColor: "#0c4a57", flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 18, paddingVertical: 12 }, pressed && { opacity: 0.9 }]}>
+        <Text style={{ fontSize: 28, lineHeight: 36 }}>🗺️</Text>
+        <View style={{ flex: 1 }}><Text variant="bodyBold" color="#fff">{t("세계 레시피 지도")}</Text><Text variant="caption" color="#fff">{t("나라를 눌러 그 나라 요리를 만나요")}</Text></View>
+        <Text color="#fff" style={{ fontSize: 24, lineHeight: 28 }}>›</Text>
+      </Pressable>
+
       {/* 거르기(깔때기): 나라 · 난이도 */}
       {filterOpen ? (
         <View style={[styles.filter, glass(p)]}>

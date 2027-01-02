@@ -124,7 +124,7 @@ export default function Community() {
       ) : error && !items.length ? (
         <ErrorState error={error} onRetry={() => load(0)} />
       ) : !items.length && plain ? (
-        <EmptyState icon="restaurant-outline" title={t("오늘의 한 솥을 풀고 이야기해요")} body={t("문제를 풀면 아래에 한 줄을 남길 수 있어요.")} action={<PrimaryButton label={t("문제 풀러 가기")} onPress={() => router.push("/play")} />} />
+        <EmptyState icon="restaurant-outline" title={t("오늘의 한 솥을 풀고 이야기해요")} body={t("문제를 풀면 아래에 한 줄을 남길 수 있어요.")} action={<PrimaryButton label={t("문제 풀러 가기")} onPress={() => router.push("/play-pot")} />} />
       ) : !items.length ? (
         <EmptyState icon="chatbubbles-outline" title={t("아직 질문이 없어요")} body={t("처음으로 물어볼까요?")} />
       ) : null}

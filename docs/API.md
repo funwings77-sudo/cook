@@ -309,8 +309,30 @@
 | GET | `/community/photos?size=` | 누구나 | 공개한 완성 사진, 새것부터 |
 | GET·PUT·POST | `/master/puzzles/switches` · `/scrambles` | 관리자 | 다음 단계 기능 켜기 · 뒤죽박죽 검수 |
 | GET·PUT·POST | `/master/puzzles…` | 관리자 | 목록 · 고치기 · 확인(approve) · 숨기기(hide) · 후보(candidates) · 수치(stats) |
+| GET | `/world-map?type=&q=&old=&photo=` | 누구나 | 나라별 레시피 수 · 음식 종류 · 대표 요리 · 향토 지역(성인용은 세지 않음) |
+| GET | `/world-map/{code}` | 누구나 | 나라 하나: 순위 · 사진 수 · 시간과 열량 가운데 값 · 종류 · 난이도 · 조리법 · 재료 · 지역 · 옛 책 · 대표 요리. 레시피가 없으면 404 |
+| GET | `/world-map/{code}/recipes?region=&page=&size=` | 누구나 | 그 나라(지역) 레시피. 위 거르기를 그대로 받는다 |
+| GET | `/old-books` · `/old-books/{code}` | 누구나 | 옛 요리책 책장(연도순) · 오늘의 옛 레시피 · 책 한 권 |
+| GET | `/recipes/{id}/old-measures` | 누구나 | 원문의 옛 계량 → 오늘의 양. 옛 요리책 레시피가 아니면 204 |
 
 `guest` 는 기기가 만든 임의 열쇠(개인정보 없음). 로그인하면 그 기록을 계정으로 옮기고, 비회원 기록은 90일 뒤 지운다.
 공개 데이터 레시피(`source_kind` 있음)는 `access_type` 과 관계없이 잠그지 않는다.
 
 문제의 `words` 는 화면 언어(Accept-Language)로 옮긴 이름이다. 이미 보이는 재료와 보기만 넣는다. 번역 파일은 `resources/play/words.json`.
+
+## 놀이방 (2027-01-02)
+
+| 메서드 | 주소 | 누가 | 설명 |
+|---|---|---|---|
+| GET | `/play/today?guest=` | 누구나 | 오늘 날짜 · 콘솔이 정한 놀이(없으면 null, 화면이 요일 순서로 고른다) · 숨긴 놀이 · 이번 주 상차림 · 한 솥을 풀었나 |
+| GET | `/play/dishes?guest=&recipe=` | 누구나 | 놀이에 쓰는 요리 사실(확인한 것 · 사진 있는 것 · 못 먹는 재료 없는 것). `recipe` 는 그 레시피만. 설계안의 `/play/{game}/round` 를 이것 하나로 대신한다 |
+| POST | `/play/{game}/results` | 누구나 | `{guest,id,ms,mistakes,helps,score,slow,dish,finishedAt}` → `{first,tray}`. 같은 `id` 는 한 번만 |
+| POST | `/play/events` | 누구나 | `{game,event,id?}` open · start · help · again · to_recipe · share. 사람을 남기지 않고 수만 센다 |
+| POST | `/play/contents/{code}/reports` | 누구나 | `{guest,ingredient}` "우리 집은 이것도 넣어요" |
+| POST | `/play/merge-guest` | 로그인 | `{guest}` 기기 기록을 계정으로(`/play/today` 도 저절로 한다) |
+| GET | `/play/record?guest=` | 누구나 | 지난 상차림 · 요리 도감 |
+| GET · PUT · POST | `/master/play/contents…` | 관리자 | 목록 · 고치기 · `/{id}/status` `{status: APPROVE·DRAFT}` · `/candidates?size=` |
+| PUT | `/master/play/schedule` · `/master/play/games/{game}` | 관리자 | `{date,game}` 오늘의 놀이 정하기(빈 값 = 되돌리기) · `{hidden}` |
+| GET | `/master/play/stats?days=` | 관리자 | 사람 수 · 다시 온 비율 · 하루 안에 만든 사람 · 놀이별 수치 · 한 솥 두 버전 |
+
+- `/puzzles/today` 응답에 `easy`(쉬운 버전) · `start`(처음 보이는 재료 수)가 더해졌다.

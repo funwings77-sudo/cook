@@ -30,6 +30,8 @@ public class PuzzlePlay {
     private boolean openedRecipe;
     /** 그날이 지난 뒤에 풀었다(연속 기록 · 기준 수치에서 뺀다) */
     private boolean late;
+    /** A = 지금대로 · B = 쉬운 버전 */
+    private String variant = "A";
     private Instant startedAt = Instant.now();
     private Instant finishedAt;
 }

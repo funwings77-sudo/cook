@@ -17,7 +17,7 @@ import tools.jackson.databind.JsonNode;
 /** 오늘의 한 솥 · 세계 한 솥 여권 · 우리 동네 재료로 바꾸기 · 공개 레시피 잠금 금지 */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
         "spring.datasource.url=jdbc:h2:mem:play;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;NON_KEYWORDS=VALUE,MONTH,DAY,YEAR,KEY",
-        "sotdam.import.public-recipes=false", "sotdam.ai.anthropic-key=", "sotdam.storage.dir=target-play/test-uploads"})
+        "sotdam.import.public-recipes=false", "sotdam.play.easy-percent=0", "sotdam.ai.anthropic-key=", "sotdam.storage.dir=target-play/test-uploads"})
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class PlayTest {
     @LocalServerPort int port;

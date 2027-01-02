@@ -47,9 +47,14 @@ public class PuzzleService {
     private final TransactionTemplate own;
     private final EntitlementService plans;
     private final PuzzleWords words;
+    private final com.sotdam.api.recipe.RecipeIndex index;
+    private final int easyPercent;
 
     public PuzzleService(PuzzleRepos.Puzzles puzzles, PuzzleRepos.Plays plays, RecipeRepository recipes, RecipeMapper mapper, JdbcTemplate jdbc,
-                         PlatformTransactionManager tm, EntitlementService plans, PuzzleWords words) {
+                         PlatformTransactionManager tm, EntitlementService plans, PuzzleWords words, com.sotdam.api.recipe.RecipeIndex index,
+                         @org.springframework.beans.factory.annotation.Value("${sotdam.play.easy-percent:50}") int easyPercent) {
+        this.index = index;
+        this.easyPercent = easyPercent;
         this.plans = plans;
         this.words = words;
         this.puzzles = puzzles;
@@ -66,7 +71,8 @@ public class PuzzleService {
     /** state: READY(아직 안 풂) | PLAYING | WON | LOST. answer 는 끝난 뒤에만. streak 은 회원만(비회원은 기기에 둔다) */
     public record State(String date, String state, List<String> clues, int total, List<String> options, List<String> wrong, int hints,
                         int score, int triesLeft, Answer answer, PuzzleRules.Streak streak,
-                        /** 한국어가 아닐 때: 보이는 재료 · 보기의 그 언어 이름 */ Map<String, String> words) {}
+                        /** 한국어가 아닐 때: 보이는 재료 · 보기의 그 언어 이름 */ Map<String, String> words,
+                        /** 쉬운 버전(B): 재료 2개부터 · 보기 4개 · 점수 숫자 없음 */ boolean easy, /** 처음 보이는 재료 수 */ int start) {}
     public record Past(String date, String state, int score, String answer, boolean open) {}
     /** unlimited = 구독 회원 · leftToday = 오늘 더 열 수 있는 지난 문제 수 */
     public record PastList(List<Past> items, boolean unlimited, int leftToday) {}
@@ -91,7 +97,7 @@ public class PuzzleService {
         if (uid != null && g != null) claim(uid, g);
         PuzzlePlay p = uid != null ? plays.findByPlayDateAndUserId(d, uid).orElse(null)
                 : g == null ? null : plays.findByPlayDateAndGuestKeyAndUserIdIsNull(d, g).orElse(null);
-        return view(z, p, d, uid, lang);
+        return view(z, p, d, uid, g, lang);
     }
 
     /** 재료 하나 더 보기. shown = 화면에 보이는 재료 수(두 번 눌려도 한 번만 센다) */
@@ -99,11 +105,12 @@ public class PuzzleService {
     public State hint(Long uid, String guestKey, String date, Integer shown, boolean past, String lang) {
         LocalDate d = past ? pastDay(date) : sameDay(date);
         Puzzle z = (past ? given(d) : puzzleOf(d)).orElseThrow(() -> ApiException.notFound("오늘의 문제"));
-        PuzzlePlay p = play(uid, guest(guestKey), d, z);
-        int now = PuzzleRules.shown(p.getHints(), p.getWrong().size());
+        String g = guest(guestKey);
+        PuzzlePlay p = play(uid, g, d, z);
+        int now = PuzzleRules.shown(p.getHints(), p.getWrong().size(), "B".equals(p.getVariant()));
         if ("PLAYING".equals(p.getState()) && now < PuzzleRules.CLUES && (shown == null || shown == now)) p.setHints(p.getHints() + 1);
         plays.save(p);
-        return view(z, p, d, uid, lang);
+        return view(z, p, d, uid, g, lang);
     }
 
     @Transactional
@@ -111,7 +118,8 @@ public class PuzzleService {
         LocalDate d = past ? pastDay(date) : sameDay(date);
         Puzzle z = (past ? given(d) : puzzleOf(d)).orElseThrow(() -> ApiException.notFound("오늘의 문제"));
         if (choice == null || !z.getOptions().contains(choice)) throw ApiException.invalid("보기에 있는 요리를 골라 주세요");
-        PuzzlePlay p = play(uid, guest(guestKey), d, z);
+        String g = guest(guestKey);
+        PuzzlePlay p = play(uid, g, d, z);
         if ("PLAYING".equals(p.getState()) && !p.getWrong().contains(choice)) {
             if (choice.equals(z.getAnswer())) {
                 p.setScore(PuzzleRules.score(p.getHints(), p.getWrong().size()));
@@ -125,7 +133,7 @@ public class PuzzleService {
             if (!"PLAYING".equals(p.getState())) p.setFinishedAt(Instant.now());
         }
         plays.save(p);
-        return view(z, p, d, uid, lang);
+        return view(z, p, d, uid, g, lang);
     }
 
     /** 정답 화면에서 '이 요리 만들기'를 눌렀다(다음 단계로 넘어갈 기준 수치용) */
@@ -201,6 +209,7 @@ public class PuzzleService {
                 throw ApiException.limit("지난 문제는 하루에 " + PAST_FREE + "개 풀 수 있어요. 구독하면 모두 풀 수 있어요");
             PuzzlePlay p = new PuzzlePlay();
             p.setLate(late);
+            p.setVariant(variant(uid, g));
             p.setPlayDate(d); p.setPuzzleId(z.getId()); p.setUserId(uid); p.setGuestKey(uid == null ? g : null);
             try { return plays.saveAndFlush(p); }
             catch (DataIntegrityViolationException e) { throw ApiException.conflict("방금 누른 것을 처리하고 있어요. 다시 눌러 주세요"); }
@@ -208,7 +217,7 @@ public class PuzzleService {
     }
 
     /** 비회원으로 풀다가 로그인하면 그 기기 기록을 계정으로 옮긴다(같은 날 계정 기록이 있으면 계정 것을 둔다) */
-    private void claim(long uid, String g) {
+    void claim(long uid, String g) {
         List<PuzzlePlay> mine = plays.findByGuestKeyAndUserIdIsNull(g);
         if (mine.isEmpty()) return;
         List<LocalDate> have = plays.playedDays(uid);
@@ -225,20 +234,44 @@ public class PuzzleService {
         return new Answer(words.dish(lang, z.getAnswer()), z.getCountry(), words.story(lang, z), recipe(z).map(r -> mapper.card(r, null)).orElse(null));
     }
 
-    private State view(Puzzle z, PuzzlePlay p, LocalDate d, Long uid, String lang) {
+    /** 쉬운 버전을 볼 사람인가. 같은 사람은 늘 같은 쪽 */
+    String variant(Long uid, String g) {
+        if (uid == null && g == null) return "A";
+        return Math.floorMod((uid != null ? "u" + uid : g).hashCode() * 31 + 17, 100) < easyPercent ? "B" : "A";
+    }
+
+    /** 쉬운 버전의 재료 차례: 공개 레시피의 20% 이하에서만 쓰는 재료 둘을 먼저(양파 · 마늘로 시작하지 않는다) */
+    private final Map<Long, List<String>> easyClues = new java.util.concurrent.ConcurrentHashMap<>();
+    private List<String> easyClues(Puzzle z) {
+        return easyClues.computeIfAbsent(z.getId(), k -> {
+            var rows = index.published().stream().filter(r -> !r.untranslated()).toList();
+            Map<String, Long> n = new HashMap<>();
+            for (String c : z.getClues()) n.put(c, rows.stream().filter(r -> r.ingredientNames().contains(c.toLowerCase())).count());
+            List<String> rare = z.getClues().stream().filter(c -> n.get(c) * 5 <= rows.size()).limit(2).toList(), out = new ArrayList<>(rare);
+            z.getClues().stream().filter(c -> !rare.contains(c)).forEach(out::add);
+            return out;
+        });
+    }
+
+    private State view(Puzzle z, PuzzlePlay p, LocalDate d, Long uid, String g, String lang) {
+        boolean easy = "B".equals(p == null ? variant(uid, g) : p.getVariant());
         int hints = p == null ? 0 : p.getHints();
         List<String> wrong = p == null ? List.of() : p.getWrong();
         String st = p == null ? "READY" : p.getState();
         boolean end = "WON".equals(st) || "LOST".equals(st);
-        int shown = PuzzleRules.shown(hints, wrong.size());
+        int shown = PuzzleRules.shown(hints, wrong.size(), easy);
         List<String> options = new ArrayList<>(z.getOptions());
         Collections.shuffle(options, new Random(d.toEpochDay() * 31 + 7)); // 모두에게 같은 차례 · 정답 자리는 날마다 다르게
+        if (easy) { // 보기 4개: 정답과 앞의 세 개. 이미 고른 것은 남긴다
+            List<String> no = options.stream().filter(o -> !o.equals(z.getAnswer())).sorted(java.util.Comparator.comparing(o -> !wrong.contains(o))).limit(PuzzleRules.EASY_OPTIONS - 1L).toList();
+            options.removeIf(o -> !o.equals(z.getAnswer()) && !no.contains(o));
+        }
         Answer a = null;
         if (end) a = answer(z, lang);
-        List<String> clues = List.copyOf(z.getClues().subList(0, end ? PuzzleRules.CLUES : shown));
+        List<String> clues = List.copyOf((easy ? easyClues(z) : z.getClues()).subList(0, end ? PuzzleRules.CLUES : shown));
         int score = "WON".equals(st) ? p.getScore() : "LOST".equals(st) ? 0 : PuzzleRules.score(hints, wrong.size());
         return new State(d.toString(), st, clues, PuzzleRules.CLUES, options, wrong, hints,
-                score, PuzzleRules.MAX_WRONG - wrong.size(), a, uid == null ? null : PuzzleRules.streak(plays.finishedDays(uid), today()), words.visible(lang, clues, options));
+                score, PuzzleRules.MAX_WRONG - wrong.size(), a, uid == null ? null : PuzzleRules.streak(plays.finishedDays(uid), today()), words.visible(lang, clues, options), easy, PuzzleRules.start(easy));
     }
 
     // ───────── 날마다 문제 고르기 ─────────

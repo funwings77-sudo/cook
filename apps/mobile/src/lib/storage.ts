@@ -14,6 +14,7 @@ export const keys = {
   user: "sotdam.user.v1",
   playGuest: "sotdam.playGuest.v1",
   playDays: "sotdam.playDays.v1",
+  playRoom: "sotdam.playRoom.v1",
 } as const;
 
 const TOKEN_KEY = "sotdam.jwt";

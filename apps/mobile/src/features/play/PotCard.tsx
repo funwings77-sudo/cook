@@ -1,9 +1,9 @@
 import { useCallback, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { router, useFocusEffect } from "expo-router";
-import { puzzleWord, t, type PuzzleState, type PuzzleStreak } from "@sotdam/shared";
+import { cluesSeen, puzzleWord, t, type PuzzleState } from "@sotdam/shared";
 import { api } from "@/lib/api";
-import { guestKey, localStreak } from "@/lib/play";
+import { guestKey } from "@/lib/play";
 import { useUser } from "@/lib/session";
 import { Text } from "@/ui/Text";
 import { fonts } from "@/ui/theme";
@@ -14,18 +14,13 @@ export const POT = { bg: "#1d1715", egg: "#ffd23f", option: "#3a302c", white: "#
 export function PotCard() {
   const user = useUser();
   const [s, setS] = useState<PuzzleState>();
-  const [guest, setGuest] = useState<PuzzleStreak>();
   // 풀고 돌아오면 바로 결과로 바뀌게, 화면이 보일 때마다 새로 받는다
   useFocusEffect(
     useCallback(() => {
       let alive = true;
       (async () => {
         const n = await api.puzzles.today(await guestKey());
-        const g = n && !n.streak ? await localStreak(n.date) : undefined;
-        if (alive) {
-          setS(n);
-          setGuest(g);
-        }
+        if (alive) setS(n);
       })().catch(() => undefined);
       return () => {
         alive = false;
@@ -35,16 +30,14 @@ export function PotCard() {
   );
   if (!s) return null;
   const end = s.state === "WON" || s.state === "LOST";
-  const streak = (s.streak ?? guest)?.current ?? 0;
-  const head = s.state === "WON" ? t("맞혔어요! {n}점", { n: s.score }) : s.state === "LOST" ? t("오늘의 정답은 {name}", { name: s.answer?.name ?? "" }) : t("어떤 요리일까요?");
+  const head = s.state === "WON" ? (s.easy ? t("재료 {n}개 보고 맞혔어요", { n: cluesSeen(s) }) : t("맞혔어요! {n}점", { n: s.score })) : s.state === "LOST" ? t("오늘의 정답은 {name}", { name: s.answer?.name ?? "" }) : t("어떤 요리일까요?");
   return (
-    <Pressable onPress={() => router.push("/play")} accessibilityRole="button" accessibilityLabel={`${t("오늘의 한 솥")}. ${head}${end ? "" : ` ${s.clues.map((c) => puzzleWord(s, c)).join(", ")}`}`}
+    <Pressable onPress={() => router.push("/play-pot")} accessibilityRole="button" accessibilityLabel={`${t("오늘의 한 솥")}. ${head}${end ? "" : ` ${s.clues.map((c) => puzzleWord(s, c)).join(", ")}`}`}
       style={({ pressed }) => [styles.card, { opacity: pressed ? 0.9 : 1 }]}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         <View style={{ flex: 1, gap: 2 }}>
           <Text variant="caption" color={POT.egg} style={{ fontFamily: fonts.bold }}>
             {t("오늘의 한 솥")}
-            {streak > 1 ? ` · ${t("{n}일째", { n: streak })}` : ""}
           </Text>
           <Text variant="h2" color={POT.white}>{head}</Text>
         </View>

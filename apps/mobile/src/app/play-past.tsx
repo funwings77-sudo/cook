@@ -29,7 +29,7 @@ export default function PlayPast() {
     <Screen back title={t("지난 문제")} headline={{ strong: t("놓친 문제를 풀어요") }} subtitle={!d ? undefined : d.unlimited ? t("구독 중이라 모두 풀 수 있어요.") : t("하루에 1개는 무료예요. 오늘 {n}개 남았어요.", { n: d.leftToday })}>
       {!d && q.error ? <ErrorState error={q.error} onRetry={q.reload} /> : !d ? <Skeleton height={320} radius={24} /> : !d.items.length ? <EmptyState icon="calendar-outline" title={t("아직 지난 문제가 없어요")} /> : (
         d.items.map((x) => (
-          <Pressable key={x.date} disabled={!x.open} onPress={() => router.push({ pathname: "/play", params: { past: x.date } })} accessibilityRole="button" accessibilityState={{ disabled: !x.open }}
+          <Pressable key={x.date} disabled={!x.open} onPress={() => router.push({ pathname: "/play-pot", params: { past: x.date } })} accessibilityRole="button" accessibilityState={{ disabled: !x.open }}
             accessibilityHint={x.open ? undefined : t("내일 다시 열 수 있어요")} style={({ pressed }) => [styles.row, glass(p, pressed), !x.open && { opacity: 0.6 }]}>
             <View style={{ flex: 1 }}>
               <Text variant="bodyBold">{dayLabel(x.date)}</Text>

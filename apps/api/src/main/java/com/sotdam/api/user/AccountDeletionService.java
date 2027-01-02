@@ -76,7 +76,7 @@ public class AccountDeletionService {
         jdbc.update("delete from collection_recipes where collection_id in (select id from recipe_collections where user_id = ?)", id);
         for (String t : List.of("social_accounts", "device_tokens", "notifications", "pantry_entries", "shopping_items", "meal_entries",
                 "saved_recipes", "recipe_collections", "recipe_notes", "ai_usage", "inventory_items", "tasting_notes", "ferment_batches",
-                "lesson_progress", "short_likes", "brew_recipe_likes", "answer_helpful", "cook_likes", "puzzle_plays"))
+                "lesson_progress", "short_likes", "brew_recipe_likes", "answer_helpful", "cook_likes", "puzzle_plays", "play_results"))
             jdbc.update("delete from " + t + " where user_id = ?", id);
         List<Long> followed = jdbc.queryForList("select creator_id from follows where follower_id = ?", Long.class, uid);
         jdbc.update("delete from follows where follower_id = ?", id);

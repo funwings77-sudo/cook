@@ -92,7 +92,7 @@ export function CommunityClient() {
         {loading && !items.length ? <Skeleton className="h-80" /> : error && !items.length ? <ErrorState error={error} onRetry={() => setTick((n) => n + 1)} />
           : !items.length && plain ? (
             <EmptyState emoji="🍲" title={t("오늘의 한 솥을 풀고 이야기해요")} body={t("문제를 풀면 아래에 한 줄을 남길 수 있어요.")}
-              action={<PrimaryButton href="/play">{t("문제 풀러 가기")}</PrimaryButton>} />
+              action={<PrimaryButton href="/play/pot">{t("문제 풀러 가기")}</PrimaryButton>} />
           ) : !items.length ? <EmptyState emoji="💬" title={mine ? t("아직 쓴 글이 없어요") : t("맞는 질문이 없어요")} body={t("궁금한 걸 처음으로 물어봐요.")} />
           : (
             <>

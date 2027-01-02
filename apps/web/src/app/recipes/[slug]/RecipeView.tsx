@@ -28,6 +28,8 @@ import { HomeIcon, BulbIcon, CartIcon, ChevronDown, ChevronRight, ClockIcon, Hea
 import { ReportButton } from "@/components/ReportSheet";
 import { CollectionsSheet, LocalSwaps, NoteEditor, NutritionCard, RecipeBadges, SubstituteSheet, amountFor, canShowGrams, type UnitMode } from "./RecipeExtras";
 import { CookReviews } from "./CookReviews";
+import { OldMeasuresCard } from "@/components/OldMeasuresCard";
+import { Practice } from "@/components/play/Practice";
 import { FlavorChips, IngredientGuidesPanel, PairingsPanel, RecipeToolsPanel } from "./RecipeV4";
 import { CouponChips, SponsorBadge } from "@/components/v4ui";
 
@@ -398,6 +400,8 @@ function RecipeBody({ recipe: base, onChanged }: { recipe: RecipeDetail; onChang
         {user && <Link href="/shopping" className="inline-flex min-h-12 items-center text-[14px] font-semibold text-muted underline">{t("장보기 목록 보기")}</Link>}
         {checks.length > 0 && <button type="button" onClick={() => { setChecks([]); writeJson(checkKey, []); }} className="ml-auto min-h-12 text-[13px] font-semibold text-faint">{t("체크 모두 풀기")}</button>}
       </div>
+      {r.source && <OldMeasuresCard recipeId={r.id} />}
+      <Practice recipeId={r.id} />
       <LocalSwaps recipeId={r.id} />
       <CouponChips recipeId={r.id} title={t("재료 할인 쿠폰")} className="mt-1" />
 

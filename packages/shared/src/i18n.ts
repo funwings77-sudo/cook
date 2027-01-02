@@ -174,15 +174,17 @@ export function localized<T extends Record<string, string>>(obj: T): T {
 /** 나라 이름: 한국어는 우리 표, 다른 언어는 Intl.DisplayNames(없으면 우리 표 번역) */
 export function localizedCountryNames(ko: Record<string, string>): Record<string, string> {
   const cache = new Map<string, Intl.DisplayNames | null>();
-  const dn = (l: AppLocale) => {
-    if (!cache.has(l)) {
+  // 홍콩·마카오·팔레스타인은 긴 이름이 서버와 브라우저에서 다르다('홍콩(중국 특별행정구)' / '홍콩') → 짧은 이름으로 맞춘다
+  const dn = (l: AppLocale, short: boolean) => {
+    const k = `${l}${short ? ":short" : ""}`;
+    if (!cache.has(k)) {
       try {
-        cache.set(l, new Intl.DisplayNames([intlLocale(l)], { type: "region" }));
+        cache.set(k, new Intl.DisplayNames([intlLocale(l)], { type: "region", style: short ? "short" : "long" }));
       } catch {
-        cache.set(l, null);
+        cache.set(k, null);
       }
     }
-    return cache.get(l) ?? null;
+    return cache.get(k) ?? null;
   };
   return new Proxy(ko, {
     get(target, key, recv) {
@@ -192,7 +194,7 @@ export function localizedCountryNames(ko: Record<string, string>): Record<string
       if (current === "ko" && (v !== undefined || !/^[A-Z]{2}$/.test(key) || key === "ZZ")) return v;
       if (/^[A-Z]{2}$/.test(key) && key !== "ZZ") {
         try {
-          const name = dn(current)?.of(key);
+          const name = dn(current, key === "HK" || key === "MO" || key === "PS")?.of(key);
           if (name && name !== key) return name;
         } catch {
           /* 아래로 */

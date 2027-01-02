@@ -64,8 +64,12 @@ public class SecurityConfig {
                         "/api/v1/tester-campaigns/*", "/api/v1/products/*", "/api/v1/products/*/reviews", "/api/v1/products/barcode/*", "/api/v1/magazine",
                         "/api/v1/magazine/*", "/api/v1/recipes/*/tools", "/api/v1/recipes/regions", "/api/v1/recipes/countries", "/api/v1/recipes/themes", "/api/v1/recipes/*/guides", "/api/v1/recipes/*/text").permitAll()
                 // 오늘의 한 솥(로그인 없이 · 판정은 서버) · 우리 동네 재료로 바꾸기
-                .requestMatchers(HttpMethod.GET, "/api/v1/puzzles/today", "/api/v1/puzzles/past", "/api/v1/puzzles/extras", "/api/v1/puzzles/talk", "/api/v1/puzzles/scramble", "/api/v1/community/photos", "/api/v1/recipes/*/swaps").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/v1/puzzles/today/hint", "/api/v1/puzzles/today/guess", "/api/v1/puzzles/today/open", "/api/v1/puzzles/scramble/*").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/puzzles/today", "/api/v1/puzzles/past", "/api/v1/puzzles/extras", "/api/v1/puzzles/talk", "/api/v1/puzzles/scramble", "/api/v1/community/photos", "/api/v1/recipes/*/swaps",
+                        "/api/v1/old-books", "/api/v1/old-books/*", "/api/v1/recipes/*/old-measures",
+                        "/api/v1/world-map", "/api/v1/world-map/*", "/api/v1/world-map/*/recipes",
+                        "/api/v1/play/today", "/api/v1/play/dishes", "/api/v1/play/record").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/puzzles/today/hint", "/api/v1/puzzles/today/guess", "/api/v1/puzzles/today/open", "/api/v1/puzzles/scramble/*",
+                        "/api/v1/play/*/results", "/api/v1/play/events", "/api/v1/play/contents/*/reports").permitAll()
                 // 데이터 API: JWT 대신 X-Api-Key(PartnerApiKeyFilter가 확인)
                 .requestMatchers("/partner/v1/**").permitAll()
                 .requestMatchers("/api/v1/studio/**").hasAnyRole("CREATOR", "BUSINESS")

@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ApiClientError, cluesSeen, puzzleShareText, puzzleWord, t, type PuzzleState, type PuzzleStreak } from "@sotdam/shared";
+import { ApiClientError, cluesSeen, puzzleShareText, puzzleWord, t, type PuzzleState } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { errorMessage } from "@/lib/errors";
 import { country, flag } from "@/lib/format";
 import { useAsync } from "@/lib/hooks";
-import { guestKey, localStreak, rememberPlayed } from "@/lib/play";
+import { guestKey, rememberPlayed } from "@/lib/play";
 import { Cover } from "@/components/Cover";
 import { Screen } from "@/components/ui";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
@@ -17,9 +17,10 @@ import { PageHead } from "@/components/v3ui";
 import { Pot } from "@/components/play/Pot";
 import { PlayMore } from "@/components/play/PlayMore";
 import { PotTalk } from "@/components/play/PotTalk";
+import { Tray } from "@/components/play/Tray";
 import { dateText } from "@/lib/format";
 
-const SHARE_URL = "https://sotdam.vercel.app/";
+const SHARE_URL = "https://sotdam.vercel.app/play/pot";
 
 /** 오늘의 한 솥: 재료를 하나씩 보며 요리 맞히기. 판정은 서버가 하고, 푸는 동안 광고나 팝업은 없다 */
 export function PlayClient({ initial, past }: { initial?: PuzzleState; past?: string }) {
@@ -30,7 +31,6 @@ export function PlayClient({ initial, past }: { initial?: PuzzleState; past?: st
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const [shared, setShared] = useState("");
-  const [guest, setGuest] = useState<PuzzleStreak | null>(null);
   const answerRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => { setNow(null); }, [q.data]);
   const s = now ?? q.data;
@@ -38,9 +38,9 @@ export function PlayClient({ initial, past }: { initial?: PuzzleState; past?: st
   useEffect(() => {
     if (!s || !ready) return;
     if (end && !user && !past) rememberPlayed(s.date);
-    setGuest(user ? null : localStreak(s.date));
   }, [s, end, user, ready, past]);
-  const streak = s?.streak ?? guest;
+  const easy = !!s?.easy;
+  const tray = useAsync(() => api.play.today(guestKey()), [user?.id, s?.date], ready && !!end && !past);
 
   async function act(fn: () => Promise<PuzzleState>, after: (n: PuzzleState) => string) {
     if (busy || !ready) return;
@@ -56,12 +56,12 @@ export function PlayClient({ initial, past }: { initial?: PuzzleState; past?: st
   }
   const hint = () => s && act(() => api.puzzles.hint({ guest: guestKey(), date: s.date, shown: s.clues.length, past: !!past }), (n) => t("새 재료: {name}", { name: puzzleWord(n, n.clues[n.clues.length - 1]) }));
   const guess = (choice: string) => s && act(() => api.puzzles.guess({ guest: guestKey(), date: s.date, choice, past: !!past }), (n) =>
-    n.state === "WON" ? t("맞혔어요! {n}점", { n: n.score }) : n.state === "LOST" ? t("아쉬워요. 정답을 알려 드릴게요.") : t("{name}은(는) 아니에요. 재료를 하나 더 열었어요.", { name: puzzleWord(n, choice) }));
+    n.state === "WON" ? (n.easy ? t("재료 {n}개 보고 맞혔어요", { n: cluesSeen(n) }) : t("맞혔어요! {n}점", { n: n.score })) : n.state === "LOST" ? t("아쉬워요. 정답을 알려 드릴게요.") : t("{name}은(는) 아니에요. 재료를 하나 더 열었어요.", { name: puzzleWord(n, choice) }));
 
   async function share() {
     if (!s) return;
     const n = cluesSeen(s);
-    const text = puzzleShareText(s, { title: t("솥담 오늘의 한 솥"), result: s.state === "WON" ? t("{score}점, 재료 {n}개 보고 정답", { score: s.score, n }) : t("{score}점, 재료 {n}개 보고 실패", { score: 0, n }) }, SHARE_URL);
+    const text = puzzleShareText(s, { title: t("솥담 오늘의 한 솥"), result: s.easy ? (s.state === "WON" ? t("재료 {n}개 보고 맞혔어요", { n }) : t("재료 {n}개 보고 정답을 확인했어요", { n })) : s.state === "WON" ? t("{score}점, 재료 {n}개 보고 정답", { score: s.score, n }) : t("{score}점, 재료 {n}개 보고 실패", { score: 0, n }) }, SHARE_URL);
     if (typeof navigator.share === "function" && matchMedia("(pointer: coarse)").matches) {
       try { await navigator.share({ text }); return; } catch (e) { if ((e as Error)?.name === "AbortError") return; }
     }
@@ -75,13 +75,13 @@ export function PlayClient({ initial, past }: { initial?: PuzzleState; past?: st
   const r = s?.answer?.recipe;
   return (
     <Screen>
-      <PageHead title={past ? t("지난 문제") : t("오늘의 한 솥")} soft={past ? dateText(past) : undefined} strong={end ? t("오늘의 요리를 알아봤어요") : t("어떤 요리일까요?")} sub={end ? undefined : t("재료를 적게 보고 맞힐수록 점수가 높아요.")} />
+      <PageHead title={past ? t("지난 문제") : t("오늘의 한 솥")} soft={past ? dateText(past) : undefined} strong={end ? t("오늘의 요리를 알아봤어요") : t("어떤 요리일까요?")} back="/play" sub={end ? undefined : easy ? t("재료를 보고 어떤 요리인지 골라 보세요.") : t("재료를 적게 보고 맞힐수록 점수가 높아요.")} />
       {!s && q.loading ? <Skeleton className="mt-5 h-[520px] rounded-[24px]" /> : !s && q.error ? <div className="mt-5"><ErrorState error={q.error} onRetry={q.reload} /></div>
         : !s ? <div className="mt-5"><EmptyState emoji="🍲" title={t("오늘 문제를 준비하고 있어요")} body={t("내일 다시 들러 주세요.")} /></div> : (
         <>
           <section aria-label={t("문제")} className="mt-5 rounded-[24px] bg-[#1d1715] p-5 text-white">
             <p className="flex items-center justify-between gap-2 text-[15px] font-bold">
-              <span>{s.state === "LOST" ? t("0점") : end ? t("{n}점", { n: s.score }) : t("지금 맞히면 {n}점", { n: s.score })}</span>
+              <span>{s.easy ? (s.state === "WON" ? t("재료 {n}개 보고 맞혔어요", { n: cluesSeen(s) }) : end ? t("재료 {n}개 보고 정답을 확인했어요", { n: cluesSeen(s) }) : t("재료 {n}개를 보고 있어요", { n: s.clues.length })) : s.state === "LOST" ? t("0점") : end ? t("{n}점", { n: s.score }) : t("지금 맞히면 {n}점", { n: s.score })}</span>
               {!end && <span className="text-[#ffd23f]">{t("기회 {n}번", { n: s.triesLeft })}</span>}
             </p>
             <ul aria-label={t("재료")} className="mt-4 flex min-h-[88px] flex-wrap content-start justify-center gap-2">
@@ -101,7 +101,7 @@ export function PlayClient({ initial, past }: { initial?: PuzzleState; past?: st
                   })}
                 </div>
                 {s.clues.length < s.total && (
-                  <button type="button" onClick={hint} disabled={busy} className="mt-3 min-h-14 w-full rounded-full bg-[#ffd23f] px-5 text-[17px] font-extrabold text-[#1d1715]">{t("재료 하나 더 보기 (15점 줄어요)")}</button>
+                  <button type="button" onClick={hint} disabled={busy} className="mt-3 min-h-14 w-full rounded-full bg-[#ffd23f] px-5 text-[17px] font-extrabold text-[#1d1715]">{easy ? t("재료 하나 더 보기") : t("재료 하나 더 보기 (15점 줄어요)")}</button>
                 )}
               </>
             )}
@@ -110,7 +110,7 @@ export function PlayClient({ initial, past }: { initial?: PuzzleState; past?: st
 
           {end && s.answer && (
             <section aria-labelledby="pot-answer" className="mt-5">
-              {r && <span className="block aspect-[4/3] overflow-hidden rounded-[24px]"><Cover src={r.coverUrl} alt={s.answer.name} category={r.category} dish={r} iconSize={56} eager /></span>}
+              {r && <span className="mx-auto block aspect-[4/3] max-h-[34vh] max-w-full overflow-hidden rounded-[24px]"><Cover src={r.coverUrl} className="w-full" alt={s.answer.name} category={r.category} dish={r} iconSize={56} eager /></span>}
               <p className="mt-4 text-[15px] font-bold text-muted"><span aria-hidden>{flag(s.answer.country)}</span> {country(s.answer.country)}</p>
               <h2 id="pot-answer" ref={answerRef} tabIndex={-1} className="dish-title text-[28px] outline-none">{s.answer.name}</h2>
               <p className="mt-2 text-[17px] leading-relaxed">{s.answer.story}</p>
@@ -129,13 +129,9 @@ export function PlayClient({ initial, past }: { initial?: PuzzleState; past?: st
               <PotTalk date={s.date} />
             </section>
           )}
+          {end && tray.data && <div className="mt-6"><Tray tray={tray.data.tray} /></div>}
+          {end && <Link href="/play" className="mt-3 flex min-h-14 items-center justify-center rounded-full border border-line px-5 text-[17px] font-bold">{t("다른 놀이 하나 더")}</Link>}
           {end && <PlayMore />}
-          {!past && streak && streak.played > 0 && (
-            <p className="mt-4 text-center text-[15px] font-semibold text-muted">
-              {t("이어서 푼 날 {n}일", { n: streak.current })} · {t("모두 {n}문제 풀었어요", { n: streak.played })}
-              <span className="block text-[13px] font-normal">{t("하루 쉬어도 한 달에 한 번은 이어 드려요.")}{!user && ` ${t("로그인하면 기록이 계정에 남아요.")}`}</span>
-            </p>
-          )}
         </>
       )}
     </Screen>

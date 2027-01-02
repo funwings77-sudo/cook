@@ -1,172 +1,88 @@
-import { useEffect, useState } from "react";
-import { AccessibilityInfo, Linking, Pressable, Share, StyleSheet, View } from "react-native";
-import { router, useLocalSearchParams } from "expo-router";
-import { ApiClientError, cluesSeen, countryName, puzzleShareText, puzzleWord, t, type PuzzleState, type PuzzleStreak } from "@sotdam/shared";
-import { flagEmoji } from "@/features/CountryRegionSheet";
-import { Clue, POT } from "@/features/play/PotCard";
-import { PlayMore, PotTalk } from "@/features/play/PlayMore";
-import { api, errorMessage } from "@/lib/api";
-import { haptic } from "@/lib/haptics";
-import { dayLabel } from "@/lib/labels";
-import { guestKey, localStreak, rememberPlayed } from "@/lib/play";
+import { useCallback, useRef } from "react";
+import { Pressable, ScrollView, StyleSheet, View, type LayoutChangeEvent } from "react-native";
+import { router, useFocusEffect } from "expo-router";
+import { t } from "@sotdam/shared";
+import { GAME_GROUPS, gameOf, gamesFor, gt, isWeekend, todayGame } from "@sotdam/shared/games";
+import { GameArt } from "@/features/play/GameCanvas";
+import { PlayMore } from "@/features/play/PlayMore";
+import { PotCard } from "@/features/play/PotCard";
+import { Tray } from "@/features/play/Tray";
+import { api } from "@/lib/api";
+import { guestKey } from "@/lib/play";
+import { flushPlay, useGameLocale } from "@/lib/playRoom";
 import { useUser } from "@/lib/session";
 import { useAsync } from "@/lib/useAsync";
-import { PrimaryButton, SecondaryButton, TextButton } from "@/ui/Button";
-import { Cover } from "@/ui/Cover";
+import { SecondaryButton } from "@/ui/Button";
 import { Screen } from "@/ui/Screen";
-import { EmptyState, ErrorState, Skeleton } from "@/ui/States";
+import { Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { usePalette } from "@/ui/theme";
 
-const SHARE_URL = "https://sotdam.vercel.app/";
+const INK = "#1f1810";
+const open = (code: string) => router.push({ pathname: "/play-game", params: { code } });
 
-/** 오늘의 한 솥: 재료를 하나씩 보며 요리 맞히기. 판정은 서버가 하고, 푸는 동안 광고나 팝업은 없다 */
-export default function Play() {
-  const p = usePalette();
-  const user = useUser();
-  /** 지난 문제면 그 날짜 */
-  const { past } = useLocalSearchParams<{ past?: string }>();
-  const q = useAsync(async () => (await api.puzzles.today(await guestKey(), past)) ?? null, [user?.id, past]);
-  const [now, setNow] = useState<PuzzleState | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState("");
-  const [guest, setGuest] = useState<PuzzleStreak>();
-  useEffect(() => setNow(null), [q.data]);
-  const s = now ?? q.data;
-  const end = s?.state === "WON" || s?.state === "LOST";
-  useEffect(() => {
-    if (!s || user) return setGuest(undefined);
-    let alive = true;
-    (async () => {
-      if (end && !past) await rememberPlayed(s.date);
-      const g = await localStreak(s.date);
-      if (alive) setGuest(g);
-    })();
-    return () => {
-      alive = false;
-    };
-  }, [s, end, user, past]);
-  const streak = s?.streak ?? guest;
+/** 놀이방: 오늘의 놀이 → 묶음 바로 가기 · 아무거나 → 세 칸 메뉴 */
+export default function PlayRoom() {
+  const p = usePalette(), user = useUser(), l = useGameLocale();
+  const q = useAsync(async () => api.play.today(await guestKey()), [user?.id]), d = q.data, { reload } = q;
+  useFocusEffect(useCallback(() => { flushPlay(); reload(); }, [reload]));
+  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null), at = useRef<Record<string, number>>({});
 
-  const act = async (fn: (key: string) => Promise<PuzzleState>, after: (n: PuzzleState) => string) => {
-    if (busy) return;
-    setBusy(true);
-    setMsg("");
-    try {
-      const n = await fn(await guestKey());
-      const text = after(n);
-      if (n.state === "WON") haptic.success();
-      else haptic.tap();
-      setNow(n);
-      setMsg(text);
-      AccessibilityInfo.announceForAccessibility(text);
-    } catch (e) {
-      setMsg(errorMessage(e));
-      if (e instanceof ApiClientError && e.status === 409) q.reload(); // 자정이 지나 새 문제가 나왔다
-    } finally {
-      setBusy(false);
-    }
-  };
-  const hint = () => s && act((guest) => api.puzzles.hint({ guest, date: s.date, shown: s.clues.length, past: !!past }), (n) => t("새 재료: {name}", { name: puzzleWord(n, n.clues[n.clues.length - 1]) }));
-  const guess = (choice: string) =>
-    s &&
-    act((guest) => api.puzzles.guess({ guest, date: s.date, choice, past: !!past }), (n) =>
-      n.state === "WON" ? t("맞혔어요! {n}점", { n: n.score }) : n.state === "LOST" ? t("아쉬워요. 정답을 알려 드릴게요.") : t("{name}은(는) 아니에요. 재료를 하나 더 열었어요.", { name: puzzleWord(n, choice) }),
-    );
-  const share = async () => {
-    if (!s) return;
-    const n = cluesSeen(s);
-    const result = s.state === "WON" ? t("{score}점, 재료 {n}개 보고 정답", { score: s.score, n }) : t("{score}점, 재료 {n}개 보고 실패", { score: 0, n });
-    await Share.share({ message: puzzleShareText(s, { title: t("솥담 오늘의 한 솥"), result }, SHARE_URL) }).catch(() => undefined);
-  };
-  const r = s?.answer?.recipe;
-  const cook = async () => {
-    if (!s || !r) return;
-    guestKey().then((guest) => api.puzzles.open({ guest, date: s.date })).catch(() => undefined);
-    router.push({ pathname: "/recipe/[id]", params: { id: String(r.id) } });
-  };
-
+  if (l === false) return <Screen back title={t("놀이방")}><PotCard /><PlayMore /></Screen>; // 아직 놀이 글이 없는 언어
+  const hidden = d?.hidden ?? [], all = l ? gamesFor(l).filter((g) => !hidden.includes(g.code)) : [];
+  const today = l && d ? gameOf(todayGame(d.date, l, d.game)) : undefined, g = today && (all.includes(today) ? today : all[0]), tint = GAME_GROUPS.find((x) => x.code === g?.group)?.tint;
   return (
-    <Screen back title={past ? t("지난 문제") : t("오늘의 한 솥")} headline={{ soft: past ? dayLabel(past) : undefined, strong: end ? t("오늘의 요리를 알아봤어요") : t("어떤 요리일까요?") }} subtitle={end ? undefined : t("재료를 적게 보고 맞힐수록 점수가 높아요.")}>
-      {q.loading && !s ? (
-        <Skeleton height={480} radius={24} />
-      ) : q.error && !s ? (
-        <ErrorState error={q.error} onRetry={q.reload} />
-      ) : !s ? (
-        <EmptyState icon="restaurant-outline" title={t("오늘 문제를 준비하고 있어요")} body={t("내일 다시 들러 주세요.")} />
-      ) : (
-        <>
-          <View style={styles.pot}>
-            <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-              <Text variant="bodyBold" color={POT.white}>{s.state === "LOST" ? t("0점") : end ? t("{n}점", { n: s.score }) : t("지금 맞히면 {n}점", { n: s.score })}</Text>
-              {!end ? <Text variant="bodyBold" color={POT.egg}>{t("기회 {n}번", { n: s.triesLeft })}</Text> : null}
-            </View>
-            <View style={styles.clues} accessible accessibilityLabel={`${t("재료")}: ${s.clues.map((c) => puzzleWord(s, c)).join(", ")}`}>
-              {s.clues.map((c) => <Clue key={c} label={puzzleWord(s, c)} />)}
-              {Array.from({ length: s.total - s.clues.length }, (_, i) => <Clue key={`q${i}`} />)}
-            </View>
-            <Text center style={{ fontSize: 64, lineHeight: 78 }}>🍲</Text>
-            {!end ? (
-              <>
-                <View style={styles.options}>
-                  {s.options.map((o) => {
-                    const no = s.wrong.includes(o);
-                    return (
-                      <Pressable key={o} disabled={no || busy} onPress={() => guess(o)} accessibilityRole="button" accessibilityLabel={no ? t("{name}, 아니에요", { name: puzzleWord(s, o) }) : puzzleWord(s, o)} accessibilityState={{ disabled: no }}
-                        style={({ pressed }) => [styles.option, no ? styles.wrong : { backgroundColor: POT.option }, pressed && { opacity: 0.8 }]}>
-                        <Text variant="bodyBold" center color={no ? "rgba(255,255,255,0.6)" : POT.white} style={no ? { textDecorationLine: "line-through" } : undefined}>{puzzleWord(s, o)}</Text>
-                      </Pressable>
-                    );
-                  })}
-                </View>
-                {s.clues.length < s.total ? (
-                  <Pressable onPress={hint} disabled={busy} accessibilityRole="button" style={({ pressed }) => [styles.hint, { opacity: pressed ? 0.85 : 1 }]}>
-                    <Text variant="bodyBold" color={POT.bg}>{t("재료 하나 더 보기 (15점 줄어요)")}</Text>
-                  </Pressable>
-                ) : null}
-              </>
-            ) : null}
-            {msg ? <Text variant="bodyBold" center color={POT.white}>{msg}</Text> : null}
-          </View>
-
-          {end && s.answer ? (
-            <View style={{ gap: 12 }}>
-              {r ? <Cover uri={r.coverUrl} category={r.category} style={styles.photo} rounded={24} /> : null}
-              <Text variant="bodyBold" color={p.muted}>{flagEmoji(s.answer.country)} {countryName[s.answer.country] ?? s.answer.country}</Text>
-              <Text variant="title" accessibilityRole="header">{s.answer.name}</Text>
-              <Text variant="body">{s.answer.story}</Text>
-              {r ? <PrimaryButton large label={t("이 요리 만들기")} onPress={cook} /> : null}
-              {r?.source ? (
-                <Text variant="caption" color={p.muted}>{t("레시피 출처: {name}", { name: r.source.name })} · {r.source.license}</Text>
-              ) : null}
-              {r?.source?.url ? <TextButton label={t("원문 보기")} onPress={() => void Linking.openURL(r.source!.url!).catch(() => undefined)} /> : null}
-              <View style={{ flexDirection: "row", gap: 8 }}>
-                <SecondaryButton label={t("결과 공유")} icon="share-outline" onPress={share} style={{ flex: 1 }} />
-                <SecondaryButton label={t("내 여권 보기")} onPress={() => router.push("/passport")} style={{ flex: 1 }} />
+    <Screen back title={t("놀이방")} scroll={false}>
+      <ScrollView ref={scroll} contentContainerStyle={{ gap: 16, paddingBottom: 48 }} showsVerticalScrollIndicator={false} style={{ marginHorizontal: -20 }} contentInsetAdjustmentBehavior="never">
+        <View style={{ paddingHorizontal: 20, gap: 16 }}>
+          <View style={{ gap: 4 }}><Text variant="display" accessibilityRole="header">{t("1분만 놀고 가세요")}</Text><Text variant="body" color={p.muted}>{t("로그인 없이 누르기만 하면 돼요.")}</Text></View>
+          {g ? (
+            <Pressable onPress={() => open(g.code)} accessibilityRole="button" style={({ pressed }) => [styles.today, { backgroundColor: tint, opacity: pressed ? 0.9 : 1 }]}>
+              <View style={{ flex: 1, gap: 4 }}>
+                <Text variant="bodyBold" color={INK}>{t("오늘의 놀이")}</Text>
+                <Text variant="title" color={INK}>{gt(g.title)}{g.code === "cup" && d && isWeekend(d.date) ? ` · ${t("주말 편")}` : ""}</Text>
+                <Text variant="body" color={INK}>{gt(g.fun)}</Text>
+                <View style={styles.go}><Text variant="bodyBold" color="#402d00">{t("바로 하기")}</Text></View>
               </View>
-              {!past ? <Text variant="caption" center color={p.muted}>{t("다음 문제는 밤 12시에 나와요(한국 시간).")}</Text> : null}
-              <PotTalk date={s.date} />
-              <PlayMore />
+              <GameArt n={g.art} size={92} />
+            </Pressable>
+          ) : <Skeleton height={190} radius={24} />}
+        </View>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 20 }}>
+          <Pressable disabled={!all.length} onPress={() => open(all[Math.floor(Math.random() * all.length)].code)} accessibilityRole="button" style={[styles.chip, { backgroundColor: "#1d1715" }]}><Text variant="bodyBold" color="#fff">{t("아무거나")}</Text></Pressable>
+          {GAME_GROUPS.map((x) => <Pressable key={x.code} onPress={() => scroll.current?.scrollTo({ y: at.current[x.code] ?? 0, animated: true })} accessibilityRole="button" style={[styles.chip, { backgroundColor: x.tint }]}><Text variant="bodyBold" color={INK}>{l ? gt(x.title) : x.title}</Text></Pressable>)}
+        </ScrollView>
+        <View style={{ paddingHorizontal: 20, gap: 12 }}>
+          <PotCard />
+          {d ? <><Tray tray={d.tray} /><SecondaryButton label={t("내 기록과 요리 도감")} onPress={() => router.push("/play-record")} /></> : null}
+        </View>
+        {GAME_GROUPS.map((x) => {
+          const list = all.filter((y) => y.group === x.code);
+          return list.length ? (
+            <View key={x.code} onLayout={(e: LayoutChangeEvent) => { at.current[x.code] = e.nativeEvent.layout.y; }} style={{ paddingHorizontal: 20, paddingTop: 8, gap: 10 }}>
+              <View accessible accessibilityRole="header" style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "baseline", gap: 8 }}><Text variant="h2">{gt(x.title)}</Text><Text variant="caption" color={p.muted}>{gt(x.sub)}</Text></View>
+              <View style={styles.grid}>
+                {list.map((y) => (
+                  <Pressable key={y.code} onPress={() => open(y.code)} accessibilityRole="button" style={({ pressed }) => [styles.tile, { opacity: pressed ? 0.85 : 1 }]}>
+                    <View style={[styles.icon, { backgroundColor: x.tint }]}><GameArt n={y.art} size={40} /></View>
+                    <Text center color={INK} variant="bodyBold" style={{ fontSize: 15, lineHeight: 20 }}>{gt(y.title)}</Text>
+                  </Pressable>
+                ))}
+                {Array.from({ length: (3 - (list.length % 3)) % 3 }, (_, i) => <View key={`e${i}`} style={[styles.tile, { borderWidth: 0, backgroundColor: "transparent" }]} />)}
+              </View>
             </View>
-          ) : null}
-          {!past && streak && streak.played > 0 ? (
-            <View style={{ gap: 2 }}>
-              <Text variant="bodyBold" center color={p.muted}>{t("이어서 푼 날 {n}일", { n: streak.current })} · {t("모두 {n}문제 풀었어요", { n: streak.played })}</Text>
-              <Text variant="caption" center color={p.muted}>{t("하루 쉬어도 한 달에 한 번은 이어 드려요.")}{user ? "" : ` ${t("로그인하면 기록이 계정에 남아요.")}`}</Text>
-            </View>
-          ) : null}
-        </>
-      )}
+          ) : null;
+        })}
+        <View style={{ paddingHorizontal: 20 }}><PlayMore /></View>
+      </ScrollView>
     </Screen>
   );
 }
-
 const styles = StyleSheet.create({
-  pot: { backgroundColor: POT.bg, borderRadius: 24, padding: 18, gap: 14 },
-  clues: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 8, minHeight: 84 },
-  options: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  option: { flexBasis: "47%", flexGrow: 1, minHeight: 56, borderRadius: 16, alignItems: "center", justifyContent: "center", paddingHorizontal: 8 },
-  wrong: { borderWidth: 1, borderColor: "rgba(255,255,255,0.25)" },
-  hint: { minHeight: 56, borderRadius: 28, backgroundColor: POT.egg, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
-  photo: { width: "100%", aspectRatio: 4 / 3 },
+  today: { flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 24, padding: 20 },
+  go: { alignSelf: "flex-start", marginTop: 8, minHeight: 48, borderRadius: 24, paddingHorizontal: 22, justifyContent: "center", backgroundColor: "#f5b71e" },
+  chip: { minHeight: 48, borderRadius: 24, paddingHorizontal: 20, justifyContent: "center" },
+  grid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
+  tile: { flexBasis: "30%", flexGrow: 1, minHeight: 112, borderRadius: 18, borderWidth: 1, borderColor: "#e9e2d6", backgroundColor: "#fff", alignItems: "center", gap: 8, paddingTop: 12, paddingBottom: 10, paddingHorizontal: 4 },
+  icon: { width: 56, height: 56, borderRadius: 16, alignItems: "center", justifyContent: "center" },
 });

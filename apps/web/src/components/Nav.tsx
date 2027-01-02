@@ -17,8 +17,10 @@ const tabs = [
 ] as const;
 /** 자주 쓰는 것 — '나' 화면 목록에서 연다 */
 const daily = [
-  { href: "/play", label: tk("오늘의 한 솥"), emoji: "🍲" },
+  { href: "/play", label: tk("놀이방"), emoji: "🍲" },
+  { href: "/map", label: tk("세계 레시피 지도"), emoji: "🗺️" },
   { href: "/me/passport", label: tk("세계 한 솥 여권"), emoji: "🛂" },
+  { href: "/time-travel", label: tk("요리책 시간 여행"), emoji: "🕰️" },
   { href: "/shopping", label: tk("장보기"), emoji: "🛒" },
   { href: "/kitchen", label: tk("내 주방"), emoji: "🧑‍🍳" },
   { href: "/ai", label: tk("솥담 AI"), emoji: "✦" },
@@ -47,8 +49,8 @@ function active(path: string, href: string) {
   return href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
 }
 export const isCookMode = (path: string | null) => !!path && /^\/recipes\/[^/]+\/cook/.test(path);
-/** 결제 페이지는 한 가지 일에 집중하도록 메뉴를 숨긴다(앱 인앱 브라우저에서도 열린다). */
-export const isFocusMode = (path: string | null) => isCookMode(path) || (!!path && path.startsWith("/checkout"));
+/** 놀이 한 판도 단추가 가리지 않게 메뉴를 숨긴다. 결제 페이지는 한 가지 일에 집중하도록 메뉴를 숨긴다(앱 인앱 브라우저에서도 열린다). */
+export const isFocusMode = (path: string | null) => isCookMode(path) || (!!path && (path.startsWith("/checkout") || path.startsWith("/play/g/")));
 
 /**
  * 떠 있는 하단 탭(DESIGN §18.3): 흰 알약 막대(높이 64, 옅은 테두리) 안 5칸(홈·찾기·냉장고털기·가져오기·나).

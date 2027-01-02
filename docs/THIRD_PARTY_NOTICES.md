@@ -20,3 +20,7 @@ Apache License 2.0 전문: https://www.apache.org/licenses/LICENSE-2.0
 - 쓰는 곳: `apps/web/src/app/layout.tsx` · `globals.css` 의 `:lang()` 규칙(DESIGN §19.4). 글꼴 파일은 고치지 않는다.
 
 SIL OFL 1.1 전문: https://openfontlicense.org/open-font-license-official-text/
+
+## 세계 지도 모양
+
+- Natural Earth(https://www.naturalearthdata.com) — 퍼블릭 도메인. `apps/web/public/map/world.json` 과 `apps/mobile/assets/map/` 은 이 자료를 줄이고 다시 그린 것이다. 국경 표시는 정치적 입장을 뜻하지 않는다.
