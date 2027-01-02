@@ -20,6 +20,9 @@ const recipeKindLabel: Record<RecipeCredit["kind"], string> = localized({ PUBLIC
 const assets = [
   { name: "Flaticon UIcons", license: "Icons by Flaticon UIcons (flaticon.com)", url: "https://www.flaticon.com/uicons" },
   { name: "Pretendard", license: "SIL Open Font License 1.1", url: "https://github.com/orioncactus/pretendard" },
+  { name: "Noto Serif KR", license: "SIL Open Font License 1.1", url: "https://github.com/notofonts/noto-cjk" },
+  { name: "Nanum Pen Script", license: "SIL Open Font License 1.1", url: "https://github.com/google/fonts/tree/main/ofl/nanumpenscript" },
+  { name: "Smokey Millet Super Grain Bowl With Crispy Tofu", license: "Simmer + Sauce, CC BY 3.0 (cropped, color adjusted)", url: "https://commons.wikimedia.org/wiki/File:Smokey_Millet_Super_Grain_Bowl_With_Crispy_Tofu.jpg" },
 ];
 
 async function load(): Promise<ImageCredit[] | null> {

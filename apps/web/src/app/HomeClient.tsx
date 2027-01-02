@@ -3,22 +3,21 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Category, HomeFeed, IconKey, PuzzleState, RecipeCard, RecipeQuery } from "@sotdam/shared";
-import { categoryLabel, ingredientIcon, ingredientName, nextActionText, solarTermText, t, tk } from "@sotdam/shared";
+import { categoryLabel, ingredientIcon, ingredientName, solarTermText, t, tk } from "@sotdam/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useAsync } from "@/lib/hooks";
 import { useUnreadCount } from "@/lib/notifications";
 import { latestCookProgress, type CookProgress } from "@/lib/storage";
-import { dateText } from "@/lib/format";
-import { Screen, ChipLink, IconCircle, MoreLink, SearchPill, SectionTitle } from "@/components/ui";
+import { Screen, ChipLink, IconCircle, MoreLink, SectionTitle } from "@/components/ui";
 import { CardGridSkeleton, EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { FeedGrid } from "@/components/FeedGrid";
 import { hasPhoto, isAd } from "@/components/RecipeCard";
 import { WideRecipeCard } from "@/components/WideRecipeCard";
-import { Cover } from "@/components/Cover";
-import { BellIcon, ChevronRight, Ic, PlayIcon, SearchIcon, SparkleIcon, UserIcon } from "@/components/Icons";
+import { BellIcon, ChevronRight, Ic, SearchIcon, SparkleIcon, UserIcon } from "@/components/Icons";
 import { RankingList } from "@/components/RankingList";
 import { TeamBanner } from "@/components/TeamBanner";
+import { HeroCard, HomeHero } from "@/components/HomeHero";
 import { PotCard } from "@/components/play/PotCard";
 
 /** 분류 칸(DESIGN §28 "아이콘 칸 + 아래 글자"): 고르면 칸이 노랑이 되고 아래에 추천 6개 */
@@ -65,33 +64,36 @@ export function HomeClient({ initial, puzzle }: { initial?: HomeFeed; puzzle?: P
       if (hasPhoto(r) && r.id !== featured?.id && !popular.some((x) => x.id === r.id)) popular.push(r);
     }
   }
+  // 초록 상자에 오늘의 추천이 나와 있으면 아래 줄에서는 겹치지 않게 뺀다
+  const resuming = !!(feed.data?.continueCooking || local || feed.data?.continueBatch);
   const loading = (feed.loading || !ready) && !feed.data;
   const name = user?.displayName;
 
   return (
     <Screen>
-      {/* 홈 머리(DESIGN §18.4): 프로필 원 + 인사 한 줄 / 오른쪽 AI·찾기·알림 원 */}
-      <header className="flex min-h-12 items-center gap-[11px] pt-1">
-        <Link href={user ? "/me" : "/login"} aria-label={user ? t("내 정보") : t("로그인")} className="flex h-12 w-12 shrink-0 items-center justify-center">
-          <span aria-hidden className="flex h-[46px] w-[46px] items-center justify-center overflow-hidden rounded-full bg-[var(--sd-color-bg-neutral-weak)] text-[18px] font-bold text-fg">
-            {name ? name.slice(0, 1) : <UserIcon size={22} />}
-          </span>
-        </Link>
-        <p className="min-w-0 flex-1 truncate text-[16px] font-semibold ">
-          {name ? t("안녕하세요, {name}님", { name }) : t("안녕하세요")}
-        </p>
-        <div className="flex shrink-0 items-center gap-2">
-          <IconCircle label={t("솥담 AI에게 물어보기")} href="/ai"><SparkleIcon size={20} /></IconCircle>
-          <IconCircle label={t("찾기")} href="/search"><SearchIcon size={20} /></IconCircle>
-          <IconCircle label={unread ? t("알림, 안 읽은 알림 {n}개", { n: unread }) : t("알림")} href="/notifications" dot={unread > 0}><BellIcon size={20} /></IconCircle>
-        </div>
-      </header>
+      {/* 홈 머리(DESIGN §29): 프로필 · 인사 · AI · 찾기 · 알림 줄은 그대로 위에 둔다 */}
+      <HomeHero head={
+        <header className="flex min-h-12 items-center gap-[11px] pt-1">
+          <Link href={user ? "/me" : "/login"} aria-label={user ? t("내 정보") : t("로그인")} className="flex h-12 w-12 shrink-0 items-center justify-center">
+            <span aria-hidden className="flex h-[46px] w-[46px] items-center justify-center overflow-hidden rounded-full bg-[var(--sd-color-bg-neutral-weak)] text-[18px] font-bold text-fg">
+              {name ? name.slice(0, 1) : <UserIcon size={22} />}
+            </span>
+          </Link>
+          <p className="min-w-0 flex-1 truncate text-[16px] font-semibold ">
+            {name ? t("안녕하세요, {name}님", { name }) : t("안녕하세요")}
+          </p>
+          <div className="flex shrink-0 items-center gap-2">
+            <IconCircle label={t("솥담 AI에게 물어보기")} href="/ai"><SparkleIcon size={20} /></IconCircle>
+            <IconCircle label={t("찾기")} href="/search"><SearchIcon size={20} /></IconCircle>
+            <IconCircle label={unread ? t("알림, 안 읽은 알림 {n}개", { n: unread }) : t("알림")} href="/notifications" dot={unread > 0}><BellIcon size={20} /></IconCircle>
+          </div>
+        </header>
+      }>
+        <HeroCard feed={feed.data} local={local} featured={featured} loading={loading} />
+      </HomeHero>
 
-      {/* 오늘의 한 솥: 홈 맨 위에서 로그인 없이 바로 시작 */}
+      {/* 오늘의 한 솥: 로그인 없이 바로 시작 */}
       <PotCard initial={puzzle} />
-
-      <h1 id="home-title" className="headline mt-[22px]">{t("오늘 뭐 만들어 볼까요?")}</h1>
-      <div className="mt-3.5"><SearchPill href="/search?focus=1" filterHref="/search?filters=1" placeholder={t("레시피·재료 검색")} /></div>
 
       <nav aria-label={t("바로 가기")} className="mt-[22px] grid grid-cols-4 gap-2">
         {quick.map((l) => (
@@ -114,9 +116,6 @@ export function HomeClient({ initial, puzzle }: { initial?: HomeFeed; puzzle?: P
         {HOME_CATS.map((c) => <CatCircle key={c.key} label={t(c.label)} icon={c.icon} selected={catKey === c.key} onClick={() => setCatKey(catKey === c.key ? null : c.key)} />)}
       </div>
 
-      {/* 하던 요리가 있으면 가장 먼저 이어서 한다(DESIGN §20.5) */}
-      <ContinueCard feed={feed.data} local={local} />
-
       {cat ? (
         <section aria-labelledby="home-picks">
           <SectionTitle action={<MoreLink href={cat.more} />}><span id="home-picks">{t("{label} 추천", { label: t(cat.label) })}</span></SectionTitle>
@@ -132,8 +131,8 @@ export function HomeClient({ initial, puzzle }: { initial?: HomeFeed; puzzle?: P
             feed.error ? <ErrorState error={feed.error} onRetry={feed.reload} compact /> :
             !featured && !popular.length ? <EmptyState title={t("인기 레시피를 모으고 있어요")} /> :
             <div className="no-scrollbar -mx-5 flex snap-x scroll-px-5 gap-3.5 overflow-x-auto px-5">
-              {featured && <WideRecipeCard r={featured} eager label={t("오늘의 추천")} />}
-              {popular.map((r) => <WideRecipeCard key={r.id} r={r} />)}
+              {featured && (resuming || !popular.length) && <WideRecipeCard r={featured} eager label={t("오늘의 추천")} />}
+              {popular.map((r, i) => <WideRecipeCard key={r.id} r={r} eager={i === 0} />)}
             </div>}
         </section>
       )}
@@ -168,37 +167,6 @@ function CatCircle({ label, icon, selected, onClick }: { label: string; icon: Ic
     </button>
   );
 }
-
-/** 이어서 하기: 카드 하나. 서버 기록이 있으면 그것을, 없으면 이 기기 기록을 쓴다. */
-function ContinueCard({ feed, local }: { feed?: HomeFeed; local: CookProgress | null }) {
-  const cc = feed?.continueCooking;
-  const batch = feed?.continueBatch;
-  let href: string | null = null, title = "", sub = "";
-  if (cc) {
-    href = `/recipes/${cc.recipe.slug}/cook`; title = cc.recipe.title; sub = t("{total}단계 중 {done}단계까지 했어요", { total: cc.stepTotal, done: cc.stepDone });
-  } else if (local) {
-    href = `/recipes/${local.slug}/cook`; title = local.title; sub = t("{total}단계 중 {step}단계에서 멈췄어요", { total: local.total, step: local.step + 1 });
-  } else if (batch) {
-    href = "/kitchen#batches"; title = t("{name}, {day}일째", { name: batch.name, day: batch.day });
-    sub = batch.nextAction ? `${dateText(batch.nextAction.at)}: ${nextActionText(batch.nextAction)}` : t("오늘 상태를 적어 봐요");
-  }
-  if (!href) return null;
-  return (
-    <Link href={href} className="card sd-press mt-[22px] flex items-center gap-[13px] p-2.5 pr-3">
-      <span className="h-[60px] w-[60px] shrink-0 overflow-hidden rounded-[15px]">
-        {cc ? <Cover src={cc.recipe.coverUrl} alt="" category={cc.recipe.category} iconSize={24} dish={cc.recipe} />
-          : <Cover alt="" iconSize={24} category={batch && !local ? "FERMENTATION" : "COOKING"} dish={{ title: local ? local.title : batch?.name ?? null, category: batch && !local ? "FERMENTATION" : "COOKING" }} />}
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-[13px] leading-[18px] text-muted">{t("이어서 하기")}</span>
-        <span className="block truncate text-[16px] font-semibold leading-[22px] tracking-[-0.5px]">{title}</span>
-        <span className="block text-[14px] leading-5 text-muted">{sub}</span>
-      </span>
-      <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-[14px] bg-sd-brand-solid"><PlayIcon size={15} /></span>
-    </Link>
-  );
-}
-
 
 /** v3 홈 섹션: 제철 · 이번 주 인기 · 팔로우한 크리에이터. 서버가 준 것만 조용히 보여 준다. */
 function V3Sections({ feed }: { feed: HomeFeed }) {

@@ -35,6 +35,8 @@ type Props = HeaderProps & {
   onRefresh?: () => void;
   footer?: ReactNode;
   contentStyle?: ScrollViewProps["contentContainerStyle"];
+  /** 상태 막대 뒤 바탕색(홈 머리의 크림색) */
+  topColor?: string;
 };
 
 /**
@@ -59,19 +61,20 @@ export function ScreenHeader({ title, subtitle, headline, topTitle, topBar, back
 }
 
 /** 기본 화면 틀(v6): 어두운 식탁 바탕(위쪽 은은한 빛) + 안전 영역 + 상단 막대 + 세리프 제목 + 오프라인 배너. */
-export function Screen({ title, subtitle, headline, topTitle, topBar, back, right, children, tabs, scroll = true, refreshing, onRefresh, footer, contentStyle }: Props) {
+export function Screen({ title, subtitle, headline, topTitle, topBar, back, right, children, tabs, scroll = true, refreshing, onRefresh, footer, contentStyle, topColor }: Props) {
   const p = usePalette();
   const insets = useSafeAreaInsets();
   const top = useScrollTop();
   const header = <ScreenHeader title={title} subtitle={subtitle} headline={headline} topTitle={topTitle} topBar={topBar} back={back} right={right} />;
   return (
-    <View style={[styles.root, skyBg(p), { paddingTop: insets.top }]}>
+    <View style={[styles.root, skyBg(p), { paddingTop: insets.top }, topColor ? { backgroundColor: topColor } : null]}>
       <OfflineBanner />
       {scroll ? (
         <ScrollView
           ref={top.ref}
           {...top.scrollProps}
           contentInsetAdjustmentBehavior="never"
+          style={topColor ? { backgroundColor: p.bg } : undefined}
           contentContainerStyle={[
             styles.content,
             { paddingBottom: (tabs ? TAB_BAR_SPACE : 32) + (footer ? 80 : 0) + insets.bottom },

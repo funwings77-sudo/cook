@@ -47,6 +47,9 @@ export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
     "Pretendard-Medium": require("../../assets/fonts/Pretendard-Medium.ttf"),
     "Pretendard-SemiBold": require("../../assets/fonts/Pretendard-SemiBold.ttf"),
+    // 홈 머리 제목에만 쓰는 글꼴(그 글자만 담음, tools/hero/build.py)
+    HeroSerif: require("../../assets/fonts/HeroSerif.ttf"),
+    HeroPen: require("../../assets/fonts/HeroPen.ttf"),
     SotdamIcons: require("../../assets/fonts/SotdamIcons.ttf"),
   });
 

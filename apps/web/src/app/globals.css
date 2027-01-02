@@ -392,6 +392,19 @@ input::-ms-reveal { display: none; }
 
 /* 두 톤 큰 제목 */
 /* 큰 제목(DESIGN §28): 25 / 600 / 행간 35. 앞 줄과 뒤 줄이 같은 크기로 이어진다 */
+/* 홈 머리(DESIGN §29). 글꼴은 이 제목에 쓰는 글자만 담았다(tools/hero/build.py) */
+@font-face { font-family: "HeroSerif"; src: url("./fonts/hero/HeroSerif.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "HeroPen"; src: url("./fonts/hero/HeroPen.woff2") format("woff2"); font-display: swap; }
+.home-hero { container-type: inline-size; background: linear-gradient(180deg, #fbf3eb 0, #fbf3eb calc(100% - 120px), #fff 100%); }
+.home-hero-bowl { position: absolute; right: calc(-20px - 29cqw); bottom: -20px; width: 84cqw; max-width: none; height: auto; pointer-events: none; }
+.home-hero-title { font-family: "HeroSerif", "Hiragino Mincho ProN", "Noto Serif JP", "Songti SC", "Noto Serif SC", "Noto Serif", serif; font-weight: 500; font-size: clamp(32px, 10.4cqw, 44px); line-height: 1.2; letter-spacing: -0.03em; word-break: keep-all; overflow-wrap: break-word; }
+.home-hero-title.is-long { font-size: clamp(22px, 7.2cqw, 32px); letter-spacing: -0.01em; }
+:root:lang(ja) .home-hero-title { font-size: 6.6cqw; letter-spacing: 0; word-break: auto-phrase; }
+/* 제목이 짧은 언어에서도 그릇이 위쪽 단추에 닿지 않게 */
+.home-hero-text { min-height: 64cqw; }
+.home-hero-pen { font-family: "HeroSerif", serif; font-size: 18px; line-height: 30px; color: #a9512c; }
+:root:is(:lang(ko), :lang(en), :lang(fil)) .home-hero-pen { font-family: "HeroPen", cursive; font-size: 29px; line-height: 34px; transform: rotate(-3deg); transform-origin: left bottom; }
+.home-hero-more a { color: #fff; }
 .headline {
   font-family: var(--font-serif);
   font-weight: 600;

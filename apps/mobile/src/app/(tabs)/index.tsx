@@ -18,12 +18,13 @@ import { Screen } from "@/ui/Screen";
 import { CardGridSkeleton, EmptyState, ErrorState, Skeleton } from "@/ui/States";
 import { Text } from "@/ui/Text";
 import { fonts, glass, r5, size, space, usePalette } from "@/ui/theme";
-import { GlassCard, IconCircle, SearchPill } from "@/ui/V5";
+import { GlassCard, IconCircle } from "@/ui/V5";
 import { SectionHead } from "@/ui/V6";
 import { FadeIn } from "@/ui/FadeIn";
 import { CountryRegionSheet } from "@/features/CountryRegionSheet";
 import { RankRow } from "@/features/discover/RankRow";
 import { SecondaryButton, TextButton } from "@/ui/Button";
+import { HeroCard, HomeHero } from "@/features/HomeHero";
 import { PotCard } from "@/features/play/PotCard";
 
 type Preset = { key: string; label: string; icon: keyof typeof Ionicons.glyphMap; q: { category?: Category; country?: string; maxMinutes?: number; sort?: "VERIFIED" | "POPULAR" | "NEW" | "KCAL_ASC" } };
@@ -118,7 +119,7 @@ export default function Home() {
 
   // 인기 레시피(2열): 이번 주 랭킹 사진 있는 것 4개, 없으면 추천 앞쪽
   const popular = useMemo(() => {
-    const fromRank = rank.map((e) => e.recipe).filter(hasPhoto);
+    const fromRank = rank.map((e) => e.recipe).filter((x) => hasPhoto(x) && x.id !== today?.id); // 오늘의 추천은 위쪽 상자에 있다
     const src = fromRank.length ? fromRank : (recommended ?? []).filter((x): x is RecipeCard => !isAd(x) && hasPhoto(x) && x.id !== today?.id);
     return src.slice(0, 4);
   }, [rank, recommended, today]);
@@ -130,57 +131,60 @@ export default function Home() {
       tabs
       refreshing={false}
       onRefresh={() => (filtered ? list.reload() : feed.reload())}
-      topBar={
-        <View style={styles.head}>
-          <Pressable onPress={() => router.navigate("/me")} accessibilityRole="button" accessibilityLabel={user ? t("{name}님, 내 정보", { name: user.displayName }) : t("내 정보")} style={styles.avatarHit}>
-            <View style={[styles.avatar, { backgroundColor: p.surface }]}>
-              {user ? (
-                <Text variant="bodyBold">
-                  {Array.from(user.displayName.trim())[0] ?? t("나")}
-                </Text>
-              ) : (
-                <Ic name="user" size={21} />
-              )}
-            </View>
-          </Pressable>
-          <Text variant="body" numberOfLines={1} style={{ flex: 1, fontSize: 16, lineHeight: 22 }}>
-            {hello}
-          </Text>
-          <IconCircle icon="sparkles-outline" label={t("솥담 AI에게 물어보기")} onPress={() => router.push("/ai")} />
-          <IconCircle icon="search-outline" label={t("찾기")} onPress={() => router.navigate({ pathname: "/search", params: { focus: "1" } })} />
-          <IconCircle icon="notifications-outline" label={t("알림")} dot={!!unread} onPress={() => router.push("/inbox")} />
-        </View>
-      }
+      topColor="#fbf3eb"
     >
-      {/* 오늘의 한 솥: 홈 맨 위에서 로그인 없이 바로 시작 */}
-      <PotCard />
-
-      <Text variant="title" accessibilityRole="header" style={{ marginTop: 4 }}>
-        {t("오늘 뭐 만들어 볼까요?")}
-      </Text>
-
-      <SearchPill
-        placeholder={t("레시피·재료 검색")}
-        inputLabel={t("찾기. 요리 이름이나 재료로 찾아요")}
-        onPress={() => router.navigate({ pathname: "/search", params: { focus: "1" } })}
+      {/* 홈 머리(DESIGN §29): 프로필 · 인사 · AI · 찾기 · 알림 줄은 그대로 위에 둔다 */}
+      <HomeHero
+        onSearch={() => router.navigate({ pathname: "/search", params: { focus: "1" } })}
         onFilter={() => setFilterOpen((v) => !v)}
         filterOn={filterOpen || !!country || !!level}
-      />
-
-      {/* 바로 가기 네 개(DESIGN §25). 나머지 메뉴는 '나' 화면에 있다 */}
-      <View style={{ flexDirection: "row", gap: 8 }}>
-        <QuickTile icon="dice" label={t("게임")} onPress={() => router.push("/play")} />
-        <QuickTile icon="fridge" label={t("냉장고털기")} onPress={() => router.navigate("/fridge")} />
-        <QuickTile icon="globe" label={t("세계 한 솥")} onPress={() => router.navigate({ pathname: "/search", params: { mode: "country" } })} />
-        <QuickTile icon="stamp" label={t("내 기록")} onPress={() => router.push("/passport")} />
-      </View>
-
-      {/* 세계 레시피 지도(DESIGN §26) */}
-      <Pressable onPress={() => router.push("/map")} accessibilityRole="button" style={({ pressed }) => [{ borderRadius: 20, borderWidth: 1, borderColor: p.line, flexDirection: "row", alignItems: "center", gap: 13, padding: 12, paddingRight: 14, opacity: pressed ? 0.8 : 1 }, pressed && { opacity: 0.9 }]}>
-        <View style={[styles.tileIcon, { backgroundColor: p.accentSoft }]}><Ic name="pin" size={21} color="#9a6b00" /></View>
-        <View style={{ flex: 1 }}><Text variant="bodyBold">{t("세계 레시피 지도")}</Text><Text variant="caption" color={p.muted}>{t("나라를 눌러 그 나라 요리를 만나요")}</Text></View>
-        <Ionicons name="chevron-forward" size={18} color={p.text} />
-      </Pressable>
+        head={
+          <View style={styles.head}>
+            <Pressable onPress={() => router.navigate("/me")} accessibilityRole="button" accessibilityLabel={user ? t("{name}님, 내 정보", { name: user.displayName }) : t("내 정보")} style={styles.avatarHit}>
+              <View style={[styles.avatar, { backgroundColor: p.surface }]}>
+                {user ? (
+                  <Text variant="bodyBold">
+                    {Array.from(user.displayName.trim())[0] ?? t("나")}
+                  </Text>
+                ) : (
+                  <Ic name="user" size={21} />
+                )}
+              </View>
+            </Pressable>
+            <Text variant="body" numberOfLines={1} style={{ flex: 1, fontSize: 16, lineHeight: 22 }}>
+              {hello}
+            </Text>
+            <IconCircle icon="sparkles-outline" label={t("솥담 AI에게 물어보기")} onPress={() => router.push("/ai")} />
+            <IconCircle icon="search-outline" label={t("찾기")} onPress={() => router.navigate({ pathname: "/search", params: { focus: "1" } })} />
+            <IconCircle icon="notifications-outline" label={t("알림")} dot={!!unread} onPress={() => router.push("/inbox")} />
+          </View>
+        }
+      >
+        {cont ? (
+          <HeroCard
+            title={t("하던 요리, 이어서 해요")}
+            name={cont.title}
+            cover={cont.cover}
+            dish={{ title: cont.title }}
+            label={t("이어서 하기, {title}, {total}단계 중 {n}단계", { title: cont.title, total: cont.total, n: cont.done + 1 })}
+            sub={t("이어서 하기, {total}단계 중 {n}단계", { total: cont.total, n: cont.done + 1 })}
+            progress={(cont.done + 1) / Math.max(1, cont.total)}
+            onPress={() => router.push({ pathname: "/cook/[id]", params: { id: String(cont.id), resume: "1" } })}
+          />
+        ) : today ? (
+          <HeroCard
+            title={t("오늘의 추천")}
+            name={today.title}
+            cover={today.coverUrl}
+            dish={today}
+            label={today.title}
+            minutes={today.minutes}
+            level={today.level}
+            onMore={() => router.push("/ranking")}
+            onPress={() => router.push({ pathname: "/recipe/[id]", params: { id: String(today.id) } })}
+          />
+        ) : feed.loading ? <View style={{ marginTop: 24 }}><Skeleton height={208} radius={24} /></View> : null}
+      </HomeHero>
 
       {/* 거르기(깔때기): 나라 · 난이도 */}
       {filterOpen ? (
@@ -217,6 +221,24 @@ export default function Home() {
         </View>
       ) : null}
 
+      {/* 오늘의 한 솥: 로그인 없이 바로 시작 */}
+      <PotCard />
+
+      {/* 바로 가기 네 개(DESIGN §25). 나머지 메뉴는 '나' 화면에 있다 */}
+      <View style={{ flexDirection: "row", gap: 8 }}>
+        <QuickTile icon="dice" label={t("게임")} onPress={() => router.push("/play")} />
+        <QuickTile icon="fridge" label={t("냉장고털기")} onPress={() => router.navigate("/fridge")} />
+        <QuickTile icon="globe" label={t("세계 한 솥")} onPress={() => router.navigate({ pathname: "/search", params: { mode: "country" } })} />
+        <QuickTile icon="stamp" label={t("내 기록")} onPress={() => router.push("/passport")} />
+      </View>
+
+      {/* 세계 레시피 지도(DESIGN §26) */}
+      <Pressable onPress={() => router.push("/map")} accessibilityRole="button" style={({ pressed }) => [{ borderRadius: 20, borderWidth: 1, borderColor: p.line, flexDirection: "row", alignItems: "center", gap: 13, padding: 12, paddingRight: 14, opacity: pressed ? 0.8 : 1 }, pressed && { opacity: 0.9 }]}>
+        <View style={[styles.tileIcon, { backgroundColor: p.accentSoft }]}><Ic name="pin" size={21} color="#9a6b00" /></View>
+        <View style={{ flex: 1 }}><Text variant="bodyBold">{t("세계 레시피 지도")}</Text><Text variant="caption" color={p.muted}>{t("나라를 눌러 그 나라 요리를 만나요")}</Text></View>
+        <Ionicons name="chevron-forward" size={18} color={p.text} />
+      </Pressable>
+
       <CountryRegionSheet
         visible={countrySheet}
         onClose={() => setCountrySheet(false)}
@@ -246,32 +268,6 @@ export default function Home() {
         })}
       </View>
 
-      {/* 하던 요리가 있으면 가장 먼저 이어서 한다(DESIGN §20.5) */}
-      {cont ? (
-        <Pressable
-          onPress={() => router.push({ pathname: "/cook/[id]", params: { id: String(cont.id), resume: "1" } })}
-          accessibilityRole="button"
-          accessibilityLabel={t("이어서 하기, {title}, {total}단계 중 {n}단계", { title: cont.title, total: cont.total, n: cont.done + 1 })}
-          style={[styles.continue, glass(p)]}
-        >
-          <Cover uri={cont.cover} style={styles.continueImg} rounded={15} />
-          <View style={{ flex: 1, gap: 2 }}>
-            <Text variant="caption" color={p.muted}>
-              {t("이어서 하기, {total}단계 중 {n}단계", { total: cont.total, n: cont.done + 1 })}
-            </Text>
-            <Text variant="bodyBold" numberOfLines={1}>
-              {cont.title}
-            </Text>
-            <View style={[styles.bar, { backgroundColor: p.surface2 }]}>
-              <View style={[styles.barFill, { backgroundColor: p.accent, width: `${Math.round(((cont.done + 1) / Math.max(1, cont.total)) * 100)}%` }]} />
-            </View>
-          </View>
-          <View style={[styles.arrow, { backgroundColor: p.accent }]}>
-            <Ionicons name="play" size={15} color={p.onAccent} />
-          </View>
-        </Pressable>
-      ) : null}
-
       {/* 인기 레시피: 넓은 카드(오늘의 추천이 맨 위) */}
       {!filtered ? (
         feed.loading && !today && !popular.length ? (
@@ -280,7 +276,7 @@ export default function Home() {
           <View style={{ gap: 12 }}>
             <SectionHead title={t("인기 레시피")} action={t("더보기")} onAction={() => router.push("/ranking")} />
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.wideRow} snapToInterval={286} decelerationRate="fast">
-              {today ? <View style={styles.wide}><WideRecipeCard r={today} label={t("오늘의 추천")} /></View> : null}
+              {today && (cont || !popular.length) ? <View style={styles.wide}><WideRecipeCard r={today} label={t("오늘의 추천")} /></View> : null}
               {popular.filter((x) => x.id !== today?.id).map((x) => <View key={x.id} style={styles.wide}><WideRecipeCard r={x} /></View>)}
             </ScrollView>
           </View>
@@ -392,11 +388,6 @@ const styles = StyleSheet.create({
   catRow: { flexDirection: "row", flexWrap: "wrap", rowGap: 14 },
   cat: { width: "25%", alignItems: "center", gap: 7 },
   catCircle: { width: 56, height: 56, borderRadius: 18, alignItems: "center", justifyContent: "center" },
-  continue: { borderRadius: r5.small, padding: 10, paddingRight: 12, flexDirection: "row", alignItems: "center", gap: 12 },
-  continueImg: { width: 60, height: 60 },
-  bar: { height: 6, borderRadius: 3, overflow: "hidden", marginTop: 6 },
-  barFill: { height: 6, borderRadius: 3 },
-  arrow: { width: 42, height: 42, borderRadius: 14, alignItems: "center", justifyContent: "center" },
   batch: { borderRadius: r5.small, padding: 14, flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56 },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   quick: { flex: 1, borderRadius: 20, alignItems: "center", gap: 9, paddingHorizontal: 4, paddingTop: 17, paddingBottom: 15 },

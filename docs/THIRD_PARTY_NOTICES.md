@@ -28,3 +28,9 @@ SIL OFL 1.1 전문: https://openfontlicense.org/open-font-license-official-text/
 ## 세계 지도 모양
 
 - Natural Earth(https://www.naturalearthdata.com) — 퍼블릭 도메인. `apps/web/public/map/world.json` 과 `apps/mobile/assets/map/` 은 이 자료를 줄이고 다시 그린 것이다. 국경 표시는 정치적 입장을 뜻하지 않는다.
+
+## 홈 머리 글꼴과 그림
+
+- **Noto Serif KR** (`HeroSerif`, 쓰는 글자만 담음) — SIL Open Font License 1.1, https://github.com/notofonts/noto-cjk
+- **Nanum Pen Script** (`HeroPen`, 쓰는 글자만 담고 이름을 바꿈) — Copyright (c) 2010, NHN Corporation, SIL Open Font License 1.1
+- **그릇 사진** (`bowl.webp`) — "Smokey Millet Super Grain Bowl With Crispy Tofu", Simmer + Sauce, CC BY 3.0. 그릇만 오려 내고 색을 고침. https://commons.wikimedia.org/wiki/File:Smokey_Millet_Super_Grain_Bowl_With_Crispy_Tofu.jpg
